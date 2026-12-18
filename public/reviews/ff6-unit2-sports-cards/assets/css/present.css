@@ -1,0 +1,114 @@
+/* Kate’s Sports Cards, Family and Friends 6 Unit 2: presentation mode on a class screen.
+   Layout comes from ../_kit/present-base.css; this file sets its variables, then dresses the slides as the review
+   page does: a plum playmat frame, pictures framed as trading cards in the pack's colour, card-back mystery boxes.
+   Nunito carries the reading; Bungee only the pack numbers, the big word and card names (it has one weight). */
+:root {
+  --display: "Nunito", system-ui, sans-serif;
+  --read: "Nunito", system-ui, sans-serif;
+  --cardfont: "Bungee", "Nunito", system-ui, sans-serif;
+  --hand: "Playpen Sans", "Nunito", cursive;
+
+  --bg: #efe9f7; --ink: #1f1630; --ink-2: #4b4060; --card: #ffffff; --edge: #d6cce6;
+  --bar: #2a1842; --bar-ink: #f6f1e7;
+  --main: #d7f75b; --main-edge: #8fa82a; --main-ink: #1f1630;
+  --good: #0e7c66; --good-edge: #085a4a; --good-pale: #d9f3ea; --bad: #c2185b;
+  --focus: #c2185b;
+  --c-ask: #c2185b; --c-ask-ink: #ffffff;
+  --c-be: #0e7c66; --c-be-ink: #ffffff;
+  --c-who: #ff9b54; --c-who-ink: #1f1630;
+  --c-key: #d7f75b; --c-key-ink: #1f1630;
+
+  --tint: #d7f75b; --tint-mid: #eefbbf; --tint-pale: #f7fde3; --tint-edge: #8fa82a; --tint-ink: #1f1630;
+}
+/* one foil colour per pack; --tint-ink is the text on --tint */
+[data-tint="lime"]   { --tint: #d7f75b; --tint-mid: #eefbbf; --tint-pale: #f7fde3; --tint-edge: #8fa82a; --tint-ink: #1f1630; }
+[data-tint="tang"]   { --tint: #ff9b54; --tint-mid: #ffd3b3; --tint-pale: #fff0e5; --tint-edge: #c8642a; --tint-ink: #1f1630; }
+[data-tint="pine"]   { --tint: #0e7c66; --tint-mid: #b5e3d7; --tint-pale: #e3f5f0; --tint-edge: #085a4a; --tint-ink: #ffffff; }
+[data-tint="rasp"]   { --tint: #c2185b; --tint-mid: #f5b6cf; --tint-pale: #fde6ef; --tint-edge: #8c0f41; --tint-ink: #ffffff; }
+[data-tint="sea"]    { --tint: #2bb3c9; --tint-mid: #bfeaf2; --tint-pale: #e6f8fb; --tint-edge: #1a7f90; --tint-ink: #1f1630; }
+[data-tint="lagoon"] { --tint: #1f5f8b; --tint-mid: #bcd6ea; --tint-pale: #e5f0f8; --tint-edge: #143f5d; --tint-ink: #ffffff; }
+[data-tint="cave"]   { --tint: #6b4f9a; --tint-mid: #d7cbec; --tint-pale: #f1ecf9; --tint-edge: #4a3470; --tint-ink: #ffffff; }
+[data-tint="gold"]   { --tint: #ffd23f; --tint-mid: #ffeda8; --tint-pale: #fff8dc; --tint-edge: #c79a07; --tint-ink: #1f1630; }
+[data-tint="plum"]   { --tint: #2a1842; --tint-mid: #d6cce6; --tint-pale: #f1ecf8; --tint-edge: #160b26; --tint-ink: #f6f1e7; }
+
+/* ---------- the playmat ---------- */
+.pv-show { background-color: var(--bg); background-image: radial-gradient(circle at 1px 1px, rgba(42, 24, 66, .10) 1.2px, transparent 1.6px); background-size: 30px 30px; }
+.pv-top, .pv-foot { background: var(--bar); color: var(--bar-ink); }
+.pv-where-chapter { font-family: var(--cardfont); font-weight: 400; }
+.pv-where-part { color: #cbbfe0; }
+.pv-tool { color: var(--ink); }
+.pv-top .pv-tool { box-shadow: 0 4px 0 #160b26; }
+
+/* ---------- start screen ---------- */
+.pv-start { background: #1a0f2a; }
+.pv-start-shade { background: linear-gradient(180deg, rgba(26, 15, 42, .1) 0%, rgba(26, 15, 42, .35) 40%, rgba(26, 15, 42, .92) 100%); }
+.pv-start-card { background: var(--bar); color: var(--bar-ink); border-radius: 18px; box-shadow: 8px 8px 0 #c2185b; }
+.pv-start-card .pv-start-title { font-family: var(--cardfont); font-weight: 400; line-height: .95; color: #f6f1e7; }
+.pv-start-card .pv-start-title span { display: block; margin-top: .5em; font: 800 .3em/1.2 var(--read); color: #cbbfe0; }
+.pv-start-card .pv-start-vi { color: #cbbfe0; }
+.pv-start .pv-btn-main { background: var(--main); color: var(--main-ink); border-radius: 10px; font-family: var(--cardfont); font-weight: 400; box-shadow: 0 6px 0 var(--main-edge); }
+.pv-start .pv-btn-plain { border-radius: 10px; }
+.pv-back-link { border-radius: 999px; }
+.pv-mission { border-radius: 14px; border: 4px solid var(--tint); }
+.pv-mission-pic { border-radius: 8px; }
+.pv-keys-box { border-radius: 14px; }
+
+/* ---------- pictures as trading cards ---------- */
+.pv-pic.is-photo { padding: clamp(8px, 1.2vmin, 16px); border-radius: clamp(14px, 2vmin, 24px); background: var(--tint); box-shadow: 0 14px 0 -4px rgba(42, 24, 66, .22); }
+.pv-pic.is-photo img { border-radius: clamp(8px, 1.2vmin, 14px); border: 3px solid rgba(31, 22, 48, .25); }
+.pv-pic-small.is-photo { padding: clamp(5px, .7vmin, 9px); }
+.pv-tile { border-radius: 12px; border: clamp(4px, .6vmin, 8px) solid var(--tint); }
+.pv-tile img { border-radius: 6px; }
+.pv-tile-name { font-family: var(--read); font-weight: 800; border-radius: 8px; }
+.pv-thumbs img, .pv-thumbs .pv-pic { border-radius: 10px; }
+
+/* ---------- words and text ---------- */
+.pv-big { font-family: var(--cardfont); font-weight: 400; letter-spacing: .01em; }
+.pv-kicker { border-radius: 999px; font-weight: 800; }
+.pv-example { border-radius: 14px; border: 3px solid var(--tint); }
+.pv-chip { border-radius: 8px; }
+.pv-bubble { border-radius: 22px 22px 22px 6px; border: 3px solid var(--ink); }
+.pv-act-vi, .pv-vi-big { font-family: var(--hand); font-weight: 500; }
+
+/* ---------- covers: a foil pack number ---------- */
+.pv-cover-num { font-family: var(--cardfont); font-weight: 400; border-radius: 10px; transform: rotate(-5deg); box-shadow: 6px 6px 0 var(--bar); }
+.pv-cover-title { font-family: var(--cardfont); font-weight: 400; }
+
+/* ---------- games in the card world ---------- */
+.pv-box-lid { border-radius: 10px; background: repeating-linear-gradient(45deg, var(--bar) 0 10px, #3e2862 10px 20px); color: #d7f75b; border: 4px solid var(--tint); }
+.pv-box-lid svg { display: none; }
+.pv-box-lid b { font-family: var(--cardfont); font-weight: 400; }
+.pv-wheel { box-shadow: 0 0 0 clamp(6px, 1vmin, 12px) var(--tint), 0 0 0 clamp(10px, 1.6vmin, 18px) var(--bar); }
+.pv-team { border-radius: 16px; }
+.pv-score { font-family: var(--cardfont); font-weight: 400; }
+.pv-letter { border-radius: 8px; }
+.pv-letterbox { border-radius: 8px; }
+.pv-end .pv-big { font-family: var(--cardfont); }
+.pv-scrub-tip { border-radius: 10px; }
+.pv-bar-show { border-radius: 999px; }
+.pv-mini span { background: #d7f75b; }
+
+/* ---------- the unit's own slide: which element? ---------- */
+.pv-element { grid-template-columns: auto minmax(0, 1fr); }
+.pv-el-card { --el: #ffd23f; display: grid; gap: clamp(6px, 1vmin, 12px); padding: clamp(8px, 1.2vmin, 16px); border-radius: clamp(14px, 2vmin, 24px); background: var(--el); color: #1f1630; box-shadow: 0 14px 0 -4px rgba(42, 24, 66, .22); justify-self: end; }
+.pv-el-card .pv-pic { justify-self: stretch; padding: 0; background: none; box-shadow: none; }
+.pv-el-card .pv-pic img { height: min(46vh, 520px); max-width: min(40vw, 700px); border-radius: 10px; }
+.pv-el-name { font: 400 clamp(26px, 4.6vmin, 60px)/1.05 var(--cardfont); padding: 0 .1em; }
+.pv-el-card.t-ice { --el: #8fd3ff; } .pv-el-card.t-snow { --el: #dfe8f5; } .pv-el-card.t-air { --el: #a9b8ff; } .pv-el-card.t-rock { --el: #c98a5a; }
+.pv-el-card.t-cave { --el: #9c84c4; } .pv-el-card.t-water { --el: #2bb3c9; } .pv-el-card.t-ball { --el: #ff9b54; }
+.pv-el-card:not(.is-open) { --el: #ffffff; }
+.pv-el-opts { display: flex; flex-wrap: wrap; gap: clamp(10px, 1.6vmin, 20px); margin: 0; padding: 0; list-style: none; }
+.pv-el-opts li { display: grid; justify-items: center; gap: 4px; min-width: clamp(120px, 15vmin, 200px); padding: clamp(10px, 1.6vmin, 18px); border-radius: 16px; background: var(--card); border: 4px solid var(--edge); transition: opacity .3s ease, transform .3s ease; }
+.pv-el-opts svg { width: clamp(44px, 7vmin, 88px); height: clamp(44px, 7vmin, 88px); fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.pv-el-opts b { font: 800 var(--t-head)/1 var(--read); }
+.pv-el-opts span { font-size: var(--t-small); color: var(--ink-2); }
+.pv-el-opts li.is-right { border-color: var(--good); background: var(--good-pale); transform: translateY(-6px); }
+.pv-el-opts li.is-out { opacity: .35; }
+.pv-element .pv-verdict { font-size: var(--t-head); }
+.pv-el-opts li.is-new { animation: elPop .5s cubic-bezier(.3, 1.5, .5, 1) both; }
+@keyframes elPop { from { transform: scale(.85); } to { transform: translateY(-6px); } }
+@media (max-width: 760px) { .pv-element { grid-template-columns: 1fr; } .pv-el-card { justify-self: center; } .pv-el-card .pv-pic img { height: 30vh; max-width: 80vw; } }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
