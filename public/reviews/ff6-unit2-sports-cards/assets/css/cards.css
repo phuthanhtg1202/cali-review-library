@@ -426,3 +426,6 @@ details.again>.sheet>.sheet-h{display:none}
   .tc-hand{font-size:15px}.tc-hand-vi{font-size:13px}.back{padding:12px 10px}
   .tc-sentence{font-size:15px;padding:6px 12px}.tc-sentence [lang="vi"]{display:none}
 }
+
+/* The option bar (Book 6 link, Present, Read aloud, Tiếng Việt) stays hidden until the pointer is over the top edge. Touch screens have no hover, so they keep it visible. */
+@media (hover:hover) and (pointer:fine){.topbar{opacity:0;transition:opacity .2s ease}.topbar:hover,.topbar:focus-within{opacity:1}}
