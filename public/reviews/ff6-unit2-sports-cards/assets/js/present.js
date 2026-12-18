@@ -4,7 +4,7 @@
    2 Sports cards        close-ups of the sports, sort them by element, the rest in close-up, go/play and dis-/in- built
                          block by block, odd one out, spin the wheel
    3 If the weather…     pictures come out of the blur, the first conditional as a pattern table, yes or no,
-                         put the sentence in order, guess the word
+                         put the sentence in order, guess the word (the teacher picks the letters)
    4 If I had a camera   all the dream cards on one board, the rule before the words, hear each word first, the steps,
                          match, mystery boxes
    5 A free-diver’s life spotlight peek, spell the ocean words, say it from the Vietnamese, quick sentences, what’s missing
@@ -67,7 +67,7 @@
     flow: {
       1: ["cover", "story", "words:act", "grammar:quick", "chat", "flash"],
       2: ["cover", "words-a:zoom", "element", "words-b:zoom", "grammar", "odd", "spin"],
-      3: ["cover", "words:reveal", "grammar:table", "yesno", "order", "guess"],
+      3: ["cover", "words:reveal", "grammar:table", "yesno", "order", "guess:pick"],
       4: ["cover", "board", "grammar-intro", "words:listen", "grammar-steps", "match", "mystery"],
       5: ["cover", "peek", "words:spell", "recall", "grammar:quick", "missing"],
       6: ["cover", "words-a:listen", "find-a", "words-b:act", "element", "grammar:table", "teams"],

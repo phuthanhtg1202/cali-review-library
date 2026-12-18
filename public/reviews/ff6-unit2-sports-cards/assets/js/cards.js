@@ -53,7 +53,6 @@
     return `<img class="landing-pic" src="${H.image}" alt="${esc(H.alt)}" style="object-position:${H.focus || "50% 50%"}">
       <div class="landing-shade" aria-hidden="true"></div>
       <div class="landing-text">
-        <p class="landing-course">${esc(U.meta.course)} · Sports adventures!</p>
         <h1 class="landing-title">${U.meta.titleWords.map((t, i) => `<span class="lt lt-${i}">${esc(t)}</span>`).join("")}</h1>
         <p class="landing-line">${esc(nice(H.line))}${vi(H.lineVi, "span")}</p>
         <button class="landing-go" type="button" data-go="lesson-1">${esc(H.start)} <span lang="vi">Mở gói thẻ 1</span></button>
@@ -99,9 +98,8 @@
     const G = L.grammar, talk = G.kind === "talk";
     return sheet("rules", "grammar", G.title || (talk ? "Useful language" : "Grammar"), G.titleVi || (talk ? "Mẫu câu" : "Ngữ pháp"),
       `<ol class="rule-row">${G.steps.map((s, i) => {
-        const [label] = String(s.step || "").split(" · ");
         return `<li class="rule"><div class="rule-pic"><img src="${(s.images || [s.image])[0]}" alt="" loading="lazy"></div>
-          <div class="rule-body"><p class="rule-step">${esc(label || `Step ${i + 1}`)}</p>
+          <div class="rule-body">
           <h4>${esc(nice(s.title))}${vi(s.titleVi)}</h4>${formula(s.formula)}
           <p class="rule-why">${esc(nice(s.en))}${vi(s.vi)}</p>
           <div class="rule-ex">${(s.examples || []).map(([en, v]) => listen(en, v)).join("")}</div>
@@ -131,8 +129,7 @@
   }
   function reading(R) {
     return sheet("legend", "", R.title, R.titleVi,
-      `<div class="legend-card"><div class="legend-stats"><p class="legend-kind">Legend card <span lang="vi">Thẻ huyền thoại</span></p>
-         <dl>${R.stats.map(([k, v, kv, vv]) => `<div><dt>${esc(k)}${vi(kv)}</dt><dd>${esc(v)}${vi(vv)}</dd></div>`).join("")}</dl>
+      `<div class="legend-card"><div class="legend-stats">         <dl>${R.stats.map(([k, v, kv, vv]) => `<div><dt>${esc(k)}${vi(kv)}</dt><dd>${esc(v)}${vi(vv)}</dd></div>`).join("")}</dl>
          <button type="button" class="say-all" data-say="${esc(K.plain(R.paras.map((p) => p.en).join(" ")))}">Read it all to me <span lang="vi">Đọc cả bài</span></button></div>
        <ol class="legend-paras">${R.paras.map((p) => `<li><img src="${p.image}" alt="" loading="lazy">${listen(p.en, p.vi, "say say-para")}</li>`).join("")}</ol></div>
        <p class="source">${esc(R.source)}</p>`);
@@ -193,8 +190,7 @@
     const n = LESSONS.indexOf(L), next = VIEWS[n + 1];
     return `<section class="lesson" data-pea="lesson" aria-labelledby="h-${esc(L.id)}">
       <header class="pack-head"><span class="ph-no">${esc(L.id)}</span><div>
-        <p class="ph-page">Pack ${esc(L.id)} of ${LESSONS.length} · Student Book page ${esc(L.page || "")}</p>
-        <h2 id="h-${esc(L.id)}">${esc(nice(L.title))}${vi(L.titleVi)}</h2><p class="ph-sub">${esc(nice(L.sub))}${vi(L.subVi)}</p></div></header>
+        <h2 id="h-${esc(L.id)}">${esc(nice(L.title))}${vi(L.titleVi)}</h2><p class="ph-sub">${esc(nice(L.sub))}${vi(L.subVi)}</p>${L.page ? `<p class="ph-meta">Student Book page ${esc(L.page)} <span lang="vi">Sách học sinh trang ${esc(L.page)}</span></p>` : ""}</div></header>
       ${L.story ? storyBlock(L.story) : ""}${L.reading ? reading(L.reading) : ""}
       ${vocab(L)}${L.profile ? profile(L.profile) : ""}${L.map ? conceptMap(L.map) : ""}${L.song ? song(L.song) : ""}
       ${grammar(L)}${L.builder ? combo(L) : ""}${L.oops ? misprint(L.oops) : ""}${practice(L)}
@@ -219,10 +215,9 @@
   function renderReview() {
     const F = U.final;
     return `<section class="review" data-pea="review" aria-labelledby="h-review">
-      <header class="pack-head is-binder"><span class="ph-no">★</span><div><p class="ph-page">Big review · all eight packs</p>
-        <h2 id="h-review">Kate’s binder${vi("Bìa sưu tập của Kate")}</h2><p class="ph-sub">${esc(F.intro)}${vi(F.introVi)}</p></div></header>
+      <header class="pack-head is-binder"><span class="ph-no">★</span><div>        <h2 id="h-review">Kate’s binder${vi("Bìa sưu tập của Kate")}</h2><p class="ph-sub">${esc(F.intro)}${vi(F.introVi)}</p></div></header>
       ${sheet("binder-sheet", "", "Fill the sleeves", "Cài thẻ vào bìa", binder())}
-      ${sheet("recap", "", "Rule cards from every pack", "Thẻ luật của từng gói", `<ol class="recap-row">${F.summary.map((s, i) => `<li class="recap-card pack-${i % 4}"><p class="recap-no">Pack ${i + 1}</p><h4>${esc(nice(s.lesson))}${vi(s.lessonVi)}</h4>
+      ${sheet("recap", "", "Rule cards from every pack", "Thẻ luật của từng gói", `<ol class="recap-row">${F.summary.map((s, i) => `<li class="recap-card pack-${i % 4}"><h4><span class="recap-no">${i + 1}</span>${esc(nice(s.lesson))}${vi(s.lessonVi)}</h4>
         ${listen(s.cue, s.cueVi, "say say-cue")}${listen(s.reply, s.replyVi, "say say-reply")}<p class="recap-key">${esc(nice(s.key))}${vi(s.keyVi)}</p></li>`).join("")}</ol>`)}
       <details class="sheet again"><summary>Read the story again <span lang="vi">Đọc lại truyện</span></summary>${storyBlock(LESSONS[0].story)}</details>
     </section>`;
@@ -252,7 +247,9 @@
     $("#page").innerHTML = render(current);
     $("#nav").innerHTML = renderNav();
     if (current === "games") K.games.mount($("#gamesHost"), { colors: { deep: C.deep, ink: C.ink, paper: "#ffffff", card: "#ffffff", accent: C.accent1, accentEdge: "#a9c92a", cool: C.accent2, good: C.accent2, bad: C.accent4, display: "Bungee", read: "Nunito" } });
-    const cur = $("#nav [aria-current]"); if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: "nearest", inline: "center" });
+    /* bring the open pack into view along the rail only: never scroll the page itself */
+    const cur = $("#nav [aria-current]"), rail = $("#nav .rail"); const li = cur && cur.parentNode;
+    if (li && rail && typeof li.offsetLeft === "number") rail.scrollLeft = li.offsetLeft - ((rail.clientWidth || 0) - (cur.offsetWidth || 0)) / 2;
     if (scroll) { $("#nav").scrollIntoView({ behavior: K.still() ? "auto" : "smooth" }); $("#page").focus({ preventScroll: true }); }
     try { if (typeof history !== "undefined" && history.replaceState) history.replaceState(null, "", `#${current}`); } catch (e) { /* file: pages */ }
   }
@@ -271,7 +268,7 @@
         ${sl.bad ? `<p class="d-bad"><s>${esc(nice(sl.bad))}</s></p>` : ""}
         ${sl.line ? line(sl.line, sl.slot === "line" ? sl : {}) : ""}${sl.line2 ? line(sl.line2, sl.slot === "line2" ? sl : {}) : ""}
         ${sl.hot ? `<p class="d-piece"><b>${esc(nice(sl.piece))}</b> = <span lang="vi">${esc(sl.means || "")}</span></p>` : ""}
-        ${sl.ask ? `<div class="d-ask"><p class="d-turn">Your turn <span lang="vi">Đến lượt em</span></p>${line(sl.ask.q)}${v.shown ? `${line(sl.ask.a)}${vi(sl.aVi, "p")}` : `<button type="button" class="d-reveal" data-deck="reveal">Show the answer <span lang="vi">Xem đáp án</span></button>`}</div>` : ""}
+        ${sl.ask ? `<div class="d-ask">${line(sl.ask.q)}${v.shown ? `${line(sl.ask.a)}${vi(sl.aVi, "p")}` : `<button type="button" class="d-reveal" data-deck="reveal">Show the answer <span lang="vi">Xem đáp án</span></button>`}</div>` : ""}
         ${!sl.hot && !sl.ask ? vi(sl.vi, "p") : sl.ask && !v.shown ? vi(sl.vi, "p") : ""}</div>
       </article>
       <nav class="deal-nav"><button type="button" data-deck="back"${v.first ? " disabled" : ""}>Back <span lang="vi">Lùi</span></button>
@@ -283,6 +280,7 @@
   const deck = K.slides.deck({ el: $("#slides"), draw: drawSlide, label: "Rule cards" });
 
   /* ---------- answering ---------- */
+  function autoSay(text) { if (store.get("auto", false)) K.say(text); }
   function given(box, el) {
     if (el && el.dataset.answer != null) return el.dataset.answer;
     const built = box.querySelector(".built");
@@ -299,7 +297,7 @@
     if (!ok && tries < 2) { fb.innerHTML = `Not yet. ${esc(nice(q.hint || "Look again."))}${vi("Thử lại nhé!")}`; return; }
     box.dataset.done = ok ? "right" : "shown";
     box.querySelectorAll("button, input").forEach((b) => { if (b.dataset.answer != null && K.judge(q, b.dataset.answer)) b.dataset.state = "right"; b.disabled = true; });
-    K.say(K.spoken(q));
+    autoSay(K.spoken(q));
     const flow = box.closest("[data-flow]"), kind = flow && flow.dataset.flow;
     let msg = ok ? `Yes! ${esc(nice(q.answer))}${vi("Đúng rồi!")}` : `The answer is: <b>${esc(nice(q.answer))}</b>${vi("Đáp án đúng ở trên.")}`;
     if (ok) store.tick("done", q.id);
@@ -340,13 +338,18 @@
     if (d.binderNext != null || d.binderReset != null) { if (d.binderReset != null) { store.set("binder", []); store.set("binderAt", 0); } $("#binder").outerHTML = binder(); return; }
     if (d.songPick != null) {
       const li = t.closest("[data-song]"), i = +li.dataset.song, S = K.lesson("8").song, l = S.lines[i];
-      if (t.dataset.songPick === l.answer) { const done = store.get("song", {}); done[i] = true; store.set("song", done); K.say(K.plain(l.line.replace("___", l.answer))); t.closest(".song").outerHTML = song(S); }
+      if (t.dataset.songPick === l.answer) { const done = store.get("song", {}); done[i] = true; store.set("song", done); autoSay(K.plain(l.line.replace("___", l.answer))); t.closest(".song").outerHTML = song(S); }
       else { t.dataset.state = "wrong"; t.disabled = true; }
     }
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.matches && e.target.matches("[data-type]")) answer(e.target.closest(".q")); });
   document.addEventListener("change", (e) => { if (e.target.id === "bankFilter") { store.set("bankFilter", e.target.value); $("#page").innerHTML = renderBank(); } });
 
+  /* reading aloud on its own (after an answer) starts off; every listen button still speaks when tapped */
+  const autoBtn = $("#autoToggle");
+  const setAuto = (on) => { autoBtn.setAttribute("aria-pressed", String(on)); store.set("auto", on); if (!on) K.quiet(); };
+  autoBtn.addEventListener("click", () => setAuto(autoBtn.getAttribute("aria-pressed") !== "true"));
+  setAuto(store.get("auto", false));
   const viBtn = $("#viToggle");
   const setVi = (on) => { document.body.classList.toggle("no-vi", !on); viBtn.setAttribute("aria-pressed", String(on)); store.set("vi", on); };
   viBtn.addEventListener("click", () => setVi(viBtn.getAttribute("aria-pressed") !== "true"));

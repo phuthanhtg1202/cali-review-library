@@ -35,14 +35,17 @@
                 Grammar (grammar, grammar-steps take any): grammar (built block by block), grammar:table (each step as
                 a pattern with its examples row by row), grammar:quick (the whole sentences only).
                 Exercises: yesno, odd (odd one out), match (pictures to words), order (put the words in order),
-                chat (ask and answer). Games: flash, mystery (open the boxes), guess (letters one by one),
+                chat (ask and answer). Games: flash, mystery (open the boxes), guess (letters one by one;
+                guess:pick lets the teacher choose which letters to show, from a letter row or by tapping a box),
                 spin (the wheel picks), teams (two teams and a score). In the big review these use every word.
                 A name in `kinds` runs the unit's own slide.
      layouts    { default: { word: "flip" }, "2": { word: "stack", gram: "flip" } }: data-layout on a slide,
                 by its kind (cover word board peek scenes check quiz story gram gintro recap). The kit draws
                 flip (picture on the right) and stack (picture above the words); a unit's CSS can add its own.
      kinds      { name: (P, chapter, variant) => { P.add(...) } } the unit's own slides; P holds the kit's helpers.
-     scene      [en, vi] the label on scene slides                                     (default Look and ask) */
+     scene      [en, vi] the label on scene slides                                     (default Look and ask)
+     eyebrows   true draws the small label above each slide's text; by default it goes in the top bar  (default false)
+   Read aloud starts off; the teacher turns it on with the button or A, and the choice is kept. */
 (() => {
   const K = window.PeaKit;
   if (!K) return;
@@ -52,12 +55,12 @@
   function start(opts = {}) {
     const o = Object.assign({
       chapter: "Lesson", chapterVi: "Bài", big: "Big review", bigVi: "Ôn tập cả bài",
-      tints: ["t1", "t2", "t3", "t4", "t5", "t6"], bigTint: "big", asks: {},
+      tints: ["t1", "t2", "t3", "t4", "t5", "t6"], bigTint: "big", asks: {}, eyebrows: false,
       end: "Great work, everyone!", endVi: "Các em làm tốt lắm!", home: META.title || "the review", rate: 0.78,
     }, opts);
     if (o.calm) document.documentElement.setAttribute("data-calm", ""); /* calm motion: fades only, nothing springs, pulses or flashes */
     const STORE = `pea-present:${META.id || location.pathname}`;
-    const prefs = Object.assign({ vi: true, auto: true, bar: true, at: 0 }, readStore());
+    const prefs = Object.assign({ vi: true, auto: false, bar: true, at: 0 }, readStore()); /* read aloud starts off: the teacher turns it on (A) */
     function readStore() { try { return JSON.parse(localStorage.getItem(STORE) || "{}") || {}; } catch { return {}; } }
     function save() { try { localStorage.setItem(STORE, JSON.stringify(prefs)); } catch { /* private mode */ } }
 
@@ -85,7 +88,9 @@
     const pic = (src, fit, extra = "") => (src ? `<figure class="pv-pic${isFit(src, fit) ? " is-fit" : " is-photo"}${extra}"><img src="${esc(src)}" alt=""></figure>` : "");
     const pics = (list) => `<div class="pv-pics">${list.map((src) => `<figure class="pv-pic pv-pic-small${isFit(src) ? " is-fit" : " is-photo"}"><img src="${esc(src)}" alt=""></figure>`).join("")}</div>`;
     const vi = (text, cls = "pv-vi") => (text ? `<p class="${cls}" lang="vi">${esc(text)}</p>` : "");
-    const kicker = (en, viText) => `<p class="pv-kicker">${esc(en)} <span lang="vi">${esc(viText)}</span></p>`;
+    /* a slide's small label: with eyebrows off (the default) it is not drawn above the slide's text but goes in the top bar */
+    let KICK = null;
+    const kicker = (en, viText) => { if (!o.eyebrows) { KICK = [en, viText]; return ""; } return `<p class="pv-kicker">${esc(en)} <span lang="vi">${esc(viText)}</span></p>`; };
     /* a piece that arrives on step k: hidden before it, marked new on the step it arrives */
     const at = (ctx, k, html) => (ctx.f < k ? "" : ctx.f === k && ctx.fresh ? html.replace(/^<(\w+)( class=")?/, (m, tag, c) => (c ? `<${tag} class="is-new ` : `<${tag} class="is-new"`)) : html);
     const sizeOf = (text) => { const n = String(text).length; return n > 22 ? " is-long" : n > 12 ? " is-mid" : ""; };
@@ -161,7 +166,7 @@
       const thumbs = ch.big ? CHAPTERS.filter((c) => !c.big).map((c) => c.stop) : [...new Set(ch.words.map((w) => w.image))].slice(0, 6);
       add(ch, "cover", "Start", 1, () => `<article class="pv-slide pv-cover">
           <div class="pv-cover-head"><span class="pv-cover-num">${ch.big ? ICON.star : esc(ch.id)}</span>
-            <div><p class="pv-cover-kicker">${ch.big ? esc(META.title || "") : esc(`${o.chapter} ${ch.id}`)}</p>
+            <div>${o.eyebrows ? `<p class="pv-cover-kicker">${ch.big ? esc(META.title || "") : esc(`${o.chapter} ${ch.id}`)}</p>` : ""}
             <h2 class="pv-cover-title">${esc(nice(ch.title))}</h2>${vi(ch.titleVi, "pv-cover-vi")}</div></div>
           <ul class="pv-thumbs" aria-hidden="true">${thumbs.map((src, i) => `<li style="--i:${i}"><img src="${esc(src)}" alt=""></li>`).join("")}</ul>
           ${ch.big ? "" : `<p class="pv-cover-count">${ch.words.length} ${ch.talk ? "new phrases" : "new words"} <span lang="vi">${ch.words.length} ${ch.talk ? "câu mới" : "từ mới"}</span></p>`}
@@ -562,10 +567,11 @@
     }
 
     /* guess the word: the letters come one by one, then the picture */
-    function guessSlide(ch) {
+    function guessSlide(ch, variant) {
       const order = shuffle(uniq(wordsOf(ch)).filter((w) => /^[A-Za-z’' ]{3,}$/.test(nice(w.word)))).slice(0, 3);
       if (!order.length) return;
       const plan = order.map((w) => { const t = String(nice(w.word)); const idx = shuffle([...t].map((c, j) => (/[A-Za-z]/.test(c) && j > 0 ? j : -1)).filter((j) => j >= 0)); return { w, t, idx }; });
+      if (variant === "pick") { guessPick(ch, plan); return; }
       add(ch, "check", "Guess the word", plan.length * 4, (ctx) => {
         const k = Math.floor(ctx.f / 4), s = ctx.f % 4, r = plan[k];
         const show = new Set(s === 0 ? [] : s === 1 ? [0] : s === 2 ? [0, ...r.idx.slice(0, Math.ceil(r.idx.length / 2))] : [...r.t].map((_, j) => j));
@@ -577,6 +583,40 @@
         </article>`;
       }, (f) => (f % 4 === 3 ? plan[Math.floor(f / 4)].w.word : ""));
     }
+
+    /* guess:pick, the teacher's own way: the class calls out letters, the teacher taps them on the keyboard row
+       (or taps a box) and only those letters appear; Next shows the whole word and its picture */
+    const GUESS = {};
+    function guessPick(ch, plan) {
+      const keyOf = (c) => c.toLowerCase();
+      const ABC = "abcdefghijklmnopqrstuvwxyz";
+      add(ch, "check", "Guess the word", plan.length * 2, (ctx) => {
+        const k = Math.floor(ctx.f / 2), open = ctx.f % 2 === 1, r = plan[k], id = `${ch.id}-${k}`;
+        const st = GUESS[id] || (GUESS[id] = { boxes: new Set(), keys: new Set() });
+        const letters = new Set([...r.t].filter((c) => /[A-Za-z]/.test(c)).map(keyOf));
+        const shown = (j) => open || st.boxes.has(j) || st.keys.has(keyOf(r.t[j]));
+        return `<article class="pv-slide pv-guess is-pick" data-guess="${esc(id)}">
+          ${open ? pic(r.w.image, r.w.fit) : `<figure class="pv-pic pv-guess-q" aria-hidden="true"><span>?</span></figure>`}
+          <div class="pv-text">${kicker(`Guess the word ${k + 1} / ${plan.length}`, "Đoán từ")}
+            <p class="pv-letters">${[...r.t].map((c, j) => (c === " " ? `<span class="pv-space"></span>`
+              : open ? `<span class="pv-letterbox is-shown">${esc(c)}</span>`
+              : `<button type="button" class="pv-letterbox${shown(j) ? " is-shown" : ""}" data-guess-box="${j}" data-c="${esc(c)}" aria-label="Show letter ${j + 1}">${shown(j) ? esc(c) : ""}</button>`)).join("")}</p>
+            ${open ? vi(r.w.vi, "pv-vi pv-vi-big") : `<p class="pv-ask">${r.t.replace(/ /g, "").length} letters. Which letter?</p>${vi("Các em đoán chữ cái nào?")}
+            <div class="pv-abc" role="group" aria-label="Show a letter">${[...ABC].map((c) => `<button type="button" data-guess-key="${c}" class="${st.keys.has(c) ? (letters.has(c) ? "is-hit" : "is-miss") : ""}"${st.keys.has(c) ? " disabled" : ""}>${c}</button>`).join("")}</div>`}</div>
+        </article>`;
+      }, (f) => (f % 2 ? plan[Math.floor(f / 2)].w.word : ""));
+    }
+    document.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-guess-box], [data-guess-key]"), art = b && b.closest("[data-guess]");
+      if (!art) return;
+      const st = GUESS[art.dataset.guess];
+      if (!st) return;
+      const fill = (box) => { box.classList.add("is-shown"); box.textContent = box.dataset.c; };
+      if (b.dataset.guessBox != null) { st.boxes.add(Number(b.dataset.guessBox)); fill(b); return; }
+      const c = b.dataset.guessKey, hits = [...art.querySelectorAll("[data-guess-box]")].filter((x) => x.dataset.c.toLowerCase() === c);
+      st.keys.add(c); b.disabled = true; b.classList.add(hits.length ? "is-hit" : "is-miss");
+      hits.forEach(fill);
+    });
 
     /* spin the wheel: it stops on a picture, the class says it */
     function spinSlide(ch) {
@@ -713,7 +753,7 @@
         case "chat": chatSlide(ch); break;
         case "flash": flashSlide(ch); break;
         case "mystery": mysterySlide(ch); break;
-        case "guess": guessSlide(ch); break;
+        case "guess": guessSlide(ch, variant); break;
         case "spin": spinSlide(ch); break;
         case "teams": teamsSlide(ch); break;
         case "checks": if (ch.big) bigChecks().forEach((q) => quizSlide(ch, q)); else lessonChecks(ch).flat().forEach((q) => quizSlide(ch, q)); break;
@@ -744,8 +784,9 @@
     function where(sl) {
       const ch = CHAPTERS[sl.ch];
       const head = ch.big ? o.big : `${chapterName(ch)}: ${nice(ch.title)}`;
-      const [en, viText] = PART[sl.part] || ["", ""];
+      let [en, viText] = PART[sl.part] || ["", ""];
       let extra = "";
+      if (KICK) return `<span class="pv-where-chapter" data-tint="${esc(ch.tint)}">${esc(head)}</span><span class="pv-where-part">${esc(KICK[0])} <span lang="vi">${esc(KICK[1])}</span></span>`;
       const wi = sl.part === "words" ? ch.words.findIndex((w) => w.word === sl.label) : -1;
       if (wi >= 0) extra = ` ${wi + 1} of ${ch.words.length}`;
       if (sl.part === "grammar" && /^Step \d/.test(sl.label)) extra = `, ${sl.label.split(":")[0].toLowerCase()} of ${((ch.L.grammar && ch.L.grammar.steps) || []).length}`;
@@ -771,6 +812,7 @@
       show.dataset.part = sl.part;
       stage.dataset.dir = String(dir);
       const fresh = dir > 0 && pos.f > 0;
+      KICK = null;
       stage.innerHTML = sl.render({ f: pos.f, fresh });
       if (dir !== 0 && pos.f === 0 && !scrub.on) { const a = stage.querySelector(".pv-slide"); if (a) a.classList.add(dir > 0 ? "enter-fwd" : "enter-back"); }
       fitSoon();

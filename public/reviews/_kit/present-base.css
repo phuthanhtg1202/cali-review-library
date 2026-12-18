@@ -367,6 +367,13 @@ body.no-vi .pv-recall li{grid-template-columns:1fr}
 .pv-letters{display:flex;flex-wrap:wrap;gap:.14em;font:800 var(--t-line)/1 var(--display)}
 .pv-letterbox{display:grid;place-items:center;width:1em;height:1.2em;border-bottom:.1em solid var(--ink);text-transform:none}
 .pv-letterbox.is-shown{background:var(--tint-pale);animation:popIn .4s ease both}
+/* guess:pick: the boxes are buttons and a row of letters lets the teacher choose which ones to show */
+button.pv-letterbox{padding:0;border-width:0 0 .1em;border-style:solid;border-color:var(--ink);background:none;color:inherit;font:inherit;cursor:pointer}
+button.pv-letterbox:not(.is-shown):hover{background:var(--tint-pale)}
+.pv-abc{display:flex;flex-wrap:wrap;gap:clamp(4px,.7vmin,8px);max-width:min(900px,100%)}
+.pv-abc button{min-width:clamp(40px,5.2vmin,60px);min-height:clamp(44px,5.6vmin,64px);padding:0 .2em;border:2px solid var(--edge);border-radius:10px;background:var(--card);color:var(--ink);font:800 var(--t-read)/1 var(--read);cursor:pointer}
+.pv-abc button.is-hit{background:var(--good);border-color:var(--good-edge);color:#fff}
+.pv-abc button.is-miss{opacity:.35;text-decoration:line-through}
 .pv-space{width:.6em}
 
 .pv-spin{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
