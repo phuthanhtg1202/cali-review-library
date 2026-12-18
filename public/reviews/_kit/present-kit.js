@@ -817,6 +817,7 @@
       if (dir !== 0 && pos.f === 0 && !scrub.on) { const a = stage.querySelector(".pv-slide"); if (a) a.classList.add(dir > 0 ? "enter-fwd" : "enter-back"); }
       fitSoon();
       $("pvWhere").innerHTML = where(sl);
+      syncPassage();
       $("pvTrail").innerHTML = trail();
       const left = sl.steps - pos.f - 1;
       $("pvCount").innerHTML = `${pos.i + 1}<span> / ${SLIDES.length}</span>${sl.steps > 1 ? `<span class="pv-steps" aria-label="${left} more steps on this slide">${Array.from({ length: sl.steps }, (_, k) => `<i class="${k <= pos.f ? "on" : ""}"></i>`).join("")}</span>` : ""}`;
@@ -883,6 +884,36 @@
     $("pvNext").addEventListener("click", next);
     $("pvPrev").addEventListener("click", back);
     map.addEventListener("click", (e) => { if (e.target === map || e.target.closest("[data-map-close]")) setMap(false); });
+
+    /* ---------- the reading passage ----------
+       In a lesson that has a reading text, a Show passage button stays on screen (it is not in the option bar that
+       hides) and opens the whole text over the slide, in big type. P or Escape closes it. */
+    const passBtn = document.createElement("button");
+    passBtn.type = "button"; passBtn.id = "pvPassageBtn"; passBtn.className = "pv-tool pv-readbtn"; passBtn.hidden = true;
+    passBtn.setAttribute("aria-expanded", "false"); passBtn.title = "Show the reading passage (P)";
+    passBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h5M9 13h5"/></svg><span>Show passage <span lang="vi">Hiện bài đọc</span></span>';
+    const passView = document.createElement("div");
+    passView.id = "pvPassage"; passView.className = "pv-readview"; passView.hidden = true;
+    passView.setAttribute("role", "dialog"); passView.setAttribute("aria-modal", "true"); passView.setAttribute("aria-label", "Reading passage");
+    show.appendChild(passBtn); show.appendChild(passView);
+    function setPassage(open) {
+      if (open) {
+        const ch = CHAPTERS[SLIDES[pos.i].ch], P = ch && ch.L && K.passageRows ? K.passageRows(ch.L.id) : null;
+        if (!P) return;
+        passView.innerHTML = `<div class="pv-readview-in"><div class="pv-readview-head"><h2>${esc(nice(P.title))}${P.titleVi ? ` <span lang="vi">${esc(nice(P.titleVi))}</span>` : ""}</h2>
+          <button class="pv-tool pv-icon" type="button" data-passage-close aria-label="Close the passage (P)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>
+          <div class="pv-readview-body">${P.rows.map((r) => `<p>${r.name ? `<b>${esc(nice(r.name))}. </b>` : ""}${esc(nice(r.en))}${r.vi ? ` <span lang="vi">${esc(nice(r.vi))}</span>` : ""}</p>`).join("")}</div></div>`;
+        passView.hidden = false; passBtn.setAttribute("aria-expanded", "true");
+        const x = passView.querySelector("[data-passage-close]"); if (x) x.focus({ preventScroll: true });
+      } else if (!passView.hidden) { passView.hidden = true; passBtn.setAttribute("aria-expanded", "false"); passBtn.focus({ preventScroll: true }); }
+    }
+    function syncPassage() {
+      const ch = CHAPTERS[SLIDES[pos.i].ch], has = !!(ch && ch.L && K.passageRows && K.passageRows(ch.L.id));
+      passBtn.hidden = !has;
+      if (!has && !passView.hidden) setPassage(false);
+    }
+    passBtn.addEventListener("click", () => setPassage(passView.hidden));
+    passView.addEventListener("click", (e) => { if (e.target === passView || e.target.closest("[data-passage-close]")) setPassage(false); });
     document.addEventListener("click", (e) => {
       const sc = e.target.closest("[data-score]");
       if (sc) { const j = Number(sc.dataset.score); SCORE[j] += 1; document.querySelectorAll(`[data-points="${j}"]`).forEach((el) => { el.textContent = String(SCORE[j]); el.classList.remove("is-new"); void el.offsetWidth; el.classList.add("is-new"); }); return; }
@@ -908,6 +939,8 @@
       if (show.hidden || e.altKey || e.ctrlKey || e.metaKey) return;
       const k = e.key;
       if (!map.hidden) { if (k === "Escape" || k === "m" || k === "M") { e.preventDefault(); setMap(false); } return; }
+      if (!passView.hidden) { if (k === "Escape" || k === "p" || k === "P") { e.preventDefault(); setPassage(false); } return; }
+      if ((k === "p" || k === "P") && !passBtn.hidden) { e.preventDefault(); setPassage(true); return; }
       /* Space and Enter on a focused button press that button, as usual */
       const onButton = !!(e.target.closest && e.target.closest("button, a"));
       if ((k === " " || k === "Enter") && onButton) return;

@@ -271,16 +271,20 @@
      passage(lessonId) gives the button and the hidden text (empty for lessons without a reading); one click
      handler below opens and closes it. Works with any lesson.reading shape: a list of [en, vi] pairs,
      or { intro: [en, vi], parts | festivals | paras: [{ name, en, vi }] }. */
-  function passage(lessonId, btnClass = "") {
-    const L = lesson(lessonId), R = L && L.reading; if (!R) return "";
+  function passageRows(lessonId) {
+    const L = lesson(lessonId), R = L && L.reading; if (!R) return null;
     const rows = [];
     if (Array.isArray(R)) R.forEach((r) => rows.push({ en: r[0], vi: r[1] }));
     else {
       if (R.intro) rows.push({ en: R.intro[0], vi: R.intro[1] });
       (R.parts || R.festivals || R.paras || []).forEach((p) => rows.push({ name: p.name, en: p.en, vi: p.vi }));
     }
-    if (!rows.length) return "";
-    const title = (!Array.isArray(R) && R.title) || L.title || "";
+    if (!rows.length) return null;
+    return { title: (!Array.isArray(R) && R.title) || L.title || "", titleVi: (!Array.isArray(R) && R.titleVi) || L.titleVi || "", rows };
+  }
+  function passage(lessonId, btnClass = "") {
+    const P = passageRows(lessonId); if (!P) return "";
+    const { rows, title } = P;
     return `<div class="passage"><button type="button" class="pass-btn ${btnClass}" data-passage aria-expanded="false"><span class="pass-show">Show passage <span lang="vi">Hiện bài đọc</span></span><span class="pass-hide">Hide passage <span lang="vi">Ẩn bài đọc</span></span></button>
       <div class="passage-box" hidden>${title ? `<h4>${esc(nice(title))}</h4>` : ""}${rows.map((r) => `<p>${r.name ? `<b>${esc(nice(r.name))}. </b>` : ""}${esc(nice(r.en))}${r.vi ? ` <span lang="vi">${esc(nice(r.vi))}</span>` : ""}</p>`).join("")}</div></div>`;
   }
@@ -305,6 +309,6 @@
     prepare, judge, spoken,
     ROLES, parse, sentence, blocks, row,
     say, quiet, wireSpeech, speech: !!synth,
-    store, still, games, slides, passage,
+    store, still, games, slides, passage, passageRows,
   };
 })();

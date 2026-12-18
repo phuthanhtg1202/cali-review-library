@@ -442,6 +442,3 @@ details.again summary [lang="vi"]{font:500 16px/1.3 var(--read);margin-left:6px}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .btn:active,.chip-btn:active,.pot:active,.tile-in:active,.landing-go:active,.flag:active{transform:none}
 }
-
-/* The option bar (Book 6 link, Present, Read aloud, Tiếng Việt) stays hidden until the pointer is over the top edge. Touch screens have no hover, so they keep it visible. */
-@media (hover:hover) and (pointer:fine){.topbar{opacity:0;transition:opacity .2s ease}.topbar:hover,.topbar:focus-within{opacity:1}}
