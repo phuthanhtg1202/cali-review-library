@@ -267,6 +267,37 @@
     },
   };
 
+  /* Show passage: every question of a reading lesson can bring the whole reading text back on screen.
+     passage(lessonId) gives the button and the hidden text (empty for lessons without a reading); one click
+     handler below opens and closes it. Works with any lesson.reading shape: a list of [en, vi] pairs,
+     or { intro: [en, vi], parts | festivals | paras: [{ name, en, vi }] }. */
+  function passage(lessonId, btnClass = "") {
+    const L = lesson(lessonId), R = L && L.reading; if (!R) return "";
+    const rows = [];
+    if (Array.isArray(R)) R.forEach((r) => rows.push({ en: r[0], vi: r[1] }));
+    else {
+      if (R.intro) rows.push({ en: R.intro[0], vi: R.intro[1] });
+      (R.parts || R.festivals || R.paras || []).forEach((p) => rows.push({ name: p.name, en: p.en, vi: p.vi }));
+    }
+    if (!rows.length) return "";
+    const title = (!Array.isArray(R) && R.title) || L.title || "";
+    return `<div class="passage"><button type="button" class="pass-btn ${btnClass}" data-passage aria-expanded="false"><span class="pass-show">Show passage <span lang="vi">Hiện bài đọc</span></span><span class="pass-hide">Hide passage <span lang="vi">Ẩn bài đọc</span></span></button>
+      <div class="passage-box" hidden>${title ? `<h4>${esc(nice(title))}</h4>` : ""}${rows.map((r) => `<p>${r.name ? `<b>${esc(nice(r.name))}. </b>` : ""}${esc(nice(r.en))}${r.vi ? ` <span lang="vi">${esc(nice(r.vi))}</span>` : ""}</p>`).join("")}</div></div>`;
+  }
+  if (typeof document !== "undefined") {
+    const st = document.createElement("style");
+    st.textContent = ":where(.pass-btn){min-height:44px;padding:8px 14px;font:inherit;font-weight:700;color:inherit;background:#fff;border:2px solid currentColor;border-radius:8px;cursor:pointer}" +
+      ".pass-btn .pass-hide,.pass-btn[aria-expanded=true] .pass-show{display:none}.pass-btn[aria-expanded=true] .pass-hide{display:inline}" +
+      ".passage{margin:0 0 12px}.passage-box{margin-top:8px;padding:12px 14px;max-height:46vh;overflow:auto;background:#fff;color:#111;border:2px dashed currentColor;border-radius:8px;font-size:17px;line-height:1.5}" +
+      ".passage-box[hidden]{display:none}.passage-box h4{margin:0 0 6px}.passage-box p{margin:0 0 8px}.passage-box [lang=vi]{display:block;opacity:.8;font-size:.92em}.no-vi .passage-box [lang=vi]{display:none}";
+    document.head.appendChild(st);
+    document.addEventListener("click", (e) => {
+      const b = e.target.closest && e.target.closest("[data-passage]"); if (!b) return;
+      const open = b.getAttribute("aria-expanded") !== "true", box = b.parentNode.querySelector(".passage-box");
+      b.setAttribute("aria-expanded", String(open)); if (box) box.hidden = !open;
+    });
+  }
+
   window.PeaKit = {
     data: DATA, meta: META, lessons: LESSONS, lesson, words, questions,
     esc, nice, plain, norm, fill,
@@ -274,6 +305,6 @@
     prepare, judge, spoken,
     ROLES, parse, sentence, blocks, row,
     say, quiet, wireSpeech, speech: !!synth,
-    store, still, games, slides,
+    store, still, games, slides, passage,
   };
 })();
