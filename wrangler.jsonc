@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Must match the name of the Worker/project in the Cloudflare dashboard.
+  "name": "cali-review-library",
+  "compatibility_date": "2026-12-18",
+  // Static site only: everything in ./public is published at the site root.
+  "assets": {
+    "directory": "./public"
+  }
+}
