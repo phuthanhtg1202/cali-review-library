@@ -302,6 +302,31 @@
     });
   }
 
+  /* Keep punctuation with the word before it. Sentences are drawn as a row of chips that wraps, and the
+     "?" or "." is a chip of its own, so it could drop to the next line alone. Each mark (.mk, .pv-mark) is moved
+     into one no-wrap box with the chip before it, wherever a lesson, a slide or a game draws a sentence. */
+  if (typeof document !== "undefined" && typeof MutationObserver !== "undefined") {
+    const MARKS = ".mk:not([data-glued]),.pv-mark:not([data-glued])";
+    const glueMarks = () => {
+      document.querySelectorAll(MARKS).forEach((m) => {
+        m.setAttribute("data-glued", "");
+        const prev = m.previousElementSibling;
+        if (!prev || !m.parentNode) return;
+        if (prev.classList.contains("glue")) { prev.appendChild(m); return; }
+        const box = document.createElement("span");
+        box.className = "glue";
+        m.parentNode.insertBefore(box, prev);
+        box.appendChild(prev); box.appendChild(m);
+      });
+    };
+    /* the observer's callback runs before the browser paints, so nothing flashes unglued */
+    const start = () => { glueMarks(); new MutationObserver(glueMarks).observe(document.body, { childList: true, subtree: true }); };
+    const gs = document.createElement("style");
+    gs.textContent = ".glue{display:inline-flex;flex-wrap:nowrap;align-items:center;gap:inherit;white-space:nowrap}";
+    document.head.appendChild(gs);
+    if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
+  }
+
   window.PeaKit = {
     data: DATA, meta: META, lessons: LESSONS, lesson, words, questions,
     esc, nice, plain, norm, fill,
