@@ -1,0 +1,27 @@
+/* Colour plumbing for the shared review games when a page mounts them with PeaKit.games.mount(host, { colors }).
+   No look of its own: it only lets the page's palette (set as --frg-* on the host) reach every part of the games,
+   including the few colours games.css fixes (wood rail, parchment columns, race track).
+   Load after ../_final-review/games.css. */
+.frg.frg-kit{
+  --navy:var(--frg-deep,#14233f);--ink:var(--frg-ink,var(--frg-deep,#14233f));--muted:var(--frg-muted,#4b5d78);
+  --vellum:var(--frg-paper,#f6ead0);--vellum-deep:var(--frg-line,#ead5a3);--paper:var(--frg-card,#fffaf0);--line:var(--frg-line,#cdb987);
+  --gold:var(--frg-accent,#f3b530);--gold-deep:var(--frg-accent-edge,#d9961a);--royal:var(--frg-cool,#2a4d94);
+  --emerald:var(--frg-good,#19804a);--cobalt:var(--frg-cool,#2158b8);--ruby:var(--frg-bad,#c4303a);
+  --slab:var(--frg-display,"Alfa Slab One",Georgia,serif);
+  font-family:var(--frg-read,inherit);
+}
+.frg.frg-kit-noheader .frg-header{display:none}
+.frg.frg-kit :is(.frg-choices,.frg-jnames)::before{background:linear-gradient(var(--frg-wood,#a8743c),color-mix(in srgb,var(--frg-wood,#a8743c) 60%,#000))}
+.frg.frg-kit .frg-lesson{background:color-mix(in srgb,var(--frg-accent,#f3b530) 35%,#fff);color:var(--frg-ink,var(--frg-deep,#14233f))}
+.frg.frg-kit .frg-qcard blockquote,.frg.frg-kit .frg-options button:not(:disabled):hover{background:color-mix(in srgb,var(--frg-accent,#f3b530) 16%,#fff)}
+.frg.frg-kit .frg-blank{color:color-mix(in srgb,var(--frg-good,#19804a) 80%,#000)}
+.frg.frg-kit .frg-options button.frg-correct,.frg.frg-kit .frg-columns button:disabled{background:color-mix(in srgb,var(--frg-good,#19804a) 16%,#fff)!important}
+.frg.frg-kit .frg-options button.frg-wrong{background:color-mix(in srgb,var(--frg-bad,#c4303a) 14%,#fff)}
+.frg.frg-kit .frg-columns section{background:color-mix(in srgb,var(--frg-cool,#2158b8) 14%,#fff)}
+.frg.frg-kit .frg-columns section+section{background:color-mix(in srgb,var(--frg-accent,#f3b530) 18%,#fff)}
+.frg.frg-kit .frg-stage{background:radial-gradient(circle at 50% 118%,color-mix(in srgb,var(--frg-accent,#f3b530) 70%,transparent),transparent 55%),linear-gradient(var(--frg-deep,#26407a) 0,var(--frg-sky,var(--frg-cool,#5f7dbd)) 40%,color-mix(in srgb,var(--frg-accent,#e9c673) 55%,#fff) 100%)}
+.frg.frg-kit .frg-track{box-shadow:0 0 0 .35rem color-mix(in srgb,var(--frg-wood,#8d6a2c) 80%,#000),0 1.2rem 1.4rem rgba(0,0,0,.35)}
+.frg.frg-kit .frg-lane{background:color-mix(in srgb,var(--frg-line,#e8d196) 85%,var(--frg-accent,#f3b530))}
+.frg.frg-kit .frg-lane:nth-child(even){background:color-mix(in srgb,var(--frg-line,#dfc482) 70%,var(--frg-accent,#f3b530))}
+.frg.frg-kit .frg-lane.is-active,.frg.frg-kit .frg-standee{background:var(--frg-paper,#f6e3ad)}
+.kit-missing{padding:24px;border-radius:18px;background:#fff;font-size:20px}

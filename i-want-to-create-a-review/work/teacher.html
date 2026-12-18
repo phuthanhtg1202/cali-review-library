@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bản đồ chủ đề | Family and Friends</title>
+<style>
+%fonts%
+*{box-sizing:border-box}
+body{margin:0;background:#f5f8fd;color:#1e335c;font:650 17px/1.45 Nunito,Arial,sans-serif}
+a{color:#2158b3;text-underline-offset:3px}
+a:hover{color:#933272}
+header,main{max-width:1330px;margin:auto;padding:0 4%}
+header{padding-top:32px}
+nav,.bar,.spread{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+nav a{font-weight:850;text-decoration:none}
+h1{font-size:clamp(32px,4vw,54px);line-height:1.15;font-weight:950;margin:30px 0 10px;letter-spacing:-.04em}
+h2{font:570 33px/1.15 Fredoka,sans-serif}
+p{margin:6px 0}
+.big{font-size:20px;max-width:82ch}
+.bar{position:sticky;top:0;background:#f5f8fdf5;z-index:2;padding:15px 0;margin:16px 0 0;justify-content:start;gap:10px;border-bottom:2px solid #dce6f5}
+button,select,input{font:800 16px Nunito,Arial,sans-serif;color:inherit;background:#fff;border:1.8px solid #ccd9eb;border-radius:13px;padding:10px 13px;min-height:48px;max-width:100%}
+button,select{cursor:pointer}
+button:hover{background:#e9f1ff}
+input{flex:1;min-width:185px}
+:focus-visible{outline:3px solid #3564ca;outline-offset:3px}
+#summary{font-weight:900}
+section{margin-bottom:38px}
+.group{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.group b{font-weight:850;color:#486286}
+table{width:100%;border-collapse:separate;border-spacing:0;border-radius:20px;overflow:hidden;box-shadow:0 3px 0 #dde7f4;background:white}
+th,td{padding:18px 16px;vertical-align:middle;text-align:left}
+th{font-weight:850;background:#223861;color:#fff;padding-block:13px}
+td{border-bottom:1px solid #e0e7f3}
+td:first-child{width:25%}
+td:nth-child(2){width:24%}
+td:nth-child(3){width:16%}
+td strong{font-weight:900}
+.tag,.ref{color:#475e82;font-weight:800;font-size:15px;display:block;margin-bottom:2px}
+.thumb{display:flex;align-items:center;gap:13px}
+.thumb img{width:72px;height:72px;border-radius:14px;flex:none;object-fit:cover}
+td a{font-weight:850}
+td a.name{font:560 21px/1.18 Fredoka,sans-serif}
+.kind{display:inline-block;font-size:15px;border-radius:10px;font-weight:900;padding:6px 9px}
+.A{color:#00664b;background:#ddf7ec}
+.B{color:#844305;background:#fff0d1}
+.ready{color:#5134a0;background:#ece4ff}
+.C{background:#ffe3ef;color:#93225c}
+.style{display:block;font-weight:800;font-size:15px;color:#49638a;margin:6px 0}
+.thumb img{width:102px;height:102px;border-radius:16px}
+@media(max-width:500px){.thumb img{width:88px;height:88px}}
+.shy{background:#f6f8fc;color:#536881}
+.status{font-size:14px;color:#4f6489;display:block;margin-top:5px}
+footer{padding:28px 0 54px;border-top:1px solid #c6d6eb}
+@media(max-width:1000px){
+ td,th{padding:13px 10px}
+ .thumb{flex-direction:column;align-items:start}
+}
+@media(max-width:780px){
+ .bar{position:static}
+ .bar select{flex:1;min-width:128px}
+ input{flex-basis:100%}
+ table,tbody,td,tr{display:block;width:100%!important}
+ table{background:none;box-shadow:none;overflow:visible}
+ tr{margin-bottom:16px;border-radius:16px;overflow:hidden;background:white;border:1px solid #ced9eb}
+ thead{display:none}
+ td{padding:6px 14px;border:none}
+ td:first-child{padding-top:14px}
+ td:last-child{padding-bottom:16px}
+ td:empty{display:none}
+ .thumb{flex-direction:row;align-items:center}
+ h2{font-size:27px}
+ .group b{font-size:15px}
+ .big{font-size:17px}
+}
+@media print{
+ body{background:white;font-size:10pt}
+ nav,.bar{display:none}
+ tr{break-inside:avoid}h2,.group{break-after:avoid}
+ header,main{padding:0}
+ td,th{padding:7px}
+ th{color:#183258}
+ a{color:inherit;text-decoration:none}
+ .thumb img{width:40px;height:40px}
+ td a.name{font-size:12pt}
+ .ref,.kind,.status,.tag{font-size:9pt}
+}
+</style></head>
+<body>
+<header>
+<nav><a href="Family-and-Friends.html">‹ Family &amp; Friends</a><a href="https://pea-review-library.phuthanhtg1202.workers.dev/" target="_blank" rel="noopener">Thư viện PEA ↗</a></nav>
+<h1>Bản đồ chủ đề</h1>
+<p class="big">Trong 84 unit, <strong>41 bài</strong> phù hợp với bối cảnh gốc, <strong>24 bài</strong> có thể mượn một phần và <strong>19 bài</strong> có chủ đề hoàn toàn mới.</p>
+<p>Mỗi bài có một phong cách minh họa riêng. Chọn tên chủ đề để mở bài. Chọn tên bài Everybody Up để xem bản gốc trên PEA.</p>
+</header>
+<main>
+<div class="bar">
+<select id="book" aria-label="Chọn sách"><option value="">Cả 6 quyển</option></select>
+<select id="type" aria-label="Lọc cách áp dụng"><option value="">Tất cả chủ đề</option><option value="A">Giữ bối cảnh</option><option value="B">Mượn một phần</option><option value="C">Chủ đề mới</option></select>
+<input type="search" id="find" placeholder="Tìm tên bài, kiểu tranh, ngữ pháp…" aria-label="Tìm bài">
+<button id="reset">Đặt lại</button><span id="summary" role="status"></span>
+</div>
+<div id="results"></div>
+<footer>
+<p><strong>Phạm vi đối chiếu</strong> · Family and Friends 1–4 có 15 unit mỗi quyển. Quyển 5–6 có 12 unit mỗi quyển. Mục lục quyển 3 lấy từ sách giáo viên, các quyển còn lại từ sách học sinh.</p>
+<p>65 bài có tham khảo ý tưởng từ 56 bài của <a href="https://pea-review-library.phuthanhtg1202.workers.dev/" target="_blank" rel="noopener">PEA Review Library</a>. Ưu tiên bối cảnh giúp học sinh thực hành đúng mẫu câu. Khi hai bài cùng tham khảo một nguồn, mỗi bài có nhiệm vụ riêng.</p>
+<p>Book 6 Unit 1 đã có bài đầy đủ. 83 bài thử có câu hỏi trắc nghiệm và phần xếp từ thành câu. 19 chủ đề mới có thêm gợi ý luyện nói.</p>
+</footer>
+</main>
+<script>
+const data=%table%;
+const $=s=>document.querySelector(s);
+const normalize=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('đ','d').replace(/[’']/g,'');
+for(let i=1;i<=6;i++)$('#book').add(new Option('Book '+i,i));
+function row(x){
+ const base='<td><div class="thumb">'+(x.name?'<img src="'+x.thumb+'" alt="">':'')+'<span><span class="tag">Unit '+x.u+'</span><strong>'+x.title+'</strong></span></div></td>';
+ if(!x.name)return '<tr class="shy">'+base+'<td></td><td></td><td></td></tr>';
+ const [b,u]=x.ref.split('-');
+ const url=x.art?'Book-6-Unit-1.html':'Family-and-Friends.html#book-'+x.b+'/unit-'+x.u;
+ if(x.type==='C')return '<tr>'+base+'<td><a class="name" href="'+url+'">'+x.name+'</a><span class="style">'+x.medium+'</span></td><td><span class="kind C">Chủ đề mới</span><span class="status">Bài thử · Luyện nói</span></td><td>'+x.note+'</td></tr>';
+ return '<tr>'+base+'<td><a class="name" href="'+url+'">'+x.name+'</a><span class="style">'+x.medium+'</span><span class="ref">EU '+(b==='0'?'Starter':b)+' · Unit '+u+'</span><a href="'+x.url+'" target="_blank" rel="noopener">'+x.source+' ↗</a></td><td><span class="kind '+x.type+'">'+(x.type==='A'?'Giữ bối cảnh':'Mượn một phần')+'</span><span class="status">'+(x.art?'Bài đầy đủ':'Bài thử')+'</span></td><td>'+x.note+'</td></tr>';
+}
+function render(){
+ const b=Number($('#book').value),t=$('#type').value,q=normalize($('#find').value.trim());
+ const list=data.filter(x=>(!b||b===x.b)&&(!t||t===(x.type||'blank'))&&normalize(['Book '+x.b+' Unit '+x.u,x.title,x.name,x.medium,x.source,x.ref,x.note,x.line].join(' ')).includes(q));
+ $('#summary').textContent=list.length+' / 84 bài';
+ $('#results').innerHTML=[1,2,3,4,5,6].map(i=>{
+ const rows=list.filter(x=>x.b===i);if(!rows.length)return '';
+ const all=data.filter(x=>x.b===i);
+ return '<section><div class="group"><h2>Book '+i+'</h2><b>'+rows.length+' / '+all.length+' bài</b></div><table><thead><tr><th>Family and Friends</th><th>Chủ đề và minh họa</th><th>Cách dùng</th><th>Gợi ý triển khai</th></tr></thead><tbody>'+rows.map(row).join('')+'</tbody></table></section>'
+ }).join('')||'<p>Không có bài phù hợp. Hãy thử từ khác hoặc đặt lại bộ lọc.</p>';
+}
+if(location.hash==='#original')$('#type').value='C';
+$('#book').onchange=$('#type').onchange=$('#find').oninput=render;
+$('#type').onchange=()=>{location.hash=$('#type').value==='C'?'original':'';render()};
+window.addEventListener('hashchange',()=>{if(location.hash==='#original')$('#type').value='C';else if($('#type').value==='C')$('#type').value='';render()});
+$('#reset').onclick=()=>{$('#book').value=$('#type').value=$('#find').value='';location.hash='';render()};
+render();
+</script>
+<!-- %fredoka-license%
+%nunito-license% -->
+</body></html>

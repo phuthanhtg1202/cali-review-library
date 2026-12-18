@@ -1,0 +1,15 @@
+Design study
+Ink #223464 / paper #f6faff / sunshine #ffca35 / lagoon #0eb4ae / berry #f75272 / cornflower #4282f6.
+Fredoka for the masthead, short prompts and cover titles. Nunito for controls and Vietnamese help.
+A. A centered choice of seven books that opens a second page of unit links.
+ Family & Friends                          Sound   Help
+                     Review time!
+                  Choose your book
+           [Aa]   [1]    [2]    [3]
+              [4]     [5]    [6]
+B. A single page with a horizontal selector.
+ Family & Friends                          Sound   Help
+             [Aa][1][2][3][4][5][6]
+                   Choose a unit
+            [1] [2] [3] [4] [5] ...
+Choose A. It keeps each choice easy to tap, especially on a phone. Replace standard flat navigation tiles with chunky book-shaped keys. Give them a bound left edge, a folded strip at the top, and visible page edges using CSS alone. Group the books closely enough to read as one set. Carry each cover color into unit selection. Use Vietnamese when instructions need a full sentence.

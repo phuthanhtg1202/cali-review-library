@@ -1,0 +1,12 @@
+# Dependencies / caches (reinstallable, not source)
+node_modules/
+__pycache__/
+*.pyc
+
+# Vendored Python packages (piper TTS runtime) and the large voice model
+i-want-to-create-a-review/work/speech-lib/
+i-want-to-create-a-review/work/voice.onnx
+
+# OS junk
+.DS_Store
+Thumbs.db

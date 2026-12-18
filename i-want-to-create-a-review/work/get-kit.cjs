@@ -1,0 +1,3 @@
+const fs=require('fs'),root='D:/cali-review/public/reviews/'
+const files=['_kit/present-kit.js','_kit/games-theme.css','_final-review/games.js','_final-review/games.css','eu1-unit5-dino-discovery/assets/js/journal.js','eu1-unit5-dino-discovery/assets/js/unit.js','eu1-unit5-dino-discovery/review-games-data.js']
+Promise.all(files.map(async f=>{for(let i=0;i<4;i++){try{let r=await fetch('https://pea-review-library.phuthanhtg1202.workers.dev/reviews/'+f+(i?'?v='+i:''),{signal:AbortSignal.timeout(15000)});let t=await r.text();if(r.ok&&!t.trim().startsWith('<')){fs.writeFileSync(f.startsWith('_')?root+f:'sport-src/'+f.split('/').pop(),t);console.log(f,t.length);break}}catch(e){console.log(f,e.message)}}}))

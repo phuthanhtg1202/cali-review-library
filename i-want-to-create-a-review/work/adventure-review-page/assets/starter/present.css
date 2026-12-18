@@ -1,0 +1,34 @@
+/* {{TITLE}} presentation mode: this unit's own look on a class screen.
+   Layout comes from ../_kit/present-base.css; this file sets its variables, then adds the theme's own surfaces.
+   Start from the colours and fonts of assets/css/{{DESIGN}}.css, so the slides look like the review page. */
+:root {
+  --display: system-ui, sans-serif;               /* the theme's display font (assets/fonts/fonts.css) */
+  --read: system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --bg: #f6f4ee; --ink: #22252b; --ink-2: #555b66; --card: #ffffff; --edge: #d9d6cc;
+  --bar: {{THEME}}; --bar-ink: #fff;
+  --main: #f2b53a; --main-edge: #c78b12; --main-ink: var(--ink);
+  --good: #3f8a3a; --good-edge: #2c6528; --good-pale: #e4f1e1; --bad: #b8402a;
+  --focus: #1f6fb2;
+  --c-ask: #bcd8ee; --c-be: #fbe0a0; --c-who: #cfe5bf; --c-key: #f6c2ab;  /* sentence colours: the review page's own */
+
+  --tint: #f2b53a; --tint-mid: #fbe0a0; --tint-pale: #fff4d8; --tint-edge: #c78b12; --tint-ink: var(--ink);
+}
+/* one palette per lesson, named in present.js `tints`; --tint-ink is the text on --tint */
+[data-tint="t1"] { --tint: #f2b53a; --tint-mid: #fbe0a0; --tint-pale: #fff4d8; --tint-edge: #c78b12; --tint-ink: var(--ink); }
+[data-tint="t2"] { --tint: #3f8a3a; --tint-mid: #cfe5bf; --tint-pale: #eaf3e4; --tint-edge: #2c6528; --tint-ink: #fff; }
+[data-tint="t3"] { --tint: #d9643a; --tint-mid: #f6c2ab; --tint-pale: #fde9e0; --tint-edge: #a9461f; --tint-ink: #fff; }
+[data-tint="t4"] { --tint: #2f7fb4; --tint-mid: #bcd8ee; --tint-pale: #e3eff6; --tint-edge: #1d628f; --tint-ink: #fff; }
+[data-tint="big"] { --tint: {{THEME}}; --tint-mid: #d8d8e6; --tint-pale: #f0f0f6; --tint-edge: #1f2333; --tint-ink: #fff; }
+
+/* ---------- the theme's own surfaces: replace these with the unit's world ---------- */
+.pv-start-shade { background: linear-gradient(100deg, rgba(0, 0, 0, .78) 0%, rgba(0, 0, 0, .45) 50%, rgba(0, 0, 0, .08) 100%); }
+.pv-mission { border-radius: 18px; box-shadow: inset 6px 0 0 var(--tint); }
+.pv-mission-pic { border-radius: 14px; }
+.pv-pic.is-photo { padding: 10px; border-radius: 18px; background: var(--card); box-shadow: 0 16px 28px -18px rgba(0, 0, 0, .5); }
+.pv-example { border-radius: 16px; box-shadow: inset 5px 0 0 var(--tint); }
+.pv-kicker { border-radius: 999px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

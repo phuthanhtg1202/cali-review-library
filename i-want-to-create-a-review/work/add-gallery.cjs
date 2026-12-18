@@ -1,0 +1,12 @@
+const fs=require('fs'),read=n=>fs.readFileSync(n,'utf8');
+let code=read('museum-build.cjs');
+const extra=`patch("'games','duel','spell','studio'].includes(path)", "'games','duel','spell','studio','gallery'].includes(path)");
+patch("if(isTeacher())return deck();","if(mode==='gallery')return collectionView();if(isTeacher())return deck();");
+patch("a('#games','4 games'", "a('#gallery','Gallery'+vi('Phòng tranh'),'link')+a('#games','4 games'");
+patch("if(mode==='home'){\\n const poster", "if(mode==='home'){\\n const poster");
+patch("if($('.recap'))", "if($('.recap'))");
+patch("if($('.passage'))", "if($('.recap'))$('.recap').insertAdjacentHTML('afterend','<div class=\\"foot\\">'+a('#gallery','Our art gallery'+vi('Phòng tranh của lớp'),'chip navy')+'</div>');if($('.passage'))");
+code=read('gallery.js')+'\\n'+code;
+`.split('\n').filter(x=>!x.includes('const poster')&&!x.startsWith('patch("if(\'')).filter(x=>!x.includes('patch("if($(\'.recap\'))"')).join('\n');
+code=code.replace('const css=read(\'museum.css\')',()=>extra+'\nconst css=read(\'gallery.css\')+read(\'museum.css\')');
+fs.writeFileSync('gallery-build.cjs',code);

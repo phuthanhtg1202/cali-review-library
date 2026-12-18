@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Family &amp; Friends · Lesson guide</title>
+<style>
+/*fonts*/
+*{box-sizing:border-box}body{margin:0;background:#f1f5fa;color:#152b55;font:650 18px/1.43 nunito,sans-serif}
+h1,h2,h3,p{margin:0}h1,h2,h3,.brand{font-family:fredoka,sans-serif;font-weight:590;line-height:1.12}
+a{color:#184ba2;text-underline-offset:3px}a:hover{color:#af2557}
+nav,main,.filters{max-width:1160px;margin:auto;padding-inline:26px}
+nav,.filters,header,.row,.meta,.folio{display:flex;align-items:center;gap:15px}
+nav,.meta,.folio{justify-content:space-between}nav{padding-block:27px;flex-wrap:wrap}
+nav a{font-weight:850;text-decoration:none;margin-left:16px}
+.brand{font-size:30px;color:#1e60d3;letter-spacing:-.03em}.brand i{font-style:normal;color:#ed7029}.brand span{color:#de3866}
+h1{font-size:clamp(38px,4.4vw,60px);letter-spacing:-.025em;margin:10px 0}
+.intro p{color:#455c7c;max-width:90ch}
+.filters{gap:10px;padding-block:16px;position:sticky;top:0;z-index:2;background:#f1f5faf7}
+select,input,button{cursor:pointer;font:800 17px nunito;color:inherit;border:1.5px solid #b9cbe1;border-radius:12px;background:white;padding:11px 15px;min-height:49px;min-width:0}
+input{cursor:text;flex:1}button:hover{background:#e5efff}button{background:#1d4fb0;color:white;border-color:transparent}button:hover{background:#153d89}
+:focus-visible{outline:3px solid #0f68bf;outline-offset:3px}
+.meta{margin:0 0 18px;flex-wrap:wrap;font-size:16px;color:#405474}
+summary{cursor:pointer;font-weight:850}
+details{margin:0 0 25px;font-size:16px}
+details p{margin:8px auto}#summary{font-weight:900}
+.b1{--c:#ae2749;--bg:#ffe8ee}.b2{--c:#854100;--bg:#ffefd7}.b3{--c:#006858;--bg:#dbf6eb}
+.b4{--c:#1852ab;--bg:#e2efff}.b5{--c:#6635aa;--bg:#f0e6ff}.b6{--c:#92216c;--bg:#fce5f1}
+article{margin-bottom:32px;background:white;border-radius:18px;overflow:hidden;box-shadow:0 3px 0 #15275416;border:1px solid #d6e1ef;scroll-margin:100px}
+header{background:var(--bg);padding:15px 24px;gap:20px}
+header img{width:88px;aspect-ratio:1;border-radius:13px;object-fit:cover}
+header strong,.row b,.after strong{color:var(--c);font-weight:900}
+header strong{font-size:17px}header h2{font-size:clamp(27px,2.6vw,38px);margin-top:3px}
+header a{margin-left:auto;color:var(--c);font-size:16px;font-weight:850;white-space:nowrap}
+.row{padding:16px 24px;gap:16px;align-items:baseline;border-bottom:1px solid #e3ebf5}
+.row b{width:90px;flex:none}.row h3{width:175px;font-size:20px;flex:none;line-height:1.22}.row p{flex:1}
+.row small{width:60px;flex:none;text-align:right;color:#536480;font-weight:800}
+.wb{font-weight:850;color:#4a5e80}
+.after{background:#f9fbfe;padding:13px 24px;font-size:16px;color:#385173}.after strong{margin-right:10px}
+mark{background:#ffeb97;color:#112753}#print{display:none}
+@media screen and (max-width:800px){
+nav,main,.filters{padding-inline:15px}nav{padding-block:18px}nav a{margin:0 18px 0 0}body{font-size:17px}
+.filters{display:grid;grid-template-columns:1fr 1fr auto;gap:7px;padding-block:10px}
+input{grid-row:2;grid-column:1/-1}input,select,button{width:100%;padding:8px;font-size:16px;min-height:43px}
+header{padding:14px;gap:12px;flex-wrap:wrap}header img{width:64px}header div{flex:1}header a{display:none}
+header strong{font-size:15px}.row{display:grid;grid-template-columns:auto 1fr auto;gap:6px 12px;padding:13px 14px}
+.row b,.row h3,.row small{width:auto}.row h3{font-size:18px}.row b{font-size:16px}.row p{grid-row:2;grid-column:1/-1}.row small{font-size:14px}.after{padding:12px 14px}article{scroll-margin:124px}}
+@page{size:A4;margin:0}
+@media print{
+body{background:white;font:650 10pt/1.25 nunito;print-color-adjust:exact;-webkit-print-color-adjust:exact}#screen{display:none}#print{display:block}
+.paper{width:210mm;height:296.6mm;padding:10mm 12mm;break-after:page;position:relative}.paper:last-child{break-after:auto}
+.paper .brand{font-size:16pt}.folio{height:8mm;margin-bottom:4mm;font-size:10pt;font-weight:850}
+.folio a,a{text-decoration:none;color:inherit}.folio a{color:#1a53aa}
+.paper article{height:127mm;border:none;box-shadow:none;border-radius:0;margin:0;display:flex;flex-direction:column;break-inside:avoid}
+.paper article+article{margin-top:6mm}
+header{padding:2mm 3mm;gap:3.5mm;border-radius:3mm}header img{width:15mm;border-radius:2mm}header a{display:none}
+header strong{font-size:9pt}header h2{font-size:16pt;margin-top:1mm}
+.row{padding:1.3mm 1mm;gap:2.3mm;flex:1;align-items:center}
+.row b{font-size:9pt;width:15mm}.row h3{width:27mm;font-size:10.4pt}.row small{width:11mm;font-size:8.7pt}.row p{font-size:10.2pt}
+.long .row p{font-size:9.75pt}.after{padding:1.7mm 1mm;font-size:9pt}
+.foot{position:absolute;bottom:6mm;left:12mm;right:12mm;color:#435878;font-size:8.6pt;display:flex;justify-content:space-between}
+.index h1{font-size:26pt;margin:0 0 2.5mm}.index p{font-size:10pt}
+.directory{display:grid;grid-template-columns:repeat(3,1fr);gap:3.5mm 3.5mm;margin:4mm 0}
+.directory h2{background:var(--bg);color:var(--c);font-size:15pt;padding:2mm;border-radius:2mm;margin-bottom:1mm}
+.directory a{display:flex;align-items:baseline;gap:1.4mm;padding:.56mm .1mm;border-bottom:.2mm solid #dae3ef;font-size:9pt;font-weight:780}
+.directory b{color:var(--c);min-width:4mm}
+.notes{padding:3mm 0;border-top:1px solid #d6e1ee}.notes p{margin-bottom:2mm;font-size:9.4pt}
+}
+</style>
+<body>
+<div id="screen"><nav><div class="brand">Family <i>&amp;</i> <span>Friends</span></div><div><a href="Lesson-Guide.pdf">Printable PDF</a><a href="Lesson-Guide.csv" download>Download CSV</a></div></nav>
+<main class="intro"><h1>Lesson guide</h1><p>Explore 552 lessons in 84 units. Choose a book and unit, or search for a word, grammar point, reading or song.</p></main>
+<div class="filters"><select id="book" aria-label="Book"><option value="">All 6 books</option></select><select id="unit" aria-label="Unit"><option value="">All units</option></select><input type="search" id="search" aria-label="Search lessons" placeholder="Try “past perfect”, “phonics” or “mural”"><button id="reset">Reset</button></div>
+<main><div class="meta"><span id="summary" role="status"></span><a href="Family-and-Friends.html">Open review library ↗</a></div>
+<details><summary>Sources and page numbers</summary><div class="notes"></div></details>
+<div id="results"></div></main></div>
+<div id="print"></div>
+<script>
+const units=/*data*/;
+const $=s=>document.querySelector(s),book=$('#book'),unit=$('#unit'),q=$('#search');
+const notes='<p><b>Sources.</b> The supplied Family and Friends Student Books for Books 1, 2, 4, 5 and 6, and the American Family and Friends 3 Teacher’s Book. Book 3 lesson headings give the corresponding Student Book pages. Page numbers refer to printed pages, which can differ from PDF viewer numbers.</p><p><b>Scope.</b> English summaries of the numbered units. The separate Starter sections are excluded. “After the unit” identifies the next two-page activity or reading. Workbook items describe writing outcomes listed in the course plan.</p><p><b>Edition notes.</b> Book 2 Unit 11 opens on page 88. Book 5 Unit 6 uses the reading title “Meet the pandas!” on page 62, where the contents list “Gorilla Kingdom.” The small cover illustrations come from the review library.</p>';
+$('.notes').innerHTML=notes;
+const page=(x)=>x.p+x.lessons.length;
+const brand=$('.brand').outerHTML;
+function card(x,print=false){
+return '<article id="'+(print?'p':'web')+x.id+'" class="b'+x.b+(x.b>4?' long':'')+'"><header><img src="'+x.thumb+'" alt=""><div><strong>Book '+x.b+' &nbsp;·&nbsp; Unit '+x.u+' &nbsp;·&nbsp; pp. '+x.p+'–'+(page(x)-1)+'</strong><h2>'+x.title+'</h2></div>'+(print?'':'<a href="#'+x.id+'">View this unit</a>')+'</header>'+
+x.lessons.map(l=>'<div class="row"><b>Lesson '+l.n+'</b><h3>'+l.type+'</h3><p>'+l.text+(l.wb?' <span class="wb">Workbook · '+l.wb+'</span>':'')+'</p><small>p. '+l.page+'</small></div>').join('')+
+'<div class="after"><strong>After the unit · pp. '+page(x)+'–'+(page(x)+1)+'</strong>'+x.ext+'</div></article>'
+}
+const books=[1,2,3,4,5,6];
+const directory=books.map(n=>'<section class="b'+n+'"><h2>Book '+n+'</h2>'+units.filter(x=>x.b===n).map(x=>'<a href="#p'+x.id+'"><b>'+x.u+'</b><span>'+x.title+'</span></a>').join('')+'</section>').join('');
+function folio(num){return '<div class="folio">'+brand+(num===1?'Books 1–6':'<a href="#index">Unit index</a>')+'</div><div class="foot"><span>Lesson guide &nbsp; / &nbsp; Student Book page references</span><b>'+num+' / 43</b></div>'}
+$('#print').innerHTML='<section class="paper index" id="index">'+folio(1)+'<h1>Lesson guide</h1><p>84 units &nbsp;·&nbsp; 552 lessons &nbsp;·&nbsp; Select a unit to jump to its lesson list.</p><div class="directory">'+directory+'</div><div class="notes">'+notes+'</div></section>'+Array.from({length:42},(_,i)=>'<section class="paper">'+folio(i+2)+card(units[i*2],true)+card(units[i*2+1],true)+'</section>').join('');
+for(const n of books)book.add(new Option('Book '+n,n));
+function menus(){const old=unit.value;unit.length=1;for(let i=1;i<=(+book.value>=5?12:15);i++)unit.add(new Option('Unit '+i,i));unit.value=old&&+old<unit.length?old:''}
+function norm(v){return v.toLowerCase().replace(/[’]/g,"'").trim()}
+function render(){
+const term=norm(q.value),list=units.filter(x=>(!book.value||+book.value===x.b)&&(!unit.value||+unit.value===x.u)&&norm(['Book '+x.b+' Unit '+x.u,x.title,x.ext,...x.lessons.map(l=>'Lesson '+l.n+' '+l.type+' '+l.text+' '+l.wb)].join(' ')).includes(term));
+$('#summary').textContent=list.length+(list.length===1?' unit':' units')+' · '+list.reduce((a,x)=>a+x.lessons.length,0)+' lessons'+(term?' in matching units':'');
+$('#results').innerHTML=list.map(x=>card(x)).join('')||'<p>No matching units. Try another term or reset the filters.</p>';
+if(term)for(const el of document.querySelectorAll('#results h2,#results h3,#results .row p,#results .after,#results .wb'))for(const node of [...el.childNodes]){
+ if(node.nodeType!==3)continue;
+ const text=node.data,i=text.toLowerCase().replace(/[’]/g,"'").indexOf(term);
+ if(i<0)continue;
+ const hi=document.createElement('mark');hi.textContent=text.slice(i,i+term.length);node.replaceWith(text.slice(0,i),hi,text.slice(i+term.length));
+}}
+function fromLink(){
+const x=units.find(u=>location.hash==='#'+u.id);book.value=x?x.b:'';menus();unit.value=x?x.u:'';q.value='';render();scrollTo(0,0)}
+function refresh(){if(location.hash)history.replaceState(null,'',location.href.split('#')[0]);render();scrollTo(0,0)}
+book.onchange=()=>{unit.value='';menus();refresh()};unit.onchange=q.oninput=refresh;$('#reset').onclick=()=>{book.value=unit.value=q.value='';menus();refresh()};
+window.addEventListener('hashchange',fromLink);fromLink()
+</script></body></html>
+
