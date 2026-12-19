@@ -1,0 +1,67 @@
+/* Present Shop, Family and Friends 2 Unit 7 presentation mode: the shop on a class screen.
+   Layout comes from ../_kit/present-base.css; this file sets its variables, then dresses the slides like the review page:
+   cream walls with wrapping-paper dots, plum awning stripes, price-tag cards, ribbon-gold buttons. */
+:root {
+  --display: "Coiny", system-ui, sans-serif;
+  --read: "Mulish", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --hand: "Sriracha", "Mulish", cursive;
+
+  --bg: #fff6ec; --ink: #2a1530; --ink-2: #5b4660; --card: #ffffff; --edge: #e9d8cc;
+  --bar: #4a1f4f; --bar-ink: #fff;
+  --main: #f7c873; --main-edge: #c99a3c; --main-ink: var(--ink);
+  --good: #1d7560; --good-edge: #145646; --good-pale: #d3f2e8; --bad: #a3255b;
+  --focus: #3157a8;
+  --c-ask: #c9d6f5; --c-be: #ffe1a3; --c-who: #c9efe3; --c-key: #ffc7d6;
+
+  --tint: #7a3a80; --tint-mid: #f0dcf2; --tint-pale: #faf1fb; --tint-edge: #4a1f4f; --tint-ink: #fff;
+}
+[data-tint="plum"]  { --tint: #7a3a80; --tint-mid: #f0dcf2; --tint-pale: #faf1fb; --tint-edge: #4a1f4f; --tint-ink: #fff; }
+[data-tint="berry"] { --tint: #a3255b; --tint-mid: #ffd9e4; --tint-pale: #fff1f5; --tint-edge: #7a1a43; --tint-ink: #fff; }
+[data-tint="mint"]  { --tint: #1d7560; --tint-mid: #d3f2e8; --tint-pale: #eefaf6; --tint-edge: #145646; --tint-ink: #fff; }
+[data-tint="sky"]   { --tint: #3157a8; --tint-mid: #dbe5fb; --tint-pale: #f0f4fd; --tint-edge: #213f7d; --tint-ink: #fff; }
+[data-tint="gold"]  { --tint: #f7c873; --tint-mid: #fdebc4; --tint-pale: #fff8e8; --tint-edge: #c99a3c; --tint-ink: #2a1530; }
+[data-tint="rose"]  { --tint: #d6336c; --tint-mid: #ffe0ea; --tint-pale: #fff3f7; --tint-edge: #9e1f4f; --tint-ink: #fff; }
+[data-tint="deep"]  { --tint: #4a1f4f; --tint-mid: #e6d6ea; --tint-pale: #f7f0f8; --tint-edge: #2a1530; --tint-ink: #fff; }
+
+/* ---------- the shop's own surfaces ---------- */
+.pv-body { font-family: var(--read); background-color: var(--bg);
+  background-image: radial-gradient(circle at 14px 14px, rgba(214, 51, 108, .07) 3px, transparent 3.5px), radial-gradient(circle at 42px 42px, rgba(49, 87, 168, .06) 3px, transparent 3.5px);
+  background-size: 56px 56px; }
+.pv-start-shade { background: linear-gradient(100deg, rgba(42, 21, 48, .86) 0%, rgba(42, 21, 48, .5) 50%, rgba(42, 21, 48, .06) 100%); }
+.pv-start-card { border-radius: 18px; background: var(--bg); color: var(--ink); box-shadow: 0 20px 40px -18px rgba(0, 0, 0, .6); }
+.pv-start-title { font-family: var(--display); font-weight: 400; color: #4a1f4f; }
+.pv-start-title span { font-family: var(--read); font-weight: 800; color: #a3255b; }
+.pv-top { background: #4a1f4f; background-image: repeating-linear-gradient(90deg, #4a1f4f 0 34px, #6b3470 34px 68px); }
+.pv-mission { border-radius: 16px; background: var(--card); box-shadow: 0 0 0 3px var(--tint-mid), 0 14px 24px -18px rgba(0, 0, 0, .5); }
+.pv-mission-pic { border-radius: 12px; }
+.pv-pic.is-photo { padding: 10px; border-radius: 20px 20px 26px 26px; background: var(--tint-mid); box-shadow: 0 16px 28px -18px rgba(0, 0, 0, .5); }
+.pv-example { border-radius: 16px; background: var(--tint-pale); box-shadow: 0 0 0 2px var(--tint-mid); }
+.pv-slide h2, .pv-word, .pv-cover-title { font-family: var(--display); font-weight: 400; }
+[lang="vi"] { font-family: var(--hand); }
+/* no eyebrow labels above titles (the teacher asked): the slide says what it is by itself */
+.pv-kicker, .pv-cover-kicker { display: none; }
+
+/* the like-o-meter: a person + a treat, then a smile or a frown */
+.pv-likes { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(16px, 3vw, 40px); align-items: center; }
+.pv-likes-pair { position: relative; display: flex; align-items: center; gap: 12px; }
+.pv-likes-pair .pv-pic { flex: 1; min-width: 0; max-height: 44vh; }
+.pv-likes-plus { font: 400 clamp(32px, 5vw, 56px)/1 var(--display); color: #a3255b; }
+.pv-likes-meter { position: absolute; display: grid; place-items: center; width: clamp(80px, 11vw, 130px); height: clamp(80px, 11vw, 130px); margin: 0;
+  border-radius: 50%; background: #fdebc4; color: #2a1530; font: 400 clamp(44px, 7vw, 80px)/1 var(--display); box-shadow: 0 0 0 6px #fff, 0 12px 20px -10px rgba(0, 0, 0, .5);
+  left: calc(55% - 60px); top: 4vh; }
+.pv-likes { position: relative; }
+.pv-likes-meter.is-happy { background: #f7c873; }
+.pv-likes-meter.is-sad { background: #c9d6f5; }
+.pv-likes-meter.is-new { animation: pv-likes-in .4s ease both; }
+.pv-likes-line { margin: .3em 0 0; font: 400 clamp(30px, 4.4vw, 54px)/1.15 var(--display); color: #4a1f4f; }
+.pv-likes-hint { margin: .3em 0 0; font-weight: 800; font-size: clamp(20px, 2.4vw, 30px); color: var(--ink-2); }
+@keyframes pv-likes-in { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 760px) { .pv-likes { grid-template-columns: 1fr; } .pv-likes-meter { left: auto; right: 4vw; } }
+
+/* games in the shop's look */
+.pv-wheel, .pv-box, .pv-letter { font-family: var(--display); }
+.pv-box { border-radius: 14px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
