@@ -1,0 +1,105 @@
+/* Record Quiz Show, Family and Friends 3 Unit 9: presentation mode on a class screen.
+   Layout comes from ../_kit/present-base.css; this file sets its variables, then dresses the slides like the review page:
+   a petrol studio frame, pictures on screens with a gold bezel, covers as contestant buzzers, mystery boxes as scoreboard bulbs.
+   Mulish carries the reading; Paytone One the round numbers, the big word and the signs; Mali the Vietnamese prompts. */
+:root {
+  --display: "Paytone One", system-ui, sans-serif;
+  --read: "Mulish", system-ui, sans-serif;
+  --hand: "Mali", "Mulish", cursive;
+
+  --bg: #f5fbfc; --ink: #0f2428; --ink-2: #3c5a5f; --card: #ffffff; --edge: #d5e6e8;
+  --bar: #0d4249; --bar-ink: #f5fbfc;
+  --main: #ffc233; --main-edge: #c98f00; --main-ink: #0f2428;
+  --good: #0f7f86; --good-edge: #0a5a5f; --good-pale: #dcf3ef; --bad: #c22a3a;
+  --focus: #6a3fd1;
+  --c-ask: #6a3fd1; --c-ask-ink: #ffffff;
+  --c-be: #0f7f86; --c-be-ink: #ffffff;
+  --c-who: #c0186a; --c-who-ink: #ffffff;
+  --c-key: #ffc233; --c-key-ink: #0f2428;
+
+  --tint: #ffc233; --tint-mid: #ffe8a8; --tint-pale: #fff6dc; --tint-edge: #c98f00; --tint-ink: #0f2428;
+}
+/* one studio light per round; --tint-ink is the text on --tint */
+[data-tint="gold"]   { --tint: #ffc233; --tint-mid: #ffe8a8; --tint-pale: #fff6dc; --tint-edge: #c98f00; --tint-ink: #0f2428; }
+[data-tint="magenta"] { --tint: #c0186a; --tint-mid: #f6c1da; --tint-pale: #fdeaf3; --tint-edge: #8a0f4b; --tint-ink: #ffffff; }
+[data-tint="teal"]   { --tint: #0f7f86; --tint-mid: #b6e4e2; --tint-pale: #e2f5f3; --tint-edge: #0a5a5f; --tint-ink: #ffffff; }
+[data-tint="violet"]  { --tint: #6a3fd1; --tint-mid: #d9cdf6; --tint-pale: #f1ecfd; --tint-edge: #4a24a6; --tint-ink: #ffffff; }
+[data-tint="cyan"]   { --tint: #62d2ff; --tint-mid: #c9eeff; --tint-pale: #eaf8ff; --tint-edge: #2a98c9; --tint-ink: #0f2428; }
+[data-tint="coral"]  { --tint: #ff8a66; --tint-mid: #ffd3c4; --tint-pale: #fff0ea; --tint-edge: #c4532f; --tint-ink: #0f2428; }
+[data-tint="studio"] { --tint: #0d4249; --tint-mid: #c3e2e6; --tint-pale: #ecf7f8; --tint-edge: #082a30; --tint-ink: #f5fbfc; }
+
+/* no eyebrow labels above titles: the title says what it is */
+.pv-kicker, .pv-cover-kicker { display: none !important; }
+
+/* ---------- the studio around the slide ---------- */
+.pv-show { background-color: var(--bg); background-image: radial-gradient(60% 45% at 50% 0, rgba(255, 194, 51, .2), transparent 70%), radial-gradient(40% 35% at 0 100%, rgba(192, 24, 106, .08), transparent 70%); }
+.pv-top, .pv-foot { background: var(--bar); color: var(--bar-ink); }
+.pv-where-chapter { font-family: var(--display); font-weight: 400; }
+.pv-where-part { color: #d4eef1; }
+.pv-tool { color: var(--ink); }
+
+/* ---------- start screen: the studio card ---------- */
+.pv-start { background: #082a30; }
+.pv-start-shade { background: linear-gradient(90deg, rgba(8, 42, 48, .92) 0%, rgba(8, 42, 48, .55) 50%, rgba(8, 42, 48, .05) 100%); }
+.pv-start-card { background: #0d4249; color: #f5fbfc; border-radius: 22px; box-shadow: inset 0 0 0 5px #0d4249, inset 0 0 0 8px #ffc233; }
+.pv-start-card .pv-start-title { font-family: var(--display); font-weight: 400; line-height: 1; color: #f5fbfc; }
+.pv-start-card .pv-start-title span { display: block; margin-top: .5em; font: 700 .3em/1.2 var(--read); color: #ffe8a8; }
+.pv-start-card .pv-start-vi { color: #d4eef1; }
+.pv-start .pv-btn-main { background: var(--main); color: var(--main-ink); border-radius: 999px; font-family: var(--display); font-weight: 400; box-shadow: 0 5px 0 var(--main-edge); }
+.pv-start .pv-btn-plain { border-radius: 999px; }
+.pv-back-link { border-radius: 999px; }
+.pv-mission { border-radius: 18px; box-shadow: 0 0 0 4px var(--tint); }
+.pv-mission-pic { border-radius: 50%; }
+.pv-keys-box { border-radius: 16px; }
+
+/* ---------- pictures on studio screens ---------- */
+.pv-pic.is-photo { padding: clamp(8px, 1.2vmin, 14px); border-radius: 22px; background: #0f2428; box-shadow: 0 0 0 clamp(3px, .5vmin, 6px) var(--tint), 0 18px 30px -14px rgba(8, 42, 48, .55); }
+.pv-pic.is-photo img { border-radius: 14px; }
+.pv-pic-small.is-photo { padding: clamp(5px, .7vmin, 9px); border-radius: 16px; }
+.pv-tile { border-radius: 18px; box-shadow: 0 0 0 clamp(4px, .6vmin, 8px) var(--tint); }
+.pv-tile img { border-radius: 12px; }
+.pv-tile-name { font-family: var(--read); font-weight: 800; border-radius: 10px; }
+.pv-thumbs img, .pv-thumbs .pv-pic { border-radius: 50%; }
+
+/* ---------- words and text ---------- */
+.pv-big { font-family: var(--display); font-weight: 400; letter-spacing: .005em; color: #0d4249; }
+.pv-example { border-radius: 16px; box-shadow: 0 0 0 3px var(--tint); }
+.pv-chip { border-radius: 10px; }
+.pv-bubble { border-radius: 22px 22px 22px 6px; border: 3px solid #0d4249; }
+.pv-act-vi, .pv-vi-big { font-family: var(--hand); font-weight: 500; }
+
+/* ---------- covers: a round buzzer with the round number ---------- */
+.pv-cover-num { font-family: var(--display); font-weight: 400; border-radius: 50%; box-shadow: inset 0 -8px 0 rgba(0, 0, 0, .18), 0 0 0 8px #fff, 0 0 0 12px var(--tint-edge); }
+.pv-cover-title { font-family: var(--display); font-weight: 400; }
+
+/* ---------- games in the studio ---------- */
+.pv-box-lid { border-radius: 50%; background: #123d45; color: #ffe8a8; box-shadow: inset 0 0 0 6px #24606b; }
+.pv-box-lid svg { display: none; }
+.pv-box-lid b { font-family: var(--display); font-weight: 400; }
+.pv-wheel { box-shadow: 0 0 0 clamp(6px, 1vmin, 12px) var(--tint), 0 0 0 clamp(10px, 1.6vmin, 18px) var(--bar); }
+.pv-team { border-radius: 18px; }
+.pv-score { font-family: var(--display); font-weight: 400; }
+.pv-letter, .pv-letterbox { border-radius: 10px; }
+.pv-end .pv-big { font-family: var(--display); }
+.pv-scrub-tip { border-radius: 10px; }
+.pv-bar-show { border-radius: 999px; }
+.pv-mini span { background: #ffc233; }
+
+/* ---------- the unit's own slide: the Record Podium ---------- */
+.pv-podium { display: grid; justify-items: center; align-content: center; gap: clamp(8px, 1.6vmin, 18px); text-align: center; }
+.pv-podium-q { margin: 0; font: 400 clamp(30px, 5.4vmin, 64px)/1.1 var(--display); color: #0d4249; }
+.pv-podium-stage { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: clamp(10px, 1.6vmin, 22px); width: min(86vw, 900px); margin-top: clamp(10px, 4vh, 40px); }
+.pv-pstep { display: grid; justify-items: center; align-content: start; border-radius: 18px 18px 0 0; background: var(--card); box-shadow: 0 0 0 3px var(--edge); padding: 0 8px 10px; min-height: 22vh; transition: background-color .4s ease; }
+.pv-pstep .pv-pic { margin-top: -6vh; }
+.pv-pstep .pv-pic img { width: min(20vmin, 200px); height: min(20vmin, 200px); object-fit: cover; border-radius: 50%; border: 6px solid #fff; background: #fff; }
+.pv-medal { font: 400 clamp(30px, 6vmin, 66px)/1 var(--display); margin-top: 8px; }
+.pv-podium.is-open .p1 { background: linear-gradient(#ffc233, #e5a100); min-height: 30vh; }
+.pv-podium.is-open .p2 { background: linear-gradient(#e3e6ee, #b8bdcb); min-height: 22vh; }
+.pv-podium.is-open .p3 { background: linear-gradient(#e7a777, #b86f3c); min-height: 17vh; }
+.pv-podium-a { margin: 0; font: 800 clamp(24px, 4.4vmin, 50px)/1.2 var(--read); }
+.pv-podium-a.is-wait { color: var(--ink-2); }
+.pv-podium [lang="vi"] { font-family: var(--hand); font-weight: 500; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
