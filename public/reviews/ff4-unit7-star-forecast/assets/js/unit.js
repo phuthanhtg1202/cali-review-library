@@ -476,7 +476,7 @@
       concept: "a night at the hilltop observatory: the child reads the sky chart, makes a forecast for each lesson, and counts down a rocket launch to the moon",
       navigation: "planets riding a dotted orbit arc over the page, one per lesson; a planet gets its gold ring once all its words are heard; then the launch pad, the moon bank and the games",
       signature: "words as star cards that join into the lesson’s constellation, a line to the next star, once heard; grammar on round star-chart dials; a forecast telescope for will and won’t; the big review counts down from 10 and the rocket lifts off",
-      fonts: ["Exo 2", "Asap", "Patrick Hand"],
+      fonts: ["Exo 2", "Asap", "Kodchasan"],
       palette: ["#302a7a", "#ffd166", "#c9446a", "#5ec8c0", "#7b6cf6", "#f3f1fb", "#26305e"],
       motifs: ["star field dots", "constellation lines", "planet rings", "round star-chart dials", "launch countdown"],
     },

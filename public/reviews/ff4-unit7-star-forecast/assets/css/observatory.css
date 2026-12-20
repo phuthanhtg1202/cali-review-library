@@ -2,11 +2,11 @@
    A night at a hilltop observatory: an indigo night sky with a fine star field behind everything, planets on an orbit arc
    as the menu, pale star-chart cards for every block, star cards that join into a constellation, round dials for grammar,
    a telescope lens for will / won't, and a launch countdown for the big review.
-   Fonts: Exo 2 (display), Asap (reading), Patrick Hand (Vietnamese and handwriting). */
+   Fonts: Exo 2 (display), Asap (reading), Kodchasan (Vietnamese and handwriting). */
 :root{
   --night:#151239;--night-2:#211c56;--indigo:#302a7a;--gold:#ffd166;--gold-2:#d9a632;--rose:#c9446a;--aqua:#5ec8c0;--aqua-2:#1d7a6e;--lilac:#7b6cf6;
   --paper:#f3f1fb;--card:#ffffff;--ink:#151a33;--ink-2:#4c4f6e;--line:#dcd9ee;
-  --display:"Exo 2",system-ui,sans-serif;--read:"Asap",system-ui,sans-serif;--hand:"Patrick Hand","Asap",cursive;
+  --display:"Exo 2",system-ui,sans-serif;--read:"Asap",system-ui,sans-serif;--hand:"Kodchasan","Asap",cursive;
   --r:22px;--shadow:0 18px 34px -22px rgba(0,0,0,.75);
   --c-ask:#cbd7ff;--c-be:#ffe3a1;--c-who:#c3eee9;--c-key:#ffcbd9;--c-plain:#ebe8f7;
 }
