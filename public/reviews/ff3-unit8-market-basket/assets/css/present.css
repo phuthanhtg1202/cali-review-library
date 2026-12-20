@@ -1,0 +1,104 @@
+/* Market Basket, Family and Friends 3 Unit 8: presentation mode on a class screen.
+   Layout comes from ../_kit/present-base.css; this file sets its variables, then dresses the slides as the review page does:
+   a caramel shop-front frame, cream gingham behind the slides, pictures as product cards with a price tag in the aisle's colour,
+   mystery boxes as grocery bags, the wheel as a till roll. Coiny carries the signs and big words; Quicksand the reading. */
+:root {
+  font-synthesis: none;
+  --display: "Coiny", "Quicksand", system-ui, sans-serif;
+  --read: "Quicksand", system-ui, sans-serif;
+
+  --bg: #fffaf0; --ink: #2a1a14; --ink-2: #5e4a40; --card: #ffffff; --edge: #e6d9c4;
+  --bar: #5c3d00; --bar-ink: #fffaf0;
+  --main: #f9a03f; --main-edge: #c99a00; --main-ink: #2a1a14;
+  --good: #4f7f1b; --good-edge: #1f5a22; --good-pale: #e3f1e1; --bad: #c62828;
+  --focus: #3949ab;
+  --c-ask: #3949ab; --c-ask-ink: #ffffff;
+  --c-be: #f9a03f; --c-be-ink: #2a1a14;
+  --c-who: #4f7f1b; --c-who-ink: #ffffff;
+  --c-key: #f78fb3; --c-key-ink: #2a1a14;
+
+  --tint: #f9a03f; --tint-mid: #fff0b0; --tint-pale: #fff8dc; --tint-edge: #c99a00; --tint-ink: #2a1a14;
+}
+/* one colour per aisle; --tint-ink is the text on --tint */
+[data-tint="lemon"]  { --tint: #f9a03f; --tint-mid: #fff0b0; --tint-pale: #fff8dc; --tint-edge: #c99a00; --tint-ink: #2a1a14; }
+[data-tint="leaf"]   { --tint: #4f7f1b; --tint-mid: #c8e6c9; --tint-pale: #e8f5e9; --tint-edge: #1f5a22; --tint-ink: #ffffff; }
+[data-tint="melon"]  { --tint: #f78fb3; --tint-mid: #fcd0e1; --tint-pale: #fff0f5; --tint-edge: #b9557e; --tint-ink: #2a1a14; }
+[data-tint="berry"]  { --tint: #3949ab; --tint-mid: #c5cae9; --tint-pale: #e8eaf6; --tint-edge: #26338a; --tint-ink: #ffffff; }
+[data-tint="butter"] { --tint: #f2c46d; --tint-mid: #fbe6bd; --tint-pale: #fff6e4; --tint-edge: #b5862a; --tint-ink: #2a1a14; }
+[data-tint="tomato"] { --tint: #d84332; --tint-mid: #f6c3bc; --tint-pale: #fde9e6; --tint-edge: #9e2a1d; --tint-ink: #ffffff; }
+[data-tint="pea"]    { --tint: #7cb342; --tint-mid: #dcedc8; --tint-pale: #f1f8e9; --tint-edge: #557f27; --tint-ink: #2a1a14; }
+[data-tint="till"]   { --tint: #5c3d00; --tint-mid: #ecd2c8; --tint-pale: #f8ece7; --tint-edge: #3f2900; --tint-ink: #fffaf0; }
+
+/* ---------- the shop: a caramel frame around cream gingham ---------- */
+.pv-show { background-color: var(--bg); background-image: linear-gradient(90deg, rgba(243, 231, 210, .55) 50%, transparent 50%), linear-gradient(rgba(243, 231, 210, .55) 50%, transparent 50%); background-size: 36px 36px; }
+.pv-top, .pv-foot { background: var(--bar); color: var(--bar-ink); }
+.pv-where-chapter { font-family: var(--display); font-weight: 700; }
+.pv-where-part { color: #f4dccb; }
+.pv-tool { color: var(--ink); }
+
+/* ---------- start screen: the shop sign ---------- */
+.pv-start { background: #3f2900; }
+.pv-start-shade { background: linear-gradient(95deg, rgba(60, 41, 0, .9) 0%, rgba(60, 41, 0, .55) 50%, rgba(60, 41, 0, .05) 100%); }
+.pv-start-card { background: var(--card); color: var(--ink); border-radius: 18px; box-shadow: 0 0 0 8px #f9a03f, 0 20px 40px -18px rgba(0, 0, 0, .6); }
+.pv-start-card .pv-start-title { font-family: var(--display); font-weight: 700; line-height: 1; color: #5c3d00; }
+.pv-start-card .pv-start-title span { display: block; margin-top: .5em; font: 600 .3em/1.2 var(--read); color: #5e4a40; }
+.pv-start .pv-btn-main { background: var(--main); color: var(--main-ink); border-radius: 999px; font-family: var(--display); font-weight: 700; }
+.pv-start .pv-btn-plain { border-radius: 999px; }
+.pv-back-link { border-radius: 999px; }
+.pv-mission { border-radius: 14px; box-shadow: 0 0 0 4px var(--tint); }
+.pv-mission-pic { border-radius: 10px; }
+.pv-keys-box { border-radius: 14px; }
+
+/* ---------- pictures as product cards with a price tag ---------- */
+.pv-pic.is-photo { position: relative; padding: clamp(8px, 1.2vmin, 14px) clamp(8px, 1.2vmin, 14px) clamp(26px, 3.6vmin, 40px); border-radius: 16px; background: #fff; box-shadow: 0 16px 30px -14px rgba(92, 61, 0, .45); }
+.pv-pic.is-photo::after { content: ""; position: absolute; right: 16px; bottom: 10px; width: 26%; height: clamp(12px, 1.8vmin, 20px); border-radius: 4px 999px 999px 4px; background: var(--tint); }
+.pv-pic.is-photo img { border-radius: 10px; }
+.pv-pic-small.is-photo { padding-bottom: clamp(14px, 2vmin, 22px); }
+.pv-pic-small.is-photo::after { height: 8px; bottom: 5px; }
+.pv-tile { border-radius: 14px; box-shadow: 0 0 0 clamp(4px, .6vmin, 8px) var(--tint); }
+.pv-tile img { border-radius: 10px; }
+.pv-tile-name { font-family: var(--display); font-weight: 700; border-radius: 8px; }
+.pv-thumbs img, .pv-thumbs .pv-pic { border-radius: 10px; }
+
+/* ---------- words and text ---------- */
+.pv-big { font-family: var(--display); font-weight: 700; }
+.pv-kicker { border-radius: 999px; font-weight: 700; }
+.pv-example { border-radius: 14px; box-shadow: 0 0 0 3px var(--tint); }
+.pv-chip { border-radius: 10px; }
+.pv-bubble { border-radius: 22px 22px 22px 6px; border: 3px solid var(--ink); }
+.pv-act-vi, .pv-vi-big { font-family: var(--display); font-weight: 600; }
+
+/* ---------- covers: an aisle sign ---------- */
+.pv-cover-num { font-family: var(--display); font-weight: 700; border-radius: 18px; }
+.pv-cover-title { font-family: var(--display); font-weight: 700; }
+
+/* ---------- games ---------- */
+.pv-box-lid { border-radius: 12px 12px 18px 18px; background: #c9a77a; color: #2a1a14; box-shadow: inset 0 -10px 0 rgba(0, 0, 0, .08); }
+.pv-box-lid svg { display: none; }
+.pv-box-lid b { font-family: var(--display); font-weight: 700; }
+.pv-wheel { box-shadow: 0 0 0 clamp(6px, 1vmin, 12px) var(--tint), 0 0 0 clamp(10px, 1.6vmin, 18px) var(--bar); }
+.pv-team { border-radius: 16px; }
+.pv-score { font-family: var(--display); font-weight: 700; }
+.pv-letter, .pv-letterbox { border-radius: 8px; }
+.pv-end .pv-big { font-family: var(--display); }
+.pv-scrub-tip { border-radius: 10px; }
+.pv-bar-show { border-radius: 999px; }
+.pv-mini span { background: #f9a03f; }
+
+/* ---------- the unit's own slide: a, an or some? ---------- */
+.pv-basket { grid-template-columns: auto minmax(0, 1fr); }
+.pv-basket-pic { justify-self: end; }
+.pv-basket-pic .pv-pic img { height: min(44vh, 500px); max-width: min(40vw, 680px); }
+.pv-basket-opts { display: flex; flex-wrap: wrap; gap: clamp(10px, 1.6vmin, 20px); margin: clamp(10px, 1.6vmin, 18px) 0 0; padding: 0; list-style: none; }
+.pv-basket-opts li { display: grid; justify-items: center; gap: 4px; width: clamp(140px, 18vmin, 220px); padding: clamp(10px, 1.6vmin, 18px); border-radius: 16px; background: var(--card); box-shadow: 0 0 0 3px var(--edge); text-align: center; color: #5c3d00; transition: opacity .3s ease; }
+.pv-basket-opts svg { width: clamp(40px, 6vmin, 72px); height: auto; }
+.pv-basket-opts b { font: 700 clamp(28px, 5vmin, 56px)/1 var(--display); color: var(--ink); }
+.pv-basket-opts span { font-size: var(--t-small); color: var(--ink-2); }
+.pv-basket-opts li.is-right { box-shadow: 0 0 0 5px var(--good); color: var(--good); }
+.pv-basket-opts li.is-out { opacity: .35; }
+.pv-basket .pv-verdict { font-size: var(--t-head); }
+@media (max-width: 760px) { .pv-basket { grid-template-columns: 1fr; } .pv-basket-pic { justify-self: center; } .pv-basket-pic .pv-pic img { height: 30vh; max-width: 80vw; } }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
