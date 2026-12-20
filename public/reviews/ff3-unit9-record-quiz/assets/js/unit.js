@@ -6,7 +6,7 @@
   /* one word card: word, Vietnamese, picture, model sentence, its Vietnamese, then extras */
   const w = (word, vi, image, model, modelVi, extra = {}) => ({ word, vi, image: img(image), model, modelVi, ...extra });
 
-  const colors = { deep: "#0d4249", accent1: "#ffc233", accent2: "#c0186a", accent3: "#62d2ff", accent4: "#6a3fd1", paper: "#f5fbfc", ink: "#0f2428" };
+  const colors = { deep: "#2c2a6e", accent1: "#ffc233", accent2: "#c0186a", accent3: "#62d2ff", accent4: "#6a3fd1", paper: "#f7f6ff", ink: "#1a1838" };
 
   const story = {
     title: "The quiz", titleVi: "Câu đố", right: ["Max", "Amy"],

@@ -5,7 +5,7 @@ Make each picture from its prompt below, export it at the size given, and save i
 
 ## Visual direction (the same for every picture)
 
-- Style: Bright 2D cartoon illustration for a children's English textbook (ages 8-10), clean thick dark outlines, flat cheerful colours with soft simple shading, friendly rounded shapes, original design. Palette leaning on studio petrol #0d4249, spotlight gold #ffc233, magenta #c0186a, cyan #62d2ff and violet #6a3fd1 with cool white #f5fbfc. No text, letters, numbers, logos or watermarks.
+- Style: Bright 2D cartoon illustration for a children's English textbook (ages 8-10), clean thick dark outlines, flat cheerful colours with soft simple shading, friendly rounded shapes, original design. Palette leaning on studio indigo #2c2a6e, spotlight gold #ffc233, magenta #c0186a, cyan #62d2ff and violet #6a3fd1 with soft white #f7f6ff. No text, letters, numbers, logos or watermarks.
 - Characters, always drawn the same way (the same as in the Cali Book 3 student book): Max (9-year-old boy, short spiky dark-brown hair, light skin, a few freckles, green hoodie with a yellow zip, navy jeans, orange sneakers); Amy (9-year-old girl, shoulder-length wavy sandy-blond hair with a red headband, light suntan, red-and-white striped T-shirt, denim shorts, white sneakers); Miss Rosa (the teacher, about 30, long black hair in a low ponytail, light-brown skin, small gold hoop earrings, mustard-yellow cardigan over a white blouse, navy skirt).
 - Photo-style pictures (Lesson 5 and 6 places) are marked; they can be real photos you have the right to use.
 
