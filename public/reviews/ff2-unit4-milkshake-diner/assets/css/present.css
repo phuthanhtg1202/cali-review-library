@@ -1,0 +1,99 @@
+/* Rosy’s Milkshake Diner, Family and Friends 2 Unit 4: presentation mode on a class screen.
+   Layout comes from ../_kit/present-base.css; this file sets its variables, then dresses the slides as the review page does:
+   a sea-teal diner frame over a checkerboard floor, pictures in round paper coasters, covers as vinyl records,
+   mystery boxes as cloches and the wheel as a jukebox record. Lobster carries the signs; Baloo 2 the reading. */
+:root {
+  --display: "Lobster", "Baloo 2", cursive;
+  --read: "Baloo 2", system-ui, sans-serif;
+
+  --bg: #fff7ee; --ink: #2a1016; --ink-2: #5c3a40; --card: #fffdf8; --edge: #ecd9c6;
+  --bar: #0b3b40; --bar-ink: #fff4e6;
+  --main: #ffcf5a; --main-edge: #d9a32c; --main-ink: #2a1016;
+  --good: #13706c; --good-edge: #0d5653; --good-pale: #d9f0ee; --bad: #c0392b;
+  --focus: #13706c;
+  --c-ask: #13706c; --c-ask-ink: #ffffff;
+  --c-be: #c0392b; --c-be-ink: #ffffff;
+  --c-who: #6b3fa0; --c-who-ink: #ffffff;
+  --c-key: #ffcf5a; --c-key-ink: #2a1016;
+
+  --tint: #c0392b; --tint-mid: #f3c1bb; --tint-pale: #fbe6e3; --tint-edge: #8e2a20; --tint-ink: #ffffff;
+}
+/* one milkshake flavour per song; --tint-ink is the text on --tint */
+[data-tint="cherry"]     { --tint: #c0392b; --tint-mid: #f3c1bb; --tint-pale: #fbe6e3; --tint-edge: #8e2a20; --tint-ink: #ffffff; }
+[data-tint="butter"]     { --tint: #ffcf5a; --tint-mid: #ffe8ad; --tint-pale: #fff6dd; --tint-edge: #c4911c; --tint-ink: #2a1016; }
+[data-tint="mint"]       { --tint: #13706c; --tint-mid: #bfe6df; --tint-pale: #e5f5f2; --tint-edge: #0d5653; --tint-ink: #ffffff; }
+[data-tint="strawberry"] { --tint: #f7a6c4; --tint-mid: #fbd1e1; --tint-pale: #fdebf2; --tint-edge: #c45d85; --tint-ink: #2a1016; }
+[data-tint="cocoa"]      { --tint: #7a4a2f; --tint-mid: #e3c9b5; --tint-pale: #f6ece4; --tint-edge: #573221; --tint-ink: #ffffff; }
+[data-tint="sea"]        { --tint: #2f6fa8; --tint-mid: #c3daee; --tint-pale: #e7f0f8; --tint-edge: #1f4f7a; --tint-ink: #ffffff; }
+[data-tint="jukebox"]    { --tint: #0b3b40; --tint-mid: #bcd8da; --tint-pale: #e6f1f2; --tint-edge: #06262a; --tint-ink: #fff4e6; }
+
+/* ---------- the diner around a cream slide ---------- */
+.pv-show { background-color: var(--bg); background-image: conic-gradient(rgba(11, 59, 64, .05) 25%, transparent 0 50%, rgba(11, 59, 64, .05) 0 75%, transparent 0); background-size: 64px 64px; }
+.pv-top, .pv-foot { background: var(--bar); color: var(--bar-ink); }
+.pv-where-chapter { font-family: var(--display); font-weight: 400; }
+.pv-where-part { color: #f3d7a6; }
+.pv-tool { color: var(--ink); }
+.pv-kicker, .pv-cover-kicker { display: none; }
+
+/* ---------- start screen: the diner sign ---------- */
+.pv-start { background: #06262a; }
+.pv-start-shade { background: linear-gradient(90deg, rgba(6, 38, 42, .9) 0%, rgba(6, 38, 42, .5) 50%, rgba(6, 38, 42, .05) 100%); }
+.pv-start-card { background: var(--bar); color: var(--bar-ink); border-radius: 28px; box-shadow: inset 0 0 0 6px var(--bar), inset 0 0 0 9px var(--main); }
+.pv-start-card .pv-start-title { font-family: var(--display); font-weight: 400; line-height: 1; color: #fff4e6; }
+.pv-start-card .pv-start-title span { display: block; margin-top: .5em; font: 600 .3em/1.2 var(--read); color: #ffe3a6; }
+.pv-start-card .pv-start-vi { color: #ffe3a6; }
+.pv-start .pv-btn-main { background: var(--main); color: var(--main-ink); border-radius: 999px; font-family: var(--read); font-weight: 700; }
+.pv-start .pv-btn-plain { border-radius: 999px; }
+.pv-back-link { border-radius: 999px; }
+.pv-mission { border-radius: 18px; box-shadow: 0 0 0 4px var(--tint); }
+.pv-mission-pic { border-radius: 50%; }
+.pv-keys-box { border-radius: 14px; }
+
+/* ---------- pictures in round paper coasters ---------- */
+.pv-pic.is-photo { padding: clamp(8px, 1.2vmin, 14px); border-radius: 50%; background: #fff; box-shadow: 0 0 0 clamp(4px, .6vmin, 8px) var(--tint), 0 12px 24px -10px rgba(11, 59, 64, .4); overflow: hidden; }
+.pv-pic.is-photo img { border-radius: 50%; aspect-ratio: 1; object-fit: cover; }
+.pv-story .pv-pic.is-photo, .pv-story .pv-pic.is-photo img { border-radius: 18px; aspect-ratio: auto; }
+.pv-pic-small.is-photo { padding: clamp(4px, .6vmin, 8px); }
+.pv-tile { border-radius: 50%; box-shadow: 0 0 0 clamp(4px, .6vmin, 8px) var(--tint); overflow: hidden; }
+.pv-tile img { border-radius: 50%; }
+.pv-tile-name { font-family: var(--read); font-weight: 700; border-radius: 999px; }
+.pv-thumbs img, .pv-thumbs .pv-pic { border-radius: 50%; }
+
+/* ---------- words and text ---------- */
+.pv-big { font-family: var(--display); font-weight: 400; letter-spacing: .01em; }
+.pv-example { border-radius: 16px; box-shadow: 0 0 0 3px var(--tint); }
+.pv-chip { border-radius: 10px; }
+.pv-bubble { border-radius: 24px 24px 24px 6px; border: 3px solid var(--ink); }
+
+/* ---------- covers: a vinyl record with the song code ---------- */
+.pv-cover-num { font-family: var(--read); font-weight: 800; border-radius: 50%; background: radial-gradient(circle, var(--tint) 0 40%, #1c0b10 41% 100%); color: var(--tint-ink); }
+.pv-cover-title { font-family: var(--display); font-weight: 400; }
+
+/* ---------- games in the diner ---------- */
+.pv-box-lid { border-radius: 50% 50% 14px 14px; background: linear-gradient(180deg, #f6f7f9, #c9ced6); color: var(--ink); box-shadow: inset 0 -6px 0 rgba(0, 0, 0, .08); }
+.pv-box-lid b { font-family: var(--display); font-weight: 400; }
+.pv-wheel { box-shadow: 0 0 0 clamp(6px, 1vmin, 12px) #1c0b10, 0 0 0 clamp(10px, 1.6vmin, 18px) var(--tint); }
+.pv-team { border-radius: 18px; }
+.pv-score { font-family: var(--display); font-weight: 400; }
+.pv-letter, .pv-letterbox { border-radius: 10px; }
+.pv-end .pv-big { font-family: var(--display); }
+.pv-scrub-tip { border-radius: 10px; }
+.pv-bar-show { border-radius: 999px; }
+.pv-mini span { background: var(--main); }
+
+/* ---------- the unit's own slide: the diner tray ---------- */
+.pv-tray { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; }
+.pv-tray-board { padding: clamp(12px, 2vmin, 24px); border-radius: 28px; background: linear-gradient(180deg, #f6f7f9, #c9ced6); box-shadow: inset 0 0 0 6px #aeb4bd; }
+.pv-tray-name { margin: 0 0 clamp(8px, 1.2vmin, 14px); text-align: center; font: 400 clamp(28px, 5vmin, 60px)/1 var(--display); color: var(--bar); }
+.pv-tray-items { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1.4vmin, 18px); }
+.pv-tray-items li { display: grid; justify-items: center; gap: 6px; padding: clamp(6px, 1vmin, 12px); border-radius: 20px; background: #fff; transition: box-shadow .3s ease; }
+.pv-tray-items li .pv-pic img { height: min(22vh, 220px); width: auto; }
+.pv-tray-items li span { font: 700 var(--t-read)/1.1 var(--read); }
+.pv-tray-items li.is-hit { box-shadow: 0 0 0 5px var(--good); }
+.pv-tray-ask .pv-pic img { height: min(20vh, 200px); width: auto; }
+.pv-tray .pv-verdict { font-size: var(--t-head); }
+@media (max-width: 760px) { .pv-tray { grid-template-columns: 1fr; } }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
