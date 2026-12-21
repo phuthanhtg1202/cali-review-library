@@ -617,4 +617,8 @@ button.pv-letterbox:not(.is-shown):hover{background:var(--tint-pale)}
 .pv-intro-lesson{font:700 clamp(14px,2.1vmin,24px)/1.15 var(--read);color:var(--ink-2)}
 .pv-quad.is-new .pv-quad-text{animation:quadIn .6s ease both}
 @keyframes quadIn{from{opacity:0}to{opacity:1}}
-@media (max-width:760px){.pv-quad-text{max-width:92%}.pv-quad-chips li:nth-child(n+4){display:none}}
+/* every word of the lesson is on its quarter: long phrases and long lists get smaller chips */
+.pv-quad-chips.is-many li{font-size:calc(var(--t-small) * .9)}
+.pv-quad-chips.is-long{display:grid;gap:.3em;max-width:24em}
+.pv-quad-chips.is-long li{border-radius:12px;font-size:calc(var(--t-small) * .88)}
+@media (max-width:760px){.pv-quad-text{max-width:92%}}

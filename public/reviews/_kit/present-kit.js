@@ -780,7 +780,7 @@
         const name = String(item).split(":")[0];
         if (WORD_PIECES.has(name) && W.length) {
           const long = isPhrases(W);
-          push("words", { label: long ? PLAN_LABEL.phrases : PLAN_LABEL.words, count: W.length, words: W.slice(0, long ? 2 : 6).map((w) => w.word), icon: "words" });
+          push("words", { label: long ? PLAN_LABEL.phrases : PLAN_LABEL.words, count: W.length, words: W.map((w) => w.word), long, icon: "words" });
         } else if (/^story/.test(name) && L.story) {
           const p = (L.story.panels || [])[0];
           push("story", { label: PLAN_LABEL.story, main: L.story.title || "", mainVi: L.story.titleVi || "", image: p && p.image, icon: "story" });
@@ -823,7 +823,7 @@
       const open = ctx.f > k, isNew = open && ctx.f === k + 1 && ctx.fresh;
       const body = !open ? "" : [
         it.count ? `<p class="pv-quad-count"><b>${it.count}</b> ${esc(it.label[0].replace(/^New /, "").toLowerCase())}</p>` : "",
-        it.words ? `<ul class="pv-quad-chips">${it.words.map((w) => `<li>${esc(nice(w))}</li>`).join("")}</ul>` : "",
+        it.words ? `<ul class="pv-quad-chips${it.long ? " is-long" : ""}${it.words.length > 8 ? " is-many" : ""}">${it.words.map((w) => `<li>${esc(nice(w))}</li>`).join("")}</ul>` : "",
         it.main ? `<p class="pv-quad-main${it.small || String(it.main).length > 30 ? " is-long" : ""}">${esc(nice(it.main))}</p>${vi(it.mainVi, "pv-vi pv-quad-vi")}` : "",
         it.steps && it.steps.length ? `<ol class="pv-quad-steps">${it.steps.map(([en, v]) => `<li>${esc(nice(en))}${vi(v, "pv-quad-vi")}</li>`).join("")}</ol>` : "",
         it.games ? `<ul class="pv-quad-chips">${it.games.map(([en, v]) => `<li>${esc(en)} <span lang="vi">${esc(v)}</span></li>`).join("")}</ul>` : "",
