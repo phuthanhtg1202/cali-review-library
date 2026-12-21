@@ -1,7 +1,7 @@
 /* The Family Quilt, Family and Friends 3, Starter “My family” (Student Book pages 4–7).
    The unit's content (window.PEA_UNIT), read by ../_kit/review-kit.js and drawn by assets/js/quilt.js.
-   The pictures under assets/img/ are blank placeholders for now (ART-PROMPTS.md has a prompt for each), except the
-   number pictures num-*.webp: those are finished base-ten block drawings made by code, so their counts are exact. */
+   The pictures under assets/img/ are the finished artwork (ART-PROMPTS.md has the prompt behind each), and the
+   number pictures num-*.webp are base-ten block drawings made by code, so their counts are exact. */
 (() => {
   const img = (name) => `assets/img/${name}.webp`;
   /* one word: word, Vietnamese, picture, model sentence, its Vietnamese, then extras */

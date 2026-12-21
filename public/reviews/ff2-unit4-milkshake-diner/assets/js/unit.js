@@ -2,7 +2,7 @@
    The unit's content (window.PEA_UNIT), read by ../_kit/review-kit.js and drawn by assets/js/diner.js.
    Content comes from the Student Book unit (pages 32-37): food words and the picnic story, Do you have…? / Does he have…?,
    numbers 10-100 and the counting song, the blends gr br fr, the pizza caption story, and fruit at the market.
-   Every picture in assets/img/ is a blank placeholder: ART-PROMPTS.md has a prompt for each. */
+   The pictures in assets/img/ are the finished artwork: ART-PROMPTS.md has the prompt behind each one. */
 (() => {
   const img = (name) => `assets/img/${name}.webp`;
   const fix = (from, to, vi, en) => [from, to, vi, en, "fix"];

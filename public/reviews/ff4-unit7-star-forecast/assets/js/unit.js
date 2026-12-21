@@ -1,6 +1,6 @@
 /* Star Forecast, Family and Friends 4 Unit 7 “Will it really happen?” (Student Book pages 56–61).
    The unit's content (window.PEA_UNIT), read by ../_kit/review-kit.js and drawn by assets/js/observatory.js.
-   Every picture under assets/img/ is a blank placeholder for now: ART-PROMPTS.md has the prompt for each one.
+   The pictures under assets/img/ are the finished artwork: ART-PROMPTS.md has the prompt behind each one.
    Source: the Lesson Guide of this library (public/Lesson-Guide.csv, Book 4 Unit 7), which lists each lesson's words,
    grammar, song title, phonics and reading topic. The Student Book copy we had could not be read, so the story,
    the forum posts, the mission plan, the listening people and the chant are our own short versions,

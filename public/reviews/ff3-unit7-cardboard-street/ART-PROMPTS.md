@@ -1,7 +1,7 @@
 # Cardboard Main Street: pictures
 
-52 pictures, all in `assets/img/`. Each one is a labelled placeholder now. Save the real picture over it with exactly the
-same file name and size (WebP; word pictures under about 150 KB). `assets/img/placeholders.txt` lists them.
+The 52 pictures in `assets/img/` are now the finished artwork, made from the prompts below. To redo one, save it over the old one with exactly the
+same file name and size (WebP; word pictures under about 150 KB).
 
 ## Visual direction
 

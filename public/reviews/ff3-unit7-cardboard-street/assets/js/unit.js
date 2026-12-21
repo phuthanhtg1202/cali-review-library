@@ -1,6 +1,6 @@
 /* Cardboard Main Street, Family and Friends 3 Unit 7 “Places to go!” (Student Book pages 56–61).
    The unit's content (window.PEA_UNIT), read by ../_kit/review-kit.js and drawn by assets/js/cardboard.js.
-   Every picture under assets/img/ is a blank placeholder for now: ART-PROMPTS.md has the prompt for each one.
+   The pictures under assets/img/ are the finished artwork: ART-PROMPTS.md has the prompt behind each one.
    Fluency Time! 3 (pages 62–63) comes after the unit in the book and is not part of this review. */
 (() => {
   const img = (name) => `assets/img/${name}.webp`;

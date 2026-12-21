@@ -1,6 +1,6 @@
 # The Family Quilt: pictures
 
-43 pictures in `assets/img/` are labelled placeholders now. Save the real picture over each one with exactly the same file name
+The 43 pictures in `assets/img/` are now the finished artwork, made from the prompts below. To redo one, save it over the old one with exactly the same file name
 and size (WebP; word pictures under about 150 KB). The ten number pictures `num-10.webp` … `num-100.webp` are finished:
 they are base-ten blocks drawn by code (one rod = ten), so the counts are exact. Leave them as they are.
 

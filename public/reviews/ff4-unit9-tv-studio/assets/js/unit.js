@@ -1,6 +1,6 @@
 /* Channel 9 Studio, Family and Friends 4 Unit 9 “Something new to watch!” (Student Book pages 72–77).
    The unit's content (window.PEA_UNIT), read by ../_kit/review-kit.js and drawn by assets/js/studio.js.
-   Every picture under assets/img/ is a blank placeholder for now: ART-PROMPTS.md has the prompt for each one.
+   The pictures under assets/img/ are the finished artwork: ART-PROMPTS.md has the prompt behind each one.
    Source: the Lesson Guide of this library (public/Lesson-Guide.csv, Book 4 Unit 9), which lists each lesson's words,
    grammar, song title, phonics, reading topic and writing task. The Student Book copy we had could not be read, so the
    story, the TV guide in the reading, the listening people and the list of un- words are our own short versions, and the

@@ -1,8 +1,8 @@
 # Market Basket: pictures to make
 
-Family and Friends 3, Unit 8 “I’d like a melon!” (Cali Book 3). Every picture in `assets/img/` is a **blank placeholder** with its file name on it.
-Make each picture from its prompt below, export it at the size given, and save it as WebP under the **same file name**
-(overwrite the placeholder). The page and the presentation pick it up with no code change.
+Family and Friends 3, Unit 8 “I’d like a melon!” (Cali Book 3). The 64 pictures in `assets/img/` are now the finished artwork, made from the prompts below.
+To redo a picture, make it from its prompt, export it at the size given, and save it as WebP under the **same file name**
+(overwrite the old one). The page and the presentation pick it up with no code change.
 
 ## Visual direction (the same for every picture)
 

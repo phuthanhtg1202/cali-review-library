@@ -1,6 +1,6 @@
 /* Market Basket, Family and Friends 3 Unit 8 “I’d like a melon!” (Student Book pages 64–71, Science Time included).
    The unit's content (window.PEA_UNIT), read by ../_kit/review-kit.js and drawn by assets/js/market.js.
-   Every picture under assets/img/ is a blank placeholder for now: ART-PROMPTS.md has the prompt for each one.
+   The pictures under assets/img/ are the finished artwork: ART-PROMPTS.md has the prompt behind each one.
    Source: American Family and Friends 3, 2nd edition, Student Book. The story, song, chant and recipe lines are the book's. */
 (() => {
   const img = (name) => `assets/img/${name}.webp`;
