@@ -1068,6 +1068,10 @@
       const fresh = dir > 0 && pos.f > 0;
       KICK = null;
       stage.innerHTML = sl.render({ f: pos.f, fresh });
+      if (o.immersive) { /* behind a word or story picture: the same picture, blurred and dark, so no part of the screen is empty */
+        const art = stage.querySelector(".pv-slide.pv-word, .pv-slide.pv-story"), im = art && art.querySelector(":scope > .pv-pic img");
+        if (im) { const b = document.createElement("img"); b.className = "pv-backdrop"; b.alt = ""; b.setAttribute("aria-hidden", "true"); b.src = im.getAttribute("src"); art.prepend(b); }
+      }
       if (dir !== 0 && pos.f === 0 && !scrub.on) { const a = stage.querySelector(".pv-slide"); if (a) a.classList.add(dir > 0 ? "enter-fwd" : "enter-back"); }
       fitSoon();
       $("pvWhere").innerHTML = where(sl);
