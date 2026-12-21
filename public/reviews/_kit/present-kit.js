@@ -52,7 +52,8 @@
      covers     { lessonId | "big": { image, title, titleVi, at } } a full-screen picture cover with an exciting title
      immersive  true: every slide led by a picture shows it full height beside its words, over the same picture blurred
      goals      { lessonId: [[en, vi], …] } the can-do lines for goals, review and cando (made from the lesson without it)
-     intro      { title: [en, vi], names: { kindName: [en, vi] } } the plan's heading and the names of the unit's own slides
+     intro      { title: [en, vi], names: { kindName: [en, vi] }, words: [kindName] } the plan's heading, the names of the
+                unit's own slides, and which of them bring in the lesson's words
      review     { title, prompt, cando, done: [en, vi], doneImage } the end-of-unit review's headings and its badge picture
      eyebrows   true draws the small label above each slide's text; by default it goes in the top bar  (default false)
    Read aloud starts off; the teacher turns it on with the button or A, and the choice is kept. */
@@ -815,7 +816,7 @@
       };
       flowFor(ch).forEach((item) => {
         const name = String(item).split(":")[0];
-        if (WORD_PIECES.has(name) && W.length) {
+        if ((WORD_PIECES.has(name) || (INTRO.words || []).includes(name)) && W.length) {
           const long = isPhrases(W);
           push("words", { label: long ? PLAN_LABEL.phrases : PLAN_LABEL.words, count: W.length, words: W.map((w) => w.word), long, icon: "words" });
         } else if (/^story/.test(name) && L.story) {

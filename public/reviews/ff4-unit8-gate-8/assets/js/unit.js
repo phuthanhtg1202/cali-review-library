@@ -7,6 +7,7 @@
 (() => {
   const img = (name) => `assets/img/${name}.webp`;
   /* one boarding pass at the gate: word, Vietnamese, picture, model sentence, its Vietnamese, then extras */
+  /* extras may hold zoom: [x %, y %, scale], where the presentation's close-up aims (the part the class can guess from) */
   const w = (word, vi, image, model, modelVi, extra = {}) => ({ word, vi, image: img(image), model, modelVi, ...extra });
 
   const colors = { deep: "#123c3f", accent1: "#ffb627", accent2: "#e4572e", accent3: "#7cc6fe", accent4: "#23867a", paper: "#f4f1ea", ink: "#14213d", board: "#0b1a1c" };
@@ -130,12 +131,12 @@
       id: "2", title: "How much? How many?", titleVi: "Bao nhiêu?", sub: "Ask how much or how many, and answer a lot, a little or a few", subVi: "Hỏi bao nhiêu và trả lời nhiều, một ít hay vài",
       stop: img("a-lot-coins"), page: 65, cols: 3,
       words: [
-        w("a lot of coins", "rất nhiều đồng xu", "a-lot-coins", "How many coins do we have? We have a lot of coins.", "Mình có bao nhiêu đồng xu? Mình có rất nhiều đồng xu.", { tag: "count" }),
-        w("a few coins", "vài đồng xu", "a-few-coins", "We have a few coins.", "Mình có vài đồng xu.", { tag: "count" }),
-        w("a lot of money", "rất nhiều tiền", "a-lot-money", "How much money do we have? We have a lot of money.", "Mình có bao nhiêu tiền? Mình có rất nhiều tiền.", { tag: "no count" }),
-        w("a little money", "một ít tiền", "a-little-money", "We have a little money.", "Mình có một ít tiền.", { tag: "no count" }),
-        w("a lot of luggage", "rất nhiều hành lý", "a-lot-luggage", "We have a lot of luggage!", "Mình có rất nhiều hành lý!", { tag: "no count" }),
-        w("a few magazines", "vài quyển tạp chí", "a-few-magazines", "I have a few magazines.", "Mình có vài quyển tạp chí.", { tag: "count" }),
+        w("a lot of coins", "rất nhiều đồng xu", "a-lot-coins", "How many coins do we have? We have a lot of coins.", "Mình có bao nhiêu đồng xu? Mình có rất nhiều đồng xu.", { tag: "count", zoom: [45, 65, 2] }),
+        w("a few coins", "vài đồng xu", "a-few-coins", "We have a few coins.", "Mình có vài đồng xu.", { tag: "count", zoom: [37, 68, 2.4] }),
+        w("a lot of money", "rất nhiều tiền", "a-lot-money", "How much money do we have? We have a lot of money.", "Mình có bao nhiêu tiền? Mình có rất nhiều tiền.", { tag: "no count", zoom: [55, 55, 2] }),
+        w("a little money", "một ít tiền", "a-little-money", "We have a little money.", "Mình có một ít tiền.", { tag: "no count", zoom: [40, 55, 2] }),
+        w("a lot of luggage", "rất nhiều hành lý", "a-lot-luggage", "We have a lot of luggage!", "Mình có rất nhiều hành lý!", { tag: "no count", zoom: [58, 50, 1.8] }),
+        w("a few magazines", "vài quyển tạp chí", "a-few-magazines", "I have a few magazines.", "Mình có vài quyển tạp chí.", { tag: "count", zoom: [55, 55, 2.2] }),
       ],
       grammar: { title: "How much and how many", titleVi: "How much và How many", steps: [
         { step: "Step 1 · Count it? · Đếm được không?", title: "Can you count it?", titleVi: "Có đếm được không?", formula: "one coin → two coins · money (no s)",
@@ -330,9 +331,9 @@
         w("by plane", "bằng máy bay", "plane", "We traveled by plane.", "Cả nhà đi bằng máy bay.", { tag: "go" }),
         w("by train", "bằng tàu hỏa", "train", "Leo traveled by train.", "Leo đi bằng tàu hỏa.", { tag: "go" }),
         w("by car", "bằng ô tô", "car", "Holly traveled by car.", "Holly đi bằng ô tô.", { tag: "go" }),
-        w("by boat", "bằng thuyền", "boat", "Amy traveled by boat.", "Amy đi bằng thuyền.", { tag: "go" }),
-        w("envelope", "phong bì", "envelope", "Write the address on the envelope.", "Viết địa chỉ lên phong bì.", { tag: "post" }),
-        w("stamp", "con tem", "stamp", "Put a stamp on the envelope.", "Dán một con tem lên phong bì.", { tag: "post" }),
+        w("by boat", "bằng thuyền", "boat", "Amy traveled by boat.", "Amy đi bằng thuyền.", { tag: "go", zoom: [28, 65, 2.2] }),
+        w("envelope", "phong bì", "envelope", "Write the address on the envelope.", "Viết địa chỉ lên phong bì.", { tag: "post", zoom: [60, 55, 2] }),
+        w("stamp", "con tem", "stamp", "Put a stamp on the envelope.", "Dán một con tem lên phong bì.", { tag: "post", zoom: [30, 30, 2] }),
       ],
       listen: [
         { who: "Leo", vi: "Leo", image: img("leo"), place: "the mountains", placeVi: "vùng núi", go: "by train", goVi: "bằng tàu hỏa", stay: "one week", stayVi: "một tuần" },

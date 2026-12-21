@@ -63,6 +63,28 @@
 /* games in the terminal's look */
 .pv-wheel, .pv-box, .pv-letter { font-family: var(--display); }
 
+/* ---------- today's flight plan, full-screen slides and the travel log (lesson opening, immersive, unit review) ----------
+   Night terminal glass: quarters behind a dark petrol frame, the badge in the middle like a gate sign with an amber ring,
+   numbers on amber board flaps; Anton has one weight, so its titles stay at 400. */
+.pv-intro, .pv-quad, .pv-storyall-grid > li { background: #0b1a1c; }
+.pv-quad .pv-plan-num { border-radius: 6px; background: #ffb627; color: #14213d; font-family: var(--display); font-weight: 400; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .3); }
+.pv-quad .pv-plan-icon svg { stroke: #ffb627; }
+.pv-quad-label, .pv-quad-main, .pv-quad-count b, .pv-intro-badge .pv-intro-title, .pv-cover-hero, .pv-cover-chip, .pv-review-name, .pv-rmap-name, .pv-cando-name { font-weight: 400; letter-spacing: .02em; }
+.pv-quad.is-here { box-shadow: inset 0 0 0 6px #ffb627; }
+.pv-intro-badge { background: #f4f7f7; box-shadow: 0 0 0 8px #0b1a1c, 0 0 0 12px #ffb627, 0 24px 46px -14px rgba(0, 0, 0, .7); }
+.pv-intro-num { border-radius: 10px; background: #123c3f; color: #ffb627; font-weight: 400; }
+.pv-intro-badge .pv-intro-title { color: #123c3f; }
+.pv-cover-chip .pv-cover-num { border-radius: 8px; }
+.pv-cover-full .pv-cover-count { background: #ffb627; color: #14213d; }
+[data-immersive] .pv-flipboard .pv-text { gap: clamp(12px, 2vh, 22px); }
+[data-immersive] .pv-fb-say { color: #fff; }
+[data-immersive] .pv-fb-hint { color: rgba(255, 255, 255, .9); }
+.pv-review-grid li, .pv-rmap li, .pv-cando-list > li { border-radius: 14px; }
+.pv-goal-list.is-done .pv-goal-check { border-radius: 6px; border-color: #c98a12; background: #ffb627; }
+.pv-goal-list.is-done .pv-goal-check svg { stroke: #14213d; }
+.pv-cando-done img { border-radius: 18px; border: 8px solid #123c3f; box-shadow: 0 0 0 4px #ffb627; }
+.pv-cando-done .pv-big { color: #123c3f; }
+
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
