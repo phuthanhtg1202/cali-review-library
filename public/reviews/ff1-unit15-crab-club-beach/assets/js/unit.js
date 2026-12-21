@@ -5,6 +5,7 @@
 (() => {
   const img = (name) => `assets/img/${name}.webp`;
   /* one word card: word, Vietnamese, picture, model sentence, its Vietnamese, then extras */
+  /* extras may hold zoom: [x %, y %, scale], where the presentation's close-up aims (the part the class can guess from) */
   const w = (word, vi, image, model, modelVi, extra = {}) => ({ word, vi, image: img(image), model, modelVi, ...extra });
 
   const colors = { deep: "#8c3a10", accent1: "#ffe08a", accent2: "#0f6f86", accent3: "#9fe3d6", accent4: "#b0306a", paper: "#fff6e5", ink: "#2a1a14" };
@@ -268,10 +269,10 @@
       id: "6", title: "Beach games", titleVi: "Trò chơi trên biển", sub: "Listen, choose A or B, and find the doing words", subVi: "Nghe, chọn A hay B, và tìm động từ",
       stop: img("frisbee"), page: 125, cols: 4,
       words: [
-        w("play soccer", "chơi bóng đá", "soccer", "Let’s play soccer.", "Cùng chơi bóng đá nhé."),
-        w("play frisbee", "chơi ném đĩa", "frisbee", "Let’s play frisbee.", "Cùng chơi ném đĩa nhé."),
-        w("put on sunscreen", "thoa kem chống nắng", "put-sunscreen", "Let’s put on sunscreen.", "Cùng thoa kem chống nắng nhé."),
-        w("play with a bat and ball", "chơi gậy và bóng", "bat-ball", "Let’s play with a bat and ball.", "Cùng chơi gậy và bóng nhé."),
+        w("play soccer", "chơi bóng đá", "soccer", "Let’s play soccer.", "Cùng chơi bóng đá nhé.", { zoom: [50, 70, 2.2] }),
+        w("play frisbee", "chơi ném đĩa", "frisbee", "Let’s play frisbee.", "Cùng chơi ném đĩa nhé.", { zoom: [50, 35, 2.2] }),
+        w("put on sunscreen", "thoa kem chống nắng", "put-sunscreen", "Let’s put on sunscreen.", "Cùng thoa kem chống nắng nhé.", { zoom: [50, 45, 2] }),
+        w("play with a bat and ball", "chơi gậy và bóng", "bat-ball", "Let’s play with a bat and ball.", "Cùng chơi gậy và bóng nhé.", { zoom: [42, 52, 2.2] }),
         w("find crabs and shells", "tìm cua và vỏ sò", "crabs-shells", "Let’s find crabs and shells.", "Cùng tìm cua và vỏ sò nhé."),
         w("run", "chạy", "run", "Let’s run.", "Cùng chạy nào."),
         w("walk", "đi bộ", "walk", "Let’s walk.", "Cùng đi bộ nào."),

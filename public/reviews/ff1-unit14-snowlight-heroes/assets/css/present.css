@@ -83,9 +83,9 @@
 
 /* ---------- the unit's own slide: can or can't? ---------- */
 .pv-power { grid-template-columns: auto minmax(0, 1fr); }
-.pv-power-pic { position: relative; justify-self: end; }
-.pv-power-pic .pv-pic img { height: min(46vh, 520px); max-width: min(40vw, 680px); }
-.pv-power-badge { position: absolute; top: -18px; right: -18px; display: grid; place-items: center; width: clamp(64px, 10vmin, 120px); height: clamp(64px, 10vmin, 120px);
+.pv-power > .pv-pic { position: relative; justify-self: end; }
+.pv-power > .pv-pic img { height: min(46vh, 520px); max-width: min(40vw, 680px); }
+.pv-power-badge { position: absolute; top: clamp(10px, 2vmin, 24px); right: clamp(10px, 2vmin, 24px); display: grid; place-items: center; width: clamp(64px, 10vmin, 120px); height: clamp(64px, 10vmin, 120px);
   border: 5px solid #0e1a2e; border-radius: 50%; color: #ffffff; font: 700 clamp(38px, 6vmin, 72px)/1 var(--read); }
 .pv-power-badge.is-yes { background: var(--good); } .pv-power-badge.is-no { background: var(--bad); }
 .pv-power .pv-ask { font: 400 var(--t-head)/1.15 var(--display); letter-spacing: .04em; }
@@ -96,7 +96,38 @@
 .pv-power-opts li.is-right { background: #ffd23f; }
 .pv-power-opts li.is-out { opacity: .3; }
 .pv-power .pv-verdict { font-size: var(--t-head); }
-@media (max-width: 760px) { .pv-power { grid-template-columns: 1fr; } .pv-power-pic { justify-self: center; } .pv-power-pic .pv-pic img { height: 30vh; max-width: 80vw; } }
+@media (max-width: 760px) { .pv-power { grid-template-columns: 1fr; } .pv-power > .pv-pic { justify-self: center; } .pv-power > .pv-pic img { height: 30vh; max-width: 80vw; } }
+
+/* ---------- today's hero plan, full-screen slides and the hero file (lesson opening, immersive, unit review) ----------
+   A comic page at night: quarters in plum panels with thick ink gutters, the badge in the middle like a comic issue stamp
+   with a yellow ring, numbers on yellow panel tags with an ink drop shadow; Bangers has one weight, so its titles stay at 400. */
+.pv-intro, .pv-quad, .pv-storyall-grid > li { background: #2a0f2f; }
+.pv-quad .pv-plan-num { border: 3px solid #0e1a2e; border-radius: 4px; background: #ffd23f; color: #0e1a2e; font-family: var(--display); font-weight: 400; box-shadow: 3px 3px 0 #0e1a2e; transform: rotate(-3deg); }
+.pv-quad .pv-plan-icon svg { stroke: #ffd23f; }
+.pv-quad-label, .pv-quad-main, .pv-quad-count b, .pv-intro-badge .pv-intro-title, .pv-cover-hero, .pv-cover-chip, .pv-review-name, .pv-rmap-name, .pv-cando-name { font-weight: 400; letter-spacing: .03em; }
+.pv-quad.is-here { box-shadow: inset 0 0 0 6px #ffd23f; }
+.pv-quad-chips li { border: 2px solid #0e1a2e; border-radius: 4px; background: #ffffff; color: #0e1a2e; }
+.pv-intro-badge { background: #ffffff; background-image: radial-gradient(rgba(15, 125, 176, .14) 1.4px, transparent 1.6px); background-size: 12px 12px;
+  box-shadow: 0 0 0 6px #0e1a2e, 0 0 0 12px #ffd23f, 0 0 0 16px #0e1a2e, 0 24px 46px -14px rgba(0, 0, 0, .7); }
+.pv-intro-num { border: 3px solid #0e1a2e; border-radius: 4px; background: #c62b3c; color: #ffffff; font-weight: 400; transform: rotate(-4deg); }
+.pv-intro-badge .pv-intro-title { color: #3c1642; }
+.pv-cover-chip .pv-cover-num { border-radius: 4px; }
+.pv-cover-full .pv-cover-count { border: 3px solid #0e1a2e; border-radius: 4px; background: #ffd23f; color: #0e1a2e; }
+.pv-review-head .pv-cover-num { box-shadow: 5px 5px 0 #0e1a2e; }
+.pv-rmap li, .pv-review-grid li, .pv-cando-list > li { border: 3px solid #0e1a2e; border-radius: 4px; box-shadow: inset 0 6px 0 var(--tint), 5px 5px 0 #0e1a2e; }
+.pv-rmap img, .pv-review-grid img { border: 3px solid #0e1a2e; border-radius: 2px; }
+.pv-review-talk .pv-bubble { border: 3px solid #0e1a2e; }
+.pv-goal-check { border-radius: 4px; border-color: #0e1a2e; }
+.pv-goal-list.is-done .pv-goal-check { border-color: #0e1a2e; background: #ffd23f; }
+.pv-goal-list.is-done .pv-goal-check svg { stroke: #0e1a2e; }
+.pv-cando-list > li.is-ticked { background: #fff7da; }
+.pv-cando-done img { border: 8px solid #0e1a2e; border-radius: 4px; box-shadow: 10px 10px 0 #ffd23f; }
+.pv-cando-done .pv-big { color: #c62b3c; }
+/* can or can't on the blurred backdrop: the question white, the CAN / CAN'T cards keep dark ink */
+[data-immersive] .pv-power .pv-text { gap: clamp(12px, 2vh, 22px); }
+[data-immersive] .pv-power-opts li { text-shadow: none; }
+[data-immersive] .pv-power-opts li.is-out { opacity: .45; }
+[data-immersive] .pv-power .pv-verdict { color: #ffd23f; }
 
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }

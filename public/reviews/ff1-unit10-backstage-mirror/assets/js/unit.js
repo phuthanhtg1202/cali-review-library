@@ -4,6 +4,7 @@
 (() => {
   const img = (name) => `assets/img/${name}.webp`;
   /* one word card: word, Vietnamese, picture, model sentence, its Vietnamese, then extras (tag = the card's bulb colour) */
+  /* extras may hold zoom: [x %, y %, scale], where the presentation's close-up aims (the hair the class can guess from) */
   const w = (word, vi, image, model, modelVi, extra = {}) => ({ word, vi, image: img(image), model, modelVi, ...extra });
 
   const colors = { deep: "#2a0a1c", accent1: "#ffc94a", accent2: "#b4233a", accent3: "#f59ec0", accent4: "#6b2e8a", paper: "#fff7ee", ink: "#24122a" };
@@ -33,12 +34,12 @@
       id: "1", title: "Hair words", titleVi: "Từ tả mái tóc", sub: "Rosy and Tim each have a new friend", subVi: "Rosy và Tim đều có một người bạn mới",
       stop: img("curly"), page: 80, cols: 3,
       words: [
-        w("long", "dài", "long", "She has long hair.", "Bạn ấy có mái tóc dài.", { tag: "gold" }),
-        w("short", "ngắn", "short", "He has short hair.", "Bạn ấy có mái tóc ngắn.", { tag: "rose" }),
-        w("blond", "vàng hoe", "blond", "He has blond hair.", "Bạn ấy có mái tóc vàng hoe.", { tag: "violet" }),
-        w("brown", "màu nâu", "brown", "He has brown hair.", "Bạn ấy có mái tóc màu nâu.", { tag: "red" }),
-        w("curly", "xoăn", "curly", "He has curly hair.", "Bạn ấy có mái tóc xoăn.", { tag: "gold" }),
-        w("straight", "thẳng", "straight", "She has straight hair.", "Bạn ấy có mái tóc thẳng.", { tag: "rose" }),
+        w("long", "dài", "long", "She has long hair.", "Bạn ấy có mái tóc dài.", { tag: "gold", zoom: [22, 70, 2.2] }),
+        w("short", "ngắn", "short", "He has short hair.", "Bạn ấy có mái tóc ngắn.", { tag: "rose", zoom: [50, 12, 2.2] }),
+        w("blond", "vàng hoe", "blond", "He has blond hair.", "Bạn ấy có mái tóc vàng hoe.", { tag: "violet", zoom: [50, 12, 2.2] }),
+        w("brown", "màu nâu", "brown", "He has brown hair.", "Bạn ấy có mái tóc màu nâu.", { tag: "red", zoom: [45, 15, 2.2] }),
+        w("curly", "xoăn", "curly", "He has curly hair.", "Bạn ấy có mái tóc xoăn.", { tag: "gold", zoom: [72, 30, 2.4] }),
+        w("straight", "thẳng", "straight", "She has straight hair.", "Bạn ấy có mái tóc thẳng.", { tag: "rose", zoom: [22, 55, 2.2] }),
       ],
       grammar: { kind: "talk", title: "Useful language", titleVi: "Mẫu câu hữu ích", steps: [
         { step: "Step 1 · A new friend · Bạn mới", title: "Show a new friend", titleVi: "Giới thiệu bạn mới", formula: "I have + a new friend. → This is + name.",

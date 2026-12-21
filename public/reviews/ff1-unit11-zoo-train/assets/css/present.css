@@ -49,16 +49,38 @@
 /* no eyebrow labels above titles (the teacher asked): the slide says what it is by itself */
 .pv-kicker, .pv-cover-kicker { display: none; }
 
-/* the Like-o-meter: the animal in its pen, a height post, then the thumb and the sentence */
+/* the Like-o-meter: the animal full height, then the words with the height post beside them, the thumb and the sentence */
 .pv-meter { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(16px, 3vw, 44px); align-items: center; }
-.pv-meter-pen { display: grid; grid-template-columns: 1fr clamp(48px, 6vw, 80px); gap: 14px; align-items: end; }
-.pv-meter-pen .pv-pic { max-height: 52vh; }
+.pv-meter > .pv-pic { max-height: 52vh; }
+.pv-meter .pv-text { display: grid; grid-template-columns: minmax(0, 1fr) clamp(48px, 6vw, 80px); gap: clamp(14px, 2vw, 28px); align-items: end; }
 .pv-post { position: relative; display: block; height: min(46vh, 360px); border-radius: 12px; background: repeating-linear-gradient(0deg, #f6e6c6 0 30px, #ead3a6 30px 33px); }
 .pv-post i { position: absolute; left: 8px; right: 8px; bottom: 8px; height: calc(var(--h, 0) * 22%); border-radius: 8px; background: #ffd23f; transition: height .4s; }
 .pv-meter-line { margin: .3em 0 0; font:700 clamp(28px, 4vw, 50px)/1.15 var(--display); color: #2d3a2a; }
 .pv-meter-line.is-why { color: #2f7d4a; }
 .pv-meter.is-not .pv-meter-line:first-of-type { color: #d9412b; }
+/* on the dark blurred backdrop the sentence stays light */
+[data-immersive] .pv-meter .pv-meter-line { color: #fff; }
+[data-immersive] .pv-meter .pv-meter-line.is-why { color: #ffd23f; }
+[data-immersive] .pv-meter.is-not .pv-meter-line:first-of-type { color: #ffc2b5; }
 @media (max-width: 760px) { .pv-meter { grid-template-columns: 1fr; } }
+
+/* ---------- today's train ride, full-screen slides and the zoo diary (lesson opening, immersive, unit review) ----------
+   Zoo line: quarters behind a moss-green frame, the badge in the middle like a round station sign on a wooden post,
+   numbers on sunflower ticket stubs, wooden signboards for the review cards. */
+.pv-intro, .pv-quad, .pv-storyall-grid > li { background: #1f281d; }
+.pv-quad .pv-plan-num { border-radius: 8px 8px 4px 4px; background: #ffd23f; color: #1d2333; font-family: var(--display); box-shadow: inset 0 -3px 0 #d9a90f; }
+.pv-quad .pv-plan-icon svg { stroke: #ffd23f; }
+.pv-quad.is-here { box-shadow: inset 0 0 0 6px #ffd23f; }
+.pv-intro-badge { background: #fff8e8; box-shadow: 0 0 0 8px #2d3a2a, 0 0 0 12px #8a5a2b, 0 24px 46px -14px rgba(0, 0, 0, .7); }
+.pv-intro-num { border-radius: 12px 12px 6px 6px; background: #2f7d4a; color: #fff; }
+.pv-intro-badge .pv-intro-title { color: #2d3a2a; }
+.pv-cover-chip .pv-cover-num { border-radius: 14px 14px 8px 8px; }
+.pv-cover-full .pv-cover-count { background: #ffd23f; color: #1d2333; }
+.pv-review-grid li, .pv-rmap li, .pv-cando-list > li { border-radius: 16px; box-shadow: inset 0 0 0 3px #e6d7b8, 0 5px 0 -1px #8a5a2b; }
+.pv-goal-list.is-done .pv-goal-check { border-radius: 8px; border-color: #215c36; background: #2f7d4a; }
+.pv-goal-list.is-done .pv-goal-check svg { stroke: #fff; }
+.pv-cando-done img { border-radius: 20px; border: 8px solid #f6e6c6; box-shadow: 0 0 0 4px #8a5a2b; }
+.pv-cando-done .pv-big { color: #2f7d4a; }
 
 /* games in the zoo's look */
 .pv-wheel, .pv-box, .pv-letter { font-family: var(--display); font-weight: 700; }

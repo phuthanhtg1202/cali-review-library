@@ -6,6 +6,7 @@
 (() => {
   const img = (name) => `assets/img/${name}.webp`;
   /* one word card: word, Vietnamese, picture, model sentence, its Vietnamese, then extras */
+  /* extras may hold zoom: [x %, y %, scale], where the presentation's close-up aims (the part the class can guess from) */
   const w = (word, vi, image, model, modelVi, extra = {}) => ({ word, vi, image: img(image), model, modelVi, ...extra });
   /* questions: multiple choice, true/false, typed, scramble */
   const mc = (id, lesson, prompt, answer, options, image, extra = {}) => ({ id, lesson, mode: "mc", prompt, answer, options, ...(image ? { image: img(image) } : {}), ...extra });
@@ -295,10 +296,10 @@
       id: "6", title: "At the café", titleVi: "Ở quán cà phê", sub: "Listen, ask and answer, and the n’t words.", subVi: "Nghe, hỏi đáp và các từ có n’t.",
       stop: img("cafe-dad"), page: 101, cols: 4,
       words: [
-        w("sandwich", "bánh mì kẹp", "sandwich", "Do you like sandwiches?", "Bạn có thích bánh mì kẹp không?", { tag: "yellow" }),
-        w("sundae", "kem ly", "sundae", "I like strawberry sundaes.", "Mình thích kem ly dâu.", { tag: "red" }),
-        w("shorts", "quần soóc", "shorts", "They aren’t my shorts.", "Đó không phải quần soóc của mình.", { tag: "blue" }),
-        w("sister", "chị gái / em gái", "sister", "She isn’t my sister.", "Bạn ấy không phải chị em gái của mình.", { tag: "green" }),
+        w("sandwich", "bánh mì kẹp", "sandwich", "Do you like sandwiches?", "Bạn có thích bánh mì kẹp không?", { tag: "yellow", zoom: [50, 55, 2.2] }),
+        w("sundae", "kem ly", "sundae", "I like strawberry sundaes.", "Mình thích kem ly dâu.", { tag: "red", zoom: [50, 32, 2.2] }),
+        w("shorts", "quần soóc", "shorts", "They aren’t my shorts.", "Đó không phải quần soóc của mình.", { tag: "blue", zoom: [50, 62, 2] }),
+        w("sister", "chị gái / em gái", "sister", "She isn’t my sister.", "Bạn ấy không phải chị em gái của mình.", { tag: "green", zoom: [50, 40, 2] }),
       ],
       listen: {
         title: "Listen and draw 🙂 or 🙁", titleVi: "Nghe và chọn mặt cười hoặc mặt buồn", choose: true,

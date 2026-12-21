@@ -5,6 +5,7 @@
 (() => {
   const img = (name) => `assets/img/${name}.webp`;
   /* one word: word, Vietnamese, picture, model sentence, its Vietnamese, then extras */
+  /* extras may hold zoom: [x %, y %, scale], where the presentation's close-up aims (the part the class can guess from) */
   const w = (word, vi, image, model, modelVi, extra = {}) => ({ word, vi, image: img(image), model, modelVi, ...extra });
 
   const colors = { deep: "#285619", accent1: "#ffb36b", accent2: "#7a3b69", accent3: "#9fd8cb", accent4: "#c2452d", paper: "#fff7ec", ink: "#2a1d18" };
@@ -33,12 +34,12 @@
       id: "1", title: "Clean up!", titleVi: "Dọn dẹp nào!", sub: "Things in my bedroom, and Rosy’s story", subVi: "Đồ vật trong phòng ngủ và câu chuyện của Rosy",
       stop: img("story-2"), page: 104, cols: 3,
       words: [
-        w("rug", "tấm thảm", "rug", "There’s a doll on the rug.", "Có một con búp bê trên thảm."),
-        w("bed", "cái giường", "bed", "There are books under the bed.", "Có mấy quyển sách dưới gầm giường."),
-        w("cabinet", "cái tủ", "cabinet", "The doll is in the cabinet.", "Con búp bê ở trong tủ."),
-        w("shelf", "cái kệ", "shelf", "The books are on the shelf.", "Mấy quyển sách ở trên kệ."),
-        w("pillow", "cái gối", "pillow", "There’s a pillow on the bed.", "Có một cái gối trên giường."),
-        w("blanket", "cái chăn", "blanket", "There’s a blanket on the bed.", "Có một cái chăn trên giường."),
+        w("rug", "tấm thảm", "rug", "There’s a doll on the rug.", "Có một con búp bê trên thảm.", { zoom: [20, 78, 2.4] }),
+        w("bed", "cái giường", "bed", "There are books under the bed.", "Có mấy quyển sách dưới gầm giường.", { zoom: [65, 35, 2.2] }),
+        w("cabinet", "cái tủ", "cabinet", "The doll is in the cabinet.", "Con búp bê ở trong tủ.", { zoom: [50, 50, 2.4] }),
+        w("shelf", "cái kệ", "shelf", "The books are on the shelf.", "Mấy quyển sách ở trên kệ.", { zoom: [85, 58, 2.4] }),
+        w("pillow", "cái gối", "pillow", "There’s a pillow on the bed.", "Có một cái gối trên giường.", { zoom: [85, 20, 2.4] }),
+        w("blanket", "cái chăn", "blanket", "There’s a blanket on the bed.", "Có một cái chăn trên giường.", { zoom: [75, 60, 2.2] }),
       ],
       grammar: { kind: "talk", title: "Useful language", titleVi: "Mẫu câu hữu ích", steps: [
         { step: "Step 1 · Look! · Nhìn kìa!", title: "Show what you see", titleVi: "Chỉ cho người khác thấy", formula: "Look, + there’s + a + thing + on the + place.",

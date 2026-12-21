@@ -4,6 +4,7 @@
 (() => {
   const img = (name) => `assets/img/${name}.webp`;
   /* one word card: word, Vietnamese, picture, model sentence, its Vietnamese, then extras (tag = the panel colour) */
+  /* extras may hold zoom: [x %, y %, scale], where the presentation's close-up aims (the part the class can guess from) */
   const w = (word, vi, image, model, modelVi, extra = {}) => ({ word, vi, image: img(image), model, modelVi, ...extra });
 
   const colors = { deep: "#3c1642", accent1: "#ffd23f", accent2: "#ef476f", accent3: "#b5f2ff", accent4: "#0f7db0", paper: "#f4f9ff", ink: "#0e1a2e" };
@@ -71,10 +72,10 @@
       id: "2", title: "Can he fly?", titleVi: "Bạn ấy bay được không?", sub: "can, can’t, and asking with Can …?", subVi: "can, can’t và câu hỏi Can …?",
       stop: img("learn-fly"), page: 113, cols: 4,
       words: [
-        w("toy", "đồ chơi", "toy", "He’s a toy.", "Bạn ấy là đồ chơi.", { tag: "blue" }),
-        w("doll", "búp bê", "doll", "This doll can’t talk.", "Con búp bê này không nói được.", { tag: "red" }),
-        w("play soccer", "chơi bóng đá", "play-soccer", "Can he play soccer? Yes, he can.", "Bạn ấy chơi bóng đá được không? Có.", { tag: "yellow" }),
-        w("smart", "giỏi, thông minh", "smart", "You are smart, Action Boy!", "Action Boy giỏi quá!", { tag: "blue" }),
+        w("toy", "đồ chơi", "toy", "He’s a toy.", "Bạn ấy là đồ chơi.", { tag: "blue", zoom: [50, 40, 2] }),
+        w("doll", "búp bê", "doll", "This doll can’t talk.", "Con búp bê này không nói được.", { tag: "red", zoom: [50, 38, 2.2] }),
+        w("play soccer", "chơi bóng đá", "play-soccer", "Can he play soccer? Yes, he can.", "Bạn ấy chơi bóng đá được không? Có.", { tag: "yellow", zoom: [50, 72, 2.2] }),
+        w("smart", "giỏi, thông minh", "smart", "You are smart, Action Boy!", "Action Boy giỏi quá!", { tag: "blue", zoom: [45, 45, 1.8] }),
       ],
       grammar: { title: "can and can’t", titleVi: "can và can’t", steps: [
         { step: "Step 1 · can · làm được", title: "He can fly.", titleVi: "Bạn ấy bay được.", formula: "He / She + can + action.",

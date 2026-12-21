@@ -86,8 +86,8 @@
 
 /* ---------- the unit's own slide: where does it go? ---------- */
 .pv-tidy { grid-template-columns: auto minmax(0, 1fr); }
-.pv-tidy-thing { display: grid; gap: clamp(8px, 1.2vmin, 14px); justify-self: end; justify-items: center; }
-.pv-tidy-thing .pv-pic img { height: min(44vh, 500px); max-width: min(40vw, 680px); }
+.pv-tidy > .pv-pic { justify-self: end; }
+.pv-tidy > .pv-pic img { height: min(44vh, 500px); max-width: min(40vw, 680px); }
 .pv-tidy-word { font:700 clamp(26px, 4.6vmin, 60px)/1.05 var(--display); color: #285619; }
 .pv-tidy-places { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 1.6vmin, 20px); margin: 0; padding: 0; list-style: none; }
 .pv-tidy-places li { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 12px; padding: clamp(8px, 1.2vmin, 14px); border-radius: 12px; background: var(--card); box-shadow: 0 0 0 3px var(--edge); transition: opacity .3s ease, box-shadow .3s ease; }
@@ -98,7 +98,32 @@
 .pv-tidy-places li.is-out { opacity: .35; }
 .pv-tidy .pv-verdict { font-size: var(--t-head); }
 .pv-tidy .pv-ask { font: 700 var(--t-head)/1.2 var(--read); }
-@media (max-width: 760px) { .pv-tidy { grid-template-columns: 1fr; } .pv-tidy-thing { justify-self: center; } .pv-tidy-thing .pv-pic img { height: 30vh; max-width: 80vw; } .pv-tidy-places { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .pv-tidy { grid-template-columns: 1fr; } .pv-tidy > .pv-pic { justify-self: center; } .pv-tidy > .pv-pic img { height: 30vh; max-width: 80vw; } .pv-tidy-places { grid-template-columns: 1fr; } }
+
+/* ---------- today's tidy list, full-screen slides and the tidy-up chart (lesson opening, immersive, unit review) ----------
+   Rosy's chest of drawers: quarters behind a dark walnut frame, the badge in the middle as a cream drawer label held by a brass ring,
+   numbers on round brass knobs; Fraunces is set at 700 throughout. */
+.pv-intro, .pv-quad, .pv-storyall-grid > li { background: #3b2516; }
+.pv-quad .pv-plan-num { border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffe2a8, #e0a84a 60%, #a8733f); color: #2a1d18; font-family: var(--display); font-weight: 700; box-shadow: 0 3px 0 rgba(0, 0, 0, .35); }
+.pv-quad .pv-plan-icon svg { stroke: #ffb36b; }
+.pv-quad-label, .pv-quad-main, .pv-intro-badge .pv-intro-title, .pv-cover-hero, .pv-cover-chip, .pv-review-name, .pv-rmap-name, .pv-cando-name { font-family: var(--display); font-weight: 700; }
+.pv-quad.is-here { box-shadow: inset 0 0 0 6px #ffb36b; }
+.pv-intro-badge { background: #fff7ec; box-shadow: 0 0 0 6px #e0a84a, 0 0 0 16px #6e4628, 0 24px 46px -14px rgba(0, 0, 0, .7); }
+.pv-intro-num { background: #285619; color: #fff7ec; font-family: var(--display); font-weight: 700; }
+.pv-intro-badge .pv-intro-title { color: #285619; }
+.pv-cover-chip .pv-cover-num { box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .22), 0 0 0 3px #e0a84a; }
+.pv-cover-full .pv-cover-count { background: #ffb36b; color: #2a1d18; }
+/* immersive: text beside the full-height picture is white; the place cards stay dark on white */
+[data-immersive] .pv-slide.is-imm > .pv-text .pv-big, [data-immersive] .pv-tidy .pv-tidy-word { color: #fff; }
+[data-immersive] .pv-tidy .pv-text { gap: clamp(10px, 1.8vh, 20px); }
+[data-immersive] .pv-tidy-places b { color: var(--ink); text-shadow: none; }
+[data-immersive] .pv-tidy-places span { color: var(--ink-2); text-shadow: none; }
+.pv-review-grid li, .pv-rmap li, .pv-cando-list > li { border-radius: 8px; box-shadow: 0 0 0 3px var(--tint); }
+.pv-goal-list.is-done .pv-goal-check { border-radius: 50%; border-color: #1d4211; background: #285619; }
+.pv-goal-list.is-done .pv-goal-check svg { stroke: #fff7ec; }
+.pv-cando-list > li.is-ticked { background: #f1f7ec; }
+.pv-cando-done img { border-radius: 6px; border: 10px solid #c98d4f; box-shadow: 0 0 0 4px #6e4628; }
+.pv-cando-done .pv-big { color: #285619; }
 
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }

@@ -89,7 +89,7 @@
 
 /* ---------- the unit's own slide: Let's go! ---------- */
 .pv-letsgo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(16px, 3vmin, 40px); }
-.pv-letsgo-pic .pv-pic img { max-height: 56vh; }
+.pv-letsgo > .pv-pic img { max-height: 56vh; }
 .pv-letsgo-talk { display: grid; gap: clamp(8px, 1.6vmin, 16px); justify-items: start; }
 .pv-letsgo-ask { margin: 0; padding: clamp(12px, 2vmin, 22px) clamp(16px, 2.6vmin, 30px); border-radius: 28px 28px 28px 6px; border: 3px solid #2a1a14; background: #fff;
   font: 400 clamp(30px, 5.6vmin, 64px)/1.1 var(--display); color: #8c3a10; box-shadow: 6px 6px 0 var(--tint); }
@@ -98,6 +98,35 @@
 .pv-letsgo-wait { margin: 0; font: 700 clamp(22px, 3.6vmin, 40px)/1.2 var(--read); color: var(--ink-2); }
 .pv-letsgo-wait [lang="vi"] { display: inline; }
 @media (max-aspect-ratio: 1/1) { .pv-letsgo { grid-template-columns: 1fr; } }
+
+/* ---------- today's beach plan, full-screen slides and the beach diary (lesson opening, immersive, unit review) ----------
+   A screen-printed beach poster: quarters on deep sand-brown with a teal sea line, the badge in the middle as a striped parasol
+   seen from above, numbers in sun-yellow circles with an off-register teal shadow; Calistoga has one weight, so its titles stay at 400. */
+.pv-intro, .pv-quad, .pv-storyall-grid > li { background: #4c1e06; }
+.pv-quad .pv-plan-num { border: 3px solid #2a1a14; border-radius: 50%; background: #ffcf4a; color: #2a1a14; font-family: var(--display); font-weight: 400; box-shadow: 4px 4px 0 #0f6f86; }
+.pv-quad .pv-plan-icon svg { stroke: #ffcf4a; }
+.pv-quad-label, .pv-quad-main, .pv-quad-count b, .pv-intro-badge .pv-intro-title, .pv-cover-hero, .pv-cover-chip, .pv-review-name, .pv-rmap-name, .pv-cando-name { font-weight: 400; }
+.pv-quad.is-here { box-shadow: inset 0 0 0 6px #ffcf4a, inset 0 -14px 0 #0f6f86; }
+.pv-quad-chips li { border: 2px solid #2a1a14; border-radius: 999px; background: #fff6e5; color: #2a1a14; }
+.pv-intro-badge { background: #fff6e5; box-shadow: 0 0 0 8px #4c1e06, 0 0 0 14px #ffcf4a, 0 0 0 18px #2a1a14, 0 24px 46px -14px rgba(0, 0, 0, .7); }
+.pv-intro-num { border-radius: 50%; color: #8c3a10; font-weight: 400; box-shadow: 0 0 0 3px #2a1a14;
+  background: radial-gradient(circle, #fff6e5 0 40%, transparent 41%), repeating-conic-gradient(#ffcf4a 0 22.5deg, #fff 22.5deg 45deg); }
+.pv-intro-badge .pv-intro-title { color: #8c3a10; }
+.pv-cover-full .pv-cover-count { border: 3px solid #2a1a14; border-radius: 999px; background: #ffe08a; color: #2a1a14; }
+.pv-rmap li, .pv-review-grid li, .pv-cando-list > li { border: 3px solid #2a1a14; border-radius: 18px; box-shadow: inset 0 6px 0 var(--tint), 6px 6px 0 #0f6f86; }
+.pv-rmap img, .pv-review-grid img { border-radius: 10px; border: 3px solid #2a1a14; }
+.pv-review-talk .pv-bubble { border: 3px solid #2a1a14; }
+.pv-goal-check { border-color: #8c3a10; }
+.pv-goal-list.is-done .pv-goal-check { border-color: #2a1a14; background: #ffcf4a; }
+.pv-goal-list.is-done .pv-goal-check svg { stroke: #2a1a14; }
+.pv-cando-list > li.is-ticked { background: #fff3cc; }
+.pv-cando-done img { border: 8px solid #fff; border-radius: 14px; box-shadow: 0 0 0 3px #2a1a14, 12px 12px 0 #0f6f86; }
+.pv-cando-done .pv-big { color: #8c3a10; }
+/* on the blurred backdrop the big word and the wait line turn white; the Let's go! bubbles keep their dark ink */
+[data-immersive] .pv-slide.is-imm .pv-big { color: #fff; text-shadow: 0 2px 14px rgba(0, 0, 0, .5); }
+[data-immersive] .pv-letsgo .pv-text { gap: clamp(12px, 2vh, 22px); }
+[data-immersive] .pv-letsgo-ask, [data-immersive] .pv-letsgo-yes { text-shadow: none; }
+[data-immersive] .pv-letsgo-wait { color: #fff; }
 
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }

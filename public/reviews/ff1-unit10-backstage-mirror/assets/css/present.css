@@ -78,20 +78,41 @@
 .pv-mini span { background: var(--main); }
 .ps-why { font-family: var(--hand); }
 
-/* ---------- the unit's own slide: the misty mirror ---------- */
+/* ---------- the unit's own slide: the misty mirror (the picture is the mirror, full height beside the words) ---------- */
 .pv-mirror { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4vmin; align-items: center; }
-.pv-mirror-frame { position: relative; padding: clamp(14px, 2.4vmin, 26px); border-radius: 30px; background: #3e2a33; box-shadow: inset 0 0 0 5px var(--main); }
-.pv-mirror-bulbs { position: absolute; inset: 6px; border-radius: 24px; pointer-events: none;
-  background: radial-gradient(circle, #fff6c9 0 6px, transparent 7px) 0 0 / 30px 30px;
-  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); padding: 9px; }
-.pv-mirror-glass { overflow: hidden; border-radius: 16px; background: #eef6fb; max-height: 58vh; }
-.pv-mirror-glass .pv-pic, .pv-mirror-glass img { filter: blur(18px) saturate(.6); transition: filter .9s ease; }
-.pv-mirror-frame.is-clear .pv-mirror-glass .pv-pic, .pv-mirror-frame.is-clear .pv-mirror-glass img { filter: none; }
+.pv-mirror-pic { overflow: hidden; }
+.pv-mirror-pic img { filter: blur(18px) saturate(.6); transition: filter .9s ease; }
+.pv-mirror-pic.is-clear img { filter: none; }
 .pv-mirror-clue { margin: .4em 0; font-family: var(--hand); font-size: clamp(30px, 4.6vmin, 56px); line-height: 1.2; color: var(--ink); }
 .pv-mirror-wait { font-family: var(--display); font-size: clamp(26px, 4vmin, 44px); color: var(--bad); }
 .pv-mirror .pv-verdict { font-size: clamp(40px, 7vmin, 84px); }
+/* while the mist is up, no clear copy of the picture behind it; on the dark backdrop the words stay light */
+[data-immersive] .pv-mirror:has(.pv-mirror-pic:not(.is-clear)) .pv-backdrop { display: none; }
+[data-immersive] .pv-mirror .pv-mirror-clue { color: #fff; }
+[data-immersive] .pv-mirror .pv-mirror-wait { color: #ffc94a; }
+
+/* ---------- tonight's show, full-screen slides and the show notes (lesson opening, immersive, unit review) ----------
+   Backstage velvet: quarters behind a plum frame, the badge in the middle like a dressing-room star with a gold bulb ring,
+   numbers on gold stars; Yeseva One has one weight, so its titles stay at 400. */
+.pv-intro, .pv-quad, .pv-storyall-grid > li { background: #2a0a1c; }
+.pv-quad .pv-plan-num { border-radius: 0; background: #ffc94a; color: #24122a; font-family: var(--display); font-weight: 400;
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 92%, 50% 71%, 21% 92%, 32% 57%, 2% 35%, 39% 35%); }
+.pv-quad .pv-plan-icon svg { stroke: #ffc94a; }
+.pv-quad-label, .pv-quad-main, .pv-quad-count b, .pv-intro-badge .pv-intro-title, .pv-cover-hero, .pv-cover-chip, .pv-review-name, .pv-rmap-name, .pv-cando-name { font-weight: 400; }
+.pv-quad.is-here { box-shadow: inset 0 0 0 6px #ffc94a; }
+.pv-intro-badge { background: #fff7ee; box-shadow: 0 0 0 8px #4a1838, 0 0 0 12px #ffc94a, 0 24px 46px -14px rgba(0, 0, 0, .7); }
+.pv-intro-num { border-radius: 50%; background: #b4233a; color: #fff; font-weight: 400; }
+.pv-intro-badge .pv-intro-title { color: #4a1838; }
+.pv-cover-chip .pv-cover-num { border-radius: 0; }
+.pv-cover-full .pv-cover-count { background: #ffc94a; color: #24122a; }
+.pv-review-grid li, .pv-rmap li, .pv-cando-list > li { border-radius: 18px; box-shadow: inset 0 0 0 3px #ffe6a6; }
+.pv-goal-list.is-done .pv-goal-check { border-radius: 50%; border-color: #d99a12; background: #ffc94a; }
+.pv-goal-list.is-done .pv-goal-check svg { stroke: #24122a; }
+.pv-cando-done img { border-radius: 22px; border: 10px solid #3e2a33; box-shadow: 0 0 0 4px #ffc94a; }
+.pv-cando-done .pv-big { color: #8e1529; }
 
 @media (max-width: 760px) { .pv-mirror { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+.pv-kicker, .pv-cover-kicker { display: none; } /* no labels above titles */

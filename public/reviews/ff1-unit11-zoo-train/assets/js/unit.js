@@ -5,6 +5,8 @@
 (() => {
   const img = (name) => `assets/img/${name}.webp`;
   /* one word card: word, Vietnamese, picture, model sentence, its Vietnamese, then extras */
+  /* extras may hold zoom: [x %, y %, scale], where the presentation's close-up aims (the part the class can guess from);
+     the lesson 5 aims follow ART-PROMPTS.md while the pictures are placeholders: check them when the art arrives */
   const w = (word, vi, image, model, modelVi, extra = {}) => ({ word, vi, image: img(image), model, modelVi, ...extra });
 
   const story = {
@@ -210,12 +212,12 @@
       id: "5", title: "What am I?", titleVi: "Tôi là con gì?", sub: "Read the animal riddles and guess.", subVi: "Đọc câu đố về con vật và đoán.",
       stop: img("riddle"), page: 92, cols: 3,
       words: [
-        w("neck", "cái cổ", "neck", "My neck is long.", "Cổ tôi dài."),
-        w("tongue", "cái lưỡi", "tongue", "My tongue is long, too.", "Lưỡi tôi cũng dài."),
-        w("ears", "đôi tai", "ears", "I have two little ears.", "Tôi có hai cái tai nhỏ."),
-        w("hands", "đôi bàn tay", "hands", "I don’t have hands.", "Tôi không có bàn tay."),
-        w("leaves", "lá cây", "leaves", "I eat green leaves.", "Tôi ăn lá cây xanh."),
-        w("tree", "cái cây", "tree", "I can see the top of the tree.", "Tôi nhìn thấy ngọn cây."),
+        w("neck", "cái cổ", "neck", "My neck is long.", "Cổ tôi dài.", { zoom: [50, 60, 2.2] }),
+        w("tongue", "cái lưỡi", "tongue", "My tongue is long, too.", "Lưỡi tôi cũng dài.", { zoom: [58, 55, 2.2] }),
+        w("ears", "đôi tai", "ears", "I have two little ears.", "Tôi có hai cái tai nhỏ.", { zoom: [35, 30, 2.4] }),
+        w("hands", "đôi bàn tay", "hands", "I don’t have hands.", "Tôi không có bàn tay.", { zoom: [40, 55, 2] }),
+        w("leaves", "lá cây", "leaves", "I eat green leaves.", "Tôi ăn lá cây xanh.", { zoom: [50, 50, 2.2] }),
+        w("tree", "cái cây", "tree", "I can see the top of the tree.", "Tôi nhìn thấy ngọn cây.", { zoom: [50, 30, 1.8] }),
       ],
       riddle: { title: "Guess who!", titleVi: "Đoán xem tôi là ai!", image: img("riddle"), answer: "a giraffe", answerVi: "con hươu cao cổ",
         source: "Our own riddle with the words of Student Book page 92.", sourceVi: "Câu đố do chúng mình viết với các từ của trang 92.",
