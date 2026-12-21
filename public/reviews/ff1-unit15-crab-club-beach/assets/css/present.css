@@ -1,0 +1,104 @@
+/* Crab Club Beach, Family and Friends 1 Unit 15: presentation mode on a class screen.
+   Layout comes from ../_kit/present-base.css; this file sets its variables, then dresses the slides like the review page:
+   a screen-printed beach poster with halftone dots on warm paper, pictures as poster prints with an off-register ink shadow,
+   covers as striped parasols seen from above, mystery boxes as sand buckets and a wave band along the slide bar.
+   Andika carries the reading; Calistoga the spot numbers, the big word and the signs. */
+:root {
+  --display: "Calistoga", Georgia, serif;
+  --read: "Andika", system-ui, sans-serif;
+
+  --bg: #fff6e5; --ink: #2a1a14; --ink-2: #5f4636; --card: #ffffff; --edge: #ead7b5;
+  --bar: #8c3a10; --bar-ink: #fff6e5;
+  --main: #ffe08a; --main-edge: #d9a521; --main-ink: #2a1a14;
+  --good: #0f6f86; --good-edge: #0a5466; --good-pale: #dcf0f4; --bad: #b3261e;
+  --focus: #0f6f86;
+  --c-ask: #6a4c93; --c-ask-ink: #ffffff;
+  --c-be: #ffe08a; --c-be-ink: #2a1a14;
+  --c-who: #0f6f86; --c-who-ink: #ffffff;
+  --c-key: #c4432a; --c-key-ink: #ffffff;
+
+  --tint: #ffcf4a; --tint-mid: #ffe8a8; --tint-pale: #fff3cc; --tint-edge: #d9a521; --tint-ink: #2a1a14;
+}
+/* one parasol colour per beach spot; --tint-ink is the text on --tint */
+[data-tint="sun"]     { --tint: #ffcf4a; --tint-mid: #ffe8a8; --tint-pale: #fff3cc; --tint-edge: #c9921a; --tint-ink: #2a1a14; }
+[data-tint="sea"]     { --tint: #0f6f86; --tint-mid: #b7e0e9; --tint-pale: #dcf0f4; --tint-edge: #0a5466; --tint-ink: #ffffff; }
+[data-tint="shell"]   { --tint: #b0306a; --tint-mid: #f2c1d6; --tint-pale: #fbe3ee; --tint-edge: #7f1f4b; --tint-ink: #ffffff; }
+[data-tint="foam"]    { --tint: #9fe3d6; --tint-mid: #cdf1e9; --tint-pale: #e4f7f2; --tint-edge: #4fa898; --tint-ink: #2a1a14; }
+[data-tint="crab"]    { --tint: #c4432a; --tint-mid: #f4c3b6; --tint-pale: #fbe6df; --tint-edge: #8c2e1b; --tint-ink: #ffffff; }
+[data-tint="seaweed"] { --tint: #3d7a3a; --tint-mid: #c7e3c2; --tint-pale: #e8f4e5; --tint-edge: #285426; --tint-ink: #ffffff; }
+[data-tint="castle"]  { --tint: #8c3a10; --tint-mid: #f0cfa6; --tint-pale: #f9ebd6; --tint-edge: #5e2509; --tint-ink: #fff6e5; }
+
+/* no eyebrow labels above titles: the title says what it is */
+.pv-kicker, .pv-cover-kicker { display: none !important; }
+
+/* ---------- the poster around the slide ---------- */
+.pv-show { background-color: var(--bg); background-image: radial-gradient(circle, rgba(140, 58, 16, .13) 1.5px, transparent 1.7px); background-size: 14px 14px; }
+.pv-top, .pv-foot { background: var(--bar); color: var(--bar-ink); }
+.pv-foot { box-shadow: 0 -10px 0 -4px #0f6f86; }
+.pv-where-chapter { font-family: var(--display); font-weight: 400; }
+.pv-where-part { color: #ffe7d6; }
+.pv-tool { color: var(--ink); }
+
+/* ---------- start screen: the poster card ---------- */
+.pv-start { background: #5e2509; }
+.pv-start-shade { background: linear-gradient(90deg, rgba(76, 30, 6, .92) 0%, rgba(76, 30, 6, .55) 50%, rgba(76, 30, 6, .05) 100%); }
+.pv-start-card { background: #fff6e5; color: #2a1a14; border-radius: 22px; border: 3px solid #8c3a10; box-shadow: 8px 8px 0 #0f6f86; }
+.pv-start-card .pv-start-title { font-family: var(--display); font-weight: 400; line-height: 1; color: #8c3a10; text-shadow: .05em .05em 0 #ffcf4a; }
+.pv-start-card .pv-start-title span { display: block; margin-top: .5em; font: 700 .3em/1.2 var(--read); color: #5f4636; text-shadow: none; }
+.pv-start-card .pv-start-vi { color: #5f4636; }
+.pv-start .pv-btn-main { background: var(--main); color: var(--main-ink); border: 3px solid #8c3a10; border-radius: 999px; font-family: var(--display); font-weight: 400; box-shadow: 4px 4px 0 #8c3a10; }
+.pv-start .pv-btn-plain { border-radius: 999px; }
+.pv-back-link { border-radius: 999px; }
+.pv-mission { border-radius: 18px; border: 2px solid #8c3a10; box-shadow: 4px 4px 0 var(--tint); }
+.pv-mission-pic { border-radius: 50%; border: 3px solid var(--tint); }
+.pv-keys-box { border-radius: 16px; }
+
+/* ---------- pictures as poster prints ---------- */
+.pv-pic.is-photo { padding: clamp(6px, 1vmin, 12px); border-radius: 10px; background: #fff; border: 3px solid #2a1a14; box-shadow: clamp(6px, 1vmin, 12px) clamp(6px, 1vmin, 12px) 0 var(--tint); }
+.pv-pic.is-photo img { border-radius: 4px; }
+.pv-pic-small.is-photo { padding: clamp(4px, .6vmin, 8px); }
+.pv-tile { border-radius: 10px; border: 3px solid #2a1a14; box-shadow: 6px 6px 0 var(--tint); }
+.pv-tile img { border-radius: 4px; }
+.pv-tile-name { font-family: var(--display); font-weight: 400; border-radius: 8px; }
+.pv-thumbs img, .pv-thumbs .pv-pic { border-radius: 50%; }
+
+/* ---------- words and text ---------- */
+.pv-big { font-family: var(--display); font-weight: 400; color: #8c3a10; text-shadow: .04em .04em 0 var(--tint-mid); }
+.pv-example { border-radius: 16px; border: 3px solid #2a1a14; background: var(--tint-pale); }
+.pv-chip { border-radius: 10px; border: 2px solid #2a1a14; }
+.pv-bubble { border-radius: 22px 22px 22px 6px; border: 3px solid #2a1a14; box-shadow: 5px 5px 0 var(--tint); }
+
+/* ---------- covers: a striped parasol seen from above ---------- */
+.pv-cover-num { font-family: var(--display); font-weight: 400; border-radius: 50%; color: #8c3a10;
+  background: radial-gradient(circle, #fff6e5 0 32%, transparent 33%), repeating-conic-gradient(var(--tint) 0 22.5deg, #fff 22.5deg 45deg);
+  box-shadow: 0 0 0 4px #2a1a14, 10px 10px 0 rgba(42, 26, 20, .18); }
+.pv-cover-title { font-family: var(--display); font-weight: 400; }
+
+/* ---------- games on the sand ---------- */
+.pv-box-lid { border-radius: 14px 14px 28px 28px; background: #c4432a; color: #fff6e5; border: 3px solid #2a1a14; box-shadow: inset 0 10px 0 rgba(255, 255, 255, .18); }
+.pv-box-lid svg { display: none; }
+.pv-box-lid b { font-family: var(--display); font-weight: 400; }
+.pv-wheel { box-shadow: 0 0 0 clamp(6px, 1vmin, 12px) #fff, 0 0 0 clamp(9px, 1.4vmin, 16px) #2a1a14; }
+.pv-team { border-radius: 18px; border: 3px solid #2a1a14; }
+.pv-score { font-family: var(--display); font-weight: 400; }
+.pv-letter, .pv-letterbox { border-radius: 10px; }
+.pv-end .pv-big { font-family: var(--display); }
+.pv-scrub-tip { border-radius: 10px; }
+.pv-bar-show { border-radius: 999px; }
+.pv-mini span { background: #0f6f86; }
+
+/* ---------- the unit's own slide: Let's go! ---------- */
+.pv-letsgo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(16px, 3vmin, 40px); }
+.pv-letsgo-pic .pv-pic img { max-height: 56vh; }
+.pv-letsgo-talk { display: grid; gap: clamp(8px, 1.6vmin, 16px); justify-items: start; }
+.pv-letsgo-ask { margin: 0; padding: clamp(12px, 2vmin, 22px) clamp(16px, 2.6vmin, 30px); border-radius: 28px 28px 28px 6px; border: 3px solid #2a1a14; background: #fff;
+  font: 400 clamp(30px, 5.6vmin, 64px)/1.1 var(--display); color: #8c3a10; box-shadow: 6px 6px 0 var(--tint); }
+.pv-letsgo-yes { margin: 0 0 0 clamp(20px, 5vw, 80px); padding: clamp(10px, 1.6vmin, 18px) clamp(14px, 2.2vmin, 26px); border-radius: 28px 28px 6px 28px; border: 3px solid #2a1a14; background: #ffe08a;
+  font: 400 clamp(26px, 4.6vmin, 54px)/1.1 var(--display); color: #2a1a14; transition: opacity .4s ease; }
+.pv-letsgo-wait { margin: 0; font: 700 clamp(22px, 3.6vmin, 40px)/1.2 var(--read); color: var(--ink-2); }
+.pv-letsgo-wait [lang="vi"] { display: inline; }
+@media (max-aspect-ratio: 1/1) { .pv-letsgo { grid-template-columns: 1fr; } }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
