@@ -1,0 +1,105 @@
+/* Rosy’s Tidy Room, Family and Friends 1 Unit 13: presentation mode on a class screen.
+   Layout comes from ../_kit/present-base.css; this file sets its variables, then dresses the slides as the review page does:
+   a walnut frame like Rosy's chest of drawers around a cream slide, pictures as framed photos on the bedroom wall,
+   covers as drawer fronts with a brass number, grammar words on black label-maker tape, mystery boxes as toy boxes.
+   Fraunces carries the titles and the big word; Lexend the reading; Playpen Sans the handwritten Vietnamese. */
+:root {
+  --display: "Fraunces", Georgia, serif;
+  --read: "Lexend", system-ui, sans-serif;
+  --hand: "Playpen Sans", "Lexend", cursive;
+
+  --bg: #fff7ec; --ink: #2a1d18; --ink-2: #5a4a40; --card: #ffffff; --edge: #e3d3ba;
+  --bar: #6e4628; --bar-ink: #fff7ec;
+  --main: #ffb36b; --main-edge: #e08a3a; --main-ink: #2a1d18;
+  --good: #285619; --good-edge: #1d4211; --good-pale: #dcebd3; --bad: #c2452d;
+  --focus: #7a3b69;
+  --c-ask: #7a3b69; --c-ask-ink: #ffffff;
+  --c-be: #285619; --c-be-ink: #ffffff;
+  --c-who: #9fd8cb; --c-who-ink: #2a1d18;
+  --c-key: #ffb36b; --c-key-ink: #2a1d18;
+
+  --tint: #c98d4f; --tint-mid: #ecd0ae; --tint-pale: #faf0e2; --tint-edge: #9c6b3f; --tint-ink: #2a1d18;
+}
+/* one wood per drawer; --tint-ink is the text on --tint */
+[data-tint="oak"]    { --tint: #c98d4f; --tint-mid: #ecd0ae; --tint-pale: #faf0e2; --tint-edge: #9c6b3f; --tint-ink: #2a1d18; }
+[data-tint="pine"]   { --tint: #e0b77a; --tint-mid: #f3dfbf; --tint-pale: #fcf5e8; --tint-edge: #b68a4c; --tint-ink: #2a1d18; }
+[data-tint="cherry"] { --tint: #a8553a; --tint-mid: #e6c1b2; --tint-pale: #f8ebe5; --tint-edge: #7c3b27; --tint-ink: #ffffff; }
+[data-tint="walnut"] { --tint: #7a4e2d; --tint-mid: #dcc4ae; --tint-pale: #f5ece3; --tint-edge: #573620; --tint-ink: #ffffff; }
+[data-tint="maple"]  { --tint: #d9a066; --tint-mid: #f1d6b8; --tint-pale: #fbf2e7; --tint-edge: #a8733f; --tint-ink: #2a1d18; }
+[data-tint="teak"]   { --tint: #9c6b3f; --tint-mid: #e2cbb2; --tint-pale: #f7efe6; --tint-edge: #714b29; --tint-ink: #ffffff; }
+[data-tint="green"]  { --tint: #285619; --tint-mid: #bcd7b0; --tint-pale: #e6f0e1; --tint-edge: #1d4211; --tint-ink: #ffffff; }
+
+/* ---------- the chest frame around a cream slide ---------- */
+.pv-show { background-color: var(--bg); }
+.pv-top, .pv-foot { background: var(--bar); color: var(--bar-ink); }
+.pv-where-chapter { font-family: var(--display); font-weight: 700; }
+.pv-where-part { color: #f2e6cf; }
+.pv-tool { color: var(--ink); }
+.pv-kicker, .pv-cover-kicker { display: none !important; }
+
+/* ---------- start screen: the bedroom with a pinned paper card ---------- */
+.pv-start { background: #1d4211; }
+.pv-start-shade { background: linear-gradient(90deg, rgba(29, 66, 17, .92) 0%, rgba(29, 66, 17, .55) 50%, rgba(29, 66, 17, .05) 100%); }
+.pv-start-card { background: #fff7ec; color: var(--ink); border-radius: 8px; box-shadow: 0 14px 30px rgba(0, 0, 0, .35); }
+.pv-start-card .pv-start-title { font-family: var(--display); font-weight: 700; line-height: 1; color: #285619; }
+.pv-start-card .pv-start-title span { display: block; margin-top: .5em; font: 600 .3em/1.2 var(--read); color: var(--ink-2); }
+.pv-start-card .pv-start-vi { color: var(--ink-2); }
+.pv-start .pv-btn-main { background: var(--main); color: var(--main-ink); border-radius: 12px; font-family: var(--display); font-weight: 700; }
+.pv-start .pv-btn-plain { border-radius: 12px; }
+.pv-back-link { border-radius: 12px; }
+.pv-mission { border-radius: 8px; box-shadow: 0 0 0 4px var(--tint); }
+.pv-mission-pic { border-radius: 4px; }
+.pv-keys-box { border-radius: 12px; }
+
+/* ---------- pictures as framed photos on the wall ---------- */
+.pv-pic.is-photo { position: relative; padding: clamp(8px, 1.2vmin, 14px); border-radius: 4px; background: var(--tint); box-shadow: inset 0 0 0 3px rgba(0, 0, 0, .14), 0 14px 26px -10px rgba(42, 29, 24, .45); }
+.pv-pic.is-photo img { border-radius: 2px; background: #ffffff; }
+.pv-pic-small.is-photo { padding: clamp(5px, .7vmin, 9px); }
+.pv-tile { border-radius: 8px; box-shadow: 0 0 0 clamp(4px, .6vmin, 8px) var(--tint); }
+.pv-tile img { border-radius: 6px; }
+.pv-tile-name { font-family: var(--read); font-weight: 700; border-radius: 6px; }
+.pv-thumbs img, .pv-thumbs .pv-pic { border-radius: 6px; }
+
+/* ---------- words and text ---------- */
+.pv-big { font-family: var(--display); font-weight: 700; color: #285619; }
+.pv-example { border-radius: 10px; box-shadow: 0 0 0 3px var(--tint); }
+.pv-chip { border-radius: 3px; }
+.pv-bubble { border-radius: 20px 20px 20px 6px; border: 3px solid var(--ink); }
+.pv-act-vi, .pv-vi-big { font-family: var(--hand); font-weight: 500; }
+
+/* ---------- covers: a drawer front with a brass number ---------- */
+.pv-cover-num { font-family: var(--display); font-weight: 700; border-radius: 50%; box-shadow: inset 0 -5px 0 rgba(0, 0, 0, .22); }
+.pv-cover-title { font-family: var(--display); font-weight: 700; }
+
+/* ---------- games: toy boxes, a wheel, two teams ---------- */
+.pv-box-lid { border-radius: 8px; background: var(--tint); color: var(--tint-ink); box-shadow: inset 0 0 0 4px rgba(0, 0, 0, .12); background-image: repeating-linear-gradient(90deg, transparent 0 12px, rgba(0, 0, 0, .08) 12px 14px); }
+.pv-box-lid svg { display: none; }
+.pv-box-lid b { font-family: var(--display); font-weight: 700; }
+.pv-wheel { box-shadow: 0 0 0 clamp(6px, 1vmin, 12px) var(--tint), 0 0 0 clamp(10px, 1.6vmin, 18px) var(--bar); }
+.pv-team { border-radius: 14px; }
+.pv-score { font-family: var(--display); font-weight: 700; }
+.pv-letter, .pv-letterbox { border-radius: 8px; }
+.pv-end .pv-big { font-family: var(--display); }
+.pv-scrub-tip { border-radius: 10px; }
+.pv-bar-show { border-radius: 12px; }
+.pv-mini span { background: #ffb36b; }
+
+/* ---------- the unit's own slide: where does it go? ---------- */
+.pv-tidy { grid-template-columns: auto minmax(0, 1fr); }
+.pv-tidy-thing { display: grid; gap: clamp(8px, 1.2vmin, 14px); justify-self: end; justify-items: center; }
+.pv-tidy-thing .pv-pic img { height: min(44vh, 500px); max-width: min(40vw, 680px); }
+.pv-tidy-word { font:700 clamp(26px, 4.6vmin, 60px)/1.05 var(--display); color: #285619; }
+.pv-tidy-places { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 1.6vmin, 20px); margin: 0; padding: 0; list-style: none; }
+.pv-tidy-places li { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 12px; padding: clamp(8px, 1.2vmin, 14px); border-radius: 12px; background: var(--card); box-shadow: 0 0 0 3px var(--edge); transition: opacity .3s ease, box-shadow .3s ease; }
+.pv-tidy-places img { grid-row: span 2; width: clamp(60px, 9vmin, 120px); aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; background: var(--tint-pale); }
+.pv-tidy-places b { font: 700 var(--t-read)/1.2 var(--read); }
+.pv-tidy-places span { font-size: var(--t-small); color: var(--ink-2); }
+.pv-tidy-places li.is-right { box-shadow: 0 0 0 5px var(--good); }
+.pv-tidy-places li.is-out { opacity: .35; }
+.pv-tidy .pv-verdict { font-size: var(--t-head); }
+.pv-tidy .pv-ask { font: 700 var(--t-head)/1.2 var(--read); }
+@media (max-width: 760px) { .pv-tidy { grid-template-columns: 1fr; } .pv-tidy-thing { justify-self: center; } .pv-tidy-thing .pv-pic img { height: 30vh; max-width: 80vw; } .pv-tidy-places { grid-template-columns: 1fr; } }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

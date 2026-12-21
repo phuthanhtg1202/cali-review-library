@@ -1,0 +1,97 @@
+/* Backstage Mirror, Family and Friends 1 Unit 10: presentation mode on a class screen.
+   Layout comes from ../_kit/present-base.css; this file sets its variables, then dresses the slides like the review page:
+   a plum velvet stage with a gold edge, pictures in bulb-ringed dressing-room mirrors, covers as stars on a dressing-room
+   door, and the unit's own slide, the misty mirror. Yeseva One for the marquee and the big word; Nunito for reading; Itim for notes. */
+:root {
+  --display: "Yeseva One", "Nunito", system-ui, sans-serif;
+  --read: "Nunito", system-ui, sans-serif;
+  --hand: "Itim", "Nunito", sans-serif;
+
+  --bg: #fff7ee; --ink: #24122a; --ink-2: #5b4660; --card: #ffffff; --edge: #ead9cf;
+  --bar: #2a0a1c; --bar-ink: #fff7ee;
+  --main: #ffc94a; --main-edge: #d99a12; --main-ink: #24122a;
+  --good: #2f8a4c; --good-edge: #226637; --good-pale: #dff2e5; --bad: #b4233a;
+  --focus: #6b2e8a;
+  --c-ask: #f59ec0; --c-ask-ink: #24122a;
+  --c-be: #ffc94a; --c-be-ink: #24122a;
+  --c-who: #6b2e8a; --c-who-ink: #ffffff;
+  --c-key: #b4233a; --c-key-ink: #ffffff;
+
+  --tint: #ffc94a; --tint-mid: #ffe6a6; --tint-pale: #fff6dc; --tint-edge: #d99a12; --tint-ink: #24122a;
+}
+/* one costume colour per lesson; --tint-ink is the text on --tint */
+[data-tint="gold"]    { --tint: #ffc94a; --tint-mid: #ffe6a6; --tint-pale: #fff6dc; --tint-edge: #d99a12; --tint-ink: #24122a; }
+[data-tint="rose"]    { --tint: #f59ec0; --tint-mid: #fbd2e2; --tint-pale: #fff0f6; --tint-edge: #c9668f; --tint-ink: #24122a; }
+[data-tint="violet"]  { --tint: #6b2e8a; --tint-mid: #dcc6ea; --tint-pale: #f4ecfa; --tint-edge: #4b1f63; --tint-ink: #ffffff; }
+[data-tint="red"]     { --tint: #b4233a; --tint-mid: #f2c0c8; --tint-pale: #fdecef; --tint-edge: #861828; --tint-ink: #ffffff; }
+[data-tint="plum"]    { --tint: #4a1838; --tint-mid: #e3c6d8; --tint-pale: #f8edf4; --tint-edge: #2a0a1c; --tint-ink: #ffffff; }
+[data-tint="teal"]    { --tint: #1f7f86; --tint-mid: #bfe3e5; --tint-pale: #e8f6f7; --tint-edge: #145a5f; --tint-ink: #ffffff; }
+[data-tint="pink"]    { --tint: #ff7aa8; --tint-mid: #ffd0e0; --tint-pale: #fff0f5; --tint-edge: #d34b7b; --tint-ink: #24122a; }
+[data-tint="curtain"] { --tint: #8e1529; --tint-mid: #f0c3cb; --tint-pale: #fbecef; --tint-edge: #5e0d1b; --tint-ink: #ffffff; }
+
+/* ---------- the stage frame around a cream slide ---------- */
+.pv-show { background-color: var(--bg); background-image: radial-gradient(circle at 50% -20%, #fff1d8 0, transparent 60%); }
+.pv-top, .pv-foot { background: var(--bar); color: var(--bar-ink); box-shadow: 0 0 0 0 transparent; }
+.pv-top { border-bottom: 4px solid var(--main); }
+.pv-foot { border-top: 4px solid var(--main); }
+.pv-where-chapter { font-family: var(--display); }
+.pv-where-part { color: #f3dfe9; }
+.pv-tool { color: var(--ink); }
+
+/* ---------- start screen: the marquee ---------- */
+.pv-start { background: #2a0a1c; }
+.pv-start-shade { background: linear-gradient(0deg, rgba(42, 10, 28, .94) 0%, rgba(42, 10, 28, .55) 45%, rgba(42, 10, 28, .08) 100%); }
+.pv-start-card { background: #b4233a; color: #fff; border-radius: 22px; box-shadow: 0 0 0 6px #ffc94a, 0 18px 34px rgba(0, 0, 0, .4); }
+.pv-start-card .pv-start-title { font-family: var(--display); line-height: 1; color: #fff; }
+.pv-start-card .pv-start-title span { display: block; margin-top: .5em; font: 700 .3em/1.2 var(--read); color: #ffe6a6; }
+.pv-start-card .pv-start-vi { color: #ffe6a6; }
+.pv-start .pv-btn-main { background: var(--main); color: var(--main-ink); border-radius: 999px; font-family: var(--display); }
+.pv-start .pv-btn-plain { border-radius: 999px; }
+.pv-back-link { border-radius: 999px; }
+.pv-mission { border-radius: 16px; background: #fff7ee; box-shadow: 0 0 0 4px var(--tint); }
+.pv-mission-pic { border-radius: 12px; }
+.pv-keys-box { border-radius: 14px; }
+
+/* ---------- pictures in bulb mirrors ---------- */
+.pv-pic.is-photo { position: relative; padding: clamp(10px, 1.6vmin, 18px); border-radius: 22px; background: #3e2a33; box-shadow: inset 0 0 0 4px var(--tint), 0 16px 26px -14px rgba(42, 10, 28, .6); }
+.pv-pic.is-photo::before { content: ""; position: absolute; inset: 4px; border-radius: 18px; pointer-events: none;
+  background: radial-gradient(circle, #fff6c9 0 4px, transparent 5px) 0 0 / 22px 22px;
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); padding: 6px; }
+.pv-pic.is-photo img { border-radius: 12px; background: #fff; }
+.pv-pic.is-fit { border-radius: 18px; background: #fff; }
+.pv-pic-small.is-photo { padding: clamp(6px, .9vmin, 10px); }
+.pv-pic-small.is-photo::before { display: none; }
+
+/* ---------- covers: a star on the dressing-room door ---------- */
+.pv-cover-num { font-family: var(--display); background: var(--tint); color: var(--tint-ink); clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 92%, 50% 71%, 21% 92%, 32% 57%, 2% 35%, 39% 35%); border-radius: 0; }
+.pv-thumbs img { border-radius: 12px; box-shadow: 0 0 0 3px var(--tint); }
+.pv-kicker { border-radius: 999px; background: var(--tint); color: var(--tint-ink); font-family: var(--read); }
+.pv-chip { border-radius: 12px; }
+.pv-bubble { border-radius: 18px; background: #fff; box-shadow: 0 0 0 2px var(--edge); }
+.pv-example { border-radius: 16px; background: var(--tint-pale); box-shadow: 0 0 0 2px var(--tint-mid); font-family: var(--hand); }
+.pv-tile { border-radius: 16px; box-shadow: 0 0 0 3px var(--tint-mid); }
+.pv-trail { color: var(--bar-ink); }
+.pv-guide { filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .35)); }
+.pv-end { font-family: var(--display); }
+.pv-scrub-tip { background: var(--bar); color: var(--bar-ink); border-radius: 10px; box-shadow: 0 0 0 2px var(--main); }
+.pv-bar-show { background: var(--bar); color: var(--bar-ink); border-radius: 999px; }
+.pv-mini span { background: var(--main); }
+.ps-why { font-family: var(--hand); }
+
+/* ---------- the unit's own slide: the misty mirror ---------- */
+.pv-mirror { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4vmin; align-items: center; }
+.pv-mirror-frame { position: relative; padding: clamp(14px, 2.4vmin, 26px); border-radius: 30px; background: #3e2a33; box-shadow: inset 0 0 0 5px var(--main); }
+.pv-mirror-bulbs { position: absolute; inset: 6px; border-radius: 24px; pointer-events: none;
+  background: radial-gradient(circle, #fff6c9 0 6px, transparent 7px) 0 0 / 30px 30px;
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); padding: 9px; }
+.pv-mirror-glass { overflow: hidden; border-radius: 16px; background: #eef6fb; max-height: 58vh; }
+.pv-mirror-glass .pv-pic, .pv-mirror-glass img { filter: blur(18px) saturate(.6); transition: filter .9s ease; }
+.pv-mirror-frame.is-clear .pv-mirror-glass .pv-pic, .pv-mirror-frame.is-clear .pv-mirror-glass img { filter: none; }
+.pv-mirror-clue { margin: .4em 0; font-family: var(--hand); font-size: clamp(30px, 4.6vmin, 56px); line-height: 1.2; color: var(--ink); }
+.pv-mirror-wait { font-family: var(--display); font-size: clamp(26px, 4vmin, 44px); color: var(--bad); }
+.pv-mirror .pv-verdict { font-size: clamp(40px, 7vmin, 84px); }
+
+@media (max-width: 760px) { .pv-mirror { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
