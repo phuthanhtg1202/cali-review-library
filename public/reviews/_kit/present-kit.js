@@ -38,12 +38,18 @@
                 chat (ask and answer). Games: flash, mystery (open the boxes), guess (letters one by one;
                 guess:pick lets the teacher choose which letters to show, from a letter row or by tapping a box),
                 spin (the wheel picks), teams (two teams and a score). In the big review these use every word.
+                Opening a lesson: intro (today's plan: each part of the lesson, opened one by one), goals (Today I can …).
+                Closing the unit (big): review-map (every lesson on one slide), review (one slide per lesson: name the
+                pictures, the key lines, the can-do ticks), cando (the whole unit's can-do list, ticked, then a badge).
                 A name in `kinds` runs the unit's own slide.
      layouts    { default: { word: "flip" }, "2": { word: "stack", gram: "flip" } }: data-layout on a slide,
                 by its kind (cover word board peek scenes check quiz story gram gintro recap). The kit draws
                 flip (picture on the right) and stack (picture above the words); a unit's CSS can add its own.
      kinds      { name: (P, chapter, variant) => { P.add(...) } } the unit's own slides; P holds the kit's helpers.
      scene      [en, vi] the label on scene slides                                     (default Look and ask)
+     goals      { lessonId: [[en, vi], …] } the can-do lines for goals, review and cando (made from the lesson without it)
+     intro      { title: [en, vi], names: { kindName: [en, vi] } } the plan's heading and the names of the unit's own slides
+     review     { title, prompt, cando, done: [en, vi], doneImage } the end-of-unit review's headings and its badge picture
      eyebrows   true draws the small label above each slide's text; by default it goes in the top bar  (default false)
    Read aloud starts off; the teacher turns it on with the button or A, and the choice is kept. */
 (() => {
@@ -719,9 +725,216 @@
       else if (f) list = f[ch.id] || (ch.big ? f.big : f.default);
       return Array.isArray(list) && list.length ? list : plainFlow(ch);
     }
+    /* ---------- the lesson's opening: what it covers (intro) and what the class will be able to do (goals) ----------
+       intro   one slide: the first step names every part of the lesson in running order (words, story, grammar,
+               the song or reading from the book, the games); each next step opens one part with its pictures.
+               The parts come from the lesson's flow and its data, so a unit only adds "intro" to a flow.
+               Option intro: { title: [en, vi], names: { kindName: [en, vi] } } names the unit's own slide kinds.
+       goals   "Today I can …": the lesson's can-do lines, one per step, with empty checks that the unit review ticks.
+               Option goals: { lessonId: [[en, vi], …] }; without it the lines come from the words and the grammar. */
+    const PLAN_ICON = {
+      words: svg('<rect x="3.5" y="5" width="11" height="14" rx="2"/><path d="M8 5V3.8a1.3 1.3 0 0 1 1.3-1.3h9.4a1.3 1.3 0 0 1 1.3 1.3v12.4a1.3 1.3 0 0 1-1.3 1.3H14.5"/><path d="M6.5 10h5M6.5 13.5h3.5"/>'),
+      story: svg('<path d="M4 5.5h16v10H10l-4.5 3.5V15.5H4z"/><path d="M8 9.5h8M8 12.5h5"/>'),
+      grammar: svg('<rect x="2.5" y="8" width="6" height="8" rx="1.5"/><rect x="9.5" y="8" width="5" height="8" rx="1.5"/><rect x="15.5" y="8" width="6" height="8" rx="1.5"/>'),
+      song: svg('<path d="M9 18V5.5l11-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>'),
+      reading: svg('<path d="M12 6.5C9.5 4.8 6.5 4.5 3 5v13c3.5-.5 6.5-.2 9 1.5 2.5-1.7 5.5-2 9-1.5V5c-3.5-.5-6.5-.2-9 1.5z"/><path d="M12 6.5v13"/>'),
+      listen: svg('<path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3" y="13" width="4.5" height="6.5" rx="1.5"/><rect x="16.5" y="13" width="4.5" height="6.5" rx="1.5"/>'),
+      writing: svg('<path d="M4 20l1.2-4.6L16.6 4a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8z"/><path d="M14.5 6l3.5 3.5"/>'),
+      play: svg('<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.4"/><circle cx="16" cy="8" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="8" cy="16" r="1.4"/><circle cx="16" cy="16" r="1.4"/>'),
+    };
+    const PLAN_LABEL = {
+      words: ["New words", "Từ mới"], phrases: ["New phrases", "Câu mới"], story: ["Story", "Truyện"], grammar: ["Grammar", "Ngữ pháp"],
+      talk: ["Useful language", "Mẫu câu"], song: ["Song", "Bài hát"], chant: ["Chant", "Bài vè"], reading: ["Reading", "Bài đọc"],
+      listen: ["Listening", "Bài nghe"], writing: ["Writing", "Bài viết"], play: ["Games", "Trò chơi"],
+    };
+    const GAME_NAME = {
+      flash: ["Flash cards", "Thẻ chớp"], mystery: ["Mystery boxes", "Hộp bí ẩn"], spin: ["Spin the wheel", "Vòng quay"], teams: ["Team game", "Thi đấu đội"],
+      guess: ["Guess the word", "Đoán từ"], odd: ["Odd one out", "Tìm từ khác loại"], match: ["Match", "Nối hình"], order: ["Put it in order", "Sắp xếp"],
+      yesno: ["Yes or no?", "Có hay không?"], chat: ["Ask and answer", "Hỏi và đáp"], missing: ["What’s missing?", "Thiếu hình nào?"],
+      recall: ["Remember the words", "Nhớ lại từ"], "recall-a": ["Remember the words", "Nhớ lại từ"], find: ["Find it", "Tìm hình"], "find-a": ["Find it", "Tìm hình"],
+      checks: ["Quick questions", "Câu hỏi nhanh"], scene: ["Look and ask", "Nhìn và hỏi"],
+    };
+    const WORD_PIECES = new Set(["words", "words-a", "words-b", "board", "peek", "peek-a"]);
+    const GRAMMAR_PIECES = new Set(["structure", "grammar", "grammar-intro", "grammar-steps"]);
+    const INTRO = Object.assign({ title: ["Today’s plan", "Hôm nay mình học gì"], names: {} }, o.intro || {});
+    const titleOf = (x) => (x && (x.title || x.name)) || "";
+    /* words or phrases: by what the cards hold, not by the kind of lesson */
+    const isPhrases = (W) => W.some((w) => String(w.word).length > 18 || /[.?!]$/.test(String(w.word)));
+    const unitWord = (W, n) => (isPhrases(W) ? (n === 1 ? "phrase" : "phrases") : (n === 1 ? "word" : "words"));
+    function planFor(ch) {
+      const L = ch.L, items = [], seen = new Set();
+      const push = (kind, item) => { if (!seen.has(kind)) { seen.add(kind); items.push(Object.assign({ kind }, item)); } };
+      const W = (ch.words || []).filter((w) => !w.extra);
+      const games = [];
+      const fromBook = () => {
+        if (L.song) push("song", { label: PLAN_LABEL.song, main: titleOf(L.song), mainVi: L.song.titleVi, icon: "song" });
+        else if (L.chant) push("chant", { label: PLAN_LABEL.chant, main: L.chant.title || L.chant.en || "", mainVi: L.chant.titleVi || "", icon: "song", small: !L.chant.title });
+        const read = L.reading || L.forum || L.letter || L.report;
+        if (read) push("reading", { label: PLAN_LABEL.reading, main: titleOf(read), mainVi: read.titleVi, icon: "reading" });
+        const heard = L.listening || L.listen;
+        if (heard) push("listen", { label: PLAN_LABEL.listen, main: titleOf(heard), mainVi: heard.titleVi || "", image: (Array.isArray(heard) ? heard[0] && heard[0].image : heard.image) || "", icon: "listen" });
+        if (L.writing) push("writing", { label: PLAN_LABEL.writing, main: titleOf(L.writing), mainVi: L.writing.titleVi, icon: "writing" });
+      };
+      flowFor(ch).forEach((item) => {
+        const name = String(item).split(":")[0];
+        if (WORD_PIECES.has(name) && W.length) {
+          const long = isPhrases(W);
+          push("words", { label: long ? PLAN_LABEL.phrases : PLAN_LABEL.words, count: W.length, thumbs: [...new Set(W.map((w) => w.image).filter(Boolean))].slice(0, 4),
+            note: long ? "" : W.slice(0, 4).map((w) => nice(w.word)).join(" · ") + (W.length > 4 ? " …" : ""), icon: "words" });
+        } else if (/^story/.test(name) && L.story) {
+          const p = (L.story.panels || [])[0];
+          push("story", { label: PLAN_LABEL.story, main: L.story.title || "", mainVi: L.story.titleVi || "", image: p && p.image, icon: "story" });
+        } else if (GRAMMAR_PIECES.has(name) && L.grammar) {
+          const G = L.grammar, steps = G.steps || [], g0 = steps[0] || {};
+          const talk = G.kind === "talk";
+          push("grammar", { label: talk ? PLAN_LABEL.talk : PLAN_LABEL.grammar, main: talk && /useful language/i.test(G.title || "") ? "" : G.title || "", mainVi: talk && /useful language/i.test(G.title || "") ? "" : G.titleVi || "",
+            steps: steps.slice(0, 3).map((g) => [g.title, g.titleVi]), image: g0.image || (g0.images && g0.images[0]) || "", icon: "grammar" });
+          fromBook();
+        } else if (GAME_NAME[name] || INTRO.names[name]) {
+          games.push(INTRO.names[name] || GAME_NAME[name]);
+        }
+      });
+      fromBook();
+      const uniq = []; games.forEach((g) => { if (!uniq.some((u) => u[0] === g[0])) uniq.push(g); });
+      if (uniq.length) items.push({ kind: "play", label: PLAN_LABEL.play, games: uniq.slice(0, 3), icon: "play" });
+      /* five parts at most: the words, story, grammar and games stay; the book's extras give way */
+      while (items.length > 5) { const k = items.findIndex((it) => ["writing", "listen", "reading", "chant", "song"].includes(it.kind) && it !== items[0]); if (k < 0) break; items.splice(k, 1); }
+      return items;
+    }
+    function planCard(it, k, ctx) {
+      const open = ctx.f > k, isNew = open && ctx.f === k + 1 && ctx.fresh;
+      const art = !open ? "" : it.thumbs && it.thumbs.length ? `<ul class="pv-plan-thumbs">${it.thumbs.map((src) => `<li><img src="${esc(src)}" alt=""></li>`).join("")}</ul>`
+        : it.image ? `<figure class="pv-plan-pic"><img src="${esc(it.image)}" alt=""></figure>` : "";
+      const body = !open ? "" : [
+        it.count ? `<p class="pv-plan-main"><b>${it.count}</b> ${esc(it.label[0].replace(/^New /, "").toLowerCase())}</p>` : "",
+        it.main ? `<p class="pv-plan-main${it.small || String(it.main).length > 28 ? " is-long" : ""}">${esc(nice(it.main))}</p>${vi(it.mainVi, "pv-vi pv-plan-vi")}` : "",
+        it.note ? `<p class="pv-plan-note">${esc(it.note)}</p>` : "",
+        it.steps && it.steps.length ? `<ol class="pv-plan-steps">${it.steps.map(([en, v]) => `<li>${esc(nice(en))}${vi(v, "pv-plan-vi")}</li>`).join("")}</ol>` : "",
+        it.games ? `<ul class="pv-plan-games">${it.games.map(([en, v]) => `<li>${esc(en)}${vi(v, "pv-plan-vi")}</li>`).join("")}</ul>` : "",
+      ].join("");
+      return `<li class="pv-plan-item is-${esc(it.kind)}${open ? " is-open" : " is-shut"}${isNew ? " is-new" : ""}${ctx.f === k + 1 ? " is-here" : ""}" style="--i:${k}">
+          <div class="pv-plan-top"><span class="pv-plan-num">${k + 1}</span><span class="pv-plan-icon">${PLAN_ICON[it.icon] || ""}</span>
+            <p class="pv-plan-label">${esc(it.label[0])} <span lang="vi">${esc(it.label[1])}</span></p></div>
+          ${art}${body ? `<div class="pv-plan-body">${body}</div>` : ""}
+        </li>`;
+    }
+    function introSlide(ch) {
+      if (ch.big) return;
+      const items = planFor(ch);
+      if (!items.length) return;
+      add(ch, "intro", "Today’s plan", items.length + 1, (ctx) => `<article class="pv-slide pv-intro" style="--n:${items.length}">
+          <div class="pv-intro-head"><span class="pv-cover-num">${esc(ch.id)}</span>
+            <div><h2 class="pv-intro-title">${esc(INTRO.title[0])}</h2>${vi(INTRO.title[1], "pv-intro-vi")}</div></div>
+          <ol class="pv-plan">${items.map((it, k) => planCard(it, k, ctx)).join("")}</ol>
+        </article>`, (f) => {
+        if (f === 0) return `${INTRO.title[0]}. ${items.map((it) => it.label[0]).join(", ")}.`;
+        const it = items[f - 1];
+        return [it.label[0], it.count ? `${it.count}` : "", it.main || "", it.games ? it.games.map((g) => g[0]).join(", ") : ""].filter(Boolean).join(". ");
+      });
+    }
+
+    const GOALS_TITLE = o.goalsTitle || ["Today I can …", "Hôm nay em sẽ làm được …"];
+    function goalsOf(c) {
+      if (!c || c.big) return [];
+      const own = o.goals && o.goals[c.id];
+      if (Array.isArray(own) && own.length) return own;
+      const W = (c.words || []).filter((w) => !w.extra), G = (c.L && c.L.grammar) || {};
+      const out = [];
+      if (W.length) out.push(isPhrases(W) ? [`I can say ${W.length} new phrases.`, `Em nói được ${W.length} câu mới.`] : [`I know ${W.length} new words.`, `Em biết ${W.length} từ mới.`]);
+      /* a step titled like a skill ("Ask about a birthday") reads as a can-do line; otherwise name the grammar */
+      const low = (t) => `${String(t).charAt(0).toLowerCase()}${String(t).slice(1)}`;
+      const g = (G.steps || []).find((x) => /^(ask|say|give|tell|make|talk|describe|compare|read|write|explain|find|count|order|imagine|suggest|show|turn|add|put|use|answer|help|start|finish|plan)\b/i.test(x.title || ""));
+      if (g) out.push([`I can ${low(g.title)}.`, g.titleVi ? `Em ${low(g.titleVi)}.` : ""]);
+      else if (G.title && !/useful language/i.test(G.title)) out.push([`I can use ${/^[A-Z][a-z]/.test(G.title) ? low(nice(G.title)) : nice(G.title)}.`, G.titleVi ? `Em dùng được ${/^\S+\s\p{Ll}/u.test(G.titleVi) ? low(G.titleVi) : G.titleVi}.` : ""]);
+      return out;
+    }
+    const goalList = (list, done, ctx = null) => `<ul class="pv-goal-list${done ? " is-done" : ""}">${list.map(([en, v], j) => (ctx && j > ctx.f ? "" : `<li class="${ctx && j === ctx.f && ctx.fresh ? "is-new" : ""}">
+        <span class="pv-goal-check">${done ? ICON.check : ""}</span><span class="pv-goal-text">${esc(nice(en))}${vi(v)}</span></li>`)).join("")}</ul>`;
+    function goalsSlide(ch) {
+      const list = goalsOf(ch);
+      if (!list.length) return;
+      add(ch, "goals", "Today I can", list.length, (ctx) => `<article class="pv-slide pv-goals">
+          <div class="pv-intro-head"><span class="pv-cover-num">${esc(ch.id)}</span>
+            <div><h2 class="pv-intro-title">${esc(GOALS_TITLE[0])}</h2>${vi(GOALS_TITLE[1], "pv-intro-vi")}</div></div>
+          ${goalList(list, false, ctx)}
+        </article>`, (f) => (list[f] ? list[f][0] : ""));
+    }
+
+    /* ---------- the end-of-unit review: what we learned, one lesson at a time, then the can-do checklist ----------
+       review-map  the whole unit on one slide: every lesson's picture, title and what it taught
+       review      one slide per lesson: name the pictures, then the names, then the lesson's key lines
+                   (final.summary), then its can-do lines get their ticks
+       cando       every lesson's can-do lines; each step ticks one lesson, the last shows the finish badge
+       Option review: { title: [en, vi], prompt: [en, vi], cando: [en, vi], done: [en, vi], doneImage } */
+    const REVIEW = Object.assign({
+      title: ["What we learned", "Những gì chúng mình đã học"], prompt: ["Name them!", "Gọi tên nào!"],
+      cando: ["I can …", "Em làm được …"], done: ["Unit complete!", "Hoàn thành cả bài!"], doneImage: "",
+    }, o.review || {});
+    const LESSONS = () => CHAPTERS.filter((c) => !c.big);
+    function reviewMapSlide(ch) {
+      const list = LESSONS();
+      add(ch, "review", "The whole unit", 1, () => `<article class="pv-slide pv-review-map">
+          <div class="pv-intro-head"><span class="pv-cover-num">${ICON.star}</span>
+            <div><h2 class="pv-intro-title">${esc(REVIEW.title[0])}</h2>${vi(REVIEW.title[1], "pv-intro-vi")}</div></div>
+          <ol class="pv-rmap" style="--cols:${list.length <= 4 ? list.length : list.length <= 6 ? 3 : 4}">${list.map((c, k) => {
+            const G = (c.L && c.L.grammar) || {}, W = (c.words || []).filter((w) => !w.extra);
+            const what = [W.length ? `${W.length} ${unitWord(W, W.length)}` : "", G.kind === "talk" && /useful language/i.test(G.title || "") ? "" : nice(G.title || "")].filter(Boolean).join(" · ");
+            return `<li data-tint="${esc(c.tint)}" style="--i:${k}"><img src="${esc(c.stop)}" alt="">
+              <p class="pv-rmap-name"><span>${esc(chapterName(c))}</span>${esc(nice(c.title))}</p>${what ? `<p class="pv-rmap-what">${esc(what)}</p>` : ""}</li>`;
+          }).join("")}</ol>
+        </article>`, () => `${REVIEW.title[0]}. ${list.map((c) => c.title).join(". ")}.`);
+    }
+    function reviewSlides(ch) {
+      LESSONS().forEach((c, k) => {
+        const W = (c.words || []).filter((w) => !w.extra && w.image).slice(0, 10);
+        const s = SUMMARY[k] || null, goals = goalsOf(c);
+        const STEP_NAMES = 1, STEP_TALK = s ? 2 : -1, STEP_GOALS = goals.length ? (s ? 3 : 2) : -1;
+        const steps = 1 + (W.length ? 1 : 0) + (s ? 1 : 0) + (goals.length ? 1 : 0);
+        const cols = W.length <= 4 ? 2 : W.length <= 6 ? 3 : W.length <= 8 ? 4 : 5;
+        add(ch, "review", chapterName(c), steps, (ctx) => {
+          const f = W.length ? ctx.f : ctx.f + 1;
+          const fresh = (n) => (f === n && ctx.fresh ? " is-new" : "");
+          return `<article class="pv-slide pv-review" data-tint="${esc(c.tint)}">
+          <div class="pv-review-head"><span class="pv-cover-num">${esc(c.id)}</span>
+            <div><p class="pv-review-name">${esc(nice(c.title))}</p>${vi(c.titleVi)}</div></div>
+          ${W.length ? `<ul class="pv-review-grid" style="--cols:${cols}">${W.map((w) => `<li><img src="${esc(w.image)}" alt="">${f >= STEP_NAMES ? `<span class="pv-review-word${sizeOf(w.word)}${fresh(STEP_NAMES)}">${esc(nice(w.word))}</span>` : ""}</li>`).join("")}</ul>` : ""}
+          <div class="pv-review-side">
+            ${f < STEP_NAMES && W.length ? `<p class="pv-ask">${esc(REVIEW.prompt[0])}</p>${vi(REVIEW.prompt[1])}` : ""}
+            ${s && f >= STEP_TALK ? `<div class="pv-review-talk${fresh(STEP_TALK)}"><p class="pv-bubble pv-bubble-q">${esc(nice(s.cue))}</p><p class="pv-bubble pv-bubble-a">${esc(nice(s.reply))}</p>
+              ${s.key ? `<p class="pv-review-key">${esc(nice(s.key))}</p>` : ""}</div>` : ""}
+            ${STEP_GOALS >= 0 && f >= STEP_GOALS ? `<div class="${fresh(STEP_GOALS).trim()}">${goalList(goals, true)}</div>` : ""}
+            ${f >= STEP_NAMES && f < STEP_TALK && W.length ? `<p class="pv-review-count">${W.length} <span>${unitWord(W, W.length)}</span></p>` : ""}
+          </div>
+        </article>`;
+        }, (fRaw) => {
+          const f = W.length ? fRaw : fRaw + 1;
+          if (f === STEP_NAMES) return W.map((w) => w.word).join(", ");
+          if (f === STEP_TALK) return `${s.cue} ${s.reply}`;
+          if (f === STEP_GOALS) return goals.map((g) => g[0]).join(" ");
+          return `${chapterName(c)}. ${c.title}. ${REVIEW.prompt[0]}`;
+        });
+      });
+    }
+    function candoSlide(ch) {
+      const list = LESSONS().map((c) => ({ c, goals: goalsOf(c) })).filter((x) => x.goals.length);
+      if (!list.length) return;
+      add(ch, "cando", "I can", list.length + 1, (ctx) => {
+        const all = ctx.f >= list.length;
+        return `<article class="pv-slide pv-cando${all ? " is-all" : ""}">
+          <div class="pv-intro-head"><span class="pv-cover-num">${ICON.star}</span>
+            <div><h2 class="pv-intro-title">${esc(REVIEW.cando[0])}</h2>${vi(REVIEW.cando[1], "pv-intro-vi")}</div></div>
+          <ol class="pv-cando-list" style="--rows:${Math.ceil(list.length / 2)}">${list.map(({ c, goals }, k) => `<li data-tint="${esc(c.tint)}" class="${ctx.f > k ? "is-ticked" : ""}${ctx.f === k + 1 && ctx.fresh ? " is-new" : ""}">
+            <p class="pv-cando-name"><span class="pv-cando-num">${esc(c.id)}</span>${esc(nice(c.title))}</p>${goalList(goals, ctx.f > k)}</li>`).join("")}</ol>
+          ${all ? `<div class="pv-cando-done${ctx.fresh ? " is-new" : ""}">${REVIEW.doneImage ? `<img src="${esc(REVIEW.doneImage)}" alt="">` : `<span class="pv-cando-star">${ICON.star}</span>`}
+            <p class="pv-big is-mid">${esc(REVIEW.done[0])}</p>${vi(REVIEW.done[1], "pv-vi pv-vi-big")}</div>` : ""}
+        </article>`;
+      }, (f) => (f >= list.length ? REVIEW.done[0] : list[f - 1] ? list[f - 1].goals.map((g) => g[0]).join(" ") : REVIEW.cando[0]));
+    }
+
     const P = { add, pic, pics, vi, kicker, chips, at, sizeOf, gridOpen, tileCls, shuffle, rand, cap, ICON, esc, nice, K, o, CHAPTERS, SUMMARY, GUIDE,
       wordSlide, boardSlide, peekSlide, sceneSlide, findSlide, missingSlide, recallSlide, storySlides, grammarIntro, grammarSlide, oopsSlide, quizSlide, lessonChecks,
-      wordsOf, structureSlides, yesnoSlide, oddSlide, matchSlide, orderSlide, chatSlide, flashSlide, mysterySlide, guessSlide, spinSlide, teamsSlide, patternSlide };
+      wordsOf, structureSlides, yesnoSlide, oddSlide, matchSlide, orderSlide, chatSlide, flashSlide, mysterySlide, guessSlide, spinSlide, teamsSlide, patternSlide,
+      introSlide, goalsSlide, goalsOf, reviewMapSlide, reviewSlides, candoSlide };
     function piece(ch, item) {
       const [name, variant] = String(item).split(":");
       const W = ch.words || [], half = Math.ceil(W.length / 2), A = W.slice(0, half), Bw = W.slice(half);
@@ -759,6 +972,11 @@
         case "checks": if (ch.big) bigChecks().forEach((q) => quizSlide(ch, q)); else lessonChecks(ch).flat().forEach((q) => quizSlide(ch, q)); break;
         case "recap": SUMMARY.forEach((s, k) => { if (CHAPTERS[k] && !CHAPTERS[k].big) recapSlide(ch, s, k); }); break;
         case "end": endSlide(ch); break;
+        case "intro": introSlide(ch); break;
+        case "goals": goalsSlide(ch); break;
+        case "review-map": reviewMapSlide(ch); break;
+        case "review": reviewSlides(ch); break;
+        case "cando": candoSlide(ch); break;
         case "structure": if (o.kinds && typeof o.kinds.structure === "function") o.kinds.structure(P, ch, variant); else structureSlides(ch); break;
         default:
           if (o.kinds && typeof o.kinds[name] === "function") o.kinds[name](P, ch, variant);
@@ -776,7 +994,7 @@
     const $ = (id) => document.getElementById(id);
     const stage = $("pvStage"), show = $("pvShow"), startEl = $("pvStart");
     const pos = { i: 0, f: 0 };
-    const PART = { cover: ["", ""], words: ["New words", "Từ mới"], check: ["Quick check", "Kiểm tra nhanh"], story: ["Story", "Truyện"], grammar: ["Grammar", "Ngữ pháp"], recap: ["Remember", "Ghi nhớ"], end: ["", ""] };
+    const PART = { cover: ["", ""], words: ["New words", "Từ mới"], check: ["Quick check", "Kiểm tra nhanh"], story: ["Story", "Truyện"], grammar: ["Grammar", "Ngữ pháp"], recap: ["Remember", "Ghi nhớ"], intro: ["Today’s plan", "Hôm nay học gì"], goals: ["Today I can", "Hôm nay em sẽ"], review: ["Unit review", "Ôn tập cả bài"], cando: ["I can", "Em làm được"], end: ["", ""] };
 
     const say = (text) => { if (text) K.say(text, { rate: o.rate }); };
     const sayNow = () => say(SLIDES[pos.i].speak(pos.f));

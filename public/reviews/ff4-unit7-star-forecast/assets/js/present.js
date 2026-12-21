@@ -6,7 +6,10 @@
    4 au, aw, or          spell the words with gaps, the structure, the rule, the blending steps, odd one out, guess the word
    5 The Future forum    a spotlight peek, the words out of the blur, the structure, the grammar, yes or no, what’s missing
    6 My future           half the words out of the blur, match, the other half in close-up, the structure, quick lines, the bank questions, two teams
-   Launch pad            the forecast telescope, a line from every planet, spin, two teams, mixed questions */
+   Every planet opens with tonight's star chart (what the lesson covers, one part at a time) and Today I can ….
+   Launch pad            the mission log (every planet on one slide), one review slide per planet (name the pictures,
+                         the key lines, the can-do ticks), the forecast telescope, spin, two teams, mixed questions,
+                         then the launch checklist ticks every planet and the rocket is ready for lift-off */
 (() => {
   /* the unit's own slide: a forecast through the telescope; the class says "Yes, it will!" or "No, it won't!" before the answer */
   function forecast(P, ch) {
@@ -39,13 +42,13 @@
     },
     teams: [["Rockets", "Đội Tên lửa"], ["Comets", "Đội Sao chổi"]],
     flow: {
-      1: ["cover", "story-a", "words:zoom", "story-b", "board", "structure", "grammar:quick", "flash"],
-      2: ["cover", "forecast", "words:act", "structure", "grammar", "chat", "mystery"],
-      3: ["cover", "words:listen", "structure", "grammar:table", "order", "spin"],
-      4: ["cover", "words:spell", "structure", "grammar-intro", "grammar-steps", "odd", "guess"],
-      5: ["cover", "peek", "words:reveal", "structure", "grammar", "yesno", "missing"],
-      6: ["cover", "words-a:reveal", "match", "words-b:zoom", "structure", "grammar:quick", "checks", "teams"],
-      big: ["cover", "forecast", "recap", "spin", "teams", "checks", "end"],
+      1: ["cover", "intro", "goals", "story-a", "words:zoom", "story-b", "board", "structure", "grammar:quick", "flash"],
+      2: ["cover", "intro", "goals", "forecast", "words:act", "structure", "grammar", "chat", "mystery"],
+      3: ["cover", "intro", "goals", "words:listen", "structure", "grammar:table", "order", "spin"],
+      4: ["cover", "intro", "goals", "words:spell", "structure", "grammar-intro", "grammar-steps", "odd", "guess"],
+      5: ["cover", "intro", "goals", "peek", "words:reveal", "structure", "grammar", "yesno", "missing"],
+      6: ["cover", "intro", "goals", "words-a:reveal", "match", "words-b:zoom", "structure", "grammar:quick", "checks", "teams"],
+      big: ["cover", "review-map", "review", "forecast", "spin", "teams", "checks", "cando", "end"],
     },
     layouts: {
       1: { story: "flip", word: "stack" },
@@ -54,6 +57,29 @@
       4: { word: "flip", quiz: "stack" },
       5: { word: "stack", gram: "flip" },
       6: { word: "flip", quiz: "flip" },
+    },
+    /* the lesson's opening (intro: tonight's star chart; goals: Today I can …) and the end-of-unit review */
+    intro: { title: ["Tonight’s star chart", "Hôm nay mình học gì"], names: { forecast: ["Forecast telescope", "Kính dự báo"] } },
+    goals: {
+      1: [["I can name ten space words.", "Em gọi tên được mười từ về vũ trụ."],
+        ["I can say Look at the stars! and I want to be an astronaut.", "Em nói được Look at the stars! và I want to be an astronaut."]],
+      2: [["I can say what will and won’t happen.", "Em nói được điều sẽ xảy ra và sẽ không xảy ra."],
+        ["I can ask Will …? and answer Yes, … will. or No, … won’t.", "Em hỏi được Will …? và trả lời Yes, … will. hoặc No, … won’t."]],
+      3: [["I can say when: tomorrow, next week, in two weeks.", "Em nói được khi nào: tomorrow, next week, in two weeks."],
+        ["I can sing A trip to the moon!", "Em hát được bài A trip to the moon!"]],
+      4: [["I can read and say words with au, aw and or.", "Em đọc được các từ có au, aw và or."],
+        ["I can sort sauce, saw and horse by their spelling.", "Em xếp được sauce, saw, horse theo cách viết."]],
+      5: [["I can read children’s predictions on a forum.", "Em đọc được những dự đoán của các bạn trên diễn đàn."],
+        ["I can say I think … will … and I don’t think so.", "Em nói được I think … will … và I don’t think so."]],
+      6: [["I can turn notes into a sentence about the future.", "Em viết được ghi chú thành câu về tương lai."],
+        ["I can make compound nouns like sun + flower.", "Em ghép được danh từ như sun + flower."]],
+    },
+    review: {
+      title: ["Mission log: what we learned", "Nhật ký chuyến bay: chúng mình đã học gì"],
+      prompt: ["Name them!", "Gọi tên nào!"],
+      cando: ["Launch checklist: I can …", "Kiểm tra trước khi phóng: em làm được …"],
+      done: ["Ready for lift-off!", "Sẵn sàng cất cánh!"],
+      doneImage: "assets/img/launch-pad.webp",
     },
     kinds: {
       forecast(P, ch) { forecast(P, ch); },   /* a forecast through the telescope: will it happen? */

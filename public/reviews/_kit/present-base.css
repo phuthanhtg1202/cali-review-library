@@ -502,3 +502,95 @@ button.pv-letterbox:not(.is-shown):hover{background:var(--tint-pale)}
 .pv-readview-body{overflow:auto;padding:0 clamp(16px,3vmin,40px) clamp(16px,3vmin,40px);font:400 clamp(20px,3.2vmin,40px)/1.45 var(--read)}
 .pv-readview-body p+p{margin-top:.7em}
 .pv-readview-body [lang="vi"]{display:block;font-size:.8em;opacity:.8}
+
+/* ---------- a lesson's opening: today's plan and today's goals ---------- */
+.pv-intro,.pv-goals,.pv-review-map,.pv-cando{justify-items:stretch;align-content:center;gap:clamp(16px,3.4vh,40px)}
+.pv-intro-head{display:flex;align-items:center;gap:clamp(14px,2.2vw,30px)}
+.pv-intro-head .pv-cover-num{width:clamp(64px,11vmin,136px);font-size:clamp(40px,7vmin,92px)}
+.pv-intro-title{font:800 var(--t-head)/1.02 var(--display)}
+.pv-intro-vi{margin-top:.15em;font-size:var(--t-vi);color:var(--ink-2)}
+.pv-plan{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:clamp(10px,1.6vw,26px);align-items:start;counter-reset:plan}
+.pv-plan-item{display:grid;gap:clamp(8px,1.4vh,16px);align-content:start;min-width:0;padding:clamp(12px,1.6vmin,22px);border-radius:var(--r-big);background:var(--card);box-shadow:0 0 0 3px var(--edge);transition:box-shadow .3s ease,transform .3s ease}
+.pv-plan-item.is-shut{background:var(--tint-pale)}
+.pv-plan-item.is-here{box-shadow:0 0 0 5px var(--tint),0 18px 30px -20px rgba(0,0,0,.55);transform:translateY(-4px)}
+.pv-plan-top{display:flex;align-items:center;gap:.45em;min-width:0}
+.pv-plan-num{display:grid;place-items:center;flex:none;width:1.7em;height:1.7em;border-radius:50%;background:var(--tint);color:var(--tint-ink);font:800 var(--t-read)/1 var(--display)}
+.pv-plan-icon{display:grid;place-items:center;flex:none;width:clamp(30px,4.6vmin,56px);height:clamp(30px,4.6vmin,56px)}
+.pv-plan-icon svg{width:100%;height:100%;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pv-plan-label{display:grid;font:800 var(--t-read)/1.08 var(--display);min-width:0}
+.pv-plan-label [lang="vi"]{font:400 var(--t-small)/1.15 var(--read);color:var(--ink-2)}
+.pv-plan-thumbs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.pv-plan-thumbs li{aspect-ratio:1;overflow:hidden;border-radius:12px;background:var(--tint-pale)}
+.pv-plan-thumbs img,.pv-plan-pic img{width:100%;height:100%;object-fit:cover}
+.pv-plan-pic{aspect-ratio:4/3;overflow:hidden;border-radius:14px;background:var(--tint-pale)}
+.pv-plan-body{display:grid;gap:.35em;min-width:0}
+.pv-plan-main{font:700 var(--t-read)/1.15 var(--read);overflow-wrap:anywhere}
+.pv-plan-main b{font:800 var(--t-head)/1 var(--display)}
+.pv-plan-main.is-long{font-size:var(--t-small)}
+.pv-plan-vi{display:block;font-size:var(--t-small);line-height:1.2;color:var(--ink-2)}
+.pv-plan-note{font:600 var(--t-small)/1.25 var(--read);color:var(--ink-2)}
+.pv-plan-steps,.pv-plan-games{display:grid;gap:.4em;font:700 var(--t-small)/1.2 var(--read)}
+.pv-plan-steps{counter-reset:step}
+.pv-plan-steps li{counter-increment:step;padding-left:1.5em;position:relative}
+.pv-plan-steps li::before{content:counter(step);position:absolute;left:0;top:.05em;display:grid;place-items:center;width:1.15em;height:1.15em;border-radius:50%;background:var(--tint-mid);font-size:.85em}
+.pv-plan-games li{padding:.2em .6em;border-radius:10px;background:var(--tint-pale)}
+.pv-plan-steps .pv-plan-vi,.pv-plan-games .pv-plan-vi{font-weight:400;font-size:.92em}
+
+.pv-goal-list{display:grid;gap:clamp(8px,1.6vh,20px)}
+.pv-goal-list li{display:flex;align-items:flex-start;gap:.6em}
+.pv-goal-check{display:grid;place-items:center;flex:none;width:1.25em;height:1.25em;margin-top:.08em;border-radius:50%;border:3px solid var(--tint);background:var(--card)}
+.pv-goal-check svg{width:.75em;height:.75em;fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.pv-goal-list.is-done .pv-goal-check{border-color:var(--good-edge);background:var(--good)}
+.pv-goal-text{display:grid;gap:.1em;font:700 var(--t-read)/1.2 var(--read)}
+.pv-goal-text .pv-vi{font-size:.82em;font-weight:400}
+.pv-goals{width:min(1200px,100%)}
+.pv-goals .pv-goal-list{gap:clamp(14px,3vh,36px);padding-left:clamp(6px,1vw,20px)}
+.pv-goals .pv-goal-text{font:800 var(--t-head)/1.1 var(--display)}
+.pv-goals .pv-goal-text .pv-vi{font:400 var(--t-vi)/1.2 var(--read)}
+
+/* ---------- the end-of-unit review ---------- */
+.pv-rmap{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:clamp(10px,1.6vw,24px)}
+.pv-rmap li{display:grid;align-content:start;gap:.3em;padding:clamp(8px,1.2vmin,14px);border-radius:var(--r-big);background:var(--card);box-shadow:inset 0 6px 0 var(--tint),0 0 0 2px var(--edge)}
+.pv-rmap img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;background:var(--tint-pale)}
+.pv-rmap-name{display:grid;font:800 var(--t-read)/1.1 var(--display)}
+.pv-rmap-name span{font:700 var(--t-small)/1.2 var(--read);color:var(--ink-2)}
+.pv-rmap-what{font:600 var(--t-small)/1.2 var(--read);color:var(--ink-2)}
+
+.pv-review{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:start;gap:clamp(14px,2.4vw,40px)}
+.pv-review-head{grid-column:1/-1;justify-self:start;display:flex;align-items:center;gap:clamp(12px,2vw,26px)}
+.pv-review-head .pv-cover-num{width:clamp(60px,10vmin,120px);font-size:clamp(38px,6.4vmin,84px)}
+.pv-review-name{font:800 var(--t-head)/1.05 var(--display)}
+.pv-review-grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:clamp(8px,1.2vw,18px);width:100%}
+.pv-review-grid li{display:grid;gap:.25em;justify-items:center;align-content:start;padding:clamp(5px,.8vmin,10px);border-radius:16px;background:var(--card);box-shadow:0 0 0 2px var(--edge)}
+.pv-review-grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:11px}
+.pv-review-word{font:800 var(--t-read)/1.08 var(--display);text-align:center;overflow-wrap:anywhere}
+.pv-review-word.is-mid{font-size:var(--t-small)}
+.pv-review-word.is-long{font:700 var(--t-small)/1.15 var(--read)}
+.pv-review-side{display:grid;gap:clamp(10px,2.2vh,26px);align-content:start;justify-items:start;min-width:0}
+.pv-review-talk{display:grid;gap:clamp(8px,1.4vh,16px);justify-items:start}
+.pv-review-talk .pv-bubble{font-size:var(--t-read);font-weight:800;border-radius:18px}
+.pv-review-talk .pv-bubble-a{justify-self:end;background:var(--tint-mid)}
+.pv-review-key{padding:.3em .7em;border-radius:12px;background:var(--tint-pale);font:700 var(--t-small)/1.25 var(--read);box-shadow:inset 4px 0 0 var(--tint)}
+.pv-review-count{font:800 var(--t-head)/1 var(--display)}
+.pv-review-count span{font-size:.55em;color:var(--ink-2)}
+
+.pv-cando{position:relative}
+.pv-cando-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.4vw,20px)}
+.pv-cando-list>li{display:grid;gap:.45em;align-content:start;padding:clamp(10px,1.4vmin,18px);border-radius:var(--r-big);background:var(--card);box-shadow:inset 6px 0 0 var(--tint),0 0 0 2px var(--edge);transition:background .3s ease}
+.pv-cando-list>li.is-ticked{background:var(--tint-pale)}
+.pv-cando-name{display:flex;align-items:center;gap:.45em;font:800 var(--t-read)/1.1 var(--display)}
+.pv-cando-num{display:grid;place-items:center;flex:none;width:1.5em;height:1.5em;border-radius:50%;background:var(--tint);color:var(--tint-ink)}
+.pv-cando .pv-goal-text{font-size:var(--t-small)}
+.pv-cando .pv-goal-list{gap:.4em}
+.pv-cando-done{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:.3em;text-align:center;border-radius:var(--r-big);background:color-mix(in srgb,var(--bg) 90%,transparent)}
+.pv-cando-done img{width:min(34vh,340px);aspect-ratio:1;object-fit:cover;border-radius:50%}
+.pv-cando-star{display:grid;place-items:center;width:clamp(110px,20vmin,220px);aspect-ratio:1;border-radius:50%;background:var(--main);box-shadow:0 8px 0 var(--main-edge)}
+.pv-cando-star svg{width:60%;height:60%;fill:var(--main-ink);stroke:none}
+
+@media (max-width:900px){
+  .pv-plan{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pv-review{grid-template-columns:minmax(0,1fr)}
+  .pv-cando-list{grid-template-columns:minmax(0,1fr)}
+  .pv-rmap{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+[data-calm] .pv-plan-item.is-here{transform:none}
