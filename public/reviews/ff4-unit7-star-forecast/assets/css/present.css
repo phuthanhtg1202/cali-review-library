@@ -63,24 +63,24 @@
 .pv-box { border-radius: 50%; }
 
 /* ---------- tonight's star chart (a lesson's opening) and the mission log (the end-of-unit review) ----------
-   The plan's parts start as dark night windows and open into bright star-chart cards, joined by a gold constellation
-   line; numbers are gold stars; pictures sit in round telescope lenses; the can-do ticks are gold stars too. */
-.pv-intro-head .pv-cover-num,.pv-review-head .pv-cover-num{border-radius:50%;box-shadow:0 0 0 6px var(--bg),0 0 0 9px #ffd166}
-.pv-intro-title{color:#302a7a}
-.pv-plan{position:relative}
-.pv-plan::before{content:"";position:absolute;left:6%;right:6%;top:clamp(34px,4.6vmin,56px);border-top:3px dashed #d9a632;z-index:0}
-.pv-plan-item{position:relative;z-index:1;border-radius:22px;box-shadow:0 0 0 3px #dcd9ee}
-.pv-plan-item.is-shut{background:#151239;color:#fff;box-shadow:0 0 0 3px #302a7a;
-  background-image:radial-gradient(1.4px 1.4px at 20px 24px,rgba(255,255,255,.7) 50%,transparent 51%),radial-gradient(1.2px 1.2px at 70px 60px,rgba(255,209,102,.8) 50%,transparent 51%);background-size:96px 84px}
-.pv-plan-item.is-shut .pv-plan-icon svg{stroke:#ffd166}
-.pv-plan-item.is-shut .pv-plan-label [lang="vi"]{color:#d7d2ff}
-.pv-plan-item.is-here{box-shadow:0 0 0 5px #ffd166,0 18px 30px -18px rgba(21,18,57,.6)}
-.pv-plan-num{width:1.9em;height:1.9em;border-radius:0;background:#ffd166;color:#151a33;
-  clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);font-size:clamp(16px,2.3vmin,28px);padding-top:.15em}
-.pv-plan-icon svg{stroke:#302a7a}
-.pv-plan-thumbs li{border-radius:50%;box-shadow:0 0 0 3px #302a7a}
-.pv-plan-pic{border-radius:18px;border:5px solid #151239}
-.pv-plan-games li,.pv-plan-steps li::before{background:#f1effc}
+   The plan fills the screen in four night-sky quarters that light up one by one, around a round star-chart badge
+   in the middle; numbers are gold stars; review pictures sit in round telescope lenses; can-do ticks are gold stars. */
+.pv-intro{background:#151239}
+.pv-quad{background:#151239}
+.pv-quad.is-shut .pv-quad-pic{filter:brightness(.38) saturate(.5) hue-rotate(-12deg)}
+.pv-quad.is-shut .pv-quad-shade{background:rgba(21,18,57,.5);
+  background-image:radial-gradient(1.6px 1.6px at 24px 30px,rgba(255,255,255,.75) 50%,transparent 51%),radial-gradient(1.4px 1.4px at 90px 76px,rgba(255,209,102,.85) 50%,transparent 51%),radial-gradient(1.2px 1.2px at 150px 20px,rgba(255,255,255,.6) 50%,transparent 51%);background-size:180px 110px}
+.pv-quad-shade{background:linear-gradient(var(--shade-dir,to top),rgba(21,18,57,.92) 0%,rgba(21,18,57,.58) 40%,rgba(21,18,57,0) 72%)}
+.pv-quad.is-here{box-shadow:inset 0 0 0 6px #ffd166}
+.pv-quad .pv-plan-num{width:1.9em;height:1.9em;border-radius:0;padding-top:.18em;background:#ffd166;color:#151a33;
+  clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.pv-quad .pv-plan-icon svg{stroke:#ffd166}
+.pv-quad-chips li{background:#f3f1fb;color:#151a33}
+.pv-intro-badge{background:#f3f1fb;box-shadow:0 0 0 8px #151239,0 0 0 12px #ffd166,0 0 0 26px rgba(255,209,102,.16),0 24px 46px -14px rgba(0,0,0,.7);
+  background-image:radial-gradient(circle at 50% 50%,transparent 58%,rgba(48,42,122,.1) 59%,transparent 60%),radial-gradient(circle at 50% 50%,transparent 76%,rgba(48,42,122,.12) 77%,transparent 78%)}
+.pv-intro-num{border-radius:50%;background:#302a7a;color:#ffd166;box-shadow:0 0 0 4px #f3f1fb,0 0 0 7px #ffd166}
+.pv-intro-badge .pv-intro-title{color:#302a7a}
+.pv-review-head .pv-cover-num{border-radius:50%;box-shadow:0 0 0 6px var(--bg),0 0 0 9px #ffd166}
 
 .pv-rmap li{border-radius:22px;box-shadow:inset 0 6px 0 var(--tint),0 0 0 2px #dcd9ee}
 .pv-rmap img{border-radius:50%;aspect-ratio:1;width:min(100%,24vh);justify-self:center;box-shadow:0 0 0 4px var(--tint)}

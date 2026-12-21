@@ -740,12 +740,13 @@
       reading: svg('<path d="M12 6.5C9.5 4.8 6.5 4.5 3 5v13c3.5-.5 6.5-.2 9 1.5 2.5-1.7 5.5-2 9-1.5V5c-3.5-.5-6.5-.2-9 1.5z"/><path d="M12 6.5v13"/>'),
       listen: svg('<path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3" y="13" width="4.5" height="6.5" rx="1.5"/><rect x="16.5" y="13" width="4.5" height="6.5" rx="1.5"/>'),
       writing: svg('<path d="M4 20l1.2-4.6L16.6 4a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8z"/><path d="M14.5 6l3.5 3.5"/>'),
+      goals: svg('<circle cx="12" cy="12" r="8.5"/><path d="M8 12.3l2.8 2.8L16.5 9"/>'),
       play: svg('<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.4"/><circle cx="16" cy="8" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="8" cy="16" r="1.4"/><circle cx="16" cy="16" r="1.4"/>'),
     };
     const PLAN_LABEL = {
       words: ["New words", "Từ mới"], phrases: ["New phrases", "Câu mới"], story: ["Story", "Truyện"], grammar: ["Grammar", "Ngữ pháp"],
       talk: ["Useful language", "Mẫu câu"], song: ["Song", "Bài hát"], chant: ["Chant", "Bài vè"], reading: ["Reading", "Bài đọc"],
-      listen: ["Listening", "Bài nghe"], writing: ["Writing", "Bài viết"], play: ["Games", "Trò chơi"],
+      listen: ["Listening", "Bài nghe"], writing: ["Writing", "Bài viết"], play: ["Games", "Trò chơi"], goals: ["Today I can", "Hôm nay em sẽ"],
     };
     const GAME_NAME = {
       flash: ["Flash cards", "Thẻ chớp"], mystery: ["Mystery boxes", "Hộp bí ẩn"], spin: ["Spin the wheel", "Vòng quay"], teams: ["Team game", "Thi đấu đội"],
@@ -779,8 +780,7 @@
         const name = String(item).split(":")[0];
         if (WORD_PIECES.has(name) && W.length) {
           const long = isPhrases(W);
-          push("words", { label: long ? PLAN_LABEL.phrases : PLAN_LABEL.words, count: W.length, thumbs: [...new Set(W.map((w) => w.image).filter(Boolean))].slice(0, 4),
-            note: long ? "" : W.slice(0, 4).map((w) => nice(w.word)).join(" · ") + (W.length > 4 ? " …" : ""), icon: "words" });
+          push("words", { label: long ? PLAN_LABEL.phrases : PLAN_LABEL.words, count: W.length, words: W.slice(0, long ? 2 : 6).map((w) => w.word), icon: "words" });
         } else if (/^story/.test(name) && L.story) {
           const p = (L.story.panels || [])[0];
           push("story", { label: PLAN_LABEL.story, main: L.story.title || "", mainVi: L.story.titleVi || "", image: p && p.image, icon: "story" });
@@ -798,38 +798,58 @@
       const uniq = []; games.forEach((g) => { if (!uniq.some((u) => u[0] === g[0])) uniq.push(g); });
       if (uniq.length) items.push({ kind: "play", label: PLAN_LABEL.play, games: uniq.slice(0, 3), icon: "play" });
       /* five parts at most: the words, story, grammar and games stay; the book's extras give way */
-      while (items.length > 5) { const k = items.findIndex((it) => ["writing", "listen", "reading", "chant", "song"].includes(it.kind) && it !== items[0]); if (k < 0) break; items.splice(k, 1); }
+      /* four parts, one per quarter of the screen: the book's extras give way first; with three, the fourth is Today I can */
+      while (items.length > 4) { const k = items.findIndex((it) => ["writing", "listen", "reading", "chant", "song"].includes(it.kind)); if (k < 0) break; items.splice(k, 1); }
+      while (items.length > 4) items.splice(items.length - 2, 1);
+      if (items.length < 4) { const gl = goalsOf(ch); if (gl.length) items.push({ kind: "goals", label: PLAN_LABEL.goals, goals: gl, icon: "goals" }); }
+      /* one big picture for each quarter, none used twice */
+      const used = new Set(), words = W.map((w) => w.image).filter(Boolean);
+      const steps = (L.grammar && L.grammar.steps) || [], gslides = (L.grammar && L.grammar.slides) || [];
+      const gPics = [...steps.flatMap((g) => [g.image, ...(g.images || [])]), ...gslides.flatMap((s) => [s.image, ...(s.images || [])])];
+      const read = L.reading || L.forum || L.letter || L.report || {}, heard = L.listening || L.listen || [];
+      const want = {
+        words: [ch.stop, ...words], story: ((L.story && L.story.panels) || []).map((p) => p.image), grammar: gPics,
+        reading: [read.image, ...((read.posts || []).map((p) => p.image))], listen: (Array.isArray(heard) ? heard : [heard]).map((h) => h && h.image),
+        play: [...words].reverse(), goals: [GUIDE.image, U.hero && U.hero.image],
+      };
+      items.forEach((it) => {
+        const list = [...(want[it.kind] || []), ...words, ch.stop, U.hero && U.hero.image].filter(Boolean);
+        it.image = list.find((src) => !used.has(src)) || list[0] || "";
+        used.add(it.image);
+      });
       return items;
     }
     function planCard(it, k, ctx) {
       const open = ctx.f > k, isNew = open && ctx.f === k + 1 && ctx.fresh;
-      const art = !open ? "" : it.thumbs && it.thumbs.length ? `<ul class="pv-plan-thumbs">${it.thumbs.map((src) => `<li><img src="${esc(src)}" alt=""></li>`).join("")}</ul>`
-        : it.image ? `<figure class="pv-plan-pic"><img src="${esc(it.image)}" alt=""></figure>` : "";
       const body = !open ? "" : [
-        it.count ? `<p class="pv-plan-main"><b>${it.count}</b> ${esc(it.label[0].replace(/^New /, "").toLowerCase())}</p>` : "",
-        it.main ? `<p class="pv-plan-main${it.small || String(it.main).length > 28 ? " is-long" : ""}">${esc(nice(it.main))}</p>${vi(it.mainVi, "pv-vi pv-plan-vi")}` : "",
-        it.note ? `<p class="pv-plan-note">${esc(it.note)}</p>` : "",
-        it.steps && it.steps.length ? `<ol class="pv-plan-steps">${it.steps.map(([en, v]) => `<li>${esc(nice(en))}${vi(v, "pv-plan-vi")}</li>`).join("")}</ol>` : "",
-        it.games ? `<ul class="pv-plan-games">${it.games.map(([en, v]) => `<li>${esc(en)}${vi(v, "pv-plan-vi")}</li>`).join("")}</ul>` : "",
+        it.count ? `<p class="pv-quad-count"><b>${it.count}</b> ${esc(it.label[0].replace(/^New /, "").toLowerCase())}</p>` : "",
+        it.words ? `<ul class="pv-quad-chips">${it.words.map((w) => `<li>${esc(nice(w))}</li>`).join("")}</ul>` : "",
+        it.main ? `<p class="pv-quad-main${it.small || String(it.main).length > 30 ? " is-long" : ""}">${esc(nice(it.main))}</p>${vi(it.mainVi, "pv-vi pv-quad-vi")}` : "",
+        it.steps && it.steps.length ? `<ol class="pv-quad-steps">${it.steps.map(([en, v]) => `<li>${esc(nice(en))}${vi(v, "pv-quad-vi")}</li>`).join("")}</ol>` : "",
+        it.games ? `<ul class="pv-quad-chips">${it.games.map(([en, v]) => `<li>${esc(en)} <span lang="vi">${esc(v)}</span></li>`).join("")}</ul>` : "",
+        it.goals ? `<ul class="pv-quad-steps is-goals">${it.goals.map(([en, v]) => `<li>${esc(nice(en))}${vi(v, "pv-quad-vi")}</li>`).join("")}</ul>` : "",
       ].join("");
-      return `<li class="pv-plan-item is-${esc(it.kind)}${open ? " is-open" : " is-shut"}${isNew ? " is-new" : ""}${ctx.f === k + 1 ? " is-here" : ""}" style="--i:${k}">
-          <div class="pv-plan-top"><span class="pv-plan-num">${k + 1}</span><span class="pv-plan-icon">${PLAN_ICON[it.icon] || ""}</span>
-            <p class="pv-plan-label">${esc(it.label[0])} <span lang="vi">${esc(it.label[1])}</span></p></div>
-          ${art}${body ? `<div class="pv-plan-body">${body}</div>` : ""}
+      return `<li class="pv-quad is-${esc(it.kind)}${open ? " is-open" : " is-shut"}${isNew ? " is-new" : ""}${ctx.f === k + 1 ? " is-here" : ""}" style="--i:${k}">
+          ${it.image ? `<img class="pv-quad-pic" src="${esc(it.image)}" alt="">` : ""}<span class="pv-quad-shade" aria-hidden="true"></span>
+          <div class="pv-quad-text"><p class="pv-quad-label"><span class="pv-plan-num">${k + 1}</span><span class="pv-plan-icon">${PLAN_ICON[it.icon] || ""}</span>
+            <span>${esc(it.label[0])} <span lang="vi">${esc(it.label[1])}</span></span></p>${body}</div>
         </li>`;
     }
+    /* the plan fills the screen: four quarters, each a picture with its part of the lesson written on it,
+       and the lesson's name in the middle where they meet. Step 0 shows the four names; each Next opens one quarter. */
     function introSlide(ch) {
       if (ch.big) return;
       const items = planFor(ch);
       if (!items.length) return;
       add(ch, "intro", "Today’s plan", items.length + 1, (ctx) => `<article class="pv-slide pv-intro" style="--n:${items.length}">
-          <div class="pv-intro-head"><span class="pv-cover-num">${esc(ch.id)}</span>
-            <div><h2 class="pv-intro-title">${esc(INTRO.title[0])}</h2>${vi(INTRO.title[1], "pv-intro-vi")}</div></div>
-          <ol class="pv-plan">${items.map((it, k) => planCard(it, k, ctx)).join("")}</ol>
+          <ol class="pv-quads">${items.map((it, k) => planCard(it, k, ctx)).join("")}</ol>
+          <div class="pv-intro-badge"><span class="pv-intro-num">${esc(ch.id)}</span>
+            <p class="pv-intro-title">${esc(INTRO.title[0])}</p>${vi(INTRO.title[1], "pv-intro-vi")}
+            <p class="pv-intro-lesson">${esc(nice(ch.title))}</p></div>
         </article>`, (f) => {
-        if (f === 0) return `${INTRO.title[0]}. ${items.map((it) => it.label[0]).join(", ")}.`;
+        if (f === 0) return `${INTRO.title[0]}. ${nice(ch.title)}. ${items.map((it) => it.label[0]).join(", ")}.`;
         const it = items[f - 1];
-        return [it.label[0], it.count ? `${it.count}` : "", it.main || "", it.games ? it.games.map((g) => g[0]).join(", ") : ""].filter(Boolean).join(". ");
+        return [it.label[0], it.count ? `${it.count}` : "", it.words ? it.words.join(", ") : "", it.main || "", it.games ? it.games.map((g) => g[0]).join(", ") : "", it.goals ? it.goals.map((g) => g[0]).join(" ") : ""].filter(Boolean).join(". ");
       });
     }
 

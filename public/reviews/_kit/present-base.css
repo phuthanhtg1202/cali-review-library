@@ -504,37 +504,14 @@ button.pv-letterbox:not(.is-shown):hover{background:var(--tint-pale)}
 .pv-readview-body [lang="vi"]{display:block;font-size:.8em;opacity:.8}
 
 /* ---------- a lesson's opening: today's plan and today's goals ---------- */
-.pv-intro,.pv-goals,.pv-review-map,.pv-cando{justify-items:stretch;align-content:center;gap:clamp(16px,3.4vh,40px)}
+.pv-goals,.pv-review-map,.pv-cando{justify-items:stretch;align-content:center;gap:clamp(16px,3.4vh,40px)}
 .pv-intro-head{display:flex;align-items:center;gap:clamp(14px,2.2vw,30px)}
 .pv-intro-head .pv-cover-num{width:clamp(64px,11vmin,136px);font-size:clamp(40px,7vmin,92px)}
 .pv-intro-title{font:800 var(--t-head)/1.02 var(--display)}
 .pv-intro-vi{margin-top:.15em;font-size:var(--t-vi);color:var(--ink-2)}
-.pv-plan{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:clamp(10px,1.6vw,26px);align-items:start;counter-reset:plan}
-.pv-plan-item{display:grid;gap:clamp(8px,1.4vh,16px);align-content:start;min-width:0;padding:clamp(12px,1.6vmin,22px);border-radius:var(--r-big);background:var(--card);box-shadow:0 0 0 3px var(--edge);transition:box-shadow .3s ease,transform .3s ease}
-.pv-plan-item.is-shut{background:var(--tint-pale)}
-.pv-plan-item.is-here{box-shadow:0 0 0 5px var(--tint),0 18px 30px -20px rgba(0,0,0,.55);transform:translateY(-4px)}
-.pv-plan-top{display:flex;align-items:center;gap:.45em;min-width:0}
 .pv-plan-num{display:grid;place-items:center;flex:none;width:1.7em;height:1.7em;border-radius:50%;background:var(--tint);color:var(--tint-ink);font:800 var(--t-read)/1 var(--display)}
 .pv-plan-icon{display:grid;place-items:center;flex:none;width:clamp(30px,4.6vmin,56px);height:clamp(30px,4.6vmin,56px)}
 .pv-plan-icon svg{width:100%;height:100%;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.pv-plan-label{display:grid;font:800 var(--t-read)/1.08 var(--display);min-width:0}
-.pv-plan-label [lang="vi"]{font:400 var(--t-small)/1.15 var(--read);color:var(--ink-2)}
-.pv-plan-thumbs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-.pv-plan-thumbs li{aspect-ratio:1;overflow:hidden;border-radius:12px;background:var(--tint-pale)}
-.pv-plan-thumbs img,.pv-plan-pic img{width:100%;height:100%;object-fit:cover}
-.pv-plan-pic{aspect-ratio:4/3;overflow:hidden;border-radius:14px;background:var(--tint-pale)}
-.pv-plan-body{display:grid;gap:.35em;min-width:0}
-.pv-plan-main{font:700 var(--t-read)/1.15 var(--read);overflow-wrap:anywhere}
-.pv-plan-main b{font:800 var(--t-head)/1 var(--display)}
-.pv-plan-main.is-long{font-size:var(--t-small)}
-.pv-plan-vi{display:block;font-size:var(--t-small);line-height:1.2;color:var(--ink-2)}
-.pv-plan-note{font:600 var(--t-small)/1.25 var(--read);color:var(--ink-2)}
-.pv-plan-steps,.pv-plan-games{display:grid;gap:.4em;font:700 var(--t-small)/1.2 var(--read)}
-.pv-plan-steps{counter-reset:step}
-.pv-plan-steps li{counter-increment:step;padding-left:1.5em;position:relative}
-.pv-plan-steps li::before{content:counter(step);position:absolute;left:0;top:.05em;display:grid;place-items:center;width:1.15em;height:1.15em;border-radius:50%;background:var(--tint-mid);font-size:.85em}
-.pv-plan-games li{padding:.2em .6em;border-radius:10px;background:var(--tint-pale)}
-.pv-plan-steps .pv-plan-vi,.pv-plan-games .pv-plan-vi{font-weight:400;font-size:.92em}
 
 .pv-goal-list{display:grid;gap:clamp(8px,1.6vh,20px)}
 .pv-goal-list li{display:flex;align-items:flex-start;gap:.6em}
@@ -588,9 +565,55 @@ button.pv-letterbox:not(.is-shown):hover{background:var(--tint-pale)}
 .pv-cando-star svg{width:60%;height:60%;fill:var(--main-ink);stroke:none}
 
 @media (max-width:900px){
-  .pv-plan{grid-template-columns:repeat(2,minmax(0,1fr))}
   .pv-review{grid-template-columns:minmax(0,1fr)}
   .pv-cando-list{grid-template-columns:minmax(0,1fr)}
   .pv-rmap{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-[data-calm] .pv-plan-item.is-here{transform:none}
+
+/* ---------- today's plan: the whole screen in four picture quarters, the words on the pictures ---------- */
+.pv-stage:has(.pv-intro){padding:0}
+.pv-intro{position:absolute;inset:0;width:auto;max-width:none;max-height:none;display:block;background:var(--bar)}
+.pv-quads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:4px;height:100%}
+.pv-intro[style*="--n:3"] .pv-quad:last-child{grid-column:1/-1}
+.pv-intro[style*="--n:2"] .pv-quads{grid-template-rows:minmax(0,1fr)}
+.pv-quad{position:relative;overflow:hidden;min-width:0;min-height:0;background:var(--bar);color:#fff}
+.pv-quad-pic{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;transition:filter .6s ease,transform 1.2s ease}
+.pv-quad.is-shut .pv-quad-pic{filter:brightness(.42) saturate(.55)}
+.pv-quad.is-here .pv-quad-pic{transform:scale(1.04)}
+.pv-quad-shade{position:absolute;inset:0;background:linear-gradient(var(--shade-dir,to top),rgba(8,10,30,.88) 0%,rgba(8,10,30,.55) 38%,rgba(8,10,30,0) 70%)}
+.pv-quad.is-shut .pv-quad-shade{background:rgba(8,10,30,.25)}
+.pv-quad.is-here{box-shadow:inset 0 0 0 6px var(--main)}
+.pv-quad-text{position:absolute;display:grid;gap:clamp(6px,1.2vh,14px);max-width:min(78%,34em);padding:clamp(14px,2.4vmin,34px);text-shadow:0 2px 10px rgba(0,0,0,.55)}
+/* each quarter writes in its outer corner, away from the badge in the middle */
+.pv-quad:nth-child(1) .pv-quad-text{left:0;top:0}
+.pv-quad:nth-child(2) .pv-quad-text{right:0;top:0;justify-items:end;text-align:right}
+.pv-quad:nth-child(3) .pv-quad-text{left:0;bottom:0}
+.pv-quad:nth-child(4) .pv-quad-text{right:0;bottom:0;justify-items:end;text-align:right}
+.pv-quad:nth-child(1),.pv-quad:nth-child(2){--shade-dir:to bottom}
+.pv-quad.is-shut .pv-quad-text{inset:0;max-width:none;place-content:center;justify-items:center;text-align:center}
+.pv-quad-label{display:flex;align-items:center;gap:.45em;font:800 var(--t-head)/1.05 var(--display)}
+.pv-quad:nth-child(2) .pv-quad-label,.pv-quad:nth-child(4) .pv-quad-label{flex-direction:row-reverse}
+.pv-quad.is-shut .pv-quad-label{flex-direction:column}
+.pv-quad-label [lang="vi"]{display:block;font:400 var(--t-read)/1.2 var(--read);color:rgba(255,255,255,.86)}
+.pv-quad .pv-plan-num{display:grid;place-items:center;flex:none;width:1.5em;height:1.5em;border-radius:50%;background:var(--main);color:var(--main-ink);font:800 var(--t-read)/1 var(--display);text-shadow:none}
+.pv-quad .pv-plan-icon{display:grid;place-items:center;flex:none;width:clamp(30px,5vmin,60px);height:clamp(30px,5vmin,60px)}
+.pv-quad .pv-plan-icon svg{width:100%;height:100%;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pv-quad-count{font:700 var(--t-read)/1 var(--read)}
+.pv-quad-count b{font:800 var(--t-line)/.9 var(--display)}
+.pv-quad-main{font:800 var(--t-head)/1.08 var(--display)}
+.pv-quad-main.is-long{font:700 var(--t-read)/1.25 var(--read)}
+.pv-quad-vi{display:block;font-size:var(--t-small);line-height:1.2;color:rgba(255,255,255,.86)}
+.pv-quad-chips{display:flex;flex-wrap:wrap;gap:.35em;max-width:28em}
+.pv-quad:nth-child(2) .pv-quad-chips,.pv-quad:nth-child(4) .pv-quad-chips{justify-content:flex-end}
+.pv-quad-chips li{padding:.2em .65em;border-radius:999px;background:rgba(255,255,255,.92);color:var(--ink);font:700 var(--t-small)/1.2 var(--read);text-shadow:none}
+.pv-quad-chips [lang="vi"]{font-weight:400;color:var(--ink-2)}
+.pv-quad-steps{display:grid;gap:.4em;font:700 var(--t-read)/1.2 var(--read)}
+.pv-quad-steps li{display:grid}
+.pv-intro-badge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-content:center;justify-items:center;gap:.15em;width:clamp(170px,30vmin,340px);aspect-ratio:1;padding:1.2em;border-radius:50%;background:var(--bg);color:var(--ink);text-align:center;box-shadow:0 0 0 6px var(--bar),0 0 0 10px var(--main),0 20px 40px -12px rgba(0,0,0,.6)}
+.pv-intro-num{display:grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;background:var(--tint);color:var(--tint-ink);font:800 clamp(28px,5.4vmin,64px)/1 var(--display)}
+.pv-intro-badge .pv-intro-title{font:800 clamp(17px,2.8vmin,32px)/1.05 var(--display)}
+.pv-intro-badge .pv-intro-vi{margin:0;font-size:clamp(13px,1.9vmin,22px)}
+.pv-intro-lesson{font:700 clamp(14px,2.1vmin,24px)/1.15 var(--read);color:var(--ink-2)}
+.pv-quad.is-new .pv-quad-text{animation:quadIn .6s ease both}
+@keyframes quadIn{from{opacity:0}to{opacity:1}}
+@media (max-width:760px){.pv-quad-text{max-width:92%}.pv-quad-chips li:nth-child(n+4){display:none}}
