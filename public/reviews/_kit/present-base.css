@@ -673,3 +673,17 @@ button.pv-letterbox:not(.is-shown):hover{background:var(--tint-pale)}
 .pv-storyall-lines li{justify-self:start;max-width:92%;padding:.25em .6em;border-radius:12px;background:rgba(255,255,255,.94);color:var(--ink)}
 .pv-storyall-lines li.is-right{justify-self:end;background:var(--tint-mid)}
 .pv-storyall-lines b{color:var(--tint-edge,var(--ink))}
+
+/* ---------- a lesson's full-picture cover (covers option): the picture fills the screen, the title sits on it ---------- */
+.pv-stage:has(.pv-cover-full){padding:0}
+.pv-slide.pv-cover-full{position:absolute;inset:0;width:auto;height:auto;max-width:none;max-height:none;display:block;overflow:hidden;background:var(--bar)}
+.pv-cover-bg{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+.pv-cover-full::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(8,10,30,.9) 0%,rgba(8,10,30,.55) 32%,rgba(8,10,30,0) 62%)}
+.pv-cover-over{position:absolute;z-index:1;left:0;right:0;bottom:0;display:grid;justify-items:start;gap:clamp(6px,1.4vh,16px);padding:clamp(22px,5vmin,72px);color:#fff;text-shadow:0 3px 18px rgba(0,0,0,.55)}
+.pv-cover-chip{display:inline-flex;align-items:center;gap:.6em;padding:.3em 1em .3em .3em;border-radius:999px;background:rgba(255,255,255,.95);color:var(--ink);font:800 var(--t-read)/1 var(--display);text-shadow:none}
+.pv-cover-chip .pv-cover-num{width:1.8em;height:1.8em;border-radius:50%;font-size:1em}
+.pv-cover-hero{max-width:18ch;font:800 clamp(54px,11vmin,150px)/.98 var(--display);letter-spacing:-.01em;overflow-wrap:anywhere}
+.pv-cover-full .pv-cover-vi{margin:0;color:rgba(255,255,255,.92);font-size:var(--t-vi)}
+.pv-cover-full .pv-cover-count{padding:.25em .9em;border-radius:999px;background:var(--main);color:var(--main-ink);font:800 var(--t-read)/1.2 var(--display);text-shadow:none}
+.pv-review-tag{margin-bottom:.15em;font:800 var(--t-small)/1.2 var(--read);color:var(--tint-edge,var(--ink-2));text-transform:none}
+.pv-review-tag [lang="vi"]{font-weight:400;color:var(--ink-2)}

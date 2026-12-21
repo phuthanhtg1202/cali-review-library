@@ -39,6 +39,7 @@
                 chat (ask and answer). Games: flash, mystery (open the boxes), guess (letters one by one;
                 guess:pick lets the teacher choose which letters to show, from a letter row or by tapping a box),
                 spin (the wheel picks), teams (two teams and a score). In the big review these use every word.
+                Closing a lesson: lesson-review (name its pictures, then its key lines).
                 Opening a lesson: intro (today's plan: each part of the lesson, opened one by one), goals (Today I can …).
                 Closing the unit (big): review-map (every lesson on one slide), review (one slide per lesson: name the
                 pictures, the key lines, the can-do ticks), cando (the whole unit's can-do list, ticked, then a badge).
@@ -48,6 +49,7 @@
                 flip (picture on the right) and stack (picture above the words); a unit's CSS can add its own.
      kinds      { name: (P, chapter, variant) => { P.add(...) } } the unit's own slides; P holds the kit's helpers.
      scene      [en, vi] the label on scene slides                                     (default Look and ask)
+     covers     { lessonId | "big": { image, title, titleVi, at } } a full-screen picture cover with an exciting title
      immersive  true: word and story pictures fill the screen and the words sit on them (data-immersive on <html>)
      goals      { lessonId: [[en, vi], …] } the can-do lines for goals, review and cando (made from the lesson without it)
      intro      { title: [en, vi], names: { kindName: [en, vi] } } the plan's heading and the names of the unit's own slides
@@ -171,7 +173,23 @@
         return `${sp}<article${lay ? ` data-layout="${esc(lay)}"` : ""} class="pv-slide pv-${kind}`;
       }) });
 
+    /* a lesson's opening as one full-screen picture with an exciting title over it: covers { lessonId | "big": { image,
+       title, titleVi, at } } (at: the picture's focus, as CSS object-position). Without one, the plain cover below. */
+    function fullCover(ch, C) {
+      const W = (ch.words || []).filter((w) => !w.extra);
+      const count = ch.big ? "" : W.length ? `${W.length} ${isPhrases(W) ? "new phrases" : "new words"}` : "";
+      add(ch, "cover", "Start", 1, () => `<article class="pv-slide pv-cover pv-cover-full">
+          <img class="pv-cover-bg" src="${esc(C.image || ch.stop)}" alt=""${C.at ? ` style="object-position:${esc(C.at)}"` : ""}>
+          <div class="pv-cover-over">
+            <p class="pv-cover-chip"><span class="pv-cover-num">${ch.big ? ICON.star : esc(ch.id)}</span>${esc(ch.big ? o.big : `${o.chapter} ${ch.id} · ${nice(ch.title)}`)}</p>
+            <h2 class="pv-cover-hero">${esc(nice(C.title || ch.title))}</h2>${vi(C.titleVi || ch.titleVi, "pv-cover-vi")}
+            ${count ? `<p class="pv-cover-count">${esc(count)}</p>` : ""}
+          </div>
+        </article>`, () => C.title || (ch.big ? o.big : `${o.chapter} ${ch.id}. ${ch.title}`));
+    }
     function coverSlide(ch) {
+      const C = (o.covers || {})[ch.big ? "big" : ch.id];
+      if (C) return fullCover(ch, C);
       const thumbs = ch.big ? CHAPTERS.filter((c) => !c.big).map((c) => c.stop) : [...new Set(ch.words.map((w) => w.image))].slice(0, 6);
       add(ch, "cover", "Start", 1, () => `<article class="pv-slide pv-cover">
           <div class="pv-cover-head"><span class="pv-cover-num">${ch.big ? ICON.star : esc(ch.id)}</span>
@@ -922,19 +940,21 @@
           }).join("")}</ol>
         </article>`, () => `${REVIEW.title[0]}. ${list.map((c) => c.title).join(". ")}.`);
     }
-    function reviewSlides(ch) {
+    /* lesson-review runs the same slide for one lesson at its end, without the can-do ticks */
+    function reviewSlides(ch, only = null) {
       LESSONS().forEach((c, k) => {
+        if (only && c !== only) return;
         const W = (c.words || []).filter((w) => !w.extra && w.image).slice(0, 10);
-        const s = SUMMARY[k] || null, goals = goalsOf(c);
+        const s = SUMMARY[k] || null, goals = only ? [] : goalsOf(c);
         const STEP_NAMES = 1, STEP_TALK = s ? 2 : -1, STEP_GOALS = goals.length ? (s ? 3 : 2) : -1;
         const steps = 1 + (W.length ? 1 : 0) + (s ? 1 : 0) + (goals.length ? 1 : 0);
         const cols = W.length <= 4 ? 2 : W.length <= 6 ? 3 : W.length <= 8 ? 4 : 5;
-        add(ch, "review", chapterName(c), steps, (ctx) => {
+        add(ch, only ? "lessonreview" : "review", only ? "Lesson review" : chapterName(c), steps, (ctx) => {
           const f = W.length ? ctx.f : ctx.f + 1;
           const fresh = (n) => (f === n && ctx.fresh ? " is-new" : "");
           return `<article class="pv-slide pv-review" data-tint="${esc(c.tint)}">
           <div class="pv-review-head"><span class="pv-cover-num">${esc(c.id)}</span>
-            <div><p class="pv-review-name">${esc(nice(c.title))}</p>${vi(c.titleVi)}</div></div>
+            <div>${only ? `<p class="pv-review-tag">Lesson review <span lang="vi">Ôn tập bài học</span></p>` : ""}<p class="pv-review-name">${esc(nice(c.title))}</p>${vi(c.titleVi)}</div></div>
           ${W.length ? `<ul class="pv-review-grid" style="--cols:${cols}">${W.map((w) => `<li><img src="${esc(w.image)}" alt="">${f >= STEP_NAMES ? `<span class="pv-review-word${sizeOf(w.word)}${fresh(STEP_NAMES)}">${esc(nice(w.word))}</span>` : ""}</li>`).join("")}</ul>` : ""}
           <div class="pv-review-side">
             ${f < STEP_NAMES && W.length ? `<p class="pv-ask">${esc(REVIEW.prompt[0])}</p>${vi(REVIEW.prompt[1])}` : ""}
@@ -1015,6 +1035,7 @@
         case "goals": goalsSlide(ch); break;
         case "review-map": reviewMapSlide(ch); break;
         case "review": reviewSlides(ch); break;
+        case "lesson-review": if (!ch.big) reviewSlides(ch, ch); break;
         case "cando": candoSlide(ch); break;
         case "structure": if (o.kinds && typeof o.kinds.structure === "function") o.kinds.structure(P, ch, variant); else structureSlides(ch); break;
         default:
@@ -1033,7 +1054,7 @@
     const $ = (id) => document.getElementById(id);
     const stage = $("pvStage"), show = $("pvShow"), startEl = $("pvStart");
     const pos = { i: 0, f: 0 };
-    const PART = { cover: ["", ""], words: ["New words", "Từ mới"], check: ["Quick check", "Kiểm tra nhanh"], story: ["Story", "Truyện"], grammar: ["Grammar", "Ngữ pháp"], recap: ["Remember", "Ghi nhớ"], intro: ["Today’s plan", "Hôm nay học gì"], goals: ["Today I can", "Hôm nay em sẽ"], review: ["Unit review", "Ôn tập cả bài"], cando: ["I can", "Em làm được"], end: ["", ""] };
+    const PART = { cover: ["", ""], words: ["New words", "Từ mới"], check: ["Quick check", "Kiểm tra nhanh"], story: ["Story", "Truyện"], grammar: ["Grammar", "Ngữ pháp"], recap: ["Remember", "Ghi nhớ"], intro: ["Today’s plan", "Hôm nay học gì"], goals: ["Today I can", "Hôm nay em sẽ"], review: ["Unit review", "Ôn tập cả bài"], lessonreview: ["Lesson review", "Ôn tập bài học"], cando: ["I can", "Em làm được"], end: ["", ""] };
 
     const say = (text) => { if (text) K.say(text, { rate: o.rate }); };
     const sayNow = () => say(SLIDES[pos.i].speak(pos.f));
