@@ -313,7 +313,8 @@ body.no-vi .pv-recall li{grid-template-columns:1fr}
 
 /* ---------- more ways in: word variants, exercises and games (each unit's CSS gives them its look) ---------- */
 .pv-pic.is-zoomed,.pv-pic.is-unzoomed{overflow:hidden}
-.pv-pic.is-zoomed img{transform:scale(3.2);transform-origin:var(--zx,50%) var(--zy,50%)}
+.pv-pic.is-zoomed img{transform:scale(var(--zs,2.2));transform-origin:var(--zx,50%) var(--zy,45%)}
+.pv-pic.is-unzoomed img{transform-origin:var(--zx,50%) var(--zy,45%)}
 .pv-pic.is-unzoomed img{transition:transform .9s cubic-bezier(.2,.9,.3,1)}
 .pv-listen,.pv-act,.pv-guess-q{display:grid;place-items:center;width:min(40vh,34vw);aspect-ratio:1;border-radius:50%;background:var(--tint-pale)}
 .pv-listen svg,.pv-act svg{width:58%;height:58%;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}

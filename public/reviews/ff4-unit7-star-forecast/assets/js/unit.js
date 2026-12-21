@@ -7,7 +7,8 @@
    and the song's words are not copied. */
 (() => {
   const img = (name) => `assets/img/${name}.webp`;
-  /* one star card on the sky chart: word, Vietnamese, picture, model sentence, its Vietnamese, then extras */
+  /* one star card on the sky chart: word, Vietnamese, picture, model sentence, its Vietnamese, then extras
+     (zoom: [x %, y %, scale] is where the presentation's close-up aims, the part of the picture the class can guess from) */
   const w = (word, vi, image, model, modelVi, extra = {}) => ({ word, vi, image: img(image), model, modelVi, ...extra });
 
   const colors = { deep: "#302a7a", accent1: "#ffd166", accent2: "#c9446a", accent3: "#5ec8c0", accent4: "#7b6cf6", paper: "#f3f1fb", ink: "#151a33", dusk: "#26305e" };
@@ -74,16 +75,16 @@
       id: "1", title: "Space", titleVi: "Không gian vũ trụ", sub: "Space words, and a night at the observatory", subVi: "Từ vựng về vũ trụ và một đêm ở đài thiên văn",
       stop: img("rocket"), page: 56, cols: 5,
       words: [
-        w("future", "tương lai", "future", "Will people travel to Mars in the future?", "Trong tương lai con người sẽ du hành lên sao Hỏa không?", { tag: "time" }),
-        w("travel", "du hành, đi xa", "travel", "I want to travel to the moon.", "Mình muốn đi lên mặt trăng.", { tag: "act" }),
-        w("satellite", "vệ tinh", "satellite", "A satellite goes around the Earth.", "Vệ tinh bay quanh Trái Đất.", { tag: "sky" }),
-        w("moon", "mặt trăng", "moon", "The moon is so big tonight.", "Tối nay mặt trăng to quá.", { tag: "sky" }),
-        w("sun", "mặt trời", "sun", "The sun is very hot.", "Mặt trời rất nóng.", { tag: "sky" }),
-        w("planets", "các hành tinh", "planets", "Mars and Earth are planets.", "Sao Hỏa và Trái Đất là các hành tinh.", { tag: "sky" }),
-        w("rocket", "tên lửa", "rocket", "The rocket goes up into space.", "Tên lửa bay lên vũ trụ.", { tag: "ship" }),
-        w("astronaut", "phi hành gia", "astronaut", "I want to be an astronaut.", "Mình muốn làm phi hành gia.", { tag: "ship" }),
-        w("star", "ngôi sao", "star", "Look at that bright star!", "Nhìn ngôi sao sáng kia kìa!", { tag: "sky" }),
-        w("spaceship", "tàu vũ trụ", "spaceship", "I’ll fly a spaceship to the moon.", "Mình sẽ lái tàu vũ trụ lên mặt trăng.", { tag: "ship" }),
+        w("future", "tương lai", "future", "Will people travel to Mars in the future?", "Trong tương lai con người sẽ du hành lên sao Hỏa không?", { tag: "time", zoom: [65, 30, 2] }),
+        w("travel", "du hành, đi xa", "travel", "I want to travel to the moon.", "Mình muốn đi lên mặt trăng.", { tag: "act", zoom: [68, 52, 2] }),
+        w("satellite", "vệ tinh", "satellite", "A satellite goes around the Earth.", "Vệ tinh bay quanh Trái Đất.", { tag: "sky", zoom: [38, 45, 2.2] }),
+        w("moon", "mặt trăng", "moon", "The moon is so big tonight.", "Tối nay mặt trăng to quá.", { tag: "sky", zoom: [50, 24, 2.4] }),
+        w("sun", "mặt trời", "sun", "The sun is very hot.", "Mặt trời rất nóng.", { tag: "sky", zoom: [50, 40, 2] }),
+        w("planets", "các hành tinh", "planets", "Mars and Earth are planets.", "Sao Hỏa và Trái Đất là các hành tinh.", { tag: "sky", zoom: [72, 45, 2.6] }),
+        w("rocket", "tên lửa", "rocket", "The rocket goes up into space.", "Tên lửa bay lên vũ trụ.", { tag: "ship", zoom: [50, 38, 2.2] }),
+        w("astronaut", "phi hành gia", "astronaut", "I want to be an astronaut.", "Mình muốn làm phi hành gia.", { tag: "ship", zoom: [40, 24, 2.6] }),
+        w("star", "ngôi sao", "star", "Look at that bright star!", "Nhìn ngôi sao sáng kia kìa!", { tag: "sky", zoom: [50, 36, 2.4] }),
+        w("spaceship", "tàu vũ trụ", "spaceship", "I’ll fly a spaceship to the moon.", "Mình sẽ lái tàu vũ trụ lên mặt trăng.", { tag: "ship", zoom: [60, 36, 2.4] }),
       ],
       grammar: { kind: "talk", title: "Useful language", titleVi: "Mẫu câu hữu ích", steps: [
         { step: "Look at · Nhìn kìa", title: "Show the sky", titleVi: "Chỉ lên bầu trời", formula: "Look at + the + things!",
@@ -320,9 +321,9 @@
         w("sunflower", "hoa hướng dương", "sunflower", "sun + flower = sunflower", "mặt trời + hoa = hoa hướng dương", { tag: "sun" }),
         w("sunglasses", "kính râm", "sunglasses", "sun + glasses = sunglasses", "mặt trời + kính = kính râm", { tag: "sun" }),
         w("moonlight", "ánh trăng", "moonlight", "moon + light = moonlight", "mặt trăng + ánh sáng = ánh trăng", { tag: "moon" }),
-        w("starfish", "sao biển", "starfish", "star + fish = starfish", "ngôi sao + cá = sao biển", { tag: "star" }),
-        w("football", "quả bóng đá", "football", "foot + ball = football", "bàn chân + quả bóng = quả bóng đá", { tag: "more" }),
-        w("classroom", "lớp học", "classroom", "class + room = classroom", "lớp + phòng = lớp học", { tag: "more" }),
+        w("starfish", "sao biển", "starfish", "star + fish = starfish", "ngôi sao + cá = sao biển", { tag: "star", zoom: [40, 55, 2.4] }),
+        w("football", "quả bóng đá", "football", "foot + ball = football", "bàn chân + quả bóng = quả bóng đá", { tag: "more", zoom: [66, 56, 2.6] }),
+        w("classroom", "lớp học", "classroom", "class + room = classroom", "lớp + phòng = lớp học", { tag: "more", zoom: [50, 34, 2] }),
       ],
       listen: [
         { who: "Lan", vi: "Lan", image: img("lan"), line: "I think I’ll be an astronaut.", lineVi: "Mình nghĩ mình sẽ làm phi hành gia.", gift: "an astronaut" },

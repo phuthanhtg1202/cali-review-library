@@ -32,7 +32,7 @@
                 no checks), checks (the lesson's checks together), and for the big review: cover, recap, checks, end.
                 Ways to show words (words, words-a, words-b take any): words:reveal (picture starts blurred),
                 words:listen (hear it first, then see it), words:act (Vietnamese first, the class acts it out),
-                words:spell (letter gaps, then the word), words:zoom (a close-up, then the whole picture).
+                words:spell (letter gaps, then the word), words:zoom (a close-up, then the whole picture; a word's zoom: [x %, y %, scale] aims it).
                 Grammar (grammar, grammar-steps take any): grammar (built block by block), grammar:table (each step as
                 a pattern with its examples row by row), grammar:quick (the whole sentences only).
                 Exercises: yesno, odd (odd one out), match (pictures to words), order (put the words in order),
@@ -188,7 +188,10 @@
       const more = !!w.model, v = variant || "";
       const n = v === "listen" || v === "spell" ? 3 : more ? 3 : 2;
       const meaningAt = v === "listen" || v === "spell" ? 2 : more ? 2 : 1;
-      const zoom = v === "zoom" ? [20 + Math.round(rand() * 60), 20 + Math.round(rand() * 60)] : null;
+      /* zoom: a close-up the class can guess from, then the whole picture. The word's own zoom [x %, y %, scale] says where
+         the telling part is (its face, its shape); without one it zooms gently into the middle. The two rand() calls
+         stay so every other shuffle in the deck keeps its order. */
+      const zoom = v === "zoom" ? ((r) => (Array.isArray(w.zoom) ? [w.zoom[0], w.zoom[1], w.zoom[2] || 2.2] : [50, 45, 1.8]))([rand(), rand()]) : null;
       add(ch, "words", w.word, n, (ctx) => {
         const f = ctx.f;
         let picHtml, head = "";
@@ -201,7 +204,7 @@
         } else {
           const extra = v === "reveal" && f === 0 ? " is-veiled" : v === "zoom" ? (f === 0 ? " is-zoomed" : " is-unzoomed") : "";
           picHtml = pic(w.image, w.fit, extra);
-          if (zoom) picHtml = picHtml.replace("<figure ", `<figure style="--zx:${zoom[0]}%;--zy:${zoom[1]}%" `);
+          if (zoom) picHtml = picHtml.replace("<figure ", `<figure style="--zx:${zoom[0]}%;--zy:${zoom[1]}%;--zs:${zoom[2]}" `);
           if (f === 0 && v !== "spell") head = `<p class="pv-ask">${esc(nice(ch.ask[0]))}</p>${vi(ch.ask[1])}`;
           if (f === 0 && v === "spell") head = `<p class="pv-ask">Spell it!</p>${vi("Đánh vần nào!")}<p class="pv-big pv-gaps${sizeOf(w.word)}">${esc(gapsOf(w.word))}</p>`;
         }
