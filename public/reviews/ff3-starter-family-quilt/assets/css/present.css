@@ -95,18 +95,38 @@
 
 /* ---------- the unit's own slide: who is it to Max? ---------- */
 .pv-whois { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
-.pv-hoop { justify-self: end; border-radius: 50%; padding: clamp(12px, 2vmin, 22px); background: #d9b98a;
-  box-shadow: inset 0 0 0 clamp(4px, .6vmin, 7px) #b58b55, 0 0 0 clamp(4px, .6vmin, 7px) #e8cfa4, 0 0 0 clamp(7px, 1vmin, 11px) #b58b55; transition: background-color .4s ease; }
-.pv-hoop.is-open { background: var(--tint-mid); }
-.pv-hoop .pv-pic { padding: 0; border: 0; outline: none; background: none; }
-.pv-hoop .pv-pic img { width: min(46vh, 40vw, 520px); height: min(46vh, 40vw, 520px); object-fit: cover; border-radius: 50%; }
 .pv-who-tree { display: flex; gap: clamp(10px, 2vmin, 24px); align-items: center; margin: clamp(10px, 2vmin, 22px) 0; padding: 0; list-style: none; }
 .pv-who-tree li { padding: clamp(6px, 1vmin, 12px) clamp(14px, 2vmin, 24px); border: 3px solid var(--ink); border-radius: 999px; background: var(--card);
   font: 700 var(--t-body, 24px)/1.1 var(--display); }
 .pv-who-tree li.is-me { background: var(--tint); color: var(--tint-ink); }
 .pv-who-tree li + li::before { content: "→ "; color: #b8402f; }
 .pv-who-a { color: var(--bar); }
-@media (max-width: 760px) { .pv-whois { grid-template-columns: 1fr; } .pv-hoop { justify-self: center; } .pv-hoop .pv-pic img { width: 34vh; height: 34vh; } }
+@media (max-width: 760px) { .pv-whois { grid-template-columns: 1fr; } }
+
+/* ---------- today's quilt pattern, full-screen slides and the quilt review (lesson opening, immersive, unit review) ----------
+   Mulberry cloth behind the quarters with a running stitch round each one, numbers on mustard sewing buttons,
+   the badge a round quilt block with a stitched edge; review cards and can-do ticks stitched on linen. */
+.pv-intro, .pv-quad, .pv-storyall-grid > li { background: #2a1520; }
+.pv-quad { outline: 2px dashed rgba(242, 184, 75, .55); outline-offset: -10px; }
+.pv-quad .pv-plan-num { background: #f2b84b; color: #2a1d25; box-shadow: inset 0 0 0 3px #f2b84b, inset 0 0 0 5px rgba(76, 42, 63, .45); }
+.pv-quad .pv-plan-icon svg { stroke: #f2b84b; }
+.pv-quad.is-here { box-shadow: inset 0 0 0 6px #f2b84b; }
+.pv-intro-badge { background: #fffdf8; outline: 3px dashed #b8402f; outline-offset: -14px; box-shadow: 0 0 0 8px #4c2a3f, 0 0 0 12px #f2b84b, 0 24px 46px -14px rgba(0, 0, 0, .7); }
+.pv-intro-num { background: #4c2a3f; color: #f2b84b; box-shadow: inset 0 0 0 4px #4c2a3f, inset 0 0 0 6px rgba(255, 255, 255, .6); }
+.pv-intro-badge .pv-intro-title { color: #4c2a3f; }
+.pv-cover-chip .pv-cover-num { border-radius: 50%; }
+.pv-cover-full .pv-cover-count { background: #f2b84b; color: #2a1d25; border-radius: 999px; }
+.pv-review-grid li, .pv-rmap li, .pv-cando-list > li { border-radius: 16px; outline: 2px dashed var(--tint-mid); outline-offset: -6px; }
+.pv-goal-check { border-color: #4c2a3f; }
+.pv-goal-list.is-done .pv-goal-check { border-color: #2a1d25; background: #f2b84b; }
+.pv-goal-list.is-done .pv-goal-check svg { stroke: #2a1d25; }
+.pv-cando-done img { border: 10px solid #4c2a3f; box-shadow: 0 0 0 4px #f2b84b; }
+.pv-cando-done .pv-big { color: #4c2a3f; }
+/* in immersive mode the unit's own slide sits on the blurred picture: light text, the family-tree pills stay dark on linen */
+[data-immersive] .pv-whois .pv-who-tree li { color: var(--ink); text-shadow: none; }
+[data-immersive] .pv-whois .pv-who-tree li.is-me { color: var(--tint-ink); }
+[data-immersive] .pv-whois .pv-who-a { color: #fff; }
+[data-immersive] .pv-slide.is-imm > .pv-pic.is-photo { outline: none; }   /* the full-height picture has no stitched frame */
 
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }

@@ -95,12 +95,12 @@
 .pv-mini span { background: #f7a531; }
 
 /* ---------- the unit's own slide: which festival? ---------- */
+/* the picture stands alone beside the words (full height in immersive mode); the word sits on a paint swatch
+   that takes the festival's colour when the answer opens */
 .pv-festival { grid-template-columns: auto minmax(0, 1fr); }
-.pv-fest-tile { --fc: #fffaf2; display: grid; gap: clamp(6px, 1vmin, 12px); padding: clamp(8px, 1.2vmin, 16px); border-radius: 4px; background: var(--fc); border: 3px solid var(--ink); box-shadow: 0 16px 28px -18px rgba(42, 23, 18, .55); justify-self: end; transition: background-color .4s ease; }
-.pv-fest-tile .pv-pic { justify-self: stretch; padding: 0; background: none; box-shadow: none; border: 0; }
-.pv-fest-tile .pv-pic::before { display: none; }
-.pv-fest-tile .pv-pic img { height: min(46vh, 520px); max-width: min(40vw, 700px); border-radius: 2px; }
-.pv-fest-word { font: 700 clamp(26px, 4.6vmin, 60px)/1.05 var(--display); padding: 0 .1em; }
+.pv-festival > .pv-pic img { height: min(52vh, 560px); max-width: min(42vw, 720px); }
+.pv-fest-tile { --fc: #fffaf2; justify-self: start; padding: .2em .6em; border-radius: 4px; background: var(--fc); color: var(--ink); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); transition: background-color .4s ease; }
+.pv-fest-word { font: 700 clamp(26px, 4.6vmin, 60px)/1.05 var(--display); margin: 0; }
 .pv-fest-tile.is-open[data-fest="kimchi"] { --fc: #f4c4bd; }
 .pv-fest-tile.is-open[data-fest="garlic"] { --fc: #fbe6b0; }
 .pv-fest-tile.is-open[data-fest="moon"] { --fc: #c9d1f0; }
@@ -114,7 +114,32 @@
 .pv-fest-opts li.is-right b::before { content: "✓ "; color: var(--good); }
 .pv-fest-opts li.is-out { opacity: .35; }
 .pv-festival .pv-verdict { font-size: var(--t-head); }
-@media (max-width: 760px) { .pv-festival { grid-template-columns: 1fr; } .pv-fest-tile { justify-self: center; } .pv-fest-tile .pv-pic img { height: 30vh; max-width: 80vw; } }
+[data-immersive] .pv-festival .pv-fest-opts li, [data-immersive] .pv-festival .pv-fest-tile { color: var(--ink); text-shadow: none; }
+@media (max-width: 760px) { .pv-festival { grid-template-columns: 1fr; } .pv-fest-tile { justify-self: center; } .pv-festival > .pv-pic img { height: 30vh; max-width: 80vw; } }
+
+/* ---------- today's mural panel, full-screen slides and the mural notes (lesson opening, immersive, unit review) ----------
+   The club wall at dusk: quarters behind a deep brick frame, the badge in the middle a paint-tin lid with a marigold rim
+   and a strip of painter's tape, numbers on paint swatches; Rowdies titles stay at its bold 700. No eyebrow labels. */
+.pv-kicker, .pv-cover-kicker { display: none; }
+.pv-intro, .pv-quad, .pv-storyall-grid > li { background: #2a0e0b; }
+.pv-quad .pv-plan-num { border-radius: 12px 4px 12px 4px; background: #f7a531; color: #2a1712; font-family: var(--display); font-weight: 700; box-shadow: 3px 3px 0 #a3332a; }
+.pv-quad .pv-plan-icon svg { stroke: #f7a531; }
+.pv-quad.is-here { box-shadow: inset 0 0 0 6px #f7a531; }
+.pv-quad-chips li { border-radius: 6px; background: #fffaf2; color: #2a1712; }
+.pv-intro-badge { background: #fffaf2; box-shadow: 0 0 0 8px #3a1410, 0 0 0 12px #f7a531, 0 24px 46px -14px rgba(0, 0, 0, .7); }
+.pv-intro-badge::before { content: ""; position: absolute; top: -8px; left: 31%; width: 38%; height: clamp(16px, 2.4vmin, 24px); background: #f3e2b3; opacity: .92; transform: rotate(-3deg); }
+.pv-intro-num { border-radius: 50% 46% 52% 44%; background: #a3332a; color: #fff8ee; font-family: var(--display); font-weight: 700; }
+.pv-intro-badge .pv-intro-title { color: #3a1410; }
+.pv-cover-hero, .pv-cover-chip, .pv-intro-badge .pv-intro-title, .pv-review-name, .pv-rmap-name, .pv-cando-name { font-family: var(--display); font-weight: 700; }
+.pv-cover-chip .pv-cover-num { border-radius: 50% 46% 52% 44%; }
+.pv-cover-full .pv-cover-count { border-radius: 12px 4px 12px 4px; background: #f7a531; color: #2a1712; }
+.pv-review-grid li { border-radius: 4px; border-bottom: 8px solid var(--tint); box-shadow: 0 14px 24px -16px rgba(42, 23, 18, .55), 0 0 0 2px var(--edge); }
+.pv-rmap li, .pv-cando-list > li { border-radius: 6px; }
+.pv-goal-list.is-done .pv-goal-check { border-radius: 12px 4px 12px 4px; border-color: #b8721a; background: #f7a531; }
+.pv-goal-list.is-done .pv-goal-check svg { stroke: #2a1712; }
+.pv-cando-done img { border-radius: 4px; border: 10px solid #fffaf2; box-shadow: 0 0 0 3px #3a1410, 0 18px 30px -16px rgba(42, 23, 18, .6); }
+.pv-cando-done .pv-big { color: #3a1410; }
+[data-immersive] .pv-slide.is-imm > .pv-pic::before { display: none; }   /* no tape on a full-height picture */
 
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }

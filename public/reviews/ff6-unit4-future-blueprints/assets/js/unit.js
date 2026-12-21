@@ -4,6 +4,7 @@
 (() => {
   const img = (name) => `assets/img/${name}.webp`;
   /* one word: word, Vietnamese, picture, model sentence, its Vietnamese, then extras (way = land, water or air) */
+  /* extras may hold zoom: [x %, y %, scale], where the presentation’s close-up aims (the part the class can guess from) */
   const w = (word, vi, image, model, modelVi, extra = {}) => ({ word, vi, image: img(image), model, modelVi, ...extra });
 
   const colors = { deep: "#1c4f8f", accent1: "#ff7a45", accent2: "#1787c4", accent3: "#ffd44d", accent4: "#2f8f68", paper: "#eef4fa", ink: "#10233f" };
@@ -367,10 +368,10 @@
       id: "6", title: "Ideal for the job", titleVi: "Lý tưởng cho công việc", sub: "Words from the extract, a pilot, then ask and answer", subVi: "Từ trong bài đọc, một phi công, rồi hỏi và trả lời",
       stop: img("balance"), page: 43, cols: 4,
       words: [
-        w("connect", "nối, kết nối", "connect", "About 400 bridges connect the islands of Venice.", "Khoảng 400 cây cầu nối các đảo ở Venice."),
-        w("private", "riêng, tư nhân", "private", "This is a private boat. It isn’t for everyone to use.", "Đây là thuyền riêng. Không phải ai cũng được dùng."),
-        w("ideal", "lý tưởng", "ideal", "Camels are ideal for traveling across the desert.", "Lạc đà rất lý tưởng để băng qua sa mạc."),
-        w("local", "địa phương", "local", "Most local people travel by water buses.", "Hầu hết người dân địa phương đi xe buýt nước."),
+        w("connect", "nối, kết nối", "connect", "About 400 bridges connect the islands of Venice.", "Khoảng 400 cây cầu nối các đảo ở Venice.", { zoom: [50, 55, 2.2] }),
+        w("private", "riêng, tư nhân", "private", "This is a private boat. It isn’t for everyone to use.", "Đây là thuyền riêng. Không phải ai cũng được dùng.", { zoom: [55, 55, 2] }),
+        w("ideal", "lý tưởng", "ideal", "Camels are ideal for traveling across the desert.", "Lạc đà rất lý tưởng để băng qua sa mạc.", { zoom: [45, 42, 2] }),
+        w("local", "địa phương", "local", "Most local people travel by water buses.", "Hầu hết người dân địa phương đi xe buýt nước.", { zoom: [50, 42, 2] }),
         w("mud", "bùn", "mud", "Elephants can keep their balance even on wet mud.", "Voi giữ thăng bằng được cả trên bùn ướt."),
         w("log", "khúc gỗ", "log", "People use elephants to transport logs.", "Người ta dùng voi để chở gỗ."),
         w("balance", "sự thăng bằng", "balance", "She keeps her balance on the rope.", "Cô ấy giữ thăng bằng trên sợi dây."),

@@ -959,7 +959,7 @@
           ${W.length ? `<ul class="pv-review-grid" style="--cols:${cols}">${W.map((w) => `<li><img src="${esc(w.image)}" alt="">${f >= STEP_NAMES ? `<span class="pv-review-word${sizeOf(w.word)}${fresh(STEP_NAMES)}">${esc(nice(w.word))}</span>` : ""}</li>`).join("")}</ul>` : ""}
           <div class="pv-review-side">
             ${f < STEP_NAMES && W.length ? `<p class="pv-ask">${esc(REVIEW.prompt[0])}</p>${vi(REVIEW.prompt[1])}` : ""}
-            ${s && f >= STEP_TALK ? `<div class="pv-review-talk${fresh(STEP_TALK)}"><p class="pv-bubble pv-bubble-q">${esc(nice(s.cue))}</p><p class="pv-bubble pv-bubble-a">${esc(nice(s.reply))}</p>
+            ${s && f >= STEP_TALK ? `<div class="pv-review-talk${fresh(STEP_TALK)}"><p class="pv-bubble pv-bubble-q">${esc(nice(s.cue))}</p>${s.reply ? `<p class="pv-bubble pv-bubble-a">${esc(nice(s.reply))}</p>` : ""}
               ${s.key ? `<p class="pv-review-key">${esc(nice(s.key))}</p>` : ""}</div>` : ""}
             ${STEP_GOALS >= 0 && f >= STEP_GOALS ? `<div class="${fresh(STEP_GOALS).trim()}">${goalList(goals, true)}</div>` : ""}
             ${f >= STEP_NAMES && f < STEP_TALK && W.length ? `<p class="pv-review-count">${W.length} <span>${unitWord(W, W.length)}</span></p>` : ""}
@@ -968,7 +968,7 @@
         }, (fRaw) => {
           const f = W.length ? fRaw : fRaw + 1;
           if (f === STEP_NAMES) return W.map((w) => w.word).join(", ");
-          if (f === STEP_TALK) return `${s.cue} ${s.reply}`;
+          if (f === STEP_TALK) return [s.cue, s.reply].filter(Boolean).join(" ");
           if (f === STEP_GOALS) return goals.map((g) => g[0]).join(" ");
           return `${chapterName(c)}. ${c.title}. ${REVIEW.prompt[0]}`;
         });
@@ -1096,9 +1096,9 @@
       if (o.immersive) { /* a slide led by one picture (or a pair) puts it full height beside its words, with the same picture,
                              blurred and dark, behind both, so no part of the screen is empty */
         const art = stage.querySelector(".pv-slide");
-        const lead = art && !art.matches(".pv-teams, .pv-cover-full, .pv-intro, .pv-storyall")
+        const lead = art && typeof art.matches === "function" && !art.matches(".pv-teams, .pv-cover-full, .pv-intro, .pv-storyall")
           && art.querySelector(":scope > .pv-pic:not(.pv-listen):not(.pv-act), :scope > .pv-pics, :scope > .pv-peek-pic, :scope > .pv-lens");
-        if (art && (lead || art.matches(".pv-word, .pv-story"))) {
+        if (art && typeof art.matches === "function" && (lead || art.matches(".pv-word, .pv-story"))) {
           art.classList.add("is-imm");
           const im = lead && lead.querySelector("img");
           if (im) { const bg = document.createElement("img"); bg.className = "pv-backdrop"; bg.alt = ""; bg.setAttribute("aria-hidden", "true"); bg.src = im.getAttribute("src"); art.prepend(bg); }

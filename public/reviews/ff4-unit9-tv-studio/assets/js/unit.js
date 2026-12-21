@@ -8,6 +8,7 @@
 (() => {
   const img = (name) => `assets/img/${name}.webp`;
   /* one little TV set in the studio: word, Vietnamese, picture, model sentence, its Vietnamese, then extras */
+  /* extras may hold zoom: [x %, y %, scale], where the presentation's close-up aims (the part the class can guess from) */
   const w = (word, vi, image, model, modelVi, extra = {}) => ({ word, vi, image: img(image), model, modelVi, ...extra });
 
   const colors = { deep: "#102a2c", accent1: "#ffcf3f", accent2: "#e5483b", accent3: "#2fb5a3", accent4: "#3d6fe0", paper: "#f3efe6", ink: "#0d1f20" };
@@ -94,16 +95,16 @@
       id: "1", title: "Media", titleVi: "Phương tiện truyền thông", sub: "Words for TV, radio and phones, and the story of the family TV show", subVi: "Từ vựng về TV, đài, điện thoại và câu chuyện chương trình TV của gia đình",
       stop: img("tv-show"), page: 72, cols: 5,
       words: [
-        w("cartoon", "phim hoạt hình", "cartoon", "I like funny cartoons.", "Mình thích phim hoạt hình vui nhộn.", { tag: "show" }),
-        w("radio", "đài, radio", "radio", "Grandpa listens to the radio.", "Ông nghe đài.", { tag: "thing" }),
-        w("camcorder", "máy quay phim", "camcorder", "Grandpa has an old camcorder.", "Ông có một chiếc máy quay cũ.", { tag: "thing" }),
-        w("news", "tin tức", "news", "Dad watches the news at six.", "Bố xem tin tức lúc sáu giờ.", { tag: "show" }),
-        w("documentary", "phim tài liệu", "documentary", "We can make a documentary.", "Mình có thể làm phim tài liệu.", { tag: "show" }),
-        w("channel", "kênh", "channel", "Our TV show is on Channel 9!", "Chương trình của tụi mình chiếu trên kênh 9!", { tag: "tv" }),
-        w("advertisement", "quảng cáo", "advertisement", "There’s an advertisement for a new toy.", "Có quảng cáo một món đồ chơi mới.", { tag: "show" }),
-        w("remote control", "điều khiển từ xa", "remote-control", "Where’s the remote control?", "Cái điều khiển từ xa đâu rồi?", { tag: "thing" }),
-        w("TV show", "chương trình TV", "tv-show", "Let’s make our own TV show!", "Mình tự làm một chương trình TV đi!", { tag: "tv" }),
-        w("cell phone", "điện thoại di động", "cell-phone", "Mom calls Grandma on her cell phone.", "Mẹ gọi cho bà bằng điện thoại di động.", { tag: "thing" }),
+        w("cartoon", "phim hoạt hình", "cartoon", "I like funny cartoons.", "Mình thích phim hoạt hình vui nhộn.", { tag: "show", zoom: [38, 42, 2.2] }),
+        w("radio", "đài, radio", "radio", "Grandpa listens to the radio.", "Ông nghe đài.", { tag: "thing", zoom: [70, 48, 2.2] }),
+        w("camcorder", "máy quay phim", "camcorder", "Grandpa has an old camcorder.", "Ông có một chiếc máy quay cũ.", { tag: "thing", zoom: [80, 52, 2.2] }),
+        w("news", "tin tức", "news", "Dad watches the news at six.", "Bố xem tin tức lúc sáu giờ.", { tag: "show", zoom: [45, 42, 2.2] }),
+        w("documentary", "phim tài liệu", "documentary", "We can make a documentary.", "Mình có thể làm phim tài liệu.", { tag: "show", zoom: [55, 58, 2.2] }),
+        w("channel", "kênh", "channel", "Our TV show is on Channel 9!", "Chương trình của tụi mình chiếu trên kênh 9!", { tag: "tv", zoom: [55, 30, 2] }),
+        w("advertisement", "quảng cáo", "advertisement", "There’s an advertisement for a new toy.", "Có quảng cáo một món đồ chơi mới.", { tag: "show", zoom: [45, 30, 2.2] }),
+        w("remote control", "điều khiển từ xa", "remote-control", "Where’s the remote control?", "Cái điều khiển từ xa đâu rồi?", { tag: "thing", zoom: [42, 58, 2.2] }),
+        w("TV show", "chương trình TV", "tv-show", "Let’s make our own TV show!", "Mình tự làm một chương trình TV đi!", { tag: "tv", zoom: [50, 48, 2] }),
+        w("cell phone", "điện thoại di động", "cell-phone", "Mom calls Grandma on her cell phone.", "Mẹ gọi cho bà bằng điện thoại di động.", { tag: "thing", zoom: [42, 34, 2.4] }),
       ],
       grammar: { kind: "talk", title: "Useful language", titleVi: "Mẫu câu hữu ích", steps: [
         { step: "Step 1 · Nothing on · Chẳng có gì", title: "Say there’s nothing good", titleVi: "Nói không có gì hay", formula: "There’s + nothing + on TV!",

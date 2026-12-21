@@ -98,12 +98,8 @@
 
 /* ---------- the unit's own slide: always, sometimes or never? ---------- */
 .pv-often { grid-template-columns: auto minmax(0, 1fr); }
-.pv-often-pic { display: grid; gap: clamp(6px, 1vmin, 12px); padding: clamp(8px, 1.2vmin, 16px); border: 3px solid var(--ink); border-radius: 6px; background: #d7b98a; justify-self: end;
-  box-shadow: clamp(5px, .8vmin, 10px) clamp(5px, .8vmin, 10px) 0 var(--tint-mid); }
-.pv-often-pic .pv-pic { padding: 0; background: none; box-shadow: none; border: 0; }
-.pv-often-pic .pv-pic::before { display: none; }
-.pv-often-pic .pv-pic img { height: min(44vh, 500px); max-width: min(40vw, 680px); border: 3px solid var(--ink); border-radius: 3px; background: #fff; }
-.pv-often-word { font: 400 clamp(26px, 4.6vmin, 60px)/1.05 var(--display); text-align: center; }
+.pv-often > .pv-pic img { height: min(44vh, 500px); max-width: min(40vw, 680px); }
+.pv-often-word { font: 400 clamp(26px, 4.6vmin, 60px)/1.05 var(--display); }
 .pv-week { display: flex; flex-wrap: wrap; gap: clamp(4px, .8vmin, 10px); margin: clamp(8px, 1.4vmin, 18px) 0; }
 .pv-wk { position: relative; display: grid; place-items: end center; width: clamp(40px, 6vmin, 76px); height: clamp(48px, 7.4vmin, 92px); padding-bottom: 4px;
   border: 3px solid var(--ink); border-radius: 6px; background: var(--card); }
@@ -116,8 +112,31 @@
 .pv-often-opts span { font-size: var(--t-small); color: var(--ink-2); font-weight: 500; }
 .pv-often-opts li.is-right { border-color: var(--good); background: var(--good-pale); box-shadow: 0 4px 0 var(--good-edge); }
 .pv-often-opts li.is-out { opacity: .35; }
-.pv-often .pv-verdict { font-size: var(--t-head); }
-@media (max-width: 760px) { .pv-often { grid-template-columns: 1fr; } .pv-often-pic { justify-self: center; } .pv-often-pic .pv-pic img { height: 30vh; max-width: 80vw; } }
+.pv-often .pv-verdict { font-size: var(--t-head); font-weight: 400; }
+@media (max-width: 760px) { .pv-often { grid-template-columns: 1fr; } .pv-often > .pv-pic img { height: 30vh; max-width: 80vw; } }
+
+/* ---------- today's street plan, full-screen slides and the street review (lesson opening, immersive, unit review) ----------
+   Night-time kraft: quarters on dark cardboard with a lime folded edge, numbers on little cardboard signs, the badge a
+   taped-up kraft card; review cards and can-do ticks as cardboard tabs. Sigmar has one weight, so its titles stay at 400. */
+.pv-intro, .pv-quad, .pv-storyall-grid > li { background: #1f1609; }
+.pv-quad .pv-plan-num { border-radius: 10px 12px 9px 11px; background: #c6e04a; color: #2a1a0e; font-weight: 400; box-shadow: 0 4px 0 #8ea322; }
+.pv-quad .pv-plan-icon svg { stroke: #c6e04a; }
+.pv-quad-label, .pv-quad-main, .pv-quad-count b, .pv-intro-badge .pv-intro-title, .pv-cover-hero, .pv-cover-chip, .pv-review-name, .pv-rmap-name, .pv-cando-name, .pv-cover-num { font-weight: 400; letter-spacing: .01em; }
+.pv-quad.is-here { box-shadow: inset 0 0 0 6px #c6e04a; }
+.pv-intro-badge { background: #fffaf1; border: 3px solid #2a1a0e; box-shadow: 0 0 0 8px #d7b98a, 0 0 0 11px #2a1a0e, 0 24px 46px -14px rgba(0, 0, 0, .7); }
+.pv-intro-num { border-radius: 10px 12px 9px 11px; background: #34401b; color: #c6e04a; font-weight: 400; }
+.pv-intro-badge .pv-intro-title { color: #2a1a0e; }
+.pv-cover-chip .pv-cover-num { border-radius: 10px 12px 9px 11px; }
+.pv-cover-full .pv-cover-count { background: #c6e04a; color: #2a1a0e; border-radius: 8px; }
+.pv-review-grid li, .pv-rmap li, .pv-cando-list > li { border-radius: 6px; box-shadow: inset 0 6px 0 var(--tint), 0 0 0 3px var(--ink), 0 5px 0 3px var(--edge); }
+.pv-goal-check { border-radius: 6px; border-color: #2a1a0e; }
+.pv-goal-list.is-done .pv-goal-check { border-color: #8ea322; background: #c6e04a; }
+.pv-goal-list.is-done .pv-goal-check svg { stroke: #2a1a0e; }
+.pv-cando-done img { border-radius: 8px; border: 8px solid #fffaf1; box-shadow: 0 0 0 3px #2a1a0e, 10px 10px 0 #d7b98a; }
+.pv-cando-done .pv-big { color: #2a1a0e; }
+/* in immersive mode: no tape over the full-height picture; the week strip and the answer tabs stay dark on their kraft cards */
+[data-immersive] .pv-slide.is-imm > .pv-pic.is-photo::before { display: none; }
+[data-immersive] .pv-often .pv-wk, [data-immersive] .pv-often .pv-often-opts li { color: var(--ink); text-shadow: none; }
 
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }

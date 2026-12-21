@@ -82,7 +82,9 @@
 .pv-mini span { background: var(--main); }
 
 /* ---------- the unit's own slide: the diner tray ---------- */
-.pv-tray { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; }
+.pv-tray { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: center; }
+.pv-tray > .pv-pic img { height: min(40vh, 440px); width: auto; }
+.pv-tray .pv-text { gap: clamp(10px, 1.6vh, 18px); }
 .pv-tray-board { padding: clamp(12px, 2vmin, 24px); border-radius: 28px; background: linear-gradient(180deg, #f6f7f9, #c9ced6); box-shadow: inset 0 0 0 6px #aeb4bd; }
 .pv-tray-name { margin: 0 0 clamp(8px, 1.2vmin, 14px); text-align: center; font: 400 clamp(28px, 5vmin, 60px)/1 var(--display); color: var(--bar); }
 .pv-tray-items { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1.4vmin, 18px); }
@@ -90,9 +92,37 @@
 .pv-tray-items li .pv-pic img { height: min(22vh, 220px); width: auto; }
 .pv-tray-items li span { font: 700 var(--t-read)/1.1 var(--read); }
 .pv-tray-items li.is-hit { box-shadow: 0 0 0 5px var(--good); }
-.pv-tray-ask .pv-pic img { height: min(20vh, 200px); width: auto; }
 .pv-tray .pv-verdict { font-size: var(--t-head); }
 @media (max-width: 760px) { .pv-tray { grid-template-columns: 1fr; } }
+
+/* ---------- today's menu, full-screen slides and the order pad (lesson opening, immersive, unit review) ----------
+   The diner counter: quarters behind a sea-teal frame, the badge in the middle as a vinyl record with a butter-yellow label,
+   numbers on round butter coasters; Lobster has one weight, so its titles stay at 400. */
+.pv-intro, .pv-quad, .pv-storyall-grid > li { background: #06262a; }
+.pv-quad .pv-plan-num { background: #ffcf5a; color: #2a1016; font-family: var(--read); font-weight: 800; box-shadow: 0 0 0 3px #fff4e6, 0 0 0 6px #c0392b; }
+.pv-quad .pv-plan-icon svg { stroke: #ffcf5a; }
+.pv-quad-label, .pv-quad-main, .pv-intro-badge .pv-intro-title, .pv-cover-hero, .pv-cover-chip, .pv-review-name, .pv-rmap-name, .pv-cando-name, .pv-cover-full .pv-cover-count { font-weight: 400; letter-spacing: .01em; }
+.pv-quad-main.is-long { font-weight: 700; }
+.pv-quad.is-here { box-shadow: inset 0 0 0 6px #ffcf5a; }
+.pv-intro-badge { background: #fff4e6; box-shadow: 0 0 0 5px #ffcf5a, 0 0 0 18px #1c0b10, 0 0 0 21px #0b3b40, 0 24px 46px -14px rgba(0, 0, 0, .7); }
+.pv-intro-num { background: #c0392b; color: #fff4e6; font-family: var(--read); font-weight: 800; box-shadow: 0 0 0 4px #fff4e6; }
+.pv-intro-badge .pv-intro-title { color: #0b3b40; }
+.pv-cover-chip .pv-cover-num { background: radial-gradient(circle, var(--tint) 0 40%, #1c0b10 41% 100%); }
+.pv-cover-full .pv-cover-count { background: #ffcf5a; color: #2a1016; }
+/* immersive: the lead picture stands uncropped (no round coaster); text on the tray's light cards stays dark */
+[data-immersive] .pv-slide.is-imm > .pv-pic img, [data-immersive] .pv-slide.is-imm > .pv-pics .pv-pic img { aspect-ratio: auto; }
+[data-immersive] .pv-tray .pv-text { gap: clamp(10px, 1.8vh, 20px); }
+[data-immersive] .pv-tray-items li span { color: var(--ink); text-shadow: none; }
+[data-immersive] .pv-tray-items li .pv-pic img { height: min(18vh, 190px); }
+.pv-review-grid li, .pv-rmap li, .pv-cando-list > li { border-radius: 22px; }
+.pv-review-grid img { border-radius: 50%; box-shadow: 0 0 0 4px var(--tint); }
+.pv-rmap li { justify-items: center; text-align: center; }
+.pv-rmap img { width: min(100%, 24vh); aspect-ratio: 1; justify-self: center; border-radius: 50%; box-shadow: 0 0 0 4px var(--tint); }
+.pv-goal-list.is-done .pv-goal-check { border-color: #8e2a20; background: #c0392b; }
+.pv-goal-list.is-done .pv-goal-check svg { stroke: #fff4e6; }
+.pv-cando-list > li.is-ticked { background: #fff6dd; }
+.pv-cando-done img { border-radius: 50%; border: 10px solid #fff; box-shadow: 0 0 0 6px #c0392b; }
+.pv-cando-done .pv-big { color: #0b3b40; }
 
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }

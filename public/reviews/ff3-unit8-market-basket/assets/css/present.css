@@ -62,7 +62,7 @@
 
 /* ---------- words and text ---------- */
 .pv-big { font-family: var(--display); font-weight: 700; }
-.pv-kicker { border-radius: 999px; font-weight: 700; }
+.pv-kicker, .pv-cover-kicker { display: none; }   /* no eyebrow labels above titles: the title says what it is */
 .pv-example { border-radius: 14px; box-shadow: 0 0 0 3px var(--tint); }
 .pv-chip { border-radius: 10px; }
 .pv-bubble { border-radius: 22px 22px 22px 6px; border: 3px solid var(--ink); }
@@ -87,17 +87,44 @@
 
 /* ---------- the unit's own slide: a, an or some? ---------- */
 .pv-basket { grid-template-columns: auto minmax(0, 1fr); }
-.pv-basket-pic { justify-self: end; }
-.pv-basket-pic .pv-pic img { height: min(44vh, 500px); max-width: min(40vw, 680px); }
+.pv-basket > .pv-pic { justify-self: end; }
+.pv-basket > .pv-pic img { height: min(44vh, 500px); max-width: min(40vw, 680px); }
 .pv-basket-opts { display: flex; flex-wrap: wrap; gap: clamp(10px, 1.6vmin, 20px); margin: clamp(10px, 1.6vmin, 18px) 0 0; padding: 0; list-style: none; }
-.pv-basket-opts li { display: grid; justify-items: center; gap: 4px; width: clamp(140px, 18vmin, 220px); padding: clamp(10px, 1.6vmin, 18px); border-radius: 16px; background: var(--card); box-shadow: 0 0 0 3px var(--edge); text-align: center; color: #5c3d00; transition: opacity .3s ease; }
+.pv-basket-opts li { text-shadow: none; display: grid; justify-items: center; gap: 4px; width: clamp(140px, 18vmin, 220px); padding: clamp(10px, 1.6vmin, 18px); border-radius: 16px; background: var(--card); box-shadow: 0 0 0 3px var(--edge); text-align: center; color: #5c3d00; transition: opacity .3s ease; }
 .pv-basket-opts svg { width: clamp(40px, 6vmin, 72px); height: auto; }
 .pv-basket-opts b { font: 700 clamp(28px, 5vmin, 56px)/1 var(--display); color: var(--ink); }
 .pv-basket-opts span { font-size: var(--t-small); color: var(--ink-2); }
 .pv-basket-opts li.is-right { box-shadow: 0 0 0 5px var(--good); color: var(--good); }
 .pv-basket-opts li.is-out { opacity: .35; }
 .pv-basket .pv-verdict { font-size: var(--t-head); }
-@media (max-width: 760px) { .pv-basket { grid-template-columns: 1fr; } .pv-basket-pic { justify-self: center; } .pv-basket-pic .pv-pic img { height: 30vh; max-width: 80vw; } }
+@media (max-width: 760px) { .pv-basket { grid-template-columns: 1fr; } .pv-basket > .pv-pic { justify-self: center; } .pv-basket > .pv-pic img { height: 30vh; max-width: 80vw; } }
+
+/* ---------- today's shopping list, full-screen slides and the receipt (lesson opening, immersive, unit review) ----------
+   The shop at closing time: quarters behind a caramel frame, numbers on lemon price tags, the badge as the round shop sign
+   with a lemon ring, review cards as product cards with a tag on top, can-do ticks as lemon tags. Coiny has one weight (400). */
+.pv-intro, .pv-quad, .pv-storyall-grid > li { background: #3f2900; }
+.pv-quad-shade { background: linear-gradient(var(--shade-dir, to top), rgba(63, 41, 0, .9) 0%, rgba(63, 41, 0, .55) 40%, rgba(63, 41, 0, 0) 72%); }
+.pv-quad.is-shut .pv-quad-shade { background: rgba(63, 41, 0, .35); }
+.pv-quad.is-here { box-shadow: inset 0 0 0 6px #f9a03f; }
+.pv-quad .pv-plan-num { border-radius: 6px 999px 999px 6px; background: #f9a03f; color: #2a1a14; font-family: var(--display); font-weight: 400; }
+.pv-quad .pv-plan-icon svg { stroke: #f9a03f; }
+.pv-quad-label, .pv-quad-main, .pv-quad-count b, .pv-intro-badge .pv-intro-title, .pv-cover-hero, .pv-cover-chip, .pv-review-name, .pv-rmap-name, .pv-cando-name { font-weight: 400; }
+.pv-intro-badge { background: #fffaf0; box-shadow: 0 0 0 8px #5c3d00, 0 0 0 12px #f9a03f, 0 24px 46px -14px rgba(0, 0, 0, .7); }
+.pv-intro-num { border-radius: 50%; background: #4f7f1b; color: #fffaf0; font-family: var(--display); font-weight: 400; }
+.pv-intro-badge .pv-intro-title { color: #5c3d00; }
+.pv-cover-chip .pv-cover-num { border-radius: 8px 999px 999px 8px; }
+.pv-cover-full .pv-cover-count { background: #f9a03f; color: #2a1a14; font-weight: 400; }
+.pv-review-head .pv-cover-num { border-radius: 8px 999px 999px 8px; }
+.pv-rmap li, .pv-review-grid li { border-radius: 16px; }
+.pv-rmap img, .pv-review-grid img { border-radius: 10px; }
+.pv-cando-list > li { border-radius: 16px; }
+.pv-cando-list > li.is-ticked { background: #fff8dc; }
+.pv-goal-list.is-done .pv-goal-check { border-radius: 4px 999px 999px 4px; border-color: #c99a00; background: #f9a03f; }
+.pv-goal-list.is-done .pv-goal-check svg { stroke: #2a1a14; }
+.pv-cando-done img { border-radius: 16px; border: 10px solid #fff; box-shadow: 0 0 0 4px #5c3d00; }
+.pv-cando-done .pv-big { color: #5c3d00; }
+/* full-height pictures: no price tag over the picture; the basket's cards keep their dark text */
+[data-immersive] .pv-slide.is-imm > .pv-pic.is-photo::after { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }

@@ -4,6 +4,7 @@
 (() => {
   const img = (name) => `assets/img/${name}.webp`;
   /* one word: word, Vietnamese, picture, model sentence, its Vietnamese, then extras (fest = the food festival it belongs to) */
+  /* extras may hold zoom: [x %, y %, scale], where the presentation's close-up aims (the part the class can guess from) */
   const w = (word, vi, image, model, modelVi, extra = {}) => ({ word, vi, image: img(image), model, modelVi, ...extra });
 
   const colors = { deep: "#3a1410", accent1: "#f7a531", accent2: "#a3332a", accent3: "#8fd0b8", accent4: "#3b4f9a", paper: "#f7efe3", ink: "#2a1712" };
@@ -446,12 +447,12 @@
       id: "7", title: "Danny’s letter", titleVi: "Lá thư của Danny", sub: "Write a thank-you letter", subVi: "Viết thư cảm ơn",
       stop: img("thank-you-letter"), page: 34,
       words: [
-        w("a thank-you letter", "thư cảm ơn", "thank-you-letter", "Danny writes a thank-you letter to Joe.", "Danny viết thư cảm ơn gửi Joe."),
-        w("an invitation", "thư mời", "invitation", "I have sent you an invitation to my birthday party.", "Mình đã gửi bạn thư mời dự tiệc sinh nhật."),
-        w("a letter of complaint", "thư phàn nàn", "complaint", "We write a letter of complaint when something is wrong.", "Chúng ta viết thư phàn nàn khi có điều gì không ổn."),
-        w("the address", "địa chỉ", "address", "We write the address at the top, on the right.", "Chúng ta viết địa chỉ ở trên cùng, bên phải."),
-        w("the date", "ngày tháng", "date", "We write the date under the address.", "Chúng ta viết ngày tháng dưới địa chỉ."),
-        w("Best wishes", "Thân chúc", "best-wishes", "We finish a letter with “Best wishes” or “From.”", "Chúng ta kết thư bằng “Best wishes” hoặc “From”."),
+        w("a thank-you letter", "thư cảm ơn", "thank-you-letter", "Danny writes a thank-you letter to Joe.", "Danny viết thư cảm ơn gửi Joe.", { zoom: [50, 35, 2] }),
+        w("an invitation", "thư mời", "invitation", "I have sent you an invitation to my birthday party.", "Mình đã gửi bạn thư mời dự tiệc sinh nhật.", { zoom: [50, 30, 2.2] }),
+        w("a letter of complaint", "thư phàn nàn", "complaint", "We write a letter of complaint when something is wrong.", "Chúng ta viết thư phàn nàn khi có điều gì không ổn.", { zoom: [52, 40, 2] }),
+        w("the address", "địa chỉ", "address", "We write the address at the top, on the right.", "Chúng ta viết địa chỉ ở trên cùng, bên phải.", { zoom: [67, 35, 2.1] }),
+        w("the date", "ngày tháng", "date", "We write the date under the address.", "Chúng ta viết ngày tháng dưới địa chỉ.", { zoom: [65, 55, 2.2] }),
+        w("Best wishes", "Thân chúc", "best-wishes", "We finish a letter with “Best wishes” or “From.”", "Chúng ta kết thư bằng “Best wishes” hoặc “From”.", { zoom: [42, 68, 2.2] }),
       ],
       letter: {
         from: "Danny", photo: img("garlic-festival"),

@@ -5,6 +5,7 @@
 (() => {
   const img = (name) => `assets/img/${name}.webp`;
   /* one word: word, Vietnamese, picture, model sentence, its Vietnamese, then extras */
+  /* extras may hold zoom: [x %, y %, scale], where the presentation's close-up aims (the part the class can guess from) */
   const w = (word, vi, image, model, modelVi, extra = {}) => ({ word, vi, image: img(image), model, modelVi, ...extra });
 
   const colors = { deep: "#4c2a3f", accent1: "#f2b84b", accent2: "#2f6f8f", accent3: "#f29a8a", accent4: "#5b7f3a", paper: "#fbf4e6", ink: "#2a1d25" };
@@ -103,14 +104,14 @@
       id: "2", title: "Bigger and faster", titleVi: "To hơn, nhanh hơn", sub: "Which one is bigger? How was the weekend?", subVi: "Con nào to hơn? Cuối tuần thế nào?",
       stop: img("elephant-monkey"), page: 5, cols: 4,
       words: [
-        w("elephant", "con voi", "elephant", "The elephant is bigger than the monkey.", "Con voi to hơn con khỉ."),
-        w("monkey", "con khỉ", "monkey", "The monkey is smaller than the elephant.", "Con khỉ nhỏ hơn con voi."),
-        w("giraffe", "hươu cao cổ", "giraffe", "The giraffe is taller than the zebra.", "Con hươu cao cổ cao hơn con ngựa vằn."),
-        w("zebra", "ngựa vằn", "zebra", "The zebra is shorter than the giraffe.", "Con ngựa vằn thấp hơn con hươu cao cổ."),
-        w("donkey", "con lừa", "donkey", "The donkey is faster than the cow.", "Con lừa nhanh hơn con bò."),
-        w("cow", "con bò", "cow", "The cow is slower than the donkey.", "Con bò chậm hơn con lừa."),
-        w("goat", "con dê", "goat", "The goat is smaller than the horse.", "Con dê nhỏ hơn con ngựa."),
-        w("horse", "con ngựa", "horse", "The horse is bigger than the goat.", "Con ngựa to hơn con dê."),
+        w("elephant", "con voi", "elephant", "The elephant is bigger than the monkey.", "Con voi to hơn con khỉ.", { zoom: [16, 22, 2.4] }),
+        w("monkey", "con khỉ", "monkey", "The monkey is smaller than the elephant.", "Con khỉ nhỏ hơn con voi.", { zoom: [62, 30, 2.6] }),
+        w("giraffe", "hươu cao cổ", "giraffe", "The giraffe is taller than the zebra.", "Con hươu cao cổ cao hơn con ngựa vằn.", { zoom: [42, 42, 2.6] }),
+        w("zebra", "ngựa vằn", "zebra", "The zebra is shorter than the giraffe.", "Con ngựa vằn thấp hơn con hươu cao cổ.", { zoom: [45, 50, 2.4] }),
+        w("donkey", "con lừa", "donkey", "The donkey is faster than the cow.", "Con lừa nhanh hơn con bò.", { zoom: [72, 16, 2.6] }),
+        w("cow", "con bò", "cow", "The cow is slower than the donkey.", "Con bò chậm hơn con lừa.", { zoom: [62, 42, 2.4] }),
+        w("goat", "con dê", "goat", "The goat is smaller than the horse.", "Con dê nhỏ hơn con ngựa.", { zoom: [50, 14, 2.6] }),
+        w("horse", "con ngựa", "horse", "The horse is bigger than the goat.", "Con ngựa to hơn con dê.", { zoom: [40, 18, 2.6] }),
       ],
       grammar: { title: "Comparing, and was / were", titleVi: "So sánh hơn, và was / were", steps: [
         { step: "Step 1 · -er · So sánh", title: "Make the word bigger", titleVi: "Thêm er vào tính từ", formula: "adjective + er",

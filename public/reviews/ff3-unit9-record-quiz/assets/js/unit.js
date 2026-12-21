@@ -4,6 +4,7 @@
 (() => {
   const img = (name) => `assets/img/${name}.webp`;
   /* one word card: word, Vietnamese, picture, model sentence, its Vietnamese, then extras */
+  /* extras may hold zoom: [x %, y %, scale], where the presentation's close-up aims (the part the class can guess from) */
   const w = (word, vi, image, model, modelVi, extra = {}) => ({ word, vi, image: img(image), model, modelVi, ...extra });
 
   const colors = { deep: "#2c2a6e", accent1: "#ffc233", accent2: "#c0186a", accent3: "#62d2ff", accent4: "#6a3fd1", paper: "#f7f6ff", ink: "#1a1838" };
@@ -61,14 +62,14 @@
       id: "1", title: "Quiz time!", titleVi: "Giờ đố vui!", sub: "Places in nature, and Miss Rosa’s quiz", subVi: "Cảnh thiên nhiên và câu đố của cô Rosa",
       stop: img("mountain"), page: 72, cols: 4,
       words: [
-        w("lake", "hồ", "lake", "Lake Baikal is a very deep lake.", "Hồ Baikal là một hồ rất sâu."),
-        w("mountain", "núi", "mountain", "Mount Everest is the highest mountain in the world.", "Everest là ngọn núi cao nhất thế giới."),
-        w("waterfall", "thác nước", "waterfall", "The waterfall is very high.", "Thác nước rất cao."),
-        w("ocean", "đại dương", "ocean", "The Pacific Ocean is the widest ocean.", "Thái Bình Dương là đại dương rộng nhất."),
-        w("wide", "rộng", "wide", "The river is very wide.", "Con sông rất rộng."),
-        w("big", "to, lớn", "big", "An elephant is big.", "Con voi rất to."),
-        w("deep", "sâu", "deep", "The lake is deep.", "Cái hồ sâu."),
-        w("high", "cao", "high", "The mountain is high.", "Ngọn núi cao."),
+        w("lake", "hồ", "lake", "Lake Baikal is a very deep lake.", "Hồ Baikal là một hồ rất sâu.", { zoom: [25, 55, 2] }),
+        w("mountain", "núi", "mountain", "Mount Everest is the highest mountain in the world.", "Everest là ngọn núi cao nhất thế giới.", { zoom: [50, 20, 2.2] }),
+        w("waterfall", "thác nước", "waterfall", "The waterfall is very high.", "Thác nước rất cao.", { zoom: [55, 55, 2.2] }),
+        w("ocean", "đại dương", "ocean", "The Pacific Ocean is the widest ocean.", "Thái Bình Dương là đại dương rộng nhất.", { zoom: [50, 60, 2] }),
+        w("wide", "rộng", "wide", "The river is very wide.", "Con sông rất rộng.", { zoom: [62, 30, 1.8] }),
+        w("big", "to, lớn", "big", "An elephant is big.", "Con voi rất to.", { zoom: [25, 70, 2] }),
+        w("deep", "sâu", "deep", "The lake is deep.", "Cái hồ sâu.", { zoom: [45, 75, 2.2] }),
+        w("high", "cao", "high", "The mountain is high.", "Ngọn núi cao.", { zoom: [45, 28, 2] }),
       ],
       story,
       grammar: { kind: "talk", title: "Useful language", titleVi: "Mẫu câu hữu ích", steps: [

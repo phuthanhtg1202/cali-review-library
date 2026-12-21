@@ -5,6 +5,7 @@
 (() => {
   const img = (name) => `assets/img/${name}.webp`;
   /* one product card: word, Vietnamese, picture, model sentence, its Vietnamese, extras */
+  /* extras may hold zoom: [x %, y %, scale], where the presentation's close-up aims (the part the class can guess from) */
   const w = (word, vi, image, model, modelVi, extra = {}) => ({ word, vi, image: img(image), model, modelVi, ...extra });
 
   const colors = { deep: "#5c3d00", accent1: "#f9a03f", accent2: "#4f7f1b", accent3: "#f78fb3", accent4: "#3949ab", paper: "#fffaf0", ink: "#2a1a14" };
@@ -77,14 +78,14 @@
       id: "2", title: "a, an, or some?", titleVi: "a, an hay some?", sub: "Countable and uncountable nouns, Would you like …?", subVi: "Danh từ đếm được và không đếm được, Would you like …?",
       page: 65, stop: img("some-melons"), cols: 4,
       words: [
-        w("an apple", "một quả táo", "apple", "Would you like an apple?", "Bạn có muốn một quả táo không?"),
-        w("an egg", "một quả trứng", "egg", "I’d like an egg.", "Mình muốn một quả trứng."),
-        w("an orange", "một quả cam", "orange", "She would like an orange.", "Bạn ấy muốn một quả cam."),
-        w("a banana", "một quả chuối", "banana", "Would you like a banana? No, thanks.", "Bạn có muốn một quả chuối không? Không, cảm ơn."),
-        w("some bread", "ít bánh mì", "bread-slices", "I’d like some bread.", "Mình muốn ít bánh mì."),
-        w("some rice", "ít cơm", "rice", "We’d like some rice.", "Chúng mình muốn ít cơm."),
-        w("some water", "ít nước", "water", "Would you like some water?", "Bạn có muốn ít nước không?"),
-        w("some salad", "ít rau trộn", "salad", "I’d like some salad, please.", "Cho mình ít rau trộn nhé."),
+        w("an apple", "một quả táo", "apple", "Would you like an apple?", "Bạn có muốn một quả táo không?", { zoom: [50, 22, 2.2] }),
+        w("an egg", "một quả trứng", "egg", "I’d like an egg.", "Mình muốn một quả trứng.", { zoom: [50, 25, 2.2] }),
+        w("an orange", "một quả cam", "orange", "She would like an orange.", "Bạn ấy muốn một quả cam.", { zoom: [50, 25, 2.2] }),
+        w("a banana", "một quả chuối", "banana", "Would you like a banana? No, thanks.", "Bạn có muốn một quả chuối không? Không, cảm ơn.", { zoom: [18, 25, 2.2] }),
+        w("some bread", "ít bánh mì", "bread-slices", "I’d like some bread.", "Mình muốn ít bánh mì.", { zoom: [38, 62, 2.2] }),
+        w("some rice", "ít cơm", "rice", "We’d like some rice.", "Chúng mình muốn ít cơm.", { zoom: [55, 22, 2.4] }),
+        w("some water", "ít nước", "water", "Would you like some water?", "Bạn có muốn ít nước không?", { zoom: [55, 35, 2] }),
+        w("some salad", "ít rau trộn", "salad", "I’d like some salad, please.", "Cho mình ít rau trộn nhé.", { zoom: [55, 35, 2.2] }),
       ],
       grammar: { title: "a, an, some", titleVi: "a, an, some", steps: [
         { step: "Step 1 · One · Một", title: "a + one thing", titleVi: "a + một vật", formula: "a + noun",
@@ -280,9 +281,9 @@
         w("big, red tomatoes", "cà chua to màu đỏ", "big-red-tomatoes", "You need two big, red tomatoes.", "Bạn cần hai quả cà chua to màu đỏ."),
         w("a little, pink hat", "chiếc mũ nhỏ màu hồng", "little-pink-hat", "Mom is wearing a little, pink hat.", "Mẹ đang đội một chiếc mũ nhỏ màu hồng."),
         w("tall, green trees", "những cây cao màu xanh", "tall-green-trees", "Look at the tall, green trees.", "Nhìn những cái cây cao màu xanh kìa."),
-        w("a small, blue boat", "chiếc thuyền nhỏ màu xanh dương", "small-blue-boat", "We’re sailing in a small, blue boat.", "Chúng mình đang đi trên một chiếc thuyền nhỏ màu xanh dương."),
-        w("a big, white bird", "con chim to màu trắng", "big-white-bird", "I can see a big, white bird.", "Mình nhìn thấy một con chim to màu trắng."),
-        w("What would you like?", "Bạn muốn gì?", "order-food", "What would you like? I’d like some potatoes, please.", "Bạn muốn gì? Cho mình ít khoai tây nhé.", { scene: true }),
+        w("a small, blue boat", "chiếc thuyền nhỏ màu xanh dương", "small-blue-boat", "We’re sailing in a small, blue boat.", "Chúng mình đang đi trên một chiếc thuyền nhỏ màu xanh dương.", { zoom: [60, 75, 2.2] }),
+        w("a big, white bird", "con chim to màu trắng", "big-white-bird", "I can see a big, white bird.", "Mình nhìn thấy một con chim to màu trắng.", { zoom: [55, 15, 2.4] }),
+        w("What would you like?", "Bạn muốn gì?", "order-food", "What would you like? I’d like some potatoes, please.", "Bạn muốn gì? Cho mình ít khoai tây nhé.", { scene: true, zoom: [68, 35, 2.2] }),
       ],
       grammar: { title: "Size before color", titleVi: "Kích cỡ đứng trước màu sắc", steps: [
         { step: "Step 1 · Order · Thứ tự", title: "Size, then color", titleVi: "Kích cỡ rồi đến màu", formula: "a + size + , + color + noun",

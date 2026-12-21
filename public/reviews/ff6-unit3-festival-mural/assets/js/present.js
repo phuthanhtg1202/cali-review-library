@@ -12,9 +12,14 @@
    7 Danny's letter     close-ups of the letter parts, point to them, the rest in close-up, the structure,
                         the adjective order steps, match, a spotlight peek
    8 Review             the song board, the structure, quick sentences, put it in order, the panel's questions, guess
-   The mural            every panel's rule, which festival?, mystery tins, mixed questions, a flash game, the end */
+   The mural            the mural map (every panel on one slide), one review slide per panel, which festival?,
+                        mystery tins, mixed questions, a flash game, then the finished panels tick every lesson, the end
+   Every panel opens on a full-screen picture with an exciting title and today's mural panel (four picture quarters),
+   ends with its own review, and every picture-led slide shows its picture full height beside the words (immersive). */
 (() => {
-  /* the unit's own slide: one picture, three festival badges (Kimchi, Garlic, Moon). Which festival is it from? */
+  /* the unit's own slide: one picture, three festival badges (Kimchi, Garlic, Moon). Which festival is it from?
+     The picture stands on its own (so immersive mode can show it full height); the word sits on a paint swatch
+     with the words, and the swatch takes the festival's colour when the answer opens. */
   const FEST = {
     kimchi: ["The Kimchi Festival", "Lễ hội Kim chi", "Korea", "Hàn Quốc"],
     garlic: ["The Gilroy Garlic Festival", "Lễ hội Tỏi Gilroy", "the USA", "Mỹ"],
@@ -36,8 +41,9 @@
     P.add(ch, "check", "Which festival?", list.length * 2, (ctx) => {
       const k = Math.floor(ctx.f / 2), open = ctx.f % 2 === 1, w = list[k];
       return `<article class="pv-slide pv-festival">
-        <div class="pv-fest-tile${open ? " is-open" : ""}" data-fest="${w.fest}">${P.pic(w.image)}<p class="pv-fest-word">${P.esc(P.nice(w.word))}</p></div>
+        ${P.pic(w.image)}
         <div class="pv-text">${P.kicker(`Which festival? ${k + 1} / ${list.length}`, "Lễ hội nào?")}
+          <div class="pv-fest-tile${open ? " is-open" : ""}" data-fest="${w.fest}"><p class="pv-fest-word">${P.esc(P.nice(w.word))}</p></div>
           <p class="pv-ask">Kimchi, garlic or moon?</p>${P.vi("Kim chi, tỏi hay trung thu?")}
           <ul class="pv-fest-opts">${order.map((t) => `<li class="f-${t}${open ? (t === w.fest ? " is-right" : " is-out") : ""}">${mark(t)}<b>${FEST[t][0]}</b><span lang="vi">${FEST[t][1]}</span></li>`).join("")}</ul>
           ${open ? `<p class="pv-verdict is-yes">${P.esc(P.cap(P.nice(w.word)))}: ${FEST[w.fest][0]}, ${FEST[w.fest][2]}.</p>${P.vi(`${FEST[w.fest][1]}, ${FEST[w.fest][3]}.`)}` : ""}</div>
@@ -49,6 +55,7 @@
     chapter: "Panel", chapterVi: "Mảng tranh",
     big: "The mural", bigVi: "Bức tranh tường",
     calm: true,                                  /* fades only: nothing springs, pulses or flashes */
+    immersive: true,                             /* every picture-led slide: the picture full height beside its words, the same picture blurred behind */
     tints: ["gold", "chili", "mint", "indigo", "brick", "sage", "rose", "sky"],
     bigTint: "wall",
     asks: {
@@ -62,16 +69,55 @@
       8: ["What can you see at the party?", "Em thấy gì ở bữa tiệc?"],
     },
     teams: [["Brushes", "Đội Cọ"], ["Rollers", "Đội Lăn"]],
+    /* each panel opens on one full-screen picture with an exciting title */
+    covers: {
+      1: { image: "assets/img/story-3.webp", title: "What has Kate drawn?", titleVi: "Kate đã vẽ gì nhỉ?", at: "50% 40%" },
+      2: { image: "assets/img/awful.webp", title: "Is the music amazing or awful?", titleVi: "Nhạc tuyệt vời hay dở tệ?", at: "45% 40%" },
+      3: { image: "assets/img/parade.webp", title: "Has the parade finished yet?", titleVi: "Cuộc diễu hành đã kết thúc chưa?", at: "55% 45%" },
+      4: { image: "assets/img/future-parade.webp", title: "Have you ever worn a space costume?", titleVi: "Em đã từng mặc đồ phi hành gia chưa?", at: "50% 40%" },
+      5: { image: "assets/img/kimchi-festival.webp", title: "Let’s make kimchi together!", titleVi: "Cùng làm kim chi nào!", at: "50% 60%" },
+      6: { image: "assets/img/spicy.webp", title: "Too spicy! Would you try it?", titleVi: "Cay quá! Em có dám thử không?", at: "50% 35%" },
+      7: { image: "assets/img/garlic-festival.webp", title: "A letter from the Garlic Festival!", titleVi: "Một lá thư từ Lễ hội Tỏi!", at: "50% 45%" },
+      8: { image: "assets/img/fireworks.webp", title: "It’s time to celebrate!", titleVi: "Đến giờ ăn mừng rồi!", at: "50% 40%" },
+      big: { image: "assets/img/hero.webp", title: "Let’s finish the mural!", titleVi: "Cùng hoàn thành bức tranh tường nào!", at: "60% 45%" },
+    },
+    intro: { title: ["Today’s mural panel", "Hôm nay mình học gì"], names: { festival: ["Which festival?", "Lễ hội nào?"] } },
+    /* the can-do lines that the unit review ticks, one panel at a time */
+    goals: {
+      1: [["I can ask Who wants to start? and Has she done it yet?", "Em hỏi được Who wants to start? và Has she done it yet?"],
+        ["I can tell a plan with going to and say Well done!", "Em nói được kế hoạch với going to và khen bạn bằng Well done!"]],
+      2: [["I can describe a festival: amazing, awful, bright, delicious.", "Em miêu tả được lễ hội: amazing, awful, bright, delicious."],
+        ["I can make words with -ous: danger → dangerous, fame → famous.", "Em tạo được từ với -ous: danger → dangerous, fame → famous."]],
+      3: [["I can say how long with since and for.", "Em nói được đã bao lâu với since và for."],
+        ["I can use already, just and yet: I haven’t seen the fireworks yet.", "Em dùng được already, just và yet: I haven’t seen the fireworks yet."]],
+      4: [["I can ask Has he ever …? and answer Yes, he has. or No, he hasn’t.", "Em hỏi được Has he ever …? và trả lời Yes, he has. hoặc No, he hasn’t."],
+        ["I can use the simple past with a time: We visited Brazil last summer.", "Em dùng được thì quá khứ đơn khi có mốc thời gian: We visited Brazil last summer."]],
+      5: [["I can read about three top food festivals.", "Em đọc được bài về ba lễ hội ẩm thực hàng đầu."],
+        ["I can say when a festival takes place and how long it lasts.", "Em nói được lễ hội diễn ra khi nào và kéo dài bao lâu."]],
+      6: [["I can name food words like spicy, sweet, garlic and filling.", "Em gọi tên được các từ về món ăn như spicy, sweet, garlic và filling."],
+        ["I can say I’d like to eat … because …", "Em nói được món mình muốn ăn: I’d like to eat … because …"]],
+      7: [["I can name the parts of a letter: the address, the date, Best wishes.", "Em gọi tên được các phần của lá thư: địa chỉ, ngày tháng, lời chào cuối thư."],
+        ["I can write a thank-you letter: an amazing, big, new hotel.", "Em viết được thư cảm ơn, xếp tính từ đúng thứ tự: an amazing, big, new hotel."]],
+      8: [["I can sing Time to celebrate!", "Em hát được bài Time to celebrate!"],
+        ["I can fix mistakes with since, for, yet and the past.", "Em sửa được câu sai với since, for, yet và thì quá khứ."]],
+    },
+    review: {
+      title: ["Mural notes: what we learned", "Ghi chú bức tranh tường: chúng mình đã học gì"],
+      prompt: ["Name them!", "Gọi tên nào!"],
+      cando: ["Finished panels: I can …", "Những mảng tranh đã xong: em làm được …"],
+      done: ["The mural is finished!", "Bức tranh tường đã hoàn thành!"],
+      doneImage: "assets/img/story-6.webp",
+    },
     flow: {
-      1: ["cover", "peek", "story", "structure", "grammar:quick", "missing"],
-      2: ["cover", "words-a:act", "yesno", "words-b:act", "structure", "grammar:table", "mystery"],
-      3: ["cover", "structure", "grammar", "words:listen", "order", "spin"],
-      4: ["cover", "story", "board", "structure", "grammar-intro", "grammar-steps", "chat", "teams"],
-      5: ["cover", "words:spell", "festival", "structure", "grammar:quick", "odd", "guess:pick"],
-      6: ["cover", "words-a:listen", "find-a", "words-b:reveal", "festival", "structure", "grammar:table", "flash"],
-      7: ["cover", "words-a:zoom", "find-a", "words-b:zoom", "structure", "grammar", "match", "peek"],
-      8: ["cover", "board", "structure", "grammar:quick", "order", "checks", "guess"],
-      big: ["cover", "recap", "festival", "mystery", "checks", "flash", "end"],
+      1: ["cover", "intro", "peek", "story", "structure", "grammar:quick", "missing", "lesson-review"],
+      2: ["cover", "intro", "words-a:act", "yesno", "words-b:act", "structure", "grammar:table", "mystery", "lesson-review"],
+      3: ["cover", "intro", "structure", "grammar", "words:listen", "order", "spin", "lesson-review"],
+      4: ["cover", "intro", "story", "board", "structure", "grammar-intro", "grammar-steps", "chat", "teams", "lesson-review"],
+      5: ["cover", "intro", "words:spell", "festival", "structure", "grammar:quick", "odd", "guess:pick", "lesson-review"],
+      6: ["cover", "intro", "words-a:listen", "find-a", "words-b:reveal", "festival", "structure", "grammar:table", "flash", "lesson-review"],
+      7: ["cover", "intro", "words-a:zoom", "find-a", "words-b:zoom", "structure", "grammar", "match", "peek", "lesson-review"],
+      8: ["cover", "intro", "board", "structure", "grammar:quick", "order", "checks", "guess", "lesson-review"],
+      big: ["cover", "review-map", "review", "festival", "mystery", "checks", "flash", "cando", "end"],
     },
     layouts: {
       1: { story: "flip", word: "stack" },

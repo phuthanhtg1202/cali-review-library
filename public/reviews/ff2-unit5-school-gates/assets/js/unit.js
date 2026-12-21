@@ -300,12 +300,12 @@
       id: "7", title: "Art Time: self-portraits", titleVi: "Giờ Mỹ thuật: tranh tự họa", sub: "Paint a picture of you!", subVi: "Vẽ một bức tranh về chính em!",
       stop: img("self-portrait"), page: 46, cols: 3,
       words: [
-        w("hand mirror", "gương cầm tay", "hand-mirror", "Look in the hand mirror.", "Hãy nhìn vào gương cầm tay.", { tag: "blue" }),
-        w("skin", "làn da", "skin", "What color is your skin?", "Da em màu gì?", { tag: "yellow" }),
-        w("artist", "họa sĩ", "artist", "Rembrandt is a very famous artist.", "Rembrandt là một họa sĩ rất nổi tiếng.", { tag: "red" }),
-        w("face", "khuôn mặt", "face", "What shape is your face?", "Khuôn mặt em hình gì?", { tag: "green" }),
-        w("background", "phông nền", "background", "There are flowers in the background.", "Có hoa ở phông nền.", { tag: "blue" }),
-        w("self-portrait", "tranh tự họa", "self-portrait", "This is my self-portrait.", "Đây là bức tranh tự họa của mình.", { tag: "red" }),
+        w("hand mirror", "gương cầm tay", "hand-mirror", "Look in the hand mirror.", "Hãy nhìn vào gương cầm tay.", { zoom: [65, 40, 2], tag: "blue" }),
+        w("skin", "làn da", "skin", "What color is your skin?", "Da em màu gì?", { zoom: [70, 25, 2.2], tag: "yellow" }),
+        w("artist", "họa sĩ", "artist", "Rembrandt is a very famous artist.", "Rembrandt là một họa sĩ rất nổi tiếng.", { zoom: [63, 52, 2.2], tag: "red" }),
+        w("face", "khuôn mặt", "face", "What shape is your face?", "Khuôn mặt em hình gì?", { zoom: [50, 45, 2.6], tag: "green" }),
+        w("background", "phông nền", "background", "There are flowers in the background.", "Có hoa ở phông nền.", { zoom: [33, 58, 2.4], tag: "blue" }),
+        w("self-portrait", "tranh tự họa", "self-portrait", "This is my self-portrait.", "Đây là bức tranh tự họa của mình.", { zoom: [35, 45, 1.8], tag: "red" }),
       ],
       grammar: { kind: "talk", title: "Talk about your picture", titleVi: "Nói về bức tranh của em", steps: [
         { step: "Step 1 · Hair · Tóc", title: "My hair is …", titleVi: "Tóc mình …", formula: "My hair + is + long / short + color.",

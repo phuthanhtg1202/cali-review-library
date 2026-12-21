@@ -100,6 +100,34 @@
 .pv-podium-a.is-wait { color: var(--ink-2); }
 .pv-podium [lang="vi"] { font-family: var(--hand); font-weight: 500; }
 
+/* ---------- today's quiz plan, full-screen slides and the champion's card (lesson opening, immersive, unit review) ----------
+   The studio with the house lights down: quarters behind an indigo frame, numbers as round gold buzzers, the badge as the
+   host's screen with a gold bezel, review cards as quiz cards, can-do ticks as lit scoreboard bulbs. Paytone One has one weight (400). */
+.pv-intro, .pv-quad, .pv-storyall-grid > li { background: #1b1a47; }
+.pv-quad-shade { background: linear-gradient(var(--shade-dir, to top), rgba(27, 26, 71, .92) 0%, rgba(27, 26, 71, .58) 40%, rgba(27, 26, 71, 0) 72%); }
+.pv-quad.is-shut .pv-quad-shade { background: rgba(27, 26, 71, .4); }
+.pv-quad.is-here { box-shadow: inset 0 0 0 6px #ffc233; }
+.pv-quad .pv-plan-num { background: #ffc233; color: #1a1838; font-family: var(--display); font-weight: 400; box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .2), 0 0 0 3px #fff; }
+.pv-quad .pv-plan-icon svg { stroke: #ffc233; }
+.pv-quad-label, .pv-quad-main, .pv-quad-count b, .pv-intro-badge .pv-intro-title, .pv-cover-hero, .pv-cover-chip, .pv-review-name, .pv-rmap-name, .pv-cando-name { font-weight: 400; }
+.pv-intro-badge { background: #f7f6ff; box-shadow: 0 0 0 8px #2c2a6e, 0 0 0 12px #ffc233, 0 0 0 26px rgba(255, 194, 51, .16), 0 24px 46px -14px rgba(0, 0, 0, .7); }
+.pv-intro-num { border-radius: 50%; background: #c0186a; color: #fff; font-weight: 400; box-shadow: inset 0 -6px 0 rgba(0, 0, 0, .2), 0 0 0 4px #f7f6ff, 0 0 0 7px #ffc233; }
+.pv-intro-badge .pv-intro-title { color: #2c2a6e; }
+.pv-cover-full .pv-cover-count { background: #ffc233; color: #1a1838; font-weight: 400; }
+.pv-review-head .pv-cover-num { box-shadow: inset 0 -8px 0 rgba(0, 0, 0, .18), 0 0 0 6px var(--bg), 0 0 0 9px #ffc233; }
+.pv-rmap li, .pv-review-grid li, .pv-cando-list > li { border-radius: 18px; }
+.pv-rmap img { border-radius: 50%; aspect-ratio: 1; width: min(100%, 24vh); justify-self: center; box-shadow: 0 0 0 4px var(--tint); }
+.pv-rmap li { justify-items: center; text-align: center; }
+.pv-review-grid img { border-radius: 14px; }
+.pv-cando-list > li.is-ticked { background: #fff6dc; }
+.pv-goal-check { border-color: #2c2a6e; }
+.pv-goal-list.is-done .pv-goal-check { border-color: #c98f00; background: #ffc233; box-shadow: 0 0 0 4px rgba(255, 194, 51, .3); }
+.pv-goal-list.is-done .pv-goal-check svg { stroke: #1a1838; }
+.pv-cando-done img { border: 10px solid #2c2a6e; box-shadow: 0 0 0 5px #ffc233; }
+.pv-cando-done .pv-big { color: #2c2a6e; }
+/* full-height pictures: the big word turns white on the dark blurred backdrop (cards keep their dark text) */
+[data-immersive] .pv-slide.is-imm > .pv-text .pv-big { color: #fff; }
+
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }

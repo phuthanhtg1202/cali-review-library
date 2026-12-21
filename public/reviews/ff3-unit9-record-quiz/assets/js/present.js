@@ -6,7 +6,11 @@
    4 nd, nt, mp            spell the words, the chant, the structure, the endings in whole lines, match, guess the word
    5 World records         the four facts first, hear each word before you see it, the structure, the steps, say it in English, what’s missing
    6 Lakes and rivers      a spotlight peek, the rule first, the structure, the steps as a table, put it in order, two teams
-   Final round             round recap, the Record Podium for every record, point to it, mixed questions */
+   Final round             the scoreboard (every round on one slide), one review slide per round, the Record Podium for every
+                           record, point to it, mixed questions, then the champion's card ticks every round
+   Every round opens on a full-screen picture with an exciting title and today's quiz plan (four picture quarters),
+   ends with its own review, and every picture-led slide shows its picture full height beside the words (immersive).
+   The Record Podium keeps its three pictures on the steps (a grid of pictures, not one picture beside words). */
 (() => {
   /* the unit's own slide: the Record Podium. Three things stand in a row; the class says which is the winner;
      then they move onto gold, silver and bronze steps with the sentence. */
@@ -32,6 +36,7 @@
     chapter: "Round", chapterVi: "Vòng",
     big: "Final round", bigVi: "Vòng chung kết",
     calm: true,
+    immersive: true,   /* every picture-led slide: the picture full height beside its words, the same picture blurred behind */
     tints: ["gold", "magenta", "teal", "violet", "cyan", "coral"],
     bigTint: "studio",
     asks: {
@@ -42,15 +47,48 @@
       5: ["What can you see?", "Em thấy gì?"],
       6: ["Which country is it?", "Đây là nước nào?"],
     },
+    /* each round opens on one full-screen picture with an exciting title */
+    covers: {
+      1: { image: "assets/img/story-2.webp", title: "What’s the highest mountain in the world?", titleVi: "Ngọn núi nào cao nhất thế giới?", at: "45% 45%" },
+      2: { image: "assets/img/sandcastle-1.webp", title: "Whose sandcastle is the biggest?", titleVi: "Lâu đài cát của ai to nhất?", at: "50% 55%" },
+      3: { image: "assets/img/song.webp", title: "Can you guess the answer?", titleVi: "Em đoán được đáp án không?", at: "50% 45%" },
+      4: { image: "assets/img/chant-1.webp", title: "Camping under the stars!", titleVi: "Cắm trại dưới bầu trời sao!", at: "55% 50%" },
+      5: { image: "assets/img/old.webp", title: "Wow! How old is it?", titleVi: "Ồ! Nó bao nhiêu tuổi rồi?", at: "45% 45%" },
+      6: { image: "assets/img/wide.webp", title: "Which lake is the biggest?", titleVi: "Hồ nào lớn nhất?", at: "30% 50%" },
+      big: { image: "assets/img/hero.webp", title: "Final round! Press your buzzer!", titleVi: "Vòng chung kết! Bấm chuông nào!", at: "50% 50%" },
+    },
+    intro: { title: ["Today’s quiz plan", "Hôm nay mình học gì"], names: { podium: ["Record Podium", "Bục kỷ lục"] } },
+    /* the can-do lines that the unit review ticks, one round at a time */
+    goals: {
+      1: [["I can name places in nature: lake, mountain, waterfall, ocean.", "Em gọi tên được cảnh thiên nhiên: hồ, núi, thác nước, đại dương."],
+        ["I can ask What’s the highest mountain in the world?", "Em hỏi được What’s the highest mountain in the world?"]],
+      2: [["I can compare two things: bigger than, longer than.", "Em so sánh được hai thứ: bigger than, longer than."],
+        ["I can say the winner: the fastest, the biggest.", "Em nói được ai nhất: the fastest, the biggest."]],
+      3: [["I can ask What’s the slowest animal? and answer A monkey!", "Em hỏi được What’s the slowest animal? và trả lời A monkey!"],
+        ["I can sing the quiz song.", "Em hát được bài hát đố vui."]],
+      4: [["I can read words that end in nd, nt and mp.", "Em đọc được từ có âm cuối nd, nt và mp."],
+        ["I can say the chant with hand, tent and lamp.", "Em đọc được bài đồng dao với hand, tent và lamp."]],
+      5: [["I can read four amazing world records.", "Em đọc được bốn kỷ lục thế giới thú vị."],
+        ["I can say how long or how old: 4,000 miles long, 5,500 years old.", "Em nói được dài bao nhiêu, bao nhiêu tuổi: 4,000 miles long, 5,500 years old."]],
+      6: [["I can ask What’s the biggest lake in Spain?", "Em hỏi được What’s the biggest lake in Spain?"],
+        ["I can say how often: always, sometimes, never.", "Em nói được mức độ thường xuyên: always, sometimes, never."]],
+    },
+    review: {
+      title: ["Scoreboard: what we learned", "Bảng điểm: chúng mình đã học gì"],
+      prompt: ["Buzz in and name them!", "Bấm chuông và gọi tên nào!"],
+      cando: ["Champion’s card: I can …", "Thẻ nhà vô địch: em làm được …"],
+      done: ["Quiz champions!", "Nhà vô địch đố vui!"],
+      doneImage: "assets/img/high.webp",
+    },
     teams: [["Gold buzzers", "Đội Chuông Vàng"], ["Silver buzzers", "Đội Chuông Bạc"]],
     flow: {
-      1: ["cover", "words:zoom", "story", "structure", "grammar:quick", "odd", "flash"],
-      2: ["cover", "grammar-intro", "structure", "grammar-steps", "podium", "board", "yesno", "spin"],
-      3: ["cover", "words:reveal", "structure", "grammar:table", "chat", "mystery"],
-      4: ["cover", "words:spell", "story", "structure", "grammar-steps:quick", "match", "guess"],
-      5: ["cover", "story", "words:listen", "structure", "grammar", "recall", "missing"],
-      6: ["cover", "peek", "grammar-intro", "structure", "grammar-steps:table", "order", "teams"],
-      big: ["cover", "recap", "podium", "find", "checks", "end"],
+      1: ["cover", "intro", "words:zoom", "story", "structure", "grammar:quick", "odd", "flash", "lesson-review"],
+      2: ["cover", "intro", "grammar-intro", "structure", "grammar-steps", "podium", "board", "yesno", "spin", "lesson-review"],
+      3: ["cover", "intro", "words:reveal", "structure", "grammar:table", "chat", "mystery", "lesson-review"],
+      4: ["cover", "intro", "words:spell", "story", "structure", "grammar-steps:quick", "match", "guess", "lesson-review"],
+      5: ["cover", "intro", "story", "words:listen", "structure", "grammar", "recall", "missing", "lesson-review"],
+      6: ["cover", "intro", "peek", "grammar-intro", "structure", "grammar-steps:table", "order", "teams", "lesson-review"],
+      big: ["cover", "review-map", "review", "podium", "find", "checks", "cando", "end"],
     },
     layouts: {
       1: { word: "stack", story: "flip" },

@@ -315,12 +315,12 @@
         id: "4", title: "gr br fr", titleVi: "Âm gr br fr", sub: "Two sounds together", subVi: "Hai âm đi liền nhau",
         stop: img("frog"),
         words: [
-          { word: "grass", vi: "bãi cỏ", image: img("grass"), model: "In the green, green grass.", modelVi: "Trên bãi cỏ xanh xanh." },
-          { word: "grapes", vi: "quả nho", image: img("grapes"), model: "There are grapes and bread.", modelVi: "Có nho và bánh mì." },
-          { word: "brush", vi: "cái lược chải", image: img("brush") },
-          { word: "bread", vi: "bánh mì", image: img("bread"), model: "There are grapes and bread.", modelVi: "Có nho và bánh mì." },
-          { word: "frog", vi: "con ếch", image: img("frog") },
-          { word: "frisbee", vi: "đĩa ném", image: img("frisbee"), model: "Play with a frisbee.", modelVi: "Chơi ném đĩa." },
+          { word: "grass", vi: "bãi cỏ", image: img("grass"), zoom: [28, 52, 2.2], model: "In the green, green grass.", modelVi: "Trên bãi cỏ xanh xanh." },
+          { word: "grapes", vi: "quả nho", image: img("grapes"), zoom: [52, 55, 2.4], model: "There are grapes and bread.", modelVi: "Có nho và bánh mì." },
+          { word: "brush", vi: "cái lược chải", image: img("brush"), zoom: [78, 28, 2.4] },
+          { word: "bread", vi: "bánh mì", image: img("bread"), zoom: [35, 55, 2.2], model: "There are grapes and bread.", modelVi: "Có nho và bánh mì." },
+          { word: "frog", vi: "con ếch", image: img("frog"), zoom: [55, 22, 2.6] },
+          { word: "frisbee", vi: "đĩa ném", image: img("frisbee"), zoom: [25, 55, 2.2], model: "Play with a frisbee.", modelVi: "Chơi ném đĩa." },
         ],
         grammar: { title: "Two letters, one start", titleVi: "Hai chữ cái ở đầu từ", steps: [
           { step: "Step 1 · gr", title: "g + r = gr", titleVi: "g + r = gr", formula: "g + r → gr + word",

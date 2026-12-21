@@ -5,6 +5,7 @@
 (() => {
   const img = (name) => `assets/img/${name}.webp`;
   /* one word: word, Vietnamese, picture, model sentence, its Vietnamese, then extras */
+  /* extras may hold zoom: [x %, y %, scale], where the presentation's close-up aims (the part the class can guess from) */
   const w = (word, vi, image, model, modelVi, extra = {}) => ({ word, vi, image: img(image), model, modelVi, ...extra });
   /* a reading paragraph: [English, Tiếng Việt], also readable as .en / .vi */
   const para = (en, vi) => Object.assign([en, vi], { en, vi });
@@ -277,12 +278,12 @@
       id: "5", title: "Performances", titleVi: "Các buổi biểu diễn", sub: "Read a movie review", subVi: "Đọc một bài nhận xét phim",
       stop: img("show-theater"), page: 60, cols: 3, roof: "marquee",
       words: [
-        w("singer", "ca sĩ", "show-singer", "The monsters are terrible singers.", "Những con quái vật hát rất dở."),
-        w("play", "vở kịch", "show-play", "We watch a play at school.", "Chúng mình xem một vở kịch ở trường."),
-        w("theater", "nhà hát", "show-theater", "The play is at the theater.", "Vở kịch diễn ở nhà hát."),
-        w("concert", "buổi hòa nhạc", "show-concert", "I sometimes go to concerts.", "Thỉnh thoảng mình đi xem hòa nhạc."),
-        w("actor", "diễn viên", "show-actor", "Real actors play their voices.", "Các diễn viên thật lồng tiếng cho chúng."),
-        w("movie", "bộ phim", "show-movie", "Monsters University is a comedy movie.", "Monsters University là một bộ phim hài."),
+        w("singer", "ca sĩ", "show-singer", "The monsters are terrible singers.", "Những con quái vật hát rất dở.", { zoom: [52, 22, 2.4] }),
+        w("play", "vở kịch", "show-play", "We watch a play at school.", "Chúng mình xem một vở kịch ở trường.", { zoom: [50, 38, 2] }),
+        w("theater", "nhà hát", "show-theater", "The play is at the theater.", "Vở kịch diễn ở nhà hát.", { zoom: [55, 30, 2] }),
+        w("concert", "buổi hòa nhạc", "show-concert", "I sometimes go to concerts.", "Thỉnh thoảng mình đi xem hòa nhạc.", { zoom: [42, 33, 2] }),
+        w("actor", "diễn viên", "show-actor", "Real actors play their voices.", "Các diễn viên thật lồng tiếng cho chúng.", { zoom: [42, 35, 2.4] }),
+        w("movie", "bộ phim", "show-movie", "Monsters University is a comedy movie.", "Monsters University là một bộ phim hài.", { zoom: [62, 50, 2] }),
       ],
       reading: {
         title: "Monsters University", titleVi: "Trường Đại học Quái vật", by: "Carl, aged 9", image: img("review-dvd"), image2: img("review-monsters"),

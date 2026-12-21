@@ -89,8 +89,8 @@
 
 /* ---------- the unit's own slide: which room? ---------- */
 .pv-room { grid-template-columns: auto minmax(0, 1fr); }
-.pv-room-pic { display: grid; gap: clamp(8px, 1.2vmin, 14px); justify-self: end; justify-items: center; }
-.pv-room-pic .pv-pic img { height: min(44vh, 500px); max-width: min(40vw, 680px); }
+.pv-room > .pv-pic { justify-self: end; }
+.pv-room > .pv-pic img { height: min(44vh, 500px); max-width: min(40vw, 680px); }
 .pv-room-word { font: 700 clamp(26px, 4.6vmin, 60px)/1.05 var(--signfont); }
 .pv-room-opts { display: flex; flex-wrap: wrap; gap: clamp(10px, 1.6vmin, 20px); margin: 0; padding: 0; list-style: none; }
 .pv-room-opts li { --f: #e8453c; display: grid; justify-items: center; gap: 4px; width: clamp(150px, 19vmin, 240px); padding: clamp(10px, 1.6vmin, 18px); border-radius: 12px; background: var(--card); box-shadow: 0 0 0 3px var(--edge); text-align: center; transition: opacity .3s ease, box-shadow .3s ease; }
@@ -103,7 +103,34 @@
 .pv-room-opts li.is-out { opacity: .35; }
 .pv-room .pv-verdict { font-size: var(--t-head); }
 .pv-room .pv-ask { font: 700 var(--t-head)/1.2 var(--read); }
-@media (max-width: 760px) { .pv-room { grid-template-columns: 1fr; } .pv-room-pic { justify-self: center; } .pv-room-pic .pv-pic img { height: 30vh; max-width: 80vw; } }
+@media (max-width: 760px) { .pv-room { grid-template-columns: 1fr; } .pv-room > .pv-pic { justify-self: center; } .pv-room > .pv-pic img { height: 30vh; max-width: 80vw; } }
+
+/* ---------- today's timetable, full-screen slides and the report card (lesson opening, immersive, unit review) ----------
+   The school corridor: quarters behind a brick frame, the badge in the middle as the round school clock with a brick rim,
+   numbers on yellow door signs; Pangolin has one weight, so its titles stay at 400. */
+.pv-intro, .pv-quad, .pv-storyall-grid > li { background: #3d111b; }
+.pv-quad .pv-plan-num { border-radius: 8px; background: #ffc93c; color: #1d2033; font-family: var(--signfont); font-weight: 400; box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .6); }
+.pv-quad .pv-plan-icon svg { stroke: #ffc93c; }
+.pv-quad-label, .pv-quad-main, .pv-intro-badge .pv-intro-title, .pv-cover-hero, .pv-cover-chip, .pv-review-name, .pv-rmap-name, .pv-cando-name, .pv-cover-full .pv-cover-count { font-family: var(--signfont); font-weight: 400; }
+.pv-quad-main.is-long { font-family: var(--read); font-weight: 700; }
+.pv-quad.is-here { box-shadow: inset 0 0 0 6px #ffc93c; }
+.pv-intro-badge { background: #fdfaf2; box-shadow: 0 0 0 8px #6b1f2e, 0 0 0 12px #ffc93c, 0 24px 46px -14px rgba(0, 0, 0, .7); }
+.pv-intro-num { border-radius: 12px; background: #1b6fb3; color: #fdfaf2; font-family: var(--signfont); font-weight: 400; box-shadow: inset 0 0 0 4px rgba(255, 255, 255, .6); }
+.pv-intro-badge .pv-intro-title { color: #6b1f2e; }
+.pv-cover-chip .pv-cover-num { border-radius: 10px; }
+.pv-cover-full .pv-cover-count { background: #ffc93c; color: #1d2033; border-radius: 10px; }
+/* immersive: the lead picture stands without its push pin; text on the door cards stays dark */
+[data-immersive] .pv-slide.is-imm > .pv-pic::before, [data-immersive] .pv-slide.is-imm > .pv-pics .pv-pic::before { display: none; }
+[data-immersive] .pv-room-opts b { color: var(--ink); text-shadow: none; }
+[data-immersive] .pv-room-opts span { color: var(--ink-2); text-shadow: none; }
+.pv-review-grid li, .pv-rmap li, .pv-cando-list > li { border-radius: 12px; }
+.pv-review-grid img, .pv-rmap img { border-radius: 6px; }
+.pv-rmap li { box-shadow: inset 0 6px 0 var(--tint), 0 0 0 2px var(--edge); }
+.pv-goal-list.is-done .pv-goal-check { border-radius: 6px; border-color: #d99a00; background: #ffc93c; }
+.pv-goal-list.is-done .pv-goal-check svg { stroke: #1d2033; }
+.pv-cando-list > li.is-ticked { background: #fff6da; }
+.pv-cando-done img { border: 10px solid #fff; box-shadow: 0 0 0 5px #6b1f2e; }
+.pv-cando-done .pv-big { color: #6b1f2e; }
 
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
