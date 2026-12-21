@@ -1,0 +1,132 @@
+/* Future Blueprints, Family and Friends 6 Unit 4: presentation mode on a class screen.
+   Layout comes from ../_kit/present-base.css; this file sets its variables, then dresses the slides as the review
+   page does: drafting paper with a fine grid, blueprint-blue bars, pictures in drawing frames with orange crop marks,
+   square technical keys, the sheet number in a title-block box in Chakra Petch. Signika carries the reading; Itim is
+   Libby's pencil notes. */
+:root {
+  --display: "Chakra Petch", system-ui, sans-serif;
+  --read: "Signika", system-ui, sans-serif;
+  --hand: "Itim", "Signika", cursive;
+
+  --bg: #eef4fa; --ink: #10233f; --ink-2: #44597a; --card: #fbfdff; --edge: #b8cde4;
+  --bar: #1c4f8f; --bar-ink: #ffffff;
+  --main: #ff7a45; --main-edge: #10233f; --main-ink: #10233f;
+  --good: #237a55; --good-edge: #164a33; --good-pale: #dcf1e6; --bad: #c23b2a;
+  --focus: #1787c4;
+  /* sentence colours: the same values as the page's --c-* (blueprint.css) */
+  --c-ask: #2456a6; --c-ask-ink: #ffffff;
+  --c-be: #2f8f68; --c-be-ink: #ffffff;
+  --c-who: #ffd44d; --c-who-ink: #10233f;
+  --c-key: #ff9a6b; --c-key-ink: #10233f;
+
+  --tint: #1c4f8f; --tint-mid: #bcd3ee; --tint-pale: #e6f0fa; --tint-edge: #143a6b; --tint-ink: #ffffff;
+}
+/* one drawing colour per sheet; --tint-ink is the text on --tint */
+[data-tint="blue"]   { --tint: #1c4f8f; --tint-mid: #bcd3ee; --tint-pale: #e6f0fa; --tint-edge: #143a6b; --tint-ink: #ffffff; }
+[data-tint="orange"] { --tint: #ff7a45; --tint-mid: #ffc9b2; --tint-pale: #fff0e9; --tint-edge: #c4501f; --tint-ink: #10233f; }
+[data-tint="cyan"]   { --tint: #1787c4; --tint-mid: #b6dcf1; --tint-pale: #e7f4fb; --tint-edge: #0f6493; --tint-ink: #ffffff; }
+[data-tint="yellow"] { --tint: #ffd44d; --tint-mid: #ffeaa6; --tint-pale: #fff8dc; --tint-edge: #b8901a; --tint-ink: #10233f; }
+[data-tint="green"]  { --tint: #2f8f68; --tint-mid: #bfe3d2; --tint-pale: #e7f5ee; --tint-edge: #1f654a; --tint-ink: #ffffff; }
+[data-tint="slate"]  { --tint: #4d6585; --tint-mid: #c9d4e2; --tint-pale: #eef2f7; --tint-edge: #33465f; --tint-ink: #ffffff; }
+[data-tint="coral"]  { --tint: #e8635a; --tint-mid: #f6c3bf; --tint-pale: #fdeceb; --tint-edge: #a8403a; --tint-ink: #ffffff; }
+[data-tint="teal"]   { --tint: #22a3a0; --tint-mid: #b7e3e2; --tint-pale: #e6f6f6; --tint-edge: #177472; --tint-ink: #10233f; }
+[data-tint="night"]  { --tint: #0f2c52; --tint-mid: #bcd3ee; --tint-pale: #e6f0fa; --tint-edge: #081a33; --tint-ink: #ffffff; }
+
+/* ---------- drafting paper ---------- */
+.pv-show { background-color: var(--bg);
+  background-image: linear-gradient(rgba(28, 79, 143, .07) 1px, transparent 1px), linear-gradient(90deg, rgba(28, 79, 143, .07) 1px, transparent 1px),
+    linear-gradient(rgba(28, 79, 143, .035) 1px, transparent 1px), linear-gradient(90deg, rgba(28, 79, 143, .035) 1px, transparent 1px);
+  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px; }
+.pv-top, .pv-foot { background: var(--bar); color: var(--bar-ink);
+  background-image: linear-gradient(rgba(255, 255, 255, .07) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .07) 1px, transparent 1px); background-size: 16px 16px; }
+.pv-where-chapter { font-family: var(--display); font-weight: 700; letter-spacing: .02em; }
+.pv-where-part { color: #cfe1f5; }
+.pv-tool { color: var(--ink); border-radius: 5px; }
+.pv-top .pv-tool { box-shadow: inset 0 0 0 2px #fff, inset 0 0 0 3px var(--edge), 0 3px 0 #081a33; }
+.pv-round { border-radius: 5px; }
+
+/* ---------- start screen ---------- */
+.pv-start { background: #0f2c52; }
+.pv-start-shade { background: linear-gradient(180deg, rgba(15, 44, 82, .1) 0%, rgba(15, 44, 82, .35) 40%, rgba(15, 44, 82, .93) 100%); }
+.pv-start-card { position: relative; background: var(--card); color: var(--ink); border: 2px solid var(--bar); border-radius: 2px; box-shadow: 8px 8px 0 rgba(15, 44, 82, .35); }
+.pv-start-card::before, .pv-start-card::after { content: ""; position: absolute; width: 22px; height: 22px; border-color: var(--main); border-style: solid; }
+.pv-start-card::before { left: 8px; top: 8px; border-width: 3px 0 0 3px; }
+.pv-start-card::after { right: 8px; bottom: 8px; border-width: 0 3px 3px 0; }
+.pv-start-card .pv-start-title { font-family: var(--display); font-weight: 700; line-height: .95; color: var(--bar); text-transform: uppercase; }
+.pv-start-card .pv-start-title span { display: block; margin-top: .5em; font: 600 .3em/1.2 var(--read); color: var(--ink-2); text-transform: none; }
+.pv-start-card .pv-start-vi { color: var(--ink-2); }
+.pv-start .pv-btn-main { background: var(--main); color: var(--main-ink); border: 3px solid var(--ink); border-radius: 5px; font-family: var(--display); font-weight: 700;
+  box-shadow: inset 0 0 0 3px #ffb38f, 0 5px 0 var(--ink); }
+.pv-start .pv-btn-main:active { transform: translateY(3px); box-shadow: inset 0 0 0 3px #ffb38f, 0 2px 0 var(--ink); }
+.pv-start .pv-btn-plain { border-radius: 5px; }
+.pv-back-link { border-radius: 5px; }
+.pv-mission { border-radius: 2px; border: 3px solid var(--tint); background: var(--card); }
+.pv-mission-pic { border-radius: 2px; }
+.pv-keys-box { border-radius: 4px; }
+
+/* ---------- pictures in drawing frames ---------- */
+.pv-pic.is-photo { position: relative; padding: clamp(8px, 1.2vmin, 14px); border: 2px solid var(--tint); border-radius: 2px; background: var(--card); box-shadow: clamp(5px, .8vmin, 10px) clamp(5px, .8vmin, 10px) 0 var(--tint-mid); }
+.pv-pic.is-photo::before, .pv-pic.is-photo::after { content: ""; position: absolute; z-index: 1; width: clamp(14px, 2vmin, 24px); height: clamp(14px, 2vmin, 24px); border-color: var(--main); border-style: solid; pointer-events: none; }
+.pv-pic.is-photo::before { left: -8px; top: -8px; border-width: 3px 0 0 3px; }
+.pv-pic.is-photo::after { right: -8px; bottom: -8px; border-width: 0 3px 3px 0; }
+.pv-pic.is-photo img { border-radius: 1px; }
+.pv-pic-small.is-photo { padding: clamp(5px, .7vmin, 9px); box-shadow: none; }
+.pv-pic-small.is-photo::before, .pv-pic-small.is-photo::after { display: none; }
+.pv-tile { border-radius: 2px; border: clamp(3px, .5vmin, 6px) solid var(--tint); background: var(--card); }
+.pv-tile img { border-radius: 1px; }
+.pv-tile-name { font-family: var(--display); font-weight: 700; border-radius: 2px; }
+.pv-thumbs img, .pv-thumbs .pv-pic { border-radius: 2px; }
+
+/* ---------- words and text ---------- */
+.pv-big { font-family: var(--display); font-weight: 700; letter-spacing: -.005em; }
+.pv-kicker { border-radius: 2px; font-family: var(--display); font-weight: 600; letter-spacing: .03em; }
+.pv-example { border-radius: 2px; border: 3px dashed var(--tint-edge); background: var(--tint-pale); }
+.pv-chip { border-radius: 3px; }
+.pv-bubble { border-radius: 18px 18px 18px 4px; border: 3px solid var(--ink); }
+.pv-act-vi, .pv-vi-big { font-family: var(--hand); font-weight: 400; }
+
+/* ---------- covers: the sheet number in a title-block box ---------- */
+.pv-cover-num { font-family: var(--display); font-weight: 700; border-radius: 3px; box-shadow: inset 0 0 0 clamp(4px, .7vmin, 8px) var(--tint), inset 0 0 0 clamp(6px, 1vmin, 11px) rgba(255, 255, 255, .7), 0 clamp(5px, .8vmin, 9px) 0 var(--ink); }
+.pv-cover-title { font-family: var(--display); font-weight: 700; }
+
+/* ---------- games on the drawing board ---------- */
+.pv-box-lid { border-radius: 3px; background: var(--tint-pale); color: var(--ink); border: 3px solid var(--ink); box-shadow: inset 0 clamp(10px, 1.8vmin, 20px) 0 var(--tint), 0 4px 0 var(--ink); }
+.pv-box-lid b { font-family: var(--display); font-weight: 700; }
+.pv-wheel { box-shadow: 0 0 0 clamp(6px, 1vmin, 12px) var(--tint), 0 0 0 clamp(9px, 1.4vmin, 16px) var(--bar); }
+.pv-team { border-radius: 3px; }
+.pv-score { font-family: var(--display); font-weight: 700; }
+.pv-letter { border-radius: 3px; }
+.pv-letterbox { border-radius: 3px; }
+.pv-end .pv-big { font-family: var(--display); }
+.pv-scrub-tip { border-radius: 3px; }
+.pv-bar-show { border-radius: 5px; }
+.pv-mini span { background: #ff7a45; }
+
+/* ---------- the unit's own slide: land, water or air? ---------- */
+.pv-way { grid-template-columns: auto minmax(0, 1fr); }
+.pv-way-tile { --wc: #fbfdff; display: grid; gap: clamp(6px, 1vmin, 12px); padding: clamp(8px, 1.2vmin, 16px); border: 3px solid var(--ink); border-radius: 2px; background: var(--wc);
+  box-shadow: clamp(5px, .8vmin, 10px) clamp(5px, .8vmin, 10px) 0 var(--tint-mid); justify-self: end; transition: background-color .4s ease; }
+.pv-way-tile .pv-pic { justify-self: stretch; padding: 0; background: none; box-shadow: none; border: 0; }
+.pv-way-tile .pv-pic::before, .pv-way-tile .pv-pic::after { display: none; }
+.pv-way-tile .pv-pic img { height: min(46vh, 520px); max-width: min(40vw, 700px); border-radius: 1px; }
+.pv-way-word { font: 700 clamp(26px, 4.6vmin, 60px)/1.05 var(--display); padding: 0 .1em; }
+.pv-way-tile.is-open[data-way="land"] { --wc: #f3dfc5; }
+.pv-way-tile.is-open[data-way="water"] { --wc: #c6e4f5; }
+.pv-way-tile.is-open[data-way="air"] { --wc: #fff1b8; }
+.pv-way-opts { justify-self: stretch; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1.4vmin, 18px); margin: 0; padding: 0; list-style: none; }
+.pv-way-opts li { display: grid; justify-items: center; gap: 4px; padding: clamp(10px, 1.6vmin, 18px); border: 3px solid var(--ink); border-radius: 5px; background: var(--card);
+  box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 4px var(--edge), 0 4px 0 var(--ink); text-align: center; transition: opacity .3s ease, background-color .3s ease; }
+.pv-way-opts svg { width: clamp(44px, 7vmin, 88px); height: clamp(44px, 7vmin, 88px); fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.pv-way-opts .w-land svg { stroke: #8a5216; } .pv-way-opts .w-water svg { stroke: #1787c4; } .pv-way-opts .w-air svg { stroke: #c4501f; }
+.pv-way-opts b { font: 700 var(--t-body, 22px)/1.15 var(--display); }
+.pv-way-opts span { font-size: var(--t-small); color: var(--ink-2); }
+.pv-way-opts li.is-right { border-color: var(--good); background: var(--good-pale); box-shadow: inset 0 0 0 3px #fff, 0 4px 0 var(--good-edge); }
+.pv-way-opts li.is-right b::before { content: "✓ "; color: var(--good); }
+.pv-way-opts li.is-out { opacity: .35; }
+.pv-way .pv-verdict { font-size: var(--t-head); }
+@media (max-width: 760px) { .pv-way { grid-template-columns: 1fr; } .pv-way-tile { justify-self: center; } .pv-way-tile .pv-pic img { height: 30vh; max-width: 80vw; } }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  .pv-start .pv-btn-main:active { transform: none; }
+}

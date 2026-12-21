@@ -1,0 +1,67 @@
+/* Star Forecast, Family and Friends 4 Unit 7 presentation mode: the observatory on a class screen.
+   Layout comes from ../_kit/present-base.css; this file sets its variables, then dresses the slides like the review page:
+   a pale star-chart paper with faint stars, an indigo night bar, round telescope lenses and gold star buttons. */
+:root {
+  --display: "Exo 2", system-ui, sans-serif;
+  --read: "Asap", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --hand: "Kodchasan", "Asap", cursive;
+
+  --bg: #f3f1fb; --ink: #151a33; --ink-2: #4c4f6e; --card: #ffffff; --edge: #dcd9ee;
+  --bar: #151239; --bar-ink: #fff;
+  --main: #ffd166; --main-edge: #d9a632; --main-ink: var(--ink);
+  --good: #1d7a6e; --good-edge: #135a51; --good-pale: #d6f3ef; --bad: #c9446a;
+  --focus: #7b6cf6;
+  --c-ask: #cbd7ff; --c-be: #ffe3a1; --c-who: #c3eee9; --c-key: #ffcbd9;
+
+  --tint: #302a7a; --tint-mid: #dcd9f5; --tint-pale: #f1effc; --tint-edge: #151239; --tint-ink: #fff;
+}
+[data-tint="gold"]  { --tint: #f2c45a; --tint-mid: #fcecc2; --tint-pale: #fff8e6; --tint-edge: #b5861c; --tint-ink: #151a33; }
+[data-tint="rose"]  { --tint: #c9446a; --tint-mid: #f9d5df; --tint-pale: #fdf0f4; --tint-edge: #932a4b; --tint-ink: #fff; }
+[data-tint="aqua"]  { --tint: #1d7a6e; --tint-mid: #c3eee9; --tint-pale: #edfaf8; --tint-edge: #135a51; --tint-ink: #fff; }
+[data-tint="lilac"] { --tint: #6a5be6; --tint-mid: #ddd8fd; --tint-pale: #f3f1ff; --tint-edge: #4a3cc0; --tint-ink: #fff; }
+[data-tint="sun"]   { --tint: #e07a3a; --tint-mid: #f9d9c3; --tint-pale: #fdf2ea; --tint-edge: #a8531f; --tint-ink: #fff; }
+[data-tint="ice"]   { --tint: #3a7fc2; --tint-mid: #d1e3f6; --tint-pale: #eef5fc; --tint-edge: #275d93; --tint-ink: #fff; }
+[data-tint="deep"]  { --tint: #302a7a; --tint-mid: #dcd9f5; --tint-pale: #f1effc; --tint-edge: #151239; --tint-ink: #fff; }
+
+/* ---------- the observatory's own surfaces ---------- */
+.pv-body { font-family: var(--read); background-color: var(--bg);
+  background-image: radial-gradient(1.6px 1.6px at 30px 40px, rgba(48, 42, 122, .28) 50%, transparent 51%), radial-gradient(1.2px 1.2px at 120px 90px, rgba(48, 42, 122, .2) 50%, transparent 51%),
+    radial-gradient(2px 2px at 170px 30px, rgba(217, 166, 50, .45) 50%, transparent 51%);
+  background-size: 210px 150px; }
+.pv-start-shade { background: radial-gradient(circle at 20% 50%, rgba(21, 18, 57, .9) 0%, rgba(21, 18, 57, .6) 40%, rgba(21, 18, 57, .08) 75%); }
+.pv-start-card { border-radius: 22px; background: rgba(21, 18, 57, .86); color: #fff; border: 1px solid rgba(255, 209, 102, .5); box-shadow: 0 20px 40px -18px rgba(0, 0, 0, .7); }
+.pv-start-card [lang="vi"] { color: #e1dcff; }
+.pv-start-title { font-family: var(--display); font-weight: 800; color: #fff; text-transform: uppercase; }
+.pv-start-title span { font-family: var(--read); font-weight: 700; color: #ffd166; text-transform: none; }
+.pv-top { background: #151239; border-bottom: 2px solid #ffd166; }
+.pv-mission { border-radius: 20px; background: var(--card); box-shadow: inset 0 0 0 3px var(--tint-mid), 0 14px 24px -18px rgba(0, 0, 0, .5); }
+.pv-mission-pic { border-radius: 50%; }
+.pv-pic.is-photo { padding: 10px; border-radius: 26px; background: #151239; box-shadow: 0 0 0 3px var(--tint), 0 16px 28px -18px rgba(0, 0, 0, .55); }
+.pv-example { border-radius: 16px; background: var(--tint-pale); box-shadow: 0 0 0 2px var(--tint-mid); }
+.pv-slide h2, .pv-word, .pv-cover-title { font-family: var(--display); font-weight: 800; }
+[lang="vi"] { font-family: var(--hand); }
+/* no eyebrow labels above titles (the teacher asked): the slide says what it is by itself */
+.pv-kicker, .pv-cover-kicker { display: none; }
+
+/* the forecast telescope: a round lens, then a tick or a cross */
+.pv-forecast { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(16px, 3vw, 44px); align-items: center; }
+.pv-lens { position: relative; justify-self: center; width: min(46vh, 100%); aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 14px solid #302a7a; box-shadow: 0 0 0 4px #ffd166, 0 18px 30px -16px rgba(0, 0, 0, .6); }
+.pv-lens .pv-pic { width: 100%; height: 100%; max-height: none; padding: 0; border-radius: 0; box-shadow: none; background: none; }
+.pv-lens .pv-pic img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+.pv-lens-mark { position: absolute; right: 9%; bottom: 9%; display: grid; place-items: center; width: clamp(70px, 10vw, 120px); height: clamp(70px, 10vw, 120px); border-radius: 50%;
+  font: 800 clamp(40px, 6vw, 72px)/1 var(--display); border: 5px solid #fff; box-shadow: 0 10px 20px -10px rgba(0, 0, 0, .6); }
+.pv-lens-mark.is-yes { background: #5ec8c0; color: #151a33; }
+.pv-lens-mark.is-no { background: #c9446a; color: #fff; }
+.pv-lens-mark.is-new { animation: pv-mark-in .4s ease both; }
+.pv-forecast-line { margin: .3em 0 0; font: 800 clamp(28px, 4vw, 50px)/1.15 var(--display); color: #302a7a; }
+.pv-forecast-hint { margin: .3em 0 0; font-weight: 700; font-size: clamp(20px, 2.4vw, 30px); color: var(--ink-2); }
+@keyframes pv-mark-in { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 760px) { .pv-forecast { grid-template-columns: 1fr; } .pv-lens { width: min(36vh, 80vw); } }
+
+/* games in the observatory's look */
+.pv-wheel, .pv-box, .pv-letter { font-family: var(--display); font-weight: 800; }
+.pv-box { border-radius: 50%; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
