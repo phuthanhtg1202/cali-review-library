@@ -1062,7 +1062,7 @@
       $("pvPrev").disabled = pos.i === 0 && pos.f === 0;
       $("pvNext").disabled = pos.i === SLIDES.length - 1 && pos.f === sl.steps - 1;
       prefs.at = pos.i; save();
-      if (history.replaceState) history.replaceState(null, "", `#${pos.i + 1}`);
+      try { if (history.replaceState) history.replaceState(null, "", `#${pos.i + 1}`); } catch { /* a sandboxed frame may refuse it */ }
       const mini = $("pvMini");
       if (mini) mini.style.width = `${((pos.i + 1) / SLIDES.length) * 100}%`;
       if (prefs.auto && dir >= 0 && !scrub.on) sayNow(); else K.quiet();
@@ -1088,7 +1088,7 @@
       K.quiet();
       if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
       show.hidden = true; startEl.hidden = false;
-      if (history.replaceState) history.replaceState(null, "", location.pathname + location.search);
+      try { if (history.replaceState) history.replaceState(null, "", location.pathname + location.search); } catch { /* a sandboxed frame may refuse it */ }
       drawStart();
     }
 
@@ -1174,14 +1174,22 @@
       if (Math.abs(dx) > 60) { e.preventDefault(); if (dx < 0) next(); else back(); }
     });
     document.addEventListener("keydown", (e) => {
-      if (show.hidden || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
       const k = e.key;
+      const typing = !!(e.target.closest && e.target.closest("input, textarea, select, [contenteditable]"));
+      const onButton = !!(e.target.closest && e.target.closest("button, a"));
+      /* on the start screen, Space, Enter or the right arrow starts the show (a focused button keeps its own press) */
+      if (show.hidden) {
+        if (!typing && !onButton && [" ", "Enter", "ArrowRight", "PageDown"].includes(k)) { e.preventDefault(); go(0); }
+        return;
+      }
       if (!map.hidden) { if (k === "Escape" || k === "m" || k === "M") { e.preventDefault(); setMap(false); } return; }
       if (!passView.hidden) { if (k === "Escape" || k === "p" || k === "P") { e.preventDefault(); setPassage(false); } return; }
       if ((k === "p" || k === "P") && !passBtn.hidden) { e.preventDefault(); setPassage(true); return; }
-      /* Space and Enter on a focused button press that button, as usual */
-      const onButton = !!(e.target.closest && e.target.closest("button, a"));
-      if ((k === " " || k === "Enter") && onButton) return;
+      /* Space always moves on, even when a tool button kept the focus after a click (it used to press that button
+         again, so nothing seemed to happen); Enter on a focused button presses that button, as usual */
+      if (typing) return;
+      if (k === "Enter" && onButton) return;
       if (["ArrowRight", "PageDown", " ", "Enter"].includes(k)) { e.preventDefault(); next(); }
       else if (["ArrowLeft", "PageUp", "Backspace"].includes(k)) { e.preventDefault(); back(); }
       else if (k === "Home") { e.preventDefault(); go(0); }
