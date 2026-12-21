@@ -26,7 +26,8 @@
                 { default: [...], big: [...], "1": [...] } or (lesson, chapter) => [...]
                 pieces: cover, words, words-a, words-b (first or second half), board (all words on one slide),
                 find, find-a, missing, recall, recall-a, peek (guess from a small spotlight), scene (point and ask
-                in the lesson's builder.scene), story, story-a (first panel only), story-b (the rest), grammar
+                in the lesson's builder.scene), story, story-a (first panel only), story-b (the rest), story-all (the
+                whole story on one slide, every panel with its lines, for after the parts), grammar
                 (intro, steps with their checks, the mistake), grammar-intro, grammar-steps (steps and the mistake,
                 no checks), checks (the lesson's checks together), and for the big review: cover, recap, checks, end.
                 Ways to show words (words, words-a, words-b take any): words:reveal (picture starts blurred),
@@ -47,6 +48,7 @@
                 flip (picture on the right) and stack (picture above the words); a unit's CSS can add its own.
      kinds      { name: (P, chapter, variant) => { P.add(...) } } the unit's own slides; P holds the kit's helpers.
      scene      [en, vi] the label on scene slides                                     (default Look and ask)
+     immersive  true: word and story pictures fill the screen and the words sit on them (data-immersive on <html>)
      goals      { lessonId: [[en, vi], …] } the can-do lines for goals, review and cando (made from the lesson without it)
      intro      { title: [en, vi], names: { kindName: [en, vi] } } the plan's heading and the names of the unit's own slides
      review     { title, prompt, cando, done: [en, vi], doneImage } the end-of-unit review's headings and its badge picture
@@ -64,7 +66,8 @@
       tints: ["t1", "t2", "t3", "t4", "t5", "t6"], bigTint: "big", asks: {}, eyebrows: false,
       end: "Great work, everyone!", endVi: "Các em làm tốt lắm!", home: META.title || "the review", rate: 0.78,
     }, opts);
-    if (o.calm) document.documentElement.setAttribute("data-calm", ""); /* calm motion: fades only, nothing springs, pulses or flashes */
+    if (o.calm) document.documentElement.setAttribute("data-calm", "");
+    if (o.immersive) document.documentElement.setAttribute("data-immersive", ""); /* word and story pictures fill the screen, the words sit on them */ /* calm motion: fades only, nothing springs, pulses or flashes */
     const STORE = `pea-present:${META.id || location.pathname}`;
     const prefs = Object.assign({ vi: true, auto: false, bar: true, at: 0 }, readStore()); /* read aloud starts off: the teacher turns it on (A) */
     function readStore() { try { return JSON.parse(localStorage.getItem(STORE) || "{}") || {}; } catch { return {}; } }
@@ -274,6 +277,19 @@
                 <span class="pv-who">${esc(who)}</span><span class="pv-bubble">${esc(nice(en))}</span>${vi(viText)}</li>`)).join("")}</ol></div>
           </article>`, (f) => (lines[f] ? lines[f][1] : ""));
       });
+    }
+
+    /* the whole story on one slide, once its parts are done: every panel with its lines on the picture.
+       Step 0 shows it all; each next step lights one panel and reads it. */
+    function storyAllSlide(ch) {
+      const S = ch.L && ch.L.story, panels = (S && S.panels) || [];
+      if (panels.length < 2) return;
+      const right = new Set(S.right || []);
+      add(ch, "story", "The whole story", panels.length + 1, (ctx) => `<article class="pv-slide pv-storyall" data-n="${panels.length}">
+          <ol class="pv-storyall-grid">${panels.map((p, k) => `<li class="${ctx.f === k + 1 ? "is-here" : ctx.f > 0 ? "is-dim" : ""}${ctx.f === k + 1 && ctx.fresh ? " is-new" : ""}">
+            ${p.image ? `<img src="${esc(p.image)}" alt="">` : ""}<span class="pv-storyall-num">${k + 1}</span>
+            <ol class="pv-storyall-lines">${(p.lines || []).map(([who, en]) => `<li class="${right.has(who) ? "is-right" : ""}"><b>${esc(who)}</b> ${esc(nice(en))}</li>`).join("")}</ol></li>`).join("")}</ol>
+        </article>`, (f) => (f === 0 ? S.title || "" : ((panels[f - 1] && panels[f - 1].lines) || []).map((l) => l[1]).join(" ")));
     }
 
     function grammarIntro(ch) {
@@ -798,10 +814,9 @@
       const uniq = []; games.forEach((g) => { if (!uniq.some((u) => u[0] === g[0])) uniq.push(g); });
       if (uniq.length) items.push({ kind: "play", label: PLAN_LABEL.play, games: uniq.slice(0, 3), icon: "play" });
       /* five parts at most: the words, story, grammar and games stay; the book's extras give way */
-      /* four parts, one per quarter of the screen: the book's extras give way first; with three, the fourth is Today I can */
+      /* four parts at most, one per quarter of the screen: the book's extras give way first; with three, the last runs the full width */
       while (items.length > 4) { const k = items.findIndex((it) => ["writing", "listen", "reading", "chant", "song"].includes(it.kind)); if (k < 0) break; items.splice(k, 1); }
       while (items.length > 4) items.splice(items.length - 2, 1);
-      if (items.length < 4) { const gl = goalsOf(ch); if (gl.length) items.push({ kind: "goals", label: PLAN_LABEL.goals, goals: gl, icon: "goals" }); }
       /* one big picture for each quarter, none used twice */
       const used = new Set(), words = W.map((w) => w.image).filter(Boolean);
       const steps = (L.grammar && L.grammar.steps) || [], gslides = (L.grammar && L.grammar.slides) || [];
@@ -952,7 +967,7 @@
     }
 
     const P = { add, pic, pics, vi, kicker, chips, at, sizeOf, gridOpen, tileCls, shuffle, rand, cap, ICON, esc, nice, K, o, CHAPTERS, SUMMARY, GUIDE,
-      wordSlide, boardSlide, peekSlide, sceneSlide, findSlide, missingSlide, recallSlide, storySlides, grammarIntro, grammarSlide, oopsSlide, quizSlide, lessonChecks,
+      wordSlide, boardSlide, peekSlide, sceneSlide, findSlide, missingSlide, recallSlide, storySlides, storyAllSlide, grammarIntro, grammarSlide, oopsSlide, quizSlide, lessonChecks,
       wordsOf, structureSlides, yesnoSlide, oddSlide, matchSlide, orderSlide, chatSlide, flashSlide, mysterySlide, guessSlide, spinSlide, teamsSlide, patternSlide,
       introSlide, goalsSlide, goalsOf, reviewMapSlide, reviewSlides, candoSlide };
     function piece(ch, item) {
@@ -976,6 +991,7 @@
         case "story": storySlides(ch); break;
         case "story-a": storySlides(ch, 0, 1); break;
         case "story-b": storySlides(ch, 1, panels.length); break;
+        case "story-all": storyAllSlide(ch); break;
         case "grammar": grammarIntro(ch); grammarSteps(ch, true, variant); break;
         case "grammar-intro": grammarIntro(ch); break;
         case "grammar-steps": grammarSteps(ch, false, variant); break;

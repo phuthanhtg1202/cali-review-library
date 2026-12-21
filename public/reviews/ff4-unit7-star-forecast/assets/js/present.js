@@ -6,7 +6,8 @@
    4 au, aw, or          spell the words with gaps, the structure, the rule, the blending steps, odd one out, guess the word
    5 The Future forum    a spotlight peek, the words out of the blur, the structure, the grammar, yes or no, what’s missing
    6 My future           half the words out of the blur, match, the other half in close-up, the structure, quick lines, the bank questions, two teams
-   Every planet opens with tonight's star chart (what the lesson covers, one part at a time) and Today I can ….
+   Every planet opens with tonight's star chart: the screen in four picture quarters, one per part of the lesson.
+   Word and story slides are full-screen pictures with the words on them; the story ends with the whole story on one slide.
    Launch pad            the mission log (every planet on one slide), one review slide per planet (name the pictures,
                          the key lines, the can-do ticks), the forecast telescope, spin, two teams, mixed questions,
                          then the launch checklist ticks every planet and the rocket is ready for lift-off */
@@ -31,6 +32,7 @@
     tints: ["gold", "rose", "aqua", "lilac", "sun", "ice"],
     bigTint: "deep",
     calm: true,
+    immersive: true,   /* word and story pictures fill the screen, the words on them */
     rate: 0.8,
     asks: {
       1: ["What’s this?", "Đây là gì?"],
@@ -42,12 +44,12 @@
     },
     teams: [["Rockets", "Đội Tên lửa"], ["Comets", "Đội Sao chổi"]],
     flow: {
-      1: ["cover", "intro", "goals", "story-a", "words:zoom", "story-b", "board", "structure", "grammar:quick", "flash"],
-      2: ["cover", "intro", "goals", "forecast", "words:act", "structure", "grammar", "chat", "mystery"],
-      3: ["cover", "intro", "goals", "words:listen", "structure", "grammar:table", "order", "spin"],
-      4: ["cover", "intro", "goals", "words:spell", "structure", "grammar-intro", "grammar-steps", "odd", "guess"],
-      5: ["cover", "intro", "goals", "peek", "words:reveal", "structure", "grammar", "yesno", "missing"],
-      6: ["cover", "intro", "goals", "words-a:reveal", "match", "words-b:zoom", "structure", "grammar:quick", "checks", "teams"],
+      1: ["cover", "intro", "story-a", "words:zoom", "story-b", "story-all", "board", "structure", "grammar:quick", "flash"],
+      2: ["cover", "intro", "forecast", "words:act", "structure", "grammar", "chat", "mystery"],
+      3: ["cover", "intro", "words:listen", "structure", "grammar:table", "order", "spin"],
+      4: ["cover", "intro", "words:spell", "structure", "grammar-intro", "grammar-steps", "odd", "guess"],
+      5: ["cover", "intro", "peek", "words:reveal", "structure", "grammar", "yesno", "missing"],
+      6: ["cover", "intro", "words-a:reveal", "match", "words-b:zoom", "structure", "grammar:quick", "checks", "teams"],
       big: ["cover", "review-map", "review", "forecast", "spin", "teams", "checks", "cando", "end"],
     },
     layouts: {
@@ -58,7 +60,7 @@
       5: { word: "stack", gram: "flip" },
       6: { word: "flip", quiz: "flip" },
     },
-    /* the lesson's opening (intro: tonight's star chart; goals: Today I can …) and the end-of-unit review */
+    /* the lesson's opening (intro: tonight's star chart) and the end-of-unit review (its can-do lines come from goals) */
     intro: { title: ["Tonight’s star chart", "Hôm nay mình học gì"], names: { forecast: ["Forecast telescope", "Kính dự báo"] } },
     goals: {
       1: [["I can name ten space words.", "Em gọi tên được mười từ về vũ trụ."],

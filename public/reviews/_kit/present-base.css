@@ -622,3 +622,44 @@ button.pv-letterbox:not(.is-shown):hover{background:var(--tint-pale)}
 .pv-quad-chips.is-long{display:grid;gap:.3em;max-width:24em}
 .pv-quad-chips.is-long li{border-radius:12px;font-size:calc(var(--t-small) * .88)}
 @media (max-width:760px){.pv-quad-text{max-width:92%}}
+
+/* ---------- immersive (start({ immersive: true })): word and story pictures fill the screen, the words sit on them ---------- */
+[data-immersive] .pv-stage:has(.pv-word,.pv-story,.pv-storyall){padding:0}
+[data-immersive] .pv-slide.pv-word,[data-immersive] .pv-slide.pv-story{position:absolute;inset:0;width:auto;height:auto;max-width:none;max-height:none;display:block;overflow:hidden;background:var(--bar)}
+[data-immersive] .pv-word>.pv-pic:not(.pv-listen):not(.pv-act),[data-immersive] .pv-story>.pv-pic{position:absolute;inset:0;width:auto;height:auto;max-width:none;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:var(--bar);overflow:hidden}
+[data-immersive] .pv-word>.pv-pic:not(.pv-listen):not(.pv-act) img,[data-immersive] .pv-story>.pv-pic img{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;border-radius:0}
+[data-immersive] .pv-word>.pv-pic.is-fit img{object-fit:contain;padding:4vmin 4vmin 30vh}
+/* listen and act start with a big round sign in place of the picture */
+[data-immersive] .pv-word>.pv-listen,[data-immersive] .pv-word>.pv-act{position:absolute;inset:0 0 22vh;margin:auto;width:min(40vh,34vw);height:min(40vh,34vw)}
+/* a shade from the bottom-left corner, under the words */
+[data-immersive] .pv-slide.pv-word::after,[data-immersive] .pv-slide.pv-story::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(to top,rgba(8,10,30,.9) 0%,rgba(8,10,30,.6) 30%,rgba(8,10,30,0) 62%),linear-gradient(to right,rgba(8,10,30,.55) 0%,rgba(8,10,30,0) 55%)}
+[data-immersive] .pv-word>.pv-text,[data-immersive] .pv-story>.pv-text{position:absolute;z-index:2;left:0;bottom:0;max-width:min(64%,1100px);padding:clamp(18px,4vmin,56px);
+  justify-items:start;text-align:left;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+[data-immersive] .pv-word .pv-vi,[data-immersive] .pv-story .pv-vi,[data-immersive] .pv-word .pv-counter span{color:rgba(255,255,255,.9)}
+[data-immersive] .pv-word .pv-vi-big{color:#fff}
+[data-immersive] .pv-word .pv-example{background:rgba(255,255,255,.94);color:var(--ink);text-shadow:none;border-radius:14px}
+[data-immersive] .pv-word .pv-example+.pv-vi{font-size:var(--t-read)}
+[data-immersive] .pv-story>.pv-text{max-width:min(76%,1300px)}
+[data-immersive] .pv-story .pv-said{gap:clamp(8px,1.4vh,16px)}
+[data-immersive] .pv-story .pv-said .pv-bubble{font-size:var(--t-head);background:rgba(255,255,255,.95);color:var(--ink);text-shadow:none;border-radius:20px}
+[data-immersive] .pv-story .pv-said li.is-right .pv-bubble{background:var(--tint-mid)}
+[data-immersive] .pv-story .pv-said .pv-vi{color:rgba(255,255,255,.92)}
+
+/* ---------- the whole story on one slide: every panel, its lines on the picture ---------- */
+.pv-storyall{position:absolute;inset:0;width:auto;height:auto;max-width:none;max-height:none;display:block;overflow:hidden;background:var(--bar)}
+.pv-stage:has(.pv-storyall){padding:0}
+.pv-storyall-grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:4px;margin:0;padding:0}
+.pv-storyall-grid>li{position:relative;grid-column:span 2;overflow:hidden;min-height:0;background:var(--bar);color:#fff;transition:opacity .4s ease,filter .4s ease}
+.pv-storyall[data-n="2"] .pv-storyall-grid>li,.pv-storyall[data-n="4"] .pv-storyall-grid>li{grid-column:span 3}
+.pv-storyall[data-n="5"] .pv-storyall-grid>li:nth-child(4){grid-column:2/span 2}
+.pv-storyall[data-n="7"] .pv-storyall-grid>li:nth-child(7){grid-column:3/span 2}
+.pv-storyall-grid>li>img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+.pv-storyall-grid>li::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(8,10,30,.9) 0%,rgba(8,10,30,.5) 40%,rgba(8,10,30,0) 70%)}
+.pv-storyall-grid>li.is-dim{filter:brightness(.5) saturate(.6)}
+.pv-storyall-grid>li.is-here{box-shadow:inset 0 0 0 6px var(--main);z-index:1}
+.pv-storyall-num{position:absolute;z-index:2;left:clamp(8px,1.2vmin,16px);top:clamp(8px,1.2vmin,16px);display:grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:var(--main);color:var(--main-ink);font:800 var(--t-read)/1 var(--display)}
+.pv-storyall-lines{position:absolute;z-index:2;left:0;right:0;bottom:0;display:grid;gap:.35em;padding:clamp(8px,1.4vmin,18px);font:700 var(--t-small)/1.25 var(--read)}
+.pv-storyall-lines li{justify-self:start;max-width:92%;padding:.25em .6em;border-radius:12px;background:rgba(255,255,255,.94);color:var(--ink)}
+.pv-storyall-lines li.is-right{justify-self:end;background:var(--tint-mid)}
+.pv-storyall-lines b{color:var(--tint-edge,var(--ink))}
