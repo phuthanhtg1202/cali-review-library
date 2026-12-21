@@ -1,6 +1,6 @@
 /* Record Quiz Show, Family and Friends 3 Unit 9 “The fastest animal in the world” (Student Book pages 72–77).
    The unit's content (window.PEA_UNIT), read by ../_kit/review-kit.js and drawn by assets/js/quizshow.js.
-   Every picture under assets/img/ is a blank placeholder for now: ART-PROMPTS.md has the prompt for each one. */
+   The pictures under assets/img/ are the finished artwork: ART-PROMPTS.md has the prompt behind each one. */
 (() => {
   const img = (name) => `assets/img/${name}.webp`;
   /* one word card: word, Vietnamese, picture, model sentence, its Vietnamese, then extras */
