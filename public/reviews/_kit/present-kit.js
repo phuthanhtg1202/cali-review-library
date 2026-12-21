@@ -50,7 +50,7 @@
      kinds      { name: (P, chapter, variant) => { P.add(...) } } the unit's own slides; P holds the kit's helpers.
      scene      [en, vi] the label on scene slides                                     (default Look and ask)
      covers     { lessonId | "big": { image, title, titleVi, at } } a full-screen picture cover with an exciting title
-     immersive  true: word and story pictures fill the screen and the words sit on them (data-immersive on <html>)
+     immersive  true: every slide led by a picture shows it full height beside its words, over the same picture blurred
      goals      { lessonId: [[en, vi], …] } the can-do lines for goals, review and cando (made from the lesson without it)
      intro      { title: [en, vi], names: { kindName: [en, vi] } } the plan's heading and the names of the unit's own slides
      review     { title, prompt, cando, done: [en, vi], doneImage } the end-of-unit review's headings and its badge picture
@@ -1092,9 +1092,16 @@
       const fresh = dir > 0 && pos.f > 0;
       KICK = null;
       stage.innerHTML = sl.render({ f: pos.f, fresh });
-      if (o.immersive) { /* behind a word or story picture: the same picture, blurred and dark, so no part of the screen is empty */
-        const art = stage.querySelector(".pv-slide.pv-word, .pv-slide.pv-story"), im = art && art.querySelector(":scope > .pv-pic img");
-        if (im) { const b = document.createElement("img"); b.className = "pv-backdrop"; b.alt = ""; b.setAttribute("aria-hidden", "true"); b.src = im.getAttribute("src"); art.prepend(b); }
+      if (o.immersive) { /* a slide led by one picture (or a pair) puts it full height beside its words, with the same picture,
+                             blurred and dark, behind both, so no part of the screen is empty */
+        const art = stage.querySelector(".pv-slide");
+        const lead = art && !art.matches(".pv-teams, .pv-cover-full, .pv-intro, .pv-storyall")
+          && art.querySelector(":scope > .pv-pic:not(.pv-listen):not(.pv-act), :scope > .pv-pics, :scope > .pv-peek-pic, :scope > .pv-lens");
+        if (art && (lead || art.matches(".pv-word, .pv-story"))) {
+          art.classList.add("is-imm");
+          const im = lead && lead.querySelector("img");
+          if (im) { const bg = document.createElement("img"); bg.className = "pv-backdrop"; bg.alt = ""; bg.setAttribute("aria-hidden", "true"); bg.src = im.getAttribute("src"); art.prepend(bg); }
+        }
       }
       if (dir !== 0 && pos.f === 0 && !scrub.on) { const a = stage.querySelector(".pv-slide"); if (a) a.classList.add(dir > 0 ? "enter-fwd" : "enter-back"); }
       fitSoon();
