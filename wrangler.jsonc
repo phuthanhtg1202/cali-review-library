@@ -1,8 +1,10 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   // Must match the name of the Worker/project in the Cloudflare dashboard.
+  // Dashboard → Settings → Build: deploy command `npx wrangler deploy` (not `wrangler preview`,
+  // which only makes a preview), build command empty, root directory `/`, production branch `main`.
   "name": "cali-review-library",
-  "compatibility_date": "2026-12-18",
+  "compatibility_date": "2026-12-01",
   // Static site only: everything in ./public is published at the site root.
   "assets": {
     "directory": "./public"

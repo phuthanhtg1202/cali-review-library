@@ -18,7 +18,7 @@
   const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const nice = (s) => String(s ?? "").replace(/'/g, "’");               // typographic apostrophe for display
   const plain = (s) => String(s ?? "").replace(/[’‘]/g, "'");           // straight apostrophe for speech and judging
-  const norm = (s) => plain(s).toLowerCase().replace(/[.,!?“”"]/g, " ").replace(/\s+/g, " ").trim();
+  const norm = (s) => plain(s).toLowerCase().replace(/[.,!?“”"]/g, " ").replace(/\s+/g, " ").trim() || plain(s).trim();   /* an answer that is only "." or "?" is compared as it is */
   const fill = (tpl, vars = {}) => String(tpl ?? "").replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
 
   /* ---------- content ---------- */
@@ -140,7 +140,7 @@
 
   /* ---------- grammar slides: logic only, each unit draws them its own way ----------
      Content: lesson.grammar.slides, a list of slides. Each slide has step (the grammar step it belongs to, from 1)
-     and a few of: image or images, top, line, line2, pair, bad, ask {q, a}, vi, aVi, say, and build.
+     and a few of: image or images, top, line, line2, pair (mark: what stands between the two, "=" if not given), bad, ask {q, a}, vi, aVi, say, and build.
      build: [[markup, what the piece means], ...] becomes one slide per piece (the new piece lit) and then the
      whole sentence. See the skill's references/content.md for the full format. */
   const slides = (() => {
@@ -267,6 +267,67 @@
     },
   };
 
+  /* Show passage: every question of a reading lesson can bring the whole reading text back on screen.
+     passage(lessonId) gives the button and the hidden text (empty for lessons without a reading); one click
+     handler below opens and closes it. Works with any lesson.reading shape: a list of [en, vi] pairs,
+     or { intro: [en, vi], parts | festivals | paras: [{ name, en, vi }] }; an online forum (lesson.forum.posts) counts too. */
+  function passageRows(lessonId) {
+    const L = lesson(lessonId), F = L && L.forum;
+    const R = L && (L.reading || (F && { title: F.title, titleVi: F.titleVi, parts: (F.posts || []).map((p) => ({ name: p.who, en: p.en, vi: p.vi })) })); if (!R) return null;
+    const rows = [];
+    if (Array.isArray(R)) R.forEach((r) => rows.push({ en: r[0], vi: r[1] }));
+    else {
+      if (R.intro) rows.push({ en: R.intro[0], vi: R.intro[1] });
+      (R.parts || R.festivals || R.paras || []).forEach((p) => rows.push({ name: p.name, en: p.en, vi: p.vi }));
+    }
+    if (!rows.length) return null;
+    return { title: (!Array.isArray(R) && R.title) || L.title || "", titleVi: (!Array.isArray(R) && R.titleVi) || L.titleVi || "", rows };
+  }
+  function passage(lessonId, btnClass = "") {
+    const P = passageRows(lessonId); if (!P) return "";
+    const { rows, title } = P;
+    return `<div class="passage"><button type="button" class="pass-btn ${btnClass}" data-passage aria-expanded="false"><span class="pass-show">Show passage <span lang="vi">Hiện bài đọc</span></span><span class="pass-hide">Hide passage <span lang="vi">Ẩn bài đọc</span></span></button>
+      <div class="passage-box" hidden>${title ? `<h4>${esc(nice(title))}</h4>` : ""}${rows.map((r) => `<p>${r.name ? `<b>${esc(nice(r.name))}. </b>` : ""}${esc(nice(r.en))}${r.vi ? ` <span lang="vi">${esc(nice(r.vi))}</span>` : ""}</p>`).join("")}</div></div>`;
+  }
+  if (typeof document !== "undefined") {
+    const st = document.createElement("style");
+    st.textContent = ":where(.pass-btn){min-height:44px;padding:8px 14px;font:inherit;font-weight:700;color:inherit;background:#fff;border:2px solid currentColor;border-radius:8px;cursor:pointer}" +
+      ".pass-btn .pass-hide,.pass-btn[aria-expanded=true] .pass-show{display:none}.pass-btn[aria-expanded=true] .pass-hide{display:inline}" +
+      ".passage{margin:0 0 12px}.passage-box{margin-top:8px;padding:12px 14px;max-height:46vh;overflow:auto;background:#fff;color:#111;border:2px dashed currentColor;border-radius:8px;font-size:17px;line-height:1.5}" +
+      ".passage-box[hidden]{display:none}.passage-box h4{margin:0 0 6px}.passage-box p{margin:0 0 8px}.passage-box [lang=vi]{display:block;opacity:.8;font-size:.92em}.no-vi .passage-box [lang=vi]{display:none}";
+    document.head.appendChild(st);
+    document.addEventListener("click", (e) => {
+      const b = e.target.closest && e.target.closest("[data-passage]"); if (!b) return;
+      const open = b.getAttribute("aria-expanded") !== "true", box = b.parentNode.querySelector(".passage-box");
+      b.setAttribute("aria-expanded", String(open)); if (box) box.hidden = !open;
+    });
+  }
+
+  /* Keep punctuation with the word before it. Sentences are drawn as a row of chips that wraps, and the
+     "?" or "." is a chip of its own, so it could drop to the next line alone. Each mark (.mk, .pv-mark) is moved
+     into one no-wrap box with the chip before it, wherever a lesson, a slide or a game draws a sentence. */
+  if (typeof document !== "undefined" && typeof MutationObserver !== "undefined") {
+    const MARKS = ".mk:not([data-glued]),.pv-mark:not([data-glued])";
+    const glueMarks = () => {
+      document.querySelectorAll(MARKS).forEach((m) => {
+        m.setAttribute("data-glued", "");
+        const prev = m.previousElementSibling;
+        if (!prev || !m.parentNode) return;
+        if (prev.classList.contains("glue")) { prev.appendChild(m); return; }
+        const box = document.createElement("span");
+        box.className = "glue";
+        m.parentNode.insertBefore(box, prev);
+        box.appendChild(prev); box.appendChild(m);
+      });
+    };
+    /* the observer's callback runs before the browser paints, so nothing flashes unglued */
+    const start = () => { glueMarks(); new MutationObserver(glueMarks).observe(document.body, { childList: true, subtree: true }); };
+    const gs = document.createElement("style");
+    gs.textContent = ".glue{display:inline-flex;flex-wrap:nowrap;align-items:center;gap:inherit;white-space:nowrap;max-width:100%}.glue>:first-child{white-space:normal}";
+    document.head.appendChild(gs);
+    if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
+  }
+
   window.PeaKit = {
     data: DATA, meta: META, lessons: LESSONS, lesson, words, questions,
     esc, nice, plain, norm, fill,
@@ -274,6 +335,6 @@
     prepare, judge, spoken,
     ROLES, parse, sentence, blocks, row,
     say, quiet, wireSpeech, speech: !!synth,
-    store, still, games, slides,
+    store, still, games, slides, passage, passageRows,
   };
 })();

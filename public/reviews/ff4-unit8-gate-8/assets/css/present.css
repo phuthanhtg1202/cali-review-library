@@ -1,0 +1,90 @@
+/* Gate 8, Family and Friends 4 Unit 8 presentation mode: the airport terminal on a class screen.
+   Layout comes from ../_kit/present-base.css; this file sets its variables, then dresses the slides like the review page:
+   a petrol terminal bar with an amber edge, boarding-pass frames, split-flap board tiles, a faint floor grid. */
+:root {
+  --display: "Anton", Impact, "Arial Narrow", sans-serif;
+  --read: "Quicksand", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --hand: "Patrick Hand", "Quicksand", cursive;
+
+  --bg: #f4f1ea; --ink: #14213d; --ink-2: #3d4a5c; --card: #fffdf8; --edge: #d9d3c4;
+  --bar: #123c3f; --bar-ink: #fff;
+  --main: #ffb627; --main-edge: #c98a12; --main-ink: var(--ink);
+  --good: #17635a; --good-edge: #0f4a43; --good-pale: #d7f0e6; --bad: #b23d1a;
+  --focus: #2f79b5;
+  --c-ask: #bfe1fb; --c-be: #ffe1a1; --c-who: #c9ead9; --c-key: #ffc5b0;
+
+  --tint: #ffb627; --tint-mid: #fff1cf; --tint-pale: #fffaf0; --tint-edge: #c98a12; --tint-ink: #14213d;
+}
+[data-tint="amber"]  { --tint: #ffb627; --tint-mid: #fff1cf; --tint-pale: #fffaf0; --tint-edge: #c98a12; --tint-ink: #14213d; }
+[data-tint="sky"]    { --tint: #2f79b5; --tint-mid: #e2f1fd; --tint-pale: #f2f8fe; --tint-edge: #1d5a8c; --tint-ink: #fff; }
+[data-tint="red"]    { --tint: #b23d1a; --tint-mid: #fde3d9; --tint-pale: #fff4ef; --tint-edge: #8f2f12; --tint-ink: #fff; }
+[data-tint="teal"]   { --tint: #23867a; --tint-mid: #dcf0ec; --tint-pale: #f0f9f7; --tint-edge: #125048; --tint-ink: #fff; }
+[data-tint="petrol"] { --tint: #1d5a5e; --tint-mid: #dbe8e9; --tint-pale: #f1f6f6; --tint-edge: #123c3f; --tint-ink: #fff; }
+[data-tint="sand"]   { --tint: #8a6a2f; --tint-mid: #f3e9d2; --tint-pale: #fbf6ec; --tint-edge: #6b5020; --tint-ink: #fff; }
+[data-tint="deep"]   { --tint: #123c3f; --tint-mid: #dbe8e9; --tint-pale: #f1f6f6; --tint-edge: #0b1a1c; --tint-ink: #fff; }
+
+/* ---------- the terminal's own surfaces ---------- */
+.pv-body { font-family: var(--read); background-color: var(--bg);
+  background-image: linear-gradient(rgba(20, 33, 61, .04) 1px, transparent 1px), linear-gradient(90deg, rgba(20, 33, 61, .04) 1px, transparent 1px);
+  background-size: 56px 56px; }
+.pv-start-shade { background: linear-gradient(100deg, rgba(11, 26, 28, .9) 0%, rgba(11, 26, 28, .55) 50%, rgba(11, 26, 28, .06) 100%); }
+.pv-start-card { border-radius: 16px; background: #0b1a1c; color: #fff; box-shadow: inset 0 0 0 3px #26393c, 0 20px 40px -18px rgba(0, 0, 0, .6); }
+.pv-start-title { font-family: var(--display); font-weight: 400; color: #ffb627; letter-spacing: .03em; }
+.pv-start-title span { font-family: var(--read); font-weight: 700; color: #e9f3f3; letter-spacing: 0; }
+.pv-start-vi { color: #cfe7e8; }
+.pv-top { background: #123c3f; border-bottom: 4px solid #ffb627; }
+.pv-mission { border-radius: 14px; background: var(--card); box-shadow: 0 0 0 2px var(--edge), 0 14px 24px -18px rgba(0, 0, 0, .5); }
+.pv-mission-pic { border-radius: 10px; }
+.pv-pic.is-photo { padding: 10px; border-radius: 16px; background: var(--tint-mid); box-shadow: 0 0 0 2px var(--edge), 0 16px 28px -18px rgba(0, 0, 0, .5); }
+.pv-example { border-radius: 14px; background: var(--tint-pale); box-shadow: 0 0 0 2px var(--tint-mid); }
+.pv-slide h2, .pv-word, .pv-cover-title { font-family: var(--display); font-weight: 400; letter-spacing: .02em; }
+[lang="vi"] { font-family: var(--hand); }
+/* no eyebrow labels above titles (the teacher asked): the slide says what it is by itself */
+.pv-kicker, .pv-cover-kicker { display: none; }
+
+/* the departures board: a picture, a row of flaps, the word */
+.pv-flipboard { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); grid-template-rows: auto auto; gap: clamp(12px, 2.4vw, 32px); align-items: center; }
+.pv-flipboard .pv-pic { grid-row: span 2; max-height: 58vh; }
+.pv-fb-board { padding: clamp(10px, 1.6vw, 18px); border-radius: 16px; background: #0b1a1c; box-shadow: inset 0 0 0 3px #26393c; }
+.pv-fb-row { display: flex; justify-content: space-between; margin: 0 0 10px; color: #ffb627; font: 400 clamp(18px, 2vw, 26px)/1 var(--display); letter-spacing: .08em; }
+.pv-fb-st { color: #7ee0b0; }
+.pv-fb-word { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.pv-flap { position: relative; display: inline-grid; place-items: center; width: clamp(34px, 4.6vw, 64px); height: clamp(48px, 6.4vw, 88px); border-radius: 8px; background: #18292c;
+  color: #ffb627; font: 400 clamp(30px, 4.4vw, 60px)/1 var(--display); box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .35); }
+.pv-flap::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: #0b1a1c; }
+.pv-flap.is-gap { width: clamp(12px, 1.6vw, 20px); background: none; box-shadow: none; }
+.pv-flap.is-gap::after { display: none; }
+.pv-fb-word.is-new .pv-flap.is-open { animation: pv-fb-in .35s ease both; }
+.pv-fb-say { margin: 0; font: 400 clamp(36px, 5vw, 64px)/1.05 var(--display); color: #123c3f; }
+.pv-fb-hint { margin: 0; font-weight: 700; font-size: clamp(20px, 2.4vw, 30px); color: var(--ink-2); }
+@keyframes pv-fb-in { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 760px) { .pv-flipboard { grid-template-columns: 1fr; } .pv-flipboard .pv-pic { grid-row: auto; max-height: 36vh; } }
+
+/* games in the terminal's look */
+.pv-wheel, .pv-box, .pv-letter { font-family: var(--display); }
+
+/* ---------- today's flight plan, full-screen slides and the travel log (lesson opening, immersive, unit review) ----------
+   Night terminal glass: quarters behind a dark petrol frame, the badge in the middle like a gate sign with an amber ring,
+   numbers on amber board flaps; Anton has one weight, so its titles stay at 400. */
+.pv-intro, .pv-quad, .pv-storyall-grid > li { background: #0b1a1c; }
+.pv-quad .pv-plan-num { border-radius: 6px; background: #ffb627; color: #14213d; font-family: var(--display); font-weight: 400; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .3); }
+.pv-quad .pv-plan-icon svg { stroke: #ffb627; }
+.pv-quad-label, .pv-quad-main, .pv-quad-count b, .pv-intro-badge .pv-intro-title, .pv-cover-hero, .pv-cover-chip, .pv-review-name, .pv-rmap-name, .pv-cando-name { font-weight: 400; letter-spacing: .02em; }
+.pv-quad.is-here { box-shadow: inset 0 0 0 6px #ffb627; }
+.pv-intro-badge { background: #f4f7f7; box-shadow: 0 0 0 8px #0b1a1c, 0 0 0 12px #ffb627, 0 24px 46px -14px rgba(0, 0, 0, .7); }
+.pv-intro-num { border-radius: 10px; background: #123c3f; color: #ffb627; font-weight: 400; }
+.pv-intro-badge .pv-intro-title { color: #123c3f; }
+.pv-cover-chip .pv-cover-num { border-radius: 8px; }
+.pv-cover-full .pv-cover-count { background: #ffb627; color: #14213d; }
+[data-immersive] .pv-flipboard .pv-text { gap: clamp(12px, 2vh, 22px); }
+[data-immersive] .pv-fb-say { color: #fff; }
+[data-immersive] .pv-fb-hint { color: rgba(255, 255, 255, .9); }
+.pv-review-grid li, .pv-rmap li, .pv-cando-list > li { border-radius: 14px; }
+.pv-goal-list.is-done .pv-goal-check { border-radius: 6px; border-color: #c98a12; background: #ffb627; }
+.pv-goal-list.is-done .pv-goal-check svg { stroke: #14213d; }
+.pv-cando-done img { border-radius: 18px; border: 8px solid #123c3f; box-shadow: 0 0 0 4px #ffb627; }
+.pv-cando-done .pv-big { color: #123c3f; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

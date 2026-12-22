@@ -147,7 +147,8 @@ kbd{display:inline-block;min-width:30px;margin-right:4px;padding:3px 8px;border-
 .pv-tile{position:relative;padding:clamp(4px,.6vmin,8px);background:var(--card);transition:transform .3s cubic-bezier(.3,1.5,.5,1),box-shadow .3s ease,opacity .3s ease}
 .pv-tile img{width:var(--th);height:var(--th);object-fit:cover}
 .pv-tile.is-fit img{object-fit:contain;padding:6%}
-.pv-tile-name{position:absolute;left:50%;bottom:-.55em;transform:translateX(-50%);padding:.12em .6em .2em;background:var(--card);font:800 clamp(20px,3.6vmin,50px)/1.1 var(--display);white-space:nowrap;box-shadow:0 4px 0 var(--edge)}
+.pv-tile-name{position:absolute;left:50%;bottom:-.55em;transform:translateX(-50%);padding:.12em .6em .2em;background:var(--card);font:800 clamp(20px,3.6vmin,50px)/1.1 var(--display);width:max-content;max-width:calc(100% + clamp(10px,1.6vw,26px));text-align:center;box-shadow:0 4px 0 var(--edge)}
+.pv-tile-name:is(.is-mid,.is-long){font-size:clamp(16px,2.5vmin,34px)}
 .pv-tile.is-lit{transform:scale(1.07) rotate(-2deg);z-index:1}
 .pv-tile.is-lit .pv-tile-name{background:var(--tint);color:var(--tint-ink)}
 .pv-tile.is-done{opacity:.55}
@@ -313,7 +314,8 @@ body.no-vi .pv-recall li{grid-template-columns:1fr}
 
 /* ---------- more ways in: word variants, exercises and games (each unit's CSS gives them its look) ---------- */
 .pv-pic.is-zoomed,.pv-pic.is-unzoomed{overflow:hidden}
-.pv-pic.is-zoomed img{transform:scale(3.2);transform-origin:var(--zx,50%) var(--zy,50%)}
+.pv-pic.is-zoomed img{transform:scale(var(--zs,2.2));transform-origin:var(--zx,50%) var(--zy,45%)}
+.pv-pic.is-unzoomed img{transform-origin:var(--zx,50%) var(--zy,45%)}
 .pv-pic.is-unzoomed img{transition:transform .9s cubic-bezier(.2,.9,.3,1)}
 .pv-listen,.pv-act,.pv-guess-q{display:grid;place-items:center;width:min(40vh,34vw);aspect-ratio:1;border-radius:50%;background:var(--tint-pale)}
 .pv-listen svg,.pv-act svg{width:58%;height:58%;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -323,6 +325,8 @@ body.no-vi .pv-recall li{grid-template-columns:1fr}
 .pv-gaps{letter-spacing:.12em;white-space:pre-wrap}
 
 .pv-yesno,.pv-flash,.pv-guess,.pv-pattern,.pv-teams{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.pv-teams .pv-pic{max-width:100%}
+.pv-teams .pv-pic img{height:auto;max-width:100%;max-height:min(58vh,640px)}
 .pv-pattern.no-pic{grid-template-columns:minmax(0,1fr);text-align:center}
 .pv-verdict{display:flex;align-items:center;gap:.35em;font:800 var(--t-line)/1.05 var(--display)}
 .pv-verdict span{display:inline-grid;place-items:center;width:1.2em;height:1.2em;border-radius:50%}
@@ -358,7 +362,6 @@ body.no-vi .pv-recall li{grid-template-columns:1fr}
 .pv-pic.is-flash{animation:pvFlash 1.1s ease forwards}
 .pv-pic.is-flashed{opacity:0}
 
-.pv-box{cursor:default}
 .pv-box-lid{display:grid;place-items:center;width:var(--th);height:var(--th);background:var(--tint);color:var(--tint-ink)}
 .pv-box-lid svg{grid-area:1/1;width:70%;height:70%;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round;opacity:.5}
 .pv-box-lid b{grid-area:1/1;font:800 calc(var(--th) * .4)/1 var(--display)}
@@ -396,6 +399,7 @@ button.pv-letterbox:not(.is-shown):hover{background:var(--tint-pale)}
 
 .pv-pattern-title{font:800 var(--t-head)/1.1 var(--display)}
 .pv-formula{font-size:var(--t-line)}
+.pv-pattern .pv-formula.is-rule{font-size:calc(var(--t-line) * .72)}
 .pv-examples{display:grid;gap:clamp(6px,1.4vh,16px);width:100%}
 .pv-examples li{display:grid;gap:2px;padding:.3em .8em;background:var(--card);font:700 var(--t-head)/1.15 var(--read)}
 .pv-examples li.is-new{animation:popIn .45s cubic-bezier(.3,1.5,.5,1) both}
@@ -404,6 +408,23 @@ button.pv-letterbox:not(.is-shown):hover{background:var(--tint-pale)}
 @keyframes pvPulse{50%{transform:scale(1.06)}}
 @keyframes pvFlash{0%,55%{opacity:1}100%{opacity:0}}
 @keyframes pvSpin{from{transform:rotate(0deg)}to{transform:rotate(var(--turn))}}
+
+/* ---------- taps: what the teacher can choose on a slide (tap() in present-kit.js) ---------- */
+[data-tap]{cursor:pointer}
+[data-hold]{cursor:default}
+.pv-tile[data-tap]:hover,.pv-options li[data-tap]:hover,.pv-match-words li[data-tap]:hover,.pv-recall li[data-tap]:hover,.pv-mixed .pv-chip[data-tap]:hover{box-shadow:0 0 0 5px var(--focus)}
+.pv-tile.is-sel,.pv-match-words li.is-sel{box-shadow:0 0 0 7px var(--main);z-index:1}
+.pv-tile.is-miss,.pv-options li.is-miss,.pv-mixed .pv-chip.is-miss,.pv-yn-b.is-miss{opacity:.35}
+.pv-tapnote{font:600 var(--t-small)/1.25 var(--read);opacity:.85}
+.pv-tapnote [lang="vi"]{font-weight:400}
+.pv-yn{display:flex;flex-wrap:wrap;gap:clamp(12px,2vw,28px)}
+.pv-yn-b{display:inline-flex;align-items:center;gap:.3em;padding:.2em .6em;border-radius:.4em;background:var(--good);color:#fff;font:800 var(--t-line)/1.1 var(--display);text-shadow:none}
+.pv-yn-b.is-no{background:var(--bad)}
+.pv-yn-b svg{width:.8em;height:.8em;fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.pv-yn-b[data-tap]:hover{outline:5px solid var(--main);outline-offset:3px}
+.pv-build{display:grid;justify-items:center;gap:clamp(16px,4vh,44px)}
+.pv-part-gap{display:inline-block;width:1.4em;height:.9em;border-bottom:.08em dashed currentColor}
+.pv-plus.is-less{min-width:48px;background:var(--card);color:var(--ink);box-shadow:0 0 0 2px var(--edge)}
 
 /* ---------- slide map ---------- */
 .pv-map{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:clamp(10px,3vw,40px);background:rgba(0,0,0,.5)}
@@ -483,3 +504,233 @@ button.pv-letterbox:not(.is-shown):hover{background:var(--tint-pale)}
 .ps-why{grid-column:2/-1;font:600 var(--t-small)/1.3 var(--read);color:var(--ink-2)}
 .ps-example{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px}
 .ps-example b{font:800 var(--t-head)/1.15 var(--display)}
+
+/* Option bar: on a mouse screen it shows only while the pointer is over the top edge (or a button has focus).
+   Touch screens have no hover, so they keep the fade-when-idle behaviour above. */
+@media (hover:hover) and (pointer:fine){
+  .pv-tools{opacity:0}
+  .pv-top:hover .pv-tools,.pv-top:focus-within .pv-tools,.pv-idle .pv-top:hover .pv-tools{opacity:1}
+}
+/* Show passage: a button that stays on screen in reading lessons, and the text over the slide */
+.pv-readbtn{position:fixed;z-index:3;top:clamp(58px,9vh,92px);left:clamp(14px,2.4vw,36px)}
+.pv-readbtn[hidden],.pv-readview[hidden]{display:none}
+.pv-readbtn[aria-expanded="true"]{background:var(--main);color:var(--main-ink)}
+.pv-readview{position:fixed;inset:0;z-index:7;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:clamp(12px,3vmin,40px);background:rgba(0,0,0,.55)}
+.pv-readview-in{width:min(1500px,100%);max-height:100%;display:flex;flex-direction:column;background:var(--card);color:var(--ink);border-radius:var(--r-big);box-shadow:0 8px 0 var(--edge);overflow:hidden}
+.pv-readview-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:clamp(12px,2.4vmin,28px) clamp(16px,3vmin,40px)}
+.pv-readview-head h2{font:800 var(--t-head)/1.1 var(--display)}
+.pv-readview-head [lang="vi"]{font-weight:400;font-size:.6em;display:block;opacity:.8}
+.pv-readview-body{overflow:auto;padding:0 clamp(16px,3vmin,40px) clamp(16px,3vmin,40px);font:400 clamp(20px,3.2vmin,40px)/1.45 var(--read)}
+.pv-readview-body p+p{margin-top:.7em}
+.pv-readview-body [lang="vi"]{display:block;font-size:.8em;opacity:.8}
+
+/* ---------- a lesson's opening: today's plan and today's goals ---------- */
+.pv-goals,.pv-review-map,.pv-cando{justify-items:stretch;align-content:center;gap:clamp(16px,3.4vh,40px)}
+.pv-intro-head{display:flex;align-items:center;gap:clamp(14px,2.2vw,30px)}
+.pv-intro-head .pv-cover-num{width:clamp(64px,11vmin,136px);font-size:clamp(40px,7vmin,92px)}
+.pv-intro-title{font:800 var(--t-head)/1.02 var(--display)}
+.pv-intro-vi{margin-top:.15em;font-size:var(--t-vi);color:var(--ink-2)}
+.pv-plan-num{display:grid;place-items:center;flex:none;width:1.7em;height:1.7em;border-radius:50%;background:var(--tint);color:var(--tint-ink);font:800 var(--t-read)/1 var(--display)}
+.pv-plan-icon{display:grid;place-items:center;flex:none;width:clamp(30px,4.6vmin,56px);height:clamp(30px,4.6vmin,56px)}
+.pv-plan-icon svg{width:100%;height:100%;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+.pv-goal-list{display:grid;gap:clamp(8px,1.6vh,20px)}
+.pv-goal-list li{display:flex;align-items:flex-start;gap:.6em}
+.pv-goal-check{display:grid;place-items:center;flex:none;width:1.25em;height:1.25em;margin-top:.08em;border-radius:50%;border:3px solid var(--tint);background:var(--card)}
+.pv-goal-check svg{width:.75em;height:.75em;fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.pv-goal-list.is-done .pv-goal-check{border-color:var(--good-edge);background:var(--good)}
+.pv-goal-text{display:grid;gap:.1em;font:700 var(--t-read)/1.2 var(--read)}
+.pv-goal-text .pv-vi{font-size:.82em;font-weight:400}
+.pv-goals{width:min(1200px,100%)}
+.pv-goals .pv-goal-list{gap:clamp(14px,3vh,36px);padding-left:clamp(6px,1vw,20px)}
+.pv-goals .pv-goal-text{font:800 var(--t-head)/1.1 var(--display)}
+.pv-goals .pv-goal-text .pv-vi{font:400 var(--t-vi)/1.2 var(--read)}
+
+/* ---------- the end-of-unit review ---------- */
+.pv-rmap{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:clamp(10px,1.6vw,24px)}
+.pv-rmap li{display:grid;align-content:start;gap:.3em;padding:clamp(8px,1.2vmin,14px);border-radius:var(--r-big);background:var(--card);box-shadow:inset 0 6px 0 var(--tint),0 0 0 2px var(--edge)}
+.pv-rmap img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;background:var(--tint-pale)}
+.pv-rmap-name{display:grid;font:800 var(--t-read)/1.1 var(--display)}
+.pv-rmap-name span{font:700 var(--t-small)/1.2 var(--read);color:var(--ink-2)}
+.pv-rmap-what{font:600 var(--t-small)/1.2 var(--read);color:var(--ink-2)}
+
+.pv-review{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:start;gap:clamp(14px,2.4vw,40px)}
+.pv-review-head{grid-column:1/-1;justify-self:start;display:flex;align-items:center;gap:clamp(12px,2vw,26px)}
+.pv-review-head .pv-cover-num{width:clamp(60px,10vmin,120px);font-size:clamp(38px,6.4vmin,84px)}
+.pv-review-name{font:800 var(--t-head)/1.05 var(--display)}
+.pv-review-grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:clamp(8px,1.2vw,18px);width:100%}
+.pv-review-grid li{display:grid;gap:.25em;justify-items:center;align-content:start;padding:clamp(5px,.8vmin,10px);border-radius:16px;background:var(--card);box-shadow:0 0 0 2px var(--edge)}
+/* the pictures give way on a short screen, so the words keep their size */
+.pv-review-grid img{width:min(100%,calc((76vh - 235px) / var(--rows,2)));aspect-ratio:1;object-fit:cover;border-radius:11px}
+.pv-review-word{font:800 var(--t-read)/1.08 var(--display);text-align:center;overflow-wrap:anywhere}
+.pv-review-word.is-mid{font-size:var(--t-small)}
+.pv-review-word.is-long{font:700 var(--t-small)/1.15 var(--read)}
+.pv-review-side{display:grid;gap:clamp(10px,2.2vh,26px);align-content:start;justify-items:start;min-width:0}
+.pv-review-talk{display:grid;gap:clamp(8px,1.4vh,16px);justify-items:start}
+.pv-review-talk .pv-bubble{font-size:var(--t-read);font-weight:800;border-radius:18px}
+.pv-review-talk .pv-bubble-a{justify-self:end;background:var(--tint-mid);color:var(--ink)}
+.pv-review-key{padding:.3em .7em;border-radius:12px;background:var(--tint-pale);font:700 var(--t-small)/1.25 var(--read);box-shadow:inset 4px 0 0 var(--tint)}
+.pv-review-count{font:800 var(--t-head)/1 var(--display)}
+.pv-review-count span{font-size:.55em;color:var(--ink-2)}
+
+.pv-cando{position:relative}
+.pv-cando-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.4vw,20px)}
+.pv-cando-list>li{display:grid;gap:.45em;align-content:start;padding:clamp(10px,1.4vmin,18px);border-radius:var(--r-big);background:var(--card);box-shadow:inset 6px 0 0 var(--tint),0 0 0 2px var(--edge);transition:background .3s ease}
+.pv-cando-list>li.is-ticked{background:var(--tint-pale)}
+.pv-cando-name{display:flex;align-items:center;gap:.45em;font:800 var(--t-read)/1.1 var(--display)}
+.pv-cando-num{display:grid;place-items:center;flex:none;width:1.5em;height:1.5em;border-radius:50%;background:var(--tint);color:var(--tint-ink)}
+.pv-cando .pv-goal-text{font-size:var(--t-small)}
+.pv-cando .pv-goal-list{gap:.4em}
+.pv-cando-done{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:.3em;text-align:center;border-radius:var(--r-big);background:color-mix(in srgb,var(--bg) 90%,transparent)}
+.pv-cando-done img{width:min(34vh,340px);aspect-ratio:1;object-fit:cover;border-radius:50%}
+.pv-cando-star{display:grid;place-items:center;width:clamp(110px,20vmin,220px);aspect-ratio:1;border-radius:50%;background:var(--main);box-shadow:0 8px 0 var(--main-edge)}
+.pv-cando-star svg{width:60%;height:60%;fill:var(--main-ink);stroke:none}
+
+@media (max-width:900px){
+  .pv-review{grid-template-columns:minmax(0,1fr)}
+  .pv-cando-list{grid-template-columns:minmax(0,1fr)}
+  .pv-rmap{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* ---------- today's plan: the whole screen in four picture quarters, the words on the pictures ---------- */
+.pv-stage:has(.pv-intro){padding:0}
+.pv-intro{position:absolute;inset:0;width:auto;height:auto;max-width:none;max-height:none;display:block;overflow:hidden;background:var(--bar)}
+/* the quarters are pinned to the four edges, so they fill the screen whatever the slide box computes to */
+.pv-quads{position:absolute;inset:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:4px;margin:0;padding:0}
+.pv-intro[data-n="3"] .pv-quad:last-child{grid-column:1/-1}
+.pv-intro[data-n="2"] .pv-quads{grid-template-rows:minmax(0,1fr)}
+.pv-quad{position:relative;display:block;overflow:hidden;min-width:0;min-height:0;height:100%;background:var(--bar);color:#fff}
+.pv-quad-pic{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;transition:filter .6s ease,transform 1.2s ease}
+.pv-quad.is-shut .pv-quad-pic{filter:brightness(.42) saturate(.55)}
+.pv-quad.is-here .pv-quad-pic{transform:scale(1.04)}
+.pv-quad-shade{position:absolute;inset:0;background:linear-gradient(var(--shade-dir,to top),rgba(8,10,30,.88) 0%,rgba(8,10,30,.55) 38%,rgba(8,10,30,0) 70%)}
+.pv-quad.is-shut .pv-quad-shade{background:rgba(8,10,30,.25)}
+.pv-quad.is-here{box-shadow:inset 0 0 0 6px var(--main)}
+.pv-quad-text{position:absolute;display:grid;gap:clamp(6px,1.2vh,14px);max-width:min(78%,34em);padding:clamp(14px,2.4vmin,34px);text-shadow:0 2px 10px rgba(0,0,0,.55)}
+/* each quarter writes in its outer corner, away from the badge in the middle */
+.pv-quad:nth-child(1) .pv-quad-text{left:0;top:0}
+.pv-quad:nth-child(2) .pv-quad-text{right:0;top:0;justify-items:end;text-align:right}
+.pv-quad:nth-child(3) .pv-quad-text{left:0;bottom:0}
+.pv-quad:nth-child(4) .pv-quad-text{right:0;bottom:0;justify-items:end;text-align:right}
+.pv-quad:nth-child(1),.pv-quad:nth-child(2){--shade-dir:to bottom}
+.pv-quad.is-shut .pv-quad-text{inset:0;max-width:none;place-content:center;justify-items:center;text-align:center}
+.pv-quad-label{display:flex;align-items:center;gap:.45em;font:800 var(--t-head)/1.05 var(--display)}
+.pv-quad:nth-child(2) .pv-quad-label,.pv-quad:nth-child(4) .pv-quad-label{flex-direction:row-reverse}
+.pv-quad.is-shut .pv-quad-label{flex-direction:column}
+.pv-quad-label [lang="vi"]{display:block;font:400 var(--t-read)/1.2 var(--read);color:rgba(255,255,255,.86)}
+.pv-quad .pv-plan-num{display:grid;place-items:center;flex:none;width:1.5em;height:1.5em;border-radius:50%;background:var(--main);color:var(--main-ink);font:800 var(--t-read)/1 var(--display);text-shadow:none}
+.pv-quad .pv-plan-icon{display:grid;place-items:center;flex:none;width:clamp(30px,5vmin,60px);height:clamp(30px,5vmin,60px)}
+.pv-quad .pv-plan-icon svg{width:100%;height:100%;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pv-quad-count{font:700 var(--t-read)/1 var(--read)}
+.pv-quad-count b{font:800 var(--t-line)/.9 var(--display)}
+.pv-quad-main{font:800 var(--t-head)/1.08 var(--display)}
+.pv-quad-main.is-long{font:700 var(--t-read)/1.25 var(--read)}
+.pv-quad-vi{display:block;font-size:var(--t-small);line-height:1.2;color:rgba(255,255,255,.86)}
+.pv-quad-chips{display:flex;flex-wrap:wrap;gap:.35em;max-width:28em}
+.pv-quad:nth-child(2) .pv-quad-chips,.pv-quad:nth-child(4) .pv-quad-chips{justify-content:flex-end}
+.pv-quad-chips li{padding:.2em .65em;border-radius:999px;background:rgba(255,255,255,.92);color:var(--ink);font:700 var(--t-small)/1.2 var(--read);text-shadow:none}
+.pv-quad-chips [lang="vi"]{font-weight:400;color:var(--ink-2)}
+.pv-quad-steps{display:grid;gap:.4em;font:700 var(--t-read)/1.2 var(--read)}
+.pv-quad-steps li{display:grid}
+/* three rules: English only, one after the other, so the last one is not cut off */
+.pv-quad-steps.is-run{display:block;line-height:1.35}
+.pv-quad-steps.is-run li{display:inline}
+.pv-quad-steps.is-run li+li::before{content:" · "}
+.pv-quad-steps.is-run [lang="vi"]{display:none}
+.pv-quad.is-tall .pv-quad-shade{background:linear-gradient(var(--shade-dir,to top),rgba(8,10,30,.88) 0%,rgba(8,10,30,.66) 100%)}
+.pv-intro-badge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-content:center;justify-items:center;gap:.15em;width:clamp(170px,30vmin,340px);aspect-ratio:1;padding:1.2em;border-radius:50%;background:var(--bg);color:var(--ink);text-align:center;box-shadow:0 0 0 6px var(--bar),0 0 0 10px var(--main),0 20px 40px -12px rgba(0,0,0,.6)}
+.pv-intro-num{display:grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;background:var(--tint);color:var(--tint-ink);font:800 clamp(28px,5.4vmin,64px)/1 var(--display)}
+.pv-intro-badge .pv-intro-title{font:800 clamp(17px,2.8vmin,32px)/1.05 var(--display)}
+.pv-intro-badge .pv-intro-vi{margin:0;font-size:clamp(13px,1.9vmin,22px)}
+.pv-intro-lesson{font:700 clamp(14px,2.1vmin,24px)/1.15 var(--read);color:var(--ink-2)}
+.pv-quad.is-new .pv-quad-text{animation:quadIn .6s ease both}
+@keyframes quadIn{from{opacity:0}to{opacity:1}}
+/* every word of the lesson is on its quarter: long phrases and long lists get smaller chips */
+.pv-quad-chips.is-many li{font-size:calc(var(--t-small) * .9)}
+.pv-quad-chips.is-long{display:grid;gap:.3em;max-width:24em}
+.pv-quad-chips.is-long li{border-radius:12px;font-size:calc(var(--t-small) * .88)}
+.pv-quad-chips.is-pairs{grid-template-columns:repeat(2,auto);justify-content:start;max-width:none}
+@media (max-width:760px){.pv-quad-text{max-width:92%}}
+
+/* ---------- immersive (start({ immersive: true })): every slide led by a picture fills the screen ----------
+   The kit marks such a slide .is-imm: its picture (or pair, or peek, or lens) stands full height on the left, uncropped;
+   the words fill the rest on the right; behind both, the same picture blurred and dark (img.pv-backdrop). */
+[data-immersive] .pv-stage:has(.is-imm,.pv-storyall){padding:0}
+[data-immersive] .pv-slide.is-imm{position:absolute;inset:0;width:auto;height:auto;max-width:none;max-height:none;
+  display:grid;grid-template-columns:auto minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;align-items:stretch;justify-items:stretch;gap:0;overflow:hidden;background:var(--bar);text-align:left}
+[data-immersive] .pv-backdrop{position:absolute;inset:0;z-index:0;width:100%;height:100%;max-width:none;object-fit:cover;filter:blur(30px) brightness(.42) saturate(1.15);transform:scale(1.15);pointer-events:none}
+[data-immersive] .pv-slide:has(.is-veiled,.is-zoomed,.pv-peek-pic:not(.is-open)) .pv-backdrop{display:none}
+[data-immersive] .pv-slide.is-imm>.pv-pic:not(.pv-listen):not(.pv-act),[data-immersive] .pv-slide.is-imm>.pv-peek-pic{position:relative;z-index:1;grid-column:1;grid-row:1;order:0;align-self:stretch;justify-self:start;
+  height:100%;max-height:none;width:auto;max-width:none;margin:0;padding:0;border:0;border-radius:0;background:transparent;overflow:hidden;box-shadow:24px 0 60px -20px rgba(0,0,0,.6)}
+[data-immersive] .pv-slide.is-imm>.pv-pic:not(.pv-listen):not(.pv-act) img,[data-immersive] .pv-slide.is-imm>.pv-peek-pic img{display:block;height:100%;width:auto;max-width:min(62vw,1200px);max-height:none;object-fit:cover;border-radius:0}
+[data-immersive] .pv-slide.is-imm>.pv-pic.is-fit img{object-fit:contain;filter:drop-shadow(0 18px 30px rgba(0,0,0,.5))}
+[data-immersive] .pv-slide.is-imm>.pv-pic.is-fit{box-shadow:none}
+/* two pictures: stacked, each half the height */
+[data-immersive] .pv-slide.is-imm>.pv-pics{position:relative;z-index:1;grid-column:1;grid-row:1;align-self:stretch;justify-self:start;display:grid;grid-auto-rows:minmax(0,1fr);gap:4px;height:100%;max-width:none;margin:0;padding:0;box-shadow:24px 0 60px -20px rgba(0,0,0,.6)}
+[data-immersive] .pv-slide.is-imm>.pv-pics .pv-pic{height:100%;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:hidden}
+[data-immersive] .pv-slide.is-imm>.pv-pics .pv-pic img{display:block;height:100%;width:auto;max-width:min(48vw,900px);max-height:none;object-fit:cover;border-radius:0}
+/* the round forecast lens and the listen / act signs stay round, big, beside the words */
+[data-immersive] .pv-slide.is-imm>.pv-lens{position:relative;z-index:1;grid-column:1;grid-row:1;align-self:center;justify-self:center;margin:0 clamp(24px,5vw,90px);width:min(76vh,46vw)}
+[data-immersive] .pv-slide.is-imm>.pv-listen,[data-immersive] .pv-slide.is-imm>.pv-act{position:relative;z-index:1;grid-column:1;grid-row:1;align-self:center;justify-self:center;margin:0 clamp(24px,6vw,100px);width:min(40vh,30vw);height:min(40vh,30vw)}
+[data-immersive] .pv-slide.is-imm>.pv-text{position:relative;z-index:2;grid-column:2;grid-row:1;align-self:center;justify-self:stretch;
+  max-width:none;padding:clamp(20px,4.4vmin,64px);justify-items:start;text-align:left;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.5)}
+[data-immersive] .pv-slide.is-imm>.pv-text .pv-vi,[data-immersive] .pv-slide.is-imm>.pv-text .pv-counter span{color:rgba(255,255,255,.88)}
+[data-immersive] .pv-slide.is-imm>.pv-text .pv-vi-big{color:#fff}
+/* anything drawn on a light card keeps dark text */
+[data-immersive] .pv-slide.is-imm>.pv-text :is(.pv-example,.pv-bubble,.pv-chip,.b-plain,.pv-options li,.pv-letter,.pv-reply,.pv-letterbox,.pv-examples li,.pv-gsteps li,.pv-recall li,.pv-match-words li,.pv-num,.pv-no,.pv-yes,.pv-abc button,.pv-passage,.pv-gintro-key span){color:var(--ink);text-shadow:none}
+/* the sentence blocks keep the unit's own letter colour for each block colour */
+[data-immersive] .pv-slide.is-imm>.pv-text :is(.pv-chip.b-ask,.pv-chip .b-ask){color:var(--c-ask-ink);text-shadow:none}
+[data-immersive] .pv-slide.is-imm>.pv-text :is(.pv-chip.b-be,.pv-chip .b-be){color:var(--c-be-ink);text-shadow:none}
+[data-immersive] .pv-slide.is-imm>.pv-text :is(.pv-chip.b-who,.pv-chip .b-who){color:var(--c-who-ink);text-shadow:none}
+[data-immersive] .pv-slide.is-imm>.pv-text :is(.pv-chip.b-key,.pv-chip .b-key){color:var(--c-key-ink);text-shadow:none}
+[data-immersive] .pv-slide.is-imm>.pv-text .pv-example{background:rgba(255,255,255,.95);border-radius:16px}
+[data-immersive] .pv-slide.is-imm>.pv-text .pv-example+.pv-vi{font-size:var(--t-read)}
+[data-immersive] .pv-slide.is-imm>.pv-text .pv-bad{color:#fff}
+/* what stands straight on the dark picture is light: + = and full stops, the small instruction, blanks and letter lines */
+[data-immersive] .pv-slide.is-imm>.pv-text :is(.pv-mark,.pv-how){color:#fff}
+[data-immersive] .pv-slide.is-imm>.pv-text :is(.pv-how,.pv-means) [lang="vi"]{color:rgba(255,255,255,.88)}
+[data-immersive] .pv-slide.is-imm>.pv-text .pv-examples .pv-vi{color:var(--ink-2);text-shadow:none}
+[data-immersive] .pv-slide.is-imm>.pv-text .pv-gap{border-bottom-color:#fff}
+[data-immersive] .pv-slide.is-imm>.pv-text .pv-letterbox:not(.is-shown){border-bottom-color:#fff;background:rgba(255,255,255,.14)}
+[data-immersive] .pv-slide.is-imm>.pv-guess-q span{color:#fff}
+[data-immersive] .pv-slide.is-imm.pv-story .pv-said{gap:clamp(10px,1.8vh,22px)}
+[data-immersive] .pv-slide.is-imm.pv-story .pv-said .pv-bubble{font-size:var(--t-head);background:rgba(255,255,255,.96);border-radius:20px}
+[data-immersive] .pv-slide.is-imm.pv-story .pv-said li.is-right .pv-bubble{background:var(--tint-mid)}
+@media (max-width:900px){
+  [data-immersive] .pv-slide.is-imm{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1.1fr) auto!important}
+  [data-immersive] .pv-slide.is-imm>.pv-pic:not(.pv-listen):not(.pv-act),[data-immersive] .pv-slide.is-imm>.pv-peek-pic,[data-immersive] .pv-slide.is-imm>.pv-pics,[data-immersive] .pv-slide.is-imm>.pv-lens{justify-self:center}
+  [data-immersive] .pv-slide.is-imm>.pv-pic img,[data-immersive] .pv-slide.is-imm>.pv-peek-pic img{max-width:100vw}
+  [data-immersive] .pv-slide.is-imm>.pv-text{grid-column:1;grid-row:2}
+}
+
+/* ---------- the whole story on one slide: every panel, its lines on the picture ---------- */
+.pv-storyall{position:absolute;inset:0;width:auto;height:auto;max-width:none;max-height:none;display:block;overflow:hidden;background:var(--bar)}
+.pv-stage:has(.pv-storyall){padding:0}
+.pv-storyall-grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:4px;margin:0;padding:0}
+.pv-storyall-grid>li{position:relative;grid-column:span 2;overflow:hidden;min-height:0;background:var(--bar);color:#fff;transition:opacity .4s ease,filter .4s ease}
+.pv-storyall[data-n="2"] .pv-storyall-grid>li,.pv-storyall[data-n="4"] .pv-storyall-grid>li{grid-column:span 3}
+.pv-storyall[data-n="5"] .pv-storyall-grid>li:nth-child(4){grid-column:2/span 2}
+.pv-storyall[data-n="7"] .pv-storyall-grid>li:nth-child(7){grid-column:3/span 2}
+.pv-storyall-grid>li>img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+.pv-storyall-grid>li::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(8,10,30,.9) 0%,rgba(8,10,30,.5) 40%,rgba(8,10,30,0) 70%)}
+.pv-storyall-grid>li.is-dim{filter:brightness(.5) saturate(.6)}
+.pv-storyall-grid>li.is-here{box-shadow:inset 0 0 0 6px var(--main);z-index:1}
+.pv-storyall-num{position:absolute;z-index:2;left:clamp(8px,1.2vmin,16px);top:clamp(8px,1.2vmin,16px);display:grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:var(--main);color:var(--main-ink);font:800 var(--t-read)/1 var(--display)}
+.pv-storyall-lines{position:absolute;z-index:2;left:0;right:0;bottom:0;display:grid;gap:.35em;padding:clamp(8px,1.4vmin,18px);font:700 var(--t-small)/1.25 var(--read)}
+.pv-storyall-lines li{justify-self:start;max-width:92%;padding:.25em .6em;border-radius:12px;background:rgba(255,255,255,.94);color:var(--ink)}
+.pv-storyall-lines li.is-right{justify-self:end;background:var(--tint-mid)}
+.pv-storyall-lines b{color:var(--tint-edge,var(--ink))}
+
+/* ---------- a lesson's full-picture cover (covers option): the picture fills the screen, the title sits on it ---------- */
+.pv-stage:has(.pv-cover-full){padding:0}
+.pv-slide.pv-cover-full{position:absolute;inset:0;width:auto;height:auto;max-width:none;max-height:none;display:block;overflow:hidden;background:var(--bar)}
+.pv-cover-bg{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+.pv-cover-full::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(8,10,30,.9) 0%,rgba(8,10,30,.55) 32%,rgba(8,10,30,0) 62%)}
+.pv-cover-over{position:absolute;z-index:1;left:0;right:0;bottom:0;display:grid;justify-items:start;gap:clamp(6px,1.4vh,16px);padding:clamp(22px,5vmin,72px);color:#fff;text-shadow:0 3px 18px rgba(0,0,0,.55)}
+.pv-cover-chip{display:inline-flex;align-items:center;gap:.6em;padding:.3em 1em .3em .3em;border-radius:999px;background:rgba(255,255,255,.95);color:var(--ink);font:800 var(--t-read)/1 var(--display);text-shadow:none}
+.pv-cover-chip .pv-cover-num{width:1.8em;height:1.8em;border-radius:50%;font-size:1em}
+.pv-cover-hero{max-width:18ch;font:800 clamp(54px,11vmin,150px)/.98 var(--display);letter-spacing:-.01em;overflow-wrap:anywhere}
+.pv-cover-full .pv-cover-vi{margin:0;color:rgba(255,255,255,.92);font-size:var(--t-vi)}
+.pv-cover-full .pv-cover-count{padding:.25em .9em;border-radius:999px;background:var(--main);color:var(--main-ink);font:800 var(--t-read)/1.2 var(--display);text-shadow:none}
+.pv-review-tag{margin-bottom:.15em;font:800 var(--t-small)/1.2 var(--read);color:var(--tint-edge,var(--ink-2));text-transform:none}
+.pv-review-tag [lang="vi"]{font-weight:400;color:var(--ink-2)}

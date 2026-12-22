@@ -1,0 +1,147 @@
+/* The Festival Mural, Family and Friends 6 Unit 3: presentation mode on a class screen.
+   Layout comes from ../_kit/present-base.css; this file sets its variables, then dresses the slides as the review
+   page does: a whitewashed wall, pictures taped up with painter's tape, paint-swatch buttons with a printed shadow,
+   the panel number brushed on in Rowdies. Lexend carries the reading; Mali is Kate's handwriting. */
+:root {
+  --display: "Rowdies", system-ui, sans-serif;
+  --read: "Lexend", system-ui, sans-serif;
+  --hand: "Mali", "Lexend", cursive;
+
+  --bg: #f7efe3; --ink: #2a1712; --ink-2: #5e4a40; --card: #fffaf2; --edge: #dcc7a8;
+  --bar: #3a1410; --bar-ink: #fff8ee;
+  --main: #f7a531; --main-edge: #2a1712; --main-ink: #2a1712;
+  --good: #24704a; --good-edge: #164a30; --good-pale: #dff1e6; --bad: #a3332a;
+  --focus: #3b4f9a;
+  /* sentence colours: the same values as the page's --c-* (mural.css) */
+  --c-ask: #3b4f9a; --c-ask-ink: #ffffff;
+  --c-be: #a3332a; --c-be-ink: #ffffff;
+  --c-who: #8fd0b8; --c-who-ink: #2a1712;
+  --c-key: #f7a531; --c-key-ink: #2a1712;
+
+  --tint: #f7a531; --tint-mid: #fcd9a0; --tint-pale: #fff1db; --tint-edge: #b8721a; --tint-ink: #2a1712;
+}
+/* one paint colour per panel; --tint-ink is the text on --tint */
+[data-tint="gold"]   { --tint: #f7a531; --tint-mid: #fcd9a0; --tint-pale: #fff1db; --tint-edge: #b8721a; --tint-ink: #2a1712; }
+[data-tint="chili"]  { --tint: #a3332a; --tint-mid: #f1bdb6; --tint-pale: #fbe7e3; --tint-edge: #74211b; --tint-ink: #ffffff; }
+[data-tint="mint"]   { --tint: #8fd0b8; --tint-mid: #cdebdf; --tint-pale: #ebf7f2; --tint-edge: #4f9a80; --tint-ink: #2a1712; }
+[data-tint="indigo"] { --tint: #3b4f9a; --tint-mid: #c3cbeb; --tint-pale: #e8ebf8; --tint-edge: #26356c; --tint-ink: #ffffff; }
+[data-tint="brick"]  { --tint: #c8643a; --tint-mid: #f2c6af; --tint-pale: #fbebe2; --tint-edge: #8f4322; --tint-ink: #ffffff; }
+[data-tint="sage"]   { --tint: #5f8a52; --tint-mid: #cbdcc2; --tint-pale: #edf3e9; --tint-edge: #3e5f35; --tint-ink: #ffffff; }
+[data-tint="rose"]   { --tint: #f19aa6; --tint-mid: #f9d2d8; --tint-pale: #fdeef0; --tint-edge: #b85e6b; --tint-ink: #2a1712; }
+[data-tint="sky"]    { --tint: #7fb7e0; --tint-mid: #cbe2f3; --tint-pale: #ebf4fb; --tint-edge: #3e7aa6; --tint-ink: #2a1712; }
+[data-tint="wall"]   { --tint: #3a1410; --tint-mid: #e3d3bd; --tint-pale: #f7efe3; --tint-edge: #1f0a07; --tint-ink: #fff8ee; }
+
+/* ---------- the wall ---------- */
+.pv-show { background-color: var(--bg); background-image: radial-gradient(60% 40% at 20% 10%, rgba(255, 255, 255, .55), transparent 70%), radial-gradient(50% 35% at 85% 70%, rgba(214, 196, 170, .3), transparent 70%); }
+.pv-top, .pv-foot { background: var(--bar); color: var(--bar-ink); }
+.pv-where-chapter { font-family: var(--display); font-weight: 700; }
+.pv-where-part { color: #f1dcc8; }
+.pv-tool { color: var(--ink); border-radius: 12px 4px 12px 4px; }
+.pv-top .pv-tool { box-shadow: 3px 3px 0 #1f0a07; }
+.pv-round { border-radius: 14px 5px 14px 5px; }
+
+/* ---------- start screen ---------- */
+.pv-start { background: #2a0e0b; }
+.pv-start-shade { background: linear-gradient(180deg, rgba(42, 14, 11, .1) 0%, rgba(42, 14, 11, .35) 40%, rgba(42, 14, 11, .92) 100%); }
+.pv-start-card { position: relative; background: var(--card); color: var(--ink); border-radius: 6px; box-shadow: 0 18px 30px -18px rgba(0, 0, 0, .6); }
+.pv-start-card::before, .pv-start-card::after { content: ""; position: absolute; top: -10px; width: 96px; height: 24px; background: #f3e2b3; opacity: .92; }
+.pv-start-card::before { left: 20px; transform: rotate(-4deg); }
+.pv-start-card::after { right: 20px; transform: rotate(3deg); }
+.pv-start-card .pv-start-title { font-family: var(--display); font-weight: 700; line-height: .95; color: var(--bar); }
+.pv-start-card .pv-start-title span { display: block; margin-top: .5em; font: 600 .3em/1.2 var(--read); color: var(--ink-2); }
+.pv-start-card .pv-start-vi { color: var(--ink-2); }
+.pv-start .pv-btn-main { background: var(--main); color: var(--main-ink); border: 3px solid var(--ink); border-radius: 12px 4px 12px 4px; font-family: var(--display); font-weight: 700; box-shadow: 5px 5px 0 var(--bad); }
+.pv-start .pv-btn-main:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--bad); }
+.pv-start .pv-btn-plain { border-radius: 12px 4px 12px 4px; }
+.pv-back-link { border-radius: 12px 4px 12px 4px; }
+.pv-mission { border-radius: 6px; border: 3px solid var(--tint); background: var(--card); }
+.pv-mission-pic { border-radius: 4px; }
+.pv-keys-box { border-radius: 8px; }
+
+/* ---------- pictures taped to the wall ---------- */
+.pv-pic.is-photo { position: relative; padding: clamp(8px, 1.2vmin, 14px); border-radius: 4px; background: var(--card); box-shadow: 0 16px 28px -18px rgba(42, 23, 18, .55); border-bottom: clamp(6px, 1vmin, 12px) solid var(--tint); }
+.pv-pic.is-photo::before { content: ""; position: absolute; left: 50%; top: -12px; width: clamp(70px, 10vmin, 120px); height: clamp(18px, 2.6vmin, 28px); margin-left: calc(clamp(70px, 10vmin, 120px) / -2); background: #f3e2b3; opacity: .92; transform: rotate(-2deg); z-index: 1; }
+.pv-pic.is-photo img { border-radius: 2px; }
+.pv-pic-small.is-photo { padding: clamp(5px, .7vmin, 9px); }
+.pv-pic-small.is-photo::before { display: none; }
+.pv-tile { border-radius: 4px; border: clamp(4px, .6vmin, 8px) solid var(--tint); background: var(--card); }
+.pv-tile img { border-radius: 2px; }
+.pv-tile-name { font-family: var(--read); font-weight: 700; border-radius: 4px; }
+.pv-thumbs img, .pv-thumbs .pv-pic { border-radius: 4px; }
+
+/* ---------- words and text ---------- */
+.pv-big { font-family: var(--display); font-weight: 700; letter-spacing: .005em; }
+.pv-kicker { border-radius: 4px; font-weight: 600; }
+.pv-example { border-radius: 8px; border: 3px dashed var(--tint-edge); background: var(--tint-pale); }
+.pv-chip { border-radius: 6px; }
+.pv-bubble { border-radius: 22px 22px 22px 6px; border: 3px solid var(--ink); }
+.pv-act-vi, .pv-vi-big { font-family: var(--hand); font-weight: 500; }
+
+/* ---------- covers: the panel number brushed on ---------- */
+.pv-cover-num { font-family: var(--display); font-weight: 700; border-radius: 50% 46% 52% 44%; box-shadow: 6px 6px 0 var(--bar); }
+.pv-cover-title { font-family: var(--display); font-weight: 700; }
+
+/* ---------- games on the wall ---------- */
+.pv-box-lid { border-radius: 6px 6px 14px 14px; background: var(--tint-pale); color: var(--ink); border: 4px solid var(--ink); box-shadow: inset 0 clamp(10px, 1.8vmin, 20px) 0 var(--tint); }
+.pv-box-lid b { font-family: var(--display); font-weight: 700; }
+.pv-wheel { box-shadow: 0 0 0 clamp(6px, 1vmin, 12px) var(--tint), 0 0 0 clamp(10px, 1.6vmin, 18px) var(--bar); }
+.pv-team { border-radius: 10px; }
+.pv-score { font-family: var(--display); font-weight: 700; }
+.pv-letter { border-radius: 6px; }
+.pv-letterbox { border-radius: 6px; }
+.pv-end .pv-big { font-family: var(--display); }
+.pv-scrub-tip { border-radius: 8px; }
+.pv-bar-show { border-radius: 12px 4px 12px 4px; }
+.pv-mini span { background: #f7a531; }
+
+/* ---------- the unit's own slide: which festival? ---------- */
+/* the picture stands alone beside the words (full height in immersive mode); the word sits on a paint swatch
+   that takes the festival's colour when the answer opens */
+.pv-festival { grid-template-columns: auto minmax(0, 1fr); }
+.pv-festival > .pv-pic img { height: min(52vh, 560px); max-width: min(42vw, 720px); }
+.pv-fest-tile { --fc: #fffaf2; justify-self: start; padding: .2em .6em; border-radius: 4px; background: var(--fc); color: var(--ink); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); transition: background-color .4s ease; }
+.pv-fest-word { font: 700 clamp(26px, 4.6vmin, 60px)/1.05 var(--display); margin: 0; }
+.pv-fest-tile.is-open[data-fest="kimchi"] { --fc: #f4c4bd; }
+.pv-fest-tile.is-open[data-fest="garlic"] { --fc: #fbe6b0; }
+.pv-fest-tile.is-open[data-fest="moon"] { --fc: #c9d1f0; }
+.pv-fest-opts { justify-self: stretch; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1.4vmin, 18px); margin: 0; padding: 0; list-style: none; }
+.pv-fest-opts li { display: grid; justify-items: center; gap: 4px; padding: clamp(10px, 1.6vmin, 18px); border-radius: 12px 4px 12px 4px; background: var(--card); border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); text-align: center; transition: opacity .3s ease, background-color .3s ease; }
+.pv-fest-opts svg { width: clamp(44px, 7vmin, 88px); height: clamp(44px, 7vmin, 88px); fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.pv-fest-opts .f-kimchi svg { stroke: #a3332a; } .pv-fest-opts .f-garlic svg { stroke: #8a6414; } .pv-fest-opts .f-moon svg { stroke: #3b4f9a; }
+.pv-fest-opts b { font: 600 var(--t-body, 22px)/1.15 var(--read); }
+.pv-fest-opts span { font-size: var(--t-small); color: var(--ink-2); }
+.pv-fest-opts li.is-right { border-color: var(--good); background: var(--good-pale); box-shadow: 4px 4px 0 var(--good-edge); }
+.pv-fest-opts li.is-right b::before { content: "✓ "; color: var(--good); }
+.pv-fest-opts li.is-out { opacity: .35; }
+.pv-festival .pv-verdict { font-size: var(--t-head); }
+[data-immersive] .pv-festival .pv-fest-opts li, [data-immersive] .pv-festival .pv-fest-tile { color: var(--ink); text-shadow: none; }
+@media (max-width: 760px) { .pv-festival { grid-template-columns: 1fr; } .pv-fest-tile { justify-self: center; } .pv-festival > .pv-pic img { height: 30vh; max-width: 80vw; } }
+
+/* ---------- today's mural panel, full-screen slides and the mural notes (lesson opening, immersive, unit review) ----------
+   The club wall at dusk: quarters behind a deep brick frame, the badge in the middle a paint-tin lid with a marigold rim
+   and a strip of painter's tape, numbers on paint swatches; Rowdies titles stay at its bold 700. No eyebrow labels. */
+.pv-kicker, .pv-cover-kicker { display: none; }
+.pv-intro, .pv-quad, .pv-storyall-grid > li { background: #2a0e0b; }
+.pv-quad .pv-plan-num { border-radius: 12px 4px 12px 4px; background: #f7a531; color: #2a1712; font-family: var(--display); font-weight: 700; box-shadow: 3px 3px 0 #a3332a; }
+.pv-quad .pv-plan-icon svg { stroke: #f7a531; }
+.pv-quad.is-here { box-shadow: inset 0 0 0 6px #f7a531; }
+.pv-quad-chips li { border-radius: 6px; background: #fffaf2; color: #2a1712; }
+.pv-intro-badge { background: #fffaf2; box-shadow: 0 0 0 8px #3a1410, 0 0 0 12px #f7a531, 0 24px 46px -14px rgba(0, 0, 0, .7); }
+.pv-intro-badge::before { content: ""; position: absolute; top: -8px; left: 31%; width: 38%; height: clamp(16px, 2.4vmin, 24px); background: #f3e2b3; opacity: .92; transform: rotate(-3deg); }
+.pv-intro-num { border-radius: 50% 46% 52% 44%; background: #a3332a; color: #fff8ee; font-family: var(--display); font-weight: 700; }
+.pv-intro-badge .pv-intro-title { color: #3a1410; }
+.pv-cover-hero, .pv-cover-chip, .pv-intro-badge .pv-intro-title, .pv-review-name, .pv-rmap-name, .pv-cando-name { font-family: var(--display); font-weight: 700; }
+.pv-cover-chip .pv-cover-num { border-radius: 50% 46% 52% 44%; }
+.pv-cover-full .pv-cover-count { border-radius: 12px 4px 12px 4px; background: #f7a531; color: #2a1712; }
+.pv-review-grid li { border-radius: 4px; border-bottom: 8px solid var(--tint); box-shadow: 0 14px 24px -16px rgba(42, 23, 18, .55), 0 0 0 2px var(--edge); }
+.pv-rmap li, .pv-cando-list > li { border-radius: 6px; }
+.pv-goal-list.is-done .pv-goal-check { border-radius: 12px 4px 12px 4px; border-color: #b8721a; background: #f7a531; }
+.pv-goal-list.is-done .pv-goal-check svg { stroke: #2a1712; }
+.pv-cando-done img { border-radius: 4px; border: 10px solid #fffaf2; box-shadow: 0 0 0 3px #3a1410, 0 18px 30px -16px rgba(42, 23, 18, .6); }
+.pv-cando-done .pv-big { color: #3a1410; }
+[data-immersive] .pv-slide.is-imm > .pv-pic::before { display: none; }   /* no tape on a full-height picture */
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  .pv-start .pv-btn-main:active { transform: none; }
+}
