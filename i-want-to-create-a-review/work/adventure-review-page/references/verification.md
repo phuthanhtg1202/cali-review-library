@@ -82,7 +82,8 @@ that no slide shows. It taps through every kit game and question: the tapped box
 again, exactly one option is right, Next still works. It also prints each lesson's slides and clicks.
 
 It does not know a unit's own `kinds`: test those by hand (wrong tap, right tap, Next, Back). Contrast is an estimate,
-so look at a slide before changing its colours. Always look at the slides you changed: a measured slide can
+so look at a slide before changing its colours. The measuring runs leave out the blurred picture behind a slide
+(`--shots` keeps it). Always look at the slides you changed: a measured slide can
 still be ugly. After a kit change run it on every kit unit, two at a time, and compare with the run before the change:
 
 ```

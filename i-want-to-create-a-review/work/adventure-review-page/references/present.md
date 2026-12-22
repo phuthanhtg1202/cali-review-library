@@ -149,6 +149,18 @@ does it (read its `present.js` before writing yours):
 - **Writing:** notes first, then the notes become a sentence.
 - **Sounds:** hear a word, pick its spelling.
 
+More ways that worked, in Book 2 (`ff2-unit4-milkshake-diner`, `ff2-unit5-school-gates`; use another shape in the next unit):
+
+- **Story, afterwards:** its pictures out of order, tapped back into order and then retold; a line and four names
+  (who says it?); yes or no about the story, with the line that proves it.
+- **Song:** tap each number or word when it is sung; the missing word of each line, two choices that rhyme; verses
+  sung with one line from memory; the whole song with its action words marked.
+- **Chant:** tap every word with the sound; tap the picture that ends the line; two teams say it in turns.
+- **Reading for young ones:** tap what you guess the text will say, read one part at a time with one thing to find, see
+  the whole text, then check each guess against the sentence that says so.
+- **Writing:** tap the words that need a capital letter; `?` or `.`; choices that build the child's own sentences, then
+  the same sentences with blanks to write. A picture that changes with the choices (a self-portrait) makes them want to.
+
 Then check that later questions match: no question before its text, and not the same questions twice in a lesson.
 
 ### Calm motion
@@ -323,6 +335,10 @@ the kit's elements with CSS; if the show needs something the kit can't do, chang
 - An `=` between two things that are not equal ("People travel." and "People will travel."): `mark: "→"` (`content.md`).
 - Long phrases as picture labels touching each other, the last row of a review grid under the slide bar, the third
   grammar rule missing from today's plan. The kit now handles these; a unit's own sizes can bring them back.
+- Two rules in one step (`formula: "do + not → don’t\ndoes + not → doesn’t"`): put a line break between them, and the kit
+  draws one line for each rule. Without it the end of one rule and the start of the next share a block.
+- A small word lost in a made-up question ("Where can you find field?"): read every sentence a kind builds from the word
+  list, with every word.
 - `[style*="--n:3"]` as a selector: browsers rewrite inline styles, so it stops matching. Use a `data-` attribute.
 
 ## 6. Checks

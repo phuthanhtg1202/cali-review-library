@@ -399,6 +399,7 @@ button.pv-letterbox:not(.is-shown):hover{background:var(--tint-pale)}
 
 .pv-pattern-title{font:800 var(--t-head)/1.1 var(--display)}
 .pv-formula{font-size:var(--t-line)}
+.pv-pattern .pv-formula.is-rule{font-size:calc(var(--t-line) * .72)}
 .pv-examples{display:grid;gap:clamp(6px,1.4vh,16px);width:100%}
 .pv-examples li{display:grid;gap:2px;padding:.3em .8em;background:var(--card);font:700 var(--t-head)/1.15 var(--read)}
 .pv-examples li.is-new{animation:popIn .45s cubic-bezier(.3,1.5,.5,1) both}
@@ -676,7 +677,12 @@ button.pv-letterbox:not(.is-shown):hover{background:var(--tint-pale)}
 [data-immersive] .pv-slide.is-imm>.pv-text .pv-vi,[data-immersive] .pv-slide.is-imm>.pv-text .pv-counter span{color:rgba(255,255,255,.88)}
 [data-immersive] .pv-slide.is-imm>.pv-text .pv-vi-big{color:#fff}
 /* anything drawn on a light card keeps dark text */
-[data-immersive] .pv-slide.is-imm>.pv-text :is(.pv-example,.pv-bubble,.pv-chip,.b-ask,.b-be,.b-who,.b-key,.b-plain,.pv-options li,.pv-letter,.pv-reply,.pv-letterbox,.pv-examples li,.pv-gsteps li,.pv-recall li,.pv-match-words li,.pv-num,.pv-no,.pv-yes,.pv-abc button,.pv-passage,.pv-gintro-key span){color:var(--ink);text-shadow:none}
+[data-immersive] .pv-slide.is-imm>.pv-text :is(.pv-example,.pv-bubble,.pv-chip,.b-plain,.pv-options li,.pv-letter,.pv-reply,.pv-letterbox,.pv-examples li,.pv-gsteps li,.pv-recall li,.pv-match-words li,.pv-num,.pv-no,.pv-yes,.pv-abc button,.pv-passage,.pv-gintro-key span){color:var(--ink);text-shadow:none}
+/* the sentence blocks keep the unit's own letter colour for each block colour */
+[data-immersive] .pv-slide.is-imm>.pv-text :is(.pv-chip.b-ask,.pv-chip .b-ask){color:var(--c-ask-ink);text-shadow:none}
+[data-immersive] .pv-slide.is-imm>.pv-text :is(.pv-chip.b-be,.pv-chip .b-be){color:var(--c-be-ink);text-shadow:none}
+[data-immersive] .pv-slide.is-imm>.pv-text :is(.pv-chip.b-who,.pv-chip .b-who){color:var(--c-who-ink);text-shadow:none}
+[data-immersive] .pv-slide.is-imm>.pv-text :is(.pv-chip.b-key,.pv-chip .b-key){color:var(--c-key-ink);text-shadow:none}
 [data-immersive] .pv-slide.is-imm>.pv-text .pv-example{background:rgba(255,255,255,.95);border-radius:16px}
 [data-immersive] .pv-slide.is-imm>.pv-text .pv-example+.pv-vi{font-size:var(--t-read)}
 [data-immersive] .pv-slide.is-imm>.pv-text .pv-bad{color:#fff}

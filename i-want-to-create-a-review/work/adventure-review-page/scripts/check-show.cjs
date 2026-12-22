@@ -64,7 +64,8 @@ async function open(browser, [width, height], scale = 1) {
   const p = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: scale });
   p.on("pageerror", (e) => faults.push(`page error: ${String(e).slice(0, 140)}`));
   await p.goto(`http://127.0.0.1:${server.address().port}/${unit}/present.html`);
-  await p.addStyleTag({ content: "*{animation:none!important;transition:none!important}.pv-backdrop{filter:none!important}" });
+  /* the blurred picture behind a slide is slow to draw: the measuring runs leave the blur out, the pictures keep it */
+  await p.addStyleTag({ content: `*{animation:none!important;transition:none!important}${argv.includes("--shots") ? "" : ".pv-backdrop{filter:none!important}"}` });
   await p.evaluate(() => PeaPresent.show.go(0));
   return p;
 }
