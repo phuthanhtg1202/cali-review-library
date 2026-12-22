@@ -1,0 +1,122 @@
+/* Tick-Tock Day presentation mode: a bedside on a class screen. Each lesson is one hour of the day and takes that
+   hour's sky; things to tap are paper cards; clocks are drawn by code. Layout comes from ../_kit/present-base.css. */
+:root {
+  --display: "Phudu", "M PLUS Rounded 1c", system-ui, sans-serif;
+  --read: "M PLUS Rounded 1c", system-ui, sans-serif;
+
+  --bg: #fff8ee; --ink: #241c2e; --ink-2: #534a60; --card: #fffdf9; --edge: #eadfcd;
+  --bar: #8f1a98; --bar-ink: #fff;
+  --main: #ffd166; --main-edge: #d99a16; --main-ink: var(--ink);
+  --good: #2f7d3a; --good-edge: #215a29; --good-pale: #e2f2e4; --bad: #a8321f;
+  --focus: #2563a8;
+  --c-ask: #bfe0f7; --c-be: #ffe39a; --c-who: #cdeac6; --c-key: #ffc3ae;
+
+  --tint: #ffd166; --tint-mid: #ffe39a; --tint-pale: #fff6dc; --tint-edge: #d99a16; --tint-ink: var(--ink);
+}
+[data-tint="dawn"] { --tint: #ff9a76; --tint-mid: #ffd0bd; --tint-pale: #fff0e6; --tint-edge: #cc5e38; --tint-ink: #241c2e; }
+[data-tint="morning"] { --tint: #2563a8; --tint-mid: #c6ddf4; --tint-pale: #eaf4fc; --tint-edge: #174479; --tint-ink: #fff; }
+[data-tint="noon"] { --tint: #ffd166; --tint-mid: #ffe6a8; --tint-pale: #fff7df; --tint-edge: #8a5c00; --tint-ink: #241c2e; }
+[data-tint="sunset"] { --tint: #b5452f; --tint-mid: #f5c3b6; --tint-pale: #fdebe6; --tint-edge: #85301f; --tint-ink: #fff; }
+[data-tint="bus"] { --tint: #1d7f6e; --tint-mid: #bfe6dd; --tint-pale: #e6f5f1; --tint-edge: #12594d; --tint-ink: #fff; }
+[data-tint="evening"] { --tint: #6a53c0; --tint-mid: #d8d0f4; --tint-pale: #f0edfc; --tint-edge: #48368c; --tint-ink: #fff; }
+[data-tint="water"] { --tint: #0f7d9c; --tint-mid: #bbe4f0; --tint-pale: #e4f5fa; --tint-edge: #0a5a71; --tint-ink: #fff; }
+[data-tint="night"] { --tint: #2a2f66; --tint-mid: #cfd3f2; --tint-pale: #eef0fb; --tint-edge: #171a3d; --tint-ink: #fff; }
+
+/* ---------- the bedside ---------- */
+.pv-start-shade { background: linear-gradient(100deg, rgba(30, 12, 44, .86) 0%, rgba(30, 12, 44, .52) 50%, rgba(30, 12, 44, .08) 100%); }
+.pv-show { background: linear-gradient(180deg, var(--tint-pale, #fff6dc), var(--bg) 70%); }
+.pv-mission { border-radius: 22px; box-shadow: 0 0 0 4px var(--tint); }
+.pv-mission-pic { border-radius: 16px; }
+.pv-pic.is-photo { padding: 8px; border-radius: 26px; background: var(--card); box-shadow: 0 18px 30px -20px rgba(36, 28, 46, .55); }
+.pv-example { border-radius: 18px; box-shadow: 0 0 0 3px var(--tint); }
+.pv-kicker { border-radius: 999px; }
+.pv-chip { border-radius: 14px; }
+.pv-tile { border-radius: 20px; }
+
+/* ---------- clocks ---------- */
+.clock { display: block; width: 100%; height: 100%; overflow: visible; }
+.c-face { fill: #fffdf9; stroke: #8f1a98; stroke-width: 6; }
+.c-num { font: 800 9px/1 var(--display); fill: #241c2e; text-anchor: middle; }
+.c-min { stroke: #2563a8; stroke-width: 3.2; stroke-linecap: round; }
+.c-hour { stroke: #c0432b; stroke-width: 5.6; stroke-linecap: round; }
+.c-pin { fill: #241c2e; }
+.c-bell { fill: #ffd166; stroke: #8f1a98; stroke-width: 3; stroke-linejoin: round; }
+.c-leg, .c-top { stroke: #8f1a98; stroke-width: 6; stroke-linecap: round; fill: none; }
+
+/* ---------- things to tap ---------- */
+.tt-pick { display: flex; flex-wrap: wrap; justify-content: center; gap: .6em; margin: .5em 0 0; padding: 0; list-style: none; }
+.tt-pick li { display: grid; place-items: center; min-height: 2.4em; padding: .35em .9em; border-radius: 18px; background: var(--card); color: var(--ink); box-shadow: 0 4px 0 var(--edge), 0 0 0 3px var(--tint); font: 700 clamp(18px, 2.3vw, 32px)/1.25 var(--read); cursor: pointer; }
+.tt-pick li.is-right, .tt-pick li.is-on { background: var(--good); color: #fff; box-shadow: 0 4px 0 var(--good-edge); }
+.tt-pick li.is-dim { opacity: .4; }
+.tt-pick li.is-miss { opacity: .45; text-decoration: line-through; cursor: default; }
+.tt-pick.is-nums { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .4em; }
+.tt-pick.is-nums li { padding: .2em; min-height: 2.2em; }
+.tt-pick.is-clocks { flex-wrap: nowrap; }
+.tt-pick.is-clocks li { width: clamp(92px, 11vw, 180px); aspect-ratio: 1; padding: .3em; border-radius: 50%; }
+.tt-pick.is-small li { font-size: clamp(16px, 1.8vw, 24px); }
+.tt-again { margin: .3em 0 0; color: var(--bad); font-weight: 800; }
+.tt-note { margin: .2em 0; font-weight: 700; color: inherit; }
+.tt-para { margin: .1em 0; font: 700 clamp(22px, 2.9vw, 42px)/1.35 var(--read); }
+
+/* ---------- the unit's own slides ---------- */
+.pv-setclock, .pv-lab { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 3vw; text-align: center; }
+.pv-setclock > .pv-kicker, .pv-lab > .pv-kicker { grid-column: 1 / -1; justify-self: center; }
+.tt-big-clock { height: min(56vh, 40vw); }
+.tt-mini { width: clamp(70px, 8vw, 130px); height: auto; margin: 0 auto .3em; }
+.tt-tank { position: relative; height: min(54vh, 38vw); overflow: hidden; border-radius: 26px; border: 8px solid var(--card); background: linear-gradient(180deg, #fff 0 34%, #9fdcf2 34%, #3f9fc6); box-shadow: 0 18px 30px -20px rgba(36, 28, 46, .55); }
+.tt-tank img { position: absolute; left: 28%; top: 3%; width: 44%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px; transition: top 1.1s ease; }
+.tt-tank.does-float img { top: 17%; }
+.tt-tank.does-sink img { top: 62%; }
+
+.pv-song .pv-text { max-width: 60em; margin: 0 auto; text-align: center; }
+.tt-lines { display: grid; gap: .45em; margin: .4em 0 0; padding: 0; list-style: none; }
+.tt-lines li { padding: .4em .8em; border-radius: 16px; background: var(--card); color: var(--ink); text-shadow: none; font: 700 clamp(18px, 2.2vw, 30px)/1.35 var(--read); }
+.tt-lines li.is-now { box-shadow: 0 0 0 4px var(--tint); }
+.tt-lines li b { color: #8f1a98; }
+.tt-lines li .pv-vi { margin: 0; font-size: .7em; font-weight: 400; color: var(--ink-2); text-shadow: none; }
+.pv-hide-word { display: inline-block; min-width: 3em; border-bottom: 4px solid var(--tint); color: transparent; cursor: pointer; }
+.pv-hide-word.is-back { color: #8f1a98; }
+
+.pv-readall { text-align: center; }
+.tt-text { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7em 1.2em; margin: .5em 0 0; padding: 0; list-style: none; text-align: left; }
+.tt-text li { display: grid; grid-template-columns: clamp(64px, 8vw, 130px) minmax(0, 1fr); gap: .7em; align-items: center; padding: .4em; border-radius: 16px; background: var(--card); }
+.tt-text img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; }
+.tt-text p { margin: 0; font: 400 clamp(15px, 1.6vw, 23px)/1.4 var(--read); }
+
+.pv-writing { text-align: center; }
+.tt-note-pad { display: grid; gap: .6em; width: min(100%, 62em); margin: .6em auto 0; padding: 0; list-style: none; }
+.tt-note-pad li { display: flex; flex-wrap: wrap; gap: .5em 1em; align-items: center; justify-content: space-between; padding: .5em 1em; border-radius: 18px; background: var(--card); }
+.tt-note-pad p { margin: 0; font: 700 clamp(20px, 2.4vw, 34px)/1.4 var(--read); }
+.tt-note-pad b { color: #8f1a98; border-bottom: 4px solid var(--main); }
+.tt-note-pad .tt-pick { margin: 0; }
+.tt-blank { display: inline-block; width: 6em; height: 1em; border-bottom: 4px solid var(--ink); }
+
+.pv-day { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1fr) minmax(0, 1.3fr); grid-template-rows: auto minmax(0, 1fr) auto; align-items: center; gap: 1vh 2vw; text-align: center; }
+.pv-day > .pv-kicker { grid-column: 1 / -1; justify-self: center; }
+.tt-day-clock { height: min(32vh, 20vw); }
+.tt-day-pic { margin: 0; }
+.tt-day-pic img { width: 100%; max-height: 40vh; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 22px; filter: blur(22px); }
+.tt-day-pic { overflow: hidden; border-radius: 22px; }
+.tt-day-pic.is-open img { filter: none; }
+.tt-strip { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+.tt-strip li { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 10px; background: #dfe2f2; }
+.tt-strip li img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tt-strip li span { position: absolute; left: 4px; bottom: 2px; padding: 0 5px; border-radius: 8px; background: var(--card); font: 800 clamp(11px, 1.1vw, 16px)/1.3 var(--read); }
+
+.pv-whattime .pv-line { font-size: clamp(18px, 2.3vw, 34px); }
+.pv-whattime .tt-pick.is-clocks li { width: clamp(84px, 8.5vw, 150px); }
+.pv-whattime .pv-vi, .pv-whattime .tt-note { margin-block: .1em; }
+.pv-rmap img { max-height: 19vh; }
+
+@media (max-width: 760px) {
+  .pv-setclock, .pv-lab, .pv-day { grid-template-columns: 1fr; grid-template-rows: none; }
+  .tt-big-clock { height: 56vw; }
+  .tt-tank { height: 52vw; }
+  .tt-day-clock { height: 34vw; }
+  .tt-strip { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .tt-text { grid-template-columns: 1fr; }
+  .tt-pick.is-clocks li { width: 26vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
