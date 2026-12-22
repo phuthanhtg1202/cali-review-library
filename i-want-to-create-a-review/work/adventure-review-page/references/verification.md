@@ -1,8 +1,8 @@
 # Verifying a page
 
-There is usually no browser in this environment, so checks are in layers: syntax, content, page rules, a
-stub-DOM render of every view, and a preview the user looks at. Run them all; none replaces the others.
-`S=.claude/skills/adventure-review-page/scripts` below.
+Checks are in layers: syntax, content, page rules, a stub-DOM render of every view, the presentation in a real
+browser, and a preview the user looks at. Run them all; none replaces the others.
+`S=i-want-to-create-a-review/work/adventure-review-page/scripts` below (from the repo's root).
 
 ## 1. Syntax
 
@@ -68,7 +68,28 @@ The stub DOM cannot click; behaviour behind clicks (flipping cards, picking buil
 mission) is only checked as far as the render of each view shows it. Test unit code that holds state (a quiz
 engine, a mission counter) with a small node script against the same stub when it is new.
 
-## 5. Games data
+## 5. The presentation in a browser: `check-show.cjs`
+
+```
+node $S/check-show.cjs public/reviews/<unit>                       # both checks, 1366x768 and 1920x1080 (about 30 s)
+node $S/check-show.cjs public/reviews/<unit> --shots 37:4,79       # pictures of slide 37 step 4 and slide 79, to look at
+```
+
+It needs Playwright and Chromium, which the cloud sessions have; without them it says so and exits 2, and the
+report must say this check was not run. It opens every slide at every step and reports text outside its place (✗), then
+as warnings: labels touching, low contrast, slides shrunk below 80%, and a reading, song, chant, listening or writing
+that no slide shows. It taps through every kit game and question: the tapped box opens, wrong answers can be tried
+again, exactly one option is right, Next still works. It also prints each lesson's slides and clicks.
+
+It does not know a unit's own `kinds`: test those by hand (wrong tap, right tap, Next, Back). Contrast is an estimate,
+so look at a slide before changing its colours. Always look at the slides you changed: a measured slide can
+still be ugly. After a kit change run it on every kit unit, two at a time, and compare with the run before the change:
+
+```
+grep -l "_kit/present-kit.js" public/reviews/*/present.html | xargs -n1 dirname | xargs -P 2 -I{} node $S/check-show.cjs {} --size 1366x768
+```
+
+## 6. Games data
 
 ```
 node tools/build-review-games.mjs <unit>
@@ -78,7 +99,7 @@ Run it for the one unit. Every lesson should have match pairs and trail question
 `words` lack `word`/`vi`. If `git status` shows other units' `review-games-data.js` changed, revert them: that
 drift is not part of this job. The tool must not add an `auto.js` line to a kit page's `index.html`.
 
-## 6. Preview the user can open
+## 7. Preview the user can open
 
 ```
 python3 -I $S/stage-preview.py public/reviews/<unit> /tmp/preview-<unit>
@@ -90,9 +111,24 @@ the Present button (or `present.html` in the address) opens it. The script copie
 folder the page uses as `name/` and rewrites the references (folders starting with `_` are reserved in
 artifacts), keeps fonts local, and fails if anything still points outside the folder.
 
-## 7. What stays unchecked
+## 8. On main
 
-Say this plainly in the report: how the page **looks** on a real phone, tablet and laptop (crops, type size,
-colour contrast, spacing, the landing), sound and speech, and touch feel were not seen. The user or a teacher
-should open the preview on a phone and a laptop and try one lesson, the grammar, the big review and one game,
-and the presentation on a projector or a large screen: is the type big enough from the back of the room.
+Main is the live site: Cloudflare serves `public/` from it. Merge only when the user says so for this work, and only
+this work (`git diff --stat origin/main` first: a branch can carry another unit that was never published). Then check
+the build, because a push is not yet a live page:
+
+```
+gh api repos/<owner>/<repo>/commits/<sha>/check-runs --jq '.check_runs[]|[.name,.status,.conclusion]|@tsv'
+```
+
+`Workers Builds` has failed on and off for files that built fine before. The log is only in the Cloudflare dashboard,
+so give the user the check's `details_url` and ask them to retry it or paste the last lines. Never say a page is live
+when its build failed. A number the user can see (the slide count, "1 / 232") tells them which version they have.
+
+## 9. What stays unchecked
+
+Say this plainly in the report: the review page itself was only drawn in a stub (its look on a real phone, tablet and
+laptop was not seen unless you opened it), and sound, speech and touch feel were not tried. The presentation was
+measured on a computer's browser, not on the classroom's projector. The user or a teacher should open the preview on a
+phone and a laptop and try one lesson, the grammar, the big review and one game, and the presentation on a
+large screen: is the type big enough from the back of the room.
