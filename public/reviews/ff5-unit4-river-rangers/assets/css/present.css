@@ -1,0 +1,171 @@
+/* River Rangers, Family and Friends 5 Unit 4: presentation mode on a class screen.
+   Layout comes from ../_kit/present-base.css; this file sets its variables, then dresses the slides as the review page does:
+   a carved wooden frame round recycled kraft paper, pictures pinned up like park notices, games drawn as ranger kit.
+   Paytone One carries the signs and the big word; Signika the reading; Itim the Vietnamese and the ranger's notes. */
+:root {
+  --display: "Paytone One", "Signika", system-ui, sans-serif;
+  --read: "Signika", system-ui, sans-serif;
+  --hand: "Itim", "Signika", cursive;
+
+  --bg: #f3ead8; --ink: #1f1a14; --ink-2: #55473a; --card: #fffdf7; --edge: #dccaa5;
+  --bar: #3a2618; --bar-ink: #fff8ec;
+  --main: #9ad94f; --main-edge: #6aa62a; --main-ink: #1f1a14;
+  --good: #2e7d4f; --good-edge: #1f5a37; --good-pale: #e3f1d6; --bad: #c0472b;
+  --focus: #1b6fa8;
+  --c-ask: #1b6fa8; --c-ask-ink: #ffffff;
+  --c-be: #2e7d4f; --c-be-ink: #ffffff;
+  --c-who: #f4a259; --c-who-ink: #1f1a14;
+  --c-key: #9ad94f; --c-key-ink: #1f1a14;
+
+  --tint: #2e7d4f; --tint-mid: #cfe6d3; --tint-pale: #eaf5ec; --tint-edge: #1f5a37; --tint-ink: #ffffff;
+}
+/* one colour per stop; --tint-ink is the text on --tint */
+[data-tint="moss"]  { --tint: #2e7d4f; --tint-mid: #cfe6d3; --tint-pale: #eaf5ec; --tint-edge: #1f5a37; --tint-ink: #ffffff; }
+[data-tint="river"] { --tint: #1b6fa8; --tint-mid: #c6e1f2; --tint-pale: #e8f3fa; --tint-edge: #124f7a; --tint-ink: #ffffff; }
+[data-tint="clay"]  { --tint: #f4a259; --tint-mid: #fbd9b8; --tint-pale: #fff1e3; --tint-edge: #c0742e; --tint-ink: #1f1a14; }
+[data-tint="bark"]  { --tint: #8b5e34; --tint-mid: #e6cfb4; --tint-pale: #f7ede1; --tint-edge: #5a3b24; --tint-ink: #ffffff; }
+[data-tint="leaf"]  { --tint: #9ad94f; --tint-mid: #dcf1c4; --tint-pale: #f1f9e6; --tint-edge: #6aa62a; --tint-ink: #1f1a14; }
+[data-tint="sky"]   { --tint: #7cc3e6; --tint-mid: #d6ecf6; --tint-pale: #eef7fb; --tint-edge: #3f93bd; --tint-ink: #1f1a14; }
+[data-tint="reed"]  { --tint: #6b7f2a; --tint-mid: #dde5bf; --tint-pale: #f2f5e6; --tint-edge: #4b5a1c; --tint-ink: #ffffff; }
+[data-tint="sun"]   { --tint: #f2c94c; --tint-mid: #fbeab3; --tint-pale: #fdf6dc; --tint-edge: #b8901a; --tint-ink: #1f1a14; }
+[data-tint="deep"]  { --tint: #3a2618; --tint-mid: #e2d3bf; --tint-pale: #f5ede2; --tint-edge: #24170e; --tint-ink: #fff8ec; }
+
+/* ---------- the stage: kraft paper in a wooden frame ---------- */
+.pv-show { background-color: var(--bg);
+  background-image: radial-gradient(circle at 20% 30%, rgba(139, 94, 52, .07) 0 1px, transparent 2px), radial-gradient(circle at 70% 80%, rgba(46, 125, 79, .06) 0 1px, transparent 2px);
+  background-size: 23px 23px, 31px 31px; box-shadow: inset 0 0 0 10px #8b5e34; }
+.pv-top, .pv-foot { background: var(--bar); color: var(--bar-ink); }
+.pv-where-chapter { font-family: var(--display); font-weight: 400; }
+.pv-where-part { color: #f2dcbc; }
+.pv-tool { color: var(--ink); }
+
+/* ---------- start screen: a park sign over the river ---------- */
+.pv-start { background: #24170e; }
+.pv-start-shade { background: linear-gradient(0deg, rgba(31, 26, 20, .9) 0%, rgba(31, 26, 20, .45) 45%, rgba(31, 26, 20, .05) 80%); }
+.pv-start-card { color: #fff3dc; border-radius: 14px;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .06) 0 3px, transparent 3px 9px), linear-gradient(180deg, #a9753f, #8b5e34);
+  box-shadow: inset 0 0 0 5px #6e4626, 0 18px 40px rgba(0, 0, 0, .45); }
+.pv-start-card .pv-start-title { font-family: var(--display); font-weight: 400; line-height: 1; color: #fff3dc; text-shadow: 0 -2px 0 rgba(0, 0, 0, .3); }
+.pv-start-card .pv-start-title span { display: block; margin-top: .5em; font: 600 .3em/1.2 var(--read); color: #fbe9cd; text-shadow: none; }
+.pv-start-card .pv-start-vi { color: #fbe9cd; font-family: var(--hand); }
+.pv-start .pv-btn-main { background: var(--main); color: var(--main-ink); border-radius: 12px; font-family: var(--display); font-weight: 400; }
+.pv-start .pv-btn-plain { border-radius: 12px; }
+.pv-back-link { border-radius: 10px; }
+.pv-mission { border-radius: 12px; box-shadow: 0 0 0 4px var(--tint); }
+.pv-mission-pic { border-radius: 8px; }
+.pv-keys-box { border-radius: 12px; }
+
+/* ---------- pictures pinned up like park notices ---------- */
+.pv-pic.is-photo { position: relative; padding: clamp(8px, 1.2vmin, 14px); border-radius: 10px; background: var(--card); box-shadow: 0 0 0 clamp(4px, .6vmin, 7px) #8b5e34, 0 16px 30px -12px rgba(58, 38, 24, .45); }
+.pv-pic.is-photo::before { content: ""; position: absolute; top: -9px; left: 50%; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: var(--tint); box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .2); }
+.pv-pic.is-photo img { border-radius: 6px; }
+.pv-pic-small.is-photo { padding: clamp(5px, .7vmin, 9px); }
+.pv-pic-small.is-photo::before { width: 12px; height: 12px; top: -6px; margin-left: -6px; }
+.pv-tile { border-radius: 10px; box-shadow: 0 0 0 clamp(4px, .6vmin, 8px) var(--tint); }
+.pv-tile img { border-radius: 6px; }
+.pv-tile-name { font-family: var(--read); font-weight: 700; border-radius: 8px; }
+.pv-thumbs img, .pv-thumbs .pv-pic { border-radius: 8px; }
+
+/* ---------- words and text ---------- */
+.pv-big { font-family: var(--display); font-weight: 400; letter-spacing: .005em; color: var(--ink); }
+.pv-kicker { border-radius: 8px; font-weight: 700; }
+.pv-example { border-radius: 12px; box-shadow: 0 0 0 3px var(--tint); }
+.pv-chip { border-radius: 8px; }
+.pv-bubble { border-radius: 18px 18px 18px 6px; border: 3px solid #8b5e34; }
+.pv-act-vi, .pv-vi-big { font-family: var(--hand); font-weight: 400; }
+.pv-vi { font-family: var(--hand); }
+
+/* ---------- covers: a round trail badge with the stop number ---------- */
+.pv-cover-num { font-family: var(--display); font-weight: 400; border-radius: 50%; box-shadow: inset 0 0 0 6px var(--tint-edge), 0 6px 0 #6e4626; }
+.pv-cover-title { font-family: var(--display); font-weight: 400; }
+
+/* ---------- games as ranger kit ---------- */
+.pv-box-lid { border-radius: 12px; background: var(--tint); color: var(--tint-ink);
+  background-image: repeating-linear-gradient(0deg, rgba(0, 0, 0, .06) 0 3px, transparent 3px 9px); box-shadow: inset 0 0 0 4px rgba(0, 0, 0, .14); }
+.pv-guess-box { border-radius: 8px; }
+.pv-score { font-family: var(--display); font-weight: 400; }
+.pv-scrub-tip { border-radius: 8px; }
+.pv-bar-show { border-radius: 10px; }
+.pv-mini span { background: var(--main); }
+.pv-trail { border-radius: 10px; }
+.pv-end { font-family: var(--display); }
+
+/* ---------- the unit's own slide: then or now? ---------- */
+.pv-tn { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(14px, 3vmin, 40px); align-items: center; }
+.pv-tn-pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(10px, 2vmin, 24px); }
+.pv-tn-side { position: relative; margin: 0; }
+.pv-tn-side .pv-pic { max-height: 46vh; }
+.pv-tn-side .pv-pic img { max-height: 40vh; object-fit: cover; }
+.pv-tn-side.is-then .pv-pic img { filter: sepia(.45) saturate(.8); }
+.pv-tn-side.is-done { opacity: .75; }
+.pv-tn-side.is-new { animation: pv-tn-fade .6s ease-out both; }
+.pv-tn-tag { position: absolute; z-index: 2; top: 8px; left: 8px; padding: 2px 12px; border-radius: 8px; background: #3a2618; color: #fff8ec; font: 400 clamp(16px, 2.2vmin, 24px)/1.3 var(--display); }
+.is-now .pv-tn-tag { background: #2e7d4f; }
+.pv-tn-wait { display: grid; place-items: center; aspect-ratio: 4/3; border-radius: 12px; border: 4px dashed #b9a07f; color: #6e4626; font: 400 clamp(48px, 9vmin, 110px)/1 var(--display); }
+.pv-tn-line { font: 600 clamp(24px, 4vmin, 46px)/1.25 var(--read); }
+.pv-tn-line.is-now { margin-top: .5em; color: #2e7d4f; }
+@keyframes pv-tn-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 800px) { .pv-tn { grid-template-columns: 1fr; } }
+
+/* ---------- the book's own parts: reading, joining, advert, song, promise, quiz ---------- */
+.rr-head { text-align: center; }
+.rr-task { font: 600 clamp(18px, 2.8vmin, 30px)/1.3 var(--read); }
+.rr-hear { display: inline-flex; align-items: center; gap: .5em; align-self: flex-start; min-height: 52px; padding: .4em 1.1em; border-radius: 12px; background: var(--main); color: var(--main-ink); font: 700 clamp(17px, 2.4vmin, 26px)/1.2 var(--read); cursor: pointer; text-shadow: none; }
+.rr-hear svg { width: 1.3em; height: 1.3em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.rr-ideas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 2vmin, 24px); width: min(100%, 1200px); margin: clamp(8px, 2vmin, 20px) auto 0; padding: 0; list-style: none; }
+.rr-ideas.is-words { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.rr-ideas li { display: grid; justify-items: center; gap: 2px; padding: clamp(6px, 1vmin, 12px); border-radius: 12px; background: var(--card); color: var(--ink); box-shadow: 0 0 0 3px var(--edge); text-align: center; cursor: pointer; }
+.rr-ideas li.is-on { background: var(--good-pale); box-shadow: 0 0 0 6px var(--good); }
+.rr-ideas img { width: 100%; height: clamp(70px, 18vh, 210px); object-fit: cover; border-radius: 8px; }
+.rr-ideas b { font: 700 clamp(16px, 2.4vmin, 28px)/1.2 var(--read); }
+.rr-ideas span { font: 400 clamp(14px, 2vmin, 22px)/1.2 var(--hand); color: var(--ink-2); }
+.rr-para { font: 600 clamp(24px, 4.2vmin, 48px)/1.35 var(--read); }
+.pv-slide.is-imm.pv-read > .pv-pic img { max-width: 44vw !important; }
+.pv-wholetext { display: grid; justify-items: center; }
+.rr-sheet { display: grid; gap: .5em; width: min(100%, 1100px); padding: clamp(16px, 3vmin, 36px); border-radius: 14px; background: var(--card); color: var(--ink); box-shadow: 0 0 0 6px #8b5e34; font: 400 clamp(17px, 2.7vmin, 30px)/1.4 var(--read); }
+.rr-sheet-title { font: 400 1.35em/1.2 var(--display); }
+.rr-line { font: 600 clamp(24px, 4.2vmin, 48px)/1.45 var(--read); }
+.rr-gap { display: inline-block; min-width: 4.5em; padding: 0 .3em; border-bottom: 4px solid currentColor; text-align: center; }
+.rr-gap.is-on { border-radius: 10px; border-bottom-color: transparent; background: var(--main); color: var(--main-ink); text-shadow: none; }
+.rr-choices, .rr-pick { display: flex; flex-wrap: wrap; gap: clamp(8px, 1.4vmin, 16px); margin: 0; padding: 0; list-style: none; }
+.rr-choices li, .rr-pick li { min-height: 52px; display: grid; place-items: center; padding: .3em 1.1em; border-radius: 12px; background: var(--card); color: var(--ink); box-shadow: 0 0 0 3px var(--edge); font: 700 clamp(19px, 3vmin, 34px)/1.2 var(--read); cursor: pointer; text-shadow: none; }
+.rr-pick li { font-size: clamp(16px, 2.3vmin, 26px); min-height: 48px; }
+.rr-pick li.is-on { background: var(--main); box-shadow: 0 0 0 3px var(--main-edge); }
+.rr-choices li.is-right { background: var(--good); color: #fff; box-shadow: 0 0 0 3px var(--good-edge); }
+.rr-choices li.is-dim, .rr-choices li.is-miss { background: #d9d2c4; color: #4c463c; box-shadow: none; cursor: default; }
+.rr-proof { padding: .5em .8em; border-radius: 12px; background: var(--card); color: var(--ink); box-shadow: 0 0 0 4px var(--good); font: 600 clamp(20px, 3.4vmin, 38px)/1.35 var(--read); text-shadow: none; }
+.rr-pad { padding: clamp(12px, 2vmin, 24px); border-radius: 12px; background: var(--card); color: var(--ink); box-shadow: 0 0 0 4px #8b5e34; font: 600 clamp(20px, 3.2vmin, 36px)/1.6 var(--read); text-shadow: none; }
+.rr-pad p { margin: 0; }
+.rr-pad b { color: #1b6fa8; }
+.rr-pad b.rr-and { color: #2e7d4f; }
+@media (max-width: 800px) { .rr-ideas, .rr-ideas.is-words { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rr-ideas img { height: 14vh; } }
+
+/* ---------- immersive slides: what stands on the dark side is white ---------- */
+[data-immersive] .pv-slide.is-imm > .pv-text :is(.pv-big, .pv-ask, .rr-task, .rr-para, .rr-line, .pv-tn-line) { color: #fff; }
+[data-immersive] .pv-slide.is-imm > .pv-text .pv-big.pv-gaps { color: #fff; }
+.pv-struct .ps-arrow { color: #1f5a37; }
+.pv-cando-done .pv-big, .pv-cando-done .pv-vi { color: var(--ink); text-shadow: none; }
+.pv-review-tag, .pv-review-tag span { color: var(--ink); }
+
+/* ---------- long patterns and eight stops must fit a short classroom screen ---------- */
+.pv-pattern .pv-formula { font-size: min(calc(var(--t-line) * .68), 4.4vh); }
+.pv-pattern .pv-formula.is-rule { font-size: min(calc(var(--t-line) * .5), 3.4vh); margin: 0; }
+.pv-pattern .pv-examples li { font-size: min(var(--t-head), 3.6vh); }
+.pv-struct .pv-formula { font-size: min(calc(var(--t-line) * .55), 3.8vh); }
+.pv-struct .pv-formula.is-rule { font-size: min(calc(var(--t-line) * .45), 3vh); }
+.pv-rmap img { height: 17vh; object-fit: cover; }
+.pv-cando-list { font-size: .86em; }
+.pv-cando .pv-goal-text { font-size: min(1em, 2.1vh); }
+.pv-cando .pv-goal-text .pv-vi { font-size: .82em; }
+.pv-guessfirst { padding-top: clamp(48px, 7vh, 80px); }
+.pv-guessfirst .rr-ideas img { height: clamp(60px, 15vh, 180px); }
+.rr-sheet .rr-hear { justify-self: start; }
+.pv-tn, .pv-tn-pair { width: 100%; min-width: 0; }
+.pv-tn-pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.pv-tn-side { min-width: 0; }
+.pv-tn-side .pv-pic { width: 100%; }
+.pv-tn-side .pv-pic img { width: 100%; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
