@@ -1,0 +1,128 @@
+/* Paper Dolls presentation mode: the doll book on a class screen. A violet cutting mat, sheets of card with a dashed
+   cut line, die-cut pieces to tap; dolls and clocks are drawn by code. Layout comes from ../_kit/present-base.css. */
+:root {
+  --display: "Bricolage Grotesque", "Andika", system-ui, sans-serif;
+  --read: "Andika", system-ui, sans-serif;
+
+  --bg: #fdf8ee; --ink: #2a2138; --ink-2: #55496a; --card: #fffdf8; --edge: #e6dcc4;
+  --bar: #6a27cc; --bar-ink: #fff;
+  --main: #ffcc33; --main-edge: #c99a10; --main-ink: var(--ink);
+  --good: #1f7a45; --good-edge: #155a32; --good-pale: #e3f3e8; --bad: #b0390a;
+  --focus: #00695f;
+  --c-ask: #bfe0f7; --c-be: #ffe08a; --c-who: #cbe9c4; --c-key: #ffc9d9;
+
+  --tint: #ffcc33; --tint-mid: #ffe599; --tint-pale: #fff6d9; --tint-edge: #c99a10; --tint-ink: var(--ink);
+}
+[data-tint="yellow"] { --tint: #ffcc33; --tint-mid: #ffe599; --tint-pale: #fff6d9; --tint-edge: #8a6400; --tint-ink: #2a2138; }
+[data-tint="pink"] { --tint: #b02a68; --tint-mid: #f7c3da; --tint-pale: #fdeaf2; --tint-edge: #811d4b; --tint-ink: #fff; }
+[data-tint="teal"] { --tint: #007a70; --tint-mid: #b8e2dd; --tint-pale: #e3f4f2; --tint-edge: #005850; --tint-ink: #fff; }
+[data-tint="orange"] { --tint: #b0480f; --tint-mid: #f6cbb0; --tint-pale: #fdede3; --tint-edge: #80330a; --tint-ink: #fff; }
+[data-tint="sky"] { --tint: #2458a8; --tint-mid: #c5d8f5; --tint-pale: #e9f0fc; --tint-edge: #173c78; --tint-ink: #fff; }
+[data-tint="snow"] { --tint: #4a5fc1; --tint-mid: #d3d9f7; --tint-pale: #eef0fd; --tint-edge: #2f3f8c; --tint-ink: #fff; }
+[data-tint="photo"] { --tint: #6a27cc; --tint-mid: #dcc9f7; --tint-pale: #f2eafd; --tint-edge: #47199a; --tint-ink: #fff; }
+
+/* ---------- the mat and the card ---------- */
+.pv-start-shade { background: linear-gradient(100deg, rgba(30, 10, 70, .86) 0%, rgba(30, 10, 70, .52) 50%, rgba(30, 10, 70, .08) 100%); }
+.pv-show { background: linear-gradient(180deg, var(--tint-pale, #fff6d9), var(--bg) 70%); }
+.pv-mission { border-radius: 10px; box-shadow: 0 0 0 4px var(--tint); }
+.pv-mission-pic { border-radius: 6px; }
+.pv-pic.is-photo { padding: 10px; border-radius: 8px; background: #fff; box-shadow: 0 18px 30px -20px rgba(30, 10, 70, .55); }
+.pv-example { border-radius: 12px; box-shadow: 0 0 0 3px var(--tint); }
+.pv-kicker { border-radius: 8px; }
+.pv-chip { border-radius: 10px; }
+.pv-tile { border-radius: 10px; }
+
+/* ---------- drawings ---------- */
+.doll { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 4px 4px rgba(30, 10, 70, .3)); }
+.doll.is-plain { opacity: .55; }
+.clock { display: block; width: 100%; height: 100%; }
+
+/* ---------- things to tap ---------- */
+.pd-pick { display: flex; flex-wrap: wrap; justify-content: center; gap: .6em; margin: .5em 0 0; padding: 0; list-style: none; }
+.pd-pick li { display: flex; align-items: center; justify-content: center; gap: .4em; min-height: 2.4em; min-width: 48px; padding: .35em .9em; border-radius: 12px; background: var(--card); color: var(--ink); text-shadow: none; box-shadow: 0 4px 0 var(--edge), 0 0 0 3px var(--tint); font: 700 clamp(18px, 2.2vw, 30px)/1.3 var(--read); cursor: pointer; }
+.pd-pick li.is-right, .pd-pick li.is-on { background: var(--good); color: #fff; box-shadow: 0 4px 0 var(--good-edge); }
+.pd-pick li.is-dim { opacity: .4; }
+.pd-pick li.is-miss { opacity: .4; text-decoration: line-through; cursor: default; }
+.pd-pick.is-nums { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .4em; }
+.pd-pick.is-nums li { padding: .1em; min-height: 2em; }
+.pd-pick.is-small li { font-size: clamp(18px, 1.8vw, 24px); }
+.pd-pick.is-swatch li i { width: 1em; height: 1em; border-radius: 50%; background: var(--sw); box-shadow: 0 0 0 2px #fff; }
+.pd-pick.is-clocks { flex-wrap: nowrap; gap: 3vw; }
+.pd-pick.is-clocks li { width: min(26vw, 40vh); aspect-ratio: 1; padding: .5em; border-radius: 50%; }
+.pd-pick.is-people { flex-wrap: nowrap; align-items: stretch; gap: 1.4vw; }
+.pd-pick.is-people li { flex-direction: column; width: min(21vw, 30vh); padding: .5em .3em; background: var(--tint-mid); }
+.pd-pick.is-people li.is-right { background: var(--good); }
+.pd-pick.is-people .doll { height: min(28vh, 24vw); }
+.pd-pick.is-people li b { line-height: 1.1; font-size: .9em; }
+.pd-again { margin: .3em 0 0; color: var(--bad); font-weight: 700; }
+.pd-note { margin: .2em 0; font-weight: 700; }
+.pd-para { margin: .1em 0; font: 700 clamp(22px, 2.8vw, 40px)/1.45 var(--read); }
+.pd-mini { display: block; width: clamp(72px, 9vw, 140px); margin: 0 auto .3em; }
+
+/* ---------- the unit's own slides ---------- */
+.pv-dress, .pv-clockset { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: center; gap: 3vw; text-align: center; }
+.pv-dress > .pv-kicker, .pv-clockset > .pv-kicker { grid-column: 1 / -1; justify-self: center; }
+.pd-stage { height: min(60vh, 50vw); }
+.pv-dress .pv-call, .pv-dress .pv-vi { margin-block: .1em; }
+.pv-dress .pv-big { font-size: clamp(30px, 3.6vw, 60px); margin-block: .15em; }
+.pd-clock { height: min(58vh, 38vw); }
+.pv-whattime, .pv-whois, .pv-hearing, .pv-song, .pv-magic, .pv-cheese, .pv-readall, .pv-writing { text-align: center; }
+
+.pd-letters { display: flex; justify-content: center; gap: .14em; margin: .1em 0; font: 800 clamp(64px, 12vw, 180px)/1.25 var(--display); }
+.pd-letters span { min-width: .9em; padding: 0 .12em; border: 4px dashed var(--tint); border-radius: 14px; background: var(--card); color: var(--ink); text-shadow: none; }
+.pd-letters .is-o { background: var(--c-be); }
+.pd-letters .is-e { background: var(--c-key); border-style: solid; }
+.pd-letters .is-gap { color: var(--ink-2); }
+
+.pd-lines { display: grid; gap: .45em; margin: .4em 0 0; padding: 0; list-style: none; }
+.pd-lines li { padding: .4em .8em; border-radius: 10px; background: var(--card); color: var(--ink); text-shadow: none; font: 700 clamp(18px, 2.1vw, 30px)/1.45 var(--read); }
+.pd-lines li.is-now { box-shadow: 0 0 0 4px var(--tint); }
+.pd-lines li b { color: #6a27cc; }
+.pd-lines li .pv-vi { margin: 0; font-size: .7em; font-weight: 400; color: var(--ink-2); text-shadow: none; }
+.pv-hide-word { display: inline-block; min-width: 3em; border-bottom: 4px solid var(--tint); color: transparent; cursor: pointer; }
+.pv-hide-word.is-back { color: #6a27cc; }
+
+.pd-text { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7em 1.2em; margin: .5em 0 0; padding: 0; list-style: none; text-align: left; }
+.pd-text li { display: grid; grid-template-columns: clamp(64px, 10vw, 170px) minmax(0, 1fr); gap: .7em; align-items: center; padding: .4em; border-radius: 10px; background: var(--card); color: var(--ink); }
+.pd-text img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; }
+.pd-text p { margin: 0; font: 400 clamp(18px, 1.9vw, 28px)/1.45 var(--read); text-shadow: none; }
+
+.pd-note-pad { display: grid; gap: .35em; width: min(100%, 62em); margin: .6em auto 0; padding: 0; list-style: none; }
+.pd-note-pad li { display: flex; flex-wrap: wrap; gap: .5em 1em; align-items: center; justify-content: space-between; padding: .25em .8em; border-radius: 10px; background: var(--card); color: var(--ink); }
+.pd-note-pad p { margin: 0; font: 700 clamp(19px, 1.8vw, 28px)/1.4 var(--read); }
+.pd-note-pad b { color: #6a27cc; border-bottom: 4px solid var(--main); }
+.pd-note-pad .pd-pick { margin: 0; gap: .4em; }
+.pd-note-pad .pd-pick li { min-height: 48px; padding: .15em .6em; font-size: clamp(18px, 1.3vw, 22px); }
+.pd-blank { display: inline-block; width: 6em; height: 1em; border-bottom: 4px solid var(--ink); }
+
+.pd-family { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1vw; margin: 0; padding: 1.4vh 1vw .6vh; list-style: none; border: 10px solid #fff; border-radius: 6px; background: #d6c6f4; color: var(--ink); box-shadow: 0 18px 30px -20px rgba(30, 10, 70, .55); text-align: center; text-shadow: none; }
+.pd-family .doll { height: min(44vh, 24vw); }
+.pd-family b { display: block; margin-top: 6px; font-size: clamp(18px, 1.6vw, 24px); }
+.pv-photo { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: 2.4vw; text-align: center; }
+.pv-photo > .pv-kicker { grid-column: 1 / -1; justify-self: center; }
+.pd-item { display: block; width: clamp(110px, 14vw, 220px); height: clamp(90px, 18vh, 180px); margin: 0 auto .4em; padding: 8px; border: 2px dashed var(--tint); border-radius: 10px; background: var(--card); }
+.pd-item .garment { width: 100%; height: 100%; }
+.pv-cheese .pd-family { width: min(100%, 62em); margin: .6em auto 0; }
+
+.pv-whattime .pd-pick.is-clocks li { width: min(24vw, 36vh); }
+.pv-rmap img { max-height: 19vh; }
+.pv-whois .pv-call, .pv-hearing .pv-call { margin-block: 0; }
+.pv-whois .pv-big { margin: .1em 0 0; font-size: clamp(30px, 3.4vw, 52px); }
+/* white picture-slide text rules must not reach the Vietnamese inside our own cards */
+[data-immersive] .pv-slide.is-imm > .pv-text .pd-lines .pv-vi { color: var(--ink-2); text-shadow: none; }
+
+@media (max-width: 760px) {
+  .pv-dress, .pv-clockset, .pv-photo { grid-template-columns: 1fr; }
+  .pd-stage { height: 70vw; }
+  .pd-clock { height: 56vw; }
+  .pd-text { grid-template-columns: 1fr; }
+  .pd-pick.is-clocks { gap: 8px; }
+  .pd-pick.is-clocks li { width: 29vw; }
+  .pd-pick.is-people { flex-wrap: wrap; }
+  .pd-pick.is-people li { width: 29vw; }
+  .pd-pick.is-people .doll { height: 38vw; }
+  .pd-family .doll { height: 40vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
