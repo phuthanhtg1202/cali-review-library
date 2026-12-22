@@ -1,0 +1,129 @@
+/* The Photo Fridge presentation mode: the kitchen on a class screen. Each lesson takes its fruit magnet's colour;
+   pictures are photo prints on the mint tiles, things to tap are magnets. Layout comes from ../_kit/present-base.css. */
+:root {
+  --display: "Cherry Bomb One", "Nunito", system-ui, sans-serif;
+  --read: "Nunito", system-ui, sans-serif;
+
+  --bg: #eaf6f3; --ink: #1f2a30; --ink-2: #48565e; --card: #ffffff; --edge: #cfe1dd;
+  --bar: #6d28d9; --bar-ink: #fff;
+  --main: #ffd23f; --main-edge: #c99a0b; --main-ink: var(--ink);
+  --good: #17695f; --good-edge: #0e463f; --good-pale: #e2f5ec; --bad: #9c1f1f;
+  --focus: #2f55a4;
+  --c-ask: #c9dcff; --c-be: #ffe07a; --c-who: #bfe9d6; --c-key: #ffc2b4;
+
+  --tint: #ffd23f; --tint-mid: #ffe89a; --tint-pale: #fff7d6; --tint-edge: #9a7400; --tint-ink: var(--ink);
+}
+[data-tint="strawberry"] { --tint: #b3263a; --tint-mid: #f6c3ca; --tint-pale: #fdeaed; --tint-edge: #7c1d2b; --tint-ink: #fff; }
+[data-tint="lemon"] { --tint: #ffd23f; --tint-mid: #ffe89a; --tint-pale: #fff7d6; --tint-edge: #8a6700; --tint-ink: #1f2a30; }
+[data-tint="apple"] { --tint: #2f7d46; --tint-mid: #c4e6cd; --tint-pale: #e8f5eb; --tint-edge: #1d572f; --tint-ink: #fff; }
+[data-tint="star"] { --tint: #c2431d; --tint-mid: #fbd0bd; --tint-pale: #fdeee7; --tint-edge: #8a2d10; --tint-ink: #fff; }
+[data-tint="grape"] { --tint: #7a3fa0; --tint-mid: #e2ccf0; --tint-pale: #f4ebfa; --tint-edge: #552a72; --tint-ink: #fff; }
+[data-tint="plum"] { --tint: #2f55a4; --tint-mid: #c9d8f8; --tint-pale: #ebf1fd; --tint-edge: #1d3669; --tint-ink: #fff; }
+[data-tint="leaf"] { --tint: #17695f; --tint-mid: #bfe6dd; --tint-pale: #e5f4f1; --tint-edge: #0e463f; --tint-ink: #fff; }
+[data-tint="door"] { --tint: #6d28d9; --tint-mid: #ddd0f7; --tint-pale: #f2edfd; --tint-edge: #43178a; --tint-ink: #fff; }
+
+/* ---------- the kitchen ---------- */
+.pv-start-shade { background: linear-gradient(100deg, rgba(30, 12, 60, .84) 0%, rgba(30, 12, 60, .5) 50%, rgba(30, 12, 60, .06) 100%); }
+.pv-show { background-color: var(--tint-pale, #eaf6f3); background-image: linear-gradient(rgba(255, 255, 255, .85) 3px, transparent 3px), linear-gradient(90deg, rgba(255, 255, 255, .85) 3px, transparent 3px); background-size: 96px 96px; }
+.pv-mission { border-radius: 14px; box-shadow: 0 0 0 4px var(--tint); }
+.pv-mission-pic { border-radius: 8px; }
+.pv-pic.is-photo { padding: 12px 12px 26px; border-radius: 8px; background: var(--card); box-shadow: 0 20px 32px -18px rgba(31, 42, 48, .55), 0 0 0 1px rgba(31, 42, 48, .08); }
+.pv-pic.is-photo img { border-radius: 3px; }
+.pv-example { border-radius: 12px; box-shadow: 0 0 0 3px var(--tint); }
+.pv-kicker { border-radius: 12px; }
+.pv-chip { border-radius: 10px; }
+.pv-tile { border-radius: 10px; }
+
+/* ---------- the unit's photo print ---------- */
+.fp-print { justify-self: end; margin: 0; padding: 12px 12px 30px; border-radius: 8px; background: var(--card); box-shadow: 0 20px 32px -18px rgba(31, 42, 48, .55), 0 0 0 1px rgba(31, 42, 48, .08); rotate: -1.2deg; }
+.fp-print img { display: block; width: min(44vw, 700px); max-height: 56vh; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 3px; }
+
+/* ---------- things to tap ---------- */
+.fp-pick { display: flex; flex-wrap: wrap; justify-content: center; gap: .6em; margin: .5em 0 0; padding: 0; list-style: none; }
+.fp-pick li { display: grid; place-items: center; gap: .2em; min-height: 2.4em; padding: .35em .9em; border-radius: 14px; background: var(--card); color: var(--ink); box-shadow: 0 5px 0 var(--edge), 0 0 0 3px var(--tint); font: 800 clamp(20px, 2.4vw, 34px)/1.25 var(--read); cursor: pointer; }
+.fp-pick li.is-right, .fp-pick li.is-on { background: var(--good); color: #fff; box-shadow: 0 5px 0 var(--good-edge); }
+.fp-pick li.is-dim { opacity: .4; }
+.fp-pick li.is-miss { opacity: .45; text-decoration: line-through; cursor: default; }
+.fp-pick.is-small li { font-size: clamp(16px, 1.8vw, 24px); }
+.fp-pick.is-pics { flex-wrap: nowrap; justify-content: center; }
+.fp-pick.is-pics li { padding: .4em; }
+.fp-pick.is-pics img { display: block; width: clamp(120px, 18vw, 320px); aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; }
+.fp-again { margin: .3em 0 0; color: var(--bad); font-weight: 800; }
+.fp-note { margin: .2em 0; font-weight: 700; }
+.fp-para { margin: .1em 0; font: 800 clamp(24px, 3.1vw, 46px)/1.35 var(--read); }
+
+/* ---------- letter magnets and sentence tiles ---------- */
+.fp-word { display: flex; align-items: flex-end; gap: .04em; margin: 0; font: 400 clamp(72px, 11vw, 180px)/1.1 var(--display); }
+.fp-abc.a0 { color: #b3263a; rotate: -4deg; }
+.fp-abc.a1 { color: #17695f; rotate: 3deg; }
+.fp-abc.a2 { color: #2f55a4; rotate: -2deg; }
+.fp-abc.a3 { color: #c2431d; rotate: 7deg; }
+.fp-slot { width: .55em; margin-left: .08em; border-bottom: .07em dashed #8aa0a8; }
+.fp-gap { display: flex; flex-wrap: wrap; justify-content: center; gap: .25em; margin: 0; font: 800 clamp(30px, 4.6vw, 70px)/1.25 var(--read); }
+.fp-tile { padding: .08em .35em; border-radius: 12px; color: #1f2a30; box-shadow: 0 5px 0 rgba(31, 42, 48, .22); }
+.fp-tile.is-empty { min-width: 2.4em; text-align: center; background: var(--card); border: 4px dashed #8aa0a8; box-shadow: none; }
+.r-who { background: var(--c-who); }
+.r-be { background: var(--c-be); }
+.r-key { background: var(--c-key); }
+
+/* ---------- the unit's own slides ---------- */
+.pv-turnover, .pv-magice, .pv-waswere, .pv-whowas { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
+.pv-turnover .pv-text, .pv-magice .pv-text, .pv-waswere .pv-text, .pv-whowas .pv-text { justify-items: center; text-align: center; }
+.fp-flip { justify-self: end; cursor: pointer; }
+.fp-when { margin: 0; padding: .1em .8em; border-radius: 12px; background: var(--c-be); color: #1f2a30; font: 400 clamp(26px, 3.4vw, 52px)/1.3 var(--display); }
+.fp-when.is-now { background: var(--c-who); }
+.fp-print.is-turned { animation: fpTurn .6s ease both; }
+@keyframes fpTurn { from { transform: rotateY(90deg); } to { transform: none; } }
+
+.pv-sounds .pv-text, .pv-hearing .pv-text, .pv-song .pv-text { justify-items: center; max-width: 70em; margin: 0 auto; text-align: center; }
+.fp-lines { display: grid; gap: .45em; margin: .4em 0 0; padding: 0; list-style: none; }
+.fp-lines li { padding: .4em .8em; border-radius: 12px; background: var(--card); color: var(--ink); text-shadow: none; font: 800 clamp(19px, 2.3vw, 32px)/1.35 var(--read); }
+.fp-lines li.is-now { box-shadow: 0 0 0 4px var(--tint); }
+.fp-lines li b { color: #b3263a; }
+.fp-lines li .pv-vi { margin: 0; font-size: .7em; font-weight: 400; color: var(--ink-2); text-shadow: none; }
+.pv-hide-word { display: inline-block; min-width: 3em; border-bottom: 4px solid var(--tint); color: transparent; cursor: pointer; }
+.pv-hide-word.is-back { color: #b3263a; }
+
+.pv-readall { text-align: center; }
+.fp-text { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7em 1.2em; margin: .5em 0 0; padding: 0; list-style: none; text-align: left; }
+.fp-text li { display: grid; grid-template-columns: clamp(64px, 8vw, 130px) minmax(0, 1fr); gap: .7em; align-items: center; padding: .4em; border-radius: 12px; background: var(--card); }
+.fp-text img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; }
+.fp-text p { margin: 0; font: 600 clamp(16px, 1.7vw, 25px)/1.4 var(--read); }
+
+.pv-writing { text-align: center; }
+.fp-pad { display: grid; gap: .6em; width: min(100%, 62em); margin: .6em auto 0; padding: 0; list-style: none; }
+.fp-pad li { display: flex; flex-wrap: wrap; gap: .5em 1em; align-items: center; justify-content: space-between; padding: .5em 1em; border-radius: 14px; background: var(--card); }
+.fp-pad p { margin: 0; font: 700 clamp(20px, 2.4vw, 34px)/1.4 var(--read); }
+.fp-pad b { color: #2f55a4; border-bottom: 4px solid var(--main); }
+.fp-pad .fp-pick { margin: 0; }
+.fp-blank { display: inline-block; width: 6em; height: 1em; border-bottom: 4px solid var(--ink); }
+
+.pv-door { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); grid-template-rows: auto minmax(0, 1fr) auto; gap: 1.4vh 2vw; text-align: center; }
+.pv-door > .pv-kicker { grid-column: 1 / -1; justify-self: center; }
+.pv-door .fp-door-pic img { width: min(34vw, 520px); max-height: 38vh; }
+.pv-door .fp-pick { flex-direction: column; align-items: stretch; }
+.pv-door .fp-pick li { font-size: clamp(18px, 2.1vw, 30px); }
+.pv-door .pv-text { justify-items: center; }
+.fp-door { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 8px; width: 100%; margin: 0; padding: 10px; list-style: none; border-radius: 16px; background: var(--card); box-shadow: inset 0 0 0 3px #c3d0d4; }
+.fp-door li { aspect-ratio: 4 / 3; overflow: hidden; border-radius: 6px; background: #dfe8ea; }
+.fp-door li img { width: 100%; height: 100%; object-fit: cover; }
+.pv-rmap img { max-height: 19vh; }
+
+/* on the dark side of a full-screen picture: keep text on white cards dark, and the right answer's letter white */
+[data-immersive] .pv-slide.is-imm > .pv-text .fp-lines li .pv-vi { color: var(--ink-2); }
+[data-immersive] .pv-slide.is-imm > .pv-text .pv-options li.is-right .pv-letter { color: #fff; }
+[data-immersive] .pv-slide.is-imm > .pv-text .fp-again { color: #ffd9d9; }
+[data-immersive] .pv-slide.is-imm > .pv-text .fp-word { padding: 0 .2em; border-radius: 16px; background: var(--card); }
+
+@media (max-width: 760px) {
+  .pv-turnover, .pv-magice, .pv-waswere, .pv-whowas, .pv-door { grid-template-columns: 1fr; grid-template-rows: none; }
+  .fp-print, .fp-flip { justify-self: center; }
+  .fp-print img { width: 74vw; max-height: 32vh; }
+  .fp-pick.is-pics { flex-wrap: wrap; }
+  .fp-pick.is-pics img { width: 34vw; }
+  .fp-door { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .fp-text { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
