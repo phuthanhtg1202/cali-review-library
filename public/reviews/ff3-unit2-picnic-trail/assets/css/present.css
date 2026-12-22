@@ -145,3 +145,14 @@
 .pv-chartslide .pv-tk { min-height: 48px; }
 .pv-teams { gap: 1vh; }
 .pv-teams .pv-tile img { max-height: 24vh; }
+/* answer bubble: every word in the bubble's own light ink */
+.pv-bubble-a [lang="vi"], .pv-bubble-a .b-plain { color: inherit; }
+.pv-chat-list li.is-old { opacity: .7; }
+/* song: picture beside the words to tap, not above them */
+.pv-slide.pv-song { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+.pv-song > .pv-pic img { height: min(58vh, 620px); max-width: 44vw; }
+/* room between picture tiles so their labels never touch */
+.pv-mystery .pv-grid, .pv-board .pv-grid { gap: clamp(30px, 5.5vh, 60px) clamp(34px, 4vw, 70px); --th: min(calc(44vh / var(--rows)), calc(40vw / var(--cols))); }
+.pv-bubble-a .pv-mark { color: inherit; }
+/* long hobby names wrap inside their own tile */
+.pv-mystery .pv-tile-name, .pv-board .pv-tile-name { width: max-content; max-width: calc(var(--th) + 12px); white-space: normal; text-align: center; line-height: 1.1; font-size: min(var(--t-small), calc(var(--th) * .17)); }
