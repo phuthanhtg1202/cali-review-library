@@ -1,0 +1,104 @@
+/* Happy Camp, Family and Friends 2 Unit 2 presentation mode: the camp on a class screen.
+   Layout comes from ../_kit/present-base.css; this file sets its variables, then adds the camp's own surfaces. */
+:root {
+  --display: "Tilt Warp", "Trebuchet MS", sans-serif;
+  --read: "Andika", "Segoe UI", sans-serif;
+
+  --bg: #f7f0e0; --ink: #2a1a2e; --ink-2: #5d4a60; --card: #fffcf4; --edge: #e4d5b4;
+  --bar: #75297a; --bar-ink: #fff;
+  --main: #ffb83d; --main-edge: #c98512; --main-ink: var(--ink);
+  --good: #2f6b4f; --good-edge: #1e4a36; --good-pale: #e2f0df; --bad: #a8321f;
+  --focus: #c2461f;
+  --c-ask: #ffdc9a; --c-be: #bfe6f7; --c-who: #ffc7b3; --c-key: #c5e3cc;
+
+  --tint: #ffb83d; --tint-mid: #ffdc9a; --tint-pale: #fff3da; --tint-edge: #c98512; --tint-ink: var(--ink);
+}
+[data-tint="sun"]   { --tint: #ffb83d; --tint-mid: #ffdc9a; --tint-pale: #fff3da; --tint-edge: #7d5000; --tint-ink: #2a1a2e; }
+[data-tint="tent"]  { --tint: #2f6b4f; --tint-mid: #c5e3cc; --tint-pale: #e8f3e9; --tint-edge: #1e4a36; --tint-ink: #fff; }
+[data-tint="dusk"]  { --tint: #75297a; --tint-mid: #e6c3e8; --tint-pale: #f6eaf7; --tint-edge: #511a55; --tint-ink: #fff; }
+[data-tint="coral"] { --tint: #c2461f; --tint-mid: #ffc7b3; --tint-pale: #ffebe4; --tint-edge: #8c2f10; --tint-ink: #fff; }
+[data-tint="pine"]  { --tint: #3d6e2f; --tint-mid: #d3e5b8; --tint-pale: #eef5e2; --tint-edge: #294c1f; --tint-ink: #fff; }
+[data-tint="sky"]   { --tint: #9fd6f0; --tint-mid: #c9e9f8; --tint-pale: #e8f6fd; --tint-edge: #256684; --tint-ink: #2a1a2e; }
+[data-tint="melon"] { --tint: #b8323a; --tint-mid: #f8c3c0; --tint-pale: #fdebea; --tint-edge: #7f2027; --tint-ink: #fff; }
+[data-tint="night"] { --tint: #4e1854; --tint-mid: #e6c3e8; --tint-pale: #f6eaf7; --tint-edge: #330f37; --tint-ink: #fff; }
+
+.pv-start-shade { background: linear-gradient(100deg, rgba(62, 18, 70, .9) 0%, rgba(62, 18, 70, .55) 50%, rgba(62, 18, 70, .08) 100%); }
+.pv-mission { border-radius: 40% 40% 14px 14px / 22% 22% 14px 14px; box-shadow: 0 0 0 4px var(--tint); }
+.pv-mission-pic { border-radius: 38% 38% 10px 10px / 30% 30% 10px 10px; }
+.pv-pic.is-photo { padding: 10px; border-radius: 22px; background: repeating-linear-gradient(94deg, #b07a45 0 16px, #a66f3c 16px 20px, #b98552 20px 38px); box-shadow: 0 16px 28px -18px rgba(0, 0, 0, .5); }
+.pv-pic.is-photo img { border-radius: 12px; }
+.pv-example { border-radius: 16px; box-shadow: 0 0 0 3px var(--tint); }
+.pv-kicker { border-radius: 8px 22px 22px 8px; }
+
+.pv-letter { color: #2a1a2e; }
+.pv-chat-list .pv-bubble-a, .pv-chat-list .pv-bubble-a * { opacity: 1; }
+.pv-chat-list .pv-bubble-a [lang="vi"], .pv-chat-list .pv-bubble-a .pv-mk { color: inherit; }
+
+/* ---------- the camp's own slides ---------- */
+.hc-pick { list-style: none; margin: 2vh 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 1.6vmin; }
+.hc-pick li { min-width: 12vmin; min-height: 56px; display: grid; place-items: center; gap: .6vmin; padding: 1.2vmin 2.4vmin; border: 3px solid var(--tint-edge); border-radius: 18px; background: var(--card); color: var(--ink); font: 700 clamp(18px, 3.2vmin, 36px)/1.2 var(--read); text-align: center; cursor: pointer; }
+.hc-pick li.is-right { background: var(--good-pale); border-color: var(--good); border-width: 5px; }
+.hc-pick li.is-dim { opacity: .35; }
+.hc-pick li.is-miss { opacity: .3; border-style: dashed; }
+.hc-pick li.is-on { background: var(--main); }
+.hc-pick.is-lines { flex-direction: column; align-items: stretch; }
+.hc-pick.is-packs li { min-width: 15vmin; font: 400 clamp(30px, 6vmin, 72px)/1.1 var(--display); border-radius: 40% 40% 16px 16px / 34% 34% 16px 16px; }
+.hc-pick.is-things li { width: 18vmin; padding: 1vmin; font-size: clamp(14px, 2.2vmin, 24px); }
+.hc-pick.is-things img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; }
+.hc-pick.is-pics li { width: min(29vw, 44vh); padding: 1vmin; }
+.hc-pick.is-pics img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; }
+.hc-pick.is-words li { font: 400 clamp(26px, 5vmin, 56px)/1.2 var(--display); }
+.hc-pick.is-small li { min-width: 0; min-height: 48px; padding: .6vmin 1.6vmin; font-size: clamp(16px, 2.4vmin, 28px); border-radius: 12px; }
+.hc-again { margin: 1vh 0 0; color: var(--bad); font: 700 clamp(17px, 2.6vmin, 30px)/1.3 var(--read); text-align: center; }
+.hc-head { text-align: center; }
+.hc-song, .hc-readall, .hc-listen, .hc-forms, .hc-writing { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.6vh; text-align: center; }
+.hc-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 1vh; text-align: left; font: 700 clamp(19px, 3.1vmin, 38px)/1.35 var(--read); }
+.hc-lines li { padding: .6vmin 1.4vmin; border: 2px solid transparent; border-radius: 14px; }
+.hc-lines li.is-now { border-color: var(--main); }
+.hc-lines [lang="vi"] { font-size: .7em; font-weight: 400; }
+.hc-lines b { color: inherit; text-decoration: underline; text-decoration-color: var(--main); text-underline-offset: .2em; }
+.hc-chant .pv-hide-word { display: inline-block; color: transparent; border-bottom: 4px solid var(--main); cursor: pointer; }
+.hc-chant .pv-hide-word.is-back { color: inherit; }
+.hc-actions .hc-act { color: var(--main); }
+.hc-sound em, .hc-build em { font-style: normal; background: var(--main); border-radius: 10px; padding: 0 .1em; }
+.hc-para { font: 700 clamp(24px, 4.4vmin, 52px)/1.5 var(--read); margin: 0; }
+.hc-text { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2vmin; max-width: 92vw; text-align: left; }
+.hc-text li { display: grid; grid-template-columns: 17vmin minmax(0, 1fr); gap: 1.6vmin; align-items: center; padding: 1.4vmin; border: 2px solid var(--edge); border-radius: 18px; background: var(--card); }
+.hc-text img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; }
+.hc-text p { margin: 0; font: 400 clamp(16px, 2.6vmin, 32px)/1.45 var(--read); }
+.hc-pair { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 3vmin; font: 400 clamp(44px, 11vmin, 130px)/1.2 var(--display); }
+.hc-pair b { color: var(--focus); }
+.hc-pair span:last-child { min-width: 3.4em; padding: 0 .3em; border: 4px dashed var(--tint-edge); border-radius: 24px; background: var(--card); }
+.hc-pair span.is-got { border-style: solid; background: var(--main); }
+.hc-note { list-style: none; margin: 0; padding: 2.4vmin 3vmin; display: grid; gap: 2vmin; border: 4px dashed var(--good); border-radius: 24px; background: var(--card); text-align: left; }
+.hc-note p { margin: 0 0 .8vmin; font: 700 clamp(22px, 4vmin, 46px)/1.35 var(--read); }
+.hc-note b { color: var(--focus); text-decoration: underline; }
+.hc-note .hc-pick { justify-content: flex-start; margin: 0; }
+.hc-blank { display: inline-block; width: 5.5em; border-bottom: 4px solid var(--ink); }
+.hc-after-line { margin: 1.4vh 0 0; font: 400 clamp(24px, 4.4vmin, 52px)/1.3 var(--display); color: var(--good); text-align: center; }
+.hc-fire { width: min(26vmin, 260px); height: auto; margin: 1vh auto 0; display: block; }
+.hc-lit .hc-fire { width: min(36vmin, 340px); }
+
+@media (orientation: portrait) {
+  .hc-text { grid-template-columns: minmax(0, 1fr); }
+  .hc-pick.is-pics li { width: 29vw; }
+  .hc-pick.is-things li { width: 40vw; }
+  .hc-fire { width: 20vmin; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+/* words and marks that sit on the dark panel or on a filled chip keep a readable colour */
+.hc-sound .pv-text .pv-big em { color: #2a1a2e; text-shadow: none; }
+.hc-pick li { text-shadow: none; }
+[data-immersive] .pv-slide.is-imm.hc-share .hc-after-line, [data-immersive] .pv-slide.is-imm.hc-chant .hc-lines b { color: #ffd98a; }
+[data-immersive] .pv-slide.is-imm>.pv-text .pv-options li.is-right .pv-letter { color: #fff; }
+.pv-chat-list .pv-bubble-a span { color: inherit; }
+.pv-chat-list .pv-bubble-a .pv-chip:not(.b-plain) span, .pv-chat-list .pv-bubble-a .pv-chip:not(.b-plain) { color: #2a1a2e; }
+
+/* seven tents: a wider, shorter grid so the two whole-unit slides fit a laptop screen without shrinking */
+@media (orientation: landscape) {
+  .pv-rmap img { aspect-ratio: auto; height: min(17vh, 190px); }
+  .pv-cando-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
