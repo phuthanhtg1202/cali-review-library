@@ -77,7 +77,7 @@ designs show it on review cards, and it feeds the generated games.
 { step: "Step 2 · One · Một vật",       // "label · English · Vietnamese"
   title, titleVi,
   formula: "I can see + a + noun",      // the general structure in slot words; " + " splits chips, " → " joins question → answer
-  arrows: [                              // 2-4 rows, one change each: [from, to, why in Vietnamese]
+  arrows: [                              // 2-4 rows, one change each: [from, to, why in Vietnamese]; add "x" when from is a mistake (it is crossed out)
     ["tree", "a tree", "Một vật → thêm a phía trước."],
     ["apple", "an apple", "Từ bắt đầu bằng a, e, i, o, u → dùng an."] ],
   en: "Put a before one thing.",        // one short reason
