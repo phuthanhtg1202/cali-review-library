@@ -225,3 +225,14 @@
 .pv-quad.is-shut .pv-quad-pic { filter: brightness(.34) saturate(.6); }
 .pv-quad-shade { background: linear-gradient(var(--shade-dir, to top), rgba(24, 20, 64, .82) 0%, rgba(24, 20, 64, .5) 45%, rgba(24, 20, 64, .06) 80%); }
 .pv-quad.is-shut .pv-quad-shade { background: rgba(24, 20, 64, .3); }
+
+/* covers: the drawing stands on the right, the title on indigo on the left */
+.pv-cover-full::after { background: linear-gradient(80deg, rgba(24, 20, 64, .94) 0%, rgba(24, 20, 64, .82) 34%, rgba(24, 20, 64, .3) 46%, rgba(24, 20, 64, 0) 54%); }
+.pv-cover-hero { max-width: 11ch; font-size: clamp(44px, 9vmin, 120px); overflow-wrap: normal; }
+.pv-cover-over { right: auto; max-width: 48%; }
+@media (orientation: portrait) {
+  .pv-cover-full::after { background: linear-gradient(to top, rgba(24, 20, 64, .94) 0%, rgba(24, 20, 64, .9) 38%, rgba(24, 20, 64, 0) 58%); }
+  .pv-cover-over { right: 0; max-width: none; }
+  .pv-slide.pv-cover-full { background: #24214f; }
+  .pv-cover-bg { height: 58%; object-position: 100% 50% !important; }
+}
