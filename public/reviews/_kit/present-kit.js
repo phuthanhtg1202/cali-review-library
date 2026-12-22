@@ -44,6 +44,7 @@
                 flip (picture on the right) and stack (picture above the words); a unit's CSS can add its own.
      kinds      { name: (P, chapter, variant) => { P.add(...) } } the unit's own slides; P holds the kit's helpers.
      scene      [en, vi] the label on scene slides                                     (default Look and ask)
+     icons      { cross, check, star, ear, hand, box } markup that replaces the kit's drawn icons, e.g. <img> tags
      eyebrows   true draws the small label above each slide's text; by default it goes in the top bar  (default false)
    Read aloud starts off; the teacher turns it on with the button or A, and the choice is kept. */
 (() => {
@@ -79,6 +80,7 @@
       hand: svg('<path d="M8 11V5.5a1.5 1.5 0 0 1 3 0V10M11 9.5V4a1.5 1.5 0 0 1 3 0v6M14 9.5V5.5a1.5 1.5 0 0 1 3 0V13c0 4-2.5 7-6 7-2.6 0-4-1.4-5.5-4L4 12.6a1.5 1.5 0 0 1 2.5-1.6L8 13"/>'),
       box: svg('<path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/>'),
     };
+    Object.assign(ICON, o.icons || {}); /* a unit may swap any of these for its own markup, e.g. an <img> */
     const GUIDE = U.guide || {};
     const SUMMARY = (U.final && U.final.summary) || [];
 
