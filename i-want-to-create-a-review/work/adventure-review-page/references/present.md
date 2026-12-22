@@ -79,6 +79,11 @@ window.PeaPresent.start({
   flow: { 1: [...], 2: [...], big: [...] },   // the running order per lesson (section 3)
   layouts: { 2: { word: "stack" } },          // a slide layout per lesson and slide kind (section 3)
   kinds: { opposites(P, ch) { … } },          // the unit's own slides (section 3)
+  calm: true,                                 // fades only (always)
+  immersive: true,                            // big pictures: full height beside the words (always; see Big pictures)
+  covers: { 1: { image, title: "Oh no! Where’s Billy’s sandwich?", titleVi, at: "50% 55%" }, big: { … } }, // full-screen openings
+  goals: { 1: [["I can name six picnic foods.", "Em gọi tên được sáu món ăn."]] }, // can-do lines, ticked in the reviews
+  review: { title: [en, vi], prompt: ["Name them!", "Gọi tên nào!"], cando: [en, vi], done: [en, vi], doneImage }, // the end-of-unit review
   teams: [["Red", "Đội Đỏ"], ["Blue", "Đội Xanh"]], // the two teams of the teams game
   intro: { title: ["Tonight’s star chart", "Hôm nay mình học gì"],   // today's plan ("intro" in a flow)
     names: { scope: ["Question telescope", "Kính đặt câu hỏi"] },    // what the plan calls the unit's own games
@@ -132,6 +137,29 @@ them, and change nothing until the teacher agrees. The slide counts are in `chec
 Every lesson still needs words, a check, grammar with its questions and a game somewhere, because the review's
 principles need them; only the way and the order change.
 
+### Big pictures
+
+The teacher wants the pictures as large as the screen allows. Three things do it, and every new unit has all three:
+
+1. **`immersive: true`.** On every slide led by a picture (words, story, grammar, questions, games, the unit's own
+   kinds) the picture stands at the full height of the slide on the left, uncropped, and the words fill the rest over
+   the same picture blurred and dark. The kit does it for any slide whose `<article>` has the picture as a direct
+   child: `P.pic(image)` first, then `<div class="pv-text">…</div>`. A kind that wraps its picture in another box gets a
+   small picture.
+2. **`covers`.** One full-screen picture per lesson and for the big review, with a short exciting title from the
+   lesson (a question or a surprise: "Bananas on a pizza?!"), not the lesson's name. `at` is the part of the picture to
+   keep in view ("50% 40%"); keep faces clear of the title at the bottom left.
+3. **Pictures large enough.** On a 1920 px screen a word picture is drawn about 900 px high and a cover 1920 px wide.
+   Word, story and grammar pictures: 1200 × 900 or more. Covers and the hero: 1600 × 900 or more. Saved as WebP, usually
+   under 250 KB each. Never enlarge a small file; it only gets blurry. If the unit's pictures are smaller (800 × 600 in
+   an old unit), tell the user which ones, and ask for larger originals. `check-page` lists them.
+
+What stands on the dark side is white; whatever stands on a white card inside it needs `color: var(--ink);
+text-shadow: none`. Games with several pictures (story in order, guesses, pictures to tap) use the whole width instead:
+no `P.pic`, and pictures as large as fit, about 20–26vh high in two rows of three. A long paragraph needs a narrower
+picture (`.pv-slide.is-imm.pv-read > .pv-pic img { max-width: 44vw }`). Look at every kind with `check-show.cjs --shots`:
+is the picture big, is every face in view, is the text clear of it?
+
 ### The book's own parts
 
 A reading, song, chant, listening or writing in `unit.js` needs slides in that lesson's `flow`. The Show passage button
@@ -173,6 +201,23 @@ being called; no blinking, bouncing, glowing or looping. The teacher asked for t
 
 `flow` is `{ "1": [...], "2": [...], big: [...], default: [...] }` (by lesson id) or `(lesson, chapter) => [...]`.
 Each item is a piece name, optionally with a variant after a colon.
+
+**Opening and closing a lesson** (every lesson starts with `cover`, `intro` and ends with `lesson-review`)
+
+| piece | |
+|---|---|
+| `cover` | the lesson's opening; with `covers` a full-screen picture and an exciting title |
+| `intro` | today's plan: four picture quarters (words, story, grammar, the book's part, games), opened one by one |
+| `goals` | "Today I can …": the lesson's can-do lines |
+| `lesson-review` | the lesson's pictures to name, then its key lines |
+
+**Closing the unit** (`big: ["cover", "review-map", "review", …games, "checks", "cando", "end"]`)
+
+| piece | |
+|---|---|
+| `review-map` | every lesson on one slide, a picture each |
+| `review` | one slide per lesson: name the pictures, the key lines, the can-do lines ticked |
+| `cando` | the whole unit's can-do list, ticked lesson by lesson, then the badge (`review.done`, `review.doneImage`) |
 
 **Words**
 
