@@ -124,15 +124,15 @@
       ],
       grammar: { title: "Will and won’t", titleVi: "Will và won’t", steps: [
         { step: "Will · Sẽ", title: "Say what will happen", titleVi: "Nói điều sẽ xảy ra", formula: "Person + will + verb",
-          arrows: [["People travel.", "People will travel.", "Nói về tương lai → thêm will trước động từ."], ["will travels", "will travel", "Sau will, động từ giữ nguyên, không thêm s."], ["I will", "I’ll", "Dạng rút gọn: I’ll, you’ll, we’ll, they’ll."]],
+          arrows: [["People travel.", "People will travel.", "Nói về tương lai → thêm will trước động từ."], ["will travels", "will travel", "Sau will, động từ giữ nguyên, không thêm s.", "x"], ["I will", "I’ll", "Dạng rút gọn: I’ll, you’ll, we’ll, they’ll."]],
           en: "Put will before the verb to talk about the future.", vi: "Đặt will trước động từ để nói về tương lai.", images: [img("people"), img("mars")],
           examples: [["People will travel to Mars.", "Con người sẽ du hành lên sao Hỏa."], ["I’ll be an astronaut.", "Mình sẽ là phi hành gia."]] },
         { step: "Won’t · Sẽ không", title: "Say what won’t happen", titleVi: "Nói điều sẽ không xảy ra", formula: "Person + won’t + verb",
-          arrows: [["will not", "won’t", "will not viết ngắn là won’t."], ["We will live …", "We won’t live …", "Phủ định → won’t thay cho will."], ["won’t lives", "won’t live", "Sau won’t, động từ cũng giữ nguyên."]],
+          arrows: [["will not", "won’t", "will not viết ngắn là won’t."], ["We will live …", "We won’t live …", "Phủ định → won’t thay cho will."], ["won’t lives", "won’t live", "Sau won’t, động từ cũng giữ nguyên.", "x"]],
           en: "Put won’t before the verb for no.", vi: "Đặt won’t trước động từ để nói sẽ không.", images: [img("wont-sun")],
           examples: [["We won’t live on the sun.", "Chúng ta sẽ không sống trên mặt trời."], ["Dogs won’t drive cars.", "Chó sẽ không lái ô tô."]] },
         { step: "Will …? · Sẽ … chứ?", title: "Ask about the future", titleVi: "Hỏi về tương lai", formula: "Will + person + verb? → Yes, … will. · No, … won’t.",
-          arrows: [["We will live …", "Will we live …?", "Muốn hỏi → đưa Will lên đầu câu."], ["Yes, we live.", "Yes, we will.", "Trả lời ngắn: Yes + người + will."], ["No, we not.", "No, we won’t.", "Không → No + người + won’t."]],
+          arrows: [["We will live …", "Will we live …?", "Muốn hỏi → đưa Will lên đầu câu."], ["Yes, we live.", "Yes, we will.", "Trả lời ngắn: Yes + người + will.", "x"], ["No, we not.", "No, we won’t.", "Không → No + người + won’t.", "x"]],
           en: "Put Will first to ask. Answer with will or won’t.", vi: "Đưa Will lên đầu để hỏi. Trả lời bằng will hoặc won’t.", images: [img("moon-home")],
           examples: [["Will we live on the moon? Yes, we will.", "Chúng ta sẽ sống trên mặt trăng chứ? Có."], ["Will dogs drive cars? No, they won’t.", "Chó sẽ lái ô tô chứ? Không."]] },
       ], slides: [

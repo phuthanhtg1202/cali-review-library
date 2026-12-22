@@ -161,7 +161,7 @@ lessons.forEach((L, li) => {
       if (!Array.isArray(s.arrows) || !s.arrows.length) warn(w, "no arrows: explain the step with 2-4 arrows [from, to, why in Vietnamese] (content.md, General structure)");
       else {
         if (s.arrows.length > 4) warn(w, `${s.arrows.length} arrows; 2-4 read best`);
-        s.arrows.forEach((r, k) => { if (!Array.isArray(r) || r.length !== 3 || r.some((x) => typeof x !== "string" || !x.trim())) err(w, `arrow ${k + 1} must be ["from", "to", "why in Vietnamese"]`); });
+        s.arrows.forEach((r, k) => { if (!Array.isArray(r) || (r.length !== 3 && !(r.length === 4 && r[3] === "x")) || r.some((x) => typeof x !== "string" || !x.trim())) err(w, `arrow ${k + 1} must be ["from", "to", "why in Vietnamese"], with "x" after it when "from" is a mistake`); });
       }
     }
   });
