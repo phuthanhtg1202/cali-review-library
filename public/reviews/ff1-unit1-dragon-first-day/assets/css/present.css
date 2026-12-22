@@ -1,0 +1,222 @@
+/* Dragon First Day, Family and Friends 1 Unit 1: presentation mode on a class screen.
+   Layout comes from ../_kit/present-base.css; this file sets its variables, then dresses the slides like the review page:
+   a vellum page with a gilded double border on midnight velvet strewn with tiny gold stars, pictures in gilt frames, chapter
+   numbers as illuminated initials, mystery boxes as velvet-covered caskets with a gold clasp, the wheel ringed in gold.
+   Philosopher carries the names and the big word; Alegreya Sans the reading. */
+:root {
+  --display: "Philosopher", "Alegreya Sans", Georgia, serif;
+  --read: "Alegreya Sans", system-ui, sans-serif;
+  --hand: "Philosopher", Georgia, serif;
+
+  --bg: #fbf4e2; --ink: #24163a; --ink-2: #584672; --card: #fffdf6; --edge: #e3cf9a;
+  --bar: #1c0f30; --bar-ink: #fbf4e2;
+  --main: #e8b84a; --main-edge: #a87a12; --main-ink: #24163a;
+  --good: #2f7d4f; --good-edge: #1f5a38; --good-pale: #e6f6ef; --bad: #a3304a;
+  --focus: #2c5aa0;
+  --c-ask: #2c5aa0; --c-ask-ink: #ffffff;
+  --c-be: #a3304a; --c-be-ink: #ffffff;
+  --c-who: #8fd3b6; --c-who-ink: #24163a;
+  --c-key: #e8b84a; --c-key-ink: #24163a;
+
+  --tint: #7b4bc9; --tint-mid: #d9c9f2; --tint-pale: #f3edfb; --tint-edge: #4b2a85; --tint-ink: #ffffff;
+  --stars: radial-gradient(circle at 22px 22px, rgba(232, 184, 74, .2) 1.6px, transparent 2.4px) 0 0 / 44px 44px;
+}
+/* one jewel per chapter; --tint-ink is the text on --tint */
+[data-tint="amethyst"] { --tint: #7b4bc9; --tint-mid: #d9c9f2; --tint-pale: #f3edfb; --tint-edge: #4b2a85; --tint-ink: #ffffff; }
+[data-tint="ruby"]     { --tint: #a3304a; --tint-mid: #efc3cd; --tint-pale: #fbecef; --tint-edge: #7c1f35; --tint-ink: #ffffff; }
+[data-tint="sapphire"] { --tint: #2c5aa0; --tint-mid: #c3d4ef; --tint-pale: #eaf0fa; --tint-edge: #1b3c6e; --tint-ink: #ffffff; }
+[data-tint="jade"]     { --tint: #8fd3b6; --tint-mid: #cdeedf; --tint-pale: #ecf8f2; --tint-edge: #2f7d5f; --tint-ink: #24163a; }
+[data-tint="gold"]     { --tint: #e8b84a; --tint-mid: #f4dc9c; --tint-pale: #fcf3dc; --tint-edge: #a87a12; --tint-ink: #24163a; }
+[data-tint="rose"]     { --tint: #f0a6c0; --tint-mid: #f8d3e0; --tint-pale: #fdeef3; --tint-edge: #b04d72; --tint-ink: #24163a; }
+[data-tint="velvet"]   { --tint: #2a1745; --tint-mid: #d9c9f2; --tint-pale: #f3edfb; --tint-edge: #1c0f30; --tint-ink: #f7e7b9; }
+
+/* ---------- a vellum page on midnight velvet ---------- */
+.pv-show { background-color: #2a1745; background-image: var(--stars); }
+.pv-stage { background: #fbf4e2; margin: clamp(6px, 1vmin, 14px); border-radius: 6px; box-shadow: 0 0 0 2px #e8b84a, 0 0 0 6px #2a1745, 0 0 0 8px #a87a12; }
+.pv-top, .pv-foot { background: var(--bar); color: var(--bar-ink); }
+.pv-where-chapter { font-family: var(--display); font-weight: 700; }
+.pv-where-part { color: #f7e7b9; }
+.pv-tool { color: var(--ink); }
+.pv-kicker, .pv-cover-kicker { display: none !important; }
+
+/* ---------- start screen ---------- */
+.pv-start { background: #1c0f30; }
+.pv-start-shade { background: linear-gradient(0deg, rgba(28, 15, 48, .95) 0%, rgba(28, 15, 48, .5) 45%, rgba(28, 15, 48, .05) 100%); }
+.pv-start-card { background: #fbf4e2; color: var(--ink); border-radius: 10px; box-shadow: 0 0 0 3px #e8b84a, 0 0 0 9px #2a1745, 0 0 0 11px #a87a12, 0 16px 34px rgba(0, 0, 0, .45); }
+.pv-start-card .pv-start-title { font-family: var(--display); font-weight: 700; line-height: 1; color: #2a1745; }
+.pv-start-card .pv-start-title span { display: block; margin-top: .5em; font: 700 .3em/1.2 var(--read); color: #584672; }
+.pv-start-card .pv-start-vi { color: #584672; }
+.pv-start .pv-btn-main { background: var(--main); color: var(--main-ink); border-radius: 12px; font-family: var(--display); font-weight: 700; box-shadow: 0 0 0 2px #1c0f30, 0 0 0 4px #a87a12; }
+.pv-start .pv-btn-plain { border-radius: 12px; }
+.pv-back-link { border-radius: 12px; }
+.pv-mission { border-radius: 10px; box-shadow: 0 0 0 3px var(--tint), 0 0 0 5px #e8b84a; }
+.pv-mission-pic { border-radius: 8px; }
+.pv-keys-box { border-radius: 12px; }
+
+/* ---------- pictures in gilt frames ---------- */
+.pv-pic.is-photo { padding: clamp(8px, 1.2vmin, 14px); border-radius: 10px; background: #fffdf6; box-shadow: 0 0 0 2px #e8b84a, 0 0 0 6px #fbf4e2, 0 0 0 8px #a87a12, 0 16px 28px -16px rgba(0, 0, 0, .5); }
+.pv-pic.is-photo img { border-radius: 6px; }
+.pv-pic-small.is-photo { padding: clamp(5px, .8vmin, 9px); }
+.pv-tile { border-radius: 10px; box-shadow: 0 0 0 clamp(3px, .5vmin, 6px) var(--tint), 0 0 0 clamp(5px, .8vmin, 9px) #e8b84a; }
+.pv-tile img { border-radius: 6px; }
+.pv-tile-name { font-family: var(--display); font-weight: 700; border-radius: 8px; }
+.pv-thumbs img, .pv-thumbs .pv-pic { border-radius: 8px; }
+
+/* ---------- words and text ---------- */
+.pv-big { font-family: var(--display); font-weight: 700; color: #2a1745; }
+.pv-example { border-radius: 10px; box-shadow: 0 0 0 2px var(--tint), 0 0 0 4px #e8b84a; }
+.pv-chip { border-radius: 8px; }
+.pv-bubble { border-radius: 18px 18px 18px 6px; border: 2px solid #a87a12; }
+.pv-act-vi, .pv-vi-big { font-family: var(--hand); font-weight: 400; }
+.pv-slide mark { padding: 0 .14em; border-radius: 6px; background: #f7e7b9; color: var(--ink); text-shadow: none; box-shadow: 0 0 0 2px #e8b84a; }
+
+/* ---------- covers: the chapter number as an illuminated initial ---------- */
+.pv-cover-num { font-family: var(--display); font-weight: 700; border-radius: 8px; background: var(--tint); color: var(--tint-ink); box-shadow: 0 0 0 3px #e8b84a; }
+.pv-cover-title { font-family: var(--display); font-weight: 700; }
+
+/* ---------- games: velvet caskets, a gilded wheel, two teams ---------- */
+.pv-box-lid { position: relative; border-radius: 12px 12px 8px 8px; background: #a3304a; color: #f7e7b9; box-shadow: inset 0 -10px 0 #7c1f35, 0 0 0 2px #e8b84a; overflow: hidden; }
+.pv-box-lid::before { content: ""; position: absolute; top: 0; left: 50%; width: 18%; height: 34%; margin-left: -9%; border-radius: 0 0 10px 10px; background: #e8b84a; }
+.pv-box-lid svg { display: none; }
+.pv-box-lid b { position: relative; font-family: var(--display); font-weight: 700; }
+.pv-wheel { box-shadow: 0 0 0 clamp(6px, 1vmin, 12px) #fbf4e2, 0 0 0 clamp(10px, 1.6vmin, 18px) #e8b84a, 0 0 0 clamp(12px, 1.9vmin, 21px) #a87a12; }
+.pv-team { border-radius: 12px; }
+.pv-score { font-family: var(--display); font-weight: 700; }
+.pv-letter, .pv-letterbox { border-radius: 8px; }
+.pv-end .pv-big { font-family: var(--display); }
+.pv-scrub-tip { border-radius: 10px; }
+.pv-bar-show { border-radius: 10px; }
+.pv-mini span { background: #e8b84a; }
+
+/* ---------- the unit's own slides (common pieces) ---------- */
+.df-head { display: grid; justify-items: center; gap: .25em; text-align: center; }
+.df-head .pv-call { font-size: calc(var(--t-line) * .72); text-wrap: balance; }
+.df-task { font: 700 var(--t-read)/1.25 var(--read); }
+.df-note { font: italic 400 var(--t-small)/1.3 var(--read); color: var(--ink-2); }
+.df-hear { display: inline-flex; align-items: center; gap: .5em; min-height: 54px; padding: 6px 20px 6px 14px; border-radius: 12px; background: var(--main); color: var(--main-ink); text-shadow: none; font: 700 var(--t-read)/1.1 var(--read); box-shadow: 0 0 0 2px #a87a12; }
+.df-hear svg { width: 1.4em; height: 1.4em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.df-hear [lang="vi"] { font-weight: 400; color: inherit; }
+.df-proof { padding: .45em .8em; border-radius: 10px; background: #f7e7b9; color: var(--ink); text-shadow: none; font: 700 calc(var(--t-read) * 1.1)/1.3 var(--read); box-shadow: 0 0 0 2px #e8b84a; }
+.df-proof b { color: #7c1f35; }
+.df-command { font: 700 calc(var(--t-line) * .8)/1.1 var(--display); }
+.df-pics, .df-catch, .df-chant, .df-text, .df-pots, .df-row, .df-done { margin: 0; padding: 0; list-style: none; }
+:is(.df-pics, .df-catch, .df-pots, .df-row) li[data-tap]:hover, .df-yn[data-tap]:hover, .df-art-btn[data-tap]:hover, :is(.df-words, .df-nums) span[data-tap]:hover { box-shadow: 0 0 0 5px var(--main); }
+:is(.df-pics, .df-pots) li:is(.is-miss, .is-dim), .df-yn:is(.is-miss, .is-dim), .df-art-btn.is-miss, .df-nums .is-miss { opacity: .35; filter: grayscale(1); }
+
+/* the magic question: a or an on two gold leaves */
+.pv-magic { grid-template-columns: auto minmax(0, 1fr); }
+.pv-magic > .pv-pic { justify-self: end; }
+.pv-magic:not(.is-open) > .pv-pic img { filter: blur(14px) saturate(.6); }
+.pv-magic.is-open > .pv-pic img { filter: none; transition: filter .6s ease; }
+.pv-magic .pv-ask { font: 700 var(--t-head)/1.15 var(--display); }
+.df-arts { display: flex; gap: clamp(14px, 2.4vmin, 30px); margin: clamp(8px, 1.6vh, 18px) 0; }
+.df-art-btn { display: grid; place-items: center; min-width: 2.4em; padding: .1em .5em; border-radius: 12px; background: #e8b84a; color: #24163a; text-shadow: none; font: 700 var(--t-big)/1.05 var(--display); box-shadow: 0 0 0 3px #a87a12, 0 0 0 6px #fffdf6; }
+.df-answer { font: 700 var(--t-line)/1.1 var(--display); }
+.df-art { padding: 0 .22em; border-radius: 10px; background: #e8b84a; color: #24163a; text-shadow: none; box-shadow: 0 0 0 3px #a87a12; }
+
+/* yes or no about the story */
+.df-yns { display: flex; flex-wrap: wrap; gap: clamp(12px, 2vmin, 24px); margin: clamp(8px, 1.4vh, 16px) 0; }
+.df-yn { min-width: 4.6em; padding: .25em .8em; border-radius: 12px; background: #fffdf6; color: var(--ink); text-shadow: none; text-align: center; font: 700 var(--t-head)/1.1 var(--display); box-shadow: 0 0 0 3px #e3cf9a; }
+.df-yn [lang="vi"] { display: block; font: 400 var(--t-small)/1.2 var(--read); color: var(--ink-2); }
+.df-yn.is-yes { box-shadow: 0 0 0 3px #2f7d4f; } .df-yn.is-no { box-shadow: 0 0 0 3px #a3304a; }
+.df-yn.is-right { background: #e6f6ef; box-shadow: 0 0 0 4px #fffdf6, 0 0 0 7px #2f7d4f; }
+
+/* the song: catch the words, then the actions */
+.pv-songcatch { grid-template-rows: auto auto auto; }
+.df-catch { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(10px, 1.6vmin, 22px); width: min(1400px, 100%); }
+.df-catch li { position: relative; overflow: hidden; border-radius: 10px; background: #fffdf6; text-align: center; box-shadow: 0 0 0 2px #e8b84a, 0 0 0 5px #fbf4e2, 0 0 0 6px #a87a12; }
+.df-catch img { display: block; width: 100%; height: min(26vh, 290px); object-fit: cover; }
+.df-catch b { display: block; padding: .15em .3em .25em; font: 700 var(--t-head)/1.1 var(--display); }
+.df-catch li.is-caught { background: #f7e7b9; box-shadow: 0 0 0 4px #e8b84a, 0 0 0 7px #2a1745; }
+.df-spark { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: clamp(38px, 6vmin, 62px); aspect-ratio: 1; border-radius: 50%; background: #2a1745; }
+.df-spark svg { width: 64%; fill: #e8b84a; }
+.df-count { font: 700 var(--t-head)/1 var(--display); color: #7c1f35; }
+.df-done { display: flex; gap: 8px; margin-top: clamp(8px, 1.6vh, 18px); }
+.df-done li { width: clamp(16px, 2.2vmin, 26px); aspect-ratio: 1; border-radius: 50%; border: 2px solid #e8b84a; }
+.df-done li.is-on { background: #e8b84a; }
+
+/* the chant: a big illuminated letter and four pictures */
+.pv-chantline { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
+.df-letter-big { display: grid; place-items: center; width: min(34vh, 380px); aspect-ratio: 1; border-radius: 14px; background: #2a1745; background-image: var(--stars); color: #e8b84a;
+  font: 700 min(22vh, 250px)/1 var(--display); box-shadow: 0 0 0 4px #e8b84a, 0 0 0 10px #fbf4e2, 0 0 0 12px #a87a12; }
+.df-letter-big small { margin-top: -.35em; font-size: .38em; color: #f7e7b9; }
+.df-chant-side { display: grid; gap: clamp(10px, 2vh, 22px); justify-items: start; }
+.df-pics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1.5vmin, 20px); width: 100%; }
+.df-pics li { overflow: hidden; border-radius: 10px; background: #fffdf6; color: var(--ink); text-shadow: none; text-align: center; font: 700 var(--t-read)/1.4 var(--display); box-shadow: 0 0 0 2px #e8b84a, 0 0 0 5px #fbf4e2, 0 0 0 6px #a87a12; }
+.df-pics img { display: block; width: 100%; height: min(22vh, 250px); object-fit: cover; }
+.df-pics li.is-right { box-shadow: 0 0 0 4px #fffdf6, 0 0 0 8px #2f7d4f; }
+.pv-listenbag .df-pics { width: min(1350px, 100%); }
+.pv-listenbag .df-pics img { height: min(28vh, 320px); }
+.df-chant { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 1.6vmin, 22px); width: min(1400px, 100%); }
+.df-chant li { display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: clamp(10px, 1.4vw, 22px); padding: clamp(8px, 1.2vmin, 14px); border-radius: 10px; background: #fffdf6; box-shadow: 0 0 0 2px #e3cf9a; }
+.df-chant img { height: min(15vh, 170px); border-radius: 8px; }
+.df-chant p { font: 700 calc(var(--t-head) * .82)/1.2 var(--read); }
+.df-illum { display: grid; place-items: center; width: min(12vh, 130px); aspect-ratio: 1; border-radius: 10px; background: #2a1745; color: #e8b84a; font: 700 min(7vh, 76px)/1 var(--display); box-shadow: 0 0 0 3px #e8b84a; }
+.df-illum small { margin-top: -.3em; font-size: .45em; color: #f7e7b9; }
+
+/* the reading: paint pots, paragraphs, the whole text */
+.df-pots { display: flex; flex-wrap: wrap; gap: clamp(10px, 1.6vmin, 18px); margin: clamp(6px, 1.2vh, 14px) 0; }
+.df-pots li { display: grid; justify-items: center; gap: .1em; min-width: 4.2em; padding: .3em .6em .4em; border-radius: 12px; background: #fffdf6; color: var(--ink); text-shadow: none; font: 700 var(--t-read)/1.1 var(--display); box-shadow: 0 0 0 2px #e3cf9a; }
+.df-pots li [lang="vi"] { font: 400 var(--t-small)/1.1 var(--read); color: var(--ink-2); }
+.df-pot { width: 1.6em; aspect-ratio: 1; border-radius: 50%; background: var(--pot); box-shadow: inset 0 -.18em 0 rgba(0, 0, 0, .22), 0 0 0 2px #fffdf6, 0 0 0 4px #a87a12; }
+.df-pots li.is-guess { box-shadow: 0 0 0 4px #e8b84a, 0 0 0 7px #2a1745; }
+.df-pots li.is-right { background: #e6f6ef; box-shadow: 0 0 0 4px #fffdf6, 0 0 0 8px #2f7d4f; }
+.df-para { padding: .6em .8em; border-radius: 10px; background: #fffdf6; color: var(--ink); text-shadow: none; font: 600 calc(var(--t-read) * 1.2)/1.5 var(--read); box-shadow: 0 0 0 2px #e3cf9a; }
+.df-meaning .pv-vi { font-size: var(--t-read); }
+.df-guessed { margin-top: .3em; font: 700 var(--t-read)/1.2 var(--display); }
+.df-text { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 26px); width: 100%; }
+.df-text li { overflow: hidden; border-radius: 10px; background: #fffdf6; box-shadow: 0 0 0 2px #e8b84a, 0 0 0 5px #fbf4e2, 0 0 0 6px #a87a12; }
+.df-text img { display: block; width: 100%; height: min(20vh, 230px); object-fit: cover; }
+.df-text p { padding: .5em .7em .7em; font: 600 var(--t-read)/1.4 var(--read); }
+.pv-readall .df-head .pv-call { font-size: calc(var(--t-line) * .6); }
+
+/* the writing: count the words, then my school things */
+.df-words { display: flex; flex-wrap: wrap; justify-content: center; gap: .35em; font: 700 calc(var(--t-line) * 1.05)/1.35 var(--read); }
+.df-words span { position: relative; padding: 0 .25em; border-radius: 10px; background: #fffdf6; box-shadow: 0 0 0 2px #e3cf9a; }
+.df-words span.is-on { background: #f7e7b9; box-shadow: 0 0 0 3px #e8b84a; }
+.df-words i { position: absolute; top: -.55em; left: -.35em; display: grid; place-items: center; width: 1.25em; height: 1.25em; border-radius: 50%; background: #a3304a; color: #fff; font: 700 .42em/1 var(--read); font-style: normal; }
+.df-words b { color: #a3304a; }
+.df-nums { display: flex; justify-content: center; gap: clamp(12px, 2vmin, 24px); }
+.df-nums span { display: grid; place-items: center; width: 1.6em; aspect-ratio: 1; border-radius: 50%; background: #2a1745; color: #e8b84a; font: 700 var(--t-head)/1 var(--display); box-shadow: 0 0 0 3px #e8b84a; }
+.pv-count { grid-template-rows: auto auto auto auto; }
+.df-note-card { display: grid; gap: .3em; padding: clamp(12px, 2.2vmin, 28px) clamp(16px, 2.8vmin, 36px); border-radius: 10px; background: #fffdf6; color: var(--ink); text-shadow: none; font: 700 calc(var(--t-head) * .9)/1.3 var(--read); box-shadow: 0 0 0 2px #e8b84a, 0 0 0 5px #fbf4e2, 0 0 0 6px #a87a12; }
+.df-note-card b { padding: 0 .2em; border-radius: 6px; background: #f7e7b9; }
+.df-note-card i { font-style: normal; color: var(--ink-2); }
+.df-row { display: flex; flex-wrap: wrap; gap: clamp(6px, 1vmin, 12px); }
+.df-row li { display: flex; align-items: center; gap: .3em; min-height: 48px; padding: .15em .7em; border-radius: 10px; background: #fffdf6; color: var(--ink); text-shadow: none; font: 700 var(--t-read)/1.1 var(--read); box-shadow: 0 0 0 2px #e3cf9a; }
+.df-row li .df-pot { width: 1em; }
+.df-row li.is-on { background: #f7e7b9; box-shadow: 0 0 0 3px #e8b84a, 0 0 0 5px #2a1745; }
+
+@media (max-width: 900px) {
+  .df-catch { grid-template-columns: repeat(3, minmax(0, 1fr)); } .df-pics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .df-chant, .df-text { grid-template-columns: 1fr 1fr; } .pv-chantline, .pv-magic { grid-template-columns: 1fr; } .pv-magic > .pv-pic { justify-self: center; }
+}
+
+/* ---------- today's pages, full-screen slides and the storybook map (lesson opening, immersive, unit review) ----------
+   The quarters sit behind a velvet frame like the panels of an illuminated page, the badge in the middle is a gilded medallion,
+   the numbers are small gold initials. */
+.pv-intro, .pv-quad, .pv-storyall-grid > li { background: #1c0f30; }
+.pv-quad .pv-plan-num { border-radius: 6px; background: #e8b84a; color: #24163a; font-family: var(--display); font-weight: 700; box-shadow: 0 0 0 2px #fbf4e2, 0 0 0 4px #a87a12; }
+.pv-quad .pv-plan-icon svg { stroke: #e8b84a; }
+.pv-quad-label, .pv-quad-main, .pv-intro-badge .pv-intro-title, .pv-cover-hero, .pv-cover-chip, .pv-review-name, .pv-rmap-name, .pv-cando-name, .pv-cover-full .pv-cover-count { font-family: var(--display); font-weight: 700; }
+.pv-quad.is-here { box-shadow: inset 0 0 0 5px #e8b84a; }
+.pv-intro-badge { border-radius: 50%; background: #fbf4e2; box-shadow: 0 0 0 4px #e8b84a, 0 0 0 10px #2a1745, 0 0 0 12px #a87a12, 0 24px 46px -14px rgba(0, 0, 0, .7); }
+.pv-intro-num { border-radius: 8px; background: #a3304a; color: #e8b84a; font-family: var(--display); font-weight: 700; box-shadow: 0 0 0 3px #e8b84a; }
+.pv-intro-badge .pv-intro-title { color: #2a1745; }
+.pv-cover-full .pv-cover-count { background: #e8b84a; color: #24163a; border-radius: 8px; }
+/* immersive: the lead picture stands uncropped (no frame); text beside it is light, the cards stay dark on vellum */
+[data-immersive] .pv-slide.is-imm > .pv-pic, [data-immersive] .pv-slide.is-imm > .pv-pics .pv-pic { background: transparent; box-shadow: none; padding: 0; }
+[data-immersive] .pv-slide.is-imm > .pv-pic img, [data-immersive] .pv-slide.is-imm > .pv-pics .pv-pic img { aspect-ratio: auto; }
+[data-immersive] .pv-slide.is-imm > .pv-text .pv-big, [data-immersive] .pv-magic .pv-ask, [data-immersive] .pv-magic .df-answer { color: #fff; }
+[data-immersive] .pv-slide.is-imm .df-task { color: #f7e7b9; }
+.pv-review-grid li, .pv-rmap li, .pv-cando-list > li { border-radius: 10px; }
+.pv-review-grid img, .pv-rmap img { border-radius: 8px; aspect-ratio: 4 / 3; object-fit: cover; box-shadow: 0 0 0 3px #e8b84a, 0 0 0 6px var(--tint); }
+.pv-goal-list.is-done .pv-goal-check { border-radius: 6px; border-color: #a87a12; background: #e8b84a; }
+.pv-goal-list.is-done .pv-goal-check svg { stroke: #24163a; }
+.pv-cando-list > li.is-ticked { background: #f7e7b9; }
+.pv-cando-done img { border-radius: 12px; border: 10px solid #2a1745; box-shadow: 0 0 0 4px #e8b84a; }
+.pv-cando-done .pv-big { color: #2a1745; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

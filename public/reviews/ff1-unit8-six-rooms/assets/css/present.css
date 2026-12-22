@@ -1,0 +1,189 @@
+/* Six Rooms, Family and Friends 1 Unit 8: presentation mode on a class screen.
+   Layout comes from ../_kit/present-base.css; this file sets its variables, then dresses the slides like the review page:
+   a crumb-dotted kitchen table around a cream slide, pictures set in biscuit frames with white icing piped round them, covers
+   with a gumdrop number, mystery boxes as iced biscuits, the hide-and-seek house with a raspberry roof. Pacifico carries the
+   titles only; Nunito everything the class reads. */
+:root {
+  --display: "Pacifico", "Nunito", cursive;
+  --read: "Nunito", system-ui, sans-serif;
+  --hand: "Nunito", system-ui, sans-serif;
+
+  --bg: #fff7f1; --ink: #3a1c12; --ink-2: #6b4a3c; --card: #ffffff; --edge: #e9c9a4;
+  --bar: #9a1f6e; --bar-ink: #ffffff;
+  --main: #ffc4d8; --main-edge: #f394b7; --main-ink: #3a1c12;
+  --good: #2e7d5b; --good-edge: #1f5a41; --good-pale: #ecfaf4; --bad: #b3261e;
+  --focus: #1d6b84;
+  --c-ask: #1d6b84; --c-ask-ink: #ffffff;
+  --c-be: #9a1f6e; --c-be-ink: #ffffff;
+  --c-who: #ffc4d8; --c-who-ink: #3a1c12;
+  --c-key: #a6e8d2; --c-key-ink: #3a1c12;
+
+  --tint: #f394b7; --tint-mid: #ffc4d8; --tint-pale: #fff0f5; --tint-edge: #9a1f6e; --tint-ink: #3a1c12;
+}
+/* one candy flavour per room; --tint-ink is the text on --tint */
+[data-tint="icing"]     { --tint: #f394b7; --tint-mid: #ffc4d8; --tint-pale: #fff0f5; --tint-edge: #9a1f6e; --tint-ink: #3a1c12; }
+[data-tint="mint"]      { --tint: #a6e8d2; --tint-mid: #cdf2e5; --tint-pale: #ecfaf4; --tint-edge: #3e9c7d; --tint-ink: #3a1c12; }
+[data-tint="lemon"]     { --tint: #ffe28a; --tint-mid: #fff0bf; --tint-pale: #fffaea; --tint-edge: #d6a823; --tint-ink: #3a1c12; }
+[data-tint="berry"]     { --tint: #9a1f6e; --tint-mid: #ecc0da; --tint-pale: #fbeef5; --tint-edge: #6e1450; --tint-ink: #ffffff; }
+[data-tint="blueberry"] { --tint: #1d6b84; --tint-mid: #bfe0ea; --tint-pale: #e3f2f7; --tint-edge: #124a5c; --tint-ink: #ffffff; }
+[data-tint="ginger"]    { --tint: #8f4a1c; --tint-mid: #e9c9a4; --tint-pale: #f8ece0; --tint-edge: #6d3410; --tint-ink: #ffffff; }
+[data-tint="candy"]     { --tint: #6e1450; --tint-mid: #ffc4d8; --tint-pale: #fff0f5; --tint-edge: #3a0a29; --tint-ink: #ffffff; }
+
+/* ---------- the kitchen table round a cream slide ---------- */
+.pv-show { background-color: #f6e3d2; background-image: radial-gradient(circle at 9px 10px, rgba(168, 104, 58, .2) 2.5px, transparent 3.5px), radial-gradient(circle at 21px 4px, rgba(168, 104, 58, .12) 2px, transparent 3px); background-size: 26px 26px, 34px 30px; }
+.pv-top, .pv-foot { background: var(--bar); color: var(--bar-ink); }
+.pv-where-chapter { font-family: var(--read); font-weight: 800; }
+.pv-where-part { color: #ffe0ec; }
+.pv-tool { color: var(--ink); }
+.pv-kicker, .pv-cover-kicker { display: none !important; }
+
+/* ---------- start screen ---------- */
+.pv-start { background: #6e1450; }
+.pv-start-shade { background: linear-gradient(0deg, rgba(80, 14, 56, .94) 0%, rgba(80, 14, 56, .5) 45%, rgba(80, 14, 56, .05) 100%); }
+.pv-start-card { background: #fff7f1; color: var(--ink); border-radius: 28px; box-shadow: 0 0 0 10px #c98a52, 0 0 0 13px #a8683a, 0 16px 34px rgba(0, 0, 0, .35); outline: 3px dashed #ffffff; outline-offset: 4px; }
+.pv-start-card .pv-start-title { font-family: var(--display); font-weight: 400; line-height: 1.3; color: #9a1f6e; }
+.pv-start-card .pv-start-title span { display: block; margin-top: .3em; font: 800 .3em/1.2 var(--read); color: #6b4a3c; }
+.pv-start-card .pv-start-vi { color: #6b4a3c; }
+.pv-start .pv-btn-main { background: var(--main); color: var(--main-ink); border-radius: 999px; font-family: var(--read); font-weight: 800; box-shadow: 0 5px 0 var(--main-edge); }
+.pv-start .pv-btn-plain { border-radius: 999px; }
+.pv-back-link { border-radius: 999px; }
+.pv-mission { border-radius: 999px 999px 20px 20px / 80px 80px 20px 20px; box-shadow: 0 0 0 4px var(--tint); }
+.pv-mission-pic { border-radius: 999px 999px 12px 12px / 60px 60px 12px 12px; }
+.pv-keys-box { border-radius: 18px; }
+
+/* ---------- pictures in biscuit frames with white icing ---------- */
+.pv-pic.is-photo { padding: clamp(10px, 1.6vmin, 18px); border-radius: 30px; background: #c98a52; box-shadow: inset 0 0 0 3px #a8683a, 0 10px 0 rgba(110, 60, 30, .25); outline: 3px dashed #ffffff; outline-offset: calc(-1 * clamp(6px, 1vmin, 11px)); }
+.pv-pic.is-photo img { border-radius: 20px; }
+.pv-pic-small.is-photo { padding: clamp(6px, .9vmin, 10px); border-radius: 20px; }
+.pv-tile { border-radius: 22px; box-shadow: 0 0 0 clamp(4px, .6vmin, 8px) var(--tint); }
+.pv-tile img { border-radius: 16px; }
+.pv-tile-name { font-family: var(--read); font-weight: 800; border-radius: 999px; }
+.pv-thumbs img, .pv-thumbs .pv-pic { border-radius: 16px; }
+
+/* ---------- words and text ---------- */
+.pv-big { font-family: var(--read); font-weight: 800; color: #9a1f6e; }
+.pv-example { border-radius: 18px; box-shadow: 0 0 0 3px var(--tint); }
+.pv-chip { border-radius: 12px; }
+.pv-bubble { border-radius: 22px 22px 22px 6px; border: 3px dashed #c98a52; }
+.pv-act-vi, .pv-vi-big { font-family: var(--hand); font-weight: 700; }
+
+/* ---------- covers: the number on a gumdrop ---------- */
+.pv-cover-num { font-family: var(--read); font-weight: 800; border-radius: 999px 999px 14px 14px; box-shadow: inset 0 0 0 5px rgba(255, 255, 255, .7); }
+.pv-cover-title { font-family: var(--display); font-weight: 400; line-height: 1.35; }
+
+/* ---------- games: iced biscuits, a candy wheel, two teams ---------- */
+.pv-box-lid { position: relative; border-radius: 50%; background: #c98a52; color: #ffffff; box-shadow: inset 0 0 0 4px #a8683a; outline: 3px dashed #ffffff; outline-offset: -12px; }
+.pv-box-lid svg { display: none; }
+.pv-box-lid b { position: relative; font-family: var(--read); font-weight: 800; }
+.pv-wheel { box-shadow: 0 0 0 clamp(6px, 1vmin, 12px) #ffffff, 0 0 0 clamp(10px, 1.6vmin, 18px) var(--bar); }
+.pv-team { border-radius: 22px; }
+.pv-score { font-family: var(--read); font-weight: 800; }
+.pv-letter, .pv-letterbox { border-radius: 14px; }
+.pv-end .pv-big { font-family: var(--display); font-weight: 400; }
+.pv-scrub-tip { border-radius: 16px; }
+.pv-bar-show { border-radius: 999px; }
+.pv-mini span { background: #ffc4d8; }
+
+/* ---------- today in this room, full-screen slides and the candy path (lesson opening, immersive, unit review) ----------
+   The quarters sit behind a raspberry frame like the rooms of the house, the badge in the middle is an iced biscuit,
+   the numbers are pink gumdrops. */
+.pv-intro, .pv-quad, .pv-storyall-grid > li { background: #4a0d36; }
+.pv-quad .pv-plan-num { border-radius: 999px 999px 10px 10px; background: #ffc4d8; color: #3a1c12; font-family: var(--read); font-weight: 800; box-shadow: 0 0 0 3px #fff7f1, 0 0 0 6px #9a1f6e; }
+.pv-quad .pv-plan-icon svg { stroke: #ffc4d8; }
+.pv-quad-label, .pv-quad-main, .pv-review-name, .pv-rmap-name, .pv-cando-name, .pv-cover-chip, .pv-cover-full .pv-cover-count { font-family: var(--read); font-weight: 800; }
+.pv-intro-badge .pv-intro-title, .pv-cover-hero { font-family: var(--display); font-weight: 400; line-height: 1.35; }
+.pv-quad.is-here { box-shadow: inset 0 0 0 6px #a6e8d2; }
+.pv-intro-badge { border-radius: 50%; background: #fff7f1; box-shadow: 0 0 0 10px #c98a52, 0 0 0 14px #a8683a, 0 24px 46px -14px rgba(0, 0, 0, .7); outline: 3px dashed #ffffff; outline-offset: 4px; }
+.pv-intro-num { background: #ffc4d8; color: #3a1c12; font-family: var(--read); font-weight: 800; }
+.pv-intro-badge .pv-intro-title { color: #9a1f6e; }
+.pv-cover-full .pv-cover-count { background: #ffc4d8; color: #3a1c12; }
+/* immersive: the picture stands uncropped (no frame); text beside it is white, the cards stay dark on white */
+[data-immersive] .pv-slide.is-imm > .pv-pic, [data-immersive] .pv-slide.is-imm > .pv-pics .pv-pic { background: transparent; box-shadow: none; padding: 0; outline: 0; }
+[data-immersive] .pv-slide.is-imm > .pv-pic img, [data-immersive] .pv-slide.is-imm > .pv-pics .pv-pic img { aspect-ratio: auto; }
+[data-immersive] .pv-slide.is-imm > .pv-text .pv-big, [data-immersive] .pv-slide.is-imm .pv-ask, [data-immersive] .pv-slide.is-imm .gb-say,
+[data-immersive] .pv-slide.is-imm .gb-web-head, [data-immersive] .pv-slide.is-imm .gb-yn-answer { color: #ffffff; }
+[data-immersive] .pv-slide.is-imm .gb-tag { color: #ffe0ec; }
+.pv-review-grid li, .pv-rmap li, .pv-cando-list > li { border-radius: 22px; }
+.pv-review-grid img, .pv-rmap img { border-radius: 16px; aspect-ratio: 4 / 3; object-fit: cover; box-shadow: 0 0 0 4px #ffffff, 0 0 0 7px var(--tint); }
+.pv-goal-list.is-done .pv-goal-check { border-radius: 999px; border-color: #1f5a41; background: #2e7d5b; }
+.pv-goal-list.is-done .pv-goal-check svg { stroke: #ffffff; }
+.pv-cando-list > li.is-ticked { background: #fff0f5; }
+.pv-cando-done img { border-radius: 26px; border: 12px solid #c98a52; box-shadow: 0 0 0 5px #ffffff; }
+.pv-cando-done .pv-big { color: #9a1f6e; }
+
+/* ---------- the unit's own slides: shared pieces ---------- */
+.gb-tag { font: 800 var(--t-small, clamp(15px, 1.6vmin, 20px))/1.3 var(--read); color: var(--ink-2); letter-spacing: .02em; }
+.gb-tag [lang="vi"] { font-weight: 600; }
+.gb-say { font: 700 var(--t-read)/1.3 var(--read); color: var(--ink); }
+.gb-hear { display: inline-flex; align-items: center; gap: 10px; justify-self: start; min-height: 52px; margin-top: clamp(8px, 1.2vmin, 14px); padding: 8px 20px; border: 3px dashed #ffffff; border-radius: 999px; background: #ffc4d8; color: #3a1c12; font: 800 var(--t-read)/1.1 var(--read); cursor: pointer; }
+.gb-hear svg { width: 1.2em; height: 1.2em; fill: none; stroke: #9a1f6e; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.gb-hear [lang="vi"] { font-weight: 600; color: #6b4a3c; }
+.gb-opts, .gb-chips, .gb-letters, .gb-guess { display: flex; flex-wrap: wrap; gap: clamp(8px, 1.2vmin, 14px); margin: clamp(10px, 1.6vmin, 18px) 0; padding: 0; list-style: none; }
+.gb-opts li, .gb-chips li { display: grid; place-items: center; min-width: clamp(80px, 11vmin, 140px); min-height: clamp(56px, 8vmin, 90px); padding: 6px 22px; border-radius: 999px; background: #ffffff; color: #3a1c12; box-shadow: inset 0 0 0 4px #ffc4d8; font: 800 var(--t-head, clamp(26px, 4vmin, 48px))/1 var(--read); cursor: pointer; text-shadow: none; }
+.gb-chips li { min-height: clamp(48px, 6.5vmin, 72px); font-size: var(--t-read); }
+.gb-chips li.is-on, .gb-opts li.is-right { background: #a6e8d2; box-shadow: inset 0 0 0 4px #3e9c7d; }
+.gb-opts li.is-miss, .gb-letters li.is-miss { background: #d9d4d0; color: #7d7570; box-shadow: none; text-decoration: line-through; cursor: default; }
+.gb-opts li.is-off { opacity: .5; cursor: default; }
+.gb-opts.is-yn li, .gb-opts.is-updown li { min-width: clamp(160px, 22vmin, 280px); }
+.pv-slide mark { padding: 0 .2em; border-radius: 8px; background: #ffe28a; color: #3a1c12; }
+.gb-line, .gb-proof, .gb-web-text { color: #3a1c12; text-shadow: none; }
+
+/* ---------- hide and seek (knock): the gingerbread house over the whole width ---------- */
+.pv-knock { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: clamp(10px, 1.6vmin, 18px); width: min(96vw, 1500px); }
+.gb-knock-head { display: flex; align-items: center; gap: clamp(12px, 2vmin, 24px); }
+.gb-knock-who { width: clamp(80px, 13vmin, 150px); aspect-ratio: 1; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 5px #ffffff, 0 0 0 9px #f394b7; }
+.pv-knock .pv-ask { font: 400 var(--t-head)/1.3 var(--display); color: #9a1f6e; }
+.gb-knock-yes { font: 800 var(--t-head)/1.2 var(--read); color: #2e7d5b; }
+.gb-knock-no { font: 800 var(--t-read)/1.25 var(--read); color: #b3261e; }
+.gb-knock-tip { font: 700 var(--t-read)/1.3 var(--read); color: var(--ink); }
+.gb-house { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.2fr); grid-template-areas: "roof roof roof roof ." "bed bed bath bath yard" "kit liv liv din yard"; grid-template-rows: clamp(28px, 5vh, 56px) minmax(0, 1fr) minmax(0, 1fr); gap: clamp(8px, 1.2vmin, 14px); height: min(58vh, 640px); }
+.gb-roof { grid-area: roof; background: #9a1f6e; clip-path: polygon(3% 100%, 50% 0, 97% 100%); }
+.gb-room { position: relative; overflow: hidden; border-radius: 16px; background: #e9c9a4; box-shadow: inset 0 0 0 5px #c98a52, 0 0 0 3px #ffffff; cursor: pointer; }
+.gb-room > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.gb-room.a-bed { grid-area: bed; } .gb-room.a-bath { grid-area: bath; } .gb-room.a-kit { grid-area: kit; } .gb-room.a-liv { grid-area: liv; } .gb-room.a-din { grid-area: din; } .gb-room.a-yard { grid-area: yard; border-radius: 16px 40px 16px 16px; }
+.gb-room-name { position: absolute; left: 10px; bottom: 10px; padding: 2px 14px; border-radius: 999px; background: #ffffff; color: #3a1c12; font: 800 clamp(16px, 2.2vmin, 26px)/1.3 var(--read); }
+.gb-room.is-miss { cursor: default; } .gb-room.is-miss > img { filter: grayscale(1); opacity: .45; }
+.gb-room-no { position: absolute; left: 10px; top: 10px; padding: 2px 12px; border-radius: 12px; background: #ffffff; color: #b3261e; font: 800 clamp(16px, 2.2vmin, 26px)/1.3 var(--read); }
+.gb-room.is-hit { box-shadow: inset 0 0 0 6px #3e9c7d, 0 0 0 5px #3e9c7d; cursor: default; }
+.gb-room.is-off { opacity: .5; cursor: default; }
+.gb-room-who { position: absolute; right: 10px; top: 10px; width: 42%; max-width: 160px; aspect-ratio: 1; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 5px #ffffff; }
+.gb-room-who img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- song, chant, sounds, webpage, listening, vowels, writing ---------- */
+.gb-chant { display: grid; gap: clamp(4px, .8vmin, 10px); margin: clamp(8px, 1.2vmin, 14px) 0; padding: 0; list-style: none; font: 700 var(--t-read)/1.3 var(--read); color: #ffffff; }
+.gb-chant li { opacity: .7; }
+.gb-chant li.is-now { opacity: 1; padding: 4px 14px; border-radius: 16px; background: #ffffff; color: #3a1c12; font-weight: 800; }
+.gb-chant li.is-now .pv-vi { color: #6b4a3c; }
+.gb-gap { letter-spacing: .02em; }
+.gb-gap mark { background: #ffc4d8; }
+.gb-hole { display: inline-block; width: 1.6em; height: .9em; margin: 0 .1em; border-bottom: .12em dashed currentColor; vertical-align: baseline; }
+.gb-web-head { font: 400 var(--t-head)/1.3 var(--display); color: #9a1f6e; }
+.gb-web-text { font-size: var(--t-read); }
+.pv-webguess { width: min(94vw, 1400px); }
+.gb-guess { justify-content: center; }
+.gb-guess li { position: relative; display: grid; justify-items: center; gap: 6px; width: clamp(150px, 20vw, 280px); padding: 10px; border-radius: 22px; background: #ffffff; color: #3a1c12; box-shadow: inset 0 0 0 4px #e9c9a4; font: 800 var(--t-read)/1.2 var(--read); cursor: pointer; }
+.gb-guess li img { width: 100%; height: clamp(110px, 22vh, 240px); object-fit: cover; border-radius: 14px; }
+.gb-guess li.is-on { box-shadow: inset 0 0 0 5px #f394b7; }
+.gb-guess li b { position: absolute; top: 6px; right: 10px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #ffffff; font-size: 28px; }
+.gb-guess li.is-yes b { color: #2e7d5b; } .gb-guess li.is-no b { color: #b3261e; } .gb-guess li.is-no img { filter: grayscale(.8); opacity: .6; }
+.pv-webwhole { width: min(94vw, 1500px); }
+.gb-web { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(8px, 1.2vmin, 14px); margin: clamp(10px, 1.4vmin, 16px) 0 0; padding: clamp(10px, 1.4vmin, 16px); border-radius: 26px; background: #8f4a1c; list-style: none; }
+.gb-web li { display: grid; gap: 6px; align-content: start; padding: 8px; border-radius: 16px; background: #ffffff; color: #3a1c12; font: 600 clamp(15px, 1.9vmin, 22px)/1.3 var(--read); }
+.gb-web img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; }
+.gb-web b { color: #9a1f6e; }
+@media (max-width: 900px) { .gb-web { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.gb-yn-answer { font: 800 var(--t-head)/1.1 var(--read); color: #2e7d5b; }
+.gb-letters li { display: grid; place-items: center; width: clamp(56px, 9vmin, 110px); height: clamp(66px, 10.5vmin, 128px); border-radius: 18px; background: #ffffff; color: #3a1c12; box-shadow: inset 0 0 0 4px #e9c9a4; font: 800 clamp(34px, 6.5vmin, 80px)/1 var(--read); cursor: pointer; text-shadow: none; }
+.gb-letters li.is-vowel { background: #ffc4d8; box-shadow: inset 0 0 0 4px #9a1f6e; cursor: default; }
+.gb-write { font: 800 var(--t-head)/1.25 var(--read); color: #ffffff; }
+.gb-cap, .gb-stop { padding: 0 .15em; border-radius: 10px; background: #ffe28a; color: #3a1c12; }
+.gb-lines { display: grid; gap: clamp(18px, 3vmin, 34px); margin-top: clamp(10px, 1.6vmin, 18px); }
+.gb-lines i { display: block; border-bottom: 3px dashed #ffffff; }
+
+/* ---------- motion stays calm: fades only ---------- */
+.gb-knock-yes.is-new, .gb-chant li.is-new, .gb-line.is-new, .gb-write.is-new, .gb-yn-answer.is-new, .gb-say.is-new { animation: gb-fade .45s ease-out both; }
+@keyframes gb-fade { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
