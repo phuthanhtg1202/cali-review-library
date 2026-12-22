@@ -59,6 +59,9 @@
 @keyframes pv-mark-in { from { opacity: 0; } to { opacity: 1; } }
 @media (max-width: 760px) { .pv-forecast { grid-template-columns: 1fr; } .pv-lens { width: min(36vh, 80vw); } }
 
+/* the answer in the chat is white on the planet's colour: so are its full stop and its Vietnamese */
+.pv-chat-list .pv-bubble-a :is(.pv-mark, .pv-vi) { color: inherit; }
+
 /* games in the observatory's look */
 .pv-wheel, .pv-box, .pv-letter { font-family: var(--display); font-weight: 800; }
 .pv-box { border-radius: 50%; }

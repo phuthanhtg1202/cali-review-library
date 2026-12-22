@@ -356,7 +356,6 @@ body.no-vi .pv-recall li{grid-template-columns:1fr}
 .pv-chat-list .pv-bubble-a{justify-self:end}
 .pv-chat-list .pv-bubble .pv-line{font-size:var(--t-head)}
 .pv-chat-list .pv-bubble-a .pv-chip.b-plain{background:transparent;color:inherit}
-.pv-chat-list .pv-bubble-a :is(.pv-mark,.pv-vi){color:inherit}
 
 .pv-pic.is-flash{animation:pvFlash 1.1s ease forwards}
 .pv-pic.is-flashed{opacity:0}
