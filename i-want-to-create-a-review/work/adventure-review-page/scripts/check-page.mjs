@@ -3,7 +3,8 @@
 
    node check-page.mjs <unit-dir>     viewport, kit load order, local fonts, full-screen landing, reduced motion,
                                       skip link, back link, PeaPage contract, repetition against other units,
-                                      and the presentation mode (present.html on the shared slideshow: load order, ids, theme variables, link)
+                                      and the presentation mode (present.html on the shared slideshow: load order, ids, theme variables, link,
+                                      big pictures: immersive, covers, files large enough)
    node check-page.mjs --list [dir]   every kit unit's design record (dir defaults to public/reviews)
 
    Errors break a principle; warnings are worth a look. Looks and layout still need a person (verification.md). */
@@ -17,6 +18,24 @@ const readUnit = (unitDir) => {
   if (!fs.existsSync(f)) return null;
   try { const b = { window: {} }; b.window = b; vm.createContext(b); vm.runInContext(fs.readFileSync(f, "utf8"), b); return b.PEA_UNIT || b.PEA_ADVENTURE || null; } catch { return null; }
 };
+/* [width, height] of a webp, png or jpeg from its own header; null when it cannot be read */
+function imageSize(file) {
+  let b; try { b = fs.readFileSync(file); } catch { return null; }
+  if (b.length < 30) return null;
+  if (b.toString("latin1", 0, 4) === "RIFF" && b.toString("latin1", 8, 12) === "WEBP") {
+    const kind = b.toString("latin1", 12, 16);
+    if (kind === "VP8X") return [b.readUIntLE(24, 3) + 1, b.readUIntLE(27, 3) + 1];
+    if (kind === "VP8L") { const n = b.readUInt32LE(21); return [(n & 0x3fff) + 1, ((n >>> 14) & 0x3fff) + 1]; }
+    return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+  }
+  if (b.readUInt32BE(0) === 0x89504e47) return [b.readUInt32BE(16), b.readUInt32BE(20)];
+  if (b.readUInt16BE(0) === 0xffd8) for (let i = 2; i + 9 < b.length;) {
+    if (b[i] !== 0xff) return null;
+    const m = b[i + 1]; if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m)) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)];
+    i += 2 + b.readUInt16BE(i + 2);
+  }
+  return null;
+}
 /* Zoo Rescue was built before unit.js; its design is recorded here */
 const ZOO = { concept: "dive into a sunny zoo, then missions to rescue animals", navigation: "one-row adventure map with picture stops", signature: "colour-block sentence builder, piece-by-piece grammar slides, cages that open in the final mission", fonts: ["Grandstander", "Andika"], palette: ["#174a32", "#ffc83d", "#23874a", "#ff8a96", "#1a86ae"], motifs: ["stickers", "mission map", "cages"] };
 function designs(reviews, skip) {
@@ -142,6 +161,17 @@ if (/window\.PEA_ADVENTURE|_adventure\//.test(html + jsText)) warn("files", "sti
       const pcss = read("assets/css/present.css") || "";
       /* calm motion: the user found springy, pulsing and flashing slides tiring (principles.md, Motion) */
       if (!/calm\s*:\s*true/.test(pjs)) warn("motion", "the presentation does not set calm: true in PeaPresent.start; new units use calm motion (fades only)");
+      /* big pictures (present.md, Big pictures): full height beside the words, a full-screen opening, files large enough */
+      if (!/immersive\s*:\s*true/.test(pjs)) warn("pictures", "the presentation does not set immersive: true, so its pictures stay small on the class screen");
+      if (!/covers\s*:\s*\{/.test(pjs)) warn("pictures", "the presentation has no covers: open each lesson on a full-screen picture with an exciting title");
+      const coverPics = [...((/covers\s*:\s*\{([\s\S]*?)\n\s*\},/.exec(pjs) || [, ""])[1]).matchAll(/image\s*:\s*["']([^"']+)["']/g)].map((x) => x[1]);
+      const shown = new Set(), small = (rel, w, h) => { const s = imageSize(path.join(dir, rel)); return s && (s[0] < w || s[1] < h) ? `${rel.replace("assets/img/", "")} ${s[0]}x${s[1]}` : ""; };
+      const smallCovers = [...new Set(coverPics)].map((x) => small(x, 1200, 675)).filter(Boolean);
+      if (smallCovers.length) warn("pictures", `cover pictures too small for the whole screen (1600x900 or more is best): ${smallCovers.join(", ")}`);
+      const walk = (x) => { if (typeof x === "string") { if (/^assets\/img\/.+\.(webp|png|jpe?g)$/.test(x)) shown.add(x); } else if (x && typeof x === "object") Object.values(x).forEach(walk); };
+      ((readUnit(dir) || {}).lessons || []).forEach((L) => walk([(L.words || []).map((w) => w.image), L.story, ((L.grammar || {}).slides || []).map((g) => g.image)]));
+      const smallPics = [...shown].map((x) => small(x, 700, 700)).filter(Boolean);
+      if (smallPics.length) warn("pictures", `${smallPics.length} word, story or grammar picture(s) under 700 px, blurry at full height (1200x900 is best): ${smallPics.slice(0, 6).join(", ")}${smallPics.length > 6 ? ", …" : ""}`);
       if (!/["']?structure["']?\s*[,\]]/.test(pjs) && !/structure\s*\(/.test(pjs)) warn("grammar", "no structure piece in the presentation flow; show each grammar step's general structure and arrows (present.md)");
       ["--display", "--read", "--bg", "--ink", "--main", "--good", "--bad", "--c-ask", "--c-be", "--c-who", "--c-key"].forEach((v) => {
         if (!new RegExp(`${v}\\s*:`).test(pcss)) err("present", `assets/css/present.css does not set ${v}`);

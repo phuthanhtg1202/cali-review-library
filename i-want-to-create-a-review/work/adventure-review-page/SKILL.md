@@ -22,6 +22,9 @@ What the teacher has asked for across units (keep these every time):
 - **Every part of the book's lesson on the class screen.** The reading, song, chant, listening and writing are taught
   on slides of their own, not left on the review page or behind the Show passage button (`present.md`, The book's own
   parts). Star Forecast once promised a reading in its plan that no slide showed.
+- **Big pictures on the class screen.** Every slide led by a picture shows it at the full height of the screen, with
+  the words beside it, and every lesson opens on a full-screen picture with an exciting title (`immersive: true` and
+  `covers`; `present.md`, Big pictures). No small picture in the middle of an empty slide.
 - **The teacher chooses.** In a game, what the teacher taps is what happens: the tapped box opens, the tapped
   picture hides. A wrong answer goes grey and the class tries again. Next still plays the slide in order.
 - **Lessons keep their full length.** Do not shorten a lesson or drop slides, even ones that repeat: the
