@@ -44,6 +44,9 @@ lesson('Crazy about sports','Mê thể thao','Spot the mistakes and finish the c
 hoop|jump|nhảy|Can you jump high?|Em có thể nhảy cao không?
 skate|ice skate|trượt băng|I’d love to ice skate.|Mình rất muốn trượt băng.
 climb|climbing|leo núi|Climbing is exciting.|Leo núi thật thú vị.`)
+/* zoom: [x %, y %, scale] on each sport of lesson 2, where the presentation's close-up aims (the equipment the class can guess the sport from) */
+const zoom={skate:[45,72,2],ski:[65,80,2.2],bat:[70,28,2.2],hockey:[80,82,2.4],bike:[28,62,2.4],cave:[40,40,2.2],wing:[55,80,2.2],climb:[62,32,2.2]}
+lessons[1].words.forEach(w=>{const k=w.image.slice(11,-5);if(zoom[k])w.zoom=zoom[k]})
 const story=lessons[0].story={title:'Who will draw?',titleVi:'Ai sẽ vẽ?',right:['Ed','Kate'],panels:[
  ['shelf',['Libby','Where should we start?','Chúng ta nên bắt đầu từ đâu?'],['Ed','Let’s try this section.','Thử tìm ở khu này đi.']],
  ['book',['Tom','Look! A book about sports around the world.','Nhìn này! Sách về các môn thể thao trên thế giới.'],['Tom','How about drawing a sport for each country?','Hay mỗi nước mình vẽ một môn nhé?']],

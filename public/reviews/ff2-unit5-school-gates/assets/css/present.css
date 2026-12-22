@@ -1,0 +1,137 @@
+/* School Gates, Family and Friends 2 Unit 5: presentation mode on a class screen.
+   Layout comes from ../_kit/present-base.css; this file sets its variables, then dresses the slides as the review page does:
+   a brick-red frame like the school corridor, pictures as cards pinned with a push pin in the room's colour,
+   covers as classroom door signs, mystery boxes as lockers. Pangolin carries the signs and the big word; Andika the reading. */
+:root {
+  --display: "Pangolin", "Andika", system-ui, sans-serif;
+  --read: "Andika", system-ui, sans-serif;
+  --signfont: "Pangolin", "Andika", system-ui, sans-serif;
+  --hand: "Pangolin", "Andika", cursive;
+
+  --bg: #f3f5fb; --ink: #1d2033; --ink-2: #4a4f6b; --card: #ffffff; --edge: #d3d8ea;
+  --bar: #6b1f2e; --bar-ink: #fdfaf2;
+  --main: #ffc93c; --main-edge: #d99a00; --main-ink: #1d2033;
+  --good: #1f7a52; --good-edge: #155a3c; --good-pale: #d9f0e4; --bad: #e8453c;
+  --focus: #1b6fb3;
+  --c-ask: #1b6fb3; --c-ask-ink: #ffffff;
+  --c-be: #1f7a52; --c-be-ink: #ffffff;
+  --c-who: #ffc93c; --c-who-ink: #1d2033;
+  --c-key: #e8453c; --c-key-ink: #ffffff;
+
+  --tint: #e8453c; --tint-mid: #f7c1bd; --tint-pale: #fde6e4; --tint-edge: #a92c25; --tint-ink: #ffffff;
+}
+/* one door colour per room; --tint-ink is the text on --tint */
+[data-tint="red"]    { --tint: #e8453c; --tint-mid: #f7c1bd; --tint-pale: #fde6e4; --tint-edge: #a92c25; --tint-ink: #ffffff; }
+[data-tint="yellow"] { --tint: #ffc93c; --tint-mid: #ffe6a3; --tint-pale: #fff6da; --tint-edge: #d99a00; --tint-ink: #1d2033; }
+[data-tint="green"]  { --tint: #1f7a52; --tint-mid: #b9e0cc; --tint-pale: #e4f4ec; --tint-edge: #155a3c; --tint-ink: #ffffff; }
+[data-tint="blue"]   { --tint: #1b6fb3; --tint-mid: #bcd8ef; --tint-pale: #e5f0fa; --tint-edge: #124e80; --tint-ink: #ffffff; }
+[data-tint="orange"] { --tint: #ff8a5c; --tint-mid: #ffd2c0; --tint-pale: #fff0ea; --tint-edge: #c9592c; --tint-ink: #1d2033; }
+[data-tint="sky"]    { --tint: #29b6e9; --tint-mid: #bde9f8; --tint-pale: #e7f7fd; --tint-edge: #1386b0; --tint-ink: #1d2033; }
+[data-tint="purple"] { --tint: #6b4fb8; --tint-mid: #d5cbef; --tint-pale: #f1edfa; --tint-edge: #4a3384; --tint-ink: #ffffff; }
+[data-tint="brick"]  { --tint: #6b1f2e; --tint-mid: #f2d6db; --tint-pale: #fbeef0; --tint-edge: #521623; --tint-ink: #fdfaf2; }
+
+/* ---------- the corridor frame around a white classroom slide ---------- */
+.pv-show { background-color: var(--bg); }
+.pv-top, .pv-foot { background: var(--bar); color: var(--bar-ink); }
+.pv-where-chapter { font-family: var(--signfont); font-weight: 700; }
+.pv-where-part { color: #f2d6db; }
+.pv-tool { color: var(--ink); }
+.pv-kicker, .pv-cover-kicker { display: none !important; }
+
+/* ---------- start screen: the school name board ---------- */
+.pv-start { background: #521623; }
+.pv-start-shade { background: linear-gradient(90deg, rgba(82, 22, 35, .92) 0%, rgba(82, 22, 35, .55) 50%, rgba(82, 22, 35, .05) 100%); }
+.pv-start-card { background: #1b6fb3; color: #fdfaf2; border-radius: 14px; box-shadow: inset 0 0 0 6px #1b6fb3, inset 0 0 0 9px #ffc93c, 0 14px 30px rgba(0, 0, 0, .35); }
+.pv-start-card .pv-start-title { font-family: var(--signfont); font-weight: 700; line-height: 1; color: #fdfaf2; }
+.pv-start-card .pv-start-title span { display: block; margin-top: .5em; font: 700 .3em/1.2 var(--read); color: #ffe6a3; }
+.pv-start-card .pv-start-vi { color: #ffe6a3; }
+.pv-start .pv-btn-main { background: var(--main); color: var(--main-ink); border-radius: 12px; font-family: var(--signfont); font-weight: 700; }
+.pv-start .pv-btn-plain { border-radius: 12px; }
+.pv-back-link { border-radius: 12px; }
+.pv-mission { border-radius: 10px; box-shadow: 0 0 0 4px var(--tint); }
+.pv-mission-pic { border-radius: 6px; }
+.pv-keys-box { border-radius: 12px; }
+
+/* ---------- pictures as pinned cards ---------- */
+.pv-pic.is-photo { position: relative; padding: clamp(8px, 1.2vmin, 14px); border-radius: 6px; background: #ffffff; box-shadow: 0 14px 26px -10px rgba(46, 53, 112, .45); }
+.pv-pic.is-photo::before { content: ""; position: absolute; top: -10px; left: 50%; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%; background: var(--tint); box-shadow: inset -3px -3px 0 rgba(0, 0, 0, .25), 0 3px 4px rgba(0, 0, 0, .3); }
+.pv-pic.is-photo img { border-radius: 3px; }
+.pv-pic-small.is-photo { padding: clamp(5px, .7vmin, 9px); }
+.pv-pic-small.is-photo::before { width: 14px; height: 14px; top: -6px; margin-left: -7px; }
+.pv-tile { border-radius: 8px; box-shadow: 0 0 0 clamp(4px, .6vmin, 8px) var(--tint); }
+.pv-tile img { border-radius: 6px; }
+.pv-tile-name { font-family: var(--read); font-weight: 700; border-radius: 6px; }
+.pv-thumbs img, .pv-thumbs .pv-pic { border-radius: 6px; }
+
+/* ---------- words and text: marker pen on a whiteboard ---------- */
+.pv-big { font-family: var(--signfont); font-weight: 700; }
+.pv-example { border-radius: 10px; box-shadow: 0 0 0 3px var(--tint); }
+.pv-chip { border-radius: 8px; }
+.pv-bubble { border-radius: 20px 20px 20px 6px; border: 3px solid var(--ink); }
+.pv-act-vi, .pv-vi-big { font-family: var(--hand); font-weight: 500; }
+
+/* ---------- covers: a classroom door sign with the room number ---------- */
+.pv-cover-num { font-family: var(--signfont); font-weight: 700; border-radius: 12px; box-shadow: inset 0 0 0 5px rgba(255, 255, 255, .7); }
+.pv-cover-title { font-family: var(--signfont); font-weight: 700; }
+
+/* ---------- games: lockers, a wheel, two teams ---------- */
+.pv-box-lid { border-radius: 8px; background: var(--tint); color: var(--tint-ink); box-shadow: inset 0 0 0 4px rgba(0, 0, 0, .12); background-image: repeating-linear-gradient(0deg, transparent 0 14px, rgba(0, 0, 0, .12) 14px 16px); }
+.pv-box-lid svg { display: none; }
+.pv-box-lid b { font-family: var(--signfont); font-weight: 700; }
+.pv-wheel { box-shadow: 0 0 0 clamp(6px, 1vmin, 12px) var(--tint), 0 0 0 clamp(10px, 1.6vmin, 18px) var(--bar); }
+.pv-team { border-radius: 14px; }
+.pv-score { font-family: var(--signfont); font-weight: 700; }
+.pv-letter, .pv-letterbox { border-radius: 8px; }
+.pv-end .pv-big { font-family: var(--signfont); }
+.pv-scrub-tip { border-radius: 10px; }
+.pv-bar-show { border-radius: 12px; }
+.pv-mini span { background: #ffc93c; }
+
+/* ---------- the unit's own slide: which room? ---------- */
+.pv-room { grid-template-columns: auto minmax(0, 1fr); }
+.pv-room > .pv-pic { justify-self: end; }
+.pv-room > .pv-pic img { height: min(44vh, 500px); max-width: min(40vw, 680px); }
+.pv-room-word { font: 700 clamp(26px, 4.6vmin, 60px)/1.05 var(--signfont); }
+.pv-room-opts { display: flex; flex-wrap: wrap; gap: clamp(10px, 1.6vmin, 20px); margin: 0; padding: 0; list-style: none; }
+.pv-room-opts li { --f: #e8453c; display: grid; justify-items: center; gap: 4px; width: clamp(150px, 19vmin, 240px); padding: clamp(10px, 1.6vmin, 18px); border-radius: 12px; background: var(--card); box-shadow: 0 0 0 3px var(--edge); text-align: center; transition: opacity .3s ease, box-shadow .3s ease; }
+.pv-room-opts li.f-yellow { --f: #ffc93c; } .pv-room-opts li.f-green { --f: #1f7a52; } .pv-room-opts li.f-blue { --f: #1b6fb3; }
+.pv-room-opts svg { width: clamp(34px, 5vmin, 64px); height: auto; }
+.pv-room-opts .door { fill: var(--f); } .pv-room-opts .win { fill: #ffffff; } .pv-room-opts .knob { fill: #ffc93c; }
+.pv-room-opts b { font: 700 var(--t-read)/1.2 var(--read); }
+.pv-room-opts span { font-size: var(--t-small); color: var(--ink-2); }
+.pv-room-opts li.is-right { box-shadow: 0 0 0 5px var(--good); }
+.pv-room-opts li.is-out { opacity: .35; }
+.pv-room .pv-verdict { font-size: var(--t-head); }
+.pv-room .pv-ask { font: 700 var(--t-head)/1.2 var(--read); }
+@media (max-width: 760px) { .pv-room { grid-template-columns: 1fr; } .pv-room > .pv-pic { justify-self: center; } .pv-room > .pv-pic img { height: 30vh; max-width: 80vw; } }
+
+/* ---------- today's timetable, full-screen slides and the report card (lesson opening, immersive, unit review) ----------
+   The school corridor: quarters behind a brick frame, the badge in the middle as the round school clock with a brick rim,
+   numbers on yellow door signs; Pangolin has one weight, so its titles stay at 400. */
+.pv-intro, .pv-quad, .pv-storyall-grid > li { background: #3d111b; }
+.pv-quad .pv-plan-num { border-radius: 8px; background: #ffc93c; color: #1d2033; font-family: var(--signfont); font-weight: 400; box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .6); }
+.pv-quad .pv-plan-icon svg { stroke: #ffc93c; }
+.pv-quad-label, .pv-quad-main, .pv-intro-badge .pv-intro-title, .pv-cover-hero, .pv-cover-chip, .pv-review-name, .pv-rmap-name, .pv-cando-name, .pv-cover-full .pv-cover-count { font-family: var(--signfont); font-weight: 400; }
+.pv-quad-main.is-long { font-family: var(--read); font-weight: 700; }
+.pv-quad.is-here { box-shadow: inset 0 0 0 6px #ffc93c; }
+.pv-intro-badge { background: #fdfaf2; box-shadow: 0 0 0 8px #6b1f2e, 0 0 0 12px #ffc93c, 0 24px 46px -14px rgba(0, 0, 0, .7); }
+.pv-intro-num { border-radius: 12px; background: #1b6fb3; color: #fdfaf2; font-family: var(--signfont); font-weight: 400; box-shadow: inset 0 0 0 4px rgba(255, 255, 255, .6); }
+.pv-intro-badge .pv-intro-title { color: #6b1f2e; }
+.pv-cover-chip .pv-cover-num { border-radius: 10px; }
+.pv-cover-full .pv-cover-count { background: #ffc93c; color: #1d2033; border-radius: 10px; }
+/* immersive: the lead picture stands without its push pin; text on the door cards stays dark */
+[data-immersive] .pv-slide.is-imm > .pv-pic::before, [data-immersive] .pv-slide.is-imm > .pv-pics .pv-pic::before { display: none; }
+[data-immersive] .pv-room-opts b { color: var(--ink); text-shadow: none; }
+[data-immersive] .pv-room-opts span { color: var(--ink-2); text-shadow: none; }
+.pv-review-grid li, .pv-rmap li, .pv-cando-list > li { border-radius: 12px; }
+.pv-review-grid img, .pv-rmap img { border-radius: 6px; }
+.pv-rmap li { box-shadow: inset 0 6px 0 var(--tint), 0 0 0 2px var(--edge); }
+.pv-goal-list.is-done .pv-goal-check { border-radius: 6px; border-color: #d99a00; background: #ffc93c; }
+.pv-goal-list.is-done .pv-goal-check svg { stroke: #1d2033; }
+.pv-cando-list > li.is-ticked { background: #fff6da; }
+.pv-cando-done img { border: 10px solid #fff; box-shadow: 0 0 0 5px #6b1f2e; }
+.pv-cando-done .pv-big { color: #6b1f2e; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

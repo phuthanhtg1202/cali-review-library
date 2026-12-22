@@ -26,24 +26,35 @@
                 { default: [...], big: [...], "1": [...] } or (lesson, chapter) => [...]
                 pieces: cover, words, words-a, words-b (first or second half), board (all words on one slide),
                 find, find-a, missing, recall, recall-a, peek (guess from a small spotlight), scene (point and ask
-                in the lesson's builder.scene), story, story-a (first panel only), story-b (the rest), grammar
+                in the lesson's builder.scene), story, story-a (first panel only), story-b (the rest), story-all (the
+                whole story on one slide, every panel with its lines, for after the parts), grammar
                 (intro, steps with their checks, the mistake), grammar-intro, grammar-steps (steps and the mistake,
                 no checks), checks (the lesson's checks together), and for the big review: cover, recap, checks, end.
                 Ways to show words (words, words-a, words-b take any): words:reveal (picture starts blurred),
                 words:listen (hear it first, then see it), words:act (Vietnamese first, the class acts it out),
-                words:spell (letter gaps, then the word), words:zoom (a close-up, then the whole picture).
+                words:spell (letter gaps, then the word), words:zoom (a close-up, then the whole picture; a word's zoom: [x %, y %, scale] aims it).
                 Grammar (grammar, grammar-steps take any): grammar (built block by block), grammar:table (each step as
                 a pattern with its examples row by row), grammar:quick (the whole sentences only).
                 Exercises: yesno, odd (odd one out), match (pictures to words), order (put the words in order),
                 chat (ask and answer). Games: flash, mystery (open the boxes), guess (letters one by one;
                 guess:pick lets the teacher choose which letters to show, from a letter row or by tapping a box),
                 spin (the wheel picks), teams (two teams and a score). In the big review these use every word.
+                Closing a lesson: lesson-review (name its pictures, then its key lines).
+                Opening a lesson: intro (today's plan: each part of the lesson, opened one by one), goals (Today I can …).
+                Closing the unit (big): review-map (every lesson on one slide), review (one slide per lesson: name the
+                pictures, the key lines, the can-do ticks), cando (the whole unit's can-do list, ticked, then a badge).
                 A name in `kinds` runs the unit's own slide.
      layouts    { default: { word: "flip" }, "2": { word: "stack", gram: "flip" } }: data-layout on a slide,
                 by its kind (cover word board peek scenes check quiz story gram gintro recap). The kit draws
                 flip (picture on the right) and stack (picture above the words); a unit's CSS can add its own.
      kinds      { name: (P, chapter, variant) => { P.add(...) } } the unit's own slides; P holds the kit's helpers.
      scene      [en, vi] the label on scene slides                                     (default Look and ask)
+     covers     { lessonId | "big": { image, title, titleVi, at } } a full-screen picture cover with an exciting title
+     immersive  true: every slide led by a picture shows it full height beside its words, over the same picture blurred
+     goals      { lessonId: [[en, vi], …] } the can-do lines for goals, review and cando (made from the lesson without it)
+     intro      { title: [en, vi], names: { kindName: [en, vi] }, words: [kindName] } the plan's heading, the names of the
+                unit's own slides, and which of them bring in the lesson's words
+     review     { title, prompt, cando, done: [en, vi], doneImage } the end-of-unit review's headings and its badge picture
      eyebrows   true draws the small label above each slide's text; by default it goes in the top bar  (default false)
    Read aloud starts off; the teacher turns it on with the button or A, and the choice is kept. */
 (() => {
@@ -58,7 +69,8 @@
       tints: ["t1", "t2", "t3", "t4", "t5", "t6"], bigTint: "big", asks: {}, eyebrows: false,
       end: "Great work, everyone!", endVi: "Các em làm tốt lắm!", home: META.title || "the review", rate: 0.78,
     }, opts);
-    if (o.calm) document.documentElement.setAttribute("data-calm", ""); /* calm motion: fades only, nothing springs, pulses or flashes */
+    if (o.calm) document.documentElement.setAttribute("data-calm", "");
+    if (o.immersive) document.documentElement.setAttribute("data-immersive", ""); /* word and story pictures fill the screen, the words sit on them */ /* calm motion: fades only, nothing springs, pulses or flashes */
     const STORE = `pea-present:${META.id || location.pathname}`;
     const prefs = Object.assign({ vi: true, auto: false, bar: true, at: 0 }, readStore()); /* read aloud starts off: the teacher turns it on (A) */
     function readStore() { try { return JSON.parse(localStorage.getItem(STORE) || "{}") || {}; } catch { return {}; } }
@@ -162,7 +174,23 @@
         return `${sp}<article${lay ? ` data-layout="${esc(lay)}"` : ""} class="pv-slide pv-${kind}`;
       }) });
 
+    /* a lesson's opening as one full-screen picture with an exciting title over it: covers { lessonId | "big": { image,
+       title, titleVi, at } } (at: the picture's focus, as CSS object-position). Without one, the plain cover below. */
+    function fullCover(ch, C) {
+      const W = (ch.words || []).filter((w) => !w.extra);
+      const count = ch.big ? "" : W.length ? `${W.length} ${isPhrases(W) ? "new phrases" : "new words"}` : "";
+      add(ch, "cover", "Start", 1, () => `<article class="pv-slide pv-cover pv-cover-full">
+          <img class="pv-cover-bg" src="${esc(C.image || ch.stop)}" alt=""${C.at ? ` style="object-position:${esc(C.at)}"` : ""}>
+          <div class="pv-cover-over">
+            <p class="pv-cover-chip"><span class="pv-cover-num">${ch.big ? ICON.star : esc(ch.id)}</span>${esc(ch.big ? o.big : `${o.chapter} ${ch.id} · ${nice(ch.title)}`)}</p>
+            <h2 class="pv-cover-hero">${esc(nice(C.title || ch.title))}</h2>${vi(C.titleVi || ch.titleVi, "pv-cover-vi")}
+            ${count ? `<p class="pv-cover-count">${esc(count)}</p>` : ""}
+          </div>
+        </article>`, () => C.title || (ch.big ? o.big : `${o.chapter} ${ch.id}. ${ch.title}`));
+    }
     function coverSlide(ch) {
+      const C = (o.covers || {})[ch.big ? "big" : ch.id];
+      if (C) return fullCover(ch, C);
       const thumbs = ch.big ? CHAPTERS.filter((c) => !c.big).map((c) => c.stop) : [...new Set(ch.words.map((w) => w.image))].slice(0, 6);
       add(ch, "cover", "Start", 1, () => `<article class="pv-slide pv-cover">
           <div class="pv-cover-head"><span class="pv-cover-num">${ch.big ? ICON.star : esc(ch.id)}</span>
@@ -179,7 +207,10 @@
       const more = !!w.model, v = variant || "";
       const n = v === "listen" || v === "spell" ? 3 : more ? 3 : 2;
       const meaningAt = v === "listen" || v === "spell" ? 2 : more ? 2 : 1;
-      const zoom = v === "zoom" ? [20 + Math.round(rand() * 60), 20 + Math.round(rand() * 60)] : null;
+      /* zoom: a close-up the class can guess from, then the whole picture. The word's own zoom [x %, y %, scale] says where
+         the telling part is (its face, its shape); without one it zooms gently into the middle. The two rand() calls
+         stay so every other shuffle in the deck keeps its order. */
+      const zoom = v === "zoom" ? ((r) => (Array.isArray(w.zoom) ? [w.zoom[0], w.zoom[1], w.zoom[2] || 2.2] : [50, 45, 1.8]))([rand(), rand()]) : null;
       add(ch, "words", w.word, n, (ctx) => {
         const f = ctx.f;
         let picHtml, head = "";
@@ -192,7 +223,7 @@
         } else {
           const extra = v === "reveal" && f === 0 ? " is-veiled" : v === "zoom" ? (f === 0 ? " is-zoomed" : " is-unzoomed") : "";
           picHtml = pic(w.image, w.fit, extra);
-          if (zoom) picHtml = picHtml.replace("<figure ", `<figure style="--zx:${zoom[0]}%;--zy:${zoom[1]}%" `);
+          if (zoom) picHtml = picHtml.replace("<figure ", `<figure style="--zx:${zoom[0]}%;--zy:${zoom[1]}%;--zs:${zoom[2]}" `);
           if (f === 0 && v !== "spell") head = `<p class="pv-ask">${esc(nice(ch.ask[0]))}</p>${vi(ch.ask[1])}`;
           if (f === 0 && v === "spell") head = `<p class="pv-ask">Spell it!</p>${vi("Đánh vần nào!")}<p class="pv-big pv-gaps${sizeOf(w.word)}">${esc(gapsOf(w.word))}</p>`;
         }
@@ -268,6 +299,19 @@
                 <span class="pv-who">${esc(who)}</span><span class="pv-bubble">${esc(nice(en))}</span>${vi(viText)}</li>`)).join("")}</ol></div>
           </article>`, (f) => (lines[f] ? lines[f][1] : ""));
       });
+    }
+
+    /* the whole story on one slide, once its parts are done: every panel with its lines on the picture.
+       Step 0 shows it all; each next step lights one panel and reads it. */
+    function storyAllSlide(ch) {
+      const S = ch.L && ch.L.story, panels = (S && S.panels) || [];
+      if (panels.length < 2) return;
+      const right = new Set(S.right || []);
+      add(ch, "story", "The whole story", panels.length + 1, (ctx) => `<article class="pv-slide pv-storyall" data-n="${panels.length}">
+          <ol class="pv-storyall-grid">${panels.map((p, k) => `<li class="${ctx.f === k + 1 ? "is-here" : ctx.f > 0 ? "is-dim" : ""}${ctx.f === k + 1 && ctx.fresh ? " is-new" : ""}">
+            ${p.image ? `<img src="${esc(p.image)}" alt="">` : ""}<span class="pv-storyall-num">${k + 1}</span>
+            <ol class="pv-storyall-lines">${(p.lines || []).map(([who, en]) => `<li class="${right.has(who) ? "is-right" : ""}"><b>${esc(who)}</b> ${esc(nice(en))}</li>`).join("")}</ol></li>`).join("")}</ol>
+        </article>`, (f) => (f === 0 ? S.title || "" : ((panels[f - 1] && panels[f - 1].lines) || []).map((l) => l[1]).join(" ")));
     }
 
     function grammarIntro(ch) {
@@ -719,9 +763,237 @@
       else if (f) list = f[ch.id] || (ch.big ? f.big : f.default);
       return Array.isArray(list) && list.length ? list : plainFlow(ch);
     }
+    /* ---------- the lesson's opening: what it covers (intro) and what the class will be able to do (goals) ----------
+       intro   one slide: the first step names every part of the lesson in running order (words, story, grammar,
+               the song or reading from the book, the games); each next step opens one part with its pictures.
+               The parts come from the lesson's flow and its data, so a unit only adds "intro" to a flow.
+               Option intro: { title: [en, vi], names: { kindName: [en, vi] } } names the unit's own slide kinds.
+       goals   "Today I can …": the lesson's can-do lines, one per step, with empty checks that the unit review ticks.
+               Option goals: { lessonId: [[en, vi], …] }; without it the lines come from the words and the grammar. */
+    const PLAN_ICON = {
+      words: svg('<rect x="3.5" y="5" width="11" height="14" rx="2"/><path d="M8 5V3.8a1.3 1.3 0 0 1 1.3-1.3h9.4a1.3 1.3 0 0 1 1.3 1.3v12.4a1.3 1.3 0 0 1-1.3 1.3H14.5"/><path d="M6.5 10h5M6.5 13.5h3.5"/>'),
+      story: svg('<path d="M4 5.5h16v10H10l-4.5 3.5V15.5H4z"/><path d="M8 9.5h8M8 12.5h5"/>'),
+      grammar: svg('<rect x="2.5" y="8" width="6" height="8" rx="1.5"/><rect x="9.5" y="8" width="5" height="8" rx="1.5"/><rect x="15.5" y="8" width="6" height="8" rx="1.5"/>'),
+      song: svg('<path d="M9 18V5.5l11-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>'),
+      reading: svg('<path d="M12 6.5C9.5 4.8 6.5 4.5 3 5v13c3.5-.5 6.5-.2 9 1.5 2.5-1.7 5.5-2 9-1.5V5c-3.5-.5-6.5-.2-9 1.5z"/><path d="M12 6.5v13"/>'),
+      listen: svg('<path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3" y="13" width="4.5" height="6.5" rx="1.5"/><rect x="16.5" y="13" width="4.5" height="6.5" rx="1.5"/>'),
+      writing: svg('<path d="M4 20l1.2-4.6L16.6 4a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8z"/><path d="M14.5 6l3.5 3.5"/>'),
+      goals: svg('<circle cx="12" cy="12" r="8.5"/><path d="M8 12.3l2.8 2.8L16.5 9"/>'),
+      play: svg('<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.4"/><circle cx="16" cy="8" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="8" cy="16" r="1.4"/><circle cx="16" cy="16" r="1.4"/>'),
+    };
+    const PLAN_LABEL = {
+      words: ["New words", "Từ mới"], phrases: ["New phrases", "Câu mới"], story: ["Story", "Truyện"], grammar: ["Grammar", "Ngữ pháp"],
+      talk: ["Useful language", "Mẫu câu"], song: ["Song", "Bài hát"], chant: ["Chant", "Bài vè"], reading: ["Reading", "Bài đọc"],
+      listen: ["Listening", "Bài nghe"], writing: ["Writing", "Bài viết"], play: ["Games", "Trò chơi"], goals: ["Today I can", "Hôm nay em sẽ"],
+    };
+    const GAME_NAME = {
+      flash: ["Flash cards", "Thẻ chớp"], mystery: ["Mystery boxes", "Hộp bí ẩn"], spin: ["Spin the wheel", "Vòng quay"], teams: ["Team game", "Thi đấu đội"],
+      guess: ["Guess the word", "Đoán từ"], odd: ["Odd one out", "Tìm từ khác loại"], match: ["Match", "Nối hình"], order: ["Put it in order", "Sắp xếp"],
+      yesno: ["Yes or no?", "Có hay không?"], chat: ["Ask and answer", "Hỏi và đáp"], missing: ["What’s missing?", "Thiếu hình nào?"],
+      recall: ["Remember the words", "Nhớ lại từ"], "recall-a": ["Remember the words", "Nhớ lại từ"], find: ["Find it", "Tìm hình"], "find-a": ["Find it", "Tìm hình"],
+      checks: ["Quick questions", "Câu hỏi nhanh"], scene: ["Look and ask", "Nhìn và hỏi"],
+    };
+    const WORD_PIECES = new Set(["words", "words-a", "words-b", "board", "peek", "peek-a"]);
+    const GRAMMAR_PIECES = new Set(["structure", "grammar", "grammar-intro", "grammar-steps"]);
+    const INTRO = Object.assign({ title: ["Today’s plan", "Hôm nay mình học gì"], names: {} }, o.intro || {});
+    const titleOf = (x) => (x && (x.title || x.name)) || "";
+    /* words or phrases: by what the cards hold, not by the kind of lesson */
+    const isPhrases = (W) => W.some((w) => String(w.word).length > 18 || /[.?!]$/.test(String(w.word)));
+    const unitWord = (W, n) => (isPhrases(W) ? (n === 1 ? "phrase" : "phrases") : (n === 1 ? "word" : "words"));
+    function planFor(ch) {
+      const L = ch.L, items = [], seen = new Set();
+      const push = (kind, item) => { if (!seen.has(kind)) { seen.add(kind); items.push(Object.assign({ kind }, item)); } };
+      const W = (ch.words || []).filter((w) => !w.extra);
+      const games = [];
+      const fromBook = () => {
+        if (L.song) push("song", { label: PLAN_LABEL.song, main: titleOf(L.song), mainVi: L.song.titleVi, icon: "song" });
+        else if (L.chant) push("chant", { label: PLAN_LABEL.chant, main: L.chant.title || L.chant.en || "", mainVi: L.chant.titleVi || "", icon: "song", small: !L.chant.title });
+        const read = L.reading || L.forum || L.letter || L.report;
+        if (read) push("reading", { label: PLAN_LABEL.reading, main: titleOf(read), mainVi: read.titleVi, icon: "reading" });
+        const heard = L.listening || L.listen;
+        if (heard) push("listen", { label: PLAN_LABEL.listen, main: titleOf(heard), mainVi: heard.titleVi || "", image: (Array.isArray(heard) ? heard[0] && heard[0].image : heard.image) || "", icon: "listen" });
+        if (L.writing) push("writing", { label: PLAN_LABEL.writing, main: titleOf(L.writing), mainVi: L.writing.titleVi, icon: "writing" });
+      };
+      flowFor(ch).forEach((item) => {
+        const name = String(item).split(":")[0];
+        if ((WORD_PIECES.has(name) || (INTRO.words || []).includes(name)) && W.length) {
+          const long = isPhrases(W);
+          push("words", { label: long ? PLAN_LABEL.phrases : PLAN_LABEL.words, count: W.length, words: W.map((w) => w.word), long, icon: "words" });
+        } else if (/^story/.test(name) && L.story) {
+          const p = (L.story.panels || [])[0];
+          push("story", { label: PLAN_LABEL.story, main: L.story.title || "", mainVi: L.story.titleVi || "", image: p && p.image, icon: "story" });
+        } else if (GRAMMAR_PIECES.has(name) && L.grammar) {
+          const G = L.grammar, steps = G.steps || [], g0 = steps[0] || {};
+          const talk = G.kind === "talk";
+          push("grammar", { label: talk ? PLAN_LABEL.talk : PLAN_LABEL.grammar, main: talk && /useful language/i.test(G.title || "") ? "" : G.title || "", mainVi: talk && /useful language/i.test(G.title || "") ? "" : G.titleVi || "",
+            steps: steps.slice(0, 3).map((g) => [g.title, g.titleVi]), image: g0.image || (g0.images && g0.images[0]) || "", icon: "grammar" });
+          fromBook();
+        } else if (GAME_NAME[name] || INTRO.names[name]) {
+          games.push(INTRO.names[name] || GAME_NAME[name]);
+        }
+      });
+      fromBook();
+      const uniq = []; games.forEach((g) => { if (!uniq.some((u) => u[0] === g[0])) uniq.push(g); });
+      if (uniq.length) items.push({ kind: "play", label: PLAN_LABEL.play, games: uniq.slice(0, 3), icon: "play" });
+      /* five parts at most: the words, story, grammar and games stay; the book's extras give way */
+      /* four parts at most, one per quarter of the screen: the book's extras give way first; with three, the last runs the full width */
+      while (items.length > 4) { const k = items.findIndex((it) => ["writing", "listen", "reading", "chant", "song"].includes(it.kind)); if (k < 0) break; items.splice(k, 1); }
+      while (items.length > 4) items.splice(items.length - 2, 1);
+      /* one big picture for each quarter, none used twice */
+      const used = new Set(), words = W.map((w) => w.image).filter(Boolean);
+      const steps = (L.grammar && L.grammar.steps) || [], gslides = (L.grammar && L.grammar.slides) || [];
+      const gPics = [...steps.flatMap((g) => [g.image, ...(g.images || [])]), ...gslides.flatMap((s) => [s.image, ...(s.images || [])])];
+      const read = L.reading || L.forum || L.letter || L.report || {}, heard = L.listening || L.listen || [];
+      const want = {
+        words: [ch.stop, ...words], story: ((L.story && L.story.panels) || []).map((p) => p.image), grammar: gPics,
+        reading: [read.image, ...((read.posts || []).map((p) => p.image))], listen: (Array.isArray(heard) ? heard : [heard]).map((h) => h && h.image),
+        play: [...words].reverse(), goals: [GUIDE.image, U.hero && U.hero.image],
+      };
+      items.forEach((it) => {
+        const list = [...(want[it.kind] || []), ...words, ch.stop, U.hero && U.hero.image].filter(Boolean);
+        it.image = list.find((src) => !used.has(src)) || list[0] || "";
+        used.add(it.image);
+      });
+      return items;
+    }
+    function planCard(it, k, ctx) {
+      const open = ctx.f > k, isNew = open && ctx.f === k + 1 && ctx.fresh;
+      const body = !open ? "" : [
+        it.count ? `<p class="pv-quad-count"><b>${it.count}</b> ${esc(it.label[0].replace(/^New /, "").toLowerCase())}</p>` : "",
+        it.words ? `<ul class="pv-quad-chips${it.long ? " is-long" : ""}${it.words.length > 8 ? " is-many" : ""}">${it.words.map((w) => `<li>${esc(nice(w))}</li>`).join("")}</ul>` : "",
+        it.main ? `<p class="pv-quad-main${it.small || String(it.main).length > 30 ? " is-long" : ""}">${esc(nice(it.main))}</p>${vi(it.mainVi, "pv-vi pv-quad-vi")}` : "",
+        it.steps && it.steps.length ? `<ol class="pv-quad-steps">${it.steps.map(([en, v]) => `<li>${esc(nice(en))}${vi(v, "pv-quad-vi")}</li>`).join("")}</ol>` : "",
+        it.games ? `<ul class="pv-quad-chips">${it.games.map(([en, v]) => `<li>${esc(en)} <span lang="vi">${esc(v)}</span></li>`).join("")}</ul>` : "",
+        it.goals ? `<ul class="pv-quad-steps is-goals">${it.goals.map(([en, v]) => `<li>${esc(nice(en))}${vi(v, "pv-quad-vi")}</li>`).join("")}</ul>` : "",
+      ].join("");
+      return `<li class="pv-quad is-${esc(it.kind)}${open ? " is-open" : " is-shut"}${isNew ? " is-new" : ""}${ctx.f === k + 1 ? " is-here" : ""}" style="--i:${k}">
+          ${it.image ? `<img class="pv-quad-pic" src="${esc(it.image)}" alt="">` : ""}<span class="pv-quad-shade" aria-hidden="true"></span>
+          <div class="pv-quad-text"><p class="pv-quad-label"><span class="pv-plan-num">${k + 1}</span><span class="pv-plan-icon">${PLAN_ICON[it.icon] || ""}</span>
+            <span>${esc(it.label[0])} <span lang="vi">${esc(it.label[1])}</span></span></p>${body}</div>
+        </li>`;
+    }
+    /* the plan fills the screen: four quarters, each a picture with its part of the lesson written on it,
+       and the lesson's name in the middle where they meet. Step 0 shows the four names; each Next opens one quarter. */
+    function introSlide(ch) {
+      if (ch.big) return;
+      const items = planFor(ch);
+      if (!items.length) return;
+      add(ch, "intro", "Today’s plan", items.length + 1, (ctx) => `<article class="pv-slide pv-intro" style="--n:${items.length}">
+          <ol class="pv-quads">${items.map((it, k) => planCard(it, k, ctx)).join("")}</ol>
+          <div class="pv-intro-badge"><span class="pv-intro-num">${esc(ch.id)}</span>
+            <p class="pv-intro-title">${esc(INTRO.title[0])}</p>${vi(INTRO.title[1], "pv-intro-vi")}
+            <p class="pv-intro-lesson">${esc(nice(ch.title))}</p></div>
+        </article>`, (f) => {
+        if (f === 0) return `${INTRO.title[0]}. ${nice(ch.title)}. ${items.map((it) => it.label[0]).join(", ")}.`;
+        const it = items[f - 1];
+        return [it.label[0], it.count ? `${it.count}` : "", it.words ? it.words.join(", ") : "", it.main || "", it.games ? it.games.map((g) => g[0]).join(", ") : "", it.goals ? it.goals.map((g) => g[0]).join(" ") : ""].filter(Boolean).join(". ");
+      });
+    }
+
+    const GOALS_TITLE = o.goalsTitle || ["Today I can …", "Hôm nay em sẽ làm được …"];
+    function goalsOf(c) {
+      if (!c || c.big) return [];
+      const own = o.goals && o.goals[c.id];
+      if (Array.isArray(own) && own.length) return own;
+      const W = (c.words || []).filter((w) => !w.extra), G = (c.L && c.L.grammar) || {};
+      const out = [];
+      if (W.length) out.push(isPhrases(W) ? [`I can say ${W.length} new phrases.`, `Em nói được ${W.length} câu mới.`] : [`I know ${W.length} new words.`, `Em biết ${W.length} từ mới.`]);
+      /* a step titled like a skill ("Ask about a birthday") reads as a can-do line; otherwise name the grammar */
+      const low = (t) => `${String(t).charAt(0).toLowerCase()}${String(t).slice(1)}`;
+      const g = (G.steps || []).find((x) => /^(ask|say|give|tell|make|talk|describe|compare|read|write|explain|find|count|order|imagine|suggest|show|turn|add|put|use|answer|help|start|finish|plan)\b/i.test(x.title || ""));
+      if (g) out.push([`I can ${low(g.title)}.`, g.titleVi ? `Em ${low(g.titleVi)}.` : ""]);
+      else if (G.title && !/useful language/i.test(G.title)) out.push([`I can use ${/^[A-Z][a-z]/.test(G.title) ? low(nice(G.title)) : nice(G.title)}.`, G.titleVi ? `Em dùng được ${/^\S+\s\p{Ll}/u.test(G.titleVi) ? low(G.titleVi) : G.titleVi}.` : ""]);
+      return out;
+    }
+    const goalList = (list, done, ctx = null) => `<ul class="pv-goal-list${done ? " is-done" : ""}">${list.map(([en, v], j) => (ctx && j > ctx.f ? "" : `<li class="${ctx && j === ctx.f && ctx.fresh ? "is-new" : ""}">
+        <span class="pv-goal-check">${done ? ICON.check : ""}</span><span class="pv-goal-text">${esc(nice(en))}${vi(v)}</span></li>`)).join("")}</ul>`;
+    function goalsSlide(ch) {
+      const list = goalsOf(ch);
+      if (!list.length) return;
+      add(ch, "goals", "Today I can", list.length, (ctx) => `<article class="pv-slide pv-goals">
+          <div class="pv-intro-head"><span class="pv-cover-num">${esc(ch.id)}</span>
+            <div><h2 class="pv-intro-title">${esc(GOALS_TITLE[0])}</h2>${vi(GOALS_TITLE[1], "pv-intro-vi")}</div></div>
+          ${goalList(list, false, ctx)}
+        </article>`, (f) => (list[f] ? list[f][0] : ""));
+    }
+
+    /* ---------- the end-of-unit review: what we learned, one lesson at a time, then the can-do checklist ----------
+       review-map  the whole unit on one slide: every lesson's picture, title and what it taught
+       review      one slide per lesson: name the pictures, then the names, then the lesson's key lines
+                   (final.summary), then its can-do lines get their ticks
+       cando       every lesson's can-do lines; each step ticks one lesson, the last shows the finish badge
+       Option review: { title: [en, vi], prompt: [en, vi], cando: [en, vi], done: [en, vi], doneImage } */
+    const REVIEW = Object.assign({
+      title: ["What we learned", "Những gì chúng mình đã học"], prompt: ["Name them!", "Gọi tên nào!"],
+      cando: ["I can …", "Em làm được …"], done: ["Unit complete!", "Hoàn thành cả bài!"], doneImage: "",
+    }, o.review || {});
+    const LESSONS = () => CHAPTERS.filter((c) => !c.big);
+    function reviewMapSlide(ch) {
+      const list = LESSONS();
+      add(ch, "review", "The whole unit", 1, () => `<article class="pv-slide pv-review-map">
+          <div class="pv-intro-head"><span class="pv-cover-num">${ICON.star}</span>
+            <div><h2 class="pv-intro-title">${esc(REVIEW.title[0])}</h2>${vi(REVIEW.title[1], "pv-intro-vi")}</div></div>
+          <ol class="pv-rmap" style="--cols:${list.length <= 4 ? list.length : list.length <= 6 ? 3 : 4}">${list.map((c, k) => {
+            const G = (c.L && c.L.grammar) || {}, W = (c.words || []).filter((w) => !w.extra);
+            const what = [W.length ? `${W.length} ${unitWord(W, W.length)}` : "", G.kind === "talk" && /useful language/i.test(G.title || "") ? "" : nice(G.title || "")].filter(Boolean).join(" · ");
+            return `<li data-tint="${esc(c.tint)}" style="--i:${k}"><img src="${esc(c.stop)}" alt="">
+              <p class="pv-rmap-name"><span>${esc(chapterName(c))}</span>${esc(nice(c.title))}</p>${what ? `<p class="pv-rmap-what">${esc(what)}</p>` : ""}</li>`;
+          }).join("")}</ol>
+        </article>`, () => `${REVIEW.title[0]}. ${list.map((c) => c.title).join(". ")}.`);
+    }
+    /* lesson-review runs the same slide for one lesson at its end, without the can-do ticks */
+    function reviewSlides(ch, only = null) {
+      LESSONS().forEach((c, k) => {
+        if (only && c !== only) return;
+        const W = (c.words || []).filter((w) => !w.extra && w.image).slice(0, 10);
+        const s = SUMMARY[k] || null, goals = only ? [] : goalsOf(c);
+        const STEP_NAMES = 1, STEP_TALK = s ? 2 : -1, STEP_GOALS = goals.length ? (s ? 3 : 2) : -1;
+        const steps = 1 + (W.length ? 1 : 0) + (s ? 1 : 0) + (goals.length ? 1 : 0);
+        const cols = W.length <= 4 ? 2 : W.length <= 6 ? 3 : W.length <= 8 ? 4 : 5;
+        add(ch, only ? "lessonreview" : "review", only ? "Lesson review" : chapterName(c), steps, (ctx) => {
+          const f = W.length ? ctx.f : ctx.f + 1;
+          const fresh = (n) => (f === n && ctx.fresh ? " is-new" : "");
+          return `<article class="pv-slide pv-review" data-tint="${esc(c.tint)}">
+          <div class="pv-review-head"><span class="pv-cover-num">${esc(c.id)}</span>
+            <div>${only ? `<p class="pv-review-tag">Lesson review <span lang="vi">Ôn tập bài học</span></p>` : ""}<p class="pv-review-name">${esc(nice(c.title))}</p>${vi(c.titleVi)}</div></div>
+          ${W.length ? `<ul class="pv-review-grid" style="--cols:${cols}">${W.map((w) => `<li><img src="${esc(w.image)}" alt="">${f >= STEP_NAMES ? `<span class="pv-review-word${sizeOf(w.word)}${fresh(STEP_NAMES)}">${esc(nice(w.word))}</span>` : ""}</li>`).join("")}</ul>` : ""}
+          <div class="pv-review-side">
+            ${f < STEP_NAMES && W.length ? `<p class="pv-ask">${esc(REVIEW.prompt[0])}</p>${vi(REVIEW.prompt[1])}` : ""}
+            ${s && f >= STEP_TALK ? `<div class="pv-review-talk${fresh(STEP_TALK)}"><p class="pv-bubble pv-bubble-q">${esc(nice(s.cue))}</p>${s.reply ? `<p class="pv-bubble pv-bubble-a">${esc(nice(s.reply))}</p>` : ""}
+              ${s.key ? `<p class="pv-review-key">${esc(nice(s.key))}</p>` : ""}</div>` : ""}
+            ${STEP_GOALS >= 0 && f >= STEP_GOALS ? `<div class="${fresh(STEP_GOALS).trim()}">${goalList(goals, true)}</div>` : ""}
+            ${f >= STEP_NAMES && f < STEP_TALK && W.length ? `<p class="pv-review-count">${W.length} <span>${unitWord(W, W.length)}</span></p>` : ""}
+          </div>
+        </article>`;
+        }, (fRaw) => {
+          const f = W.length ? fRaw : fRaw + 1;
+          if (f === STEP_NAMES) return W.map((w) => w.word).join(", ");
+          if (f === STEP_TALK) return [s.cue, s.reply].filter(Boolean).join(" ");
+          if (f === STEP_GOALS) return goals.map((g) => g[0]).join(" ");
+          return `${chapterName(c)}. ${c.title}. ${REVIEW.prompt[0]}`;
+        });
+      });
+    }
+    function candoSlide(ch) {
+      const list = LESSONS().map((c) => ({ c, goals: goalsOf(c) })).filter((x) => x.goals.length);
+      if (!list.length) return;
+      add(ch, "cando", "I can", list.length + 1, (ctx) => {
+        const all = ctx.f >= list.length;
+        return `<article class="pv-slide pv-cando${all ? " is-all" : ""}">
+          <div class="pv-intro-head"><span class="pv-cover-num">${ICON.star}</span>
+            <div><h2 class="pv-intro-title">${esc(REVIEW.cando[0])}</h2>${vi(REVIEW.cando[1], "pv-intro-vi")}</div></div>
+          <ol class="pv-cando-list" style="--rows:${Math.ceil(list.length / 2)}">${list.map(({ c, goals }, k) => `<li data-tint="${esc(c.tint)}" class="${ctx.f > k ? "is-ticked" : ""}${ctx.f === k + 1 && ctx.fresh ? " is-new" : ""}">
+            <p class="pv-cando-name"><span class="pv-cando-num">${esc(c.id)}</span>${esc(nice(c.title))}</p>${goalList(goals, ctx.f > k)}</li>`).join("")}</ol>
+          ${all ? `<div class="pv-cando-done${ctx.fresh ? " is-new" : ""}">${REVIEW.doneImage ? `<img src="${esc(REVIEW.doneImage)}" alt="">` : `<span class="pv-cando-star">${ICON.star}</span>`}
+            <p class="pv-big is-mid">${esc(REVIEW.done[0])}</p>${vi(REVIEW.done[1], "pv-vi pv-vi-big")}</div>` : ""}
+        </article>`;
+      }, (f) => (f >= list.length ? REVIEW.done[0] : list[f - 1] ? list[f - 1].goals.map((g) => g[0]).join(" ") : REVIEW.cando[0]));
+    }
+
     const P = { add, pic, pics, vi, kicker, chips, at, sizeOf, gridOpen, tileCls, shuffle, rand, cap, ICON, esc, nice, K, o, CHAPTERS, SUMMARY, GUIDE,
-      wordSlide, boardSlide, peekSlide, sceneSlide, findSlide, missingSlide, recallSlide, storySlides, grammarIntro, grammarSlide, oopsSlide, quizSlide, lessonChecks,
-      wordsOf, structureSlides, yesnoSlide, oddSlide, matchSlide, orderSlide, chatSlide, flashSlide, mysterySlide, guessSlide, spinSlide, teamsSlide, patternSlide };
+      wordSlide, boardSlide, peekSlide, sceneSlide, findSlide, missingSlide, recallSlide, storySlides, storyAllSlide, grammarIntro, grammarSlide, oopsSlide, quizSlide, lessonChecks,
+      wordsOf, structureSlides, yesnoSlide, oddSlide, matchSlide, orderSlide, chatSlide, flashSlide, mysterySlide, guessSlide, spinSlide, teamsSlide, patternSlide,
+      introSlide, goalsSlide, goalsOf, reviewMapSlide, reviewSlides, candoSlide };
     function piece(ch, item) {
       const [name, variant] = String(item).split(":");
       const W = ch.words || [], half = Math.ceil(W.length / 2), A = W.slice(0, half), Bw = W.slice(half);
@@ -743,6 +1015,7 @@
         case "story": storySlides(ch); break;
         case "story-a": storySlides(ch, 0, 1); break;
         case "story-b": storySlides(ch, 1, panels.length); break;
+        case "story-all": storyAllSlide(ch); break;
         case "grammar": grammarIntro(ch); grammarSteps(ch, true, variant); break;
         case "grammar-intro": grammarIntro(ch); break;
         case "grammar-steps": grammarSteps(ch, false, variant); break;
@@ -759,6 +1032,12 @@
         case "checks": if (ch.big) bigChecks().forEach((q) => quizSlide(ch, q)); else lessonChecks(ch).flat().forEach((q) => quizSlide(ch, q)); break;
         case "recap": SUMMARY.forEach((s, k) => { if (CHAPTERS[k] && !CHAPTERS[k].big) recapSlide(ch, s, k); }); break;
         case "end": endSlide(ch); break;
+        case "intro": introSlide(ch); break;
+        case "goals": goalsSlide(ch); break;
+        case "review-map": reviewMapSlide(ch); break;
+        case "review": reviewSlides(ch); break;
+        case "lesson-review": if (!ch.big) reviewSlides(ch, ch); break;
+        case "cando": candoSlide(ch); break;
         case "structure": if (o.kinds && typeof o.kinds.structure === "function") o.kinds.structure(P, ch, variant); else structureSlides(ch); break;
         default:
           if (o.kinds && typeof o.kinds[name] === "function") o.kinds[name](P, ch, variant);
@@ -776,7 +1055,7 @@
     const $ = (id) => document.getElementById(id);
     const stage = $("pvStage"), show = $("pvShow"), startEl = $("pvStart");
     const pos = { i: 0, f: 0 };
-    const PART = { cover: ["", ""], words: ["New words", "Từ mới"], check: ["Quick check", "Kiểm tra nhanh"], story: ["Story", "Truyện"], grammar: ["Grammar", "Ngữ pháp"], recap: ["Remember", "Ghi nhớ"], end: ["", ""] };
+    const PART = { cover: ["", ""], words: ["New words", "Từ mới"], check: ["Quick check", "Kiểm tra nhanh"], story: ["Story", "Truyện"], grammar: ["Grammar", "Ngữ pháp"], recap: ["Remember", "Ghi nhớ"], intro: ["Today’s plan", "Hôm nay học gì"], goals: ["Today I can", "Hôm nay em sẽ"], review: ["Unit review", "Ôn tập cả bài"], lessonreview: ["Lesson review", "Ôn tập bài học"], cando: ["I can", "Em làm được"], end: ["", ""] };
 
     const say = (text) => { if (text) K.say(text, { rate: o.rate }); };
     const sayNow = () => say(SLIDES[pos.i].speak(pos.f));
@@ -814,16 +1093,28 @@
       const fresh = dir > 0 && pos.f > 0;
       KICK = null;
       stage.innerHTML = sl.render({ f: pos.f, fresh });
+      if (o.immersive) { /* a slide led by one picture (or a pair) puts it full height beside its words, with the same picture,
+                             blurred and dark, behind both, so no part of the screen is empty */
+        const art = stage.querySelector(".pv-slide");
+        const lead = art && typeof art.matches === "function" && !art.matches(".pv-teams, .pv-cover-full, .pv-intro, .pv-storyall")
+          && art.querySelector(":scope > .pv-pic:not(.pv-listen):not(.pv-act), :scope > .pv-pics, :scope > .pv-peek-pic, :scope > .pv-lens");
+        if (art && typeof art.matches === "function" && (lead || art.matches(".pv-word, .pv-story"))) {
+          art.classList.add("is-imm");
+          const im = lead && lead.querySelector("img");
+          if (im) { const bg = document.createElement("img"); bg.className = "pv-backdrop"; bg.alt = ""; bg.setAttribute("aria-hidden", "true"); bg.src = im.getAttribute("src"); art.prepend(bg); }
+        }
+      }
       if (dir !== 0 && pos.f === 0 && !scrub.on) { const a = stage.querySelector(".pv-slide"); if (a) a.classList.add(dir > 0 ? "enter-fwd" : "enter-back"); }
       fitSoon();
       $("pvWhere").innerHTML = where(sl);
+      syncPassage();
       $("pvTrail").innerHTML = trail();
       const left = sl.steps - pos.f - 1;
       $("pvCount").innerHTML = `${pos.i + 1}<span> / ${SLIDES.length}</span>${sl.steps > 1 ? `<span class="pv-steps" aria-label="${left} more steps on this slide">${Array.from({ length: sl.steps }, (_, k) => `<i class="${k <= pos.f ? "on" : ""}"></i>`).join("")}</span>` : ""}`;
       $("pvPrev").disabled = pos.i === 0 && pos.f === 0;
       $("pvNext").disabled = pos.i === SLIDES.length - 1 && pos.f === sl.steps - 1;
       prefs.at = pos.i; save();
-      if (history.replaceState) history.replaceState(null, "", `#${pos.i + 1}`);
+      try { if (history.replaceState) history.replaceState(null, "", `#${pos.i + 1}`); } catch { /* a sandboxed frame may refuse it */ }
       const mini = $("pvMini");
       if (mini) mini.style.width = `${((pos.i + 1) / SLIDES.length) * 100}%`;
       if (prefs.auto && dir >= 0 && !scrub.on) sayNow(); else K.quiet();
@@ -849,7 +1140,7 @@
       K.quiet();
       if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
       show.hidden = true; startEl.hidden = false;
-      if (history.replaceState) history.replaceState(null, "", location.pathname + location.search);
+      try { if (history.replaceState) history.replaceState(null, "", location.pathname + location.search); } catch { /* a sandboxed frame may refuse it */ }
       drawStart();
     }
 
@@ -883,6 +1174,36 @@
     $("pvNext").addEventListener("click", next);
     $("pvPrev").addEventListener("click", back);
     map.addEventListener("click", (e) => { if (e.target === map || e.target.closest("[data-map-close]")) setMap(false); });
+
+    /* ---------- the reading passage ----------
+       In a lesson that has a reading text, a Show passage button stays on screen (it is not in the option bar that
+       hides) and opens the whole text over the slide, in big type. P or Escape closes it. */
+    const passBtn = document.createElement("button");
+    passBtn.type = "button"; passBtn.id = "pvPassageBtn"; passBtn.className = "pv-tool pv-readbtn"; passBtn.hidden = true;
+    passBtn.setAttribute("aria-expanded", "false"); passBtn.title = "Show the reading passage (P)";
+    passBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h5M9 13h5"/></svg><span>Show passage <span lang="vi">Hiện bài đọc</span></span>';
+    const passView = document.createElement("div");
+    passView.id = "pvPassage"; passView.className = "pv-readview"; passView.hidden = true;
+    passView.setAttribute("role", "dialog"); passView.setAttribute("aria-modal", "true"); passView.setAttribute("aria-label", "Reading passage");
+    show.appendChild(passBtn); show.appendChild(passView);
+    function setPassage(open) {
+      if (open) {
+        const ch = CHAPTERS[SLIDES[pos.i].ch], P = ch && ch.L && K.passageRows ? K.passageRows(ch.L.id) : null;
+        if (!P) return;
+        passView.innerHTML = `<div class="pv-readview-in"><div class="pv-readview-head"><h2>${esc(nice(P.title))}${P.titleVi ? ` <span lang="vi">${esc(nice(P.titleVi))}</span>` : ""}</h2>
+          <button class="pv-tool pv-icon" type="button" data-passage-close aria-label="Close the passage (P)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>
+          <div class="pv-readview-body">${P.rows.map((r) => `<p>${r.name ? `<b>${esc(nice(r.name))}. </b>` : ""}${esc(nice(r.en))}${r.vi ? ` <span lang="vi">${esc(nice(r.vi))}</span>` : ""}</p>`).join("")}</div></div>`;
+        passView.hidden = false; passBtn.setAttribute("aria-expanded", "true");
+        const x = passView.querySelector("[data-passage-close]"); if (x) x.focus({ preventScroll: true });
+      } else if (!passView.hidden) { passView.hidden = true; passBtn.setAttribute("aria-expanded", "false"); passBtn.focus({ preventScroll: true }); }
+    }
+    function syncPassage() {
+      const ch = CHAPTERS[SLIDES[pos.i].ch], has = !!(ch && ch.L && K.passageRows && K.passageRows(ch.L.id));
+      passBtn.hidden = !has;
+      if (!has && !passView.hidden) setPassage(false);
+    }
+    passBtn.addEventListener("click", () => setPassage(passView.hidden));
+    passView.addEventListener("click", (e) => { if (e.target === passView || e.target.closest("[data-passage-close]")) setPassage(false); });
     document.addEventListener("click", (e) => {
       const sc = e.target.closest("[data-score]");
       if (sc) { const j = Number(sc.dataset.score); SCORE[j] += 1; document.querySelectorAll(`[data-points="${j}"]`).forEach((el) => { el.textContent = String(SCORE[j]); el.classList.remove("is-new"); void el.offsetWidth; el.classList.add("is-new"); }); return; }
@@ -905,12 +1226,22 @@
       if (Math.abs(dx) > 60) { e.preventDefault(); if (dx < 0) next(); else back(); }
     });
     document.addEventListener("keydown", (e) => {
-      if (show.hidden || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
       const k = e.key;
-      if (!map.hidden) { if (k === "Escape" || k === "m" || k === "M") { e.preventDefault(); setMap(false); } return; }
-      /* Space and Enter on a focused button press that button, as usual */
+      const typing = !!(e.target.closest && e.target.closest("input, textarea, select, [contenteditable]"));
       const onButton = !!(e.target.closest && e.target.closest("button, a"));
-      if ((k === " " || k === "Enter") && onButton) return;
+      /* on the start screen, Space, Enter or the right arrow starts the show (a focused button keeps its own press) */
+      if (show.hidden) {
+        if (!typing && !onButton && [" ", "Enter", "ArrowRight", "PageDown"].includes(k)) { e.preventDefault(); go(0); }
+        return;
+      }
+      if (!map.hidden) { if (k === "Escape" || k === "m" || k === "M") { e.preventDefault(); setMap(false); } return; }
+      if (!passView.hidden) { if (k === "Escape" || k === "p" || k === "P") { e.preventDefault(); setPassage(false); } return; }
+      if ((k === "p" || k === "P") && !passBtn.hidden) { e.preventDefault(); setPassage(true); return; }
+      /* Space always moves on, even when a tool button kept the focus after a click (it used to press that button
+         again, so nothing seemed to happen); Enter on a focused button presses that button, as usual */
+      if (typing) return;
+      if (k === "Enter" && onButton) return;
       if (["ArrowRight", "PageDown", " ", "Enter"].includes(k)) { e.preventDefault(); next(); }
       else if (["ArrowLeft", "PageUp", "Backspace"].includes(k)) { e.preventDefault(); back(); }
       else if (k === "Home") { e.preventDefault(); go(0); }

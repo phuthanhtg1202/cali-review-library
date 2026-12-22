@@ -1,0 +1,134 @@
+/* The Family Quilt, Family and Friends 3 Starter: presentation mode on a class screen.
+   Layout comes from ../_kit/present-base.css; this file sets its variables, then dresses the slides as the review
+   page does: linen weave behind, mulberry bars with a running stitch, pictures in fabric frames with a stitched inner
+   edge, round sewing-button controls, the block number on a big sewing button. Gluten for titles, Nunito for reading,
+   Pangolin for Grandma's notes and the Vietnamese. */
+:root {
+  --display: "Gluten", "Nunito", system-ui, sans-serif;
+  --read: "Nunito", system-ui, sans-serif;
+  --hand: "Pangolin", "Nunito", cursive;
+
+  --bg: #fbf4e6; --ink: #2a1d25; --ink-2: #5b4652; --card: #fffdf8; --edge: #dccbb0;
+  --bar: #4c2a3f; --bar-ink: #ffffff;
+  --main: #f2b84b; --main-edge: #2a1d25; --main-ink: #2a1d25;
+  --good: #4a6e2c; --good-edge: #33501c; --good-pale: #e3eed5; --bad: #b8402f;
+  --focus: #2f6f8f;
+  /* sentence colours: the same values as the page's --c-* (quilt.css) */
+  --c-ask: #2f6f8f; --c-ask-ink: #ffffff;
+  --c-be: #5b7f3a; --c-be-ink: #ffffff;
+  --c-who: #f2b84b; --c-who-ink: #2a1d25;
+  --c-key: #f29a8a; --c-key-ink: #2a1d25;
+
+  --tint: #4c2a3f; --tint-mid: #e2c9d7; --tint-pale: #f6edf2; --tint-edge: #38202f; --tint-ink: #ffffff;
+}
+/* one fabric colour per block; --tint-ink is the text on --tint */
+[data-tint="mulberry"] { --tint: #4c2a3f; --tint-mid: #e2c9d7; --tint-pale: #f6edf2; --tint-edge: #38202f; --tint-ink: #ffffff; }
+[data-tint="denim"]    { --tint: #2f6f8f; --tint-mid: #c3dbe7; --tint-pale: #e8f2f7; --tint-edge: #1f5068; --tint-ink: #ffffff; }
+[data-tint="mustard"]  { --tint: #f2b84b; --tint-mid: #f8dca6; --tint-pale: #fdf3df; --tint-edge: #c98a1c; --tint-ink: #2a1d25; }
+[data-tint="moss"]     { --tint: #5b7f3a; --tint-mid: #cfdfbd; --tint-pale: #eef4e6; --tint-edge: #405c27; --tint-ink: #ffffff; }
+[data-tint="coral"]    { --tint: #f29a8a; --tint-mid: #f8cdc5; --tint-pale: #fdeeeb; --tint-edge: #b8402f; --tint-ink: #2a1d25; }
+
+/* no eyebrow labels (the title says what it is) */
+.pv-kicker, .pv-cover-kicker { display: none; }
+
+/* ---------- linen and stitched bars ---------- */
+.pv-show { background-color: var(--bg);
+  background-image: repeating-linear-gradient(0deg, rgba(76, 42, 63, .035) 0 1px, transparent 1px 4px), repeating-linear-gradient(90deg, rgba(76, 42, 63, .03) 0 1px, transparent 1px 5px); }
+.pv-top, .pv-foot { background: var(--bar); color: var(--bar-ink); }
+.pv-top { box-shadow: inset 0 -7px 0 var(--bar), inset 0 -9px 0 rgba(255, 255, 255, .0); background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, .55) 0 10px, transparent 10px 18px); background-size: 100% 2px; background-repeat: no-repeat; background-position: 0 calc(100% - 6px); }
+.pv-foot { background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, .55) 0 10px, transparent 10px 18px); background-size: 100% 2px; background-repeat: no-repeat; background-position: 0 6px; }
+.pv-where-chapter { font-family: var(--display); font-weight: 700; }
+.pv-where-part { color: #f7e3ec; }
+.pv-tool { color: var(--ink); border-radius: 999px; }
+.pv-top .pv-tool { box-shadow: 0 3px 0 #2a1520; }
+.pv-round { border-radius: 50%; box-shadow: inset 0 0 0 4px rgba(255, 255, 255, .6), inset 0 0 0 6px rgba(76, 42, 63, .35); }
+
+/* ---------- start screen ---------- */
+.pv-start { background: #38202f; }
+.pv-start-shade { background: linear-gradient(180deg, rgba(56, 32, 47, .05) 0%, rgba(56, 32, 47, .3) 40%, rgba(56, 32, 47, .92) 100%); }
+.pv-start-card { background: var(--card); color: var(--ink); border: 3px solid var(--bar); border-radius: 22px; outline: 2px dashed #b8402f; outline-offset: -11px; }
+.pv-start-card .pv-start-title { font-family: var(--display); font-weight: 700; line-height: .95; color: var(--bar); }
+.pv-start-card .pv-start-title span { display: block; margin-top: .45em; font: 700 .3em/1.2 var(--read); color: var(--ink-2); }
+.pv-start-card .pv-start-vi { color: var(--ink-2); font-family: var(--hand); }
+.pv-start .pv-btn-main { background: var(--main); color: var(--main-ink); border: 3px solid var(--bar); border-radius: 999px; font-family: var(--display); font-weight: 700;
+  box-shadow: inset 0 0 0 4px var(--main), inset 0 0 0 6px rgba(76, 42, 63, .4), 0 5px 0 var(--bar); }
+.pv-start .pv-btn-main:active { transform: translateY(3px); box-shadow: inset 0 0 0 4px var(--main), 0 2px 0 var(--bar); }
+.pv-start .pv-btn-plain { border-radius: 999px; }
+.pv-back-link { border-radius: 999px; }
+.pv-mission { border-radius: 16px; border: 3px solid var(--tint); background: var(--card); outline: 2px dashed var(--tint-mid); outline-offset: -8px; }
+.pv-mission-pic { border-radius: 10px; }
+.pv-keys-box { border-radius: 14px; }
+
+/* ---------- pictures in fabric frames ---------- */
+.pv-pic.is-photo { position: relative; padding: clamp(10px, 1.4vmin, 16px); border: 3px solid var(--tint); border-radius: 18px; background: var(--tint-pale);
+  outline: 2px dashed var(--tint-edge); outline-offset: calc(-1 * clamp(6px, .9vmin, 10px)); }
+.pv-pic.is-photo img { border-radius: 10px; }
+.pv-pic-small.is-photo { padding: clamp(5px, .7vmin, 9px); outline: none; }
+.pv-tile { border-radius: 14px; border: clamp(3px, .5vmin, 6px) solid var(--tint); background: var(--card); }
+.pv-tile img { border-radius: 8px; }
+.pv-tile-name { font-family: var(--display); font-weight: 700; border-radius: 8px; }
+.pv-thumbs img, .pv-thumbs .pv-pic { border-radius: 12px; }
+
+/* ---------- words and text ---------- */
+.pv-big { font-family: var(--display); font-weight: 700; }
+.pv-example { border-radius: 14px; border: 3px dashed var(--tint-edge); background: var(--tint-pale); }
+.pv-chip { border-radius: 8px; }
+.pv-bubble { border-radius: 22px 22px 22px 6px; border: 3px solid var(--ink); }
+.pv-act-vi, .pv-vi-big { font-family: var(--hand); font-weight: 400; }
+
+/* ---------- covers: the block number on a big sewing button ---------- */
+.pv-cover-num { font-family: var(--display); font-weight: 700; border-radius: 50%;
+  box-shadow: inset 0 0 0 clamp(6px, 1vmin, 12px) var(--tint), inset 0 0 0 clamp(8px, 1.3vmin, 15px) rgba(255, 255, 255, .7), 0 clamp(5px, .8vmin, 9px) 0 var(--ink); }
+.pv-cover-title { font-family: var(--display); font-weight: 700; }
+
+/* ---------- games in the sewing basket ---------- */
+.pv-box-lid { border-radius: 16px; background: var(--tint-pale); color: var(--ink); border: 3px solid var(--ink); box-shadow: inset 0 clamp(10px, 1.8vmin, 20px) 0 var(--tint), 0 4px 0 var(--ink); }
+.pv-box-lid b { font-family: var(--display); font-weight: 700; }
+.pv-wheel { box-shadow: 0 0 0 clamp(6px, 1vmin, 12px) var(--tint), 0 0 0 clamp(9px, 1.4vmin, 16px) var(--bar); }
+.pv-team { border-radius: 16px; }
+.pv-score { font-family: var(--display); font-weight: 700; }
+.pv-letter, .pv-letterbox { border-radius: 10px; }
+.pv-end .pv-big { font-family: var(--display); }
+.pv-scrub-tip { border-radius: 10px; }
+.pv-bar-show { border-radius: 999px; }
+.pv-mini span { background: #f2b84b; }
+
+/* ---------- the unit's own slide: who is it to Max? ---------- */
+.pv-whois { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
+.pv-who-tree { display: flex; gap: clamp(10px, 2vmin, 24px); align-items: center; margin: clamp(10px, 2vmin, 22px) 0; padding: 0; list-style: none; }
+.pv-who-tree li { padding: clamp(6px, 1vmin, 12px) clamp(14px, 2vmin, 24px); border: 3px solid var(--ink); border-radius: 999px; background: var(--card);
+  font: 700 var(--t-body, 24px)/1.1 var(--display); }
+.pv-who-tree li.is-me { background: var(--tint); color: var(--tint-ink); }
+.pv-who-tree li + li::before { content: "→ "; color: #b8402f; }
+.pv-who-a { color: var(--bar); }
+@media (max-width: 760px) { .pv-whois { grid-template-columns: 1fr; } }
+
+/* ---------- today's quilt pattern, full-screen slides and the quilt review (lesson opening, immersive, unit review) ----------
+   Mulberry cloth behind the quarters with a running stitch round each one, numbers on mustard sewing buttons,
+   the badge a round quilt block with a stitched edge; review cards and can-do ticks stitched on linen. */
+.pv-intro, .pv-quad, .pv-storyall-grid > li { background: #2a1520; }
+.pv-quad { outline: 2px dashed rgba(242, 184, 75, .55); outline-offset: -10px; }
+.pv-quad .pv-plan-num { background: #f2b84b; color: #2a1d25; box-shadow: inset 0 0 0 3px #f2b84b, inset 0 0 0 5px rgba(76, 42, 63, .45); }
+.pv-quad .pv-plan-icon svg { stroke: #f2b84b; }
+.pv-quad.is-here { box-shadow: inset 0 0 0 6px #f2b84b; }
+.pv-intro-badge { background: #fffdf8; outline: 3px dashed #b8402f; outline-offset: -14px; box-shadow: 0 0 0 8px #4c2a3f, 0 0 0 12px #f2b84b, 0 24px 46px -14px rgba(0, 0, 0, .7); }
+.pv-intro-num { background: #4c2a3f; color: #f2b84b; box-shadow: inset 0 0 0 4px #4c2a3f, inset 0 0 0 6px rgba(255, 255, 255, .6); }
+.pv-intro-badge .pv-intro-title { color: #4c2a3f; }
+.pv-cover-chip .pv-cover-num { border-radius: 50%; }
+.pv-cover-full .pv-cover-count { background: #f2b84b; color: #2a1d25; border-radius: 999px; }
+.pv-review-grid li, .pv-rmap li, .pv-cando-list > li { border-radius: 16px; outline: 2px dashed var(--tint-mid); outline-offset: -6px; }
+.pv-goal-check { border-color: #4c2a3f; }
+.pv-goal-list.is-done .pv-goal-check { border-color: #2a1d25; background: #f2b84b; }
+.pv-goal-list.is-done .pv-goal-check svg { stroke: #2a1d25; }
+.pv-cando-done img { border: 10px solid #4c2a3f; box-shadow: 0 0 0 4px #f2b84b; }
+.pv-cando-done .pv-big { color: #4c2a3f; }
+/* in immersive mode the unit's own slide sits on the blurred picture: light text, the family-tree pills stay dark on linen */
+[data-immersive] .pv-whois .pv-who-tree li { color: var(--ink); text-shadow: none; }
+[data-immersive] .pv-whois .pv-who-tree li.is-me { color: var(--tint-ink); }
+[data-immersive] .pv-whois .pv-who-a { color: #fff; }
+[data-immersive] .pv-slide.is-imm > .pv-pic.is-photo { outline: none; }   /* the full-height picture has no stitched frame */
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  .pv-start .pv-btn-main:active { transform: none; }
+}

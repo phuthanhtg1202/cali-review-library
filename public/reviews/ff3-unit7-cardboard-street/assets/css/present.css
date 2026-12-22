@@ -1,0 +1,144 @@
+/* Cardboard Main Street, Family and Friends 3 Unit 7: presentation mode on a class screen.
+   Layout comes from ../_kit/present-base.css; this file sets its variables, then dresses the slides as the review
+   page does: the kraft-card model town on a wooden floor, pictures taped up with masking tape, cardboard tabs with a
+   darker folded edge, each building's number on a little cardboard sign in Sigmar. Comfortaa carries the
+   reading; Patrick Hand is Max’s felt-tip notes. */
+:root {
+  --display: "Sigmar", system-ui, sans-serif;
+  --read: "Comfortaa", system-ui, sans-serif;
+  --hand: "Patrick Hand", "Comfortaa", cursive;
+
+  --bg: #efe2cc; --ink: #2a1a0e; --ink-2: #5b4630; --card: #fffaf1; --edge: #c9a674;
+  --bar: #34401b; --bar-ink: #ffffff;
+  --main: #c6e04a; --main-edge: #8ea322; --main-ink: #2a1a0e;
+  --good: #1f7a74; --good-edge: #145651; --good-pale: #d6efe9; --bad: #b53a2c;
+  --focus: #2b59c3;
+  /* sentence colours: the same values as the page's --c-* (cardboard.css) */
+  --c-ask: #2b59c3; --c-ask-ink: #ffffff;
+  --c-be: #1f7a74; --c-be-ink: #ffffff;
+  --c-who: #ffd65a; --c-who-ink: #2a1a0e;
+  --c-key: #f7a8c4; --c-key-ink: #2a1a0e;
+
+  --tint: #d7b98a; --tint-mid: #ead6b4; --tint-pale: #f7eedd; --tint-edge: #9c7a48; --tint-ink: #2a1a0e;
+}
+/* one roof colour per building; --tint-ink is the text on --tint */
+[data-tint="pink"]   { --tint: #f7a8c4; --tint-mid: #fbd3e1; --tint-pale: #fdeef4; --tint-edge: #c26b8c; --tint-ink: #2a1a0e; }
+[data-tint="teal"]   { --tint: #1f7a74; --tint-mid: #b8e0db; --tint-pale: #e5f4f2; --tint-edge: #145651; --tint-ink: #ffffff; }
+[data-tint="lime"]   { --tint: #c6e04a; --tint-mid: #e3f0a6; --tint-pale: #f4f9dc; --tint-edge: #8ea322; --tint-ink: #2a1a0e; }
+[data-tint="cobalt"] { --tint: #2b59c3; --tint-mid: #c2d1f1; --tint-pale: #e9eefb; --tint-edge: #1d3f8f; --tint-ink: #ffffff; }
+[data-tint="orange"] { --tint: #e98a3c; --tint-mid: #f6cfa9; --tint-pale: #fcefe2; --tint-edge: #ae5d1c; --tint-ink: #2a1a0e; }
+[data-tint="violet"] { --tint: #8a5cc0; --tint-mid: #d9c8ee; --tint-pale: #f2ecfa; --tint-edge: #643e94; --tint-ink: #ffffff; }
+[data-tint="night"]  { --tint: #1b2238; --tint-mid: #c9cde0; --tint-pale: #eef0f7; --tint-edge: #0d1222; --tint-ink: #ffd65a; }
+
+/* no small label lines above titles: the title says what it is */
+.pv-kicker, .pv-cover-kicker { display: none !important; }
+
+/* ---------- the floor and the bars ---------- */
+.pv-show { background-color: var(--bg); background-image: repeating-linear-gradient(90deg, rgba(120, 84, 40, .05) 0 2px, transparent 2px 160px); }
+.pv-top, .pv-foot { background: var(--bar); color: var(--bar-ink); }
+.pv-where-chapter { font-family: var(--display); letter-spacing: .02em; }
+.pv-where-part { color: #f0dfc2; }
+.pv-tool { color: var(--ink); border-radius: 10px 12px 9px 11px; }
+.pv-top .pv-tool { box-shadow: 0 3px 0 #1a1208; }
+.pv-round { border-radius: 12px; }
+
+/* ---------- start screen ---------- */
+.pv-start { background: var(--bar); }
+.pv-start-shade { background: linear-gradient(180deg, rgba(42, 26, 14, .1) 0%, rgba(42, 26, 14, .4) 45%, rgba(42, 26, 14, .92) 100%); }
+.pv-start-card { position: relative; background: var(--card); color: var(--ink); border: 3px solid var(--ink); border-radius: 8px; box-shadow: 8px 8px 0 var(--edge); }
+.pv-start-card::before { content: ""; position: absolute; top: -14px; left: 24px; width: 110px; height: 26px; background: #f4ecd2; transform: rotate(-3deg);
+  border-left: 1px dashed #d9cba3; border-right: 1px dashed #d9cba3; }
+.pv-start-card .pv-start-title { font-family: var(--display); line-height: .95; color: var(--ink); }
+.pv-start-card .pv-start-title span { display: block; margin-top: .5em; font: 700 .3em/1.2 var(--read); color: var(--ink-2); }
+.pv-start-card .pv-start-vi { color: var(--ink-2); }
+.pv-start .pv-btn-main { background: var(--main); color: var(--main-ink); border: 3px solid var(--ink); border-radius: 10px 12px 9px 11px; font-family: var(--display);
+  box-shadow: 0 5px 0 var(--main-edge); }
+.pv-start .pv-btn-main:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--main-edge); }
+.pv-start .pv-btn-plain, .pv-back-link { border-radius: 10px; }
+.pv-mission { border-radius: 6px; border: 3px solid var(--ink); background: var(--card); box-shadow: 0 0 0 0 transparent, inset 0 clamp(8px, 1.2vmin, 14px) 0 var(--tint); }
+.pv-mission-pic { border-radius: 4px; }
+.pv-keys-box { border-radius: 8px; }
+
+/* ---------- pictures taped up ---------- */
+.pv-pic.is-photo { position: relative; padding: clamp(8px, 1.2vmin, 14px); border: 3px solid var(--ink); border-radius: 4px; background: var(--card);
+  box-shadow: clamp(5px, .8vmin, 10px) clamp(5px, .8vmin, 10px) 0 var(--tint-mid); }
+.pv-pic.is-photo::before { content: ""; position: absolute; z-index: 1; top: -12px; left: 50%; width: clamp(70px, 10vmin, 120px); height: clamp(18px, 2.6vmin, 28px);
+  margin-left: calc(clamp(70px, 10vmin, 120px) / -2); background: rgba(244, 236, 210, .92); border-left: 1px dashed #d9cba3; border-right: 1px dashed #d9cba3; transform: rotate(-2deg); pointer-events: none; }
+.pv-pic.is-photo img { border-radius: 2px; }
+.pv-pic-small.is-photo { padding: clamp(5px, .7vmin, 9px); box-shadow: none; }
+.pv-pic-small.is-photo::before { display: none; }
+.pv-tile { border-radius: 6px; border: clamp(3px, .5vmin, 6px) solid var(--ink); background: var(--card); box-shadow: 0 4px 0 var(--edge); }
+.pv-tile img { border-radius: 2px; }
+.pv-tile-name { font-family: var(--display); border-radius: 4px; }
+.pv-thumbs img, .pv-thumbs .pv-pic { border-radius: 4px; }
+
+/* ---------- words and text ---------- */
+.pv-big { font-family: var(--display); letter-spacing: .005em; }
+.pv-example { border-radius: 8px; border: 3px dashed var(--tint-edge); background: var(--tint-pale); }
+.pv-chip { border-radius: 8px; }
+.pv-bubble { border-radius: 18px 18px 18px 4px; border: 3px solid var(--ink); }
+.pv-act-vi, .pv-vi-big { font-family: var(--hand); font-weight: 400; }
+
+/* ---------- covers: the building number on a cardboard sign ---------- */
+.pv-cover-num { font-family: var(--display); border-radius: 10px 12px 9px 11px; box-shadow: inset 0 0 0 clamp(4px, .7vmin, 8px) var(--tint), 0 clamp(5px, .8vmin, 9px) 0 var(--ink); }
+.pv-cover-title { font-family: var(--display); }
+
+/* ---------- games on the floor ---------- */
+.pv-box-lid { border-radius: 6px; background: #d7b98a; color: var(--ink); border: 3px solid var(--ink); box-shadow: inset 0 clamp(10px, 1.8vmin, 20px) 0 var(--tint), 0 4px 0 var(--ink);
+  background-image: repeating-linear-gradient(90deg, rgba(90, 60, 20, .1) 0 2px, transparent 2px 9px); }
+.pv-box-lid b { font-family: var(--display); }
+.pv-wheel { box-shadow: 0 0 0 clamp(6px, 1vmin, 12px) var(--tint), 0 0 0 clamp(9px, 1.4vmin, 16px) var(--bar); }
+.pv-team { border-radius: 8px; }
+.pv-score { font-family: var(--display); }
+.pv-letter, .pv-letterbox { border-radius: 6px; }
+.pv-end .pv-big { font-family: var(--display); }
+.pv-scrub-tip { border-radius: 6px; }
+.pv-bar-show { border-radius: 10px; }
+.pv-mini span { background: #c6e04a; }
+
+/* ---------- the unit's own slide: always, sometimes or never? ---------- */
+.pv-often { grid-template-columns: auto minmax(0, 1fr); }
+.pv-often > .pv-pic img { height: min(44vh, 500px); max-width: min(40vw, 680px); }
+.pv-often-word { font: 400 clamp(26px, 4.6vmin, 60px)/1.05 var(--display); }
+.pv-week { display: flex; flex-wrap: wrap; gap: clamp(4px, .8vmin, 10px); margin: clamp(8px, 1.4vmin, 18px) 0; }
+.pv-wk { position: relative; display: grid; place-items: end center; width: clamp(40px, 6vmin, 76px); height: clamp(48px, 7.4vmin, 92px); padding-bottom: 4px;
+  border: 3px solid var(--ink); border-radius: 6px; background: var(--card); }
+.pv-wk small { font: 700 clamp(12px, 1.6vmin, 18px) var(--read); }
+.pv-wk.is-on::before { content: "✓"; position: absolute; top: 6%; left: 0; right: 0; text-align: center; font: 700 clamp(22px, 3.6vmin, 46px)/1 var(--read); color: var(--good); }
+.pv-often-opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1.4vmin, 18px); margin: 0; padding: 0; list-style: none; }
+.pv-often-opts li { display: grid; justify-items: center; gap: 2px; padding: clamp(10px, 1.6vmin, 18px); border: 3px solid var(--ink); border-radius: 8px; background: var(--card);
+  box-shadow: 0 4px 0 var(--edge); text-align: center; font: 700 var(--t-body, 22px)/1.15 var(--read); transition: opacity .3s ease, background-color .3s ease; }
+.pv-often-opts b { font: 400 clamp(22px, 3.4vmin, 40px) var(--display); color: var(--good); }
+.pv-often-opts span { font-size: var(--t-small); color: var(--ink-2); font-weight: 500; }
+.pv-often-opts li.is-right { border-color: var(--good); background: var(--good-pale); box-shadow: 0 4px 0 var(--good-edge); }
+.pv-often-opts li.is-out { opacity: .35; }
+.pv-often .pv-verdict { font-size: var(--t-head); font-weight: 400; }
+@media (max-width: 760px) { .pv-often { grid-template-columns: 1fr; } .pv-often > .pv-pic img { height: 30vh; max-width: 80vw; } }
+
+/* ---------- today's street plan, full-screen slides and the street review (lesson opening, immersive, unit review) ----------
+   Night-time kraft: quarters on dark cardboard with a lime folded edge, numbers on little cardboard signs, the badge a
+   taped-up kraft card; review cards and can-do ticks as cardboard tabs. Sigmar has one weight, so its titles stay at 400. */
+.pv-intro, .pv-quad, .pv-storyall-grid > li { background: #1f1609; }
+.pv-quad .pv-plan-num { border-radius: 10px 12px 9px 11px; background: #c6e04a; color: #2a1a0e; font-weight: 400; box-shadow: 0 4px 0 #8ea322; }
+.pv-quad .pv-plan-icon svg { stroke: #c6e04a; }
+.pv-quad-label, .pv-quad-main, .pv-quad-count b, .pv-intro-badge .pv-intro-title, .pv-cover-hero, .pv-cover-chip, .pv-review-name, .pv-rmap-name, .pv-cando-name, .pv-cover-num { font-weight: 400; letter-spacing: .01em; }
+.pv-quad.is-here { box-shadow: inset 0 0 0 6px #c6e04a; }
+.pv-intro-badge { background: #fffaf1; border: 3px solid #2a1a0e; box-shadow: 0 0 0 8px #d7b98a, 0 0 0 11px #2a1a0e, 0 24px 46px -14px rgba(0, 0, 0, .7); }
+.pv-intro-num { border-radius: 10px 12px 9px 11px; background: #34401b; color: #c6e04a; font-weight: 400; }
+.pv-intro-badge .pv-intro-title { color: #2a1a0e; }
+.pv-cover-chip .pv-cover-num { border-radius: 10px 12px 9px 11px; }
+.pv-cover-full .pv-cover-count { background: #c6e04a; color: #2a1a0e; border-radius: 8px; }
+.pv-review-grid li, .pv-rmap li, .pv-cando-list > li { border-radius: 6px; box-shadow: inset 0 6px 0 var(--tint), 0 0 0 3px var(--ink), 0 5px 0 3px var(--edge); }
+.pv-goal-check { border-radius: 6px; border-color: #2a1a0e; }
+.pv-goal-list.is-done .pv-goal-check { border-color: #8ea322; background: #c6e04a; }
+.pv-goal-list.is-done .pv-goal-check svg { stroke: #2a1a0e; }
+.pv-cando-done img { border-radius: 8px; border: 8px solid #fffaf1; box-shadow: 0 0 0 3px #2a1a0e, 10px 10px 0 #d7b98a; }
+.pv-cando-done .pv-big { color: #2a1a0e; }
+/* in immersive mode: no tape over the full-height picture; the week strip and the answer tabs stay dark on their kraft cards */
+[data-immersive] .pv-slide.is-imm > .pv-pic.is-photo::before { display: none; }
+[data-immersive] .pv-often .pv-wk, [data-immersive] .pv-often .pv-often-opts li { color: var(--ink); text-shadow: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  .pv-start .pv-btn-main:active { transform: none; }
+}
