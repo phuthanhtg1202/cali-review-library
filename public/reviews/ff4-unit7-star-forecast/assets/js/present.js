@@ -3,8 +3,8 @@
    1 Space               the first page of the observation log, close-ups of the space words, the rest of the story, all words on one sky, the structure, quick lines, a flash game
    2 Will it happen?     the forecast telescope first (yes or no?), then rule by rule: act out the sentences, see the structure, one question; then build the sentences, the question telescope, ask and answer, mystery boxes
    3 When will it happen? hear each time word before seeing it, the structure, the grammar as a pattern table, the mission plan, the song, sentences in order, spin the wheel
-   4 au, aw, or          spell the words with gaps, the structure, the rule, the blending steps, sound craters, the chant, odd one out, guess the word
-   5 The Future forum    a spotlight peek, the words out of the blur, the forum post by post, who thinks so, the structure, the grammar, the class vote, yes or no, what’s missing
+   4 au, aw, or          two words spelled with gaps, then their rule (au, aw, or in turn), sound craters, the chant, odd one out, guess the word
+   5 The Future forum    the words out of the blur, the forum post by post, who thinks so, each structure with one question, the class vote, what’s missing
    6 My future           half the words out of the blur, match, the other half in close-up, listen and pick (before the questions about it), the structure, quick lines with their questions, notes to a sentence, two teams
    Every planet opens on a full-screen picture with an exciting title, then tonight's star chart: the screen in four picture quarters, one per part of the lesson.
    Word and story slides are full-screen pictures with the words on them; the story ends with the whole story on one slide;
@@ -267,8 +267,9 @@
         "words:act:1-3", "structure:1", "check:1", "words:act:4-5", "structure:2", "check:2", "words:act:6", "structure:3", "check:3",
         "order", "scope", "chat", "mystery", "lesson-review"],
       3: ["cover", "intro", "words:listen", "structure", "grammar:table", "mission", "song", "order", "spin", "lesson-review"],
-      4: ["cover", "intro", "words:spell", "structure", "grammar-intro", "grammar-steps", "craters", "chant", "odd", "guess", "lesson-review"],
-      5: ["cover", "intro", "peek", "words:reveal", "forum", "whothinks", "structure", "grammar", "vote", "yesno", "missing", "lesson-review"],
+      4: ["cover", "intro",   /* two words, then their spelling rule; astronaut, draw and fork come in the sound craters */
+        "words:spell:1-2", "structure:1", "words:spell:3-4", "structure:2", "words:spell:5-6", "structure:3", "craters", "chant", "odd", "guess", "lesson-review"],
+      5: ["cover", "intro", "words:reveal", "forum", "whothinks", "structure:1", "check:l5-09", "structure:2", "check:l5-10", "vote", "missing", "lesson-review"],
       6: ["cover", "intro", "words-a:reveal", "match", "words-b:zoom", "radio", "structure", "grammar:quick", "notes", "teams", "lesson-review"],
       big: ["cover", "review-map", "review", "forecast", "spin", "teams", "checks", "cando", "end"],
     },

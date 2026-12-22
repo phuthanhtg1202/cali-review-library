@@ -301,10 +301,10 @@
       },
       grammar: { title: "What do you think?", titleVi: "Em nghĩ sao?", steps: [
         { step: "I think · Mình nghĩ", title: "Give a prediction", titleVi: "Đưa ra dự đoán", formula: "I think + person + will + verb",
-          arrows: [["People will live on the moon.", "I think people will live on the moon.", "Nói ý kiến của mình → thêm I think ở đầu."], ["I think people live …", "I think people will live …", "Dự đoán tương lai → nhớ có will."]],
+          arrows: [["People will live on the moon.", "I think people will live on the moon.", "Nói ý kiến của mình → thêm I think ở đầu."], ["I think people live …", "I think people will live …", "Dự đoán tương lai → nhớ có will.", "x"]],
           en: "Say I think before your prediction.", vi: "Nói I think trước dự đoán của em.", images: [img("lan"), img("city")],
           examples: [["I think people will live on the moon.", "Mình nghĩ con người sẽ sống trên mặt trăng."], ["I think cars will fly.", "Mình nghĩ ô tô sẽ bay."]] },
-        { step: "I don’t think · Mình không nghĩ", title: "Say you don’t agree", titleVi: "Nói mình không đồng ý", formula: "I don’t think + person + will + verb · I don’t think so.",
+        { step: "I don’t think · Mình không nghĩ", title: "Say you don’t agree", titleVi: "Nói mình không đồng ý", formula: "I don’t think + person + will + verb → I don’t think so.",
           arrows: [["I think cars won’t fly.", "I don’t think cars will fly.", "Người ta thường nói I don’t think … will."], ["Lan: … on the moon.", "Ben: I don’t think so.", "Không đồng ý với bạn → I don’t think so."]],
           en: "Say I don’t think … will, or just I don’t think so.", vi: "Nói I don’t think … will, hoặc chỉ cần I don’t think so.", images: [img("tom"), img("flying-car")],
           examples: [["I don’t think cars will fly.", "Mình không nghĩ ô tô sẽ bay."], ["I don’t think so.", "Mình không nghĩ vậy."]] },

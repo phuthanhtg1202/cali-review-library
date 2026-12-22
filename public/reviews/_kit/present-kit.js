@@ -203,6 +203,8 @@
 
     /* one word, several ways in: plain (picture, word, meaning), reveal, listen, act, spell, zoom */
     const gapsOf = (word) => String(nice(word)).split(" ").map((t) => t.replace(/[A-Za-z]/g, (c, k) => (k === 0 ? c : "_"))).join("   ");
+    /* how many cards the lesson shows: a flow of parts ("words:spell:1-2" …) can leave the extra ones to the games */
+    const wordsShown = (ch) => Math.max(0, ...flowFor(ch).map((x) => { const [n, , r] = String(x).split(":"); return n === "words" && r ? Number(r.split("-").pop()) : 0; })) || ch.words.length;
     function wordSlide(ch, w, i, variant) {
       const more = !!w.model, v = variant || "";
       const n = v === "listen" || v === "spell" ? 3 : more ? 3 : 2;
@@ -234,7 +236,7 @@
         return `<article class="pv-slide pv-word${v ? ` is-${esc(v)}` : ""}">
           ${picHtml}
           <div class="pv-text">
-            <p class="pv-counter">${i + 1} <span>/ ${ch.words.length}</span></p>
+            <p class="pv-counter">${i + 1} <span>/ ${wordsShown(ch)}</span></p>
             ${head}${big}${meaning}
           </div></article>`;
       }, (f) => (f === 0 ? (v === "listen" ? w.word : "") : f === 1 ? w.word : f === 2 && more ? w.model : ""));
@@ -946,7 +948,7 @@
         it.count ? `<p class="pv-quad-count"><b>${it.count}</b> ${esc(it.label[0].replace(/^New /, "").toLowerCase())}</p>` : "",
         it.words ? `<ul class="pv-quad-chips${it.long ? " is-long" : ""}${it.words.length > 8 ? " is-many" : ""}${it.long && it.words.length > 4 ? " is-pairs" : ""}">${it.words.map((w) => `<li>${esc(nice(w))}</li>`).join("")}</ul>` : "",
         it.main ? `<p class="pv-quad-main${it.small || String(it.main).length > 30 ? " is-long" : ""}">${esc(nice(it.main))}</p>${vi(it.mainVi, "pv-vi pv-quad-vi")}` : "",
-        it.steps && it.steps.length ? `<ol class="pv-quad-steps">${it.steps.map(([en, v]) => `<li>${esc(nice(en))}${vi(v, "pv-quad-vi")}</li>`).join("")}</ol>` : "",
+        it.steps && it.steps.length ? `<ol class="pv-quad-steps${it.steps.length > 2 ? " is-run" : ""}">${it.steps.map(([en, v]) => `<li>${esc(nice(en))}${vi(v, "pv-quad-vi")}</li>`).join("")}</ol>` : "",
         it.games ? `<ul class="pv-quad-chips">${it.games.map(([en, v]) => `<li>${esc(en)} <span lang="vi">${esc(v)}</span></li>`).join("")}</ul>` : "",
         it.goals ? `<ul class="pv-quad-steps is-goals">${it.goals.map(([en, v]) => `<li>${esc(nice(en))}${vi(v, "pv-quad-vi")}</li>`).join("")}</ul>` : "",
       ].join("");
@@ -1123,8 +1125,12 @@
         case "lesson-review": if (!ch.big) reviewSlides(ch, ch); break;
         case "cando": candoSlide(ch); break;
         case "structure": if (o.kinds && typeof o.kinds.structure === "function") o.kinds.structure(P, ch, variant); else structureSlides(ch, variant); break;
-        /* one quick question about one grammar step: "check:2" */
-        case "check": { const qs = lessonChecks(ch)[Number(variant || 1) - 1] || []; if (qs.length) quizSlide(ch, qs[qs.length - 1]); break; }
+        /* one quick question: about grammar step 2 ("check:2"), or the bank question with that id ("check:l5-09") */
+        case "check": {
+          const qs = /^\d*$/.test(variant || "") ? lessonChecks(ch)[Number(variant || 1) - 1] || [] : K.questions({ lesson: ch.L.id, shuffle: false }).filter((q) => q.id === variant);
+          if (qs.length) quizSlide(ch, qs[qs.length - 1]); else if (window.console) console.warn(`present: no question for "${item}" in the flow`);
+          break;
+        }
         default:
           if (o.kinds && typeof o.kinds[name] === "function") o.kinds[name](P, ch, variant);
           else if (window.console) console.warn(`present: no slide kind "${name}" in the flow`);
@@ -1153,7 +1159,7 @@
       let extra = "";
       if (KICK) return `<span class="pv-where-chapter" data-tint="${esc(ch.tint)}">${esc(head)}</span><span class="pv-where-part">${esc(KICK[0])} <span lang="vi">${esc(KICK[1])}</span></span>`;
       const wi = sl.part === "words" ? ch.words.findIndex((w) => w.word === sl.label) : -1;
-      if (wi >= 0) extra = ` ${wi + 1} of ${ch.words.length}`;
+      if (wi >= 0) extra = ` ${wi + 1} of ${wordsShown(ch)}`;
       if (sl.part === "grammar" && /^Step \d/.test(sl.label)) extra = `, ${sl.label.split(":")[0].toLowerCase()} of ${((ch.L.grammar && ch.L.grammar.steps) || []).length}`;
       return `<span class="pv-where-chapter" data-tint="${esc(ch.tint)}">${esc(head)}</span>${en ? `<span class="pv-where-part">${esc(en + extra)} <span lang="vi">${esc(viText)}</span></span>` : ""}`;
     }
@@ -1284,7 +1290,7 @@
       } else if (!passView.hidden) { passView.hidden = true; passBtn.setAttribute("aria-expanded", "false"); passBtn.focus({ preventScroll: true }); }
     }
     function syncPassage() {
-      const ch = CHAPTERS[SLIDES[pos.i].ch], has = !!(ch && ch.L && K.passageRows && K.passageRows(ch.L.id));
+      const ch = CHAPTERS[SLIDES[pos.i].ch], has = !["cover", "intro"].includes(SLIDES[pos.i].part) /* the plan has its words in that corner */ && !!(ch && ch.L && K.passageRows && K.passageRows(ch.L.id));
       passBtn.hidden = !has;
       if (!has && !passView.hidden) setPassage(false);
     }
@@ -1360,6 +1366,16 @@
       const sl = stage.querySelector(".pv-slide");
       if (!sl || !stage.clientHeight || !window.getComputedStyle) return;
       sl.style.zoom = ""; sl.style.scale = ""; sl.style.maxHeight = "none";
+      /* today's plan: the words of each quarter stay inside it, on a darker picture when they fill it */
+      sl.querySelectorAll(".pv-quad.is-open").forEach((q) => {
+        const t = q.querySelector(".pv-quad-text"), H = q.clientHeight;
+        if (!t || !H || !canZoom) return;
+        t.style.zoom = "";
+        let z = 1;
+        const tall = () => t.getBoundingClientRect().height;
+        for (let n = 0; n < 6 && z > 0.6 && tall() > H; n++) { z = Math.max(0.6, z * Math.min(0.97, H / tall())); t.style.zoom = String(z); }
+        q.classList.toggle("is-tall", tall() > H * 0.8);
+      });
       const cs = getComputedStyle(stage), px = (v) => parseFloat(v) || 0;
       const h = stage.clientHeight - px(cs.paddingTop) - px(cs.paddingBottom);
       const w = stage.clientWidth - px(cs.paddingLeft) - px(cs.paddingRight);

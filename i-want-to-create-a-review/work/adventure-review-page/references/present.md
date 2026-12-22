@@ -155,7 +155,7 @@ Each item is a piece name, optionally with a variant after a colon.
 | `structure` | each grammar step's general structure: the formula in coloured blocks, then its `arrows` one per step, then an example. Put it in every lesson's flow, usually just before the grammar piece; a unit's own `kinds.structure` replaces the kit's drawing |
 
 **One rule at a time.** `words:act:1-3` (style, then which cards) shows part of the words, `structure:2` one step's
-structure and `check:2` one question about that step. So a grammar lesson can go: the sentences of rule 1, its
+structure and `check:2` one question about that step (`check:l5-09` asks the bank question with that id). So a grammar lesson can go: the sentences of rule 1, its
 structure, one question, then rule 2. Star Forecast lesson 2 does this in 20 slides; `words`, `structure` and `grammar`
 one after the other took 45, because `grammar` builds the same sentences a second time.
 
