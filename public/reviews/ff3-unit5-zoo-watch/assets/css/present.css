@@ -66,6 +66,9 @@
 .pv-slide > .pv-pic img { height: min(68vh, 760px); max-width: min(50vw, 1000px); object-fit: cover; }
 .pv-slide[data-layout="stack"] > .pv-pic img { height: min(48vh, 560px); max-width: 80vw; }
 
+/* the answer bubble is tinted: its full stop and its Vietnamese line take the bubble's own ink */
+.pv-bubble-a .pv-mark, .pv-bubble-a .pv-vi { color: var(--tint-ink); }
+
 /* ---------- this unit’s own slides ---------- */
 .pz-cover, .pz-plan, .pz-review, .pz-order, .pz-song, .pz-text, .pz-whole, .pz-frames, .pz-wall { display: grid; justify-items: center; align-content: center; gap: clamp(10px, 2vmin, 24px); width: 100%; text-align: center; }
 .pz-cover h2, .pz-plan h2, .pz-review h2, .pz-order h2, .pz-song h2, .pz-text h2, .pz-whole h2, .pz-frames h2, .pz-wall h2 { margin: 0; font: 400 var(--t-head)/1.3 var(--display); }
