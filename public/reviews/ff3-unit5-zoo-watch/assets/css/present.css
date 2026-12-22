@@ -66,6 +66,8 @@
 .pv-slide > .pv-pic img { height: min(68vh, 760px); max-width: min(50vw, 1000px); object-fit: cover; }
 .pv-slide[data-layout="stack"] > .pv-pic img { height: min(48vh, 560px); max-width: 80vw; }
 
+/* the right and wrong marks are pictures: no kit disc behind them */
+.pv-verdict.is-yes span, .pv-verdict.is-no span { background: none; width: auto; height: auto; }
 /* the answer bubble is tinted: its full stop and its Vietnamese line take the bubble's own ink */
 .pv-bubble-a .pv-mark, .pv-bubble-a .pv-vi { color: var(--tint-ink); }
 
