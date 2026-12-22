@@ -179,6 +179,15 @@ Each item is a piece name, optionally with a variant after a colon.
 | `teams` | two teams take turns naming pictures; the teacher taps +1 (`teams: [["Red", "Đội Đỏ"], ["Blue", "Đội Xanh"]]` names them) |
 | `missing` | what's missing? (look, say the names, one goes) |
 
+**The teacher chooses.** On every game and exercise a tap picks what happens, and Next still plays the slide in its
+own order. A tapped mystery box is the box that opens (it can be tapped again for its name); a tap on the wheel spins
+it, and where it stops is chance; in `missing` the teacher taps the picture to hide; `board`, `recall` and `story-all`
+open whichever item is tapped; `match` joins a tapped word and picture; `order` and word-order questions build the
+sentence word by word; `yesno`, `odd`, `find` and choice questions take the class's answer, and a wrong one goes grey so
+they can try again. A unit's own slide gets the same with `P.tap(fn)`: `const t = P.tap((arg) => …)`, then
+`<li${t(k)}>` in the markup; `P.redraw()` draws the step again, `P.bring(order, k, n)` moves an item to the next place,
+and `data-hold` on a wrapper makes the gaps between tappable things do nothing.
+
 **Story and the big review:** `story`, `story-a` (first panel), `story-b` (the rest), `cover`, `recap`, `end`.
 In the big review the word games and exercises use every lesson's words, and `order` and `chat` every lesson's
 grammar.
@@ -227,7 +236,7 @@ flow: {
 layouts: { 2: { gram: "flip", quiz: "flip" }, 3: { word: "stack", story: "flip", gram: "flip" }, 4: { word: "flip", quiz: "stack" } },
 ```
 
-The questions are fixed per unit (a seeded shuffle), so a class sees the same show each time.
+The questions are fixed per unit (a seeded shuffle), so a class sees the same show each time; only the wheel is left to chance.
 
 ## 4. Controls
 

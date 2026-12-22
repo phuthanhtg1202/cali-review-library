@@ -18,7 +18,7 @@
   const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const nice = (s) => String(s ?? "").replace(/'/g, "’");               // typographic apostrophe for display
   const plain = (s) => String(s ?? "").replace(/[’‘]/g, "'");           // straight apostrophe for speech and judging
-  const norm = (s) => plain(s).toLowerCase().replace(/[.,!?“”"]/g, " ").replace(/\s+/g, " ").trim();
+  const norm = (s) => plain(s).toLowerCase().replace(/[.,!?“”"]/g, " ").replace(/\s+/g, " ").trim() || plain(s).trim();   /* an answer that is only "." or "?" is compared as it is */
   const fill = (tpl, vars = {}) => String(tpl ?? "").replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
 
   /* ---------- content ---------- */
