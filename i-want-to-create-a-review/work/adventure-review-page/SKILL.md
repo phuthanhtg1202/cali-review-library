@@ -19,6 +19,17 @@ What the teacher has asked for across units (keep these every time):
   presentation every lesson brings in its words, shows its grammar, practises and plays in its own way and order.
 - **Grammar with a general structure and arrows.** Each step shows its pattern in slot words and 2–4 numbered
   arrows (this → that, why in Vietnamese), on the page and as a `structure` slide per step (`content.md`).
+- **Every part of the book's lesson on the class screen.** The reading, song, chant, listening and writing are taught
+  on slides of their own, not left on the review page or behind the Show passage button (`present.md`, The book's own
+  parts). Star Forecast once promised a reading in its plan that no slide showed.
+- **Big pictures on the class screen.** Every slide led by a picture shows it at the full height of the screen, with
+  the words beside it, and every lesson opens on a full-screen picture with an exciting title (`immersive: true` and
+  `covers`; `present.md`, Big pictures). No small picture in the middle of an empty slide.
+- **The teacher chooses.** In a game, what the teacher taps is what happens: the tapped box opens, the tapped
+  picture hides. A wrong answer goes grey and the class tries again. Next still plays the slide in order.
+- **Lessons keep their full length.** Do not shorten a lesson or drop slides, even ones that repeat: the
+  block-by-block grammar is wanted practice. The teacher tried a shortened Star Forecast lesson 2 (45 slides to 20) and
+  had it put back. Add and fix; to take something out, list exactly what would go and wait for a yes.
 - **Calm motion.** Fades and one gentle slide; an outline on the item being called; nothing blinks, pulses,
   bounces, glows or loops (`principles.md`, `calm: true` in the presentation).
 
@@ -103,11 +114,13 @@ Read Dino's `unit.js` and `journal.js` before building a new page: they show how
 9. **Verify** (`references/verification.md`): `node scripts/check-unit.mjs <unit-dir>` (content),
    `node scripts/check-page.mjs <unit-dir>` (principles, load order, fonts, landing, repetition) and
    `node scripts/smoke-page.cjs <unit-dir>` (renders every view and question through PeaPage, and every
-   presentation slide at every step). Fix every error; read every warning.
+   presentation slide at every step), then `node scripts/check-show.cjs <unit-dir>` (the presentation in a real
+   browser: cut-off or unreadable text, book parts no slide shows, and taps through the games). Fix every error; read
+   every warning. Look at the slides you changed with `check-show.cjs --shots`.
 10. **Preview** as a claude.ai artifact: `python3 -I scripts/stage-preview.py <unit-dir> /tmp/preview-<unit>`
-   makes a publishable folder (index.html and present.html), because there is no browser here to look at the
-   page yourself.
-11. **Commit to a branch.** Merge to main only when the user says so.
+   makes a publishable folder (index.html and present.html) the user can open on their own screens.
+11. **Commit to a branch.** Merge to main only when the user says so, each time: main is the live site. Put only the
+    asked-for work on main, then check that Cloudflare built it (`verification.md` section 8).
 12. **Report** in the user's language: the preview link, the design idea in a sentence, what you could not check
     (how it looks on a real screen), and **every old feature the new page leaves out**, with what replaces it.
 
@@ -147,6 +160,8 @@ Read Dino's `unit.js` and `journal.js` before building a new page: they show how
   (`--present-only` adds just the presentation to a kit page).
 - `scripts/check-unit.mjs`: content validator. `scripts/check-page.mjs`: page validator and `--list` of designs.
 - `scripts/smoke-page.cjs`: renders every view and question through PeaPage in a stub DOM.
+- `scripts/check-show.cjs`: opens the presentation in a real browser: cut-off text, contrast, missing book parts,
+  taps through the games; `--shots` saves pictures of slides.
 - `scripts/palette.py`: suggest a palette from the hero picture; show the palettes already in use.
 - `scripts/get-fonts.py`: download Google Fonts as local woff2 with Vietnamese subsets.
 - `scripts/stage-preview.py`: stage a unit as a folder to publish as an artifact preview.

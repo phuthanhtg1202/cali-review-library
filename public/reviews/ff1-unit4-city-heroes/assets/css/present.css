@@ -1,0 +1,195 @@
+/* City Heroes, Family and Friends 1 Unit 4: presentation mode on a class screen.
+   Layout comes from ../_kit/present-base.css; this file sets its variables, then dresses the slides like the review page:
+   warm poster paper with a fine grain, a midnight-navy bar, pictures set on flat discs and blocks, covers with the hour
+   on a round clock badge, mystery boxes as closed shop shutters, the hidden helper behind a cobalt half-round and a mustard
+   block that slide apart. Saira Semi Condensed carries the names, the hours and the big words; Signika the reading. */
+:root {
+  --display: "Saira Semi Condensed", "Signika", system-ui, sans-serif;
+  --read: "Signika", system-ui, sans-serif;
+  --hand: "Signika", system-ui, sans-serif;
+
+  --bg: #f7f0e1; --ink: #101841; --ink-2: #4a5378; --card: #ffffff; --edge: #d9cfb6;
+  --bar: #101841; --bar-ink: #f7f0e1;
+  --main: #f5b82e; --main-edge: #c48b0c; --main-ink: #101841;
+  --good: #1f7a5c; --good-edge: #155b44; --good-pale: #d4efe8; --bad: #c7402d;
+  --focus: #c7402d;
+  --c-ask: #8fd0c1; --c-ask-ink: #101841;
+  --c-be: #3f62d9; --c-be-ink: #ffffff;
+  --c-who: #f5b82e; --c-who-ink: #101841;
+  --c-key: #c7402d; --c-key-ink: #ffffff;
+
+  --tint: #3f62d9; --tint-mid: #c9d4f6; --tint-pale: #eef1fc; --tint-edge: #2d4bb6; --tint-ink: #ffffff;
+}
+/* one colour per hour of the day; --tint-ink is the text on --tint */
+[data-tint="cobalt"]  { --tint: #3f62d9; --tint-mid: #c9d4f6; --tint-pale: #eef1fc; --tint-edge: #2d4bb6; --tint-ink: #ffffff; }
+[data-tint="mustard"] { --tint: #f5b82e; --tint-mid: #fde6b0; --tint-pale: #fff6e0; --tint-edge: #c48b0c; --tint-ink: #101841; }
+[data-tint="brick"]   { --tint: #c7402d; --tint-mid: #fbd5c4; --tint-pale: #fdeee7; --tint-edge: #9a2d1f; --tint-ink: #ffffff; }
+[data-tint="mint"]    { --tint: #8fd0c1; --tint-mid: #d4efe8; --tint-pale: #eef8f5; --tint-edge: #2f8f78; --tint-ink: #101841; }
+[data-tint="peach"]   { --tint: #f4a582; --tint-mid: #fde1d2; --tint-pale: #fff3ec; --tint-edge: #c9714a; --tint-ink: #101841; }
+[data-tint="navy"]    { --tint: #1c2860; --tint-mid: #d6dbef; --tint-pale: #f0f2fa; --tint-edge: #101841; --tint-ink: #ffffff; }
+[data-tint="wall"]    { --tint: #2d4bb6; --tint-mid: #c9d4f6; --tint-pale: #eef1fc; --tint-edge: #101841; --tint-ink: #ffffff; }
+
+/* ---------- poster paper around the slide ---------- */
+.pv-show { background-color: #f7f0e1; background-image: radial-gradient(circle at 3px 3px, rgba(16, 24, 65, .06) 1px, transparent 1.6px); background-size: 9px 9px; }
+.pv-top, .pv-foot { background: var(--bar); color: var(--bar-ink); }
+.pv-where-chapter { font-family: var(--display); font-weight: 800; letter-spacing: .02em; text-transform: uppercase; }
+.pv-where-part { color: #c9d4f6; }
+.pv-tool { color: var(--ink); }
+.pv-kicker, .pv-cover-kicker { display: none !important; }
+
+/* ---------- start screen ---------- */
+.pv-start { background: #101841; }
+.pv-start-shade { background: linear-gradient(0deg, rgba(16, 24, 65, .95) 0%, rgba(16, 24, 65, .55) 45%, rgba(16, 24, 65, .05) 100%); }
+.pv-start-card { background: #f7f0e1; color: var(--ink); border-radius: 28px; box-shadow: 0 0 0 10px #3f62d9, 0 0 0 16px #f5b82e, 0 16px 34px rgba(0, 0, 0, .35); }
+.pv-start-card .pv-start-title { font-family: var(--display); font-weight: 800; line-height: .95; color: #101841; text-transform: uppercase; letter-spacing: .02em; }
+.pv-start-card .pv-start-title span { display: block; margin-top: .5em; font: 600 .3em/1.2 var(--read); color: #4a5378; text-transform: none; letter-spacing: 0; }
+.pv-start-card .pv-start-vi { color: #4a5378; }
+.pv-start .pv-btn-main { background: var(--main); color: var(--main-ink); border-radius: 999px; font-family: var(--display); font-weight: 800; text-transform: uppercase; letter-spacing: .03em; box-shadow: 0 5px 0 var(--main-edge); }
+.pv-start .pv-btn-plain { border-radius: 999px; }
+.pv-back-link { border-radius: 999px; }
+.pv-mission { border-radius: 22px; box-shadow: 0 0 0 4px var(--tint); }
+.pv-mission-pic { border-radius: 50%; }
+.pv-keys-box { border-radius: 16px; }
+
+/* ---------- pictures on flat discs and blocks ---------- */
+.pv-pic.is-photo { padding: clamp(10px, 1.6vmin, 18px); border-radius: 28px; background: var(--tint-mid); box-shadow: 0 10px 0 var(--tint-edge); }
+.pv-pic.is-photo img { border-radius: 18px; }
+.pv-pic-small.is-photo { padding: clamp(6px, .9vmin, 10px); border-radius: 18px; }
+.pv-tile { border-radius: 24px; box-shadow: 0 0 0 clamp(4px, .6vmin, 8px) var(--tint); }
+.pv-tile img { border-radius: 18px; }
+.pv-tile-name { font-family: var(--display); font-weight: 800; border-radius: 999px; }
+.pv-thumbs img, .pv-thumbs .pv-pic { border-radius: 50%; }
+
+/* ---------- words and text ---------- */
+.pv-big { font-family: var(--display); font-weight: 800; color: #101841; letter-spacing: .01em; }
+.pv-example { border-radius: 16px; box-shadow: 0 0 0 3px var(--tint); }
+.pv-chip { border-radius: 10px; font-family: var(--display); }
+.pv-bubble { border-radius: 22px 22px 22px 6px; border: 3px solid var(--ink); }
+.pv-act-vi, .pv-vi-big { font-family: var(--hand); font-weight: 600; }
+
+/* ---------- covers: the hour on a round clock badge ---------- */
+.pv-cover-num { font-family: var(--display); font-weight: 800; border-radius: 50%; box-shadow: inset 0 0 0 6px rgba(255, 255, 255, .8); }
+.pv-cover-title { font-family: var(--display); font-weight: 800; text-transform: uppercase; }
+
+/* ---------- games: shop shutters, a clock-face wheel, two teams ---------- */
+.pv-box-lid { position: relative; border-radius: 16px 16px 6px 6px; background: var(--tint); color: var(--tint-ink); overflow: hidden;
+  background-image: repeating-linear-gradient(0deg, rgba(0, 0, 0, .12) 0 4px, transparent 4px 18px); }
+.pv-box-lid svg { display: none; }
+.pv-box-lid b { position: relative; font-family: var(--display); font-weight: 800; }
+.pv-wheel { box-shadow: 0 0 0 clamp(6px, 1vmin, 12px) #f7f0e1, 0 0 0 clamp(10px, 1.6vmin, 18px) var(--bar); }
+.pv-team { border-radius: 22px; }
+.pv-score { font-family: var(--display); font-weight: 800; }
+.pv-letter, .pv-letterbox { border-radius: 10px; }
+.pv-end .pv-big { font-family: var(--display); }
+.pv-scrub-tip { border-radius: 14px; }
+.pv-bar-show { border-radius: 999px; }
+.pv-mini span { background: #f5b82e; }
+
+/* ---------- today in town, full-screen slides and the hero wall (lesson opening, immersive, unit review) ---------- */
+.pv-intro, .pv-quad, .pv-storyall-grid > li { background: #101841; }
+.pv-quad .pv-plan-num { border-radius: 50%; background: #f5b82e; color: #101841; font-family: var(--display); font-weight: 800; box-shadow: 0 0 0 3px #f7f0e1, 0 0 0 6px #3f62d9; }
+.pv-quad .pv-plan-icon svg { stroke: #f5b82e; }
+.pv-quad-label, .pv-quad-main, .pv-intro-badge .pv-intro-title, .pv-cover-hero, .pv-cover-chip, .pv-review-name, .pv-rmap-name, .pv-cando-name, .pv-cover-full .pv-cover-count { font-family: var(--display); font-weight: 800; }
+.pv-quad.is-here { box-shadow: inset 0 0 0 6px #f5b82e; }
+.pv-intro-badge { border-radius: 50%; background: #f7f0e1; box-shadow: 0 0 0 10px #3f62d9, 0 0 0 16px #101841, 0 24px 46px -14px rgba(0, 0, 0, .7); }
+.pv-intro-num { background: #f5b82e; color: #101841; font-family: var(--display); font-weight: 800; }
+.pv-intro-badge .pv-intro-title { color: #101841; }
+.pv-cover-full .pv-cover-count { background: #f5b82e; color: #101841; }
+[data-immersive] .pv-slide.is-imm > .pv-pic, [data-immersive] .pv-slide.is-imm > .pv-pics .pv-pic { background: transparent; box-shadow: none; padding: 0; }
+[data-immersive] .pv-slide.is-imm > .pv-pic img, [data-immersive] .pv-slide.is-imm > .pv-pics .pv-pic img { aspect-ratio: auto; }
+[data-immersive] .pv-slide.is-imm > .pv-text .pv-big { color: #fff; }
+.pv-review-grid li, .pv-rmap li, .pv-cando-list > li { border-radius: 22px; }
+.pv-review-grid img, .pv-rmap img { border-radius: 50%; aspect-ratio: 1; object-fit: cover; box-shadow: 0 0 0 4px #ffffff, 0 0 0 8px var(--tint); }
+.pv-goal-list.is-done .pv-goal-check { border-radius: 50%; border-color: #155b44; background: #1f7a5c; }
+.pv-goal-list.is-done .pv-goal-check svg { stroke: #f7f0e1; }
+.pv-cando-list > li.is-ticked { background: #fff6e0; }
+.pv-cando-done img { border-radius: 50%; border: 12px solid #3f62d9; box-shadow: 0 0 0 6px #f5b82e; }
+.pv-cando-done .pv-big { color: #101841; }
+
+/* ---------- the unit's own slides ---------- */
+.ch-task { font: 700 var(--t-read)/1.25 var(--read); }
+.ch-hear { display: inline-flex; align-items: center; gap: .4em; padding: .3em .8em; border-radius: 999px; background: #f5b82e; color: #101841; font: 800 var(--t-read)/1.1 var(--display); text-shadow: none; cursor: pointer; }
+.ch-hear svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.ch-hear [lang="vi"] { font: 400 .7em/1 var(--read); color: #101841; }
+.ch-hear:hover, .ch-jobs li[data-tap]:hover, .ch-stops li[data-tap]:hover, .ch-jobpick li[data-tap]:hover, .ch-pick li[data-tap]:hover { outline: 5px solid var(--main); outline-offset: 3px; }
+.ch-note { font: 400 var(--t-small)/1.3 var(--read); opacity: .85; }
+.ch-star { position: absolute; right: -10px; top: -10px; width: clamp(34px, 5vmin, 56px); height: clamp(34px, 5vmin, 56px); border-radius: 50%; background: #f5b82e; display: grid; place-items: center; z-index: 2; }
+.ch-star svg { width: 62%; height: 62%; fill: #101841; }
+.pv-tile.is-sel { box-shadow: 0 0 0 clamp(6px, .9vmin, 10px) #f5b82e; }
+
+/* who can help? and the other whole-width picture rows */
+.pv-whohelps, .pv-songact, .pv-guessjobs, .pv-whose { display: grid; justify-items: center; align-content: center; gap: clamp(14px, 2.4vh, 30px); text-align: center; }
+.pv-whohelps .pv-grid, .pv-songact .pv-grid, .pv-whose .pv-grid { --th: min(28vh, 19vw); }
+.pv-songact .pv-grid { --th: min(26vh, 15vw); }
+.pv-guessjobs .pv-grid { --th: min(22vh, 20vw); }
+
+/* who's behind the shapes? a cobalt half-round and a mustard block cover the helper, then slide apart */
+.pv-helper > .pv-pic { position: relative; overflow: hidden; }
+.pv-helper > .pv-pic::before, .pv-helper > .pv-pic::after { content: ""; position: absolute; top: 0; bottom: 0; width: 50.5%; z-index: 1; transition: transform .7s ease; }
+.pv-helper > .pv-pic::before { left: 0; background: #3f62d9; border-radius: 0 50% 50% 0 / 0 32% 32% 0; }
+.pv-helper > .pv-pic::after { right: 0; background: #f5b82e radial-gradient(circle at 50% 50%, #c7402d 0 22%, transparent 22.5%); }
+.pv-helper.is-open > .pv-pic::before { transform: translateX(-101%); }
+.pv-helper.is-open > .pv-pic::after { transform: translateX(101%); }
+[data-immersive] .pv-helper:not(.is-open) .pv-backdrop { display: none; }
+[data-immersive] .pv-slide.pv-helper.is-imm:not(.is-open) { background: #101841; }
+.pv-helper .pv-ask { font: 800 var(--t-head)/1.1 var(--display); }
+.ch-answer { font: 800 var(--t-head)/1.15 var(--display); }
+
+/* the song card: five jobs to tap when heard */
+.ch-jobs { display: flex; flex-wrap: wrap; gap: clamp(8px, 1.2vmin, 16px); margin: 0; padding: 0; list-style: none; }
+.ch-jobs li { position: relative; display: flex; align-items: center; gap: .4em; padding: .2em .8em .2em .2em; border-radius: 999px; background: rgba(255, 255, 255, .95); color: #101841; text-shadow: none; font: 800 var(--t-read)/1.1 var(--display); cursor: pointer; }
+.ch-jobs img { width: clamp(44px, 7vmin, 84px); height: clamp(44px, 7vmin, 84px); border-radius: 50%; object-fit: cover; }
+.ch-jobs li.is-on { background: #f5b82e; }
+.ch-jobs i { width: 1.2em; height: 1.2em; } .ch-jobs i svg { width: 100%; height: 100%; fill: #101841; }
+
+/* letter stops: four round stop signs */
+.ch-stops { display: flex; flex-wrap: wrap; gap: clamp(12px, 2vmin, 26px); margin: 0; padding: 0; list-style: none; }
+.ch-stops li { display: grid; place-items: center; width: clamp(80px, 13vmin, 150px); height: clamp(80px, 13vmin, 150px); border-radius: 50%; background: #3f62d9; color: #fff; text-shadow: none;
+  font: 800 clamp(48px, 9vmin, 110px)/1 var(--display); box-shadow: 0 0 0 6px #fff; cursor: pointer; }
+.ch-stops li.s-1 { background: #f5b82e; color: #101841; } .ch-stops li.s-2 { background: #c7402d; } .ch-stops li.s-3 { background: #1f7a5c; }
+.ch-stops li.is-miss { opacity: .3; }
+.ch-first { display: inline-grid; place-items: center; min-width: 1.1em; padding: 0 .1em; margin-right: .04em; border-radius: 50%; background: #f5b82e; color: #101841; text-shadow: none; }
+
+/* the chant, line by line */
+.ch-chant { display: grid; gap: clamp(6px, 1.2vh, 14px); margin: 0; padding: 0; list-style: none; font: 700 var(--t-read)/1.3 var(--read); }
+.ch-chant li { opacity: .7; }
+.ch-chant li.is-now { opacity: 1; font: 800 var(--t-head)/1.15 var(--display); }
+.ch-w b { display: inline-block; padding: 0 .12em; border-radius: .2em; background: #f5b82e; color: #101841; text-shadow: none; }
+.ch-w { cursor: pointer; }
+
+/* the reading */
+.ch-para { font: 600 var(--t-head)/1.3 var(--read); background: rgba(255, 255, 255, .96); }
+.ch-para mark { background: #f5b82e; color: #101841; padding: 0 .12em; border-radius: .15em; }
+.pv-readall { display: grid; align-content: center; gap: clamp(10px, 2vh, 24px); }
+.ch-text { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(30vw, 420px), 1fr)); gap: clamp(8px, 1.6vmin, 18px); margin: 0; padding: 0; list-style: none; }
+.ch-text li { display: flex; align-items: center; gap: clamp(8px, 1.4vmin, 16px); padding: clamp(6px, 1vmin, 12px); border-radius: 20px; background: #fff; }
+.ch-text img { flex: none; width: clamp(64px, 11vh, 130px); height: clamp(64px, 11vh, 130px); border-radius: 50%; object-fit: cover; }
+.ch-text p { font: 600 var(--t-read)/1.3 var(--read); }
+
+/* the listening: one person, five job pictures */
+.pv-listenjobs { display: grid; align-content: center; gap: clamp(12px, 2vh, 26px); }
+.ch-listen { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(16px, 3vw, 48px); align-items: center; }
+.ch-person { margin: 0; width: min(46vh, 34vw); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--tint-mid); box-shadow: 0 0 0 clamp(6px, 1vmin, 12px) var(--tint); }
+.ch-person img { width: 100%; height: 100%; object-fit: cover; }
+.ch-listen-side { display: grid; justify-items: start; gap: clamp(10px, 1.6vh, 20px); }
+.ch-jobpick { display: flex; flex-wrap: wrap; gap: clamp(8px, 1.4vmin, 16px); margin: 0; padding: 0; list-style: none; }
+.ch-jobpick li { display: grid; justify-items: center; gap: 4px; padding: 6px; border-radius: 18px; background: #fff; box-shadow: 0 0 0 4px var(--tint); cursor: pointer; }
+.ch-jobpick img { width: clamp(70px, 13vh, 150px); height: clamp(70px, 13vh, 150px); border-radius: 14px; object-fit: cover; }
+.ch-jobpick b { font: 800 var(--t-small)/1.1 var(--display); }
+.ch-jobpick li.is-miss { opacity: .3; }
+.ch-said { font: 600 var(--t-head)/1.25 var(--read); }
+
+/* the writing: a capital letter and a period */
+.ch-fix { font: 600 var(--t-line)/1.15 var(--read); background: rgba(255, 255, 255, .96); color: #101841; text-shadow: none; padding: .15em .35em; border-radius: 20px; }
+.ch-cap, .ch-dot { display: inline-block; min-width: .7em; padding: 0 .08em; border-radius: .18em; background: #fde6b0; box-shadow: inset 0 -6px 0 #f5b82e; cursor: pointer; text-align: center; }
+.ch-cap.is-on, .ch-dot.is-on { background: #d4efe8; box-shadow: inset 0 -6px 0 #1f7a5c; cursor: default; }
+.ch-rule { font: 800 var(--t-read)/1.2 var(--display); }
+.ch-pick { display: flex; flex-wrap: wrap; gap: clamp(6px, 1vmin, 12px); margin: 0; padding: 0; list-style: none; }
+.ch-pick li { padding: .25em .7em; border-radius: 999px; background: rgba(255, 255, 255, .95); color: #101841; text-shadow: none; font: 700 var(--t-read)/1.1 var(--display); cursor: pointer; }
+.ch-pick li.is-on { background: #f5b82e; }
+.ch-note-card { display: grid; gap: .3em; padding: .4em .8em; border-radius: 20px; background: #fff6e0; color: #101841; text-shadow: none; font: 700 var(--t-head)/1.2 var(--read); }
+
+@media (max-width: 760px) { .ch-listen { grid-template-columns: 1fr; justify-items: center; } .ch-person { width: 40vw; } }
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

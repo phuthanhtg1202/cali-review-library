@@ -23,10 +23,10 @@
 
 /* ---------- the theme's own surfaces: replace these with the unit's world ---------- */
 .pv-start-shade { background: linear-gradient(100deg, rgba(0, 0, 0, .78) 0%, rgba(0, 0, 0, .45) 50%, rgba(0, 0, 0, .08) 100%); }
-.pv-mission { border-radius: 18px; box-shadow: inset 6px 0 0 var(--tint); }
+.pv-mission { border-radius: 18px; box-shadow: 0 0 0 4px var(--tint); }
 .pv-mission-pic { border-radius: 14px; }
 .pv-pic.is-photo { padding: 10px; border-radius: 18px; background: var(--card); box-shadow: 0 16px 28px -18px rgba(0, 0, 0, .5); }
-.pv-example { border-radius: 16px; box-shadow: inset 5px 0 0 var(--tint); }
+.pv-example { border-radius: 16px; box-shadow: 0 0 0 3px var(--tint); }
 .pv-kicker { border-radius: 999px; }
 
 @media (prefers-reduced-motion: reduce) {
