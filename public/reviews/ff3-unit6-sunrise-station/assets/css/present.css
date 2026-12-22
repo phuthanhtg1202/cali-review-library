@@ -42,7 +42,8 @@
 .pv-kicker { border-radius: 999px; }
 .pv-big, .pv-call, .pv-pattern-title, .pv-cover-title { font-family: var(--display); font-weight: 400; }
 /* big pictures: a picture-led slide gives the picture most of the screen */
-.pv-big-pics .pv-slide:is(.pv-word, .pv-gram, .pv-story, .pv-pattern) > .pv-pic img { width: auto; height: auto; max-width: 52vw; max-height: 74vh; object-fit: contain; }
+.pv-big-pics .pv-slide:is(.pv-word, .pv-gram, .pv-story, .pv-pattern) > .pv-pic img { width: auto; height: auto; max-width: min(52vw, 100%); max-height: 74vh; object-fit: contain; }
+.pv-slide > .pv-pic { min-width: 0; max-width: 100%; }
 
 /* the kit's icons, as this unit's image files */
 .pv-cover-num img { width: 62%; height: 62%; object-fit: contain; }
@@ -80,7 +81,7 @@
 .pv-wrap b { display: block; font-size: var(--t-read); }
 .pv-wrap b.is-hidden { color: var(--ink-2); }
 .pv-wrap-say, .pv-day, .pv-song, .pv-sound, .pv-chant, .pv-read, .pv-muster { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
-.pv-wrap-say > .pv-pic img, .pv-song > .pv-pic img, .pv-sound > .pv-pic img, .pv-chant > .pv-pic img, .pv-read > .pv-pic img, .pv-muster > .pv-pic img { width: auto; height: auto; max-width: 52vw; max-height: 74vh; object-fit: contain; }
+.pv-wrap-say > .pv-pic img, .pv-song > .pv-pic img, .pv-sound > .pv-pic img, .pv-chant > .pv-pic img, .pv-read > .pv-pic img, .pv-muster > .pv-pic img { width: auto; height: auto; max-width: min(52vw, 100%); max-height: 74vh; object-fit: contain; }
 .pv-wrap-cue, .pv-wrap-reply { font: 400 var(--t-head)/1.25 var(--display); }
 .pv-wrap-reply { color: var(--good-edge); }
 .pv-wrap-key { font-weight: 700; font-size: var(--t-read); }
