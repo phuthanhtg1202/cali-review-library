@@ -946,7 +946,7 @@
         it.count ? `<p class="pv-quad-count"><b>${it.count}</b> ${esc(it.label[0].replace(/^New /, "").toLowerCase())}</p>` : "",
         it.words ? `<ul class="pv-quad-chips${it.long ? " is-long" : ""}${it.words.length > 8 ? " is-many" : ""}${it.long && it.words.length > 4 ? " is-pairs" : ""}">${it.words.map((w) => `<li>${esc(nice(w))}</li>`).join("")}</ul>` : "",
         it.main ? `<p class="pv-quad-main${it.small || String(it.main).length > 30 ? " is-long" : ""}">${esc(nice(it.main))}</p>${vi(it.mainVi, "pv-vi pv-quad-vi")}` : "",
-        it.steps && it.steps.length ? `<ol class="pv-quad-steps">${it.steps.map(([en, v]) => `<li>${esc(nice(en))}${vi(v, "pv-quad-vi")}</li>`).join("")}</ol>` : "",
+        it.steps && it.steps.length ? `<ol class="pv-quad-steps${it.steps.length > 2 ? " is-run" : ""}">${it.steps.map(([en, v]) => `<li>${esc(nice(en))}${vi(v, "pv-quad-vi")}</li>`).join("")}</ol>` : "",
         it.games ? `<ul class="pv-quad-chips">${it.games.map(([en, v]) => `<li>${esc(en)} <span lang="vi">${esc(v)}</span></li>`).join("")}</ul>` : "",
         it.goals ? `<ul class="pv-quad-steps is-goals">${it.goals.map(([en, v]) => `<li>${esc(nice(en))}${vi(v, "pv-quad-vi")}</li>`).join("")}</ul>` : "",
       ].join("");
@@ -1282,7 +1282,7 @@
       } else if (!passView.hidden) { passView.hidden = true; passBtn.setAttribute("aria-expanded", "false"); passBtn.focus({ preventScroll: true }); }
     }
     function syncPassage() {
-      const ch = CHAPTERS[SLIDES[pos.i].ch], has = !!(ch && ch.L && K.passageRows && K.passageRows(ch.L.id));
+      const ch = CHAPTERS[SLIDES[pos.i].ch], has = !["cover", "intro"].includes(SLIDES[pos.i].part) /* the plan has its words in that corner */ && !!(ch && ch.L && K.passageRows && K.passageRows(ch.L.id));
       passBtn.hidden = !has;
       if (!has && !passView.hidden) setPassage(false);
     }
@@ -1358,6 +1358,16 @@
       const sl = stage.querySelector(".pv-slide");
       if (!sl || !stage.clientHeight || !window.getComputedStyle) return;
       sl.style.zoom = ""; sl.style.scale = ""; sl.style.maxHeight = "none";
+      /* today's plan: the words of each quarter stay inside it, on a darker picture when they fill it */
+      sl.querySelectorAll(".pv-quad.is-open").forEach((q) => {
+        const t = q.querySelector(".pv-quad-text"), H = q.clientHeight;
+        if (!t || !H || !canZoom) return;
+        t.style.zoom = "";
+        let z = 1;
+        const tall = () => t.getBoundingClientRect().height;
+        for (let n = 0; n < 6 && z > 0.6 && tall() > H; n++) { z = Math.max(0.6, z * Math.min(0.97, H / tall())); t.style.zoom = String(z); }
+        q.classList.toggle("is-tall", tall() > H * 0.8);
+      });
       const cs = getComputedStyle(stage), px = (v) => parseFloat(v) || 0;
       const h = stage.clientHeight - px(cs.paddingTop) - px(cs.paddingBottom);
       const w = stage.clientWidth - px(cs.paddingLeft) - px(cs.paddingRight);

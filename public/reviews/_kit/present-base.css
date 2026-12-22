@@ -631,6 +631,12 @@ button.pv-letterbox:not(.is-shown):hover{background:var(--tint-pale)}
 .pv-quad-chips [lang="vi"]{font-weight:400;color:var(--ink-2)}
 .pv-quad-steps{display:grid;gap:.4em;font:700 var(--t-read)/1.2 var(--read)}
 .pv-quad-steps li{display:grid}
+/* three rules: English only, one after the other, so the last one is not cut off */
+.pv-quad-steps.is-run{display:block;line-height:1.35}
+.pv-quad-steps.is-run li{display:inline}
+.pv-quad-steps.is-run li+li::before{content:" · "}
+.pv-quad-steps.is-run [lang="vi"]{display:none}
+.pv-quad.is-tall .pv-quad-shade{background:linear-gradient(var(--shade-dir,to top),rgba(8,10,30,.88) 0%,rgba(8,10,30,.66) 100%)}
 .pv-intro-badge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-content:center;justify-items:center;gap:.15em;width:clamp(170px,30vmin,340px);aspect-ratio:1;padding:1.2em;border-radius:50%;background:var(--bg);color:var(--ink);text-align:center;box-shadow:0 0 0 6px var(--bar),0 0 0 10px var(--main),0 20px 40px -12px rgba(0,0,0,.6)}
 .pv-intro-num{display:grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;background:var(--tint);color:var(--tint-ink);font:800 clamp(28px,5.4vmin,64px)/1 var(--display)}
 .pv-intro-badge .pv-intro-title{font:800 clamp(17px,2.8vmin,32px)/1.05 var(--display)}

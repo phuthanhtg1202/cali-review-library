@@ -15,6 +15,8 @@ Examples on the kit: Monster Lab (`eu2-unit1-monster-lab`, a lab monitor where e
 order and layout, with an "opposites" slide of its own: **the model for running order**), Dino Discovery
 (`eu1-unit5-dino-discovery`, Niko's field journal: ruled paper, taped-in photos, handwriting for Vietnamese) and
 Pip's Food Festival (`eu1-unit4-pips-food-festival`, a festival menu). Dino and Pip still use the plain order.
+Star Forecast (`ff4-unit7-star-forecast`) is **the model for the book's own parts**: a forum reading taught post by post,
+a song, a mission plan, a listening, notes to write from, all as its own `kinds`.
 Zoo Rescue's presentation was built before the shared slideshow and runs its own code; take the feel from it only.
 
 ## Contents
@@ -78,6 +80,9 @@ window.PeaPresent.start({
   layouts: { 2: { word: "stack" } },          // a slide layout per lesson and slide kind (section 3)
   kinds: { opposites(P, ch) { … } },          // the unit's own slides (section 3)
   teams: [["Red", "Đội Đỏ"], ["Blue", "Đội Xanh"]], // the two teams of the teams game
+  intro: { title: ["Tonight’s star chart", "Hôm nay mình học gì"],   // today's plan ("intro" in a flow)
+    names: { scope: ["Question telescope", "Kính đặt câu hỏi"] },    // what the plan calls the unit's own games
+    book: { forum: "reading", song: "song", notes: "writing", radio: "listen", chant: "chant" } }, // kinds that are the book's parts
 });
 ```
 
@@ -94,7 +99,7 @@ children do to practise and which game they play all change with the lesson's co
 
 ### How to plan it (before writing present.js)
 
-For each lesson, decide four things and write them in the comment at the top of `present.js` (Monster Lab's shows
+For each lesson, decide five things and write them in the comment at the top of `present.js` (Monster Lab's shows
 the form):
 
 1. **How the words come in.** What suits these words? Feelings and actions want acting out (`words:act`), sounds and
@@ -117,8 +122,34 @@ layouts (`layouts`). Before calling it done, read every unit's `present.js` comm
 another lesson's plan, in this unit or another (`check-page` warns on the same order, on too few ways to show
 words, on fewer than two games and on a missing `kinds`).
 
+5. **Which of the book's parts it has.** Give each one its slides (next section).
+
+**Keep the lesson whole.** The class goes over the same sentences several times on purpose: as words, as a structure,
+block by block, in a game. Don't trim a lesson for length or because two slides teach the same thing; the teacher had
+a shortened one put back. If a lesson really seems too long, say which slides you would drop and what still covers
+them, and change nothing until the teacher agrees. The slide counts are in `check-show.cjs`.
+
 Every lesson still needs words, a check, grammar with its questions and a game somewhere, because the review's
 principles need them; only the way and the order change.
+
+### The book's own parts
+
+A reading, song, chant, listening or writing in `unit.js` needs slides in that lesson's `flow`. The Show passage button
+(P) only lets the class look back at a text; it does not teach it. The kit has no pieces for these, so write them as
+`kinds` and name them in `intro.book`, so today's plan promises exactly what the slides hold. How Star Forecast
+does it (read its `present.js` before writing yours):
+
+- **Reading:** before (the topic question and the ideas as pictures: which will really happen?); one post or paragraph
+  a slide, large, with its picture, a Hear button and the Vietnamese on the next step; then the whole text on one slide;
+  then "Who thinks so?": the same ideas **in other words**, the class picks who, and the words that prove it are shown;
+  then the class votes with their hands and writes a line of their own.
+- **Listening:** the class hears it and picks a picture **before** any question about it. Never ask about something
+  that has not been played.
+- **Song:** the book has the words and the audio. Show the title, the page and a few words to tap when they are heard.
+- **Writing:** notes first, then the notes become a sentence.
+- **Sounds:** hear a word, pick its spelling.
+
+Then check that later questions match: no question before its text, and not the same questions twice in a lesson.
 
 ### Calm motion
 
@@ -186,7 +217,8 @@ open whichever item is tapped; `match` joins a tapped word and picture; `order` 
 sentence word by word; `yesno`, `odd`, `find` and choice questions take the class's answer, and a wrong one goes grey so
 they can try again. A unit's own slide gets the same with `P.tap(fn)`: `const t = P.tap((arg) => …)`, then
 `<li${t(k)}>` in the markup; `P.redraw()` draws the step again, `P.bring(order, k, n)` moves an item to the next place,
-and `data-hold` on a wrapper makes the gaps between tappable things do nothing.
+and `data-hold` on a wrapper makes the gaps between tappable things do nothing. Every new game follows this: a tap on
+something must never just mean Next.
 
 **Story and the big review:** `story`, `story-a` (first panel), `story-b` (the rest), `cover`, `recap`, `end`.
 In the big review the word games and exercises use every lesson's words, and `order` and `chat` every lesson's
@@ -283,6 +315,16 @@ Keep it readable from the back of the room: leave the type scale (`--t-*`) alone
 contrast on `--tint` and the chips, keep motion to the kit's own and respect reduced motion. Don't hide or reorder
 the kit's elements with CSS; if the show needs something the kit can't do, change the kit (below).
 
+**Mistakes that got through before.** Look for these in any new look:
+
+- Text in the ink colour on a dark picture or panel (`.pv-mark`, `.pv-means`, `.pv-how`, the Vietnamese line), or white
+  text on a pale tint. A rule that fixes this in one unit can break another: chat bubbles are white in some units and
+  dark in others, so bubble colours belong in the unit's `present.css`, not in the kit.
+- An `=` between two things that are not equal ("People travel." and "People will travel."): `mark: "→"` (`content.md`).
+- Long phrases as picture labels touching each other, the last row of a review grid under the slide bar, the third
+  grammar rule missing from today's plan. The kit now handles these; a unit's own sizes can bring them back.
+- `[style*="--n:3"]` as a selector: browsers rewrite inline styles, so it stops matching. Use a `data-` attribute.
+
 ## 6. Checks
 
 Before calling a presentation done, read its running order slide by slide (the smoke output or a quick dump) and
@@ -292,11 +334,13 @@ in another unit? Does any slide layout repeat in every lesson? Fix that.
 `check-page.mjs` checks present.html's load order, ids, start button, local files, `PeaPresent.start(`, the
 variables, a `[data-tint]` palette for every tint named, and leftover starter placeholders; it warns while
 `present.css` still has the starter's plain surfaces. `smoke-page.cjs` draws every slide at every step with what it
-reads aloud and fails on `undefined`, `NaN` and missing pictures. `stage-preview.py` stages present.html beside
+reads aloud and fails on `undefined`, `NaN` and missing pictures. `check-show.cjs` opens the show in a real browser
+at two screen sizes: text cut off, labels touching, low contrast, book parts with no slide, and taps through every
+game (`verification.md` section 5). `stage-preview.py` stages present.html beside
 index.html. Look at it on a big screen before calling it done, and on a short one (1366×768, or a laptop
 window): nothing may run under the slide bar, and a slide the kit had to shrink a lot should be made smaller in
 its own CSS.
 
 Changing the shared slideshow (`_kit/present-kit.js`, `_kit/present-base.css`) changes every unit's presentation:
-keep `start()` options and the ids backward compatible, then run `check-page` and `smoke-page` on every page that
-loads it: `grep -l "_kit/present-kit.js" public/reviews/*/present.html`.
+keep `start()` options and the ids backward compatible, then run `check-page`, `smoke-page` and
+`check-show` on every page that loads it, and compare with the results from before the change: `grep -l "_kit/present-kit.js" public/reviews/*/present.html`.

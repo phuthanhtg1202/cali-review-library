@@ -163,6 +163,23 @@ slides: [
 **story**: `{ title?, titleVi?, right: ["Dad"], panels: [{ image, alt, lines: [[speaker, en, vi], …]}] }`.
 Speakers in `right` are the second voice (right-hand bubbles, another colour).
 
+**The book's parts** (optional, on the lesson): `reading`, `letter`, `report`, `forum`, `song`, `chant`, `listen` or
+`listening`, `writing`. Each one also needs slides (`present.md`, The book's own parts). A text we wrote ourselves says so in
+`source`. A forum, as in Star Forecast:
+
+```js
+forum: { title, titleVi, topic, topicVi,
+  posts: [{ who: "Ben", age: 9, image, en, vi, to: "Lan",          // to: whose post it answers
+            key: "robots will clean our houses" }],                // the words to light up
+  ideas: [["robots at home", "assets/img/…"]],                     // before reading: the ideas as pictures
+  who: [{ line: "Robots will do the housework.", vi, answer: "Ben", // the idea in other words
+          proof: "robots will clean our houses" }],                // the words in the post that prove it
+  source, sourceVi },
+song: { title, titleVi, page, note, noteVi, listenFor: ["will", "tomorrow"] },  // words to tap when heard
+```
+
+`PeaKit.passageRows(lessonId)` turns a `reading` or a `forum` into the text behind Show passage.
+
 **oops**: `{ wrong, right, tip, tipVi }` is a watch-out (wrong crossed, right ticked). Without `wrong` it is a
 "remember" box (a value or rule): `{ right, rightVi, tip, tipVi }`.
 
@@ -199,6 +216,11 @@ with few typed answers. Write the texts so they tell the unit's story.
 { mode: "blank", answer: "can’t", accept: ["can't", "can’t", "cannot"] }   // typed; case and punctuation ignored
 { mode: "scramble", answer: "I can ride a bike.", words: ["I", "can", "ride", "a", "bike."] }
 ```
+
+**One right answer.** Read every option in the sentence: "I think robots ___ help us" with *will* and *won't* has two
+right answers, so use options that are wrong as grammar (*will / is / are*) or add a clue ("It's too hot!"). Ask about
+a text or a recording only in the lesson that has it. Answers are compared without case or punctuation, except an
+answer that is only a mark ("." or "?"), which must match exactly.
 
 `lesson` must be a lesson id or `"mix"`. 12–20 per lesson works well. The question bank shows them all with
 filters per lesson; in-lesson practice usually uses only mc and tf.
