@@ -38,6 +38,10 @@
     joust: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 52L50 10M56 52L14 10"/><path d="M50 10l6-3-3 6zM14 10L8 7l3 6z" fill="currentColor"/><path d="M32 22l12 4v10c0 8-6 13-12 16-6-3-12-8-12-16V26z" fill="#fff" stroke="currentColor"/><path d="M32 28v18M24 34h16" stroke-width="3"/></svg>`,
   };
 
+  // A unit may bring its own pictures: mount(host, lessons, { crests, knights, castle, check, flag, back, star }).
+  const picture = (src, cls = "") => `<img ${cls ? `class="${cls}" ` : ""}src="${escape(src)}" alt="">`;
+  const back = (art) => (art.back ? `${picture(art.back, "frg-ico")} ${bilingual("Choose a game", "Chọn game")}` : bilingual("← Choose a game", "Chọn game"));
+
   function pair(clue, answer, image) {
     return { clue, answer, image };
   }
@@ -146,7 +150,8 @@
     return image ? `<img ${cls ? `class="${cls}" ` : ""}src="${escape(image)}" alt="${escape(alt)}" decoding="async">` : "";
   }
 
-  function matchMarkup(round) {
+  function matchMarkup(round, art = {}) {
+    const tick = art.check ? picture(art.check, "frg-ico") : "✓";
     return `<div class="frg-columns">${round.sides.map((side, column) => `
       <section aria-label="${column ? "Answers" : "Clues"}">
         <h4>${column ? bilingual("Answers", "Đáp án") : bilingual("Clues", "Gợi ý")}</h4>
@@ -157,7 +162,7 @@
           const revealed = matched || selected || round.mismatch?.[column] === index;
           return `<button type="button" data-frg-card="${column}:${index}" aria-pressed="${selected}" ${matched ? "disabled" : ""}>
             ${revealed ? `${column === 0 ? imageMarkup(item.image, item.clue ? "" : "Picture clue", item.clue ? "" : "frg-pic") : ""}
-              ${column === 0 && !item.clue ? (matched ? '<span aria-label="Matched">✓</span>' : "") : `<span>${escape(column ? item.answer : item.clue)}${matched ? ' <span aria-label="Matched">✓</span>' : ""}</span>`}`
+              ${column === 0 && !item.clue ? (matched ? `<span aria-label="Matched">${tick}</span>` : "") : `<span>${escape(column ? item.answer : item.clue)}${matched ? ` <span aria-label="Matched">${tick}</span>` : ""}</span>`}`
               : `<span class="frg-tile-number"><span class="frg-sr">${column ? "Answer" : "Clue"} </span>${tile + 1}</span>`}
           </button>`;
         }).join("")}
@@ -169,13 +174,13 @@
       `<span class="frg-blank" ${filled ? "" : 'role="img" aria-label="blank"'}>${filled ? escape(item.answer) : ""}</span>`);
   }
 
-  function questionMarkup(round) {
+  function questionMarkup(round, art = {}) {
     const item = round.items[round.position];
     const fullAnswer = round.game === "fill" ? item.prompt.replace(/_{3,}/, () => item.answer) : item.answer;
     return `
       ${round.game === "trail" ? `<ol class="frg-trail" aria-label="${round.score} of ${round.items.length} steps toward the flag">
         ${round.items.map((_, index) => `<li aria-hidden="true" class="${index < round.score ? "frg-reached" : ""}">${index + 1}</li>`).join("")}
-        <li aria-hidden="true">⚑</li>
+        <li aria-hidden="true">${art.flag ? picture(art.flag, "frg-ico") : "⚑"}</li>
       </ol>` : ""}
       <section class="frg-qcard">
         <p class="frg-lesson">${escape(item.lesson)}</p>
@@ -193,15 +198,18 @@
 
   /* ---------- Team Joust: a race to the castle, teams answer in turn ---------- */
 
-  function createJoust({ pool, rerender }) {
+  function createJoust({ pool, rerender, art = {} }) {
     const jo = { stage: "setup", teams: 2, perTeam: 5, names: [] };
     const nameOf = (index) => (jo.names[index] ?? "").trim() || `Team ${index + 1}`;
     const color = (index) => TEAM_COLORS[index % TEAM_COLORS.length];
-    const crest = (index) => TEAM_CRESTS[index % TEAM_CRESTS.length];
+    const crest = (index) => (art.crests ? picture(art.crests[index % art.crests.length]) : TEAM_CRESTS[index % TEAM_CRESTS.length]);
+    const knight = (index) => (art.knights ? art.knights[index % art.knights.length] : KNIGHT_IMAGES[index % KNIGHT_IMAGES.length]);
+    const castle = () => art.castle || CASTLE_IMAGE;
     const teamStyle = (index) => `style="--team:${color(index)}"`;
     const active = () => jo.sequence[jo.turn];
     const progress = (steps) => Math.min(Math.max(steps, 0) / jo.perTeam, 1);
-    const stepsLabel = (steps) => (steps > jo.perTeam ? `${jo.perTeam}★` : String(steps));
+    const star = () => (art.star ? picture(art.star, "frg-ico") : "★");
+    const stepsLabel = (steps) => (steps > jo.perTeam ? `${jo.perTeam}${star()}` : String(steps));
 
     function draw() {
       if (!jo.deck.length) {
@@ -233,7 +241,7 @@
     }
 
     // Every team gets its own knight and lane on the real 3D track (team 1 blue, team 2 red, then green, orange, violet, teal).
-    const stage3d = () => Boolean(window.PeaJoust3D && window.PeaJoust3D.supported());
+    const stage3d = () => !art.knights && Boolean(window.PeaJoust3D && window.PeaJoust3D.supported());
 
     function launch3d() {
       if (pool().length < 2) { jo.stage = "empty"; return; }
@@ -327,13 +335,13 @@
           <span class="frg-lane-plate">
             <span class="frg-crest" aria-hidden="true">${crest(index)}</span>
             <span class="frg-jteam-name">${escape(nameOf(index))}</span>
-            <strong class="frg-jhits"><span class="frg-sr">${bilingual("Steps", "Số bước")}: </span>${Math.min(steps, jo.perTeam)}/${jo.perTeam}${steps > jo.perTeam ? " ★" : ""}</strong>
+            <strong class="frg-jhits"><span class="frg-sr">${bilingual("Steps", "Số bước")}: </span>${Math.min(steps, jo.perTeam)}/${jo.perTeam}${steps > jo.perTeam ? ` ${star()}` : ""}</strong>
           </span>
           <span class="frg-lane-run">
             <span class="frg-lane-path" aria-hidden="true"></span>
             <span class="frg-lane-stones" aria-hidden="true">${stones}</span>
-            <span class="frg-lane-castle" aria-hidden="true"><span class="frg-standee"><img src="${CASTLE_IMAGE}" alt="" decoding="async"></span></span>
-            <span class="frg-lane-knight" aria-hidden="true"><span class="frg-standee"><img src="${KNIGHT_IMAGES[index % KNIGHT_IMAGES.length]}" alt="" decoding="async"><span class="frg-lane-flag">${crest(index)}</span></span></span>
+            <span class="frg-lane-castle" aria-hidden="true"><span class="frg-standee"><img src="${escape(castle())}" alt="" decoding="async"></span></span>
+            <span class="frg-lane-knight" aria-hidden="true"><span class="frg-standee"><img src="${escape(knight(index))}" alt="" decoding="async"><span class="frg-lane-flag">${crest(index)}</span></span></span>
           </span>
         </li>`;
     }
@@ -397,7 +405,7 @@
       const title = jo.stage === "result" ? bilingual("Results", "Kết quả") : bilingual(...names.joust);
       const progressText = jo.stage === "play" ? `${jo.turn + 1}/${jo.sequence.length}` : "";
       return `
-        <button type="button" data-frg-j-back>${bilingual("← Choose a game", "Chọn game")}</button>
+        <button type="button" data-frg-j-back>${back(art)}</button>
         <header class="frg-status"><h3 tabindex="-1" data-frg-heading>${title}</h3><span>${progressText}</span></header>
         ${jo.stage === "setup" ? setup() : jo.stage === "empty" ? `<p>${bilingual("This unit needs more questions for the joust.", "Unit này chưa đủ câu hỏi cho trò đấu thương.")}</p>`
           : jo.stage === "play" ? play() : result()}`;
@@ -461,7 +469,7 @@
     };
   }
 
-  function mount(host, lessons) {
+  function mount(host, lessons, art = {}) {
     if (!host) return;
     if (mounts.has(lessons)) {
       host.replaceChildren(mounts.get(lessons));
@@ -510,7 +518,7 @@
       const total = round.items.length;
       const count = round.game === "match" ? round.matched.size : round.position + 1;
       gameArea.innerHTML = `
-        <button type="button" data-frg-back>${bilingual("← Choose a game", "Chọn game")}</button>
+        <button type="button" data-frg-back>${back(art)}</button>
         <header class="frg-status">
           <h3 tabindex="-1" data-frg-heading>${round.complete ? bilingual("Results", "Kết quả") : bilingual(...names[round.game])}</h3>
           <span>${round.complete ? `${round.score}/${total}` : `${count}/${total}`}</span>
@@ -519,7 +527,7 @@
           <p>${round.game === "match" ? bilingual("Pairs matched on first try", "Cặp ghép đúng lần đầu") : bilingual("Correct answers", "Câu trả lời đúng")}: <strong>${round.score}/${total}</strong></p>
           ${round.missed.size ? `<button type="button" data-frg-retry>${bilingual("Retry mistakes", "Chơi lại câu sai")}</button>` : `<p>${bilingual("All correct!", "Đúng hết!")}</p>`}
         ` : `<p class="frg-rule">${bilingual(...rules[round.game])}</p>
-          ${round.game === "match" ? `${matchMarkup(round)}<p class="frg-feedback" role="status">${round.feedback}</p>` : questionMarkup(round)}`}`;
+          ${round.game === "match" ? `${matchMarkup(round, art)}<p class="frg-feedback" role="status">${round.feedback}</p>` : questionMarkup(round, art)}`}`;
       if (focus) (gameArea.querySelector(focus) ?? gameArea.querySelector("[data-frg-heading]")).focus();
     }
 
@@ -549,7 +557,7 @@
       if (button.hasAttribute("data-frg-start")) {
         const game = button.dataset.frgStart;
         if (game === "joust") {
-          joust = createJoust({ pool: () => choicePool(selectedLessons()), rerender: (focus) => render(focus) });
+          joust = createJoust({ pool: () => choicePool(selectedLessons()), rerender: (focus) => render(focus), art });
           render("[data-frg-heading]");
           return;
         }

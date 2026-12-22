@@ -22,6 +22,7 @@
      end, endVi the line on the last slide
      home       the review page's name, for the back button                            (default meta.title)
      rate       speech rate                                                            (default .78)
+     icons      the unit's own icon pictures { cross, check, star, ear, hand, box, arrow, down }  (default drawn marks)
      flow       the running order, so each unit (and each lesson) has its own shape:
                 { default: [...], big: [...], "1": [...] } or (lesson, chapter) => [...]
                 pieces: cover, words, words-a, words-b (first or second half), board (all words on one slide),
@@ -79,6 +80,12 @@
       hand: svg('<path d="M8 11V5.5a1.5 1.5 0 0 1 3 0V10M11 9.5V4a1.5 1.5 0 0 1 3 0v6M14 9.5V5.5a1.5 1.5 0 0 1 3 0V13c0 4-2.5 7-6 7-2.6 0-4-1.4-5.5-4L4 12.6a1.5 1.5 0 0 1 2.5-1.6L8 13"/>'),
       box: svg('<path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/>'),
     };
+    const MARK = { arrow: "→", down: "↓" };
+    /* a unit may bring its own icon pictures: icons: { cross, check, star, ear, hand, box, arrow, down } */
+    for (const [k, src] of Object.entries(o.icons || {})) if (src) {
+      const tag = `<img class="pv-ico pv-ico-${k}" src="${esc(src)}" alt="">`;
+      if (k in ICON) ICON[k] = tag; else if (k in MARK) MARK[k] = tag;
+    }
     const GUIDE = U.guide || {};
     const SUMMARY = (U.final && U.final.summary) || [];
 
@@ -289,7 +296,7 @@
         const words = [
           isAsk ? kicker("Your turn", "Đến lượt em") : "",
           sl.top ? `<p class="pv-topline">${esc(nice(sl.top))}</p>` : "",
-          sl.pair ? `<p class="pv-line pv-pair"><span class="pv-chip b-who">${esc(nice(sl.pair[0]))}</span><span class="pv-mark">=</span><span class="pv-chip b-plain">${esc(nice(sl.pair[1]))}</span></p>` : "",
+          sl.pair ? `<p class="pv-line pv-pair"><span class="pv-chip b-who">${esc(nice(sl.pair[0]))}</span><span class="pv-mark">${sl.mark === "→" ? MARK.arrow : "="}</span><span class="pv-chip b-plain">${esc(nice(sl.pair[1]))}</span></p>` : "",
           sl.line ? chips(sl.line, sl.slot === "line2" && sl.hot ? { from: 999 } : sl.hot ? { from: sl.from, hot: true } : {}) : "",
           sl.line2 ? chips(sl.line2, sl.slot === "line2" && sl.hot ? { from: sl.from, hot: true } : {}) : "",
           sl.hot && sl.means ? `<p class="pv-means"><b>${esc(nice(sl.piece))}</b><span class="pv-mark">=</span><span lang="vi">${esc(sl.means)}</span></p>` : "",
@@ -685,9 +692,9 @@
         add(ch, "grammar", `Step ${k + 1}: structure`, rows.length + 2, (ctx) => `<article class="pv-slide pv-struct" data-step="${k + 1}/${steps.length}">
             <div class="pv-text">${kicker(`Step ${k + 1} · General structure`, "Cấu trúc chung")}
               <p class="pv-pattern-title">${esc(nice(g.title || ""))}</p>${vi(g.titleVi)}
-              ${lines.map((parts) => `<p class="pv-line pv-formula">${parts.map((x, j) => `${j ? `<span class="pv-mark">+</span>` : ""}<span class="pv-chip b-${roleOf(x)}">${esc(nice(x))}</span>`).join("")}</p>`).join(`<p class="ps-then" aria-hidden="true">↓</p>`)}
+              ${lines.map((parts) => `<p class="pv-line pv-formula">${parts.map((x, j) => `${j ? `<span class="pv-mark">+</span>` : ""}<span class="pv-chip b-${roleOf(x)}">${esc(nice(x))}</span>`).join("")}</p>`).join(`<p class="ps-then" aria-hidden="true">${MARK.down}</p>`)}
               <ol class="ps-rows">${rows.map(([a, b, why], j) => (j < ctx.f ? `<li class="${j === ctx.f - 1 && ctx.fresh ? "is-new" : ""}">
-                <span class="ps-n">${j + 1}</span><span class="ps-from">${esc(nice(a))}</span><span class="ps-arrow" aria-label="becomes">→</span><span class="ps-to">${esc(nice(b))}</span>
+                <span class="ps-n">${j + 1}</span><span class="ps-from">${esc(nice(a))}</span><span class="ps-arrow" aria-label="becomes">${MARK.arrow}</span><span class="ps-to">${esc(nice(b))}</span>
                 <span class="ps-why" lang="vi">${esc(why || "")}</span></li>` : "")).join("")}</ol>
               ${ex ? at(ctx, rows.length + 1, `<p class="ps-example"><b>${esc(nice(ex[0]))}</b>${vi(ex[1])}</p>`) : ""}
             </div></article>`, (f) => (f === 0 ? g.title || "" : f <= rows.length ? rows[f - 1][1] : ex ? ex[0] : ""));
