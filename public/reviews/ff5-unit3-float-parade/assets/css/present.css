@@ -1,0 +1,109 @@
+/* Float Parade, Family and Friends 5 Unit 3: presentation mode on a class screen.
+   Layout comes from ../_kit/present-base.css; this file sets its variables, then dresses the slides as the review page does:
+   warm paper in daylight, bunting along the top, chunky ink outlines with a hard shadow, pictures framed as pin badges and
+   parade signs, the slide bar as the parade road. Sigmar carries the numbers and the big word, Baloo Bhaijaan 2 the reading,
+   Pangolin the Vietnamese prompts. */
+:root {
+  --display: "Sigmar", "Baloo Bhaijaan 2", system-ui, sans-serif;
+  --read: "Baloo Bhaijaan 2", system-ui, sans-serif;
+  --hand: "Pangolin", "Baloo Bhaijaan 2", cursive;
+
+  --bg: #fff6ef; --ink: #2a1420; --ink-2: #5c4452; --card: #ffffff; --edge: #2a1420;
+  --bar: #3b3340; --bar-ink: #ffffff;
+  --main: #ff8fc6; --main-edge: #2a1420; --main-ink: #2a1420;
+  --good: #3f7d16; --good-edge: #2c5a0e; --good-pale: #eef8d6; --bad: #c2410c;
+  --focus: #0a6cb3;
+  --c-ask: #ffc94d; --c-ask-ink: #2a1420;
+  --c-be: #c9b5ff; --c-be-ink: #2a1420;
+  --c-who: #a9dcff; --c-who-ink: #2a1420;
+  --c-key: #ff8fc6; --c-key-ink: #2a1420;
+
+  --tint: #ff8fc6; --tint-mid: #ffc4e1; --tint-pale: #ffe9f4; --tint-edge: #c2527f; --tint-ink: #2a1420;
+}
+/* one float colour per lesson; --tint-ink is the text on --tint */
+[data-tint="pink"]    { --tint: #ff8fc6; --tint-mid: #ffc4e1; --tint-pale: #ffe9f4; --tint-edge: #c2527f; --tint-ink: #2a1420; }
+[data-tint="violet"]  { --tint: #6a3fc8; --tint-mid: #cdbcf3; --tint-pale: #efe9fc; --tint-edge: #4a2797; --tint-ink: #ffffff; }
+[data-tint="lime"]    { --tint: #b8e35a; --tint-mid: #dcf1a9; --tint-pale: #f3fae2; --tint-edge: #7aa02a; --tint-ink: #2a1420; }
+[data-tint="blue"]    { --tint: #0a6cb3; --tint-mid: #b3d6f1; --tint-pale: #e5f1fb; --tint-edge: #074d80; --tint-ink: #ffffff; }
+[data-tint="pink2"]   { --tint: #d9468c; --tint-mid: #f6bcd8; --tint-pale: #fde8f2; --tint-edge: #9c2660; --tint-ink: #ffffff; }
+[data-tint="violet2"] { --tint: #9b7ae6; --tint-mid: #ddd0f8; --tint-pale: #f3eefd; --tint-edge: #6a3fc8; --tint-ink: #2a1420; }
+[data-tint="maroon"]  { --tint: #5b1233; --tint-mid: #e9b7cc; --tint-pale: #fbe8ef; --tint-edge: #420c24; --tint-ink: #ffffff; }
+
+/* ---------- the curb in daylight, the road as the slide bar ---------- */
+.pv-show { background-color: var(--bg);
+  background-image: linear-gradient(135deg, #ff8fc6 0 33%, transparent 33%), linear-gradient(225deg, #b8e35a 0 33%, transparent 33%);
+  background-size: 0 0; }
+.pv-top { background: var(--bar); color: var(--bar-ink); box-shadow: 0 4px 0 var(--ink); }
+.pv-foot { background: var(--bar) linear-gradient(90deg, #fff6ef 50%, transparent 0) 0 100%/36px 4px repeat-x; color: var(--bar-ink); }
+.pv-where-chapter { font-family: var(--display); font-weight: 400; }
+.pv-where-part { color: #eadde6; }
+.pv-tool { color: var(--ink); border-radius: 12px; }
+
+/* ---------- start screen: a parade sign over the hero ---------- */
+.pv-start { background: #420c24; }
+.pv-start-shade { background: linear-gradient(0deg, rgba(66, 12, 36, .94) 0%, rgba(66, 12, 36, .55) 45%, rgba(66, 12, 36, .05) 100%); }
+.pv-start-card { background: var(--bg); color: var(--ink); border: 4px solid var(--ink); border-radius: 22px; box-shadow: 0 8px 0 var(--ink); }
+.pv-start-card .pv-start-title { font-family: var(--display); font-weight: 400; line-height: 1; color: #5b1233; }
+.pv-start-card .pv-start-title span { display: block; margin-top: .5em; font: 700 .3em/1.2 var(--read); color: var(--ink-2); }
+.pv-start-card .pv-start-vi { color: var(--ink-2); font-family: var(--hand); }
+.pv-start .pv-btn-main { background: var(--main); color: var(--main-ink); border: 3px solid var(--ink); border-radius: 16px; font-family: var(--display); font-weight: 400; box-shadow: 0 5px 0 var(--ink); }
+.pv-start .pv-btn-plain { border-radius: 16px; border: 3px solid var(--ink); }
+.pv-back-link { border-radius: 14px; }
+.pv-mission { border-radius: 16px; border: 3px solid var(--ink); background: var(--card); box-shadow: 0 5px 0 var(--ink); }
+.pv-mission-pic { border-radius: 50%; border: 4px solid var(--tint); }
+.pv-keys-box { border-radius: 14px; }
+
+/* ---------- pictures: pin badges and parade signs ---------- */
+.pv-pic.is-photo { position: relative; padding: clamp(8px, 1.2vmin, 14px); border-radius: 18px; background: var(--card); border: 4px solid var(--ink); box-shadow: 0 8px 0 var(--ink); }
+.pv-pic.is-photo::before { content: ""; position: absolute; top: -4px; left: 12%; right: 12%; height: clamp(16px, 2.4vmin, 26px);
+  background: linear-gradient(90deg, #ff8fc6 0 25%, #b8e35a 0 50%, #6a3fc8 0 75%, #0a6cb3 0); clip-path: polygon(0 0, 100% 0, 100% 40%, 0 40%); }
+.pv-pic.is-photo img { border-radius: 10px; }
+.pv-pic-small.is-photo { padding: clamp(5px, .7vmin, 9px); border-width: 3px; box-shadow: 0 5px 0 var(--ink); }
+.pv-tile { border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 clamp(5px, .7vmin, 9px) var(--tint), 0 0 0 clamp(8px, 1.1vmin, 13px) var(--ink); }
+.pv-tile img { border-radius: 50%; }
+.pv-tile-name { font-family: var(--read); font-weight: 800; border-radius: 10px; background: #5b1233; color: #fff; }
+.pv-thumbs img, .pv-thumbs .pv-pic { border-radius: 12px; }
+
+/* ---------- words and text ---------- */
+.pv-big { font-family: var(--display); font-weight: 400; letter-spacing: .01em; color: #5b1233; text-shadow: 3px 3px 0 var(--tint-mid); }
+.pv-kicker { border-radius: 10px; font-weight: 800; border: 2px solid var(--ink); }
+.pv-example { border-radius: 14px; border: 3px solid var(--ink); background: var(--tint-pale); }
+.pv-chip { border-radius: 10px; border: 2px solid var(--ink); }
+.pv-bubble { border-radius: 22px 22px 22px 6px; border: 3px solid var(--ink); box-shadow: 0 4px 0 var(--ink); }
+.pv-act-vi, .pv-vi-big { font-family: var(--hand); font-weight: 400; }
+[lang="vi"] { font-family: var(--hand); }
+
+/* ---------- covers: the float number on a round sign ---------- */
+.pv-cover-num { font-family: var(--display); font-weight: 400; border-radius: 50%; border: 5px solid var(--ink); box-shadow: 0 8px 0 var(--ink); }
+.pv-cover-title { font-family: var(--display); font-weight: 400; }
+
+/* ---------- games along the parade ---------- */
+.pv-box-lid { border-radius: 16px; background: var(--tint); color: var(--tint-ink); border: 4px solid var(--ink); box-shadow: 0 6px 0 var(--ink); }
+.pv-box-lid b { font-family: var(--display); font-weight: 400; }
+.pv-wheel { box-shadow: 0 0 0 clamp(6px, 1vmin, 12px) var(--tint), 0 0 0 clamp(10px, 1.6vmin, 18px) var(--ink); }
+.pv-team { border-radius: 18px; border: 3px solid var(--ink); }
+.pv-score { font-family: var(--display); font-weight: 400; }
+.pv-letter, .pv-letterbox { border-radius: 10px; border: 3px solid var(--ink); }
+.pv-end .pv-big { font-family: var(--display); }
+.pv-scrub-tip { border-radius: 10px; }
+.pv-bar-show { border-radius: 12px; }
+.pv-mini span { background: #ff8fc6; }
+
+/* ---------- the unit's own slide: the too-or-enough meter ---------- */
+.pv-meter { grid-template-columns: auto minmax(0, 1fr); }
+.pv-meter-pic { display: grid; gap: clamp(8px, 1.2vmin, 14px); justify-self: end; justify-items: center; }
+.pv-meter-pic .pv-pic img { height: min(40vh, 440px); max-width: min(38vw, 620px); }
+.pv-meter-thing { font: 400 clamp(24px, 4.2vmin, 54px)/1.05 var(--display); color: #5b1233; }
+.pv-gauge { position: relative; width: min(100%, 720px); margin: clamp(10px, 2vmin, 24px) 0; padding-top: clamp(14px, 2vmin, 22px); }
+.pv-gauge-track { display: grid; grid-template-columns: repeat(3, 1fr); border: 4px solid var(--ink); border-radius: 999px; overflow: hidden; }
+.pv-gauge-track i { padding: clamp(8px, 1.3vmin, 14px) 6px; font: 800 var(--t-small)/1.1 var(--read); font-style: normal; text-align: center; opacity: .55; }
+.pv-gauge-track .z0 { background: #b3d6f1; } .pv-gauge-track .z1 { background: #dcf1a9; } .pv-gauge-track .z2 { background: #ffc6a5; }
+.pv-gauge-track i.is-on { opacity: 1; outline: 4px solid var(--ink); outline-offset: -4px; }
+.pv-gauge-needle { position: absolute; top: 0; left: calc(16.66% + var(--at) * 33.33% - 7px); width: 14px; height: clamp(22px, 3vmin, 32px); background: var(--ink);
+  clip-path: polygon(0 0, 100% 0, 50% 100%); animation: pvFade .4s ease-out both; }
+@keyframes pvFade { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 760px) { .pv-meter { grid-template-columns: 1fr; } .pv-meter-pic { justify-self: center; } .pv-meter-pic .pv-pic img { height: 28vh; max-width: 80vw; } }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
