@@ -798,18 +798,18 @@
 
     /* the general structure of each grammar step: the pattern in coloured blocks, then its arrows one per step
        (this → that, and why in Vietnamese), then a real sentence made with it. Content: grammar.steps[].arrows */
-    function structureSlides(ch, only) {   /* only: one step (1, 2 …) instead of all */
+    function structureSlides(ch) {
       const steps = (ch.L && ch.L.grammar && ch.L.grammar.steps) || [];
       steps.forEach((g, k) => {
         const rows = g.arrows || [], ex = (g.examples || [])[0];
-        if (!rows.length || (only && Number(only) !== k + 1)) return;
+        if (!rows.length) return;
         const lines = String(g.formula || "").split(/\s*→\s*/).map((l) => l.split(/\s*\+\s*/));
         add(ch, "grammar", `Step ${k + 1}: structure`, rows.length + 2, (ctx) => `<article class="pv-slide pv-struct" data-step="${k + 1}/${steps.length}">
             <div class="pv-text">${kicker(`Step ${k + 1} · General structure`, "Cấu trúc chung")}
               <p class="pv-pattern-title">${esc(nice(g.title || ""))}</p>${vi(g.titleVi)}
               ${lines.map((parts) => `<p class="pv-line pv-formula">${parts.map((x, j) => `${j ? `<span class="pv-mark">+</span>` : ""}<span class="pv-chip b-${roleOf(x)}">${esc(nice(x))}</span>`).join("")}</p>`).join(`<p class="ps-then" aria-hidden="true">↓</p>`)}
-              <ol class="ps-rows">${rows.map(([a, b, why, bad], j) => (j < ctx.f ? `<li class="${j === ctx.f - 1 && ctx.fresh ? "is-new" : ""}">
-                <span class="ps-n">${j + 1}</span><span class="ps-from${bad ? " is-wrong" : ""}">${bad ? `<span class="pv-no" role="img" aria-label="Wrong:">${ICON.cross}</span><s>${esc(nice(a))}</s>` : esc(nice(a))}</span><span class="ps-arrow" aria-label="becomes">→</span><span class="ps-to">${esc(nice(b))}</span>
+              <ol class="ps-rows">${rows.map(([a, b, why], j) => (j < ctx.f ? `<li class="${j === ctx.f - 1 && ctx.fresh ? "is-new" : ""}">
+                <span class="ps-n">${j + 1}</span><span class="ps-from">${esc(nice(a))}</span><span class="ps-arrow" aria-label="becomes">→</span><span class="ps-to">${esc(nice(b))}</span>
                 <span class="ps-why" lang="vi">${esc(why || "")}</span></li>` : "")).join("")}</ol>
               ${ex ? at(ctx, rows.length + 1, `<p class="ps-example"><b>${esc(nice(ex[0]))}</b>${vi(ex[1])}</p>`) : ""}
             </div></article>`, (f) => (f === 0 ? g.title || "" : f <= rows.length ? rows[f - 1][1] : ex ? ex[0] : ""));
@@ -1079,12 +1079,12 @@
       wordsOf, structureSlides, yesnoSlide, oddSlide, matchSlide, orderSlide, chatSlide, flashSlide, mysterySlide, guessSlide, spinSlide, teamsSlide, patternSlide,
       introSlide, goalsSlide, goalsOf, reviewMapSlide, reviewSlides, candoSlide };
     function piece(ch, item) {
-      const [name, variant, range] = String(item).split(":");
+      const [name, variant] = String(item).split(":");
       const W = ch.words || [], half = Math.ceil(W.length / 2), A = W.slice(0, half), Bw = W.slice(half);
       const panels = (ch.L && ch.L.story && ch.L.story.panels) || [];
       switch (name) {
         case "cover": coverSlide(ch); break;
-        case "words": { const [from, to] = range ? range.split("-").map(Number) : [1, W.length]; W.forEach((w, i) => { if (i + 1 >= from && i + 1 <= (to || from)) wordSlide(ch, w, i, variant); }); break; }   /* "words:act:1-3": the first three */
+        case "words": W.forEach((w, i) => wordSlide(ch, w, i, variant)); break;
         case "words-a": A.forEach((w, i) => wordSlide(ch, w, i, variant)); break;
         case "words-b": Bw.forEach((w, i) => wordSlide(ch, w, half + i, variant)); break;
         case "board": boardSlide(ch, W); break;
@@ -1122,9 +1122,7 @@
         case "review": reviewSlides(ch); break;
         case "lesson-review": if (!ch.big) reviewSlides(ch, ch); break;
         case "cando": candoSlide(ch); break;
-        case "structure": if (o.kinds && typeof o.kinds.structure === "function") o.kinds.structure(P, ch, variant); else structureSlides(ch, variant); break;
-        /* one quick question about one grammar step: "check:2" */
-        case "check": { const qs = lessonChecks(ch)[Number(variant || 1) - 1] || []; if (qs.length) quizSlide(ch, qs[qs.length - 1]); break; }
+        case "structure": if (o.kinds && typeof o.kinds.structure === "function") o.kinds.structure(P, ch, variant); else structureSlides(ch); break;
         default:
           if (o.kinds && typeof o.kinds[name] === "function") o.kinds[name](P, ch, variant);
           else if (window.console) console.warn(`present: no slide kind "${name}" in the flow`);
