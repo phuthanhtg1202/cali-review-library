@@ -1,6 +1,6 @@
 /* Lunchbox Festival, Family and Friends 1 (Cali Book 1) Unit 9 “Lunchtime!” (Student Book pages 72–77).
    The unit's content (window.PEA_UNIT), read by ../_kit/review-kit.js and drawn by assets/js/lunchbox.js.
-   Every picture under assets/img/ is a blank placeholder for now: ART-PROMPTS.md has the prompt for each one.
+   The pictures under assets/img/ are the finished artwork: ART-PROMPTS.md has the prompt for each one.
    Source: the unit's words, grammar and sounds follow the Workbook answer key for Unit 9 (pages 72–77): lunchbox, drink,
    cookie, banana, sandwich, orange; I have / I don’t have; a and an; two sandwiches; pear, grapes, tomato (cherries and
    pineapple from Review 3); the sound ch (Charlie, chick, chair, teacher, lunchbox); Is this a ball? No, it isn’t. It’s an apple.

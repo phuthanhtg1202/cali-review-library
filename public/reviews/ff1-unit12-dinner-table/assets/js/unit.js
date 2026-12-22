@@ -1,6 +1,6 @@
 /* Billy’s Dinner Table, Family and Friends 1 (Cali Book 1) Unit 12 “Dinnertime!” (Student Book pages 96–101).
    The unit's content (window.PEA_UNIT), read by ../_kit/review-kit.js and drawn by assets/js/table.js.
-   Every picture under assets/img/ is a blank placeholder for now: ART-PROMPTS.md has the prompt for each one.
+   The pictures under assets/img/ are the finished artwork: ART-PROMPTS.md has the prompt for each one.
    Rebuilt parts (the scan does not give them): the Lesson 6 listening script and its answers 2–6 (only item 1 is
    shown in the book), and the café's name (“The Cali Café” in place of the original course name). */
 (() => {

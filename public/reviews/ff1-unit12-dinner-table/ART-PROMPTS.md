@@ -1,7 +1,7 @@
 # Billy’s Dinner Table: pictures to make
 
-Family and Friends 1 (Cali Book 1), Unit 12 “Dinnertime!”. Every picture in `assets/img/` is a **blank placeholder** with its file name on it.
-There are 53 pictures. Make each one from its prompt below, export it at the size given, and save it as WebP under the **same file name** (overwrite the placeholder). The page and the presentation pick it up with no code change.
+Family and Friends 1 (Cali Book 1), Unit 12 “Dinnertime!”. The pictures in `assets/img/` are now the finished artwork, made from the prompts below.
+There are 53 pictures. Make each one from its prompt below, export it at the size given, and save it as WebP under the **same file name** (overwrite the old one). The page and the presentation pick it up with no code change.
 
 ## Visual direction (the same for every picture)
 

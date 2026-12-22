@@ -1,8 +1,8 @@
 # Zoo Train Day: pictures to make
 
-Family and Friends 1 (Cali Book 1), Unit 11 “I like monkeys!” (with Science Time). The pictures in `assets/img/` are **placeholders** for now.
+Family and Friends 1 (Cali Book 1), Unit 11 “I like monkeys!” (with Science Time). The pictures in `assets/img/` are now the finished artwork, made from the prompts below.
 Make each picture from its prompt, export it at the size given, and save it as WebP under the **same file name**
-(overwrite the placeholder). The page and the presentation pick it up with no code change.
+(overwrite the old one). The page and the presentation pick it up with no code change.
 
 ## Visual direction (the same for every picture)
 

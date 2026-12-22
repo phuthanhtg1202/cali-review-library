@@ -1,13 +1,13 @@
 # City Heroes: pictures to make
 
-Family and Friends 1 (Cali Book 1), Unit 4 “He’s a hero!”. Every picture in `assets/img/` is a **blank placeholder** with its file name on it.
-There are 46 pictures. Make each one from its prompt below, export it at the size given, and save it as WebP under the **same file name** (overwrite the placeholder) in the folder `public/reviews/ff1-unit4-city-heroes/assets/img/`. The page and the presentation pick it up with no code change.
+Family and Friends 1 (Cali Book 1), Unit 4 “He’s a hero!”. The pictures in `assets/img/` are now the finished artwork, made from the prompts below.
+There are 46 pictures. Make each one from its prompt below, export it at the size given, and save it as WebP under the **same file name** (overwrite the old one) in the folder `public/reviews/ff1-unit4-city-heroes/assets/img/`. The page and the presentation pick it up with no code change.
 
 ## How to use
 
 1. Copy a prompt (each one already ends with the style line) into the picture tool.
 2. Export at the size given (or larger at the same shape), save as WebP, about 250 KB or less.
-3. Overwrite the placeholder with the same file name. Nothing else needs to change.
+3. Overwrite the old picture with the same file name. Nothing else needs to change.
 
 ## Visual direction (the same for every picture)
 
