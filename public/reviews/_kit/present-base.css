@@ -325,6 +325,8 @@ body.no-vi .pv-recall li{grid-template-columns:1fr}
 .pv-gaps{letter-spacing:.12em;white-space:pre-wrap}
 
 .pv-yesno,.pv-flash,.pv-guess,.pv-pattern,.pv-teams{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.pv-teams .pv-pic{max-width:100%}
+.pv-teams .pv-pic img{height:auto;max-width:100%;max-height:min(58vh,640px)}
 .pv-pattern.no-pic{grid-template-columns:minmax(0,1fr);text-align:center}
 .pv-verdict{display:flex;align-items:center;gap:.35em;font:800 var(--t-line)/1.05 var(--display)}
 .pv-verdict span{display:inline-grid;place-items:center;width:1.2em;height:1.2em;border-radius:50%}
@@ -360,7 +362,6 @@ body.no-vi .pv-recall li{grid-template-columns:1fr}
 .pv-pic.is-flash{animation:pvFlash 1.1s ease forwards}
 .pv-pic.is-flashed{opacity:0}
 
-.pv-box{cursor:default}
 .pv-box-lid{display:grid;place-items:center;width:var(--th);height:var(--th);background:var(--tint);color:var(--tint-ink)}
 .pv-box-lid svg{grid-area:1/1;width:70%;height:70%;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round;opacity:.5}
 .pv-box-lid b{grid-area:1/1;font:800 calc(var(--th) * .4)/1 var(--display)}
@@ -406,6 +407,23 @@ button.pv-letterbox:not(.is-shown):hover{background:var(--tint-pale)}
 @keyframes pvPulse{50%{transform:scale(1.06)}}
 @keyframes pvFlash{0%,55%{opacity:1}100%{opacity:0}}
 @keyframes pvSpin{from{transform:rotate(0deg)}to{transform:rotate(var(--turn))}}
+
+/* ---------- taps: what the teacher can choose on a slide (tap() in present-kit.js) ---------- */
+[data-tap]{cursor:pointer}
+[data-hold]{cursor:default}
+.pv-tile[data-tap]:hover,.pv-options li[data-tap]:hover,.pv-match-words li[data-tap]:hover,.pv-recall li[data-tap]:hover,.pv-mixed .pv-chip[data-tap]:hover{box-shadow:0 0 0 5px var(--focus)}
+.pv-tile.is-sel,.pv-match-words li.is-sel{box-shadow:0 0 0 7px var(--main);z-index:1}
+.pv-tile.is-miss,.pv-options li.is-miss,.pv-mixed .pv-chip.is-miss,.pv-yn-b.is-miss{opacity:.35}
+.pv-tapnote{font:600 var(--t-small)/1.25 var(--read);opacity:.85}
+.pv-tapnote [lang="vi"]{font-weight:400}
+.pv-yn{display:flex;flex-wrap:wrap;gap:clamp(12px,2vw,28px)}
+.pv-yn-b{display:inline-flex;align-items:center;gap:.3em;padding:.2em .6em;border-radius:.4em;background:var(--good);color:#fff;font:800 var(--t-line)/1.1 var(--display);text-shadow:none}
+.pv-yn-b.is-no{background:var(--bad)}
+.pv-yn-b svg{width:.8em;height:.8em;fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.pv-yn-b[data-tap]:hover{outline:5px solid var(--main);outline-offset:3px}
+.pv-build{display:grid;justify-items:center;gap:clamp(16px,4vh,44px)}
+.pv-part-gap{display:inline-block;width:1.4em;height:.9em;border-bottom:.08em dashed currentColor}
+.pv-plus.is-less{min-width:48px;background:var(--card);color:var(--ink);box-shadow:0 0 0 2px var(--edge)}
 
 /* ---------- slide map ---------- */
 .pv-map{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:clamp(10px,3vw,40px);background:rgba(0,0,0,.5)}

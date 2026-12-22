@@ -246,42 +246,79 @@
     };
     const tileCls = (w) => `pv-tile${isFit(w.image, w.fit) ? " is-fit" : ""}`;
 
+    /* ---------- taps: the teacher (or a child) chooses what happens next ----------
+       tap(fn) gives a function that makes one thing on a slide tappable: `<li${t(3)}>` calls fn("3") when it is tapped.
+       Next still works on every slide; a tap only changes which picture, box or answer comes next. */
+    const TAPS = [];
+    const tap = (fn) => { const id = TAPS.push(fn) - 1; return (arg, label) => ` data-tap="${id}" data-arg="${esc(arg)}" role="button" tabindex="0"${label ? ` aria-label="${esc(label)}"` : ""}`; };
+    const redraw = (f) => { if (f != null) pos.f = f; draw(0); };
+    /* a tap between two tappable pictures does nothing, so a near miss does not open something else */
+    const hold = (html) => html.replace(/^<(\w+)/, "<$1 data-hold");
+    /* bring item k to place n of a running order (places before n are already played) */
+    const bring = (order, k, n) => { const i = order.indexOf(k); if (i > n) { order.splice(i, 1); order.splice(n, 0, k); } return i >= n; };
+    /* wrong taps of one round: they go grey and the class tries again */
+    const misses = () => { const M = {}; return { of: (k) => M[k] || (M[k] = new Set()), add: (k, v) => { (M[k] || (M[k] = new Set())).add(v); redraw(); }, clear: (k) => { delete M[k]; } }; };
+    const TRY = ["Not this one. Try again!", "Chưa đúng. Thử lại nhé!"];
+
+    /* words to put in order: tap them one by one; a right word joins the sentence, the last one opens the answer */
+    function wordTiles() {
+      const st = {};
+      let cur = null;
+      const t = tap((arg) => {
+        const { key, mixed, built } = cur, x = st[key], j = Number(arg);
+        if (mixed[j] === built[x.used.length]) { x.used.push(j); x.miss = -1; if (x.used.length === built.length) { delete st[key]; next(); return; } } else x.miss = j;
+        redraw();
+      });
+      return (key, mixed, built, deg) => {
+        const x = st[key] || (st[key] = { used: [], miss: -1 });
+        cur = { key, mixed, built };
+        return `${x.used.length ? `<p class="pv-line pv-built is-part">${x.used.map((j) => `<span class="pv-chip b-plain">${esc(nice(mixed[j]))}</span>`).join("")}<span class="pv-part-gap" aria-hidden="true"></span></p>` : ""}
+          <p class="pv-line pv-mixed" data-hold>${mixed.map((w, j) => (x.used.includes(j) ? "" : `<span class="pv-chip b-plain${x.miss === j ? " is-miss" : ""}" style="--r:${j % 2 ? deg : -deg}deg"${t(j)}>${esc(nice(w))}</span>`)).join("")}</p>`;
+      };
+    }
+
     /* point to the picture: the teacher calls a word, a child points, Next shows it */
     function findSlide(ch, list) {
+      if (!list.length) return;   /* a lesson with no words of its own has nothing to point to */
       const tiles = list.filter((w, k) => list.findIndex((x) => x.image === w.image) === k);
       const order = shuffle(tiles);
       const call = (w) => [`Point to “${nice(w.word)}”!`, `Chỉ vào hình “${w.vi}”!`];
+      const M = misses(), t = tap((arg) => { const k = Math.floor(pos.f / 2); if (tiles[arg] === order[k]) { M.clear(k); next(); } else M.add(k, arg); });
       add(ch, "check", "Point to it", order.length * 2, (ctx) => {
         const k = Math.floor(ctx.f / 2), shown = ctx.f % 2 === 1, w = order[k], [en, viText] = call(w);
         return `<article class="pv-slide pv-check">
-          <div class="pv-check-head">${kicker("Quick check", "Kiểm tra nhanh")}<p class="pv-call${ctx.fresh ? " is-new" : ""}">${esc(en)}</p>${vi(viText)}</div>
-          ${gridOpen(tiles)}${tiles.map((p) => {
+          <div class="pv-check-head">${kicker("Quick check", "Kiểm tra nhanh")}<p class="pv-call${ctx.fresh ? " is-new" : ""}">${esc(en)}</p>${!shown && M.of(k).size ? vi(TRY[1]) : vi(viText)}</div>
+          ${shown ? gridOpen(tiles) : hold(gridOpen(tiles))}${tiles.map((p, j) => {
             const lit = shown && p === w, done = order.indexOf(p) < k || lit;
-            return `<li class="${tileCls(p)}${lit ? " is-lit" : ""}${done && !lit ? " is-done" : ""}"><img src="${esc(p.image)}" alt="">${done ? `<span class="pv-tile-name">${esc(nice(p.word))}</span>` : ""}</li>`;
+            return `<li class="${tileCls(p)}${lit ? " is-lit" : ""}${done && !lit ? " is-done" : ""}${!shown && M.of(k).has(String(j)) ? " is-miss" : ""}"${shown || M.of(k).has(String(j)) ? "" : t(j)}><img src="${esc(p.image)}" alt="">${done ? `<span class="pv-tile-name">${esc(nice(p.word))}</span>` : ""}</li>`;
           }).join("")}</ul></article>`;
       }, (f) => { const w = order[Math.floor(f / 2)]; return f % 2 ? w.word : call(w)[0]; });
     }
 
     /* what's missing: look, say the names, one picture goes, who remembers it */
     function missingSlide(ch) {
-      const list = ch.words, gone = Math.floor(rand() * list.length), g = list[gone];
-      const step = [["Look and remember.", "Nhìn và nhớ nhé."], ["Say the names.", "Em hãy nói tên từng hình."], ["Close your eyes! What’s missing?", "Nhắm mắt lại! Hình nào bị mất?"], [`${cap(nice(g.word))}!`, `${cap(g.vi)}!`]];
-      add(ch, "check", "What’s missing?", 4, (ctx) => `<article class="pv-slide pv-check">
-          <div class="pv-check-head">${kicker("Memory game", "Trò chơi trí nhớ")}<p class="pv-call${ctx.fresh ? " is-new" : ""}">${esc(step[ctx.f][0])}</p>${vi(step[ctx.f][1])}</div>
-          ${gridOpen(list)}${list.map((p, k) => {
+      const list = ch.words;
+      let gone = Math.floor(rand() * list.length), g = list[gone];
+      /* tap the picture to hide (the class has its eyes closed); after the answer, tap another to play again */
+      const t = tap((arg) => { gone = Number(arg); g = list[gone]; redraw(2); });
+      const stepOf = () => [["Look and remember.", "Nhìn và nhớ nhé."], ["Say the names.", "Em hãy nói tên từng hình."], ["Close your eyes! What’s missing?", "Nhắm mắt lại! Hình nào bị mất?"], [`${cap(nice(g.word))}!`, `${cap(g.vi)}!`]];
+      add(ch, "check", "What’s missing?", 4, (ctx) => { const step = stepOf(); return `<article class="pv-slide pv-check">
+          <div class="pv-check-head">${kicker("Memory game", "Trò chơi trí nhớ")}<p class="pv-call${ctx.fresh ? " is-new" : ""}">${esc(step[ctx.f][0])}</p>${vi(step[ctx.f][1])}${ctx.f === 1 || ctx.f === 3 ? `<p class="pv-tapnote">Teacher: tap a picture to hide it. <span lang="vi">Chạm vào hình muốn giấu.</span></p>` : ""}</div>
+          ${ctx.f === 1 || ctx.f === 3 ? hold(gridOpen(list)) : gridOpen(list)}${list.map((p, k) => {
             if (k === gone && ctx.f === 2) return `<li class="${tileCls(p)} is-gone" aria-label="missing picture"><span>?</span></li>`;
             const lit = k === gone && ctx.f === 3;
-            return `<li class="${tileCls(p)}${lit ? " is-lit" : ""}"><img src="${esc(p.image)}" alt="">${ctx.f === 0 || lit ? `<span class="pv-tile-name">${esc(nice(p.word))}</span>` : ""}</li>`;
-          }).join("")}</ul></article>`, (f) => (f === 3 ? g.word : ""));
+            return `<li class="${tileCls(p)}${lit ? " is-lit" : ""}"${ctx.f === 1 || ctx.f === 3 ? t(k) : ""}><img src="${esc(p.image)}" alt="">${ctx.f === 0 || lit ? `<span class="pv-tile-name">${esc(nice(p.word))}</span>` : ""}</li>`;
+          }).join("")}</ul></article>`; }, (f) => (f === 3 ? g.word : ""));
     }
 
     /* say it in English: Vietnamese on the left, the English arrives line by line */
     function recallSlide(ch, list) {
-      const order = shuffle(list);
+      const order = shuffle(list), rows = [...order];
+      const t = tap((arg) => { if (bring(order, rows[arg], pos.f)) next(); });
       add(ch, "check", "Say it in English", order.length + 1, (ctx) => `<article class="pv-slide pv-check">
           <div class="pv-check-head">${kicker("Quick check", "Kiểm tra nhanh")}<p class="pv-call">How do you say it in English?</p>${vi("Nói bằng tiếng Anh thế nào?")}</div>
-          <ol class="pv-recall">${order.map((w, k) => `<li class="${k + 1 === ctx.f ? "is-now" : ""}"><span class="pv-recall-vi" lang="vi">${esc(w.vi)}</span>
-            ${ctx.f > k ? `<span class="pv-recall-en${k + 1 === ctx.f && ctx.fresh ? " is-new" : ""}">${esc(nice(w.word))}</span>` : `<span class="pv-recall-gap" aria-hidden="true"></span>`}</li>`).join("")}</ol>
+          <ol class="pv-recall" data-hold>${rows.map((w, r) => { const k = order.indexOf(w); return `<li class="${k + 1 === ctx.f ? "is-now" : ""}"${ctx.f > k ? "" : t(r)}><span class="pv-recall-vi" lang="vi">${esc(w.vi)}</span>
+            ${ctx.f > k ? `<span class="pv-recall-en${k + 1 === ctx.f && ctx.fresh ? " is-new" : ""}">${esc(nice(w.word))}</span>` : `<span class="pv-recall-gap" aria-hidden="true"></span>`}</li>`; }).join("")}</ol>
         </article>`, (f) => (f > 0 ? order[f - 1].word : ""));
     }
 
@@ -307,8 +344,9 @@
       const S = ch.L && ch.L.story, panels = (S && S.panels) || [];
       if (panels.length < 2) return;
       const right = new Set(S.right || []);
+      const t = tap((arg) => { redraw(Number(arg)); });
       add(ch, "story", "The whole story", panels.length + 1, (ctx) => `<article class="pv-slide pv-storyall" data-n="${panels.length}">
-          <ol class="pv-storyall-grid">${panels.map((p, k) => `<li class="${ctx.f === k + 1 ? "is-here" : ctx.f > 0 ? "is-dim" : ""}${ctx.f === k + 1 && ctx.fresh ? " is-new" : ""}">
+          <ol class="pv-storyall-grid">${panels.map((p, k) => `<li class="${ctx.f === k + 1 ? "is-here" : ctx.f > 0 ? "is-dim" : ""}${ctx.f === k + 1 && ctx.fresh ? " is-new" : ""}"${ctx.f === k + 1 ? "" : t(k + 1)}>
             ${p.image ? `<img src="${esc(p.image)}" alt="">` : ""}<span class="pv-storyall-num">${k + 1}</span>
             <ol class="pv-storyall-lines">${(p.lines || []).map(([who, en]) => `<li class="${right.has(who) ? "is-right" : ""}"><b>${esc(who)}</b> ${esc(nice(en))}</li>`).join("")}</ol></li>`).join("")}</ol>
         </article>`, (f) => (f === 0 ? S.title || "" : ((panels[f - 1] && panels[f - 1].lines) || []).map((l) => l[1]).join(" ")));
@@ -380,18 +418,20 @@
       const built = q.words || String(q.answer).split(" ");
       if (mixed && mixed.join(" ") === built.join(" ")) mixed = [...built].reverse();
       const hasGap = q.mode === "blank" && GAP.test(prompt);
+      const missed = new Set(), answer = tiles && tap((arg) => { if (K.norm(tiles[arg]) === K.norm(q.answer)) { missed.clear(); next(); } else { missed.add(Number(arg)); redraw(); } });
+      const words = mixed && wordTiles();
       add(ch, "check", "Quick check", 2, (ctx) => {
         const open = ctx.f >= 1, fresh = open && ctx.fresh ? " is-new" : "";
         let body = "";
         if (tiles) {
-          body = `<ol class="pv-options${tiles.length > 3 ? " is-four" : ""}">${tiles.map((t, k) => {
+          body = `<ol class="pv-options${tiles.length > 3 ? " is-four" : ""}"${open ? "" : " data-hold"}>${tiles.map((t, k) => {
             const right = K.norm(t) === K.norm(q.answer);
-            return `<li class="${open ? (right ? `is-right${fresh}` : "is-dim") : ""}"><span class="pv-letter">${"ABCD"[k] || ""}</span><span>${esc(nice(t))}</span>${open && right ? `<span class="pv-tick">${ICON.check}</span>` : ""}</li>`;
+            return `<li class="${open ? (right ? `is-right${fresh}` : "is-dim") : missed.has(k) ? "is-miss" : ""}"${open || missed.has(k) ? "" : answer(k)}><span class="pv-letter">${"ABCD"[k] || ""}</span><span>${esc(nice(t))}</span>${open && right ? `<span class="pv-tick">${ICON.check}</span>` : ""}</li>`;
           }).join("")}</ol>`;
         } else if (mixed) {
           body = open
             ? `<p class="pv-line pv-built${fresh}">${built.map((w) => `<span class="pv-chip b-plain">${esc(nice(w))}</span>`).join("")}</p>`
-            : `<p class="pv-line pv-mixed">${mixed.map((w, k) => `<span class="pv-chip b-plain" style="--r:${k % 2 ? 3 : -3}deg">${esc(nice(w))}</span>`).join("")}</p>`;
+            : words("q", mixed, built, 3);
         } else if (!hasGap && open) body = `<p class="pv-reply${fresh}">${esc(nice(q.answer))}</p>`;
         const shown = hasGap
           ? esc(nice(prompt)).replace(GAP, open ? `<span class="pv-fill${fresh}">${esc(nice(q.answer))}</span>` : `<span class="pv-gap" aria-label="blank"></span>`)
@@ -433,15 +473,18 @@
       const pics = list.filter((w) => w.image);
       if (!pics.length) return;
       const wide = pics.length <= 3 ? pics.length : pics.length <= 4 ? 2 : 3;
+      const order = pics.map((_, j) => j), look = { f: -1, j: 0 };
+      const t = tap((arg) => { const j = Number(arg); if (bring(order, j, pos.f)) next(); else { look.f = pos.f; look.j = j; redraw(); } });
       add(ch, "words", "All the words", pics.length + 1, (ctx) => {
-        const k = ctx.f - 1, w = pics[k];
+        if (look.f !== ctx.f) look.f = -1;
+        const k = ctx.f - 1, now = look.f >= 0 ? look.j : order[k], w = pics[now];
         return `<article class="pv-slide pv-board">
-          ${gridOpen(pics, wide)}${pics.map((p, j) => `<li class="${tileCls(p)}${j === k ? " is-lit" : ""}${j < k ? " is-done" : ""}"><img src="${esc(p.image)}" alt="">${j <= k ? `<span class="pv-tile-name">${esc(nice(p.word))}</span>` : ""}</li>`).join("")}</ul>
+          ${hold(gridOpen(pics, wide))}${pics.map((p, j) => `<li class="${tileCls(p)}${ctx.f && j === now ? " is-lit" : ""}${order.indexOf(j) <= k && j !== now ? " is-done" : ""}"${ctx.f && j === now ? "" : t(j)}><img src="${esc(p.image)}" alt="">${order.indexOf(j) <= k ? `<span class="pv-tile-name">${esc(nice(p.word))}</span>` : ""}</li>`).join("")}</ul>
           <div class="pv-text">${ctx.f === 0
             ? `<p class="pv-counter">${pics.length} <span>${unitWord(pics, pics.length)}</span></p><p class="pv-ask">${esc(nice(ch.ask[0]))}</p>${vi(ch.ask[1])}`
             : `<p class="pv-counter">${k + 1} <span>/ ${pics.length}</span></p><p class="pv-big${sizeOf(w.word)}${ctx.fresh ? " is-new" : ""}">${esc(nice(w.word))}</p>${vi(w.vi, "pv-vi pv-vi-big")}${w.model ? `<p class="pv-example">${esc(nice(w.model))}</p>` : ""}`}</div>
         </article>`;
-      }, (f) => (f > 0 ? [pics[f - 1].word, pics[f - 1].model].filter(Boolean).join(". ") : ""));
+      }, (f) => { const w = f > 0 && pics[look.f === f ? look.j : order[f - 1]]; return w ? [w.word, w.model].filter(Boolean).join(". ") : ""; });
     }
 
     /* guess from a peek: a small spotlight on the picture, then the whole picture and its name */
@@ -504,13 +547,14 @@
         const other = shuffle(list.filter((x) => x !== w))[0];
         return { w, said: right ? w : other, right };
       });
+      const M = misses(), t = tap((arg) => { const k = Math.floor(pos.f / 2); if ((arg === "yes") === rounds[k].right) { M.clear(k); next(); } else M.add(k, arg); });
       add(ch, "check", "Yes or no?", rounds.length * 2, (ctx) => {
         const k = Math.floor(ctx.f / 2), open = ctx.f % 2 === 1, r = rounds[k];
         return `<article class="pv-slide pv-yesno">
           ${pic(r.w.image, r.w.fit)}
           <div class="pv-text">${kicker(`Yes or no? ${k + 1} / ${rounds.length}`, "Đúng hay sai?")}
             <p class="pv-big${sizeOf(r.said.word)}">${esc(cap(nice(r.said.word)))}?</p>
-            ${open ? `<p class="pv-verdict ${r.right ? "is-yes" : "is-no"}${ctx.fresh ? " is-new" : ""}"><span>${r.right ? ICON.check : ICON.cross}</span>${r.right ? "Yes!" : `No! ${esc(cap(nice(r.w.word)))}.`}</p>${vi(r.right ? "Đúng rồi!" : `Sai! Đây là “${r.w.vi}”.`)}` : `<p class="pv-ask">Yes or no?</p>${vi("Đúng hay sai?")}`}</div>
+            ${open ? `<p class="pv-verdict ${r.right ? "is-yes" : "is-no"}${ctx.fresh ? " is-new" : ""}"><span>${r.right ? ICON.check : ICON.cross}</span>${r.right ? "Yes!" : `No! ${esc(cap(nice(r.w.word)))}.`}</p>${vi(r.right ? "Đúng rồi!" : `Sai! Đây là “${r.w.vi}”.`)}` : `<div class="pv-yn" data-hold>${[["yes", "Yes", ICON.check], ["no", "No", ICON.cross]].map(([v, en, ic]) => `<span class="pv-yn-b is-${v}${M.of(k).has(v) ? " is-miss" : ""}"${M.of(k).has(v) ? "" : t(v)}>${ic}${en}</span>`).join("")}</div>${vi(M.of(k).size ? TRY[1] : "Đúng hay sai?")}`}</div>
         </article>`;
       }, (f) => { const r = rounds[Math.floor(f / 2)]; return f % 2 ? (r.right ? `Yes! ${r.w.word}.` : `No! ${r.w.word}.`) : `${r.said.word}? Yes or no?`; });
     }
@@ -523,11 +567,12 @@
         const odd = shuffle(others)[0];
         return shuffle([...shuffle(mine).slice(0, 3), odd]).map((w) => ({ w, odd: w === odd }));
       });
+      const M = misses(), t = tap((arg) => { const k = Math.floor(pos.f / 2); if (rounds[k][arg].odd) { M.clear(k); next(); } else M.add(k, arg); });
       add(ch, "check", "Odd one out", rounds.length * 2, (ctx) => {
         const k = Math.floor(ctx.f / 2), open = ctx.f % 2 === 1, r = rounds[k];
         return `<article class="pv-slide pv-odd">
-          ${roundHead("Odd one out", "Hình nào khác nhóm?", k, rounds.length, "Which one is different?", "Hình nào không cùng nhóm?", false)}
-          ${gridOpen(r.map((x) => x.w), 4)}${r.map((x) => `<li class="${tileCls(x.w)}${open ? (x.odd ? " is-odd" : " is-done") : ""}"><img src="${esc(x.w.image)}" alt="">${open ? nameTag(x.w, x.odd && ctx.fresh) : ""}${open && x.odd ? `<span class="pv-odd-mark">${ICON.cross}</span>` : ""}</li>`).join("")}</ul>
+          ${roundHead("Odd one out", "Hình nào khác nhóm?", k, rounds.length, !open && M.of(k).size ? TRY[0] : "Which one is different?", !open && M.of(k).size ? TRY[1] : "Hình nào không cùng nhóm?", false)}
+          ${open ? gridOpen(r.map((x) => x.w), 4) : hold(gridOpen(r.map((x) => x.w), 4))}${r.map((x, j) => `<li class="${tileCls(x.w)}${open ? (x.odd ? " is-odd" : " is-done") : M.of(k).has(String(j)) ? " is-miss" : ""}"${open || M.of(k).has(String(j)) ? "" : t(j)}><img src="${esc(x.w.image)}" alt="">${open ? nameTag(x.w, x.odd && ctx.fresh) : ""}${open && x.odd ? `<span class="pv-odd-mark">${ICON.cross}</span>` : ""}</li>`).join("")}</ul>
         </article>`;
       }, (f) => (f % 2 ? rounds[Math.floor(f / 2)].find((x) => x.odd).w.word : "Which one is different?"));
     }
@@ -536,12 +581,21 @@
     function matchSlide(ch) {
       const list = shuffle(uniq(wordsOf(ch))).slice(0, 5);
       if (list.length < 3) return;
-      const words = shuffle(list), L = "ABCDE";
+      const words = shuffle(list), rows = [...words], L = "ABCDE";   /* words: the order they are joined; rows: how they stand */
+      const sel = { word: -1, pic: -1, bad: false };
+      const t = tap((arg) => {
+        const [side, j] = arg.split(":");
+        sel[side] = sel[side] === Number(j) ? -1 : Number(j); sel.bad = false;
+        if (sel.word < 0 || sel.pic < 0) { redraw(); return; }
+        const w = rows[sel.word], ok = list[sel.pic] === w;
+        sel.word = sel.pic = -1;
+        if (ok) { bring(words, w, pos.f); next(); } else { sel.bad = true; redraw(); }
+      });
       add(ch, "check", "Match", list.length + 1, (ctx) => `<article class="pv-slide pv-match">
-          ${roundHead("Match", "Nối hình với từ", 0, 1, "Which picture?", "Từ nào đi với hình nào?", false)}
-          ${gridOpen(list, list.length)}${list.map((w, k) => { const done = words.indexOf(w) < ctx.f, lit = words.indexOf(w) === ctx.f - 1;
-            return `<li class="${tileCls(w)}${lit ? " is-lit" : ""}${done && !lit ? " is-done" : ""}"><span class="pv-letter">${L[k]}</span><img src="${esc(w.image)}" alt=""></li>`; }).join("")}</ul>
-          <ol class="pv-match-words">${words.map((w, j) => `<li class="${j < ctx.f ? "is-done" : ""}${j === ctx.f - 1 ? " is-now" : ""}"><span class="pv-num">${j + 1}</span>${esc(nice(w.word))}${j < ctx.f ? `<b class="pv-letter${j === ctx.f - 1 && ctx.fresh ? " is-new" : ""}">${L[list.indexOf(w)]}</b>` : ""}</li>`).join("")}</ol>
+          ${roundHead("Match", "Nối hình với từ", 0, 1, sel.bad ? TRY[0] : "Which picture?", sel.bad ? TRY[1] : "Từ nào đi với hình nào?", false)}
+          ${hold(gridOpen(list, list.length))}${list.map((w, k) => { const done = words.indexOf(w) < ctx.f, lit = words.indexOf(w) === ctx.f - 1;
+            return `<li class="${tileCls(w)}${lit ? " is-lit" : ""}${done && !lit ? " is-done" : ""}${!done && sel.pic === k ? " is-sel" : ""}"${done ? "" : t(`pic:${k}`)}><span class="pv-letter">${L[k]}</span><img src="${esc(w.image)}" alt=""></li>`; }).join("")}</ul>
+          <ol class="pv-match-words" data-hold>${rows.map((w, r) => { const j = words.indexOf(w); return `<li class="${j < ctx.f ? "is-done" : ""}${j === ctx.f - 1 ? " is-now" : ""}${sel.word === r ? " is-sel" : ""}"${j < ctx.f ? "" : t(`word:${r}`)}><span class="pv-num">${r + 1}</span>${esc(nice(w.word))}${j < ctx.f ? `<b class="pv-letter${j === ctx.f - 1 && ctx.fresh ? " is-new" : ""}">${L[list.indexOf(w)]}</b>` : ""}</li>`; }).join("")}</ol>
         </article>`, (f) => (f > 0 ? words[f - 1].word : ""));
     }
 
@@ -552,12 +606,13 @@
       const pool = shuffle(all.filter(([en]) => String(en).split(" ").length >= 3)).slice(0, 4);
       if (!pool.length) return;
       const rounds = pool.map(([en, viText]) => { const built = String(en).split(" "); let mixed = shuffle(built); if (mixed.join(" ") === built.join(" ")) mixed = [...built].reverse(); return { built, mixed, en, viText }; });
+      const words = wordTiles();
       add(ch, "check", "Make a sentence", rounds.length * 2, (ctx) => {
         const k = Math.floor(ctx.f / 2), open = ctx.f % 2 === 1, r = rounds[k];
         return `<article class="pv-slide pv-order no-pic"><div class="pv-text">
           ${kicker(`Make a sentence ${k + 1} / ${rounds.length}`, "Sắp xếp thành câu")}
           ${open ? `<p class="pv-line pv-built${ctx.fresh ? " is-new" : ""}">${r.built.map((w) => `<span class="pv-chip b-plain">${esc(nice(w))}</span>`).join("")}</p>${vi(r.viText)}`
-            : `<p class="pv-line pv-mixed">${r.mixed.map((w, j) => `<span class="pv-chip b-plain" style="--r:${j % 2 ? 4 : -4}deg">${esc(nice(w))}</span>`).join("")}</p>`}
+            : `<div class="pv-build">${words(k, r.mixed, r.built, 4)}</div>`}
         </div></article>`;
       }, (f) => (f % 2 ? rounds[Math.floor(f / 2)].en : ""));
     }
@@ -584,13 +639,15 @@
     function flashSlide(ch) {
       const order = shuffle(uniq(wordsOf(ch))).slice(0, 6);
       if (!order.length) return;
+      let again = false;
+      const t = tap(() => { again = true; redraw(); again = false; });
       add(ch, "check", "Flash", order.length * 2, (ctx) => {
         const k = Math.floor(ctx.f / 2), open = ctx.f % 2 === 1, w = order[k];
         return `<article class="pv-slide pv-flash">
-          ${pic(w.image, w.fit, open ? "" : ctx.fresh || ctx.f === 0 ? " is-flash" : " is-flashed")}
+          ${pic(w.image, w.fit, open ? "" : ctx.fresh || again || ctx.f === 0 ? " is-flash" : " is-flashed")}
           <div class="pv-text">${kicker(`Flash ${k + 1} / ${order.length}`, "Nhìn nhanh")}
             ${open ? `<p class="pv-big${sizeOf(w.word)}${ctx.fresh ? " is-new" : ""}">${esc(nice(w.word))}</p>${vi(w.vi, "pv-vi pv-vi-big")}`
-              : `<p class="pv-ask">Quick! What did you see?</p>${vi("Nhanh nào! Em vừa thấy gì?")}`}</div>
+              : `<p class="pv-ask">Quick! What did you see?</p>${vi("Nhanh nào! Em vừa thấy gì?")}<span class="pv-btn pv-btn-main"${t("")}>Show it again <span lang="vi">Xem lại</span></span>`}</div>
         </article>`;
       }, (f) => (f % 2 ? order[Math.floor(f / 2)].word : ""));
     }
@@ -600,12 +657,20 @@
       const list = shuffle(uniq(wordsOf(ch))).slice(0, 9);
       if (list.length < 2) return;
       const order = shuffle(list.map((_, k) => k));
+      /* a tap opens that very box; with a box still open, it gets its name first. A tap on the open box names it. */
+      const t = tap((arg) => {
+        const k = Number(arg), opened = Math.ceil(pos.f / 2);
+        if (k === order[opened - 1]) { next(); return; }
+        if (!bring(order, k, opened)) return;
+        if (pos.f % 2) pos.f += 1;
+        next();
+      });
       add(ch, "check", "Mystery boxes", list.length * 2 + 1, (ctx) => {
         const opened = Math.ceil(ctx.f / 2), named = Math.floor(ctx.f / 2), now = ctx.f > 0 ? order[opened - 1] : -1;
         return `<article class="pv-slide pv-mystery">
           ${roundHead("Mystery boxes", "Hộp bí ẩn", 0, 1, ctx.f === 0 ? "Pick a box!" : ctx.f % 2 ? "What’s in the box?" : "Pick a box!", ctx.f === 0 || ctx.f % 2 === 0 ? "Chọn một hộp!" : "Trong hộp có gì?", ctx.fresh)}
-          ${gridOpen(list, list.length <= 4 ? list.length : list.length <= 6 ? 3 : 3)}${list.map((w, k) => { const at0 = order.indexOf(k), open = at0 < opened, isNow = k === now, hasName = at0 < named;
-            return `<li class="${tileCls(w)} pv-box${open ? " is-open" : ""}${isNow ? " is-lit" : ""}">${open ? `<img src="${esc(w.image)}" alt="">` : `<span class="pv-box-lid">${ICON.box}<b>${k + 1}</b></span>`}${hasName ? nameTag(w, isNow && ctx.fresh) : ""}</li>`; }).join("")}</ul>
+          ${ctx.f < list.length * 2 ? hold(gridOpen(list, list.length <= 4 ? list.length : 3)) : gridOpen(list, list.length <= 4 ? list.length : 3)}${list.map((w, k) => { const at0 = order.indexOf(k), open = at0 < opened, isNow = k === now, hasName = at0 < named;
+            return `<li class="${tileCls(w)} pv-box${open ? " is-open" : ""}${isNow ? " is-lit" : ""}"${!open || (isNow && !hasName) ? t(k, open ? "Name it" : `Open box ${k + 1}`) : ""}>${open ? `<img src="${esc(w.image)}" alt="">` : `<span class="pv-box-lid">${ICON.box}<b>${k + 1}</b></span>`}${hasName ? nameTag(w, isNow && ctx.fresh) : ""}</li>`; }).join("")}</ul>
         </article>`;
       }, (f) => (f > 0 && f % 2 === 0 ? list[order[f / 2 - 1]].word : ""));
     }
@@ -618,11 +683,14 @@
       if (variant === "pick") { guessPick(ch, plan); return; }
       add(ch, "check", "Guess the word", plan.length * 4, (ctx) => {
         const k = Math.floor(ctx.f / 4), s = ctx.f % 4, r = plan[k];
+        const id = `${ch.id}-step-${k}`, st = GUESS[id] || (GUESS[id] = { boxes: new Set(), keys: new Set() });
         const show = new Set(s === 0 ? [] : s === 1 ? [0] : s === 2 ? [0, ...r.idx.slice(0, Math.ceil(r.idx.length / 2))] : [...r.t].map((_, j) => j));
-        return `<article class="pv-slide pv-guess">
+        st.boxes.forEach((j) => show.add(j));
+        return `<article class="pv-slide pv-guess" data-guess="${esc(id)}">
           ${s === 3 ? pic(r.w.image, r.w.fit) : `<figure class="pv-pic pv-guess-q" aria-hidden="true"><span>?</span></figure>`}
           <div class="pv-text">${kicker(`Guess the word ${k + 1} / ${plan.length}`, "Đoán từ")}
-            <p class="pv-letters">${[...r.t].map((c, j) => (c === " " ? `<span class="pv-space"></span>` : `<span class="pv-letterbox${show.has(j) ? " is-shown" : ""}">${show.has(j) ? esc(c) : ""}</span>`)).join("")}</p>
+            <p class="pv-letters">${[...r.t].map((c, j) => (c === " " ? `<span class="pv-space"></span>` : show.has(j) ? `<span class="pv-letterbox is-shown">${esc(c)}</span>`
+              : `<button type="button" class="pv-letterbox" data-guess-box="${j}" data-c="${esc(c)}" aria-label="Show letter ${j + 1}"></button>`)).join("")}</p>
             ${s === 3 ? vi(r.w.vi, "pv-vi pv-vi-big") : `<p class="pv-ask">${r.t.replace(/ /g, "").length} letters. Guess!</p>${vi("Đoán xem là từ gì!")}`}</div>
         </article>`;
       }, (f) => (f % 4 === 3 ? plan[Math.floor(f / 4)].w.word : ""));
@@ -666,15 +734,25 @@
     function spinSlide(ch) {
       const list = shuffle(uniq(wordsOf(ch))).slice(0, 8);
       if (list.length < 3) return;
-      const n = list.length, seg = 360 / n, picks = shuffle(list.map((_, k) => k)).slice(0, Math.min(4, n));
+      const n = list.length, seg = 360 / n, first = shuffle(list.map((_, k) => k)).slice(0, Math.min(4, n));
+      /* where it stops is left to chance each time (the deck's own shuffle is the same every day); a tap on the wheel spins again */
+      const picks = first.map(() => -1);
+      const spinTo = (k) => {
+        const was = picks[k], rest = list.map((_, j) => j).filter((j) => j !== was), fresh = rest.filter((j) => !picks.slice(0, k).includes(j)), free = fresh.length ? fresh : rest;
+        picks[k] = free[Math.floor(Math.random() * free.length)];
+        if (k + 1 < picks.length) spinTo(k + 1);
+      };
+      spinTo(0);
+      const t = tap(() => { const k = Math.floor(pos.f / 2); if (pos.f % 2 && k < picks.length - 1) { next(); return; } spinTo(k); redraw(k * 2); });
       const turn = (k) => 1440 + (360 - picks[k] * seg);
       add(ch, "check", "Spin the wheel", picks.length * 2, (ctx) => {
         const k = Math.floor(ctx.f / 2), open = ctx.f % 2 === 1, w = list[picks[k]], spin = ctx.f % 2 === 0;
         return `<article class="pv-slide pv-spin">
-          <div class="pv-wheel-wrap"><span class="pv-wheel-pin" aria-hidden="true"></span>
+          <div class="pv-wheel-wrap"${t("", "Spin the wheel")}><span class="pv-wheel-pin" aria-hidden="true"></span>
             <ol class="pv-wheel${spin ? " is-spinning" : ""}" style="--n:${n};--turn:${turn(k)}deg">${list.map((x, j) => `<li style="--j:${j}" class="${j === picks[k] ? "is-pick" : ""}"><img src="${esc(x.image)}" alt=""></li>`).join("")}</ol></div>
           <div class="pv-text">${kicker(`Spin ${k + 1} / ${picks.length}`, "Vòng quay")}
-            ${open ? `<p class="pv-big${sizeOf(w.word)}${ctx.fresh ? " is-new" : ""}">${esc(nice(w.word))}</p>${vi(w.vi, "pv-vi pv-vi-big")}` : `<p class="pv-ask">Say it!</p>${vi("Nói tên hình được chọn!")}`}</div>
+            ${open ? `<p class="pv-big${sizeOf(w.word)}${ctx.fresh ? " is-new" : ""}">${esc(nice(w.word))}</p>${vi(w.vi, "pv-vi pv-vi-big")}` : `<p class="pv-ask">Say it!</p>${vi("Nói tên hình được chọn!")}`}
+            <p class="pv-tapnote">Tap the wheel to spin again. <span lang="vi">Chạm vòng quay để quay lại.</span></p></div>
         </article>`;
       }, (f) => (f % 2 ? list[picks[Math.floor(f / 2)]].word : ""));
     }
@@ -682,7 +760,7 @@
     /* two teams take turns; the teacher taps + for a right answer (the score lasts the whole show) */
     const SCORE = [0, 0];
     const TEAMS = o.teams || [["Team A", "Đội A"], ["Team B", "Đội B"]];
-    const scoreBar = () => `<div class="pv-score">${TEAMS.map((t, j) => `<span class="pv-team" data-team="${j}"><b>${esc(t[0])}</b><span class="pv-points" data-points="${j}">${SCORE[j]}</span><button class="pv-plus" type="button" data-score="${j}" aria-label="One point for ${esc(t[0])}">+1</button></span>`).join("")}</div>`;
+    const scoreBar = () => `<div class="pv-score">${TEAMS.map((t, j) => `<span class="pv-team" data-team="${j}"><b>${esc(t[0])}</b><span class="pv-points" data-points="${j}">${SCORE[j]}</span><button class="pv-plus is-less" type="button" data-score="${j}" data-by="-1" aria-label="Take one point from ${esc(t[0])}">−1</button><button class="pv-plus" type="button" data-score="${j}" aria-label="One point for ${esc(t[0])}">+1</button></span>`).join("")}</div>`;
     function teamsSlide(ch) {
       const order = shuffle(uniq(wordsOf(ch))).slice(0, 6);
       if (order.length < 2) return;
@@ -996,7 +1074,7 @@
       }, (f) => (f >= list.length ? REVIEW.done[0] : list[f - 1] ? list[f - 1].goals.map((g) => g[0]).join(" ") : REVIEW.cando[0]));
     }
 
-    const P = { add, pic, pics, vi, kicker, chips, at, sizeOf, gridOpen, tileCls, shuffle, rand, cap, ICON, esc, nice, K, o, CHAPTERS, SUMMARY, GUIDE,
+    const P = { tap, hold, redraw, bring, misses, add, pic, pics, vi, kicker, chips, at, sizeOf, gridOpen, tileCls, shuffle, rand, cap, ICON, esc, nice, K, o, CHAPTERS, SUMMARY, GUIDE,
       wordSlide, boardSlide, peekSlide, sceneSlide, findSlide, missingSlide, recallSlide, storySlides, storyAllSlide, grammarIntro, grammarSlide, oopsSlide, quizSlide, lessonChecks,
       wordsOf, structureSlides, yesnoSlide, oddSlide, matchSlide, orderSlide, chatSlide, flashSlide, mysterySlide, guessSlide, spinSlide, teamsSlide, patternSlide,
       introSlide, goalsSlide, goalsOf, reviewMapSlide, reviewSlides, candoSlide };
@@ -1212,15 +1290,17 @@
     passView.addEventListener("click", (e) => { if (e.target === passView || e.target.closest("[data-passage-close]")) setPassage(false); });
     document.addEventListener("click", (e) => {
       const sc = e.target.closest("[data-score]");
-      if (sc) { const j = Number(sc.dataset.score); SCORE[j] += 1; document.querySelectorAll(`[data-points="${j}"]`).forEach((el) => { el.textContent = String(SCORE[j]); el.classList.remove("is-new"); void el.offsetWidth; el.classList.add("is-new"); }); return; }
+      if (sc) { const j = Number(sc.dataset.score); SCORE[j] = Math.max(0, SCORE[j] + Number(sc.dataset.by || 1)); document.querySelectorAll(`[data-points="${j}"]`).forEach((el) => { el.textContent = String(SCORE[j]); el.classList.remove("is-new"); void el.offsetWidth; el.classList.add("is-new"); }); return; }
       const g = e.target.closest("[data-go]");
       if (g) { go(Number(g.dataset.go)); return; }
       const s = e.target.closest("[data-start]");
       if (s) go(Number(s.dataset.start));
     });
-    /* a click on the slide moves on; the left quarter goes back */
+    /* a click on the slide moves on; the left quarter goes back. A tappable thing does its own job instead. */
     stage.addEventListener("click", (e) => {
-      if (e.target.closest("button, a")) return;
+      const t = e.target.closest("[data-tap]");
+      if (t) { TAPS[Number(t.dataset.tap)](t.dataset.arg); return; }
+      if (e.target.closest("button, a, [data-hold]")) return;
       const r = stage.getBoundingClientRect();
       if (e.clientX - r.left < r.width * 0.25) back(); else next();
     });
@@ -1235,7 +1315,8 @@
       if (e.altKey || e.ctrlKey || e.metaKey) return;
       const k = e.key;
       const typing = !!(e.target.closest && e.target.closest("input, textarea, select, [contenteditable]"));
-      const onButton = !!(e.target.closest && e.target.closest("button, a"));
+      const tapped = e.target.closest && e.target.closest("[data-tap]");
+      const onButton = !!(e.target.closest && e.target.closest("button, a, [data-tap]"));
       /* on the start screen, Space, Enter or the right arrow starts the show (a focused button keeps its own press) */
       if (show.hidden) {
         if (!typing && !onButton && [" ", "Enter", "ArrowRight", "PageDown"].includes(k)) { e.preventDefault(); go(0); }
@@ -1247,6 +1328,7 @@
       /* Space always moves on, even when a tool button kept the focus after a click (it used to press that button
          again, so nothing seemed to happen); Enter on a focused button presses that button, as usual */
       if (typing) return;
+      if (k === "Enter" && tapped) { e.preventDefault(); tapped.click(); return; }
       if (k === "Enter" && onButton) return;
       if (["ArrowRight", "PageDown", " ", "Enter"].includes(k)) { e.preventDefault(); next(); }
       else if (["ArrowLeft", "PageUp", "Backspace"].includes(k)) { e.preventDefault(); back(); }
