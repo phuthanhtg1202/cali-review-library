@@ -2,7 +2,7 @@
 
 Family and Friends 1, Unit 13 “Clean up!” (Cali Book 1, Student Book pages 104–109). The page uses 53 pictures in `assets/img/`:
 
-- **13 still to make** (they show a dashed “picture coming soon” card for now). Their prompts are in the first list below.
+- **13 made later** from the prompts in the first list below; they are finished too.
 - **30 finished**: the Cali Book 1 Unit 13 artwork, copied in and renamed. Each one's original id and prompt is in the second list, in case it needs redoing.
 - **10 number cards** (`n11.webp` to `n20.webp`): drawn for this page (the numeral with two ten-frames), no prompt needed.
 
@@ -17,7 +17,7 @@ To add or redo a picture, make it from its prompt, export it at the size given, 
 - Word pictures are shown cropped to 4:3, so keep the subject centred with a little space around it.
 - `rosy.webp` needs a transparent background: remove the background, keep the alpha channel when saving to WebP, and trim the empty edges.
 
-## Pictures still to make (13)
+## Pictures made later (13)
 
 Each prompt already holds the style line, so you can paste it as it is.
 

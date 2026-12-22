@@ -1,6 +1,6 @@
 /* Snowlight Heroes, Family and Friends 1 (Cali Book 1) Unit 14 “Action Boy can run!” (Student Book pages 112–117).
    The unit's content (window.PEA_UNIT), read by ../_kit/review-kit.js and drawn by assets/js/comic.js.
-   The pictures under assets/img/ start as blank placeholders: ART-PROMPTS.md has the prompt for each one. */
+   The pictures under assets/img/ are the finished artwork: ART-PROMPTS.md has the prompt for each one. */
 (() => {
   const img = (name) => `assets/img/${name}.webp`;
   /* one word card: word, Vietnamese, picture, model sentence, its Vietnamese, then extras (tag = the panel colour) */

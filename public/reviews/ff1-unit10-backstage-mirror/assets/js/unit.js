@@ -1,6 +1,6 @@
 /* Backstage Mirror, Family and Friends 1 Unit 10 “A new friend!” (Student Book pages 80–87, with Fluency Time 4 and the Craft).
    The unit's content (window.PEA_UNIT), read by ../_kit/review-kit.js and drawn by assets/js/backstage.js.
-   Most pictures under assets/img/ are the finished Cali Book 1 Unit 10 artwork; a few are placeholders: ART-PROMPTS.md lists every file. */
+   The pictures under assets/img/ are the finished artwork: ART-PROMPTS.md lists every file. */
 (() => {
   const img = (name) => `assets/img/${name}.webp`;
   /* one word card: word, Vietnamese, picture, model sentence, its Vietnamese, then extras (tag = the card's bulb colour) */
