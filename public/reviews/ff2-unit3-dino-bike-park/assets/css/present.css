@@ -67,6 +67,7 @@
 .pv-example { border-radius: 16px; box-shadow: 0 0 0 3px var(--tint); }
 .pv-chip { border-radius: 12px; }
 .pv-bubble { border-radius: 24px 24px 24px 6px; border: 3px solid var(--ink); }
+.pv-chat-list .pv-bubble-a [lang="vi"], .pv-chat-list .pv-bubble-a .pv-mk { color: inherit; }
 .pv-act-vi, .pv-vi-big { font-family: var(--hand); font-weight: 400; }
 
 /* ---------- covers: a wheel with the stop number ---------- */
@@ -98,9 +99,9 @@
 .pv-table-row li.is-yes { background: var(--good-pale); box-shadow: 0 0 0 5px var(--good); }
 .pv-table-row li.is-no { background: #fde9e5; box-shadow: 0 0 0 5px var(--bad); }
 .pv-table-row li.is-new { animation: parkPop .45s ease-out both; }
-.pv-fill, .pv-read { grid-template-columns: auto minmax(0, 1fr); }
-.pv-fill .pv-pic, .pv-read .pv-pic { justify-self: end; }
-.pv-fill .pv-pic img, .pv-read .pv-pic img { height: min(46vh, 540px); max-width: min(42vw, 720px); object-fit: cover; }
+.pv-gapline, .pv-read { grid-template-columns: auto minmax(0, 1fr); }
+.pv-gapline .pv-pic, .pv-read .pv-pic { justify-self: end; }
+.pv-gapline .pv-pic img, .pv-read .pv-pic img { height: min(46vh, 540px); max-width: min(42vw, 720px); object-fit: cover; }
 .pv-fill-line { font: 800 clamp(30px, 5.4vmin, 68px)/1.25 var(--signfont); }
 .pv-fill-line b { color: var(--good); border-bottom: 5px solid var(--good); }
 .pv-fill-line b.is-new { display: inline-block; animation: parkPop .45s ease-out both; }
@@ -111,7 +112,7 @@
 .pv-fill-opts span.is-out { opacity: .3; }
 .pv-read-en { font: 700 clamp(26px, 4.4vmin, 54px)/1.35 var(--signfont); }
 @keyframes parkPop { from { transform: scale(.8); opacity: .4; } }
-@media (max-width: 760px) { .pv-fill, .pv-read { grid-template-columns: 1fr; } .pv-fill .pv-pic, .pv-read .pv-pic { justify-self: center; } .pv-fill .pv-pic img, .pv-read .pv-pic img { height: 28vh; max-width: 82vw; } }
+@media (max-width: 760px) { .pv-gapline, .pv-read { grid-template-columns: 1fr; } .pv-gapline .pv-pic, .pv-read .pv-pic { justify-self: center; } .pv-gapline .pv-pic img, .pv-read .pv-pic img { height: 28vh; max-width: 82vw; } }
 
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }

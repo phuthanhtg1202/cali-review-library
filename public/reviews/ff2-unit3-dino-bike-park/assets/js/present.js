@@ -35,7 +35,7 @@
     S.lines.forEach((l, i) => {
       const opts = S.bank || P.shuffle([l.answer, ...P.shuffle(bank.filter((b) => b !== l.answer)).slice(0, 2)]);
       const full = l.line.replace("___", l.answer);
-      P.add(ch, "check", S.title, 2, (ctx) => `<article class="pv-slide pv-fill">
+      P.add(ch, "check", S.title, 2, (ctx) => `<article class="pv-slide pv-gapline">
           ${P.pic(l.image)}
           <div class="pv-text">${head(P, `${S.title} ${i + 1} / ${S.lines.length}`, S.titleVi)}
             <p class="pv-fill-line">${ctx.f ? P.esc(P.nice(l.line)).replace("___", `<b class="${ctx.fresh ? "is-new" : ""}">${P.esc(l.answer)}</b>`) : P.esc(P.nice(l.line)).replace("___", '<i class="pv-fill-gap">___</i>')}</p>
