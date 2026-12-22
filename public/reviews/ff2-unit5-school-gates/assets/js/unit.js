@@ -273,7 +273,7 @@
         { step: 1, image: img("art-room"), top: "Ask", build: [["[ask:What] [be:do] [who:we] [key:have]", "chúng mình có gì"], ["[plain:in the art room]?", "trong phòng mỹ thuật"]], vi: "Trong phòng mỹ thuật có gì?" },
         { step: 1, image: img("crayons"), top: "Answer", line: "[who:We] [key:have] [plain:crayons].", vi: "Có bút sáp màu." },
         { step: 1, image: img("soccer-goals"), top: "On the field", line: "[who:We] [key:have] [plain:soccer goals] [plain:on the field].", vi: "Trên sân cỏ có khung thành." },
-        { step: 2, pair: ["monday", "Monday"], vi: "Viết hoa chữ M.", say: "Monday" },
+        { step: 2, pair: ["monday", "Monday"], mark: "→", vi: "Viết hoa chữ M.", say: "Monday" },
         { step: 2, bad: "We have math on tuesday.", line: "[who:We] [key:have] [plain:math] [plain:on] [key:T|plain:uesday].", vi: "Tên thứ viết hoa." },
         { step: 1, image: img("board"), ask: { q: "[ask:What] [be:do] [who:we] [key:have] [plain:in the classroom]?", a: "[who:We] [key:have] [plain:a board]." }, vi: "Trong lớp học có gì?", aVi: "Có cái bảng." },
       ] },

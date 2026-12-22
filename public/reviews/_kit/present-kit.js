@@ -782,15 +782,21 @@
       if (/^(am|is|are|was|were|do|does|can|isn’t|isn't|aren’t|aren't|not)$/.test(t)) return "be";
       if (/^(i|you|he|she|it|we|they|my|your|his|her|yes|no)\b/.test(t)) return "who";
       return "key"; };
+    /* the formula in coloured blocks. One rule: "this → that" stands on two lines with `then` between them.
+       Several rules (a formula with line breaks): one line for each rule, with its arrow inside the line. */
+    function formulaHtml(g, then) {
+      const f = String(g.formula || "").trim(), many = /\n/.test(f);
+      const blocks = (text) => text.split(/\s*\+\s*/).map((x, j) => `${j ? `<span class="pv-mark">+</span>` : ""}<span class="pv-chip b-${roleOf(x)}">${esc(nice(x))}</span>`).join("");
+      return f.split(many ? /\s*\n\s*/ : /\s*→\s*/).map((l) => `<p class="pv-line pv-formula${many ? " is-rule" : ""}">${l.split(/\s*→\s*/).map(blocks).join(`<span class="pv-mark">→</span>`)}</p>`).join(many ? "" : then);
+    }
     function patternSlide(ch, g, stepNo, of) {
       const ex = g.examples || [];
-      const lines = String(g.formula || "").split(/\s*→\s*/).map((l) => l.split(/\s*\+\s*/));
       const img = g.image || (g.images && g.images[0]) || "";
       add(ch, "grammar", `Step ${stepNo}: pattern`, ex.length + 1, (ctx) => `<article class="pv-slide pv-pattern${img ? "" : " no-pic"}" data-step="${stepNo}/${of}">
           ${img ? pic(img) : ""}
           <div class="pv-text">${kicker(`Step ${stepNo}`, g.titleVi || "Ngữ pháp")}
             <p class="pv-pattern-title">${esc(nice(g.title || ""))}</p>
-            ${lines.map((parts) => `<p class="pv-line pv-formula">${parts.map((x, j) => `${j ? `<span class="pv-mark">+</span>` : ""}<span class="pv-chip b-${roleOf(x)}">${esc(nice(x))}</span>`).join("")}</p>`).join("")}
+            ${formulaHtml(g, "")}
             ${vi(g.vi)}
             <ol class="pv-examples">${ex.map(([en, viText], j) => (j < ctx.f ? `<li class="${j === ctx.f - 1 && ctx.fresh ? "is-new" : ""}"><span>${esc(nice(en))}</span>${vi(viText)}</li>` : "")).join("")}</ol>
           </div></article>`, (f) => (f === 0 ? "" : ex[f - 1][0]));
@@ -803,11 +809,10 @@
       steps.forEach((g, k) => {
         const rows = g.arrows || [], ex = (g.examples || [])[0];
         if (!rows.length) return;
-        const lines = String(g.formula || "").split(/\s*→\s*/).map((l) => l.split(/\s*\+\s*/));
         add(ch, "grammar", `Step ${k + 1}: structure`, rows.length + 2, (ctx) => `<article class="pv-slide pv-struct" data-step="${k + 1}/${steps.length}">
             <div class="pv-text">${kicker(`Step ${k + 1} · General structure`, "Cấu trúc chung")}
               <p class="pv-pattern-title">${esc(nice(g.title || ""))}</p>${vi(g.titleVi)}
-              ${lines.map((parts) => `<p class="pv-line pv-formula">${parts.map((x, j) => `${j ? `<span class="pv-mark">+</span>` : ""}<span class="pv-chip b-${roleOf(x)}">${esc(nice(x))}</span>`).join("")}</p>`).join(`<p class="ps-then" aria-hidden="true">↓</p>`)}
+              ${formulaHtml(g, `<p class="ps-then" aria-hidden="true">↓</p>`)}
               <ol class="ps-rows">${rows.map(([a, b, why], j) => (j < ctx.f ? `<li class="${j === ctx.f - 1 && ctx.fresh ? "is-new" : ""}">
                 <span class="ps-n">${j + 1}</span><span class="ps-from">${esc(nice(a))}</span><span class="ps-arrow" aria-label="becomes">→</span><span class="ps-to">${esc(nice(b))}</span>
                 <span class="ps-why" lang="vi">${esc(why || "")}</span></li>` : "")).join("")}</ol>
@@ -878,7 +883,7 @@
     const INTRO = Object.assign({ title: ["Today’s plan", "Hôm nay mình học gì"], names: {} }, o.intro || {});
     const titleOf = (x) => (x && (x.title || x.name)) || "";
     /* words or phrases: by what the cards hold, not by the kind of lesson */
-    const isPhrases = (W) => W.some((w) => String(w.word).length > 18 || /[.?!]$/.test(String(w.word)));
+    const isPhrases = (W) => W.some((w) => String(w.word).length > 18 || (/[.?!]$/.test(String(w.word)) && !/^([A-Z]\.)+$/.test(String(w.word)))); /* P.E. is a word */
     const unitWord = (W, n) => (isPhrases(W) ? (n === 1 ? "phrase" : "phrases") : (n === 1 ? "word" : "words"));
     function planFor(ch) {
       const L = ch.L, items = [], seen = new Set();
