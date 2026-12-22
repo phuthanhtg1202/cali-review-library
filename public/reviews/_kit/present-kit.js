@@ -333,7 +333,7 @@
         const words = [
           isAsk ? kicker("Your turn", "Đến lượt em") : "",
           sl.top ? `<p class="pv-topline">${esc(nice(sl.top))}</p>` : "",
-          sl.pair ? `<p class="pv-line pv-pair"><span class="pv-chip b-who">${esc(nice(sl.pair[0]))}</span><span class="pv-mark">=</span><span class="pv-chip b-plain">${esc(nice(sl.pair[1]))}</span></p>` : "",
+          sl.pair ? `<p class="pv-line pv-pair"><span class="pv-chip b-who">${esc(nice(sl.pair[0]))}</span><span class="pv-mark">${esc(sl.mark || "=")}</span><span class="pv-chip b-plain">${esc(nice(sl.pair[1]))}</span></p>` : "",
           sl.line ? chips(sl.line, sl.slot === "line2" && sl.hot ? { from: 999 } : sl.hot ? { from: sl.from, hot: true } : {}) : "",
           sl.line2 ? chips(sl.line2, sl.slot === "line2" && sl.hot ? { from: sl.from, hot: true } : {}) : "",
           sl.hot && sl.means ? `<p class="pv-means"><b>${esc(nice(sl.piece))}</b><span class="pv-mark">=</span><span lang="vi">${esc(sl.means)}</span></p>` : "",
@@ -438,7 +438,7 @@
         return `<article class="pv-slide pv-board">
           ${gridOpen(pics, wide)}${pics.map((p, j) => `<li class="${tileCls(p)}${j === k ? " is-lit" : ""}${j < k ? " is-done" : ""}"><img src="${esc(p.image)}" alt="">${j <= k ? `<span class="pv-tile-name">${esc(nice(p.word))}</span>` : ""}</li>`).join("")}</ul>
           <div class="pv-text">${ctx.f === 0
-            ? `<p class="pv-counter">${pics.length} <span>${ch.talk ? "phrases" : "words"}</span></p><p class="pv-ask">${esc(nice(ch.ask[0]))}</p>${vi(ch.ask[1])}`
+            ? `<p class="pv-counter">${pics.length} <span>${unitWord(pics, pics.length)}</span></p><p class="pv-ask">${esc(nice(ch.ask[0]))}</p>${vi(ch.ask[1])}`
             : `<p class="pv-counter">${k + 1} <span>/ ${pics.length}</span></p><p class="pv-big${sizeOf(w.word)}${ctx.fresh ? " is-new" : ""}">${esc(nice(w.word))}</p>${vi(w.vi, "pv-vi pv-vi-big")}${w.model ? `<p class="pv-example">${esc(nice(w.model))}</p>` : ""}`}</div>
         </article>`;
       }, (f) => (f > 0 ? [pics[f - 1].word, pics[f - 1].model].filter(Boolean).join(". ") : ""));
@@ -490,7 +490,7 @@
     const wordsOf = (ch) => (ch.big ? CHAPTERS.filter((c) => !c.big).flatMap((c) => c.words) : ch.words || []).filter((w) => w.image);
     const uniq = (list) => list.filter((w, k) => list.findIndex((x) => x.image === w.image) === k);
     const otherWords = (ch) => uniq(CHAPTERS.filter((c) => !c.big && c !== ch).flatMap((c) => c.words || []).filter((w) => w.image));
-    const nameTag = (w, fresh) => `<span class="pv-tile-name${fresh ? " is-new" : ""}">${esc(nice(w.word))}</span>`;
+    const nameTag = (w, fresh) => `<span class="pv-tile-name${sizeOf(w.word)}${fresh ? " is-new" : ""}">${esc(nice(w.word))}</span>`;
     const roundHead = (en, viText, k, n, call, callVi, fresh) => `<div class="pv-check-head">${kicker(n > 1 ? `${en} ${k + 1} / ${n}` : en, viText)}
       ${call ? `<p class="pv-call${fresh ? " is-new" : ""}">${esc(call)}</p>${vi(callVi)}` : ""}</div>`;
 
@@ -767,7 +767,9 @@
        intro   one slide: the first step names every part of the lesson in running order (words, story, grammar,
                the song or reading from the book, the games); each next step opens one part with its pictures.
                The parts come from the lesson's flow and its data, so a unit only adds "intro" to a flow.
-               Option intro: { title: [en, vi], names: { kindName: [en, vi] } } names the unit's own slide kinds.
+               Option intro: { title: [en, vi], names: { kindName: [en, vi] } } names the unit's own slide kinds;
+               book: { kindName: "song" | "chant" | "reading" | "listen" | "writing" } says which of the book's parts a kind
+               shows, so the plan lists it where the flow runs it.
        goals   "Today I can …": the lesson's can-do lines, one per step, with empty checks that the unit review ticks.
                Option goals: { lessonId: [[en, vi], …] }; without it the lines come from the words and the grammar. */
     const PLAN_ICON = {
@@ -805,14 +807,16 @@
       const push = (kind, item) => { if (!seen.has(kind)) { seen.add(kind); items.push(Object.assign({ kind }, item)); } };
       const W = (ch.words || []).filter((w) => !w.extra);
       const games = [];
-      const fromBook = () => {
-        if (L.song) push("song", { label: PLAN_LABEL.song, main: titleOf(L.song), mainVi: L.song.titleVi, icon: "song" });
-        else if (L.chant) push("chant", { label: PLAN_LABEL.chant, main: L.chant.title || L.chant.en || "", mainVi: L.chant.titleVi || "", icon: "song", small: !L.chant.title });
+      /* fromBook("song") adds that one part (a flow piece named in intro.book); fromBook() adds all the lesson has */
+      const fromBook = (only) => {
+        const push1 = (kind, item) => { if (!only || only === kind) push(kind, item); };
+        if (L.song) push1("song", { label: PLAN_LABEL.song, main: titleOf(L.song), mainVi: L.song.titleVi, icon: "song" });
+        else if (L.chant) push1("chant", { label: PLAN_LABEL.chant, main: L.chant.title || L.chant.en || "", mainVi: L.chant.titleVi || "", icon: "song", small: !L.chant.title });
         const read = L.reading || L.forum || L.letter || L.report;
-        if (read) push("reading", { label: PLAN_LABEL.reading, main: titleOf(read), mainVi: read.titleVi, icon: "reading" });
+        if (read) push1("reading", { label: PLAN_LABEL.reading, main: titleOf(read), mainVi: read.titleVi, icon: "reading" });
         const heard = L.listening || L.listen;
-        if (heard) push("listen", { label: PLAN_LABEL.listen, main: titleOf(heard), mainVi: heard.titleVi || "", image: (Array.isArray(heard) ? heard[0] && heard[0].image : heard.image) || "", icon: "listen" });
-        if (L.writing) push("writing", { label: PLAN_LABEL.writing, main: titleOf(L.writing), mainVi: L.writing.titleVi, icon: "writing" });
+        if (heard) push1("listen", { label: PLAN_LABEL.listen, main: titleOf(heard), mainVi: heard.titleVi || "", image: (Array.isArray(heard) ? heard[0] && heard[0].image : heard.image) || "", icon: "listen" });
+        if (L.writing) push1("writing", { label: PLAN_LABEL.writing, main: titleOf(L.writing), mainVi: L.writing.titleVi, icon: "writing" });
       };
       flowFor(ch).forEach((item) => {
         const name = String(item).split(":")[0];
@@ -828,6 +832,8 @@
           push("grammar", { label: talk ? PLAN_LABEL.talk : PLAN_LABEL.grammar, main: talk && /useful language/i.test(G.title || "") ? "" : G.title || "", mainVi: talk && /useful language/i.test(G.title || "") ? "" : G.titleVi || "",
             steps: steps.slice(0, 3).map((g) => [g.title, g.titleVi]), image: g0.image || (g0.images && g0.images[0]) || "", icon: "grammar" });
           fromBook();
+        } else if (INTRO.book && INTRO.book[name]) {
+          fromBook(INTRO.book[name]);
         } else if (GAME_NAME[name] || INTRO.names[name]) {
           games.push(INTRO.names[name] || GAME_NAME[name]);
         }
@@ -860,7 +866,7 @@
       const open = ctx.f > k, isNew = open && ctx.f === k + 1 && ctx.fresh;
       const body = !open ? "" : [
         it.count ? `<p class="pv-quad-count"><b>${it.count}</b> ${esc(it.label[0].replace(/^New /, "").toLowerCase())}</p>` : "",
-        it.words ? `<ul class="pv-quad-chips${it.long ? " is-long" : ""}${it.words.length > 8 ? " is-many" : ""}">${it.words.map((w) => `<li>${esc(nice(w))}</li>`).join("")}</ul>` : "",
+        it.words ? `<ul class="pv-quad-chips${it.long ? " is-long" : ""}${it.words.length > 8 ? " is-many" : ""}${it.long && it.words.length > 4 ? " is-pairs" : ""}">${it.words.map((w) => `<li>${esc(nice(w))}</li>`).join("")}</ul>` : "",
         it.main ? `<p class="pv-quad-main${it.small || String(it.main).length > 30 ? " is-long" : ""}">${esc(nice(it.main))}</p>${vi(it.mainVi, "pv-vi pv-quad-vi")}` : "",
         it.steps && it.steps.length ? `<ol class="pv-quad-steps">${it.steps.map(([en, v]) => `<li>${esc(nice(en))}${vi(v, "pv-quad-vi")}</li>`).join("")}</ol>` : "",
         it.games ? `<ul class="pv-quad-chips">${it.games.map(([en, v]) => `<li>${esc(en)} <span lang="vi">${esc(v)}</span></li>`).join("")}</ul>` : "",
@@ -878,7 +884,7 @@
       if (ch.big) return;
       const items = planFor(ch);
       if (!items.length) return;
-      add(ch, "intro", "Today’s plan", items.length + 1, (ctx) => `<article class="pv-slide pv-intro" style="--n:${items.length}">
+      add(ch, "intro", "Today’s plan", items.length + 1, (ctx) => `<article class="pv-slide pv-intro" data-n="${items.length}">
           <ol class="pv-quads">${items.map((it, k) => planCard(it, k, ctx)).join("")}</ol>
           <div class="pv-intro-badge"><span class="pv-intro-num">${esc(ch.id)}</span>
             <p class="pv-intro-title">${esc(INTRO.title[0])}</p>${vi(INTRO.title[1], "pv-intro-vi")}
@@ -956,7 +962,7 @@
           return `<article class="pv-slide pv-review" data-tint="${esc(c.tint)}">
           <div class="pv-review-head"><span class="pv-cover-num">${esc(c.id)}</span>
             <div>${only ? `<p class="pv-review-tag">Lesson review <span lang="vi">Ôn tập bài học</span></p>` : ""}<p class="pv-review-name">${esc(nice(c.title))}</p>${vi(c.titleVi)}</div></div>
-          ${W.length ? `<ul class="pv-review-grid" style="--cols:${cols}">${W.map((w) => `<li><img src="${esc(w.image)}" alt="">${f >= STEP_NAMES ? `<span class="pv-review-word${sizeOf(w.word)}${fresh(STEP_NAMES)}">${esc(nice(w.word))}</span>` : ""}</li>`).join("")}</ul>` : ""}
+          ${W.length ? `<ul class="pv-review-grid" style="--cols:${cols};--rows:${Math.ceil(W.length / cols)}">${W.map((w) => `<li><img src="${esc(w.image)}" alt="">${f >= STEP_NAMES ? `<span class="pv-review-word${sizeOf(w.word)}${fresh(STEP_NAMES)}">${esc(nice(w.word))}</span>` : ""}</li>`).join("")}</ul>` : ""}
           <div class="pv-review-side">
             ${f < STEP_NAMES && W.length ? `<p class="pv-ask">${esc(REVIEW.prompt[0])}</p>${vi(REVIEW.prompt[1])}` : ""}
             ${s && f >= STEP_TALK ? `<div class="pv-review-talk${fresh(STEP_TALK)}"><p class="pv-bubble pv-bubble-q">${esc(nice(s.cue))}</p>${s.reply ? `<p class="pv-bubble pv-bubble-a">${esc(nice(s.reply))}</p>` : ""}
@@ -1273,9 +1279,23 @@
       const cs = getComputedStyle(stage), px = (v) => parseFloat(v) || 0;
       const h = stage.clientHeight - px(cs.paddingTop) - px(cs.paddingBottom);
       const w = stage.clientWidth - px(cs.paddingLeft) - px(cs.paddingRight);
-      const k = Math.min(1, h / Math.max(1, sl.scrollHeight), w / Math.max(1, sl.scrollWidth));
-      if (k < 0.995) sl.style[canZoom ? "zoom" : "scale"] = String(Math.max(0.4, k * 0.98));
-      sl.classList.toggle("is-fitted", k < 0.995);
+      /* the blurred backdrop is drawn larger than the slide on purpose: it must not count as content */
+      const bg = sl.querySelector(".pv-backdrop");
+      if (bg) bg.style.display = "none";
+      let k = Math.min(1, h / Math.max(1, sl.scrollHeight), w / Math.max(1, sl.scrollWidth));
+      if (k < 0.995) {
+        k = Math.max(0.4, k * 0.98);
+        const prop = canZoom ? "zoom" : "scale";
+        sl.style[prop] = String(k);
+        /* a zoomed slide is laid out again in a wider box, so pictures that follow its width grow taller:
+           measure again until it really fits */
+        for (let n = 0; canZoom && n < 6 && k > 0.4 && sl.scrollHeight * k > h + 2; n++) {
+          k = Math.max(0.4, k * Math.min(0.98, h / (sl.scrollHeight * k)));
+          sl.style[prop] = String(k);
+        }
+        sl.classList.add("is-fitted");
+      } else sl.classList.remove("is-fitted");
+      if (bg) bg.style.display = "";
     }
     function fitSoon() {
       if (typeof requestAnimationFrame !== "function") return;

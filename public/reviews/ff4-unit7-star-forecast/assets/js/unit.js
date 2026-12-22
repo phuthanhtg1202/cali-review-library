@@ -136,7 +136,7 @@
           en: "Put Will first to ask. Answer with will or won’t.", vi: "Đưa Will lên đầu để hỏi. Trả lời bằng will hoặc won’t.", images: [img("moon-home")],
           examples: [["Will we live on the moon? Yes, we will.", "Chúng ta sẽ sống trên mặt trăng chứ? Có."], ["Will dogs drive cars? No, they won’t.", "Chó sẽ lái ô tô chứ? Không."]] },
       ], slides: [
-        { step: 1, pair: ["People travel.", "People will travel."], vi: "Nói về tương lai: thêm will.", say: "People travel. People will travel." },
+        { step: 1, pair: ["People travel.", "People will travel."], mark: "→", vi: "Nói về tương lai: thêm will.", say: "People travel. People will travel." },
         { step: 1, images: [img("people"), img("mars")], top: "The future", build: [["[who:People]", "con người"], ["[be:will]", "sẽ"], ["[key:travel]", "du hành"], ["[plain:to Mars].", "lên sao Hỏa"]], vi: "Con người sẽ du hành lên sao Hỏa." },
         { step: 1, pair: ["I will", "I’ll"], vi: "I will viết ngắn là I’ll.", say: "I will. I’ll." },
         { step: 1, bad: "Robots will helps us.", line: "[who:Robots] [be:will] [key:help] [plain:us].", vi: "Sau will, động từ không thêm s." },
@@ -176,7 +176,7 @@
       ],
       song: { title: "A trip to the moon!", titleVi: "Chuyến đi lên mặt trăng!", page: 58,
         note: "Sing the song with the class from the Student Book. Listen for will, tomorrow, soon and the moon.",
-        noteVi: "Hát bài hát cùng cả lớp theo sách học sinh. Lắng nghe các từ will, tomorrow, soon và moon." },
+        noteVi: "Hát bài hát cùng cả lớp theo sách học sinh. Lắng nghe các từ will, tomorrow, soon và moon.", listenFor: ["will", "tomorrow", "soon", "the moon"] },
       plan: {
         title: "Our trip to the moon", titleVi: "Chuyến đi lên mặt trăng của chúng mình",
         steps: [
@@ -201,7 +201,7 @@
         { step: 1, images: [img("space-station")], top: "When?", build: [["[who:We]", "chúng mình"], ["[be:’ll]", "sẽ"], ["[key:fly]", "bay"], ["[plain:to the space station]", "tới trạm vũ trụ"], ["[ask:next week].", "tuần sau"]], vi: "Tuần sau chúng mình sẽ bay tới trạm vũ trụ." },
         { step: 1, image: img("pack-bags"), top: "At the start", line: "[ask:Tomorrow], [who:we] [be:’ll] [key:pack] [plain:our bags].", vi: "Ngày mai, chúng mình sẽ xếp hành lý." },
         { step: 1, image: img("soon"), line: "[who:The rocket] [be:will] [key:go up] [ask:soon].", vi: "Tên lửa sẽ sớm bay lên." },
-        { step: 2, pair: ["two weeks", "in two weeks"], vi: "Tính từ hôm nay: thêm in.", say: "two weeks. in two weeks." },
+        { step: 2, pair: ["two weeks", "in two weeks"], mark: "→", vi: "Tính từ hôm nay: thêm in.", say: "two weeks. in two weeks." },
         { step: 2, image: img("moon-landing"), top: "In two weeks", build: [["[who:We]", "chúng mình"], ["[be:’ll]", "sẽ"], ["[key:land]", "đáp xuống"], ["[plain:on the moon]", "mặt trăng"], ["[ask:in two weeks].", "hai tuần nữa"]], vi: "Hai tuần nữa chúng mình sẽ đáp xuống mặt trăng." },
         { step: 2, bad: "We’ll land in two week.", line: "[who:We] [be:’ll] [key:land] [ask:in two weeks].", vi: "two → weeks có s." },
         { step: 1, image: img("come-home"), ask: { q: "[ask:When] [be:will] [who:they] [key:come] [plain:home]?", a: "[who:They] [be:’ll] [key:come] [plain:home] [ask:next year]." }, vi: "Khi nào họ sẽ về nhà?", aVi: "Năm sau họ sẽ về nhà." },
@@ -283,10 +283,18 @@
         title: "The Future", titleVi: "Tương lai",
         topic: "What will life be like in 50 years?", topicVi: "Cuộc sống sẽ như thế nào trong 50 năm nữa?",
         posts: [
-          { who: "Lan", age: 10, image: img("lan"), en: "I think people will live on the moon in 50 years. There will be big cities there!", vi: "Mình nghĩ 50 năm nữa con người sẽ sống trên mặt trăng. Sẽ có những thành phố lớn ở đó!" },
-          { who: "Ben", age: 9, image: img("ben"), en: "I don’t think so. The moon is very cold and there’s no air. But I think robots will clean our houses.", vi: "Mình không nghĩ vậy. Mặt trăng rất lạnh và không có không khí. Nhưng mình nghĩ rô-bốt sẽ dọn nhà cho chúng ta." },
-          { who: "Kim", age: 11, image: img("kim"), en: "I think cars will fly! We won’t need roads.", vi: "Mình nghĩ ô tô sẽ bay! Chúng ta sẽ không cần đường nữa." },
-          { who: "Tom", age: 10, image: img("tom"), en: "I don’t think cars will fly. But we will go on vacation to space!", vi: "Mình không nghĩ ô tô sẽ bay. Nhưng chúng ta sẽ đi nghỉ ở ngoài vũ trụ!" },
+          { who: "Lan", age: 10, image: img("lan"), en: "I think people will live on the moon in 50 years. There will be big cities there!", key: "people will live on the moon", vi: "Mình nghĩ 50 năm nữa con người sẽ sống trên mặt trăng. Sẽ có những thành phố lớn ở đó!" },
+          { who: "Ben", age: 9, image: img("ben"), en: "I don’t think so. The moon is very cold and there’s no air. But I think robots will clean our houses.", key: "robots will clean our houses", to: "Lan", vi: "Mình không nghĩ vậy. Mặt trăng rất lạnh và không có không khí. Nhưng mình nghĩ rô-bốt sẽ dọn nhà cho chúng ta." },
+          { who: "Kim", age: 11, image: img("kim"), en: "I think cars will fly! We won’t need roads.", key: "cars will fly", vi: "Mình nghĩ ô tô sẽ bay! Chúng ta sẽ không cần đường nữa." },
+          { who: "Tom", age: 10, image: img("tom"), en: "I don’t think cars will fly. But we will go on vacation to space!", key: "we will go on vacation to space", to: "Kim", vi: "Mình không nghĩ ô tô sẽ bay. Nhưng chúng ta sẽ đi nghỉ ở ngoài vũ trụ!" },
+        ],
+        /* before reading: the ideas in the posts, as pictures. who: the same ideas in other words, and the words in the post that prove it */
+        ideas: [["people on the moon", img("moon-home")], ["robots at home", img("robots-help")], ["flying cars", img("flying-car")], ["vacations in space", img("vacation")]],
+        who: [
+          { line: "Robots will do the housework.", vi: "Rô-bốt sẽ làm việc nhà.", answer: "Ben", proof: "robots will clean our houses" },
+          { line: "The moon will have big cities.", vi: "Mặt trăng sẽ có những thành phố lớn.", answer: "Lan", proof: "There will be big cities there!" },
+          { line: "Cars won’t use roads.", vi: "Ô tô sẽ không dùng đường nữa.", answer: "Kim", proof: "We won’t need roads." },
+          { line: "Families will have vacations in space.", vi: "Các gia đình sẽ đi nghỉ ngoài vũ trụ.", answer: "Tom", proof: "we will go on vacation to space!" },
         ],
         source: "Our own short posts for the forum reading on Student Book page 60.",
         sourceVi: "Các bài viết ngắn do chúng mình viết cho bài đọc diễn đàn trang 60.",
@@ -306,7 +314,7 @@
         { step: 1, bad: "I think robots clean our houses.", line: "[ask:I think] [who:robots] [be:will] [key:clean] [plain:our houses].", vi: "Dự đoán tương lai: nhớ có will." },
         { step: 2, image: img("ben"), top: "Ben", line: "[ask:I don’t think] [key:so].", vi: "Mình không nghĩ vậy." },
         { step: 2, images: [img("tom"), img("flying-car")], top: "Tom doesn’t think so", build: [["[ask:I don’t think]", "mình không nghĩ"], ["[who:cars]", "ô tô"], ["[be:will]", "sẽ"], ["[key:fly].", "bay"]], vi: "Mình không nghĩ ô tô sẽ bay." },
-        { step: 2, pair: ["I think … won’t …", "I don’t think … will …"], vi: "Người ta thường nói I don’t think … will.", say: "I don’t think cars will fly." },
+        { step: 2, pair: ["I think … won’t …", "I don’t think … will …"], mark: "→", vi: "Người ta thường nói I don’t think … will.", say: "I don’t think cars will fly." },
         { step: 1, image: img("tom"), ask: { q: "[ask:What] [be:does] [who:Tom] [key:think]?", a: "[who:He] [key:thinks] [who:we] [be:will] [key:go] [plain:on vacation to space]." }, vi: "Tom nghĩ gì?", aVi: "Bạn ấy nghĩ chúng ta sẽ đi nghỉ ở ngoài vũ trụ." },
         { step: 2, image: img("ben"), ask: { q: "[be:Does] [who:Ben] [key:think] [plain:people will live on the moon]?", a: "[plain:No. He says, “I don’t think so.”]" }, vi: "Ben có nghĩ con người sẽ sống trên mặt trăng không?", aVi: "Không. Bạn ấy nói: “Mình không nghĩ vậy.”" },
       ] },
@@ -355,7 +363,7 @@
         { step: 1, image: img("moon-home"), top: "Notes", line: "[plain:2050 / people / live on the moon]", vi: "Ghi chú: 2050 / con người / sống trên mặt trăng" },
         { step: 1, image: img("moon-home"), top: "A sentence", build: [["[ask:In 2050],", "năm 2050"], ["[who:people]", "con người"], ["[be:will]", "sẽ"], ["[key:live]", "sống"], ["[plain:on the moon].", "trên mặt trăng"]], vi: "Năm 2050, con người sẽ sống trên mặt trăng." },
         { step: 1, bad: "in 2050 people live on the moon", line: "[ask:In 2050], [who:people] [be:will] [key:live] [plain:on the moon].", vi: "Viết hoa, thêm dấu phẩy, will và dấu chấm." },
-        { step: 2, pair: ["sun + flower", "sunflower"], vi: "Hai từ thành một từ.", say: "sun. flower. sunflower." },
+        { step: 2, pair: ["sun + flower", "sunflower"], mark: "→", vi: "Hai từ thành một từ.", say: "sun. flower. sunflower." },
         { step: 2, image: img("moonlight"), top: "moon + light", line: "[key:moon|be:light]", vi: "ánh trăng", say: "moon. light. moonlight." },
         { step: 2, image: img("starfish"), top: "star + fish", line: "[key:star|be:fish]", vi: "sao biển", say: "star. fish. starfish." },
         { step: 2, image: img("sunglasses"), ask: { q: "[key:sun] + [be:glasses] = ?", a: "[key:sun|be:glasses]" }, vi: "Ghép lại thành từ gì?", aVi: "sunglasses: kính râm" },
@@ -463,7 +471,7 @@
   // mixed
   const mix = (mode, prompt, answer, more) => Q.push({ id: `mix-${String(Q.filter((q) => q.lesson === "mix").length + 1).padStart(2, "0")}`, lesson: "mix", mode, prompt, answer, ...more });
   mix("mc", "An astronaut flies a ___.", "spaceship", { options: ["spaceship", "sunflower", "horse"], image: img("spaceship") });
-  mix("mc", "I think robots ___ help us.", "will", { options: ["will", "won’t", "are"], image: img("robots-help") });
+  mix("mc", "I think robots ___ help us.", "will", { options: ["will", "is", "are"], image: img("robots-help") });
   mix("mc", "Which word has the same sound as saw?", "horse", { options: ["horse", "sun", "star"] });
   mix("mc", "We’ll land on the moon ___.", "in two weeks", { options: ["in two weeks", "yesterday", "last week"], image: img("moon-landing") });
   mix("mc", "moon + light = ___", "moonlight", { options: ["moonlight", "moonfish", "sunlight"], image: img("moonlight") });

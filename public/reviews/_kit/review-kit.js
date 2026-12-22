@@ -140,7 +140,7 @@
 
   /* ---------- grammar slides: logic only, each unit draws them its own way ----------
      Content: lesson.grammar.slides, a list of slides. Each slide has step (the grammar step it belongs to, from 1)
-     and a few of: image or images, top, line, line2, pair, bad, ask {q, a}, vi, aVi, say, and build.
+     and a few of: image or images, top, line, line2, pair (mark: what stands between the two, "=" if not given), bad, ask {q, a}, vi, aVi, say, and build.
      build: [[markup, what the piece means], ...] becomes one slide per piece (the new piece lit) and then the
      whole sentence. See the skill's references/content.md for the full format. */
   const slides = (() => {
@@ -270,9 +270,10 @@
   /* Show passage: every question of a reading lesson can bring the whole reading text back on screen.
      passage(lessonId) gives the button and the hidden text (empty for lessons without a reading); one click
      handler below opens and closes it. Works with any lesson.reading shape: a list of [en, vi] pairs,
-     or { intro: [en, vi], parts | festivals | paras: [{ name, en, vi }] }. */
+     or { intro: [en, vi], parts | festivals | paras: [{ name, en, vi }] }; an online forum (lesson.forum.posts) counts too. */
   function passageRows(lessonId) {
-    const L = lesson(lessonId), R = L && L.reading; if (!R) return null;
+    const L = lesson(lessonId), F = L && L.forum;
+    const R = L && (L.reading || (F && { title: F.title, titleVi: F.titleVi, parts: (F.posts || []).map((p) => ({ name: p.who, en: p.en, vi: p.vi })) })); if (!R) return null;
     const rows = [];
     if (Array.isArray(R)) R.forEach((r) => rows.push({ en: r[0], vi: r[1] }));
     else {
@@ -322,7 +323,7 @@
     /* the observer's callback runs before the browser paints, so nothing flashes unglued */
     const start = () => { glueMarks(); new MutationObserver(glueMarks).observe(document.body, { childList: true, subtree: true }); };
     const gs = document.createElement("style");
-    gs.textContent = ".glue{display:inline-flex;flex-wrap:nowrap;align-items:center;gap:inherit;white-space:nowrap}";
+    gs.textContent = ".glue{display:inline-flex;flex-wrap:nowrap;align-items:center;gap:inherit;white-space:nowrap;max-width:100%}.glue>:first-child{white-space:normal}";
     document.head.appendChild(gs);
     if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
   }

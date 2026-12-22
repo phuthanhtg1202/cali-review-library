@@ -139,6 +139,7 @@ what each colour means in `legend`. The design chooses the five colours (keep th
 | `line`, `line2` | block markup, one sentence each (`line2` for a second sentence or a comparison) |
 | `build` | `[[markup, "nghĩa"], …]`: the sentence one piece a slide, the new piece lit with its meaning, then the whole sentence (`vi` shows there). With `line`, the build goes in the second line |
 | `pair` | `["short", "long"]`, for contractions ("can’t" = "cannot") |
+| `mark` | what the slideshow draws between the two halves of `pair`: `=` if not given. Use `"→"` when the second is not the same as the first ("People travel." → "People will travel.") |
 | `bad` | the mistake, crossed out; `line` then holds the right sentence |
 | `ask` | `{ q, a }` in block markup: a Your turn question, the answer shown on tap; `aVi` is its Vietnamese |
 | `vi` | one short Vietnamese line |
