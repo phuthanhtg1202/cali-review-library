@@ -1,8 +1,79 @@
-# Present Shop: pictures to make
+# Present Shop: prompt tạo ảnh
 
-Family and Friends 2, Unit 7 “Let’s buy presents!”. Every picture in `assets/img/` is a **blank placeholder** with its file name on it.
-Make each picture from its prompt below, export it at the size given, and save it as WebP under the **same file name**
-(overwrite the placeholder). The page and the presentation pick it up with no code change.
+Family and Friends 2, Unit 7 “Let’s buy presents!”. Có **56 ảnh**: 7 ảnh bìa mới cho phần trình chiếu và 49 ảnh trong trang ôn tập. Hiện tất cả còn là khung tạm.
+
+## Cách làm
+
+1. Tạo **bảng nhân vật** (prompt ngay dưới) trước. Ưng ý rồi thì đính kèm nó làm ảnh tham chiếu cho mọi ảnh có người, để mặt và quần áo không đổi.
+2. Mỗi prompt đã đầy đủ, chỉ cần dán nguyên vào công cụ tạo ảnh. Chọn đúng tỉ lệ ghi ở tiêu đề (16:9, 4:3, 16:10 hoặc 3:4).
+3. Đặt đúng tên file như tiêu đề (đuôi `.png` hay `.jpg` đều được) rồi gửi lại, mình đổi sang WebP, chỉnh kích thước và gắn vào trang. Gửi nhiều đợt cũng được.
+4. Nên làm trước: `hero`, 7 ảnh `cover-*`, 5 ảnh `story-*`, rồi đến ảnh từ vựng.
+5. Ảnh có chữ hoặc số lạ thì tạo lại. Riêng `rosy` cần nền trong suốt (hoặc nền trắng trơn để mình tách).
+
+## Bảng nhân vật (tạo đầu tiên, không đưa lên trang)
+
+```text
+Character reference sheet on a plain warm cream background: nine full-body characters standing in one row, evenly spaced, all drawn in the same style and at correct relative heights, facing the viewer with friendly smiles. From left to right: Rosy (an 8-year-old girl, light-brown skin, curly dark-brown hair in two puffs with yellow hair ties, a coral-pink T-shirt with a small white star, denim dungaree shorts, white sneakers); Tim (her 7-year-old brother, light-brown skin, short black hair, a mint-green hoodie, beige shorts, red sneakers); Billy (Rosy’s 2-year-old baby brother, curly black hair, red overalls); Mom (a woman in her thirties, light-brown skin, shoulder-length wavy black hair, a mustard-yellow cardigan over a white top); Dad (a man in his thirties, light-brown skin, short black hair and a short neat beard, a light-blue shirt); Grandma (a smiling older woman, white hair in a bun, round gold glasses, a lavender cardigan with pearl buttons); Grandpa (a cheerful older man, bald with a white mustache, a green sweater vest over a checked shirt); Mrs. Green (a friendly neighbor in her fifties, short red hair, a green apron with flour on it); Mr. Hill (an older neighbor, grey flat cap, brown jacket, a small walking stick). No text or labels. Style: bright, friendly picture-book illustration for 7-year-olds, soft gouache with cut-paper texture, rounded simple shapes, warm cosy shop light, cheerful and calm, original design. Palette leaning on plum #4a1f4f, ribbon gold #f7c873, raspberry #a3255b, mint #8fd9c2 and cornflower blue #3157a8 on warm cream #fff6ec. No text, letters, numbers, logos or watermarks. Wide image, 1920×1080.
+```
+
+## Danh sách
+
+- [ ] `cover-1`
+- [ ] `cover-2`
+- [ ] `cover-3`
+- [ ] `cover-4`
+- [ ] `cover-5`
+- [ ] `cover-6`
+- [ ] `cover-big`
+- [ ] `hero`
+- [ ] `rosy`
+- [ ] `basket`
+- [ ] `story-1`
+- [ ] `story-2`
+- [ ] `story-3`
+- [ ] `story-4`
+- [ ] `story-5`
+- [ ] `chocolate`
+- [ ] `candy`
+- [ ] `balloon`
+- [ ] `present`
+- [ ] `cake`
+- [ ] `card`
+- [ ] `grandpa`
+- [ ] `grandma`
+- [ ] `likes-cake`
+- [ ] `likes-balloons`
+- [ ] `likes-chocolate`
+- [ ] `not-candy`
+- [ ] `not-cake`
+- [ ] `likes-candy`
+- [ ] `neighbor`
+- [ ] `pastries`
+- [ ] `nuts`
+- [ ] `tie`
+- [ ] `buy`
+- [ ] `mrs-green`
+- [ ] `mr-hill`
+- [ ] `dad`
+- [ ] `clock`
+- [ ] `gloves`
+- [ ] `slippers`
+- [ ] `clap`
+- [ ] `glass`
+- [ ] `slide`
+- [ ] `paper`
+- [ ] `fold`
+- [ ] `draw`
+- [ ] `color`
+- [ ] `write`
+- [ ] `give`
+- [ ] `card-done`
+- [ ] `flowers`
+- [ ] `book`
+- [ ] `scarf`
+- [ ] `teddy-bear`
+- [ ] `mom`
+- [ ] `billy`
 
 ## Visual direction (the same for every picture)
 
@@ -15,9 +86,56 @@ Make each picture from its prompt below, export it at the size given, and save i
 - Rosy’s cut-out (`rosy.webp`) needs a transparent background. Remove the background, keep the alpha channel when saving to WebP, and trim the empty edges.
 - Calendars, clocks, cards and books show only shapes and lines, never letters or numbers.
 
-## The pictures (49)
+## The pictures (56)
 
-Each prompt already ends with the style line, so you can paste it as it is.
+### `cover-1.webp` · Full-screen cover · 1600×900
+*Used in:* The opening slide of Lesson 1 in the presentation
+
+```text
+Cinematic wide full-screen picture for a class screen. Put the faces and the action in the middle and right side; keep the bottom-left third calm and a little darker so a large title can be laid over it. Fill the whole frame, no border. Early evening in a cosy kitchen. Rosy (an 8-year-old girl, light-brown skin, curly dark-brown hair in two puffs with yellow hair ties, a coral-pink T-shirt with a small white star, denim dungaree shorts, white sneakers) and Tim (her 7-year-old brother, light-brown skin, short black hair, a mint-green hoodie, beige shorts, red sneakers) crouch behind the kitchen table and whisper with big excited eyes, one finger on their lips, while a wall calendar behind them shows a little drawing of a birthday cake on one square (no numbers). In the background Grandma can be seen through the doorway, not noticing. Style: bright, friendly picture-book illustration for 7-year-olds, soft gouache with cut-paper texture, rounded simple shapes, warm cosy shop light, cheerful and calm, original design. Palette leaning on plum #4a1f4f, ribbon gold #f7c873, raspberry #a3255b, mint #8fd9c2 and cornflower blue #3157a8 on warm cream #fff6ec. No text, letters, numbers, logos or watermarks.
+```
+
+### `cover-2.webp` · Full-screen cover · 1600×900
+*Used in:* The opening slide of Lesson 2 in the presentation
+
+```text
+Cinematic wide full-screen picture for a class screen. Put the faces and the action in the middle and right side; keep the bottom-left third calm and a little darker so a large title can be laid over it. Fill the whole frame, no border. Grandpa (a cheerful older man, bald with a white mustache, a green sweater vest over a checked shirt) sits at a table in front of a tall birthday cake on one side and a huge jar of candy on the other, his eyes going from one to the other, rubbing his chin and grinning, while Rosy (an 8-year-old girl, light-brown skin, curly dark-brown hair in two puffs with yellow hair ties, a coral-pink T-shirt with a small white star, denim dungaree shorts, white sneakers) and Tim (her 7-year-old brother, light-brown skin, short black hair, a mint-green hoodie, beige shorts, red sneakers) lean in from both sides waiting for his choice. Style: bright, friendly picture-book illustration for 7-year-olds, soft gouache with cut-paper texture, rounded simple shapes, warm cosy shop light, cheerful and calm, original design. Palette leaning on plum #4a1f4f, ribbon gold #f7c873, raspberry #a3255b, mint #8fd9c2 and cornflower blue #3157a8 on warm cream #fff6ec. No text, letters, numbers, logos or watermarks.
+```
+
+### `cover-3.webp` · Full-screen cover · 1600×900
+*Used in:* The opening slide of Lesson 3 in the presentation
+
+```text
+Cinematic wide full-screen picture for a class screen. Put the faces and the action in the middle and right side; keep the bottom-left third calm and a little darker so a large title can be laid over it. Fill the whole frame, no border. A bright front door has just swung open: Mrs. Green (a friendly neighbor in her fifties, short red hair, a green apron with flour on it) stands on the doorstep holding a tray of pastries and Mr. Hill (an older neighbor, grey flat cap, brown jacket, a small walking stick) stands beside her with a bag of nuts, both beaming. Seen from inside the house, with Rosy (an 8-year-old girl, light-brown skin, curly dark-brown hair in two puffs with yellow hair ties, a coral-pink T-shirt with a small white star, denim dungaree shorts, white sneakers) and Tim (her 7-year-old brother, light-brown skin, short black hair, a mint-green hoodie, beige shorts, red sneakers) peeking round the door in surprise. Style: bright, friendly picture-book illustration for 7-year-olds, soft gouache with cut-paper texture, rounded simple shapes, warm cosy shop light, cheerful and calm, original design. Palette leaning on plum #4a1f4f, ribbon gold #f7c873, raspberry #a3255b, mint #8fd9c2 and cornflower blue #3157a8 on warm cream #fff6ec. No text, letters, numbers, logos or watermarks.
+```
+
+### `cover-4.webp` · Full-screen cover · 1600×900
+*Used in:* The opening slide of Lesson 4 in the presentation
+
+```text
+Cinematic wide full-screen picture for a class screen. Put the faces and the action in the middle and right side; keep the bottom-left third calm and a little darker so a large title can be laid over it. Fill the whole frame, no border. A big mysterious gift box with a raspberry ribbon on the shop counter, its lid lifted a little by itself, warm golden light spilling out; a round wooden clock with no numbers on the wall behind. Rosy (an 8-year-old girl, light-brown skin, curly dark-brown hair in two puffs with yellow hair ties, a coral-pink T-shirt with a small white star, denim dungaree shorts, white sneakers) and Tim (her 7-year-old brother, light-brown skin, short black hair, a mint-green hoodie, beige shorts, red sneakers) hold their ears close to the box, eyes wide with curiosity. Style: bright, friendly picture-book illustration for 7-year-olds, soft gouache with cut-paper texture, rounded simple shapes, warm cosy shop light, cheerful and calm, original design. Palette leaning on plum #4a1f4f, ribbon gold #f7c873, raspberry #a3255b, mint #8fd9c2 and cornflower blue #3157a8 on warm cream #fff6ec. No text, letters, numbers, logos or watermarks.
+```
+
+### `cover-5.webp` · Full-screen cover · 1600×900
+*Used in:* The opening slide of Lesson 5 in the presentation
+
+```text
+Cinematic wide full-screen picture for a class screen. Put the faces and the action in the middle and right side; keep the bottom-left third calm and a little darker so a large title can be laid over it. Fill the whole frame, no border. Rosy (an 8-year-old girl, light-brown skin, curly dark-brown hair in two puffs with yellow hair ties, a coral-pink T-shirt with a small white star, denim dungaree shorts, white sneakers) and Tim (her 7-year-old brother, light-brown skin, short black hair, a mint-green hoodie, beige shorts, red sneakers) hurry to finish a handmade flower card at a craft table covered in colored paper, crayons rolling everywhere, both glancing over their shoulders at the door, where the shadow of Mom (a woman in her thirties, light-brown skin, shoulder-length wavy black hair, a mustard-yellow cardigan over a white top) coming home can be seen through the frosted glass. Style: bright, friendly picture-book illustration for 7-year-olds, soft gouache with cut-paper texture, rounded simple shapes, warm cosy shop light, cheerful and calm, original design. Palette leaning on plum #4a1f4f, ribbon gold #f7c873, raspberry #a3255b, mint #8fd9c2 and cornflower blue #3157a8 on warm cream #fff6ec. No text, letters, numbers, logos or watermarks.
+```
+
+### `cover-6.webp` · Full-screen cover · 1600×900
+*Used in:* The opening slide of Lesson 6 in the presentation
+
+```text
+Cinematic wide full-screen picture for a class screen. Put the faces and the action in the middle and right side; keep the bottom-left third calm and a little darker so a large title can be laid over it. Fill the whole frame, no border. Mom (a woman in her thirties, light-brown skin, shoulder-length wavy black hair, a mustard-yellow cardigan over a white top) stands with her eyes covered by both hands, smiling and about to peek. In front of her Rosy (an 8-year-old girl, light-brown skin, curly dark-brown hair in two puffs with yellow hair ties, a coral-pink T-shirt with a small white star, denim dungaree shorts, white sneakers) and Tim (her 7-year-old brother, light-brown skin, short black hair, a mint-green hoodie, beige shorts, red sneakers) hold a big wrapped present with a ribbon, barely able to keep still, with a bunch of flowers on the table beside them. Style: bright, friendly picture-book illustration for 7-year-olds, soft gouache with cut-paper texture, rounded simple shapes, warm cosy shop light, cheerful and calm, original design. Palette leaning on plum #4a1f4f, ribbon gold #f7c873, raspberry #a3255b, mint #8fd9c2 and cornflower blue #3157a8 on warm cream #fff6ec. No text, letters, numbers, logos or watermarks.
+```
+
+### `cover-big.webp` · Full-screen cover · 1600×900
+*Used in:* The opening slide of Big review in the presentation
+
+```text
+Cinematic wide full-screen picture for a class screen. Put the faces and the action in the middle and right side; keep the bottom-left third calm and a little darker so a large title can be laid over it. Fill the whole frame, no border. A warm birthday surprise in a decorated living room: Grandma (a smiling older woman, white hair in a bun, round gold glasses, a lavender cardigan with pearl buttons) throws her hands up in happy surprise in the doorway, while Rosy (an 8-year-old girl, light-brown skin, curly dark-brown hair in two puffs with yellow hair ties, a coral-pink T-shirt with a small white star, denim dungaree shorts, white sneakers), Tim (her 7-year-old brother, light-brown skin, short black hair, a mint-green hoodie, beige shorts, red sneakers), Billy (Rosy’s 2-year-old baby brother, curly black hair, red overalls), Mom (a woman in her thirties, light-brown skin, shoulder-length wavy black hair, a mustard-yellow cardigan over a white top), Dad (a man in his thirties, light-brown skin, short black hair and a short neat beard, a light-blue shirt) and Grandpa (a cheerful older man, bald with a white mustache, a green sweater vest over a checked shirt) cheer around a table with a lit birthday cake and a basket full of wrapped presents, balloons and ribbons in the air. Style: bright, friendly picture-book illustration for 7-year-olds, soft gouache with cut-paper texture, rounded simple shapes, warm cosy shop light, cheerful and calm, original design. Palette leaning on plum #4a1f4f, ribbon gold #f7c873, raspberry #a3255b, mint #8fd9c2 and cornflower blue #3157a8 on warm cream #fff6ec. No text, letters, numbers, logos or watermarks.
+```
 
 ### `hero.webp` · Hero (wide scene) · 1920×1080
 *Used in:* Landing page, presentation start screen

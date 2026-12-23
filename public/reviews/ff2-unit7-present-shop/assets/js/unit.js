@@ -170,7 +170,8 @@
       ],
       song: { title: "Our neighbors", titleVi: "Hàng xóm của chúng mình", page: 58,
         note: "Sing the song with the class from the Student Book. Listen for neighbor, pastries, nuts, tie and buy.",
-        noteVi: "Hát bài hát cùng cả lớp theo sách học sinh. Lắng nghe các từ neighbor, pastries, nuts, tie và buy." },
+        noteVi: "Hát bài hát cùng cả lớp theo sách học sinh. Lắng nghe các từ neighbor, pastries, nuts, tie và buy.",
+        listenFor: [["neighbor", img("neighbor")], ["pastries", img("pastries")], ["nuts", img("nuts")], ["tie", img("tie")], ["buy", img("buy")]] },
       neighbors: [
         { who: "Mrs. Green", vi: "Cô Green", he: "She", image: img("mrs-green"), likes: "pastries", likesVi: "bánh ngọt", gift: "pastries", gift1: img("pastries") },
         { who: "Mr. Hill", vi: "Chú Hill", he: "He", image: img("mr-hill"), likes: "nuts", likesVi: "các loại hạt", gift: "nuts", gift1: img("nuts") },
@@ -208,7 +209,12 @@
         w("glass", "cái cốc thủy tinh", "glass", "A glass of milk.", "Một cốc sữa.", { tag: "gl", extra: true }),
         w("slide", "cầu trượt", "slide", "I like the slide.", "Mình thích cầu trượt.", { tag: "sl", extra: true }),
       ],
-      chant: { en: "A clock, gloves and slippers. Presents for my family!", vi: "Đồng hồ, găng tay và dép. Quà cho gia đình mình!" },
+      chant: { en: "A clock, gloves and slippers. Presents for my family!", vi: "Đồng hồ, găng tay và dép. Quà cho gia đình mình!",
+        title: "Presents for my family", titleVi: "Quà cho gia đình mình",
+        lines: [["Clap, clap, clap! Here is a clock.", "Vỗ tay nào! Đây là cái đồng hồ.", img("clock")],
+          ["Look at the gloves and the glass.", "Nhìn đôi găng tay và cái cốc.", img("gloves")],
+          ["Slippers, slippers, by the slide.", "Dép ơi dép, ở cạnh cầu trượt.", img("slippers")],
+          ["A clock, gloves and slippers. Presents for my family!", "Đồng hồ, găng tay và dép. Quà cho gia đình mình!", img("present")]] },
       grammar: { title: "Blend the sounds", titleVi: "Đọc liền hai âm", steps: [
         { step: "Step 1 · cl", title: "c + l = cl", titleVi: "c + l = cl", formula: "c + l + ock → clock",
           arrows: [["c … l", "cl", "Đọc c và l thật nhanh, liền nhau."], ["cl + ock", "clock", "Ghép cl với phần còn lại."]],
