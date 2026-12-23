@@ -1,0 +1,161 @@
+/* Concert Lights, Family and Friends 4 Unit 2 presentation mode: the garden concert on a class screen.
+   Layout comes from ../_kit/present-base.css; this file sets its variables, then dresses the slides like the review page:
+   velvet violet, stage gold, plum curtains, pictures framed like stage photos, footlights, and a dark stage for the spotlights. */
+:root {
+  --display: "Lalezar", "Lexend", sans-serif;
+  --read: "Lexend", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --hand: "Patrick Hand", "Lexend", cursive;
+
+  --bg: #fbf4ea; --ink: #1d1029; --ink-2: #54456a; --card: #fffdf9; --edge: #e3d6c6;
+  --bar: #24123a; --bar-ink: #fff;
+  --main: #ffc94a; --main-edge: #c9921a; --main-ink: var(--ink);
+  --good: #1e7a4c; --good-edge: #145a37; --good-pale: #d9f2e3; --bad: #b3261e;
+  --focus: #4f8fd8;
+  --c-ask: #ffe3a3; --c-be: #e2cdf2; --c-who: #c5e7ee; --c-key: #ffd2c2;
+
+  --tint: #ffc94a; --tint-mid: #ffe8ad; --tint-pale: #fff6dc; --tint-edge: #c9921a; --tint-ink: var(--ink);
+}
+[data-tint="gold"]  { --tint: #ffc94a; --tint-mid: #ffe8ad; --tint-pale: #fff6dc; --tint-edge: #c9921a; --tint-ink: #1d1029; }
+[data-tint="plum"]  { --tint: #6b2e8a; --tint-mid: #e2cdf2; --tint-pale: #f5edfa; --tint-edge: #4e1f66; --tint-ink: #fff; }
+[data-tint="coral"] { --tint: #c4532f; --tint-mid: #ffd2c2; --tint-pale: #fff0ea; --tint-edge: #963a1d; --tint-ink: #fff; }
+[data-tint="teal"]  { --tint: #17677f; --tint-mid: #c5e7ee; --tint-pale: #eaf6f9; --tint-edge: #0f4c5e; --tint-ink: #fff; }
+[data-tint="rose"]  { --tint: #b33a66; --tint-mid: #f8cfdf; --tint-pale: #fdeef4; --tint-edge: #86264a; --tint-ink: #fff; }
+[data-tint="sky"]   { --tint: #2f6bb5; --tint-mid: #cfe0f6; --tint-pale: #edf4fc; --tint-edge: #1f4f8a; --tint-ink: #fff; }
+[data-tint="stage"] { --tint: #24123a; --tint-mid: #e2d8ee; --tint-pale: #f4eff9; --tint-edge: #140a20; --tint-ink: #fff; }
+
+/* ---------- the concert's own surfaces ---------- */
+.pv-body { font-family: var(--read); background-color: var(--bg); }
+[lang="vi"] { font-family: var(--hand); }
+.pv-start-shade { background: radial-gradient(ellipse 70% 90% at 25% 70%, rgba(36, 18, 58, .9) 0%, rgba(36, 18, 58, .55) 55%, rgba(36, 18, 58, .1) 100%); }
+.pv-start-card { border-radius: 16px; background: var(--card); color: var(--ink); box-shadow: 0 0 0 6px #24123a, 0 22px 44px -18px rgba(0, 0, 0, .7); }
+.pv-start-title { font-family: var(--display); font-weight: 400; color: #24123a; }
+.pv-start-title span { font-family: var(--read); font-weight: 600; color: #6b2e8a; }
+.pv-top { background: #24123a; box-shadow: 0 3px 0 #6b2e8a; }
+.pv-mission { border-radius: 14px; background: var(--card); box-shadow: 0 0 0 3px var(--tint-mid), 0 14px 24px -18px rgba(0, 0, 0, .5); }
+.pv-mission-pic { border-radius: 10px; }
+.pv-pic.is-photo { padding: 12px 12px 30px; border-radius: 6px; background: #fff; box-shadow: 0 18px 30px -18px rgba(0, 0, 0, .6); }
+.pv-pic.is-photo img { border-radius: 2px; }
+.pv-example { border-radius: 14px; background: var(--tint-pale); box-shadow: 0 0 0 2px var(--tint-mid); }
+.pv-slide h2, .pv-word, .pv-cover-title { font-family: var(--display); font-weight: 400; }
+.pv-kicker, .pv-cover-kicker { display: none; }
+.pv-trail { background: #24123a; }
+.pv-scrub-tip { background: #24123a; color: #fff; }
+.pv-bar-show { background: #24123a; color: #fff; }
+.pv-mini span { background: #ffc94a; }
+.pv-chip { border-radius: 10px; }
+.pv-bubble { border-radius: 18px; }
+
+/* lesson opening and review: plan quarters on a dark stage with gold numbers, the badge a concert ticket */
+.pv-intro, .pv-quad, .pv-storyall-grid > li { background: #24123a; }
+.pv-quad { border-radius: 16px; }
+.pv-quad .pv-plan-num { border-radius: 50%; background: #ffc94a; color: #1d1029; font-family: var(--display); font-weight: 400; }
+.pv-quad .pv-plan-icon svg { stroke: #ffc94a; }
+.pv-quad-label, .pv-quad-main, .pv-quad-count b, .pv-intro-badge .pv-intro-title, .pv-cover-hero, .pv-cover-chip, .pv-review-name, .pv-rmap-name, .pv-cando-name { font-weight: 400; }
+.pv-quad.is-here { box-shadow: inset 0 0 0 6px #ffc94a; }
+.pv-intro-badge { border-radius: 18px; background: #fff6dc; box-shadow: 0 0 0 8px #24123a, 0 0 0 12px #6b2e8a, 0 24px 46px -14px rgba(0, 0, 0, .7); }
+.pv-intro-num { border-radius: 50%; background: #24123a; color: #ffc94a; font-weight: 400; }
+.pv-intro-badge .pv-intro-title { color: #24123a; }
+.pv-cover-full .pv-cover-count { background: #ffc94a; color: #1d1029; }
+.pv-review-grid li, .pv-rmap li, .pv-cando-list > li { border-radius: 14px; }
+.pv-review-grid img, .pv-rmap img { border-radius: 10px; }
+.pv-goal-list.is-done .pv-goal-check { border-radius: 50%; border-color: #c9921a; background: #ffc94a; }
+.pv-goal-list.is-done .pv-goal-check svg { stroke: #1d1029; }
+.pv-cando-list > li.is-ticked { background: #fff6dc; }
+.pv-cando-done img { border-radius: 16px; box-shadow: 0 0 0 8px #24123a, 0 0 0 12px #ffc94a; }
+.pv-cando-done .pv-big { color: #24123a; }
+
+/* ---------- the unit's own slides ---------- */
+.cl-hear { display: inline-flex; align-items: center; gap: 10px; justify-self: start; min-height: 52px; padding: 8px 18px; border: 0; border-radius: 999px;
+  background: #ffc94a; color: #1d1029; font: 600 clamp(17px, 1.8vw, 22px)/1.2 var(--read); cursor: pointer; }
+.cl-hear svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.cl-hear svg path:first-child { fill: currentColor; }
+.cl-hear [lang="vi"] { color: #1d1029; }
+.cl-say { margin: .2em 0 0; font-weight: 600; font-size: clamp(19px, 2.2vw, 28px); color: var(--ink-2); }
+.pv-slide mark { padding: 0 .15em; border-radius: 6px; background: #ffe3a3; color: inherit; }
+.is-new { animation: cl-in .45s ease both; }
+@keyframes cl-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* the dark stage: four players, a spotlight comes on for each one */
+.pv-darkstage { display: grid; align-content: center; gap: 2vh; }
+.pv-darkstage .pv-text { justify-items: center; text-align: center; }
+.cl-stage { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1.6vw, 24px); width: min(1500px, 94vw); margin: 0; padding: clamp(14px, 2vw, 28px);
+  list-style: none; border-radius: 22px; background: radial-gradient(ellipse 80% 70% at 50% 0%, #3a2157, #140a20 75%); }
+.cl-player { position: relative; display: grid; justify-items: center; gap: 8px; padding: 10px; border-radius: 16px; cursor: pointer; }
+.cl-player img { position: relative; width: 100%; height: 34vh; object-fit: cover; border-radius: 12px; filter: brightness(.2) saturate(.3); transition: filter .5s ease; }
+.cl-player b { position: relative; font: 400 clamp(22px, 2.6vw, 36px)/1 var(--display); color: #8c7aa6; }
+.cl-beam { position: absolute; inset: -10px 0 0; clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%); background: linear-gradient(rgba(255, 236, 170, .5), rgba(255, 236, 170, 0)); opacity: 0; transition: opacity .5s ease; }
+.cl-player.is-on { cursor: default; }
+.cl-player.is-on img { filter: none; }
+.cl-player.is-on b { color: #ffc94a; }
+.cl-player.is-on .cl-beam { opacity: 1; }
+.cl-said { font: 400 clamp(30px, 4.2vw, 58px)/1.15 var(--display); color: #24123a; }
+@media (max-width: 760px) { .cl-stage { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cl-player img { height: 20vh; } }
+
+/* Lucy's calendar */
+.pv-calendar { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(14px, 2.4vw, 36px); align-items: center; }
+.cl-cal { padding: clamp(10px, 1.4vw, 20px); border-radius: 18px; background: #fff; box-shadow: 0 0 0 4px #24123a; }
+.cl-month { margin: 0 0 .3em; font: 400 clamp(24px, 3vw, 40px)/1 var(--display); color: #6b2e8a; }
+.cl-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; margin: 0; padding: 0; list-style: none; }
+.cl-day { display: grid; align-content: start; justify-items: center; min-height: 8.4vh; padding: 4px 2px; border-radius: 8px; background: #f6f0e8; font-size: clamp(12px, 1.1vw, 16px); text-align: center; line-height: 1.1; }
+.cl-day b { font-size: clamp(14px, 1.4vw, 20px); }
+.cl-day.has-ev { background: #ffc94a; cursor: pointer; font-weight: 600; }
+.cl-day.has-ev.is-now { background: #6b2e8a; color: #fff; box-shadow: 0 0 0 4px #e2cdf2; }
+.cl-day.has-ev.is-done { background: #e2cdf2; }
+.cl-day.is-today { background: #24123a; color: #fff; }
+.pv-calendar .pv-text { justify-items: start; }
+.cl-evpic { width: 100%; max-height: 34vh; object-fit: cover; border-radius: 14px; }
+.cl-line { margin: 0; font: 600 clamp(22px, 2.6vw, 34px)/1.3 var(--read); }
+.cl-whens { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: clamp(20px, 2.2vw, 30px); }
+.cl-whens b { padding: 0 10px; border-radius: 999px; background: #ffc94a; color: #1d1029; font-weight: 600; }
+@media (max-width: 760px) { .pv-calendar { grid-template-columns: 1fr; } }
+
+/* song taps, chant, poem */
+.cl-taps { display: flex; flex-wrap: wrap; gap: 12px; margin: .4em 0 0; padding: 0; list-style: none; }
+.cl-taps li { min-height: 60px; padding: 10px 22px; border-radius: 999px; background: #fff; color: #1d1029; font: 400 clamp(22px, 2.6vw, 34px)/1.2 var(--display); cursor: pointer; box-shadow: 0 0 0 3px #e2cdf2; }
+.cl-taps li.is-on { background: #ffc94a; box-shadow: 0 0 0 3px #c9921a; }
+.cl-chant, .cl-verse { font-size: clamp(24px, 3vw, 40px); line-height: 1.4; color: #1d1029; }
+.cl-verse-no { margin: 0; font: 400 clamp(18px, 2vw, 26px)/1 var(--display); color: #ffc94a; }
+.cl-ideas { display: flex; flex-wrap: wrap; gap: 10px; margin: .4em 0 0; padding: 0; list-style: none; }
+.cl-ideas li { padding: 8px 18px; border-radius: 999px; background: #ffc94a; color: #1d1029; font: 600 clamp(20px, 2.2vw, 30px)/1.2 var(--read); }
+.pv-poem { display: grid; gap: 1.4vh; align-content: center; }
+.cl-poem-title { margin: 0; text-align: center; font: 400 clamp(26px, 3.2vw, 44px)/1.1 var(--display); color: #24123a; }
+.cl-poem { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 20px); margin: 0; padding: 0; list-style: none; }
+.cl-poem li { display: grid; grid-template-columns: 30% 1fr; gap: 10px; align-items: center; padding: 10px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 2px #e2cdf2; }
+.cl-poem img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; }
+.cl-poem p { margin: 0; font-size: clamp(16px, 1.5vw, 22px); line-height: 1.35; }
+@media (max-width: 900px) { .cl-poem { grid-template-columns: 1fr; } }
+
+/* choices: poem questions, listening, true or false, double or not */
+.pv-poemqa, .pv-radio, .pv-tf, .pv-ing, .pv-write { display: grid; gap: 1.6vh; align-content: center; justify-items: center; text-align: center; }
+.cl-opts { display: grid; gap: 12px; width: min(1100px, 92vw); margin: 0; padding: 0; list-style: none; }
+.cl-opts.is-two { grid-template-columns: 1fr 1fr; }
+.cl-opts li { min-height: 64px; padding: 14px 20px; border-radius: 16px; background: #fff; color: #1d1029; font: 600 clamp(20px, 2.4vw, 32px)/1.25 var(--read); cursor: pointer; box-shadow: 0 0 0 3px #e2cdf2; }
+.cl-opts li [lang="vi"] { display: block; font-size: .8em; color: var(--ink-2); }
+.cl-opts li.is-miss { opacity: .35; cursor: default; }
+.cl-opts li.is-right { background: #d9f2e3; box-shadow: 0 0 0 4px #1e7a4c; cursor: default; }
+.cl-opts li.is-off { opacity: .4; cursor: default; }
+.cl-radio-head { display: grid; justify-items: center; gap: 8px; }
+.cl-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(8px, 1.2vw, 18px); width: min(1500px, 94vw); margin: 0; padding: 0; list-style: none; }
+.cl-cards li { border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 0 0 3px #e2cdf2; cursor: pointer; }
+.cl-cards img { width: 100%; height: 26vh; object-fit: cover; }
+.cl-cards li.is-miss { opacity: .3; cursor: default; }
+.cl-cards li.is-right { box-shadow: 0 0 0 6px #1e7a4c; cursor: default; }
+.cl-cards li.is-off { opacity: .35; cursor: default; }
+.cl-said { max-width: 70ch; }
+.cl-fix { margin: 0; font: 600 clamp(22px, 2.6vw, 34px)/1.3 var(--read); color: #1e7a4c; }
+.cl-rule { margin: 0; max-width: 60ch; font-weight: 600; font-size: clamp(18px, 2vw, 26px); color: var(--ink-2); }
+.cl-verb { color: #24123a; }
+.cl-ing { color: #6b2e8a; }
+.cl-why { margin: 0; font: 600 clamp(20px, 2.2vw, 30px)/1.3 var(--read); }
+.cl-model { display: grid; gap: 10px; justify-items: center; }
+@media (max-width: 760px) { .cl-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cl-cards img { height: 18vh; } .cl-opts.is-two { grid-template-columns: 1fr; } }
+
+/* on the immersive dark side, text stands white; cards inside keep the ink colour */
+[data-immersive] .pv-song .cl-say, [data-immersive] .pv-chant .cl-say, [data-immersive] .pv-verse .cl-say { color: rgba(255, 255, 255, .92); }
+[data-immersive] .pv-calwhole .cl-whens { color: #fff; }
+[data-immersive] .pv-bubble.cl-chant, [data-immersive] .pv-bubble.cl-verse { color: var(--ink); text-shadow: none; }
+[data-immersive] .cl-taps li, [data-immersive] .cl-ideas li { text-shadow: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
