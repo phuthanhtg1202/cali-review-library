@@ -1,0 +1,187 @@
+/* Ticket to Yesterday, Family and Friends 3 Unit 11: the class screen.
+   Layout comes from ../_kit/present-base.css; this file sets its variables, then dresses the slides as the review page does:
+   poster paper, square frames with a second ink behind them, dust cloths and a departure board. All artwork is in assets/img/. */
+:root {
+  --display: "Paytone One", system-ui, sans-serif;
+  --read: "Quicksand", system-ui, sans-serif;
+
+  --bg: #f3ead7; --ink: #201f14; --ink-2: #5a5640; --card: #fffaf0; --edge: #d8c9a6;
+  --bar: #38361b; --bar-ink: #fffaf0;
+  --main: #e7a32c; --main-edge: #a8731b; --main-ink: #201f14;
+  --good: #2f6b3a; --good-edge: #1f4a28; --good-pale: #e2ebd8; --bad: #8c2f39;
+  --focus: #2747a8;
+  --c-ask: #c3d0f5; --c-ask-ink: #201f14;
+  --c-be: #ffdc8f; --c-be-ink: #201f14;
+  --c-who: #cfe0c2; --c-who-ink: #201f14;
+  --c-key: #f2c2bd; --c-key-ink: #201f14;
+
+  --tint: #2747a8; --tint-mid: #c3d0f5; --tint-pale: #dfe5f8; --tint-edge: #1a327a; --tint-ink: #ffffff;
+}
+body { font-weight: 500; }
+[data-tint="ochre"]   { --tint: #e7a32c; --tint-mid: #ffdc8f; --tint-pale: #fbedc9; --tint-edge: #a8731b; --tint-ink: #201f14; }
+[data-tint="cobalt"]  { --tint: #2747a8; --tint-mid: #c3d0f5; --tint-pale: #dfe5f8; --tint-edge: #1a327a; --tint-ink: #ffffff; }
+[data-tint="oxblood"] { --tint: #8c2f39; --tint-mid: #f2c2bd; --tint-pale: #f5dcd9; --tint-edge: #621d25; --tint-ink: #ffffff; }
+[data-tint="sage"]    { --tint: #4d6e41; --tint-mid: #cfe0c2; --tint-pale: #e2ebd8; --tint-edge: #344d2c; --tint-ink: #ffffff; }
+[data-tint="teal"]    { --tint: #1d6a72; --tint-mid: #bfe0e0; --tint-pale: #dcefee; --tint-edge: #12474d; --tint-ink: #ffffff; }
+[data-tint="plum"]    { --tint: #6a3a72; --tint-mid: #dcc6e0; --tint-pale: #eee2f0; --tint-edge: #48264e; --tint-ink: #ffffff; }
+[data-tint="deep"]    { --tint: #38361b; --tint-mid: #d8c9a6; --tint-pale: #f3ead7; --tint-edge: #1d1c0d; --tint-ink: #fffaf0; }
+
+/* ---------- the icons ---------- */
+.pv-ico { width: 32px; height: 32px; object-fit: contain; flex: none; vertical-align: middle; }
+.pv-round .pv-ico { width: 40px; height: 40px; }
+.pv-cover-num .pv-ico, .pv-listen .pv-ico, .pv-act .pv-ico { width: 62%; height: 62%; }
+.pv-box-lid .pv-ico { grid-area: 1 / 1; width: 82%; height: 82%; opacity: .55; }
+.pv-no .pv-ico, .pv-yes .pv-ico, .pv-tick .pv-ico, .pv-odd-mark .pv-ico, .pv-verdict .pv-ico { width: 1.3em; height: 1.3em; }
+.ps-arrow .pv-ico, .pv-mark .pv-ico, .ps-then .pv-ico { width: 1.4em; height: 1.4em; }
+.pv-wheel-pin { width: clamp(36px, 6vmin, 72px); height: clamp(36px, 6vmin, 72px); border: 0; background: url(../img/ui/pin.webp) center / contain no-repeat; }
+.pv-keys-box summary { display: flex; align-items: center; gap: 10px; list-style: none; }
+.pv-keys-box summary::-webkit-details-marker { display: none; }
+.pv-keys-box[open] .pv-fold { transform: rotate(90deg); }
+.pv-tool[aria-pressed="true"] { box-shadow: inset 0 0 0 3px var(--main); }
+.pv-tool[aria-pressed="false"] .pv-ico { opacity: .45; }
+
+/* ---------- surfaces ---------- */
+.pv-show { background: var(--bg); }
+.pv-top, .pv-foot { background: var(--bar); color: var(--bar-ink); }
+.pv-where-chapter, .pv-big, .pv-cover-title, .pv-cover-num, .pv-ask, .pv-line, .pv-call { font-family: var(--display); font-weight: 400; }
+.pv-where-part { color: #e6dcc4; }
+.pv-tool { color: var(--ink); border-radius: 6px; }
+.pv-start { background: var(--bar); }
+.pv-start-shade { background: linear-gradient(90deg, rgba(30, 29, 14, .9) 0%, rgba(30, 29, 14, .45) 50%, rgba(30, 29, 14, 0) 100%); }
+.pv-start-card { background: var(--card); color: var(--ink); border: 4px solid var(--ink); border-radius: 2px; box-shadow: 12px 12px 0 var(--bad); }
+.pv-start-card .pv-start-title { font-family: var(--display); font-weight: 400; color: var(--bar); line-height: 1.2; }
+.pv-start-card .pv-start-title span { display: block; font: 700 .32em/1.4 var(--read); color: var(--ink-2); }
+.pv-mission { border-radius: 2px; box-shadow: 0 0 0 4px var(--tint); }
+.pv-mission-pic { border-radius: 2px; }
+.pv-pic.is-photo { padding: 0; border: 4px solid var(--ink); border-radius: 2px; box-shadow: 10px 10px 0 var(--tint); }
+.pv-pic.is-photo img { border-radius: 0; }
+.pv-tile { border: 4px solid var(--ink); border-radius: 2px; }
+.pv-tile img { border-radius: 0; }
+.pv-kicker { border-radius: 2px; }
+.pv-example { border-radius: 2px; border: 3px solid var(--ink); }
+.pv-chip { border-radius: 3px; }
+.pv-box-lid { border-radius: 2px; border: 4px dashed var(--main); background: var(--bar); color: #fff; }
+.pv-mini span { background: var(--main); }
+/* the right and wrong marks are pictures: no kit disc behind them */
+.pv-verdict.is-yes span, .pv-verdict.is-no span { background: none; width: auto; height: auto; }
+/* the answer bubble is tinted: its full stop and its Vietnamese line take the bubble's own ink */
+.pv-bubble-a .pv-mark, .pv-bubble-a .pv-vi { color: var(--tint-ink); }
+
+/* big pictures: a picture that leads a slide stands as tall as the screen allows */
+.pv-slide > .pv-pic img { height: min(62vh, 700px); max-width: min(48vw, 940px); object-fit: cover; }
+.pv-slide[data-layout="stack"] > .pv-pic img { height: min(42vh, 500px); max-width: 80vw; }
+
+/* ---------- this unit’s own slides ---------- */
+.pz-cover, .pz-departures, .pz-stamp, .pz-halls, .pz-song, .pz-text, .pz-whole, .pz-frames, .pz-writing, .pz-ticket { display: grid; justify-items: center; align-content: center; gap: clamp(8px, 1.8vmin, 22px); width: 100%; text-align: center; }
+.pz-departures h2, .pz-stamp h2, .pz-halls h2, .pz-song h2, .pz-text h2, .pz-whole h2, .pz-frames h2, .pz-writing h2, .pz-ticket h2 { margin: 0; font: 400 var(--t-head)/1.3 var(--display); color: var(--bar); }
+.pz-departures h2 [lang="vi"], .pz-stamp h2 [lang="vi"], .pz-halls h2 [lang="vi"], .pz-song h2 [lang="vi"], .pz-text h2 [lang="vi"], .pz-whole h2 [lang="vi"], .pz-frames h2 [lang="vi"], .pz-writing h2 [lang="vi"], .pz-ticket h2 [lang="vi"] { font: 700 .55em var(--read); color: var(--ink-2); margin-left: .6em; }
+
+.pz-cover { position: relative; justify-items: stretch; align-content: end; height: 100%; min-height: 70vh; overflow: hidden; border: 4px solid var(--ink); text-align: left; }
+.pz-cover-pic { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pz-cover-text { position: relative; padding: clamp(14px, 2.6vmin, 30px) clamp(20px, 4vmin, 48px); background: var(--tint); color: var(--tint-ink); }
+.pz-cover-text h2 { margin: 0; font: 400 clamp(36px, 8vmin, 100px)/1.2 var(--display); }
+.pz-cover-text [lang="vi"] { color: inherit; }
+.pz-cover-no { display: inline-block; margin: 0 0 6px; padding: 0 16px; border: 3px solid currentColor; font: 400 var(--t-read)/1.6 var(--display); }
+
+/* departure board */
+.pz-departures ol { display: grid; gap: clamp(8px, 1.4vmin, 16px); width: min(1200px, 100%); margin: 0; padding: clamp(10px, 2vmin, 24px); list-style: none; background: var(--bar); border: 4px solid var(--ink); box-shadow: 12px 12px 0 var(--tint); }
+.pz-departures li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: clamp(12px, 2vw, 28px); padding: 6px 12px; border-bottom: 2px solid rgba(255, 250, 240, .25); color: var(--bar-ink); text-align: left; }
+.pz-gate { display: grid; place-items: center; width: 1.9em; height: 1.9em; border-radius: 50%; background: var(--main); color: var(--main-ink); font: 400 var(--t-read)/1 var(--display); }
+.pz-dest { font: 400 var(--t-head)/1.3 var(--display); color: rgba(255, 250, 240, .55); }
+.pz-dest [lang="vi"] { display: block; font: 700 var(--t-read)/1.3 var(--read); color: inherit; }
+.pz-departures li.is-open .pz-dest { color: var(--bar-ink); }
+.pz-thumb { display: block; width: clamp(80px, 15vh, 150px); aspect-ratio: 4 / 3; border: 2px dashed rgba(255, 250, 240, .4); }
+.pz-departures li.is-open .pz-thumb { border: 3px solid var(--bar-ink); }
+.pz-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pz-departures li.is-new .pz-dest, .pz-departures li.is-new .pz-thumb img { animation: pz-flap .6s ease both; }
+@keyframes pz-flap { from { opacity: 0; transform: rotateX(80deg); } to { opacity: 1; transform: none; } }
+
+/* a picture and the words beside it */
+.pz-window { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: clamp(18px, 3vw, 48px); width: 100%; }
+.pz-frame { position: relative; margin: 0; width: min(48vw, 84vh); aspect-ratio: 4 / 3; border: 4px solid var(--ink); overflow: hidden; background: var(--card); box-shadow: 10px 10px 0 var(--tint); }
+.pz-frame > img:first-child { width: 100%; height: 100%; object-fit: cover; }
+
+/* dust cloths */
+.pz-cloth { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.pz-cloth.is-off { opacity: 0; transform: translateY(-101%); }
+.pz-cloth.is-off.is-lifting { animation: pz-lift .9s ease both; }
+@keyframes pz-lift { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-101%); } }
+
+/* the time lever */
+.pz-wipe > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pz-wipe > .pz-then { filter: sepia(.25); }
+.pz-wipe.is-now > .pz-then { clip-path: inset(0 0 0 100%); }
+.pz-wipe.is-wiping > .pz-then { animation: pz-wipe 1.4s ease both; }
+@keyframes pz-wipe { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 0 100%); } }
+.pz-era { display: inline-block; margin: 0; padding: 0 24px; background: #8c2f39; color: #fff; font: 400 var(--t-head)/1.5 var(--display); }
+.pz-era.is-now { background: #2747a8; }
+.pz-lines { margin: clamp(8px, 1.6vmin, 18px) 0; padding: 0; list-style: none; }
+.pz-lines li { margin-bottom: clamp(8px, 1.4vmin, 16px); font: 400 var(--t-head)/1.3 var(--display); }
+.pz-lines [lang="vi"] { display: block; font: 700 var(--t-read)/1.4 var(--read); color: var(--ink-2); }
+
+.pz-window mark, .pz-text mark { background: linear-gradient(transparent 20%, var(--main) 20% 90%, transparent 90%); color: var(--ink); padding: 0 .08em; }
+.pz-passage { margin: 0 0 .4em; font: 700 clamp(24px, 4.2vmin, 52px)/1.45 var(--read); }
+.pz-source { margin: 0; font-size: var(--t-small); color: var(--ink-2); }
+.pz-choices { display: flex; flex-wrap: wrap; gap: clamp(8px, 1.4vmin, 16px); margin: clamp(8px, 1.4vmin, 16px) 0; }
+.pz-choices button, .pz-hear { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 60px; padding: 6px 24px; border: 4px solid var(--ink); border-radius: 3px; background: var(--card); color: var(--ink); box-shadow: 4px 4px 0 var(--ink); font: 400 var(--t-read)/1.4 var(--display); cursor: pointer; }
+.pz-hear { background: var(--main); }
+.pz-hear span[lang="vi"] { font: 700 .7em var(--read); }
+.pz-choices button[aria-pressed="true"] { background: var(--main); }
+.pz-choices button.is-on, .pz-grid button.is-on { border-color: var(--good); background: var(--good-pale); box-shadow: 0 0 0 6px var(--good); }
+.pz-choices button.is-off { border-color: var(--bad); opacity: .35; }
+.pz-grid button.is-off { opacity: .3; }
+.pz-dots { display: flex; gap: 10px; margin: 8px 0; padding: 0; list-style: none; }
+.pz-dots li { width: 20px; height: 20px; border-radius: 50%; border: 3px solid var(--ink); }
+.pz-dots li.is-on { background: var(--tint); }
+
+/* grids of pictures */
+.pz-grid { --cols: 3; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: clamp(10px, 1.8vmin, 22px); width: min(1500px, 100%, 136vh); margin: 0; padding: 0; list-style: none; }
+.pz-grid.n-4 { --cols: 4; }
+.pz-grid.n-8 { --cols: 4; }
+.pz-grid.n-9 { --cols: 5; }
+.pz-grid.n-12 { --cols: 4; width: min(1500px, 100%, 112vh); }
+.pz-grid li { display: grid; gap: 4px; justify-items: center; align-content: start; }
+.pz-grid li > img, .pz-grid li > button, .pz-hole-pic { width: 100%; aspect-ratio: 4 / 3; border: 4px solid var(--ink); background: var(--card); }
+.pz-grid li > img, .pz-grid button > img:first-child { object-fit: cover; }
+.pz-grid li > button { position: relative; padding: 0; overflow: hidden; cursor: pointer; }
+.pz-grid button > img:first-child { width: 100%; height: 100%; }
+.pz-grid b { font: 400 var(--t-read)/1.3 var(--display); min-height: 1.3em; }
+.pz-grid li.is-now > img, .pz-grid li.is-now > .pz-hole-pic { border-color: var(--tint); box-shadow: 0 0 0 6px var(--tint); }
+.pz-grid.n-6 li > img, .pz-grid.n-6 li > button, .pz-grid.n-6 .pz-hole-pic { max-height: 26vh; }
+.pz-grid.n-8 .pz-hole-pic, .pz-grid.n-9 .pz-hole-pic { max-height: 24vh; }
+.pz-grid.n-12 li > button { max-height: 17vh; }
+.pz-hole-pic { position: relative; display: block; }
+.pz-hole-pic > img:first-child { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pz-stamp li:not(.is-on) .pz-hole-pic > img:first-child { opacity: .35; filter: grayscale(1); }
+.pz-mark { position: absolute; right: -10px; bottom: -10px; width: clamp(34px, 6vmin, 64px); height: clamp(34px, 6vmin, 64px); object-fit: contain; }
+.pz-hole em { position: absolute; left: 6px; top: 4px; padding: 0 10px; background: var(--main); font: 400 var(--t-small)/1.6 var(--display); font-style: normal; }
+.pz-key { margin: 0; font: 400 var(--t-read)/1.5 var(--display); }
+.pz-key em { font-style: normal; color: var(--good); }
+
+.pz-text ol { display: grid; gap: clamp(8px, 1.6vmin, 18px); margin: 0; padding: 0; list-style: none; font: 700 clamp(24px, 4.4vmin, 56px)/1.4 var(--read); }
+.pz-text li.is-now { padding: 0 20px; box-shadow: 0 0 0 5px var(--tint); }
+.pz-text li [lang="vi"] { display: block; font-size: .55em; color: var(--ink-2); }
+.pz-whole ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; width: min(1500px, 100%); margin: 0; padding: 0; list-style: none; }
+.pz-whole li { padding: 8px; border: 3px solid var(--ink); background: var(--card); text-align: left; }
+.pz-whole li img { width: 100%; aspect-ratio: 16 / 9; max-height: 17vh; object-fit: cover; }
+.pz-whole li p { margin: 6px 0 0; font-size: clamp(18px, 2.2vmin, 28px); line-height: 1.45; }
+
+.pz-pickers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; width: min(1400px, 100%); }
+.pz-pickers .pz-choices { justify-content: center; }
+.pz-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 3vw, 40px); width: min(1400px, 100%); text-align: left; }
+.pz-card { padding: clamp(10px, 2vmin, 24px); border: 4px solid var(--ink); background: var(--card); box-shadow: 8px 8px 0 var(--main); }
+.pz-card h3 { margin: 0 0 6px; border-bottom: 3px dashed var(--ink); font: 400 var(--t-read)/1.6 var(--display); }
+.pz-card h3 [lang="vi"] { font: 700 .75em var(--read); color: var(--ink-2); }
+.pz-card p { margin: 0; font: 700 var(--t-read)/1.8 var(--read); }
+body.no-vi .pz-grid [lang="vi"], body.no-vi .pz-dest [lang="vi"] { display: none; }
+
+@media (max-width: 760px) {
+  .pz-window { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .pz-frame { width: min(86vw, 52vh); }
+  .pz-grid.n-12, .pz-grid.n-4, .pz-grid.n-8, .pz-grid.n-9 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pz-whole ol, .pz-cards, .pz-pickers { grid-template-columns: minmax(0, 1fr); }
+  .pz-thumb { width: 64px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
