@@ -1,0 +1,158 @@
+/* Picnic Trail, Family and Friends 3 Unit 2 presentation: the same watercolour paper, brick trail signs and picnic plates
+   as the review page. Every icon the slideshow would draw itself is replaced here by one of this unit's picture files. */
+:root {
+  --display: "Mali", cursive;
+  --read: "Quicksand", system-ui, sans-serif;
+  --bg: #fbf5e8; --ink: #2a201c; --ink-2: #5b463c; --card: #fffdf6; --edge: #e6d5b0;
+  --bar: #5c1f1e; --bar-ink: #fff;
+  --main: #f2b84b; --main-edge: #c8902a; --main-ink: #2a201c;
+  --good: #566b2f; --good-edge: #3b4b1f; --good-pale: #e2efd9; --bad: #a3332f;
+  --focus: #3d5480;
+  --c-ask: #cfe3f1; --c-ask-ink: #16323f; --c-be: #fbe0a0; --c-be-ink: #3a2a05; --c-who: #d4e8c6; --c-who-ink: #1f3a18; --c-key: #f7c3ad; --c-key-ink: #44140a;
+  --tint: #8e3533; --tint-mid: #e9bcb3; --tint-pale: #fbe4d8; --tint-edge: #6b2523; --tint-ink: #fff;
+}
+[data-tint="brick"] { --tint: #8e3533; --tint-mid: #e9bcb3; --tint-pale: #fbe4d8; --tint-edge: #6b2523; --tint-ink: #fff; }
+[data-tint="leaf"] { --tint: #566b2f; --tint-mid: #c3dcb9; --tint-pale: #e8f0df; --tint-edge: #3b4b1f; --tint-ink: #fff; }
+[data-tint="lake"] { --tint: #3d5480; --tint-mid: #b9d5e3; --tint-pale: #e2eff5; --tint-edge: #2a3b5c; --tint-ink: #fff; }
+[data-tint="coral"] { --tint: #a8452a; --tint-mid: #f3c0ac; --tint-pale: #fde8de; --tint-edge: #7d2f1b; --tint-ink: #fff; }
+[data-tint="plum"] { --tint: #6d3a63; --tint-mid: #dcc0d6; --tint-pale: #f3e6f0; --tint-edge: #4f2948; --tint-ink: #fff; }
+[data-tint="gold"] { --tint: #f2b84b; --tint-mid: #fbe0a0; --tint-pale: #fff2d3; --tint-edge: #c8902a; --tint-ink: #2a201c; }
+[data-tint="night"] { --tint: #5c1f1e; --tint-mid: #d9b4ae; --tint-pale: #f6e5e2; --tint-edge: #3b1312; --tint-ink: #fff; }
+
+.pv-show { background: var(--bg) url("../img/bg-paper.webp"); }
+.pv-start-shade { background: linear-gradient(100deg, rgba(40, 16, 10, .72) 0%, rgba(40, 16, 10, .42) 55%, rgba(40, 16, 10, .1) 100%); }
+.pv-start-card { border-radius: 26px; }
+.pv-mission { border-radius: 18px; box-shadow: 0 0 0 4px var(--tint); }
+.pv-mission-pic { border-radius: 50%; }
+.pv-pic.is-photo { padding: 10px; border-radius: 22px; background: var(--card); box-shadow: 0 16px 28px -18px rgba(60, 30, 10, .6); }
+.pv-example { border-radius: 16px; box-shadow: 0 0 0 3px var(--tint); }
+.pv-where-chapter, .pv-kicker { border-radius: 999px; }
+.pv-chip { border-radius: 12px; }
+.pv-tile, .pv-options li, .pv-recall li, .pv-gsteps li { border-radius: 18px; }
+
+/* big pictures: a picture-led slide shows its picture at nearly the full height of the screen */
+.pv-slide > .pv-pic img { height: min(72vh, 820px); max-width: min(48vw, 900px); }
+
+/* ---------- icons: the kit's own drawings are replaced by this unit's picture files ---------- */
+.pv-ic { width: 1.4em; height: 1.4em; object-fit: contain; vertical-align: middle; }
+.pv-listen, .pv-act { width: min(46vh, 34vw); height: min(46vh, 34vw); background: center/contain no-repeat; }
+.pv-listen { background-image: url("../img/icon-ear.webp"); }
+.pv-act { background-image: url("../img/icon-hand.webp"); }
+.pv-listen svg, .pv-act svg, .pv-no svg, .pv-yes svg, .pv-tick svg, .pv-odd-mark svg, .pv-box-lid svg, .pv-cover-num svg, .pv-verdict svg { display: none; }
+.pv-no { background: var(--card) url("../img/icon-cross.webp") center/80% no-repeat; }
+.pv-yes { background: var(--good-pale) url("../img/icon-check.webp") center/80% no-repeat; }
+.pv-tick { background: url("../img/icon-check.webp") center/contain no-repeat; }
+.pv-odd-mark { width: 30%; aspect-ratio: 1; background: url("../img/icon-cross.webp") center/contain no-repeat; }
+.pv-box-lid { background: url("../img/icon-box.webp") center/contain no-repeat; width: var(--th); height: var(--th); display: grid; place-items: center; }
+.pv-box-lid b { background: var(--card); color: var(--ink); border-radius: 999px; padding: 0 .4em; min-width: 1.6em; text-align: center; }
+.pv-cover-num { background-image: url("../img/icon-star.webp"); background-size: 60%; background-position: center; background-repeat: no-repeat; }
+.pv-verdict > span { width: 1.3em; height: 1.3em; display: inline-block; vertical-align: middle; margin-right: .3em; background: url("../img/icon-check.webp") center/contain no-repeat; }
+.pv-verdict.is-no > span { background-image: url("../img/icon-cross.webp"); }
+.pv-dot { border: 0; border-radius: 0; background: url("../img/icon-toggle-off.webp") center/contain no-repeat !important; box-shadow: none !important; width: 24px; height: 24px; }
+[aria-pressed="true"] > .pv-dot { background-image: url("../img/icon-toggle-on.webp") !important; }
+.pv-tool img, .pv-round img, .pv-back-link img, .pv-bar-show img { width: 26px; height: 26px; object-fit: contain; }
+.ps-then, .ps-arrow { font-size: 0; background: center/contain no-repeat; display: inline-block; }
+.ps-then { width: 48px; height: 36px; background-image: url("../img/icon-arrow-down.webp"); }
+.ps-arrow { width: 46px; height: 32px; background-image: url("../img/icon-arrow-right.webp"); }
+
+/* ---------- this unit's own slides ---------- */
+.pv-opening { position: absolute; inset: 0; width: 100%; max-width: none; max-height: none; }
+.pv-opening-pic { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pv-opening-card { position: absolute; left: 4%; bottom: 6%; max-width: 60%; padding: 24px 34px; border-radius: 28px; background: rgba(251, 245, 232, .96); }
+.pv-opening-card h2 { font: 700 var(--t-big)/1 var(--display); color: var(--tint); }
+.pv-opening-num { display: inline-block; margin: 0 0 8px; padding: 4px 18px; border-radius: 999px; background: var(--tint); color: var(--tint-ink); font: 700 var(--t-read)/1.2 var(--display); }
+
+.pv-plan, .pv-sorder, .pv-lreview, .pv-goals, .pv-webpage, .pv-chartslide, .pv-guessread, .pv-who3, .pv-capitals, .pv-frame, .pv-missword, .pv-lyrics { grid-template-columns: minmax(0, 1fr); text-align: center; gap: 2vh; }
+.pv-plan h2, .pv-sorder h2, .pv-lreview h2, .pv-goals h2, .pv-webpage h2, .pv-chartslide h2, .pv-guessread h2, .pv-who3 h2, .pv-capitals h2, .pv-frame h2, .pv-missword h2, .pv-lyrics h2 { font: 700 var(--t-head)/1.15 var(--display); }
+.pv-plan-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2vh 2vw; width: min(1300px, 100%); }
+.pv-plan-grid li { display: flex; gap: 20px; align-items: center; background: var(--card); border-radius: 26px; padding: 1.4vh 2vw; text-align: left; opacity: .55; }
+.pv-plan-grid li.is-open { opacity: 1; box-shadow: 0 0 0 4px var(--tint); }
+.pv-plan-grid img { width: min(22vh, 200px); aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
+.pv-plan-grid b { display: block; font: 700 var(--t-read)/1.2 var(--display); color: var(--tint); }
+.pv-plan-grid span { font: 700 var(--t-head)/1.15 var(--display); }
+
+.pv-sgrid { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.6vw; max-width: 1500px; }
+.pv-sgrid li { width: min(22vw, 34vh, 340px); }
+.pv-sgrid img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 20px; }
+.pv-sgrid b { display: block; font: 700 var(--t-read)/1.2 var(--display); }
+.pv-lreview .pv-sgrid li { width: min(18vw, 24vh, 260px); }
+.pv-lreview .pv-sgrid img { aspect-ratio: 1; border-radius: 50%; border: 8px solid var(--card); }
+
+.pv-tk { border: 4px solid var(--edge); border-radius: 22px; background: var(--card); color: var(--ink); font: 700 var(--t-read)/1.2 var(--display); padding: 1vh 1.4vw; cursor: pointer; min-height: 60px; }
+.pv-tk img { display: block; max-width: 100%; }
+.pv-sorder .pv-tk, .pv-guessread .pv-tk { padding: 8px; width: 100%; }
+.pv-sorder .pv-tk { position: relative; }
+.pv-badge { position: absolute; top: 12px; left: 12px; min-width: 2.2em; border-radius: 999px; background: var(--tint); color: var(--tint-ink); }
+.pv-badge:empty { display: none; }
+.pv-tk.is-on { border-color: var(--tint); background: var(--tint-pale); }
+.pv-tk.is-right { border-color: var(--good); background: var(--good-pale); }
+.pv-tk.is-out { opacity: .4; }
+.pv-tk.is-try { border-color: var(--bad); }
+.pv-opts, .pv-chips { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+.pv-listenpal .pv-opts .pv-tk img, .pv-who3 .pv-tk img { width: min(16vw, 20vh, 220px); height: min(16vw, 20vh, 220px); object-fit: cover; border-radius: 16px; }
+.pv-chart { border-collapse: separate; border-spacing: 10px; margin: 0 auto; font: 700 var(--t-read) var(--display); }
+.pv-chart th, .pv-chart td { background: var(--card); border-radius: 16px; padding: 8px 18px; }
+.pv-chart th img { display: block; margin: 0 auto; width: min(9vh, 90px); height: min(9vh, 90px); object-fit: cover; border-radius: 14px; }
+.pv-chart th span { display: block; font-size: .8em; }
+.pv-chart td .pv-ic { width: min(8vh, 80px); height: min(8vh, 80px); }
+.pv-lyrics ol { list-style: none; display: grid; gap: .3vh; }
+.pv-lyrics li { font: 700 min(4vh, 40px)/1.25 var(--display); padding: .2vh 24px; border-radius: 999px; }
+.pv-lyrics li.is-now { background: var(--tint); color: var(--tint-ink); }
+.pv-lyrics li.is-now [lang="vi"] { display: inline; margin-left: 18px; font-size: .55em; color: inherit; }
+.pv-passage-big { font: 700 var(--t-head)/1.35 var(--display); }
+.pv-proof { font: 700 var(--t-read)/1.3 var(--display); color: var(--good-edge); }
+.pv-webpage ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6vw; width: min(1500px, 100%); }
+.pv-webpage li { background: var(--card); border-radius: 22px; padding: 14px; }
+.pv-webpage li img { width: 100%; max-height: 22vh; object-fit: cover; border-radius: 14px; }
+.pv-webpage li b { font: 700 var(--t-read) var(--display); }
+.pv-webpage li p { font: 700 var(--t-small)/1.35 var(--read); }
+.pv-map6 li img { max-height: 16vh; }
+.pv-capline { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.pv-capline .pv-tk { font-size: var(--t-head); }
+.pv-email ol { list-style: none; display: grid; gap: 1vh; font: 700 var(--t-read)/1.3 var(--display); }
+.pv-frame li { font: 700 var(--t-head)/1.9 var(--display); }
+.pv-goals ul { display: grid; gap: 1.4vh; width: min(1100px, 100%); }
+.pv-goals li { display: flex; gap: 18px; align-items: center; background: var(--card); border-radius: 20px; padding: 1.2vh 24px; text-align: left; font: 700 var(--t-read)/1.2 var(--display); }
+.pv-goals li.is-done { box-shadow: 0 0 0 4px var(--good); }
+.pv-goals .pv-ic { width: min(7vh, 64px); height: min(7vh, 64px); }
+.pv-cando li { font-size: var(--t-small); padding: .6vh 20px; }
+.pv-badge-pic { width: min(24vh, 240px); margin: 0 auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+.pv-keys-box summary { list-style: none; }
+.pv-keys-box summary::-webkit-details-marker { display: none; }
+
+/* readable on every stop's colour, the gold one included */
+.pv-opening-card h2, .pv-plan-grid b { color: #8e3533; }
+.pv-plan-grid li { opacity: 1; box-shadow: 0 0 0 2px var(--edge); }
+.pv-plan-grid li.is-open { box-shadow: 0 0 0 5px var(--tint); }
+.pv-plan-grid li:not(.is-open) img { opacity: .45; }
+/* the two tallest slides fit a short classroom screen without being shrunk */
+.pv-cando ul { grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(1300px, 100%); }
+.pv-cando .pv-badge-pic { width: min(18vh, 180px); }
+.pv-struct .pv-line { font-size: min(var(--t-head), 5.4vh); }
+.pv-struct .pv-text { gap: 1vh; }
+.pv-struct .ps-rows { gap: .8vh; }
+.pv-struct .ps-then { height: 24px; }
+/* the hobby chart, sized for a short screen */
+.pv-chartslide { gap: 1vh; }
+.pv-chartslide .pv-chart { border-spacing: 6px; font-size: min(var(--t-small), 3vh); }
+.pv-chartslide .pv-chart th, .pv-chartslide .pv-chart td { padding: 2px 14px; }
+.pv-chartslide .pv-chart th img { width: 6vh; height: 6vh; }
+.pv-chartslide .pv-chart td .pv-ic { width: 5.4vh; height: 5.4vh; }
+.pv-chartslide .pv-tk { min-height: 48px; }
+.pv-teams { gap: 1vh; }
+.pv-teams .pv-tile img { max-height: 24vh; }
+/* answer bubble: every word in the bubble's own light ink */
+.pv-bubble-a [lang="vi"], .pv-bubble-a .b-plain { color: inherit; }
+.pv-chat-list li.is-old { opacity: .7; }
+/* song: picture beside the words to tap, not above them */
+.pv-slide.pv-song { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+.pv-song > .pv-pic img { height: min(58vh, 620px); max-width: 44vw; }
+/* room between picture tiles so their labels never touch */
+.pv-mystery .pv-grid, .pv-board .pv-grid { gap: clamp(30px, 5.5vh, 60px) clamp(34px, 4vw, 70px); --th: min(calc(44vh / var(--rows)), calc(40vw / var(--cols))); }
+.pv-bubble-a .pv-mark { color: inherit; }
+/* long hobby names wrap inside their own tile */
+.pv-mystery .pv-tile-name, .pv-board .pv-tile-name { width: max-content; max-width: calc(var(--th) + 12px); white-space: normal; text-align: center; line-height: 1.1; font-size: min(var(--t-small), calc(var(--th) * .17)); }
