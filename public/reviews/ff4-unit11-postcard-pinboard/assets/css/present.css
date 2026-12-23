@@ -1,0 +1,137 @@
+/* Postcard Pinboard, Family and Friends 4 Unit 11 presentation mode: Grandma Rosa's pinboard on a class screen.
+   Layout comes from ../_kit/present-base.css; this file sets its variables, then dresses the slides like the review page:
+   slate-teal ink on postcard cream, a cork strip for the bar, pictures pinned like postcards, perforated stamps for numbers,
+   a brick-red postmark for what is right. Bevan has one weight, so titles stay at 400. */
+:root {
+  --display: "Bevan", Georgia, serif;
+  --read: "Encode Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --hand: "Dancing Script", "Encode Sans", cursive;
+
+  --bg: #f4ead8; --ink: #1f2a2b; --ink-2: #4f5d5c; --card: #fffaf0; --edge: #d8c9ad;
+  --bar: #3f585a; --bar-ink: #fff;
+  --main: #ffcf6e; --main-edge: #c4901f; --main-ink: var(--ink);
+  --good: #3c6e2a; --good-edge: #2b521d; --good-pale: #e2f1d6; --bad: #a8402f;
+  --focus: #5b4a8c;
+  --c-ask: #ffe3a3; --c-be: #dcd3f2; --c-who: #d4ecc4; --c-key: #f6c6b8;
+
+  --tint: #ffcf6e; --tint-mid: #ffe8b5; --tint-pale: #fff6e3; --tint-edge: #c4901f; --tint-ink: var(--ink);
+}
+[data-tint="marigold"] { --tint: #ffcf6e; --tint-mid: #ffe8b5; --tint-pale: #fff6e3; --tint-edge: #c4901f; --tint-ink: #1f2a2b; }
+[data-tint="brick"]    { --tint: #a8402f; --tint-mid: #f6c6b8; --tint-pale: #fcefea; --tint-edge: #7f2c1f; --tint-ink: #fff; }
+[data-tint="sea"]      { --tint: #2f7a6a; --tint-mid: #cfeee3; --tint-pale: #eef8f4; --tint-edge: #205a4d; --tint-ink: #fff; }
+[data-tint="postal"]   { --tint: #5b4a8c; --tint-mid: #dcd3f2; --tint-pale: #f3f0fa; --tint-edge: #433569; --tint-ink: #fff; }
+[data-tint="plum"]     { --tint: #7a3a5e; --tint-mid: #f0d3e2; --tint-pale: #faf0f5; --tint-edge: #5a2844; --tint-ink: #fff; }
+[data-tint="moss"]     { --tint: #c7e3a8; --tint-mid: #e2f1d6; --tint-pale: #f4faee; --tint-edge: #55803a; --tint-ink: #1f2a2b; }
+[data-tint="slate"]    { --tint: #3f585a; --tint-mid: #d5e2e0; --tint-pale: #eef4f3; --tint-edge: #2c3f41; --tint-ink: #fff; }
+
+/* ---------- the pinboard's own surfaces ---------- */
+.pv-body { font-family: var(--read); background-color: var(--bg);
+  background-image: radial-gradient(rgba(63, 88, 90, .08) 1px, transparent 1.4px); background-size: 7px 7px; }
+.pv-start-shade { background: linear-gradient(100deg, rgba(31, 42, 43, .78) 0%, rgba(31, 42, 43, .4) 50%, rgba(31, 42, 43, .05) 100%); }
+.pv-start-card { border-radius: 6px; background: var(--card); color: var(--ink); border: 3px solid var(--ink); box-shadow: 7px 8px 0 rgba(0, 0, 0, .4); transform: rotate(-.8deg); }
+.pv-start-title { font-family: var(--display); font-weight: 400; color: #3f585a; }
+.pv-start-title span { font-family: var(--read); font-weight: 700; color: #a8402f; }
+.pv-top { background: #3f585a; border-bottom: 3px solid #1f2a2b; }
+.pv-mission { border-radius: 4px; background: var(--card); border: 2px solid var(--ink); box-shadow: 3px 4px 0 rgba(31, 42, 43, .3); }
+.pv-mission-pic { border-radius: 2px; border: 1px solid var(--edge); }
+.pv-pic.is-photo { padding: 10px 10px 26px; border-radius: 3px; background: #fff; border: 2px solid var(--ink); box-shadow: 5px 6px 0 rgba(31, 42, 43, .3); }
+.pv-pic.is-photo img { border-radius: 0; }
+.pv-example { border-radius: 8px; background: var(--tint-pale); box-shadow: 0 0 0 2px var(--tint-mid); }
+.pv-slide h2, .pv-word, .pv-cover-title { font-family: var(--display); font-weight: 400; }
+.pv-chip { border: 2px solid var(--ink); border-radius: 6px; }
+.pv-bubble { border-radius: 6px; border: 2px solid var(--ink); background: #fff; color: var(--ink); }
+.pv-tile { border-radius: 3px; border: 2px solid var(--ink); background: #fff; }
+.pv-kicker, .pv-cover-kicker { display: none; }
+.pv-where-chapter { font-family: var(--display); font-weight: 400; }
+.pv-foot { background: #c9955f; border-top: 3px solid #1f2a2b;
+  background-image: radial-gradient(#a8743f 1.2px, transparent 1.6px), radial-gradient(#d9ab78 1px, transparent 1.4px); background-size: 9px 9px, 13px 13px; background-position: 0 0, 4px 6px; }
+.pv-trail { background: rgba(255, 250, 240, .9); border-radius: 6px; }
+.pv-scrub-tip { border-radius: 4px; background: #1f2a2b; color: #fff; }
+.pv-bar-show { border-radius: 6px; background: #3f585a; color: #fff; }
+.pv-mini span { background: #a8402f; }
+.pv-end { border-radius: 6px; }
+
+/* ---------- today's plan, covers and reviews ---------- */
+.pv-intro, .pv-quad, .pv-storyall-grid > li { background: #3f585a; }
+.pv-quad { border-radius: 4px; }
+.pv-quad .pv-plan-num { border-radius: 2px; background: #ffcf6e; color: #1f2a2b; font-family: var(--display); font-weight: 400; box-shadow: 0 0 0 3px #fff, 0 0 0 5px rgba(31, 42, 43, .5); }
+.pv-quad .pv-plan-icon svg { stroke: #ffcf6e; }
+.pv-quad-label, .pv-quad-main, .pv-quad-count b, .pv-intro-badge .pv-intro-title, .pv-cover-hero, .pv-cover-chip, .pv-review-name, .pv-rmap-name, .pv-cando-name { font-weight: 400; }
+.pv-quad.is-here { box-shadow: inset 0 0 0 6px #a8402f; }
+.pv-intro-badge { border-radius: 4px; background: #fffaf0; border: 3px solid #1f2a2b; box-shadow: 8px 9px 0 rgba(0, 0, 0, .35); }
+.pv-intro-num { border-radius: 2px; background: #3f585a; color: #ffcf6e; font-weight: 400; }
+.pv-intro-badge .pv-intro-title { color: #3f585a; }
+.pv-cover-chip .pv-cover-num { border-radius: 2px; }
+.pv-cover-full .pv-cover-count { background: #a8402f; color: #fff; }
+.pv-review-grid li, .pv-rmap li, .pv-cando-list > li { border-radius: 4px; }
+.pv-review-grid img, .pv-rmap img { border-radius: 2px; border: 2px solid #1f2a2b; }
+
+/* ---------- this unit's own slides ---------- */
+.pp-hear { display: inline-flex; align-items: center; gap: .4em; justify-self: start; min-height: 52px; padding: .35em .9em; border: 2px solid var(--ink); border-radius: 8px;
+  background: var(--main); color: var(--ink); font: 700 clamp(18px, 2vw, 24px)/1.2 var(--read); cursor: pointer; }
+.pp-hear svg { width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-width: 2; }
+.pp-hear [lang="vi"] { color: var(--ink); }
+.pp-say { margin: .2em 0 0; font-weight: 700; font-size: clamp(19px, 2.2vw, 28px); color: var(--ink-2); }
+.pp-yn { display: flex; flex-wrap: wrap; gap: clamp(10px, 1.4vw, 18px); }
+.pp-choice { display: inline-flex; align-items: center; gap: .4em; min-height: 64px; padding: .3em 1em; border: 3px solid var(--ink); border-radius: 8px; background: #fff; color: var(--ink);
+  font: 400 clamp(24px, 3vw, 40px)/1.1 var(--display); cursor: pointer; box-shadow: 3px 3px 0 var(--ink); }
+.pp-choice [lang="vi"] { font: 600 .55em/1 var(--read); color: var(--ink-2); }
+.pp-choice:focus-visible { outline: 4px solid var(--focus); outline-offset: 3px; }
+.pp-choice.is-miss { opacity: .4; text-decoration: line-through; box-shadow: none; cursor: default; }
+
+/* pin it or not */
+.pp-who { display: inline-flex; align-items: center; gap: .6em; padding: .3em .8em .3em .3em; border: 2px solid var(--ink); border-radius: 999px; background: #fff; color: var(--ink); font-weight: 800; font-size: clamp(18px, 2vw, 24px); }
+.pp-who img { width: clamp(44px, 5vw, 64px); height: clamp(44px, 5vw, 64px); border-radius: 50%; object-fit: cover; }
+.pp-stamp { justify-self: start; margin: 0; padding: .15em .7em; border: 4px solid #3c6e2a; border-radius: 6px; color: #3c6e2a; background: #fff;
+  font: 400 clamp(30px, 4vw, 54px)/1.1 var(--display); transform: rotate(-4deg); }
+.pp-stamp.is-no { border-color: #a8402f; color: #a8402f; }
+.pp-stamp.is-new { animation: pp-in .45s ease both; }
+@keyframes pp-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* the song: words to tap */
+.pp-words { display: flex; flex-wrap: wrap; gap: 14px; }
+.pp-word { min-height: 64px; padding: .3em 1em; border: 3px solid var(--ink); border-radius: 8px; background: #fff; color: var(--ink); font: 400 clamp(26px, 3.2vw, 44px)/1.2 var(--display); cursor: pointer; }
+.pp-word.is-on { background: #ffcf6e; box-shadow: 0 0 0 4px #a8402f; }
+
+/* ea or e */
+.pp-spell { color: var(--ink); }
+.pp-spell mark { background: #ffcf6e; color: var(--ink); border-radius: 4px; padding: 0 .08em; }
+.pp-hole { display: inline-block; width: 1.3em; height: .9em; margin: 0 .06em; border-bottom: .12em solid #a8402f; vertical-align: baseline; }
+.pp-chant mark, .pp-para mark, .pp-blog mark { background: #ffcf6e; color: var(--ink); border-radius: 3px; padding: 0 .1em; }
+
+/* the account */
+.pp-wide { grid-column: 1 / -1; width: 100%; }
+.pp-kit { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 18px); margin: .4em 0; padding: 0; list-style: none; }
+.pp-kit li { position: relative; display: grid; gap: 6px; padding: 8px 8px 10px; border: 2px solid var(--ink); background: #fff; color: var(--ink); cursor: pointer; box-shadow: 3px 4px 0 rgba(31, 42, 43, .3); }
+.pp-kit img { width: 100%; height: clamp(110px, 22vh, 220px); object-fit: cover; }
+.pp-kit b { font: 400 clamp(20px, 2.2vw, 30px)/1.1 var(--display); }
+.pp-kit .pp-tick { position: absolute; right: 10px; top: 10px; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; border: 3px solid var(--ink); background: #c7e3a8; font: 400 28px/1 var(--display); }
+.pp-kit li.is-no .pp-tick { background: #f6c6b8; color: #7f2c1f; }
+.pp-para { font-size: clamp(22px, 2.6vw, 34px); line-height: 1.4; }
+.pp-parts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.pp-parts li { display: grid; gap: 6px; align-content: start; padding: 8px; border: 2px solid var(--ink); background: #fff; color: var(--ink); }
+.pp-parts img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.pp-parts p { margin: 0; font-size: clamp(14px, 1.25vw, 18px); line-height: 1.35; }
+.pp-source { margin: .4em 0 0; font-size: 16px; font-style: italic; color: var(--ink-2); }
+@media (max-width: 900px) { .pp-parts { grid-template-columns: repeat(2, 1fr); } .pp-kit { grid-template-columns: repeat(2, 1fr); } }
+
+/* the blog */
+.pp-notes { display: grid; gap: clamp(8px, 1.4vh, 16px); }
+.pp-note p { margin: 0 0 6px; font-weight: 800; font-size: clamp(18px, 2vw, 24px); color: var(--ink); }
+.pp-note p [lang="vi"] { font-weight: 500; color: var(--ink-2); }
+.pp-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.pp-opt { min-height: 52px; padding: .3em .8em; border: 2px solid var(--ink); border-radius: 8px; background: #fff; color: var(--ink); font-weight: 700; font-size: clamp(17px, 1.8vw, 22px); cursor: pointer; }
+.pp-opt.is-on { background: #ffcf6e; box-shadow: 2px 2px 0 var(--ink); }
+.pp-blog { margin: 0; padding: clamp(14px, 2vw, 26px); border: 2px solid var(--ink); background: #fff; color: var(--ink); font-size: clamp(24px, 3vw, 40px); line-height: 1.5;
+  background-image: repeating-linear-gradient(transparent 0 1.45em, rgba(63, 88, 90, .14) 1.45em calc(1.45em + 2px)); }
+.pp-blog.is-new { animation: pp-in .45s ease both; }
+
+/* immersive slides: the words stand on the dark, blurred copy of the picture */
+[data-immersive] .pv-slide .pp-say, [data-immersive] .pv-slide .pp-source { color: rgba(255, 255, 255, .92); }
+[data-immersive] .pv-slide .pp-spell { color: #fff; }
+[data-immersive] .pv-slide .pp-spell mark { color: var(--ink); }
+[data-immersive] .pv-slide .pp-note p { color: #fff; }
+[data-immersive] .pv-slide .pp-note p [lang="vi"] { color: rgba(255, 255, 255, .85); }
+.pp-kit li, .pp-parts li, .pp-blog, .pp-opt, .pp-choice, .pp-word, .pp-who { text-shadow: none; }
+
+@media (prefers-reduced-motion: reduce) { .pp-stamp.is-new, .pp-blog.is-new { animation: none; } }
