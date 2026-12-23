@@ -1,0 +1,144 @@
+/* Homework Desktop, Family and Friends 4 Unit 10 presentation mode: Holly's computer on a class screen.
+   Layout comes from ../_kit/present-base.css; this file sets its variables, then dresses the slides like the review page:
+   the dark old monitor with green screen light, app windows with three dots, printer paper with tractor holes,
+   and the printer inks (magenta, yellow, blue). */
+:root {
+  --display: "Tektur", system-ui, sans-serif;
+  --read: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Space Mono", ui-monospace, monospace;
+
+  --bg: #f3f1e7; --ink: #141a10; --ink-2: #4a5340; --card: #fffefa; --edge: #d6d3c4;
+  --bar: #111807; --bar-ink: #fff;
+  --main: #8df27a; --main-edge: #2a7d1f; --main-ink: var(--ink);
+  --good: #2a7d1f; --good-edge: #1d5a15; --good-pale: #dcf6d4; --bad: #a3221a;
+  --focus: #3651c9;
+  --c-ask: #fff0b3; --c-be: #d5dcfb; --c-who: #d6f7cf; --c-key: #f6cdee;
+
+  --tint: #2a7d1f; --tint-mid: #d6f7cf; --tint-pale: #eefbea; --tint-edge: #1d5a15; --tint-ink: #fff;
+}
+[data-tint="lime"]    { --tint: #2a7d1f; --tint-mid: #d6f7cf; --tint-pale: #eefbea; --tint-edge: #1d5a15; --tint-ink: #fff; }
+[data-tint="magenta"] { --tint: #b5179e; --tint-mid: #f6cdee; --tint-pale: #fcedf9; --tint-edge: #86106f; --tint-ink: #fff; }
+[data-tint="yellow"]  { --tint: #ffd23f; --tint-mid: #fff0b3; --tint-pale: #fff9df; --tint-edge: #b88a00; --tint-ink: #141a10; }
+[data-tint="blue"]    { --tint: #3651c9; --tint-mid: #d5dcfb; --tint-pale: #eef1fd; --tint-edge: #26399a; --tint-ink: #fff; }
+[data-tint="deep"]    { --tint: #111807; --tint-mid: #dfe6d6; --tint-pale: #f1f4ec; --tint-edge: #000; --tint-ink: #fff; }
+
+/* ---------- the computer's own surfaces ---------- */
+.pv-body { font-family: var(--read); background-color: var(--bg);
+  background-image: radial-gradient(rgba(17, 24, 7, .07) 1px, transparent 1.4px); background-size: 18px 18px; }
+[lang="vi"] { font-family: var(--mono); }
+.pv-start-shade { background: linear-gradient(100deg, rgba(17, 24, 7, .92) 0%, rgba(17, 24, 7, .55) 50%, rgba(17, 24, 7, .06) 100%); }
+.pv-start-card { border-radius: 14px; background: var(--card); color: var(--ink); box-shadow: 0 0 0 3px #111807, 0 20px 40px -18px rgba(0, 0, 0, .6); }
+.pv-start-title { font-family: var(--display); color: #111807; }
+.pv-start-title span { font-family: var(--mono); font-weight: 700; color: #b5179e; }
+.pv-top { background: #111807; box-shadow: inset 0 -4px 0 #8df27a; }
+.pv-mission { border-radius: 10px; background: var(--card); box-shadow: 0 0 0 3px #111807, 0 14px 24px -18px rgba(0, 0, 0, .5); }
+.pv-mission-pic { border-radius: 6px; }
+.pv-pic.is-photo { padding: 10px; border-radius: 12px; background: #111807; box-shadow: 0 16px 28px -18px rgba(0, 0, 0, .55); }
+.pv-pic.is-photo img { border-radius: 6px; }
+.pv-example { border-radius: 4px; background: #fff; box-shadow: 0 0 0 2px var(--tint-mid); }
+.pv-slide h2, .pv-word, .pv-cover-title { font-family: var(--display); }
+.pv-kicker, .pv-cover-kicker { display: none; }
+.pv-tile { border-radius: 6px 18px 6px 6px; }
+.pv-chip { border-radius: 8px; }
+.pv-trail { font-family: var(--mono); }
+.pv-scrub-tip { font-family: var(--mono); background: #111807; color: #8df27a; }
+.pv-bar-show { background: #111807; color: #fff; }
+.pv-mini span { background: #8df27a; }
+.pv-end { font-family: var(--display); }
+
+/* lesson openings, today's plan and the reviews: app windows on a dark desktop */
+.pv-intro, .pv-quad, .pv-storyall-grid > li { background: #111807; }
+.pv-quad { border-radius: 10px; }
+.pv-quad .pv-plan-num { border-radius: 6px; background: #8df27a; color: #141a10; font-family: var(--mono); }
+.pv-quad .pv-plan-icon svg { stroke: #8df27a; }
+.pv-quad.is-here { box-shadow: inset 0 0 0 6px #ffd23f; }
+.pv-intro-badge { border-radius: 14px; background: #fff; box-shadow: 0 0 0 8px #111807, 0 24px 46px -14px rgba(0, 0, 0, .7); }
+.pv-intro-num { border-radius: 8px; background: #111807; color: #8df27a; font-family: var(--mono); }
+.pv-intro-badge .pv-intro-title { color: #111807; }
+.pv-cover-full .pv-cover-count { background: #b5179e; color: #fff; }
+.pv-review-grid li, .pv-rmap li, .pv-cando-list > li { border-radius: 8px; }
+.pv-review-grid img, .pv-rmap img { border-radius: 6px; box-shadow: 0 0 0 3px #111807; }
+.pv-goal-list.is-done .pv-goal-check { border-radius: 6px; border-color: #2a7d1f; background: #8df27a; }
+.pv-goal-list.is-done .pv-goal-check svg { stroke: #141a10; }
+.pv-cando-list > li.is-ticked { background: #eefbea; }
+.pv-cando-done img { border-radius: 8px; box-shadow: 0 0 0 8px #111807, 0 0 0 12px #8df27a; }
+.pv-cando-done .pv-big { color: #111807; }
+
+/* ---------- the unit's own slides ---------- */
+.hd-hear { display: inline-flex; align-items: center; gap: 10px; justify-self: start; min-height: 56px; padding: 8px 20px; border: 0; border-radius: 12px;
+  background: #8df27a; color: #141a10; font: 700 clamp(18px, 2vw, 24px) var(--read); cursor: pointer; }
+.hd-hear svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.hd-hear [lang="vi"] { color: #141a10; font-size: .8em; }
+.hd-hint { margin: .3em 0 0; font-weight: 700; font-size: clamp(20px, 2.4vw, 30px); color: var(--ink-2); }
+[data-immersive] .hd-hint { color: rgba(255, 255, 255, .92); }
+
+/* out of the printer */
+.hd-printer { position: relative; width: min(360px, 60%); height: 58px; margin: 0 0 .4em; border-radius: 14px 14px 6px 6px; background: #3a4030; }
+.hd-slot { position: absolute; left: 10%; right: 10%; bottom: 12px; height: 8px; border-radius: 4px; background: #000; }
+.hd-paper { position: absolute; left: 16%; right: 16%; top: 100%; height: 34px; border-radius: 0 0 3px 3px; background: #fff; }
+.hd-paper.is-new { animation: hd-out .6s ease both; }
+@keyframes hd-out { from { height: 0; } to { height: 34px; } }
+.hd-print-line { margin: .6em 0 0; font: 700 clamp(28px, 4vw, 50px)/1.15 var(--display); color: var(--ink); }
+.hd-print-long { margin: .2em 0 0; font-family: var(--mono); font-size: clamp(18px, 2vw, 24px); color: var(--ink-2); }
+[data-immersive] .hd-print-line { color: #fff; }
+[data-immersive] .hd-print-long { color: #cfe9c8; }
+
+/* Ryan's chart */
+.hd-chart { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; margin: 0 0 .5em; padding: 12px 16px; list-style: none; border-radius: 10px; background: #fff; color: var(--ink);
+  font-size: clamp(16px, 1.7vw, 22px); text-shadow: none; }
+.hd-chart li { display: flex; gap: 8px; align-items: center; }
+.hd-chart li.is-now { outline: 3px solid #3651c9; outline-offset: 2px; border-radius: 6px; }
+.hd-chart span { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 6px; background: #e6e4d8; font-weight: 700; color: #fff; }
+.hd-chart .is-ok span { background: #2a7d1f; } .hd-chart .is-no span { background: #b5179e; }
+.hd-choices { display: flex; flex-wrap: wrap; gap: 12px; margin: .4em 0 0; }
+.hd-choice, .hd-word, .hd-sound { display: inline-flex; align-items: center; min-height: 56px; padding: 8px 20px; border-radius: 12px; background: #fff; color: #141a10;
+  font: 700 clamp(20px, 2.4vw, 30px) var(--read); text-shadow: none; cursor: pointer; box-shadow: 0 0 0 3px #111807; }
+.hd-choice.is-miss, .hd-call-opt.is-miss { opacity: .4; text-decoration: line-through; }
+.hd-answer { margin: .4em 0 0; font: 700 clamp(26px, 3.4vw, 42px)/1.2 var(--display); color: var(--ink); }
+[data-immersive] .hd-answer { color: #fff; }
+
+/* the song: a music player */
+.hd-player { justify-items: center; text-align: center; }
+.hd-disc { width: min(26vh, 220px); aspect-ratio: 1; margin: 0; border-radius: 50%; background: radial-gradient(circle, #ffd23f 0 14%, #111807 15% 62%, #3a4030 63% 66%, #111807 67%); }
+.hd-song-title { margin: .2em 0 0; font: 700 clamp(34px, 5vw, 66px)/1.1 var(--display); color: #111807; }
+.hd-page { margin: 0; font-family: var(--mono); font-size: clamp(18px, 2vw, 24px); color: var(--ink-2); }
+.hd-words { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin: .3em 0 0; }
+.hd-word.is-lit, .hd-sound.is-lit { background: #ffd23f; }
+
+/* the chant: a sound recorder */
+.hd-rec { max-width: 1100px; }
+.hd-rec-h { margin: 0 0 .3em; font: 700 clamp(26px, 3vw, 40px) var(--display); color: #111807; }
+.hd-chant-line { margin: 0 0 .3em; font-size: clamp(26px, 3.2vw, 44px); line-height: 1.6; }
+.hd-sound { min-height: 0; padding: 0 10px; font-size: inherit; box-shadow: 0 0 0 2px #111807; }
+
+/* the reading: email steps and Holly's email */
+.hd-step-no { display: inline-grid; place-items: center; min-width: 64px; min-height: 56px; margin: 0; padding: 0 14px; border-radius: 10px; background: #8df27a; color: #141a10;
+  font: 700 clamp(22px, 2.6vw, 32px) var(--mono); text-shadow: none; justify-self: start; }
+.hd-step-text { margin: .3em 0; font: 600 clamp(26px, 3.2vw, 44px)/1.3 var(--read); color: var(--ink); }
+[data-immersive] .hd-step-text { color: #fff; }
+.hd-mail { width: min(1000px, 90vw); border-radius: 10px; background: #fff; color: #141a10; box-shadow: 0 0 0 4px #111807; overflow: hidden; text-shadow: none; }
+.hd-mail-row { margin: 0; padding: 10px 18px; border-bottom: 1px solid #d6d3c4; font: 400 clamp(18px, 2vw, 26px) var(--mono); }
+.hd-mail-row b { display: inline-block; min-width: 7em; color: #4a5340; }
+.hd-mail-body { padding: 12px 18px; font-size: clamp(22px, 2.6vw, 34px); line-height: 1.45; }
+.hd-mail-body p { margin: 0 0 .3em; }
+.hd-mail-att { margin: 0; padding: 8px 18px; background: #f3f1e7; font: 400 clamp(16px, 1.6vw, 20px) var(--mono); }
+
+/* the listening: video calls */
+.hd-call-h { display: flex; align-items: center; gap: 16px; margin: 0; font: 700 clamp(28px, 3.6vw, 46px) var(--display); color: #111807; }
+.hd-call-h img { width: min(22vh, 180px); aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; box-shadow: 0 0 0 5px #111807; }
+.hd-call-opts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; width: 100%; margin: .4em 0 0; padding: 0; list-style: none; }
+.hd-call-opt { display: grid; gap: 6px; padding: 8px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 3px #d6d3c4; cursor: pointer; text-align: center; font-weight: 700; font-size: clamp(16px, 1.6vw, 22px); }
+.hd-call-opt img { width: 100%; aspect-ratio: 4 / 3; max-height: 20vh; object-fit: cover; border-radius: 6px; }
+.hd-call-opt.is-right { box-shadow: 0 0 0 5px #2a7d1f; }
+@media (max-width: 760px) { .hd-call-opts { grid-template-columns: 1fr 1fr; } }
+
+/* the writing: notes to sentences on lined paper */
+.hd-notes { display: grid; gap: 8px; margin: 0; padding: 16px 20px; list-style: none; border-radius: 4px; background: #fff; box-shadow: 0 0 0 2px #d6d3c4; font-size: clamp(22px, 2.6vw, 34px); }
+.hd-notes b { display: inline-block; min-width: 8.5em; font: 700 .7em var(--mono); color: #b5179e; }
+.hd-note-text { margin: .5em 0 0; padding: 14px 20px; border-radius: 4px; background: #fff;
+  background-image: linear-gradient(transparent calc(1.5em - 1px), #dfe6f7 1.5em); background-size: 100% 1.5em;
+  font-size: clamp(24px, 3vw, 40px); line-height: 1.5; box-shadow: 0 0 0 3px #2a7d1f; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
