@@ -113,7 +113,7 @@
       P.add(ch, "story", `Book page ${i + 1}`, 2, (ctx) => slide("page", P.pic(p.image), `${P.kicker(`${R.title} ${i + 1} / ${R.paras.length}`, "Đọc truyện")}
         <p class="pv-big-line">${P.esc(P.nice(p.en))}</p>${ctx.f ? P.vi(p.vi, "pv-vi pv-page-vi") : ""}`), (f) => (f ? "" : p.en));
     });
-    P.add(ch, "story", "The whole story", 1, () => `<article class="pv-slide pv-allread"><p class="pv-h">Read it all again.</p>
+    P.add(ch, "story", "All six pages", 1, () => `<article class="pv-slide pv-allread"><p class="pv-h">Read it all again.</p>
       <div>${R.paras.map((p) => `<p>${P.esc(P.nice(p.en))}</p>`).join("")}</div><p class="pv-source">${P.esc(R.source)}</p></article>`, () => R.paras.map((p) => p.en).join(" "));
   }
   function truefalse(P, ch) {
@@ -216,7 +216,7 @@
     },
     layouts: {
       1: { gram: "flip" },
-      2: { word: "flip", pattern: "stack" },
+      2: { word: "flip" },
       4: { word: "stack" },
       5: { gram: "flip" },
       6: { pattern: "flip" },

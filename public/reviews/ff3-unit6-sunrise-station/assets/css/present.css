@@ -141,6 +141,11 @@
 /* the Vietnamese inside a coloured answer bubble reads in the bubble's own ink */
 .pv-bubble-a :is([lang="vi"], .pv-vi) { color: var(--tint-ink); }
 
+/* the yes / no badge stays round beside long words */
+.pv-no, .pv-yes { flex: none; }
+/* a turn without a picture still stacks: question above answer */
+.pv-chat-list li > :not(.pv-chat-pic) { grid-column: 2; }
+
 @media (max-width: 900px), (orientation: portrait) {
   .pv-wrap-say, .pv-day, .pv-song, .pv-sound, .pv-chant, .pv-read, .pv-muster { grid-template-columns: minmax(0, 1fr); }
   .pv-plan ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }

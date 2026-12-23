@@ -144,6 +144,9 @@
 /* the Vietnamese inside a coloured answer bubble reads in the bubble's own ink */
 .pv-bubble-a :is([lang="vi"], .pv-vi) { color: var(--tint-ink); }
 
+/* the yes / no badge stays round beside long words */
+.pv-no, .pv-yes { flex: none; }
+
 @media (max-width: 900px), (orientation: portrait) {
   .pv-say, .pv-panel, .pv-signit, .pv-song, .pv-car, .pv-chant, .pv-page, .pv-clean { grid-template-columns: minmax(0, 1fr); }
   .pv-mission3 ol, .pv-sing ol { grid-template-columns: minmax(0, 1fr); }
