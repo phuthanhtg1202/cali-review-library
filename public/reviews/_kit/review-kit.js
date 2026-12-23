@@ -244,7 +244,7 @@
       const R = window.PeaFinalReview, D = window.PEA_REVIEW_GAMES;
       return R && D ? R.fromData(D) : [];
     },
-    mount(host, { colors = {}, hideHeader = true, covers = {} } = {}) {
+    mount(host, { colors = {}, hideHeader = true, covers = {}, art } = {}) {
       const R = window.PeaFinalReview;
       const sets = games.sets();
       if (!host) return false;
@@ -253,7 +253,7 @@
         return false;
       }
       for (const [k, v] of Object.entries(colors)) if (v) host.style.setProperty(`--frg-${k.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}`, v);
-      R.mount(host, sets);
+      R.mount(host, sets, art);
       const panel = host.querySelector(".frg");
       if (panel) {
         panel.classList.add("frg-kit");
