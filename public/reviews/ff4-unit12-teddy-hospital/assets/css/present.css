@@ -1,0 +1,104 @@
+/* Holly’s Teddy Hospital, Family and Friends 4 Unit 12 presentation mode: the toy ward on a class screen.
+   Layout comes from ../_kit/present-base.css; this file sets its variables, then dresses the slides like the review page:
+   scrubs green, plaster peach, first-aid rose, thermometer yellow and blanket violet on clinic white, pictures taped onto
+   patient charts with a peach plaster, a clipboard clip on the start card, patchwork blankets on the lesson cards. */
+:root {
+  --display: "Baloo Thambi 2", system-ui, sans-serif;
+  --read: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --hand: "Playpen Sans", "Nunito", cursive;
+
+  --bg: #f3f7f2; --ink: #132a1a; --ink-2: #3f5a46; --card: #ffffff; --edge: #c9dccd;
+  --bar: #1f4729; --bar-ink: #fff;
+  --main: #c03a4e; --main-edge: #8c2536; --main-ink: #fff;
+  --good: #2c6e3e; --good-edge: #1f4f2c; --good-pale: #dcefe0; --bad: #a3243a;
+  --focus: #5a4ab8;
+  --c-ask: #dcd7fa; --c-be: #cfe8d5; --c-who: #ffd5d9; --c-key: #fbeaa6;
+
+  --tint: #c03a4e; --tint-mid: #ffd5d9; --tint-pale: #fff0f1; --tint-edge: #8c2536; --tint-ink: #fff;
+}
+[data-tint="rose"]   { --tint: #c03a4e; --tint-mid: #ffd5d9; --tint-pale: #fff0f1; --tint-edge: #8c2536; --tint-ink: #fff; }
+[data-tint="scrubs"] { --tint: #2c6e3e; --tint-mid: #cfe8d5; --tint-pale: #eef7f0; --tint-edge: #1f4f2c; --tint-ink: #fff; }
+[data-tint="violet"] { --tint: #5a4ab8; --tint-mid: #dcd7fa; --tint-pale: #f2f0fd; --tint-edge: #3f3290; --tint-ink: #fff; }
+[data-tint="sun"]    { --tint: #f7d76b; --tint-mid: #fbeaa6; --tint-pale: #fff9e2; --tint-edge: #b8951c; --tint-ink: #132a1a; }
+[data-tint="peach"]  { --tint: #ffc2a8; --tint-mid: #ffe3d6; --tint-pale: #fff5f0; --tint-edge: #c7795a; --tint-ink: #132a1a; }
+[data-tint="sky"]    { --tint: #2f6d8a; --tint-mid: #cfe4ee; --tint-pale: #eef6fa; --tint-edge: #1f5068; --tint-ink: #fff; }
+[data-tint="deep"]   { --tint: #1f4729; --tint-mid: #cfe8d5; --tint-pale: #eef7f0; --tint-edge: #12301b; --tint-ink: #fff; }
+
+/* ---------- the ward's own surfaces ---------- */
+.pv-body { font-family: var(--read); background-color: var(--bg);
+  background-image: radial-gradient(circle at 14px 14px, rgba(31, 71, 41, .06) 2px, transparent 2.5px); background-size: 30px 30px; }
+.pv-start-shade { background: linear-gradient(100deg, rgba(19, 42, 26, .9) 0%, rgba(19, 42, 26, .5) 50%, rgba(19, 42, 26, .05) 100%); }
+.pv-start-card { position: relative; border-radius: 20px; background: var(--card); color: var(--ink); box-shadow: 0 20px 40px -18px rgba(0, 0, 0, .6); }
+.pv-start-card::before { content: ""; position: absolute; top: -14px; left: 50%; width: 120px; height: 28px; transform: translateX(-50%);
+  border-radius: 10px 10px 6px 6px; background: linear-gradient(#b9c2bb, #8e9a91); }
+.pv-start-title { font-family: var(--display); font-weight: 800; color: #1f4729; }
+.pv-start-title span { font-family: var(--hand); font-weight: 500; color: #c03a4e; }
+.pv-top { background: #1f4729; border-bottom: 4px solid #ffc2a8; }
+.pv-mission { border-radius: 16px; background: var(--card); box-shadow: 0 0 0 3px var(--tint-mid), 0 14px 24px -18px rgba(0, 0, 0, .5); }
+.pv-mission-pic { border-radius: 14px 14px 0 0; }
+/* a taped-on picture: white chart paper with a plaster across one corner */
+.pv-pic.is-photo { position: relative; padding: 12px; border-radius: 18px; background: #fff; box-shadow: 0 16px 28px -18px rgba(0, 0, 0, .5); }
+.pv-pic.is-photo::after { content: ""; position: absolute; top: 6px; right: -10px; width: 92px; height: 30px; border-radius: 15px; transform: rotate(28deg);
+  background: #ffc2a8 radial-gradient(circle, rgba(160, 90, 70, .35) 1.5px, transparent 2px) 0 0 / 9px 9px; box-shadow: 0 2px 3px rgba(0, 0, 0, .18); }
+.pv-pic.is-photo img { border-radius: 10px; }
+.pv-example { border-radius: 14px; background: var(--tint-pale); box-shadow: 0 0 0 2px var(--tint-mid); }
+.pv-slide h2, .pv-word, .pv-cover-title { font-family: var(--display); font-weight: 800; }
+[lang="vi"] { font-family: var(--hand); }
+.pv-kicker, .pv-cover-kicker { display: none; }
+
+/* today's ward round, quarters as patchwork blankets */
+.pv-intro, .pv-quad, .pv-storyall-grid > li { background: #1f4729; }
+.pv-quad { border-radius: 18px; background-image: linear-gradient(45deg, rgba(255, 255, 255, .06) 25%, transparent 25%, transparent 50%, rgba(255, 255, 255, .06) 50%, rgba(255, 255, 255, .06) 75%, transparent 75%); background-size: 26px 26px; }
+.pv-quad .pv-plan-num { border-radius: 50%; background: #ffc2a8; color: #132a1a; font-family: var(--display); font-weight: 800; }
+.pv-quad .pv-plan-icon svg { stroke: #ffc2a8; }
+.pv-quad.is-here { box-shadow: inset 0 0 0 6px #f7d76b; }
+
+/* games drawn in the ward's colours */
+.pv-box, .pv-mystery li { border-radius: 16px; }
+.pv-wheel { filter: drop-shadow(0 10px 16px rgba(0, 0, 0, .25)); }
+
+/* ---------- the unit's own slides ---------- */
+.pv-chart-tag { margin: 0; padding: 4px 14px; border-radius: 999px; background: #ffc2a8; color: #132a1a; font: 600 clamp(18px, 2vw, 26px)/1.3 var(--hand); }
+.pv-chart-line { margin: .3em 0 0; font: 800 clamp(28px, 4vw, 50px)/1.15 var(--display); color: #fff; }
+.pv-chart-line.is-done { color: #f7d76b; }
+.pv-chart-hint { margin: .3em 0 0; font-weight: 700; font-size: clamp(20px, 2.4vw, 30px); opacity: .9; }
+.pv-checkup .pv-text, .pv-song .pv-text, .pv-sounds .pv-text, .pv-leaflet .pv-text, .pv-radio .pv-text, .pv-memo .pv-text { justify-items: start; }
+.pv-rx, .pv-tf, .pv-jars, .pv-hear-words, .pv-radio-pics, .pv-leaf-pics, .pv-memo-notes { display: flex; flex-wrap: wrap; gap: clamp(10px, 1.4vw, 18px); margin: .4em 0 0; padding: 0; list-style: none; }
+.pv-rx li { display: grid; grid-template-columns: clamp(90px, 11vw, 150px) 1fr; align-items: center; gap: 12px; padding: 10px 16px 10px 10px; border-radius: 16px; background: #fff; color: #132a1a; text-shadow: none;
+  font: 800 clamp(20px, 2.3vw, 30px)/1.2 var(--read); cursor: pointer; border: 4px solid transparent; }
+.pv-rx img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; }
+.pv-tf li, .pv-jars li, .pv-hear-words li { min-width: 3.6em; padding: .35em .9em; border-radius: 16px; background: #fff; color: #132a1a; text-shadow: none; text-align: center;
+  font: 800 clamp(26px, 3.4vw, 46px)/1.1 var(--display); cursor: pointer; border: 4px solid transparent; }
+.pv-jars li { border-radius: 18px 18px 30px 30px; background: #fbeaa6; }
+.pv-hear-words li { font-size: clamp(22px, 2.6vw, 34px); background: #f2f0fd; }
+.pv-hear-words li.is-on { background: #f7d76b; border-color: #b8951c; }
+.is-right { border-color: #2c6e3e !important; background: #dcefe0 !important; }
+.is-miss { opacity: .45; filter: grayscale(1); }
+.pv-song-title, .pv-leaf-title { margin: 0; font: 800 clamp(34px, 5vw, 64px)/1.05 var(--display); color: #fff; }
+.pv-song-page { margin: .1em 0 .3em; font: 600 clamp(18px, 2vw, 24px)/1.3 var(--hand); color: #ffc2a8; }
+.pv-song-note { margin: .3em 0; font-weight: 700; font-size: clamp(22px, 2.6vw, 32px); }
+.pv-sound-word { margin: .3em 0 0; font: 800 clamp(48px, 7vw, 96px)/1 var(--display); color: #fff; }
+.pv-sound-word u, .pv-sound-line u { text-decoration: none; color: #f7d76b; }
+.pv-sound-line { font: 800 clamp(28px, 3.8vw, 48px)/1.25 var(--display); }
+.pv-leaf-tip { margin: 0; padding: 4px 16px; border-radius: 999px; background: #c03a4e; color: #fff; font: 800 clamp(20px, 2.2vw, 28px)/1.3 var(--display); }
+.pv-leaf-para { margin: .4em 0; font-weight: 700; font-size: clamp(24px, 3vw, 40px); line-height: 1.35; }
+.pv-leaf-para mark, .pv-leaf-proof mark { padding: 0 .2em; border-radius: 6px; background: #f7d76b; color: #132a1a; text-shadow: none; }
+.pv-slide.is-imm.pv-read > .pv-pic img { max-width: 44vw; }
+.pv-leaf-all .pv-text, .pv-leaf-check .pv-text, .pv-radio-pick .pv-text { color: var(--ink); }
+.pv-leaf-all .pv-leaf-title { color: #1f4729; }
+.pv-leaf-pics li, .pv-radio-pics li { display: grid; gap: 8px; width: clamp(150px, 20vw, 300px); padding: 10px; border-radius: 16px; background: #fff; box-shadow: 0 4px 0 var(--edge);
+  font: 800 clamp(20px, 2.2vw, 28px)/1.2 var(--read); text-align: center; border: 4px solid transparent; }
+.pv-radio-pics li { cursor: pointer; }
+.pv-leaf-pics img, .pv-radio-pics img { width: 100%; height: clamp(110px, 22vh, 240px); object-fit: cover; border-radius: 10px; }
+.pv-leaf-list { margin: .3em 0 0; padding-left: 1.2em; font-weight: 700; font-size: clamp(20px, 2.3vw, 30px); line-height: 1.4; }
+.pv-leaf-list li { margin-bottom: .3em; }
+.pv-leaf-proof { margin: .4em 0 0; font-weight: 700; font-size: clamp(22px, 2.6vw, 34px); }
+.pv-radio-who { display: flex; align-items: center; gap: 14px; margin: 0; font: 800 clamp(28px, 3.6vw, 46px)/1 var(--display); }
+.pv-radio-who img { width: clamp(70px, 8vw, 110px); aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 4px solid #ffc2a8; }
+.pv-memo-notes li { padding: .4em .8em; border-radius: 10px; background: #fff9e2; color: #132a1a; text-shadow: none; border: 3px dashed #b8951c;
+  font: 500 clamp(22px, 2.6vw, 34px)/1.3 var(--hand); }
+
+@media (max-width: 760px) { .pv-rx li { grid-template-columns: 80px 1fr; } }
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
