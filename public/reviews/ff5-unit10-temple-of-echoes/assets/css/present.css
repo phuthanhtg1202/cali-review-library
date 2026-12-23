@@ -1,0 +1,213 @@
+/* Temple of Echoes, Family and Friends 5 Unit 10: presentation mode on a class screen.
+   Layout comes from ../_kit/present-base.css; this file sets its variables, then dresses the slides as the review page does:
+   cream rice paper with fibres under the slides, the near-black key block in the bars, pictures framed like woodcut prints
+   with a jade offset, games drawn as dig-site things (finds tags, dig squares, stone glyphs), and the echo of the unit's own slide.
+   Alegreya SC carries the inscriptions and the big word; Sarabun the reading; Fuzzy Bubbles Dr. Mai's notebook and the Vietnamese. */
+:root {
+  --display: "Alegreya SC", Georgia, serif;
+  --read: "Sarabun", system-ui, sans-serif;
+  --hand: "Fuzzy Bubbles", "Sarabun", cursive;
+
+  --bg: #f2ead8; --ink: #14211f; --ink-2: #4a5249; --card: #fbf6ea; --edge: #c9bfa8;
+  --bar: #0d1005; --bar-ink: #ffffff;
+  --main: #e79e55; --main-edge: #b8702c; --main-ink: #14211f;
+  --good: #165a43; --good-edge: #0f4232; --good-pale: #d6ebe0; --bad: #a83a60;
+  --focus: #a83a60;
+  --c-ask: #c9d3f2; --c-ask-ink: #14211f;
+  --c-be: #fbd8b0; --c-be-ink: #14211f;
+  --c-who: #bfe3d2; --c-who-ink: #14211f;
+  --c-key: #f8c7d8; --c-key-ink: #14211f;
+
+  --tint: #165a43; --tint-mid: #bfe3d2; --tint-pale: #e6f3ec; --tint-edge: #0f4232; --tint-ink: #ffffff;
+}
+/* one ink per trench; --tint-ink is the text on --tint */
+[data-tint="jade"]    { --tint: #165a43; --tint-mid: #bfe3d2; --tint-pale: #e6f3ec; --tint-edge: #0f4232; --tint-ink: #ffffff; }
+[data-tint="apricot"] { --tint: #e79e55; --tint-mid: #f6d2ac; --tint-pale: #fbe7cf; --tint-edge: #b8702c; --tint-ink: #14211f; }
+[data-tint="madder"]  { --tint: #dd5f89; --tint-mid: #f3c0d1; --tint-pale: #f9dce6; --tint-edge: #a83a60; --tint-ink: #14211f; }
+[data-tint="lapis"]   { --tint: #23315c; --tint-mid: #c3cbe6; --tint-pale: #e3e7f4; --tint-edge: #18223f; --tint-ink: #ffffff; }
+[data-tint="teal"]    { --tint: #1f8a7a; --tint-mid: #bfe5df; --tint-pale: #e5f4f1; --tint-edge: #146357; --tint-ink: #ffffff; }
+[data-tint="ochre"]   { --tint: #c99a2e; --tint-mid: #efdcaa; --tint-pale: #f8efd6; --tint-edge: #8f6b18; --tint-ink: #14211f; }
+[data-tint="rose"]    { --tint: #b8475f; --tint-mid: #ecc2cc; --tint-pale: #f7e2e7; --tint-edge: #86303f; --tint-ink: #ffffff; }
+[data-tint="slate"]   { --tint: #4b5a52; --tint-mid: #cfd6d1; --tint-pale: #eceff0; --tint-edge: #323d37; --tint-ink: #ffffff; }
+[data-tint="key"]     { --tint: #0d1005; --tint-mid: #d6ccb3; --tint-pale: #efe8d7; --tint-edge: #000000; --tint-ink: #e79e55; }
+
+/* ---------- the stage: rice paper with fibres and a gouge-cut edge ---------- */
+.pv-show { background-color: var(--bg);
+  background-image: radial-gradient(circle at 20% 30%, rgba(120, 98, 60, .08) 0 1px, transparent 1.5px), radial-gradient(circle at 70% 60%, rgba(120, 98, 60, .07) 0 1px, transparent 1.6px),
+    repeating-linear-gradient(-28deg, rgba(13, 16, 5, .05) 0 2px, transparent 2px 9px);
+  background-size: 9px 11px, 13px 7px, auto;
+  box-shadow: inset 0 0 0 10px #0d1005; }
+.pv-top, .pv-foot { background: var(--bar); color: var(--bar-ink); }
+.pv-where-chapter { font-family: var(--display); font-weight: 900; letter-spacing: .04em; color: var(--main); }
+.pv-where-part { color: #e7dcc3; }
+.pv-tool { color: var(--ink); }
+
+/* ---------- start screen: a printed title block over the temple ---------- */
+.pv-start { background: #0d1005; }
+.pv-start-shade { background: linear-gradient(0deg, rgba(13, 16, 5, .92) 0%, rgba(13, 16, 5, .5) 45%, rgba(13, 16, 5, .05) 80%); }
+.pv-start-card { color: var(--ink); border-radius: 2px; background: var(--bg); border: 3px solid #0d1005; box-shadow: 8px 8px 0 #165a43, 8px 8px 0 3px #0d1005; }
+.pv-start-card .pv-start-title { font-family: var(--display); font-weight: 900; line-height: .95; color: #0d1005; }
+.pv-start-card .pv-start-title span { display: block; margin-top: .5em; font: 700 .3em/1.2 var(--read); color: #165a43; }
+.pv-start-card .pv-start-vi { color: var(--ink-2); font-family: var(--hand); }
+.pv-start .pv-btn-main { background: var(--main); color: var(--main-ink); border-radius: 4px; border: 3px solid #0d1005; box-shadow: 4px 4px 0 #0d1005; font-family: var(--display); font-weight: 900; }
+.pv-start .pv-btn-plain { border-radius: 4px; }
+.pv-back-link { border-radius: 4px; }
+.pv-mission { border-radius: 2px; box-shadow: 0 0 0 4px var(--tint), 6px 6px 0 4px #0d1005; }
+.pv-mission-pic { border-radius: 0; }
+.pv-keys-box { border-radius: 4px; }
+
+/* ---------- pictures framed like woodcut prints: a black key frame with a jade offset ---------- */
+.pv-pic.is-photo { position: relative; padding: clamp(6px, 1vmin, 12px); border-radius: 2px; background: #0d1005; box-shadow: clamp(6px, 1vmin, 12px) clamp(6px, 1vmin, 12px) 0 var(--tint); }
+.pv-pic.is-photo img { border-radius: 0; }
+.pv-pic-small.is-photo { padding: clamp(4px, .6vmin, 8px); }
+.pv-tile { border-radius: 2px; box-shadow: 0 0 0 clamp(4px, .6vmin, 8px) #0d1005, 6px 6px 0 clamp(4px, .6vmin, 8px) var(--tint); }
+.pv-tile img { border-radius: 0; }
+.pv-tile-name { font-family: var(--display); font-weight: 900; border-radius: 2px; }
+.pv-thumbs img, .pv-thumbs .pv-pic { border-radius: 2px; }
+
+/* ---------- words and text ---------- */
+.pv-big { font-family: var(--display); font-weight: 900; color: var(--ink); }
+.pv-kicker { border-radius: 2px; font-weight: 700; letter-spacing: .06em; }
+.pv-example { border-radius: 2px; box-shadow: 0 0 0 3px #0d1005, 5px 5px 0 3px var(--tint); }
+.pv-chip { border-radius: 3px; }
+.pv-bubble { border-radius: 16px 16px 16px 4px; border: 3px solid #0d1005; }
+.pv-act-vi, .pv-vi-big { font-family: var(--hand); font-weight: 400; }
+.pv-vi { font-family: var(--hand); }
+
+/* ---------- covers: the trench code on a round paper tag ---------- */
+.pv-cover-num { font-family: var(--display); font-weight: 900; border-radius: 50%; background: var(--bg) !important; color: #0d1005 !important; box-shadow: 0 0 0 5px var(--tint), 0 0 0 8px #0d1005; }
+.pv-cover-title { font-family: var(--display); font-weight: 900; }
+
+/* ---------- games as dig-site things ---------- */
+.pv-box-lid { border-radius: 2px; background: #c9bfa8; color: #14211f;
+  background-image: radial-gradient(circle, rgba(13, 16, 5, .14) 1px, transparent 1.8px), repeating-linear-gradient(-28deg, rgba(13, 16, 5, .12) 0 2px, transparent 2px 8px);
+  background-size: 7px 7px, auto; box-shadow: inset 0 0 0 3px #0d1005; }
+.pv-guess-box { border-radius: 2px; }
+.pv-score { font-family: var(--display); font-weight: 900; color: var(--main); background: #0d1005; border-radius: 2px; }
+.pv-scrub-tip { border-radius: 2px; }
+.pv-bar-show { border-radius: 4px; }
+.pv-mini span { background: var(--main); }
+.pv-trail { border-radius: 2px; }
+.pv-end { font-family: var(--display); font-weight: 900; }
+
+/* ---------- the unit's own slides ---------- */
+.te-head { text-align: center; }
+.te-head .pv-call { font-family: var(--display); }
+.te-task { font: 600 clamp(18px, 2.8vmin, 30px)/1.3 var(--read); }
+.te-clue, .te-gap, .te-say { font: 700 clamp(24px, 4.2vmin, 48px)/1.3 var(--read); }
+.te-line, .te-full { font: 900 clamp(28px, 4.8vmin, 58px)/1.15 var(--display); }
+.te-hear { display: inline-flex; align-items: center; gap: .5em; align-self: flex-start; min-height: 52px; padding: .4em 1.1em; border: 3px solid #0d1005; border-radius: 4px; background: var(--main); color: var(--main-ink); font: 700 clamp(17px, 2.4vmin, 26px)/1.2 var(--read); cursor: pointer; text-shadow: none; }
+.te-hear [lang="vi"] { color: var(--main-ink); }
+.te-hear svg { width: 1.3em; height: 1.3em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.te-choices { display: flex; flex-wrap: wrap; gap: clamp(8px, 1.4vmin, 16px); margin: 0; padding: 0; list-style: none; }
+.te-choices li { min-height: 52px; display: grid; place-items: center; padding: .3em 1em; border-radius: 3px; background: var(--card); color: var(--ink); box-shadow: 0 0 0 3px #0d1005; font: 700 clamp(18px, 2.8vmin, 32px)/1.2 var(--read); cursor: pointer; text-shadow: none; }
+.te-choices li [lang="vi"] { display: block; font: 400 .6em/1.2 var(--hand); color: var(--ink-2); }
+.te-choices li.is-right { background: var(--good); color: #fff; }
+.te-choices li.is-right [lang="vi"] { color: #e6f3ec; }
+.te-choices li.is-dim, .te-choices li.is-miss { background: #d6cfbd; color: #4d4a40; box-shadow: none; cursor: default; }
+.te-choices.is-tags li, .te-choices.is-nums li { font-family: var(--display); font-weight: 900; }
+.te-proof { padding: .5em .8em; border-radius: 3px; background: var(--card); color: var(--ink); box-shadow: 0 0 0 4px var(--good); font: 600 clamp(20px, 3.2vmin, 36px)/1.35 var(--read); text-shadow: none; }
+.te-find { font: 700 clamp(26px, 4.4vmin, 52px)/1.2 var(--display); }
+.te-find span { display: inline-block; margin-right: .3em; padding: 0 .4em; border-radius: 2px; background: var(--main); color: var(--ink); font-size: .6em; vertical-align: middle; }
+
+/* the -ful stamp */
+.te-stamp { display: flex; align-items: center; gap: .1em; font: 900 clamp(54px, 10vmin, 130px)/1 var(--display); }
+.te-ful-mark { padding: 0 .12em; border: 6px solid #a83a60; border-radius: 6px; color: #a83a60; background: #fbf6ea; transform: rotate(-4deg); text-shadow: none; animation: te-fade .5s ease-out both; }
+.te-ful-wait { color: rgba(255, 255, 255, .6); font-size: .5em; margin-left: .3em; }
+.te-note { font: 900 clamp(22px, 3.4vmin, 40px)/1 var(--display); color: var(--main); }
+
+/* the word grid */
+.te-grid { display: grid; justify-items: center; gap: clamp(10px, 2vmin, 22px); }
+.te-ptable { border-collapse: separate; border-spacing: clamp(6px, 1vmin, 12px); font-family: var(--display); }
+.te-ptable th { font: 900 clamp(24px, 4vmin, 48px)/1 var(--display); }
+.te-ptable td { width: min(26vw, 330px); height: min(12vh, 120px); padding: 6px 10px; border-radius: 2px; background: #c9bfa8; box-shadow: inset 0 0 0 3px #0d1005; text-align: center; vertical-align: middle; cursor: pointer;
+  background-image: repeating-linear-gradient(-28deg, rgba(13, 16, 5, .12) 0 2px, transparent 2px 8px); }
+.te-ptable td.is-open { background: var(--good-pale); cursor: default; }
+.te-ptable td b { display: block; font: 900 clamp(24px, 4vmin, 46px)/1 var(--display); color: #0f4232; }
+.te-ptable td span { display: block; margin-top: 4px; font: 600 clamp(14px, 2vmin, 22px)/1.25 var(--read); color: var(--ink); }
+.te-ptable .te-q { font: 900 clamp(30px, 5vmin, 56px)/1 var(--display); color: #4a5249; }
+
+/* the echo */
+.te-tag { display: inline-block; min-width: 3em; padding: 0 .3em; border-bottom: 4px dashed rgba(255, 255, 255, .7); }
+.te-tag.is-set { border: 0; color: var(--main); }
+.te-rings { display: flex; align-items: baseline; gap: .8em; font-family: var(--display); font-weight: 900; color: var(--main); }
+.te-rings span { animation: te-fade .6s ease-out both; }
+.te-rings span:nth-child(1) { font-size: clamp(30px, 5vmin, 58px); }
+.te-rings span:nth-child(2) { font-size: clamp(24px, 4vmin, 46px); opacity: .62; animation-delay: .4s; }
+.te-rings span:nth-child(3) { font-size: clamp(18px, 3vmin, 34px); opacity: .35; animation-delay: .8s; }
+@keyframes te-fade { from { opacity: 0; } }
+
+/* reading labels, Kate's diary, the whole text */
+.te-card, .te-page { padding: .6em .9em; border-radius: 2px; background: var(--card); color: var(--ink); box-shadow: 0 0 0 3px #0d1005; text-shadow: none; }
+.te-card-no { font: 900 clamp(16px, 2.2vmin, 24px)/1 var(--display); color: #23315c; margin-bottom: .3em; }
+.te-page { background: #fffdf6; background-image: repeating-linear-gradient(180deg, transparent 0 1.9em, rgba(35, 49, 92, .16) 1.9em calc(1.9em + 2px)); }
+.te-para { font: 600 clamp(20px, 3.4vmin, 40px)/1.45 var(--read); }
+.pv-slide.is-imm.pv-read > .pv-pic img { max-width: 44vw !important; }
+.te-whole, .te-pad { display: grid; justify-items: center; gap: clamp(10px, 2vmin, 20px); }
+.te-sheet { display: grid; gap: .45em; width: min(100%, 1150px); padding: clamp(16px, 3vmin, 34px); border-radius: 2px; background: var(--card); color: var(--ink); box-shadow: 0 0 0 5px #0d1005, 10px 10px 0 5px #165a43; font: 400 clamp(16px, 2.5vmin, 28px)/1.4 var(--read); }
+.te-sheet b { display: inline-grid; place-items: center; width: 1.5em; height: 1.5em; margin-right: .3em; border-radius: 50%; background: #23315c; color: #fff; font: 900 .8em/1 var(--display); }
+.te-sheet-title { font: 900 1.5em/1.1 var(--display); }
+.te-sheet .te-hear { justify-self: start; }
+.te-sheet.is-pad { background-color: #fffdf6; background-image: repeating-linear-gradient(180deg, transparent 0 1.9em, rgba(35, 49, 92, .18) 1.9em calc(1.9em + 2px)); font-weight: 600; line-height: 1.9; }
+.te-sheet.is-pad p { margin: 0; }
+
+/* the timeline */
+.te-time { display: grid; gap: clamp(10px, 2vmin, 20px); justify-items: center; }
+.te-line-up { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(8px, 1.6vmin, 18px); width: min(100%, 1400px); margin: 0; padding: 0; list-style: none; }
+.te-line-up li { display: grid; justify-items: center; align-content: start; gap: 4px; min-height: 22vh; padding: 8px; border-radius: 2px; border: 3px dashed #0d1005; background: var(--card); text-align: center; }
+.te-line-up li.is-set { border-style: solid; background: var(--good-pale); }
+.te-line-up img { width: 100%; height: 14vh; object-fit: cover; }
+.te-line-up b { font: 900 clamp(16px, 2.4vmin, 28px)/1.1 var(--display); }
+.te-line-up span { font-size: clamp(13px, 1.8vmin, 20px); }
+.te-line-up i { display: grid; place-items: center; height: 14vh; font: 900 clamp(40px, 7vmin, 80px)/1 var(--display); color: #a89d84; font-style: normal; }
+.te-n { font: 900 clamp(18px, 2.6vmin, 30px)/1 var(--display); color: #165a43; }
+.te-sites { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(8px, 1.6vmin, 18px); margin: 0; padding: 0; list-style: none; }
+.te-sites li { display: grid; justify-items: center; gap: 4px; width: min(22vw, 300px); padding: 8px; border-radius: 2px; background: var(--card); box-shadow: 0 0 0 3px #0d1005; cursor: pointer; }
+.te-sites li.is-miss { opacity: .4; cursor: default; }
+.te-sites img { width: 100%; height: 16vh; object-fit: cover; }
+.te-sites b { font: 900 clamp(16px, 2.4vmin, 28px)/1.1 var(--display); }
+
+/* the ticket desk */
+.te-ticket { padding: .5em .9em; border-radius: 10px; background: var(--card); color: var(--ink); box-shadow: 0 0 0 3px #0d1005; text-shadow: none; }
+.te-ticket.is-answer { background: var(--good-pale); }
+.te-q, .te-a { font: 700 clamp(22px, 3.8vmin, 44px)/1.3 var(--read); }
+
+/* the chisel */
+.te-plain { font: 600 clamp(22px, 3.6vmin, 42px)/1.3 var(--read); }
+.te-plain.is-gone { text-decoration: line-through 3px; opacity: .6; font-size: clamp(18px, 2.6vmin, 30px); }
+.te-adds { display: flex; flex-wrap: wrap; gap: .4em; }
+.te-adds span { padding: .1em .5em; border-radius: 3px; background: var(--c-key); color: var(--ink); font: 900 clamp(22px, 3.6vmin, 42px)/1.2 var(--display); text-shadow: none; animation: te-fade .5s ease-out both; }
+
+/* the song and the words to tap */
+.te-page-no { display: block; font: 600 .45em/1.3 var(--read); }
+.te-words { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 2vmin, 22px); width: min(100%, 1200px); margin: clamp(8px, 2vmin, 20px) auto 0; padding: 0; list-style: none; }
+.te-words li { display: grid; justify-items: center; gap: 4px; padding: clamp(6px, 1vmin, 12px); border-radius: 2px; background: var(--card); color: var(--ink); box-shadow: 0 0 0 3px #0d1005; cursor: pointer; }
+.te-words li.is-on { background: var(--good-pale); box-shadow: 0 0 0 6px var(--good); }
+.te-words img { width: 100%; height: clamp(70px, 20vh, 220px); object-fit: cover; }
+.te-words b { font: 900 clamp(18px, 2.8vmin, 32px)/1.1 var(--display); }
+@media (max-width: 800px) { .te-words, .te-line-up { grid-template-columns: repeat(2, minmax(0, 1fr)); } .te-sites li { width: 40vw; } }
+
+/* ---------- immersive slides: what stands on the dark side is white ---------- */
+[data-immersive] .pv-slide.is-imm > .pv-text :is(.pv-big, .pv-ask, .te-task, .te-clue, .te-gap, .te-say, .te-line, .te-full, .te-find, .te-plain, .te-stamp) { color: #fff; }
+[data-immersive] .pv-slide.is-imm > .pv-text .pv-big.pv-gaps { color: #fff; }
+[data-immersive] .pv-slide.is-imm > .pv-text :is(.te-choices li, .te-proof, .te-card, .te-page, .te-ticket) { color: var(--ink); text-shadow: none; }
+[data-immersive] .pv-slide.is-imm > .pv-text .te-choices li.is-right { color: #fff; }
+[data-immersive] .pv-slide.is-imm > .pv-text .te-ful-mark { color: #a83a60; }
+.pv-struct .ps-arrow { color: #a83a60; }
+.pv-cando-done .pv-big, .pv-cando-done .pv-vi { color: var(--ink); text-shadow: none; }
+.pv-review-tag, .pv-review-tag span { color: var(--ink); }
+
+/* ---------- long patterns and eight trenches must fit a short classroom screen ---------- */
+.pv-pattern .pv-formula { font-size: min(calc(var(--t-line) * .68), 4.4vh); }
+.pv-pattern .pv-formula.is-rule { font-size: min(calc(var(--t-line) * .5), 3.4vh); margin: 0; }
+.pv-pattern .pv-examples li { font-size: min(var(--t-head), 3.6vh); }
+.pv-struct .pv-formula { font-size: min(calc(var(--t-line) * .55), 3.8vh); }
+.pv-struct .pv-formula.is-rule { font-size: min(calc(var(--t-line) * .45), 3vh); }
+.pv-rmap img { height: 17vh; object-fit: cover; }
+.pv-cando-list { font-size: .86em; }
+.pv-cando .pv-goal-text { font-size: min(1em, 2.1vh); }
+.pv-cando .pv-goal-text .pv-vi { font-size: .82em; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
