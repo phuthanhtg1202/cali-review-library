@@ -1,0 +1,227 @@
+/* The Pantry Pyramid, Family and Friends 5 Unit 8: presentation mode on a class screen.
+   Layout comes from ../_kit/present-base.css; this file sets its variables, then dresses the slides as the review page does:
+   oatmeal rice paper inside a carved aubergine-ink frame, pictures printed like linocuts with a kraft label, games drawn as
+   preserve jars and pantry shelves. Bevan carries the big words; Be Vietnam Pro the reading; Amatic SC the label notes. */
+:root {
+  --display: "Bevan", "Be Vietnam Pro", Georgia, serif;
+  --read: "Be Vietnam Pro", system-ui, sans-serif;
+  --hand: "Amatic SC", "Be Vietnam Pro", cursive;
+
+  --bg: #f7f1e6; --ink: #22172f; --ink-2: #584a66; --card: #fffaf1; --edge: #d9ccb4;
+  --bar: #2e1f47; --bar-ink: #fff8f0;
+  --main: #ffcf8b; --main-edge: #d9984a; --main-ink: #22172f;
+  --good: #2f7a5b; --good-edge: #1f5a42; --good-pale: #e2f0e7; --bad: #b8452b;
+  --focus: #b8452b;
+  --c-ask: #b8452b; --c-ask-ink: #ffffff;
+  --c-be: #7a3f8c; --c-be-ink: #ffffff;
+  --c-who: #ffcf8b; --c-who-ink: #22172f;
+  --c-key: #2f7a5b; --c-key-ink: #ffffff;
+
+  --tint: #2f7a5b; --tint-mid: #cfe6d8; --tint-pale: #edf6f0; --tint-edge: #1f5a42; --tint-ink: #ffffff;
+}
+/* one jam colour per jar; --tint-ink is the text on --tint */
+[data-tint="apricot"] { --tint: #ffcf8b; --tint-mid: #ffe6c2; --tint-pale: #fff4e3; --tint-edge: #d9984a; --tint-ink: #22172f; }
+[data-tint="plum"]    { --tint: #7a3f8c; --tint-mid: #e4cfea; --tint-pale: #f5edf7; --tint-edge: #552b62; --tint-ink: #ffffff; }
+[data-tint="pea"]     { --tint: #a9d16d; --tint-mid: #ddefc4; --tint-pale: #f1f8e6; --tint-edge: #6f9a37; --tint-ink: #22172f; }
+[data-tint="radish"]  { --tint: #f7a0b5; --tint-mid: #fcd5df; --tint-pale: #fdeef2; --tint-edge: #cf6884; --tint-ink: #22172f; }
+[data-tint="tomato"]  { --tint: #b8452b; --tint-mid: #f0cdc4; --tint-pale: #faece8; --tint-edge: #86301d; --tint-ink: #ffffff; }
+[data-tint="honey"]   { --tint: #f3c35b; --tint-mid: #fae4b2; --tint-pale: #fdf4de; --tint-edge: #bf8f25; --tint-ink: #22172f; }
+[data-tint="herb"]    { --tint: #2f7a5b; --tint-mid: #cfe6d8; --tint-pale: #edf6f0; --tint-edge: #1f5a42; --tint-ink: #ffffff; }
+[data-tint="berry"]   { --tint: #8c2d4f; --tint-mid: #eccbd6; --tint-pale: #f8ecf0; --tint-edge: #631d37; --tint-ink: #ffffff; }
+[data-tint="deep"]    { --tint: #2e1f47; --tint-mid: #ddd3e8; --tint-pale: #f1ecf6; --tint-edge: #1c1230; --tint-ink: #fff8f0; }
+
+/* ---------- the stage: rice paper in a carved ink frame ---------- */
+.pv-show { background-color: var(--bg);
+  background-image: radial-gradient(circle at 18% 28%, rgba(46, 31, 71, .05) 0 1px, transparent 2px), radial-gradient(circle at 72% 64%, rgba(138, 90, 52, .06) 0 1px, transparent 2px),
+    repeating-linear-gradient(115deg, rgba(185, 141, 88, .035) 0 2px, transparent 2px 13px);
+  background-size: 19px 19px, 27px 27px, auto; box-shadow: inset 0 0 0 10px #2e1f47; }
+.pv-top, .pv-foot { background: var(--bar); color: var(--bar-ink); }
+.pv-where-chapter { font-family: var(--display); font-weight: 400; }
+.pv-where-part { color: #e8d9f0; }
+.pv-tool { color: var(--ink); }
+
+/* ---------- start screen: one kraft jar label over the pantry ---------- */
+.pv-start { background: #1c1230; }
+.pv-start-shade { background: linear-gradient(0deg, rgba(34, 23, 47, .9) 0%, rgba(34, 23, 47, .45) 45%, rgba(34, 23, 47, .05) 80%); }
+.pv-start-card { color: var(--ink); border-radius: 14px 10px 16px 9px; background: linear-gradient(170deg, #e4c899, #d8b98a);
+  clip-path: polygon(18px 0, 100% 0, 100% 100%, 18px 100%, 0 calc(100% - 18px), 0 18px); box-shadow: inset 0 0 0 3px #22172f; }
+.pv-start-card .pv-start-title { font-family: var(--display); font-weight: 400; line-height: 1; color: var(--ink); }
+.pv-start-card .pv-start-title span { display: block; margin-top: .5em; font: 600 .3em/1.2 var(--read); color: #584a66; }
+.pv-start-card .pv-start-vi { color: #2f7a5b; font: 700 1.3em/1.2 var(--hand); }
+.pv-start .pv-btn-main { background: #2e1f47; color: #fff8f0; border-radius: 14px 10px 16px 9px; font-family: var(--display); font-weight: 400; }
+.pv-start .pv-btn-plain { border-radius: 14px 10px 16px 9px; }
+.pv-back-link { border-radius: 10px; }
+.pv-mission { border-radius: 14px 10px 16px 9px; box-shadow: 0 0 0 3px #22172f, 0 0 0 7px var(--tint); }
+.pv-mission-pic { border-radius: 8px; }
+.pv-keys-box { border-radius: 12px; }
+
+/* ---------- pictures printed with a carved ink edge and a kraft label tab ---------- */
+.pv-pic.is-photo { position: relative; padding: clamp(6px, 1vmin, 12px); border-radius: 14px 10px 16px 9px; background: var(--card);
+  box-shadow: 0 0 0 clamp(3px, .45vmin, 5px) #22172f, 0 16px 30px -12px rgba(34, 23, 47, .45); }
+.pv-pic.is-photo::before { content: ""; position: absolute; top: -12px; left: 50%; width: 46px; height: 22px; margin-left: -23px; background: #d8b98a;
+  clip-path: polygon(8px 0, 100% 0, 100% 100%, 8px 100%, 0 50%); box-shadow: none; }
+.pv-pic.is-photo img { border-radius: 8px; }
+.pv-pic-small.is-photo { padding: clamp(4px, .6vmin, 8px); }
+.pv-pic-small.is-photo::before { width: 30px; height: 14px; top: -8px; margin-left: -15px; }
+.pv-tile { border-radius: 14px 10px 16px 9px; box-shadow: 0 0 0 3px #22172f, 0 0 0 clamp(6px, .9vmin, 10px) var(--tint); }
+.pv-tile img { border-radius: 8px; }
+.pv-tile-name { font-family: var(--read); font-weight: 700; border-radius: 8px; }
+.pv-thumbs img, .pv-thumbs .pv-pic { border-radius: 8px; }
+
+/* ---------- words and text ---------- */
+.pv-big { font-family: var(--display); font-weight: 400; letter-spacing: 0; color: var(--ink); }
+.pv-kicker { border-radius: 8px; font-weight: 700; }
+.pv-example { border-radius: 14px 10px 16px 9px; box-shadow: 0 0 0 3px var(--tint); }
+.pv-chip { border-radius: 8px; box-shadow: inset 0 0 0 2px rgba(34, 23, 47, .55); }
+.pv-bubble { border-radius: 18px 18px 18px 6px; border: 3px solid #22172f; }
+.pv-act-vi, .pv-vi-big { font-family: var(--read); font-weight: 600; }
+.pv-vi { font-family: var(--read); }
+
+/* ---------- covers: a jar lid with the jar number ---------- */
+.pv-cover-num { font-family: var(--display); font-weight: 400; border-radius: 50%; box-shadow: inset 0 0 0 6px var(--tint-edge), 0 0 0 4px #22172f; }
+.pv-cover-title { font-family: var(--display); font-weight: 400; }
+
+/* ---------- games as pantry jars and tins ---------- */
+.pv-box-lid { border-radius: 14px 14px 8px 8px; background: var(--tint); color: var(--tint-ink); box-shadow: inset 0 0 0 3px #22172f, inset 0 -14px 0 rgba(0, 0, 0, .1); }
+.pv-guess-box { border-radius: 8px; box-shadow: inset 0 0 0 2px #22172f; }
+.pv-score { font-family: var(--display); font-weight: 400; }
+.pv-scrub-tip { border-radius: 8px; }
+.pv-bar-show { border-radius: 10px; }
+.pv-mini span { background: var(--main); }
+.pv-trail { border-radius: 10px; }
+.pv-end { font-family: var(--display); }
+
+/* ---------- buttons and choices on the unit's own slides ---------- */
+.pp-head { text-align: center; }
+.pp-task { font: 600 clamp(18px, 2.8vmin, 30px)/1.3 var(--read); }
+.pp-hear { display: inline-flex; align-items: center; gap: .5em; align-self: flex-start; min-height: 52px; padding: .4em 1.1em; border-radius: 14px 10px 16px 9px; background: var(--main); color: var(--main-ink);
+  box-shadow: 0 0 0 3px #22172f; font: 700 clamp(17px, 2.4vmin, 26px)/1.2 var(--read); cursor: pointer; text-shadow: none; }
+.pp-hear span[lang="vi"] { color: var(--ink-2); font-weight: 400; }
+.pp-hear svg { width: 1.3em; height: 1.3em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pp-food { font: 400 clamp(30px, 5.6vmin, 64px)/1.1 var(--display); }
+.pp-proof { padding: .5em .8em; border-radius: 12px; background: var(--card); color: var(--ink); box-shadow: 0 0 0 4px var(--good); font: 600 clamp(20px, 3.4vmin, 38px)/1.35 var(--read); text-shadow: none; }
+.pp-para { font: 600 clamp(24px, 4.2vmin, 48px)/1.35 var(--read); }
+.pp-level { font: 700 clamp(28px, 4.6vmin, 54px)/1 var(--hand); letter-spacing: .04em; color: var(--main); }
+.pp-level span { font: 400 .45em/1 var(--read); color: inherit; }
+
+/* every day or only sometimes: two jars */
+.pp-bins { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(10px, 2vmin, 24px); margin: clamp(6px, 1.5vmin, 18px) 0; padding: 0; list-style: none; }
+.pp-bin { display: grid; justify-items: center; gap: 4px; padding: clamp(10px, 1.6vmin, 18px); border-radius: 18px 18px 22px 22px; background: var(--card); color: var(--ink);
+  box-shadow: 0 0 0 3px #22172f; text-align: center; cursor: pointer; text-shadow: none; }
+.pp-bin b { font: 400 clamp(18px, 2.8vmin, 32px)/1.15 var(--display); }
+.pp-bin span[lang="vi"] { font: 400 clamp(14px, 2vmin, 22px)/1.2 var(--read); color: var(--ink-2); }
+.pp-bin-jar { width: clamp(40px, 7vmin, 80px); height: clamp(48px, 8.4vmin, 96px); border-radius: 10px 10px 18px 18px; box-shadow: inset 0 0 0 3px #22172f;
+  background: linear-gradient(0deg, #a9d16d 0 55%, rgba(255, 255, 255, .6) 55%); }
+.pp-bin.is-some .pp-bin-jar { border-radius: 8px; background: linear-gradient(0deg, #f7a0b5 0 25%, #efe5d2 25%); }
+.pp-bin.is-right { background: var(--good-pale); box-shadow: 0 0 0 5px var(--good); }
+.pp-bin.is-dim, .pp-bin.is-miss { background: #ddd5c8; opacity: .6; cursor: default; }
+
+/* the if card */
+.pv-ifcard { display: grid; justify-items: center; gap: clamp(10px, 2vmin, 22px); }
+.pp-iftop { width: min(100%, 1100px); padding: clamp(14px, 2.4vmin, 28px); border-radius: 14px 10px 16px 9px; background: var(--card); box-shadow: 0 0 0 3px #22172f;
+  background-image: repeating-linear-gradient(180deg, transparent 0 37px, rgba(46, 31, 71, .08) 37px 38px); text-align: center; }
+.pp-iftag { display: inline-block; margin-right: .4em; font: 700 1.3em/1 var(--hand); color: var(--bad); }
+.pp-ifline { font: 600 clamp(26px, 4.6vmin, 54px)/1.3 var(--read); }
+.pp-ifline.is-small { font-size: clamp(20px, 3.2vmin, 36px); }
+.pp-ifwill { font: 400 clamp(28px, 5vmin, 58px)/1.25 var(--display); }
+.pp-ifpicks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 2vmin, 24px); width: min(100%, 1200px); margin: 0; padding: 0; list-style: none; }
+.pp-ifpicks li { display: grid; gap: 6px; justify-items: center; padding: clamp(6px, 1vmin, 12px); border-radius: 14px 10px 16px 9px; background: var(--card); box-shadow: 0 0 0 3px #22172f; text-align: center; cursor: pointer; }
+.pp-ifpicks img { width: 100%; height: clamp(80px, 24vh, 280px); object-fit: cover; border-radius: 8px; }
+.pp-ifpicks b { font: 700 clamp(17px, 2.6vmin, 30px)/1.2 var(--read); }
+.pp-ifpicks li.is-miss { opacity: .4; cursor: default; }
+
+/* the pyramid poster */
+.pp-tiers { display: grid; justify-items: center; gap: clamp(4px, .8vmin, 10px); width: min(100%, 760px); margin: clamp(6px, 1.4vmin, 16px) auto; padding: 0; list-style: none; }
+.pp-tier { display: grid; place-items: center; min-height: clamp(44px, 7vh, 80px); padding: .2em 1.4em; color: var(--ink); text-align: center; cursor: pointer; text-shadow: none;
+  clip-path: polygon(7% 0, 93% 0, 100% 100%, 0 100%); }
+.pp-tier b { font: 400 clamp(17px, 2.6vmin, 30px)/1.1 var(--display); }
+.pp-tier span { font: 400 clamp(13px, 1.8vmin, 20px)/1.2 var(--read); }
+.pp-tier.t-0 { width: 46%; background: #f7a0b5; }
+.pp-tier.t-1 { width: 64%; background: #ffcf8b; }
+.pp-tier.t-2 { width: 82%; background: #f3c35b; }
+.pp-tier.t-3 { width: 100%; background: #a9d16d; }
+.pp-tier.is-here { background: var(--good); color: #fff; }
+.pp-tier[data-dim], .pp-tier[data-miss] { opacity: .35; cursor: default; }
+.pp-tiers.is-text .pp-tier { cursor: default; padding: .4em 2.4em; }
+.pp-tiers.is-text .pp-tier span { font-size: clamp(14px, 2vmin, 23px); }
+.pv-pywhole { display: grid; justify-items: center; }
+.pp-poster { display: grid; justify-items: center; gap: .4em; width: min(100%, 1150px); padding: clamp(12px, 2.4vmin, 28px); border-radius: 14px 10px 16px 9px; background: var(--card); box-shadow: 0 0 0 4px #22172f; }
+.pp-poster-title { font: 400 clamp(26px, 4.4vmin, 50px)/1.1 var(--display); }
+.pp-labels { font: 600 clamp(16px, 2.4vmin, 27px)/1.3 var(--read); }
+.pp-poster .pp-hear { justify-self: center; }
+.pp-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 2vmin, 24px); width: min(100%, 1250px); margin: clamp(8px, 2vmin, 20px) auto 0; padding: 0; list-style: none; }
+.pp-cards.is-words { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pp-cards li { display: grid; justify-items: center; gap: 2px; padding: clamp(6px, 1vmin, 12px); border-radius: 14px 10px 16px 9px; background: var(--card); color: var(--ink); box-shadow: 0 0 0 3px var(--edge); text-align: center; cursor: pointer; }
+.pp-cards li.is-on { background: var(--good-pale); box-shadow: 0 0 0 6px var(--good); }
+.pp-cards img { width: 100%; height: clamp(70px, 22vh, 250px); object-fit: cover; border-radius: 8px; }
+.pp-cards.is-words img { height: clamp(60px, 18vh, 200px); }
+.pp-cards b { font: 700 clamp(16px, 2.4vmin, 28px)/1.2 var(--read); }
+.pp-cards span { font: 400 clamp(14px, 2vmin, 22px)/1.2 var(--read); color: var(--ink-2); }
+.pv-pyguess { padding-top: clamp(40px, 6vh, 72px); }
+
+/* the listening: a kitchen radio */
+.pv-clip { display: grid; justify-items: center; align-content: center; gap: clamp(10px, 2vmin, 22px); text-align: center; }
+.pp-radio { display: grid; justify-items: center; gap: .4em; padding: clamp(16px, 3vmin, 36px) clamp(24px, 5vmin, 60px); border-radius: 28px; background: #2e1f47; color: #fff8f0; box-shadow: 0 0 0 4px #22172f, inset 0 0 0 8px #3e2c5e; }
+.pp-radio .pv-call { color: #fff8f0; }
+.pp-radio .pv-vi { color: #e8d9f0; }
+.pp-radio .pp-hear { align-self: center; }
+.pp-radio-ear svg { width: clamp(54px, 10vmin, 110px); height: clamp(54px, 10vmin, 110px); fill: none; stroke: #ffcf8b; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.pp-opts { display: grid; gap: clamp(8px, 1.4vmin, 14px); width: min(100%, 1000px); margin: 0; padding: 0; list-style: none; }
+.pp-opts li { min-height: 52px; display: grid; place-items: center start; padding: .35em 1em; border-radius: 14px 10px 16px 9px; background: var(--card); color: var(--ink); box-shadow: 0 0 0 3px #22172f;
+  font: 700 clamp(19px, 3vmin, 34px)/1.25 var(--read); cursor: pointer; text-shadow: none; text-align: left; }
+.pp-opts li.is-miss { background: #ddd5c8; opacity: .55; text-decoration: line-through; cursor: default; }
+.pp-mistake { font: 400 clamp(26px, 4.4vmin, 52px)/1.15 var(--display); }
+.pp-sum { font: 600 clamp(22px, 3.6vmin, 42px)/1.35 var(--read); }
+.pp-q { font: 400 clamp(24px, 4vmin, 46px)/1.2 var(--display); }
+.pp-a { font: 600 clamp(20px, 3.2vmin, 36px)/1.3 var(--read); color: var(--main); }
+
+/* the writing */
+.pv-steps, .pv-rr, .pv-myend { display: grid; justify-items: center; align-content: center; gap: clamp(10px, 2vmin, 22px); }
+.pp-placed { display: grid; gap: clamp(6px, 1vmin, 10px); width: min(100%, 1000px); margin: 0; padding: 0; list-style: none; counter-reset: s; }
+.pp-placed li { min-height: clamp(44px, 6.5vh, 70px); display: grid; place-items: center start; padding: .25em 1em; border-radius: 12px; background: var(--card); box-shadow: inset 0 0 0 2px var(--edge);
+  font: 600 clamp(19px, 3vmin, 34px)/1.25 var(--read); }
+.pp-placed li.is-on { background: var(--good-pale); box-shadow: inset 0 0 0 3px var(--good); }
+.pp-gap { font: 400 1em/1 var(--display); color: var(--edge); }
+.pp-opts.is-cards { grid-template-columns: 1fr 1fr; }
+.pp-endline { font: 600 clamp(30px, 5.4vmin, 62px)/1.2 var(--read); text-align: center; }
+.pp-two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(10px, 2vmin, 24px); width: min(100%, 1000px); margin: 0; padding: 0; list-style: none; }
+.pp-two li { display: grid; justify-items: center; gap: 4px; padding: clamp(12px, 2vmin, 22px); border-radius: 14px 10px 16px 9px; background: var(--card); box-shadow: 0 0 0 3px #22172f; text-align: center; cursor: pointer; }
+.pp-two b { font: 400 clamp(22px, 3.6vmin, 42px)/1.1 var(--display); }
+.pp-two span { font: 400 clamp(14px, 2vmin, 22px)/1.2 var(--read); color: var(--ink-2); }
+.pp-two li.is-right { background: var(--good-pale); box-shadow: 0 0 0 5px var(--good); }
+.pp-two li.is-dim, .pp-two li.is-miss { opacity: .4; cursor: default; }
+.pp-pad { width: min(100%, 1000px); padding: clamp(14px, 2.4vmin, 28px); border-radius: 14px 10px 16px 9px; background: var(--card); color: var(--ink);
+  background-image: repeating-linear-gradient(180deg, transparent 0 45px, rgba(46, 31, 71, .1) 45px 46px); box-shadow: 0 0 0 4px #22172f; font: 600 clamp(22px, 3.6vmin, 42px)/1.6 var(--read); }
+.pp-pad p { margin: 0; }
+.pp-pad b { color: #7a3f8c; }
+.pp-pad b.is-f { color: #2f7a5b; }
+.pp-pick { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(8px, 1.4vmin, 16px); margin: 0; padding: 0; list-style: none; }
+.pp-pick li { min-height: 48px; display: grid; place-items: center; padding: .3em 1em; border-radius: 999px; background: var(--card); box-shadow: 0 0 0 3px var(--edge); font: 700 clamp(16px, 2.3vmin, 26px)/1.2 var(--read); cursor: pointer; }
+.pp-pick li.is-on { background: #e4cfea; box-shadow: 0 0 0 3px #7a3f8c; }
+.pp-pick.is-f li.is-on { background: var(--good-pale); box-shadow: 0 0 0 3px var(--good); }
+
+/* ---------- immersive slides: what stands on the dark side is white ---------- */
+[data-immersive] .pv-slide.is-imm > .pv-text :is(.pv-big, .pv-ask, .pp-task, .pp-para, .pp-food, .pp-mistake, .pp-sum, .pp-q, .pp-ifline, .pp-ifwill) { color: #fff; }
+[data-immersive] .pv-slide.is-imm > .pv-text .pv-big.pv-gaps { color: #fff; }
+[data-immersive] .pv-slide.is-imm > .pv-text .pp-bin, [data-immersive] .pv-slide.is-imm > .pv-text .pp-tier, [data-immersive] .pv-slide.is-imm > .pv-text .pp-proof { color: var(--ink); text-shadow: none; }
+[data-immersive] .pv-slide.is-imm > .pv-text .pp-tier.is-here { color: #fff; }
+.pv-slide.is-imm.pv-read > .pv-pic img { max-width: 44vw !important; }
+.pv-struct .ps-arrow { color: #1f5a42; }
+.pv-cando-done .pv-big, .pv-cando-done .pv-vi { color: var(--ink); text-shadow: none; }
+.pv-review-tag, .pv-review-tag span { color: var(--ink); }
+
+/* ---------- long patterns and eight jars must fit a short classroom screen ---------- */
+.pv-pattern .pv-formula { font-size: min(calc(var(--t-line) * .68), 4.4vh); }
+.pv-pattern .pv-formula.is-rule { font-size: min(calc(var(--t-line) * .5), 3.4vh); margin: 0; }
+.pv-pattern .pv-examples li { font-size: min(var(--t-head), 3.6vh); }
+.pv-struct .pv-formula { font-size: min(calc(var(--t-line) * .55), 3.8vh); }
+.pv-struct .pv-formula.is-rule { font-size: min(calc(var(--t-line) * .45), 3vh); }
+.pv-rmap img { height: 17vh; object-fit: cover; }
+.pv-cando-list { font-size: .86em; }
+.pv-cando .pv-goal-text { font-size: min(1em, 2.1vh); }
+.pv-cando .pv-goal-text .pv-vi { font-size: .82em; }
+@media (max-width: 800px) { .pp-cards, .pp-cards.is-words, .pp-ifpicks { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pp-opts.is-cards { grid-template-columns: 1fr; } }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

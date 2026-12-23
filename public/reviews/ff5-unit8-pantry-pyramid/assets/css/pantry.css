@@ -1,0 +1,451 @@
+/* The Pantry Pyramid, Family and Friends 5 Unit 8: this unit's own look.
+   Libby's homemade pantry, printed like a linocut: oatmeal rice paper with ink grain, chunky carved outlines in aubergine ink,
+   kraft labels tied with twine, and jam colours (apricot, plum, pea, radish, tomato, honey, herb, berry) for each jar.
+   Bevan is the carved print lettering, Be Vietnam Pro carries the reading, Amatic SC the hand-written label notes.
+   On a wide screen the pantry pyramid stands at the left; on a phone it folds into one shelf along the top.
+   Motion stays calm: things fade in once; nothing blinks, bounces or loops. */
+:root{
+  --deep:#2e1f47; --ink:#22172f; --ink-2:#584a66; --paper:#f7f1e6; --paper-2:#efe5d2; --card:#fffaf1; --line:#d9ccb4;
+  --kraft:#d8b98a; --kraft-2:#b98d58; --wood:#8a5a34; --wood-2:#a87548; --twine:#c9a46c;
+  --apricot:#ffcf8b; --plum:#7a3f8c; --pea:#a9d16d; --radish:#f7a0b5; --tomato:#b8452b; --honey:#f3c35b; --herb:#2f7a5b; --berry:#8c2d4f;
+  --display:"Bevan","Be Vietnam Pro",Georgia,serif; --read:"Be Vietnam Pro",system-ui,sans-serif; --hand:"Amatic SC","Be Vietnam Pro",cursive;
+  --r:14px 10px 16px 9px; /* a carved, slightly uneven corner */
+  --cut:0 0 0 3px var(--ink);
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:110px}
+body{margin:0;color:var(--ink);font:400 18px/1.6 var(--read);background:var(--paper);
+  /* rice paper: fibres and ink grain */
+  background-image:radial-gradient(circle at 18% 28%,rgba(46,31,71,.05) 0 1px,transparent 2px),radial-gradient(circle at 72% 64%,rgba(138,90,52,.06) 0 1px,transparent 2px),
+    repeating-linear-gradient(115deg,rgba(185,141,88,.035) 0 2px,transparent 2px 13px);
+  background-size:19px 19px,27px 27px,auto}
+img{display:block;max-width:100%}
+h1,h2,h3,h4,p{margin:0}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default}
+.no-vi [lang="vi"]{display:none!important}
+[lang="vi"]{font-size:.88em;color:var(--ink-2)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-999px;top:8px;z-index:20;background:var(--apricot);color:var(--ink);padding:12px 18px;border-radius:var(--r);font-weight:700}
+.skip:focus{left:12px}
+:focus-visible{outline:3px solid var(--tomato);outline-offset:3px}
+
+/* ---------- top bar ---------- */
+.topbar{position:absolute;inset:0 0 auto;z-index:6;display:flex;align-items:center;gap:8px;padding:12px max(12px,env(safe-area-inset-right)) 12px max(12px,env(safe-area-inset-left))}
+.topbar-gap{flex:1}
+.topbar a,.topbar button{display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:8px 14px;border-radius:var(--r);border:0;
+  background:rgba(34,23,47,.84);color:var(--paper);font:600 16px/1.1 var(--read);text-decoration:none;backdrop-filter:blur(6px)}
+.topbar [lang="vi"]{font-weight:400;color:#e8d9f0}
+.topbar-btn[aria-pressed="true"]{background:var(--apricot);color:var(--ink)}
+.topbar-btn[aria-pressed="true"] [lang="vi"]{color:var(--ink)}
+.topbar-present{background:var(--card)!important;color:var(--ink)!important}
+.topbar-present [lang="vi"]{color:var(--ink-2)!important}
+@media (max-width:560px){.topbar [lang="vi"]{display:none}.topbar{gap:6px}.topbar a,.topbar button{padding:8px 10px;font-size:14px}}
+
+/* ---------- landing: the pantry photo and one big kraft label ---------- */
+.landing{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;display:flex;align-items:flex-end;background:var(--deep)}
+.landing-pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.landing-shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(34,23,47,.88) 0%,rgba(34,23,47,.42) 42%,rgba(34,23,47,0) 70%),linear-gradient(90deg,rgba(34,23,47,.5),rgba(34,23,47,0) 60%)}
+.landing-text{position:relative;width:100%;max-width:1180px;margin:0 auto;padding:0 20px 56px;color:var(--paper);animation:fade-up .9s ease-out both}
+.label-big{position:relative;display:inline-block;max-width:100%;padding:24px 34px 22px 62px;color:var(--ink);background:var(--kraft);border-radius:var(--r);
+  clip-path:polygon(18px 0,100% 0,100% 100%,18px 100%,0 calc(100% - 18px),0 18px);
+  background-image:radial-gradient(circle at 30% 40%,rgba(34,23,47,.07) 0 1px,transparent 2px),linear-gradient(170deg,#e4c899,var(--kraft));background-size:13px 13px,auto}
+.label-big::before{content:"";position:absolute;left:24px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:var(--deep);box-shadow:0 0 0 4px var(--twine)}
+.label-top{font:700 15px/1.2 var(--read);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.label-big h1{margin:6px 0 4px;font:400 clamp(42px,8.4vw,100px)/1 var(--display);letter-spacing:-.01em}
+.label-big h1 span{display:block}
+.label-big h1 .t1{color:var(--tomato)}
+.label-made{font:700 clamp(22px,3vw,30px)/1.1 var(--hand);color:var(--herb)}
+.label-made [lang="vi"]{font:400 15px/1.3 var(--read);margin-left:6px}
+.landing-line{max-width:32em;margin-top:22px;font-size:clamp(18px,2.2vw,22px);font-weight:600}
+.landing-line [lang="vi"]{display:block;font-weight:400;margin-top:2px;color:#eadff0}
+.landing-go{margin-top:22px;min-height:56px;padding:12px 26px;border:0;border-radius:var(--r);background:var(--apricot);color:var(--ink);
+  font:400 clamp(18px,2.4vw,22px)/1.1 var(--display);box-shadow:var(--cut),0 10px 30px rgba(0,0,0,.35)}
+.landing-go [lang="vi"]{display:block;font:600 15px/1.3 var(--read);margin-top:4px;color:var(--ink)}
+@keyframes fade-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+/* ---------- the pantry pyramid (lesson menu) ---------- */
+.nav{position:sticky;top:0;z-index:5;background:var(--paper-2);box-shadow:0 6px 18px rgba(34,23,47,.18)}
+.pantry{padding:10px 12px}
+.pantry-h{display:none;font:400 22px/1.1 var(--display)}
+.pantry-h [lang="vi"]{font:400 14px/1.3 var(--read);display:block}
+.pyramid{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin;padding-bottom:4px}
+.shelf{display:flex;gap:4px;margin:0;padding:0;list-style:none}
+.jar{display:flex;flex-direction:column;align-items:center;gap:2px;width:84px;min-height:84px;padding:4px 2px 6px;border:0;border-radius:var(--r);background:transparent;color:var(--ink);position:relative}
+.jar-svg{width:46px;height:56px;overflow:visible}
+.jar-glass{fill:rgba(255,255,255,.7);stroke:var(--ink);stroke-width:3}
+.jar-jam{fill:var(--jam);clip-path:inset(calc((1 - var(--fill)) * 100%) 0 0 0);transition:clip-path .6s ease}
+.jar-lid{fill:var(--kraft);stroke:var(--ink);stroke-width:3}
+.jar-shine{fill:none;stroke:rgba(255,255,255,.8);stroke-width:3;stroke-linecap:round}
+.jar-no{position:absolute;top:30px;left:50%;transform:translateX(-50%);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--card);box-shadow:inset 0 0 0 2px var(--ink);font:400 15px/1 var(--display)}
+.jar-name{max-width:82px;font:600 12px/1.2 var(--read);text-align:center}
+.jar[aria-current="page"]{background:var(--card);box-shadow:var(--cut)}
+.jar.is-full .jar-no{background:var(--honey)}
+.tags{display:flex;gap:6px;margin:0;padding:0;list-style:none}
+.tags li{display:flex}
+.tag{display:flex;flex-direction:column;justify-content:center;min-height:56px;min-width:96px;padding:6px 12px 6px 22px;border:0;color:var(--ink);background:var(--kraft);
+  clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,0 50%);font:400 15px/1.15 var(--display);text-align:left}
+.tag [lang="vi"]{font:400 13px/1.2 var(--read)}
+.tag[aria-current="page"]{background:var(--apricot)}
+@media (max-width:959px){
+  .pantry{display:flex;gap:8px;align-items:center;overflow-x:auto}
+  .pyramid{overflow:visible}
+}
+/* a wide screen: the pyramid stands beside the lesson */
+@media (min-width:960px){
+  body{display:grid;grid-template-columns:300px minmax(0,1fr);align-items:start}
+  .landing,.foot,.skip{grid-column:1/-1}
+  .nav{grid-column:1;height:100vh;overflow-y:auto;box-shadow:inset -3px 0 0 var(--ink)}
+  .page{grid-column:2}
+  .pantry{padding:18px 14px 24px}
+  .pantry-h{display:block;text-align:center;margin-bottom:8px}
+  .pyramid{flex-direction:column;align-items:center;gap:0;overflow:visible}
+  .shelf{justify-content:center;gap:2px;padding:0 6px 2px;border-bottom:10px solid var(--wood);box-shadow:0 3px 0 var(--ink)}
+  .shelf+.shelf{margin-top:8px}
+  .shelf.s-0{width:118px}.shelf.s-1{width:206px}.shelf.s-2{width:272px}
+  .shelf.s-2 .jar{width:64px}.shelf.s-2 .jar-name{max-width:62px;font-size:11px}
+  .jar{width:66px}
+  .jar-name{max-width:64px;font-size:11.5px}
+  .tags{flex-direction:column;margin-top:22px;gap:8px}
+  .tag{min-width:0;width:100%}
+}
+
+/* ---------- the page ---------- */
+.page{max-width:1180px;margin:0 auto;padding:22px 16px 64px;outline:none;width:100%}
+.lesson,.review,.bank,.games{display:grid;gap:22px;animation:fade .5s ease-out both}
+.lid{display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px;padding:20px 22px;border-radius:var(--r);background:var(--jam,var(--apricot));color:var(--jam-ink,var(--ink));box-shadow:var(--cut)}
+.lid-kicker{font:700 22px/1.1 var(--hand);letter-spacing:.04em}
+.lid-kicker [lang="vi"]{font:400 14px/1.2 var(--read);color:inherit;opacity:.85}
+.lid h2{margin:4px 0 6px;font:400 clamp(28px,4.4vw,46px)/1.05 var(--display)}
+.lid h2 [lang="vi"]{display:block;margin-top:4px;font:600 .42em/1.3 var(--read);color:inherit;opacity:.9}
+.lid-sub{font-weight:600}
+.lid-sub [lang="vi"]{display:block;font-weight:400;color:inherit;opacity:.9}
+.lid-pic{width:clamp(110px,22vw,220px);aspect-ratio:4/3;object-fit:cover;border-radius:var(--r);box-shadow:0 0 0 3px var(--ink);background:var(--card)}
+.lid.is-tray{grid-template-columns:1fr;background:var(--deep);color:var(--paper)}
+.lid.is-tray [lang="vi"]{color:#e8d9f0}
+@media (max-width:560px){.lid{grid-template-columns:1fr}.lid-pic{width:100%}}
+
+/* each jar's jam colour */
+.j-apricot{--jam:var(--apricot);--jam-ink:var(--ink)}
+.j-plum{--jam:var(--plum);--jam-ink:#fff8f0}
+.j-pea{--jam:var(--pea);--jam-ink:var(--ink)}
+.j-radish{--jam:var(--radish);--jam-ink:var(--ink)}
+.j-tomato{--jam:var(--tomato);--jam-ink:#fff8f0}
+.j-honey{--jam:var(--honey);--jam-ink:var(--ink)}
+.j-herb{--jam:var(--herb);--jam-ink:#fff8f0}
+.j-berry{--jam:var(--berry);--jam-ink:#fff8f0}
+.lid.j-plum [lang="vi"],.lid.j-tomato [lang="vi"],.lid.j-herb [lang="vi"],.lid.j-berry [lang="vi"]{color:#fff8f0}
+.lbl.j-plum .lbl-vi,.lbl.j-tomato .lbl-vi,.lbl.j-herb .lbl-vi,.lbl.j-berry .lbl-vi{color:#fff8f0}
+
+.panel{padding:20px;border-radius:var(--r);background:var(--card);box-shadow:var(--cut),6px 6px 0 rgba(34,23,47,.12)}
+.panel-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:12px;font:400 clamp(22px,3vw,30px)/1.15 var(--display)}
+.panel-h [lang="vi"]{font:600 16px/1.3 var(--read)}
+.how{margin-bottom:12px}
+.how [lang="vi"]{display:block}
+.got{margin-bottom:12px;font-weight:600}
+.got b{font:400 22px/1 var(--display);color:var(--tomato)}
+.source{margin-top:14px;font-size:15px;color:var(--ink-2)}
+.source [lang="vi"]{display:block}
+
+/* listen buttons */
+.say{display:flex;align-items:flex-start;gap:10px;width:100%;min-height:48px;padding:10px 14px;border:0;border-radius:var(--r);background:var(--paper);text-align:left;box-shadow:inset 0 0 0 2px var(--line)}
+.say:hover{box-shadow:inset 0 0 0 2px var(--ink)}
+.say [lang="vi"]{display:block}
+.ear{flex:none;width:24px;height:24px;margin-top:2px;fill:var(--ink);stroke:var(--ink);stroke-width:1.6;stroke-linecap:round}
+.ear path+path{fill:none}
+
+/* ---------- jar labels (words) ---------- */
+.lbl-grid{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:18px;margin:0;padding:0;list-style:none}
+@media (max-width:900px){.lbl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.lbl-grid{grid-template-columns:1fr}}
+.lbl{display:flex;flex-direction:column;gap:8px}
+.lbl-in{position:relative;display:flex;flex-direction:column;padding:0;border:0;background:transparent;text-align:left}
+.lbl-pic{display:block;aspect-ratio:4/3;overflow:hidden;border-radius:var(--r);box-shadow:0 0 0 3px var(--ink);background:var(--paper-2)}
+.lbl-pic img{width:100%;height:100%;object-fit:cover}
+.lbl-tag{position:relative;display:flex;flex-direction:column;margin:-18px 10px 0;padding:10px 12px 10px 34px;background:var(--jam);color:var(--jam-ink);
+  clip-path:polygon(14px 0,100% 0,100% 100%,14px 100%,0 50%)}
+.lbl-hole{position:absolute;left:12px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--card);box-shadow:0 0 0 2px var(--ink)}
+.lbl-word{font:400 clamp(19px,2vw,23px)/1.15 var(--display)}
+.lbl-vi{font-size:15px;color:inherit;opacity:.92}
+.lbl-seal{position:absolute;top:8px;right:8px;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--tomato);color:#fff8f0;
+  font:400 20px/1 var(--display);box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--tomato);opacity:0;transform:rotate(-12deg);transition:opacity .35s ease}
+.lbl.is-heard .lbl-seal{opacity:1}
+.lbl-line{display:flex;align-items:flex-start;flex-wrap:wrap;gap:4px 8px;min-height:48px;padding:8px 10px;border:0;border-radius:var(--r);background:var(--paper);text-align:left;font-size:16px;box-shadow:inset 0 0 0 2px var(--line)}
+.lbl-line>span:last-child{flex:1 1 60%}
+.lbl-line [lang="vi"]{display:block}
+.lbl-ing{flex:1 0 100%;font:700 18px/1 var(--hand);letter-spacing:.06em;color:var(--herb)}
+.lbl-ing [lang="vi"]{font:400 12px/1 var(--read)}
+
+/* ---------- recipe cards (grammar) ---------- */
+.cards{display:grid;gap:18px;margin:0;padding:0;list-style:none}
+.rcard{position:relative;padding:18px 18px 16px;border-radius:var(--r);box-shadow:0 0 0 2px var(--ink);
+  background:repeating-linear-gradient(180deg,transparent 0 33px,rgba(46,31,71,.08) 33px 34px),var(--card)}
+.rcard-step{display:flex;align-items:center;gap:10px;font:700 22px/1.1 var(--hand);letter-spacing:.03em;color:var(--herb)}
+.rcard-no{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--herb);color:#fff8f0;font:400 18px/1 var(--display)}
+.rcard-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,34%);gap:16px;margin-top:10px}
+@media (max-width:720px){.rcard-row{grid-template-columns:1fr}}
+.rcard h4{font:400 22px/1.2 var(--display)}
+.rcard h4 [lang="vi"]{display:block;font:600 15px/1.3 var(--read)}
+.gs-label{margin-top:10px;font:700 14px/1.2 var(--read);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2)}
+.gs-label [lang="vi"]{text-transform:none;letter-spacing:0}
+.formula{margin:6px 0 4px;display:grid;gap:6px}
+.formula p{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.fchip{padding:5px 12px;border-radius:999px;background:var(--apricot);box-shadow:inset 0 0 0 2px var(--ink);font-weight:700}
+.plus,.then{font:400 20px/1 var(--display);color:var(--tomato)}
+.arrows{margin-top:10px;padding:10px 12px;border-radius:var(--r);background:var(--paper)}
+.arrows-h{font:700 14px/1.2 var(--read);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2)}
+.arrows-h [lang="vi"]{text-transform:none;letter-spacing:0}
+.arrows ol{display:grid;gap:8px;margin:8px 0 0;padding:0;list-style:none}
+.arrows li{display:grid;grid-template-columns:30px auto auto 1fr;align-items:center;gap:4px 8px}
+.ar-no{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--deep);color:#fff8f0;font:400 14px/1 var(--display)}
+.ar-from{padding:3px 10px;border-radius:8px;background:var(--paper-2);text-decoration:line-through;text-decoration-color:rgba(184,69,43,.5)}
+.ar-to{font:400 18px/1 var(--display);color:var(--tomato)}
+.ar-into{padding:3px 10px;border-radius:8px;background:var(--pea);font-weight:700}
+.ar-why{grid-column:2/-1;font-size:15px}
+@media (max-width:560px){.arrows li{grid-template-columns:30px 1fr}.ar-to{display:none}.ar-from,.ar-into,.ar-why{grid-column:2}}
+.rcard-why{margin-top:10px;font-weight:600}
+.rcard-why [lang="vi"]{display:block;font-weight:400}
+.rcard-ex{display:grid;gap:8px;margin-top:10px}
+.rcard-pics{display:grid;gap:8px;align-content:start}
+.rcard-pics.n-2{grid-template-columns:1fr 1fr}
+.rcard-pics img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r);box-shadow:0 0 0 2px var(--ink)}
+.rcard-go{margin-top:14px;min-height:48px;padding:10px 18px;border:0;border-radius:var(--r);background:var(--deep);color:var(--paper);font:400 17px/1.1 var(--display)}
+.rcard-go [lang="vi"]{color:#e8d9f0;font:400 14px/1 var(--read);margin-left:6px}
+
+/* sentence blocks: the same colours on the page, the slides and the class screen */
+.blocks{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px}
+.blk{display:inline-flex;border-radius:8px;overflow:hidden;box-shadow:inset 0 0 0 2px var(--ink)}
+.blk>span{padding:4px 10px;font-weight:700}
+.mk{font-weight:700}
+.r-ask{background:var(--tomato);color:#fff8f0}
+.r-be{background:var(--plum);color:#fff8f0}
+.r-who{background:var(--apricot);color:var(--ink)}
+.r-key{background:var(--herb);color:#fff8f0}
+.r-plain{background:var(--paper-2);color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;font-size:15px}
+
+/* ---------- the if-and-will card (builder) ---------- */
+.if-pick{display:grid;gap:12px}
+.pick-label{font-weight:700}
+.pick-label [lang="vi"]{font-weight:400}
+.pick-opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.pick{min-height:48px;padding:8px 14px;border:0;border-radius:999px;background:var(--paper);box-shadow:inset 0 0 0 2px var(--line);font-weight:600}
+.pick[aria-pressed="true"]{background:var(--apricot);box-shadow:inset 0 0 0 3px var(--ink)}
+.if-card{display:grid;grid-template-columns:1fr 1.2fr;margin-top:16px;border-radius:var(--r);box-shadow:0 0 0 3px var(--ink);overflow:hidden;perspective:900px}
+@media (max-width:720px){.if-card{grid-template-columns:1fr}}
+.if-half{display:flex;flex-direction:column;gap:8px;align-items:flex-start;min-height:120px;padding:16px;border:0;text-align:left;background:var(--card)}
+.if-half [lang="vi"]{display:block}
+.if-half.is-will{flex-direction:row;align-items:center;background:var(--paper-2);animation:turn .5s ease-out both}
+.if-half.is-will img{width:min(42%,200px);aspect-ratio:4/3;object-fit:cover;border-radius:10px;box-shadow:0 0 0 2px var(--ink)}
+.if-tag{display:block;margin-bottom:6px;font:700 22px/1 var(--hand);color:var(--tomato)}
+@keyframes turn{from{opacity:0;transform:rotateX(70deg)}to{opacity:1;transform:none}}
+
+/* ---------- the story: postcards pegged on a kitchen string ---------- */
+.postcards{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px 18px;margin:0;padding:18px 0 0;list-style:none}
+.postcards::before{content:"";position:absolute;left:-10px;right:-10px;top:8px;height:3px;border-radius:2px;background:var(--twine)}
+.postcard{position:relative;transform:rotate(var(--tilt));padding:10px 10px 12px;background:var(--card);border-radius:6px;box-shadow:0 0 0 2px var(--ink),5px 6px 0 rgba(34,23,47,.14)}
+.peg{position:absolute;top:-16px;left:50%;width:14px;height:30px;margin-left:-7px;border-radius:4px;background:var(--wood-2);box-shadow:0 0 0 2px var(--ink)}
+.postcard figure{margin:0}
+.postcard img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px}
+.pc-no{position:absolute;top:18px;left:18px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--apricot);box-shadow:0 0 0 2px var(--ink);font:400 16px/1 var(--display)}
+.postcard figcaption{display:grid;gap:8px;margin-top:10px}
+.quote b{display:block;font:700 22px/1 var(--hand);letter-spacing:.04em;color:var(--plum)}
+.quote.is-right b{color:var(--herb);text-align:right}
+.quote.is-right .say{background:#eef4e8}
+
+/* ---------- the reading: the pyramid poster ---------- */
+.poster-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:820px){.poster-in{grid-template-columns:1fr}}
+.tiers{display:grid;justify-items:center;gap:6px;margin:0;padding:0;list-style:none}
+.tiers li{display:flex;justify-content:center;width:100%}
+.tier{display:flex;align-items:center;justify-content:center;gap:10px;min-height:72px;padding:8px 40px;border:0;color:var(--ink);font:400 18px/1.1 var(--display);
+  clip-path:polygon(9% 0,91% 0,100% 100%,0 100%)}
+.tier [lang="vi"]{display:block;font:400 13px/1.2 var(--read)}
+.tier img{width:56px;height:42px;object-fit:cover;border-radius:6px;box-shadow:0 0 0 2px var(--ink)}
+.tier.t-0{width:44%;background:var(--radish)}
+.tier.t-1{width:62%;background:var(--apricot)}
+.tier.t-2{width:81%;background:var(--honey)}
+.tier.t-3{width:100%;background:var(--pea)}
+.tier[aria-pressed="true"]{background:var(--deep);color:var(--paper)}
+.tier[aria-pressed="true"] [lang="vi"]{color:#e8d9f0}
+@media (max-width:480px){.tier{padding:8px 20px}.tier img{display:none}.tier.t-0{width:60%}.tier.t-1{width:74%}.tier.t-2{width:87%}}
+.poster-side{display:grid;gap:12px}
+.side-label{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 14px;border:0;border-radius:999px;background:var(--paper);box-shadow:inset 0 0 0 2px var(--ink);font:400 17px/1.1 var(--display);text-align:left}
+.side-label [lang="vi"]{display:block;font:400 13px/1.2 var(--read)}
+.side-label img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.side-label[aria-pressed="true"]{background:var(--apricot)}
+.poster-read{padding:14px;border-radius:var(--r);background:var(--paper-2);animation:fade .4s ease-out both}
+.poster-where{margin-bottom:8px;font:700 24px/1 var(--hand);color:var(--tomato)}
+.poster-where [lang="vi"]{font:400 14px/1 var(--read)}
+.say-para{font-size:19px}
+.whole{margin-top:14px}
+.whole summary,.again summary{min-height:48px;display:flex;align-items:center;gap:8px;font:400 18px/1.2 var(--display);cursor:pointer}
+.whole summary [lang="vi"],.again summary [lang="vi"]{font:400 14px/1.2 var(--read)}
+.whole p{margin-top:8px}
+.whole p [lang="vi"]{display:block}
+
+/* ---------- the listening: four kitchen disasters ---------- */
+.clips{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.clip{display:grid;grid-template-rows:auto 1fr;border-radius:var(--r);background:var(--paper);box-shadow:0 0 0 2px var(--ink);overflow:hidden}
+.clip>img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.clip-body{display:grid;gap:10px;align-content:start;padding:12px}
+.clip-who{font:400 19px/1.1 var(--display)}
+.clip-hear{background:var(--card)}
+.clip-q{font-weight:700}
+.clip-wait{color:var(--ink-2)}
+.clip-opts{display:grid;gap:8px}
+.clip-opts button{min-height:48px;padding:8px 12px;border:0;border-radius:var(--r);background:var(--card);box-shadow:inset 0 0 0 2px var(--line);text-align:left;font-weight:600}
+.clip-opts button[data-state="right"]{background:var(--pea);box-shadow:inset 0 0 0 3px var(--ink)}
+.clip-opts button[data-state="wrong"]{opacity:.45;text-decoration:line-through}
+.clip.is-done{box-shadow:0 0 0 3px var(--herb)}
+.clip details summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+.clip details p [lang="vi"]{display:block}
+
+/* ---------- the writing: Pizza problems ---------- */
+.pz-paras{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.pz-paras li{display:grid;grid-template-columns:minmax(140px,30%) 1fr;gap:12px;align-items:center}
+@media (max-width:560px){.pz-paras li{grid-template-columns:1fr}}
+.pz-paras img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r);box-shadow:0 0 0 2px var(--ink)}
+.pz-end{display:grid;gap:14px;margin-top:16px}
+.pz-pick{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pz-pick .pick-label{flex:1 0 100%}
+.pz-page{padding:14px;border-radius:var(--r);background:repeating-linear-gradient(180deg,transparent 0 33px,rgba(46,31,71,.1) 33px 34px),var(--card);box-shadow:0 0 0 2px var(--ink)}
+.pz-page-h{margin-bottom:8px;font:700 24px/1 var(--hand);color:var(--plum)}
+.pz-page-h [lang="vi"]{font:400 14px/1 var(--read)}
+
+/* ---------- song, cook’s tip, practice ---------- */
+.song-card{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center;padding:14px;border-radius:var(--r);background:var(--plum);color:#fff8f0}
+.song-card [lang="vi"]{display:block;color:#f1e3f4}
+.song-card .source{grid-column:2;color:#f1e3f4;margin-top:0}
+.song-note{grid-row:span 2;font:400 48px/1 var(--display);color:var(--apricot)}
+.oops-card{display:grid;gap:10px}
+.oops-wrong{font-size:20px;color:var(--tomato)}
+.oops-wrong s{text-decoration-thickness:3px}
+.oops-right{background:#eef4e8}
+.oops-tip [lang="vi"]{display:block}
+.taste-count{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:12px;font-weight:700}
+.spoons{display:flex;flex-wrap:wrap;gap:5px}
+.spoons i{width:14px;height:20px;border-radius:50% 50% 40% 40%;background:var(--paper-2);box-shadow:inset 0 0 0 2px var(--line)}
+.spoons i.is-done{background:var(--herb);box-shadow:none}
+.spoons i.is-now{box-shadow:inset 0 0 0 3px var(--ink)}
+.next-jar{display:flex;justify-content:flex-end}
+.next-jar button,.go-on,.tray-done button{min-height:52px;padding:10px 22px;border:0;border-radius:var(--r);background:var(--apricot);color:var(--ink);font:400 18px/1.1 var(--display);box-shadow:var(--cut)}
+.next-jar [lang="vi"],.go-on [lang="vi"],.tray-done button [lang="vi"]{display:block;font:400 14px/1.2 var(--read);color:var(--ink)}
+.go-on{margin-left:8px;margin-top:8px;min-height:48px;font-size:16px}
+
+/* questions */
+.card{border-radius:var(--r)}
+.q{display:grid;grid-template-columns:minmax(120px,30%) 1fr;gap:16px;align-items:start}
+.q:not(:has(.q-pic)){grid-template-columns:1fr}
+@media (max-width:620px){.q{grid-template-columns:1fr}}
+.q-pic{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r);box-shadow:0 0 0 2px var(--ink)}
+.q-body{display:grid;gap:12px}
+.q blockquote{margin:0;padding:10px 14px;border-radius:var(--r);background:var(--paper-2);font-style:italic}
+.q-prompt{font-size:20px;font-weight:700}
+.answers{display:grid;gap:8px}
+.answers button,.tiles button,.built button{min-height:48px;padding:8px 14px;border:0;border-radius:var(--r);background:var(--paper);box-shadow:inset 0 0 0 2px var(--line);text-align:left;font-weight:600}
+.answers button:hover{box-shadow:inset 0 0 0 2px var(--ink)}
+.answers button[data-state="right"]{background:var(--pea);box-shadow:inset 0 0 0 3px var(--ink)}
+.answers button[data-state="wrong"]{opacity:.45;text-decoration:line-through}
+.tiles,.built{display:flex;flex-wrap:wrap;gap:8px;min-height:56px;padding:6px;border-radius:var(--r)}
+.built{background:var(--paper-2);outline:2px dashed var(--kraft-2);outline-offset:-2px}
+.built button{background:var(--apricot)}
+.typed{display:flex;flex-wrap:wrap;gap:8px}
+.typed input{flex:1 1 200px;min-height:48px;padding:8px 12px;border:0;border-radius:var(--r);box-shadow:inset 0 0 0 2px var(--ink);background:var(--card)}
+.check{min-height:48px;padding:8px 18px;border:0;border-radius:var(--r);background:var(--deep);color:var(--paper);font-weight:700}
+.check [lang="vi"]{color:#e8d9f0}
+.feedback{min-height:1.6em;font-weight:600}
+.feedback [lang="vi"]{display:block;font-weight:400}
+
+/* ---------- Jim's get-well tray (big review) ---------- */
+.tray-wrap{display:grid;gap:16px}
+.tray-top{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
+.guide{width:clamp(90px,14vw,150px);height:auto}
+.guide-say{padding:12px 16px;border-radius:var(--r);background:var(--paper);box-shadow:inset 0 0 0 2px var(--line);font-weight:600}
+.guide-say [lang="vi"]{display:block;font-weight:400}
+.tray-count{margin-top:8px;font:400 20px/1.2 var(--display);color:var(--herb)}
+.tray-count [lang="vi"]{display:block;font:400 14px/1.3 var(--read)}
+.tray{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0;padding:18px;list-style:none;border-radius:28px;
+  background:linear-gradient(180deg,#e7efe9,#cfdcd3);box-shadow:0 0 0 3px var(--ink),inset 0 0 0 10px #f4f8f5}
+@media (max-width:560px){.tray{grid-template-columns:repeat(3,minmax(0,1fr));padding:12px;gap:8px}}
+.dish{display:grid;place-items:center;aspect-ratio:1;border-radius:50%;background:var(--card);box-shadow:0 0 0 2px var(--ink);overflow:hidden;position:relative}
+.dish img{width:100%;height:100%;object-fit:cover}
+.dish span:not(.dish-empty):not(.sr){position:absolute;left:4px;right:4px;bottom:10%;padding:2px 6px;border-radius:8px;background:rgba(255,250,241,.92);font:600 13px/1.2 var(--read);text-align:center}
+.dish.is-on{animation:fade .5s ease-out both}
+.dish-empty{font:400 22px/1 var(--display);color:var(--kraft-2)}
+.tray-done{display:grid;gap:12px;justify-items:start}
+.tray-done img{width:100%;max-width:720px;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r);box-shadow:0 0 0 3px var(--ink)}
+.tray-done p{font:400 22px/1.3 var(--display)}
+.tray-done p [lang="vi"]{display:block;font:400 16px/1.3 var(--read)}
+.tray-q .how{font-weight:600}
+.recap-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.recap-card{display:grid;gap:8px;align-content:start;padding:14px;border-radius:var(--r);background:var(--paper);box-shadow:inset 0 0 0 2px var(--line)}
+.recap-card h4{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font:400 18px/1.2 var(--display)}
+.recap-card h4 [lang="vi"]{flex:1 0 100%;font:400 14px/1.2 var(--read)}
+.recap-no{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--jam);color:var(--jam-ink);box-shadow:0 0 0 2px var(--ink);font-size:15px}
+.recap-key{font-weight:700;color:var(--herb)}
+.recap-key [lang="vi"]{display:block;font-weight:400}
+.again{padding:16px 20px}
+
+/* ---------- the recipe tin (bank) and games ---------- */
+.bank-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-radius:var(--r);background:var(--deep);color:var(--paper)}
+.bank-bar h2,.games h2{font:400 clamp(24px,3.4vw,34px)/1.1 var(--display)}
+.bank-bar h2 [lang="vi"]{display:block;font:400 15px/1.3 var(--read);color:#e8d9f0}
+.bank-bar label{display:flex;align-items:center;gap:8px;font-weight:700}
+.bank-bar label [lang="vi"]{color:#e8d9f0}
+.bank-bar select{min-height:48px;max-width:min(80vw,420px);padding:6px 10px;border:0;border-radius:var(--r);background:var(--card);color:var(--ink)}
+.bank-list{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.bank-list .card{padding:16px;background:var(--card);box-shadow:var(--cut)}
+.games h2 [lang="vi"]{display:block;font:400 15px/1.3 var(--read)}
+
+/* ---------- footer ---------- */
+.foot{padding:20px;text-align:center;color:var(--paper);background:var(--deep)}
+.foot a{color:var(--apricot)}
+
+/* ---------- the recipe-card deck (grammar slides) ---------- */
+#slides{width:min(980px,96vw);max-height:94vh;padding:0;border:0;border-radius:var(--r);background:transparent;color:var(--ink)}
+#slides::backdrop{background:rgba(34,23,47,.72)}
+.rdeck{display:grid;gap:12px;padding:16px;border-radius:var(--r);background:var(--paper);box-shadow:var(--cut)}
+.rdeck-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;border-radius:var(--r);background:var(--jam);color:var(--jam-ink);font:400 18px/1.2 var(--display)}
+.rdeck-x{width:48px;height:48px;border:0;border-radius:50%;background:var(--card);color:var(--ink);font:400 26px/1 var(--display);box-shadow:inset 0 0 0 2px var(--ink)}
+.rdeck-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;align-items:center;min-height:min(56vh,460px);padding:18px;border-radius:var(--r);
+  background:repeating-linear-gradient(180deg,transparent 0 37px,rgba(46,31,71,.08) 37px 38px),var(--card);box-shadow:0 0 0 2px var(--ink);animation:fade .35s ease-out both}
+.rdeck-card.no-pic{grid-template-columns:1fr}
+@media (max-width:700px){.rdeck-card{grid-template-columns:1fr;min-height:0}}
+.rdeck-pics{display:grid;gap:8px}
+.rdeck-pics.n-2{grid-template-columns:1fr 1fr}
+.rdeck-pics img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r);box-shadow:0 0 0 2px var(--ink)}
+.rdeck-text{display:grid;gap:14px}
+.rdeck-head{font:700 32px/1 var(--hand);letter-spacing:.04em;color:var(--herb)}
+.d-line{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:clamp(20px,2.6vw,28px)}
+.d-line .blk>span{padding:6px 12px}
+.d-line .blk.is-old{opacity:.5}
+.d-line .blk.is-hot{box-shadow:inset 0 0 0 3px var(--ink),0 0 0 4px var(--honey)}
+.d-piece{font-size:20px}
+.d-piece b{font:400 22px/1 var(--display)}
+.d-pair{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font:400 clamp(22px,3vw,32px)/1.2 var(--display)}
+.d-pair b{color:var(--tomato)}
+.d-bad{font-size:22px;color:var(--tomato)}
+.d-bad s{text-decoration-thickness:3px}
+.d-ask{display:grid;gap:10px;padding:12px;border-radius:var(--r);background:var(--paper-2)}
+.d-ask-h{font:700 26px/1 var(--hand);color:var(--plum)}
+.d-ask-h [lang="vi"]{font:400 14px/1 var(--read)}
+.d-reveal{justify-self:start;min-height:48px;padding:8px 16px;border:0;border-radius:var(--r);background:var(--deep);color:var(--paper);font-weight:700}
+.d-reveal [lang="vi"]{color:#e8d9f0}
+.rdeck-text>p[lang="vi"]{font-size:18px}
+.rdeck-nav{display:flex;justify-content:space-between;gap:10px}
+.rdeck-nav button{flex:1;min-height:52px;border:0;border-radius:var(--r);background:var(--card);box-shadow:inset 0 0 0 2px var(--ink);font:400 17px/1.1 var(--display)}
+.rdeck-nav [lang="vi"]{display:block;font:400 13px/1.2 var(--read)}
+.rdeck-nav button:disabled{opacity:.4}
+.rdeck-next{background:var(--apricot)!important}
+.pea-row{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0;padding:0;list-style:none}
+.pea-row button{width:22px;height:22px;padding:0;border:0;border-radius:50%;background:var(--paper-2);box-shadow:inset 0 0 0 2px var(--line)}
+.pea-row button.is-on{background:var(--pea);box-shadow:inset 0 0 0 2px var(--herb)}
+.pea-row button[aria-current="step"]{box-shadow:inset 0 0 0 3px var(--ink)}
+
+/* ---------- calm motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
