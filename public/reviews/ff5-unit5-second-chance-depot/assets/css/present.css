@@ -1,0 +1,211 @@
+/* Second Chance Depot, Family and Friends 5 Unit 5: presentation mode on a class screen.
+   Layout comes from ../_kit/present-base.css; this file sets its variables, then dresses the slides as the review page does:
+   a galvanised-steel frame round recycled board, pictures clipped on like cardboard tags, games drawn as recycling bins.
+   Oswald carries the stencilled signs and the big word; Be Vietnam Pro the reading; Shantell Sans the Vietnamese and the notes. */
+:root {
+  --display: "Oswald", "Be Vietnam Pro", system-ui, sans-serif;
+  --read: "Be Vietnam Pro", system-ui, sans-serif;
+  --hand: "Shantell Sans", "Be Vietnam Pro", cursive;
+
+  --bg: #efe9df; --ink: #1b232b; --ink-2: #4a5560; --card: #fffdf8; --edge: #cfd8de;
+  --bar: #2a3b33; --bar-ink: #f4f7f5;
+  --main: #f5d547; --main-edge: #c9a91f; --main-ink: #1b232b;
+  --good: #23845a; --good-edge: #186343; --good-pale: #dff1e7; --bad: #c43d24;
+  --focus: #2d6cdf;
+  --c-ask: #2d6cdf; --c-ask-ink: #ffffff;
+  --c-be: #23845a; --c-be-ink: #ffffff;
+  --c-who: #ff6f4e; --c-who-ink: #1b232b;
+  --c-key: #f5d547; --c-key-ink: #1b232b;
+
+  --tint: #2d6cdf; --tint-mid: #c7d8f7; --tint-pale: #e3ecfb; --tint-edge: #1d4fa8; --tint-ink: #ffffff;
+}
+/* one colour per bay, the bin colours; --tint-ink is the text on --tint */
+[data-tint="paper"]   { --tint: #2d6cdf; --tint-mid: #c7d8f7; --tint-pale: #e3ecfb; --tint-edge: #1d4fa8; --tint-ink: #ffffff; }
+[data-tint="plastic"] { --tint: #f5d547; --tint-mid: #fbeca5; --tint-pale: #fdf6d2; --tint-edge: #c9a91f; --tint-ink: #1b232b; }
+[data-tint="metal"]   { --tint: #8796a3; --tint-mid: #d3dae0; --tint-pale: #eceff2; --tint-edge: #5d6b76; --tint-ink: #1b232b; }
+[data-tint="glass"]   { --tint: #23845a; --tint-mid: #bfe3cf; --tint-pale: #dff1e7; --tint-edge: #186343; --tint-ink: #ffffff; }
+[data-tint="danger"]  { --tint: #ff6f4e; --tint-mid: #ffcbbd; --tint-pale: #ffe7e0; --tint-edge: #c43d24; --tint-ink: #1b232b; }
+[data-tint="deep"]    { --tint: #2a3b33; --tint-mid: #cfdcd5; --tint-pale: #eaf1ed; --tint-edge: #18241f; --tint-ink: #f4f7f5; }
+
+/* ---------- the stage: recycled board in a galvanised frame ---------- */
+.pv-show { background-color: var(--bg);
+  background-image: radial-gradient(circle at 30% 40%, rgba(42, 59, 51, .05) 0 1px, transparent 2px), radial-gradient(circle at 75% 70%, rgba(201, 168, 120, .12) 0 1px, transparent 2px);
+  background-size: 19px 19px, 27px 27px; box-shadow: inset 0 0 0 10px #a9b5be; }
+.pv-top, .pv-foot { background: var(--bar); color: var(--bar-ink); }
+.pv-where-chapter { font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: .03em; }
+.pv-where-part { color: #cfe0d6; }
+.pv-tool { color: var(--ink); }
+
+/* ---------- start screen: a riveted steel sign over the depot ---------- */
+.pv-start { background: #18241f; }
+.pv-start-shade { background: linear-gradient(0deg, rgba(27, 35, 43, .92) 0%, rgba(27, 35, 43, .45) 45%, rgba(27, 35, 43, .05) 80%); }
+.pv-start-card { color: var(--ink); border-radius: 8px;
+  background: linear-gradient(135deg, #eef2f4 0%, #c9d2d9 45%, #e6ebee 60%, #b7c2ca 100%);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .6), inset 0 -6px 0 rgba(0, 0, 0, .08), 0 18px 40px rgba(0, 0, 0, .45); }
+.pv-start-card .pv-start-title { font-family: var(--display); font-weight: 700; line-height: .95; text-transform: uppercase; color: #2a3b33; }
+.pv-start-card .pv-start-title span { display: block; margin-top: .5em; font: 600 .3em/1.2 var(--read); text-transform: none; color: #23845a; }
+.pv-start-card .pv-start-vi { color: var(--ink-2); font-family: var(--hand); }
+.pv-start .pv-btn-main { background: var(--main); color: var(--main-ink); border-radius: 8px; font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: .03em; }
+.pv-start .pv-btn-plain { border-radius: 8px; }
+.pv-back-link { border-radius: 8px; }
+.pv-mission { border-radius: 10px; box-shadow: 0 0 0 4px var(--tint); }
+.pv-mission-pic { border-radius: 6px; }
+.pv-keys-box { border-radius: 10px; }
+
+/* ---------- pictures clipped on like cardboard tags ---------- */
+.pv-pic.is-photo { position: relative; padding: clamp(8px, 1.2vmin, 14px); border-radius: 6px; background: var(--card); box-shadow: 0 0 0 clamp(4px, .6vmin, 7px) var(--tint), 0 16px 30px -12px rgba(27, 35, 43, .45); }
+.pv-pic.is-photo::before { content: ""; position: absolute; top: -10px; left: 50%; width: 46px; height: 18px; margin-left: -23px; border-radius: 4px; background: linear-gradient(180deg, #eef2f4, #8796a3); box-shadow: 0 2px 0 rgba(0, 0, 0, .2); }
+.pv-pic.is-photo img { border-radius: 4px; }
+.pv-pic-small.is-photo { padding: clamp(5px, .7vmin, 9px); }
+.pv-pic-small.is-photo::before { width: 30px; height: 12px; top: -6px; margin-left: -15px; }
+.pv-tile { border-radius: 8px; box-shadow: 0 0 0 clamp(4px, .6vmin, 8px) var(--tint); }
+.pv-tile img { border-radius: 4px; }
+.pv-tile-name { font-family: var(--read); font-weight: 700; border-radius: 6px; }
+.pv-thumbs img, .pv-thumbs .pv-pic { border-radius: 6px; }
+
+/* ---------- words and text ---------- */
+.pv-big { font-family: var(--display); font-weight: 700; letter-spacing: .01em; color: var(--ink); }
+.pv-kicker { border-radius: 6px; font-weight: 700; }
+.pv-example { border-radius: 8px; box-shadow: 0 0 0 3px var(--tint); }
+.pv-chip { border-radius: 6px; }
+.pv-bubble { border-radius: 14px 14px 14px 4px; border: 3px solid #2a3b33; }
+.pv-act-vi, .pv-vi-big { font-family: var(--hand); font-weight: 400; }
+.pv-vi { font-family: var(--hand); }
+
+/* ---------- covers: a stencilled bay number on a steel plate ---------- */
+.pv-cover-num { font-family: var(--display); font-weight: 700; border-radius: 8px; box-shadow: inset 0 0 0 5px var(--tint-edge), 0 6px 0 #5d6b76; }
+.pv-cover-title { font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: .01em; }
+
+/* ---------- games as depot gear ---------- */
+.pv-box-lid { border-radius: 6px 6px 12px 12px; background: var(--tint); color: var(--tint-ink);
+  background-image: repeating-linear-gradient(90deg, rgba(0, 0, 0, .07) 0 3px, transparent 3px 14px); box-shadow: inset 0 9px 0 rgba(0, 0, 0, .16); }
+.pv-guess-box { border-radius: 6px; }
+.pv-score { font-family: var(--display); font-weight: 700; }
+.pv-scrub-tip { border-radius: 6px; }
+.pv-bar-show { border-radius: 8px; }
+.pv-mini span { background: var(--main); }
+.pv-trail { border-radius: 8px; }
+.pv-end { font-family: var(--display); text-transform: uppercase; }
+
+/* ---------- the unit's own slides ---------- */
+.sc-task { font: 600 clamp(18px, 2.8vmin, 30px)/1.3 var(--read); }
+.sc-head { text-align: center; }
+.sc-hear { display: inline-flex; align-items: center; gap: .5em; align-self: flex-start; min-height: 52px; padding: .4em 1.1em; border-radius: 8px; background: var(--main); color: var(--main-ink); font: 700 clamp(17px, 2.4vmin, 26px)/1.2 var(--read); cursor: pointer; text-shadow: none; }
+.sc-hear svg { width: 1.3em; height: 1.3em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sc-model, .sc-life, .sc-proof { padding: .45em .8em; border-radius: 8px; background: var(--card); color: var(--ink); box-shadow: 0 0 0 4px var(--good); font: 600 clamp(20px, 3.4vmin, 38px)/1.35 var(--read); text-shadow: none; }
+.sc-para { font: 600 clamp(22px, 3.9vmin, 46px)/1.35 var(--read); }
+
+/* which bin? five recycling bins to tap */
+.sc-bins { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(6px, 1.2vmin, 14px); margin: 0; padding: 0; list-style: none; }
+.sc-bins li { --c: #2d6cdf; --k: #fff; display: grid; align-content: end; justify-items: center; gap: 2px; min-height: clamp(84px, 15vh, 160px); padding: .4em .3em; border-radius: 6px 6px 14px 14px;
+  background: var(--c); color: var(--k); box-shadow: inset 0 10px 0 rgba(0, 0, 0, .18); text-align: center; cursor: pointer; text-shadow: none; }
+.sc-bins li.b-plastic { --c: #f5d547; --k: #1b232b; } .sc-bins li.b-metal { --c: #8796a3; --k: #1b232b; } .sc-bins li.b-glass { --c: #23845a; } .sc-bins li.b-danger { --c: #ff6f4e; --k: #1b232b; }
+.sc-bins b { font: 700 clamp(15px, 2.4vmin, 28px)/1.1 var(--display); text-transform: uppercase; }
+.sc-bins span { font: 400 clamp(12px, 1.8vmin, 20px)/1.2 var(--hand); color: inherit; }
+.sc-bins li.is-right { box-shadow: inset 0 10px 0 rgba(0, 0, 0, .18), 0 0 0 6px #fff, 0 0 0 10px var(--good); }
+.sc-bins li.is-dim, .sc-bins li.is-miss { filter: grayscale(1); opacity: .35; cursor: default; }
+
+/* the re- machine */
+.sc-eq { display: flex; flex-wrap: wrap; align-items: center; gap: .3em; font: 700 clamp(40px, 8vmin, 110px)/1 var(--display); }
+.sc-re { padding: 0 .25em; border-radius: 8px; background: var(--main); color: var(--main-ink); text-shadow: none; }
+.sc-base { padding: 0 .25em; border-radius: 8px; background: var(--card); color: var(--ink); text-shadow: none; }
+.sc-word { padding: 0 .3em; border-radius: 8px; background: var(--good); color: #fff; }
+.sc-op { color: #fff; opacity: .8; }
+
+/* will it happen? two vote buttons */
+.sc-vote, .sc-choices, .sc-pick { display: flex; flex-wrap: wrap; gap: clamp(8px, 1.4vmin, 16px); margin: 0; padding: 0; list-style: none; }
+.sc-vote li, .sc-choices li, .sc-pick li { min-height: 52px; display: grid; place-items: center; padding: .3em 1.1em; border-radius: 8px; background: var(--card); color: var(--ink); box-shadow: 0 0 0 3px var(--edge);
+  font: 700 clamp(19px, 3vmin, 34px)/1.2 var(--read); cursor: pointer; text-shadow: none; text-align: center; }
+.sc-vote li span { display: block; font: 400 .7em/1.2 var(--hand); color: var(--ink-2); }
+.sc-vote li.is-on, .sc-pick li.is-on { background: var(--main); box-shadow: 0 0 0 4px var(--main-edge); }
+.sc-pick li { font-size: clamp(16px, 2.3vmin, 26px); min-height: 48px; }
+.sc-choices li.is-right { background: var(--good); color: #fff; box-shadow: 0 0 0 3px var(--good-edge); }
+.sc-choices li.is-dim, .sc-choices li.is-miss { background: #d6d9d4; color: #4a5560; box-shadow: none; cursor: default; }
+
+/* the fridge calendar */
+.sc-week { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.sc-week li { padding: .15em .6em; border-radius: 6px; background: rgba(255, 255, 255, .18); color: #fff; font: 700 clamp(15px, 2.2vmin, 26px)/1.3 var(--display); text-transform: uppercase; }
+.sc-week li.is-done { opacity: .55; }
+.sc-week li.is-on { background: var(--main); color: var(--main-ink); text-shadow: none; }
+
+/* old into new */
+.sc-oldnew { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: clamp(10px, 2vmin, 24px); align-items: center; }
+.sc-pair { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: clamp(10px, 2vmin, 26px); align-items: center; width: min(100%, 1400px); margin: 0 auto; }
+.sc-side { position: relative; margin: 0; padding: clamp(6px, 1vmin, 12px); border-radius: 8px; background: var(--card); box-shadow: 0 0 0 5px #8796a3; }
+.sc-side img { width: 100%; height: min(52vh, 34vw); object-fit: cover; border-radius: 4px; }
+.sc-side.is-new { box-shadow: 0 0 0 5px var(--good); animation: sc-fade .5s ease-out both; }
+.sc-label { position: absolute; z-index: 1; top: 12px; left: 12px; padding: 2px 12px; border-radius: 6px; background: #2a3b33; color: #fff; font: 700 clamp(16px, 2.4vmin, 28px)/1.3 var(--display); }
+.sc-label.is-new { background: var(--good); }
+.sc-q { display: grid; place-items: center; height: min(52vh, 34vw); border-radius: 4px; border: 4px dashed #a9b5be; color: #5d6b76; font: 700 clamp(60px, 12vmin, 150px)/1 var(--display); }
+.sc-arrow { font: 700 clamp(40px, 8vmin, 100px)/1 var(--display); color: var(--good); }
+.sc-under { display: grid; justify-items: center; gap: 8px; text-align: center; }
+
+/* the reading */
+.sc-guess { padding-top: clamp(40px, 6vh, 72px); }
+.sc-ideas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 2vmin, 24px); width: min(100%, 1200px); margin: clamp(8px, 2vmin, 20px) auto 0; padding: 0; list-style: none; }
+.sc-ideas li { display: grid; justify-items: center; gap: 2px; padding: clamp(6px, 1vmin, 12px); border-radius: 8px; background: var(--card); color: var(--ink); box-shadow: 0 0 0 3px var(--edge); text-align: center; cursor: pointer; }
+.sc-ideas li.is-on { background: var(--good-pale); box-shadow: 0 0 0 6px var(--good); }
+.sc-ideas img { width: 100%; height: clamp(60px, 15vh, 190px); object-fit: cover; border-radius: 6px; }
+.sc-ideas b { font: 700 clamp(16px, 2.4vmin, 28px)/1.2 var(--read); }
+.sc-ideas span { font: 400 clamp(14px, 2vmin, 22px)/1.2 var(--hand); color: var(--ink-2); }
+.sc-ideas.is-words { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.pv-slide.is-imm.sc-read > .pv-pic img { max-width: 44vw !important; }
+.sc-whole { display: grid; justify-items: center; }
+.sc-sheet { display: grid; gap: .5em; width: min(100%, 1100px); padding: clamp(16px, 3vmin, 36px); border-radius: 8px; background: var(--card); color: var(--ink); box-shadow: 0 0 0 6px #8796a3; font: 400 clamp(17px, 2.7vmin, 30px)/1.4 var(--read); }
+.sc-sheet-title { font: 700 1.35em/1.2 var(--display); text-transform: uppercase; color: #23845a; }
+.sc-sheet .sc-hear { justify-self: start; }
+
+/* the listening */
+.sc-listen, .sc-order, .sc-poster, .sc-mic, .sc-song { display: grid; align-content: center; gap: clamp(10px, 2vmin, 22px); }
+.sc-pics { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(8px, 1.6vmin, 20px); margin: 0; padding: 0; list-style: none; }
+.sc-pics li { padding: clamp(4px, .8vmin, 10px); border-radius: 8px; background: var(--card); box-shadow: 0 0 0 3px var(--edge); cursor: pointer; }
+.sc-pics img { width: 100%; height: clamp(90px, 26vh, 300px); object-fit: cover; border-radius: 4px; }
+.sc-pics.is-small img { height: clamp(70px, 18vh, 200px); }
+.sc-pics li.is-right { box-shadow: 0 0 0 6px var(--good); }
+.sc-pics li.is-dim, .sc-pics li.is-miss { opacity: .3; filter: grayscale(1); cursor: default; }
+.sc-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(8px, 1.4vmin, 16px); min-height: clamp(80px, 20vh, 260px); margin: 0; padding: 0; list-style: none; }
+.sc-row li { display: grid; gap: 4px; align-content: start; padding: clamp(4px, .8vmin, 10px); border-radius: 8px; background: var(--good-pale); color: var(--ink); text-align: center; animation: sc-fade .4s ease-out both; }
+.sc-row img { width: 100%; height: clamp(60px, 16vh, 200px); object-fit: cover; border-radius: 4px; }
+.sc-row b { font: 700 clamp(16px, 2.4vmin, 28px)/1.1 var(--display); text-transform: uppercase; color: var(--good); }
+.sc-row span { font: 600 clamp(14px, 2vmin, 22px)/1.25 var(--read); }
+.sc-mic-card { display: grid; justify-items: center; gap: clamp(10px, 2vmin, 22px); width: min(100%, 1100px); margin: 0 auto; padding: clamp(20px, 4vmin, 48px); border-radius: 14px; background: var(--card); color: var(--ink); box-shadow: 0 0 0 6px var(--tint); text-align: center; }
+
+/* the writing */
+.sc-board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(8px, 1.6vmin, 20px); margin: 0; padding: clamp(10px, 2vmin, 24px); list-style: none; border-radius: 6px; background: var(--card); box-shadow: 0 0 0 5px #2a3b33; }
+.sc-board li { display: grid; gap: 6px; align-content: start; padding: 6px; border-radius: 6px; }
+.sc-board li.is-here { background: var(--tint-pale); box-shadow: 0 0 0 4px var(--tint); }
+.sc-board img { width: 100%; height: clamp(80px, 24vh, 280px); object-fit: cover; border-radius: 4px; }
+.sc-board p { margin: 0; color: var(--ink); font: 600 clamp(14px, 2.1vmin, 24px)/1.3 var(--hand); }
+.sc-board .sc-blank { color: #a9b5be; }
+.sc-pad { padding: clamp(12px, 2vmin, 24px); border-radius: 8px; background: var(--card); color: var(--ink); box-shadow: 0 0 0 4px #8796a3; font: 600 clamp(20px, 3.2vmin, 36px)/1.6 var(--hand); text-shadow: none; }
+.sc-pad p { margin: 0; }
+
+@keyframes sc-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 800px) {
+  .sc-bins { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sc-ideas, .sc-ideas.is-words, .sc-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sc-pics, .sc-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sc-pair { grid-template-columns: 1fr; } .sc-arrow { transform: rotate(90deg); justify-self: center; }
+}
+
+/* ---------- immersive slides: what stands on the dark side is white ---------- */
+[data-immersive] .pv-slide.is-imm > .pv-text :is(.pv-big, .pv-ask, .sc-task, .sc-para) { color: #fff; }
+[data-immersive] .pv-slide.is-imm > .pv-text .pv-big.pv-gaps { color: #fff; }
+.pv-struct .ps-arrow { color: #186343; }
+.pv-cando-done .pv-big, .pv-cando-done .pv-vi { color: var(--ink); text-shadow: none; }
+.pv-review-tag, .pv-review-tag span { color: var(--ink); }
+
+/* ---------- long patterns and eight bays must fit a short classroom screen ---------- */
+.pv-pattern .pv-formula { font-size: min(calc(var(--t-line) * .68), 4.4vh); }
+.pv-pattern .pv-formula.is-rule { font-size: min(calc(var(--t-line) * .5), 3.4vh); margin: 0; }
+.pv-pattern .pv-examples li { font-size: min(var(--t-head), 3.6vh); }
+.pv-struct .pv-formula { font-size: min(calc(var(--t-line) * .55), 3.8vh); }
+.pv-struct .pv-formula.is-rule { font-size: min(calc(var(--t-line) * .45), 3vh); }
+.pv-rmap img { height: 17vh; object-fit: cover; }
+.pv-cando-list { font-size: .86em; }
+.pv-cando .pv-goal-text { font-size: min(1em, 2.1vh); }
+.pv-cando .pv-goal-text .pv-vi { font-size: .82em; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
