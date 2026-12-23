@@ -1,0 +1,157 @@
+/* The Secret Maya Book: presentation mode on a class screen.
+   Layout comes from ../_kit/present-base.css; this file sets its variables, then dresses the slides as the review page does:
+   limestone pages in a cacao binding, pictures framed like carved panels, stone blocks for sentences.
+   Bricolage Grotesque carries the titles and words, Andika the reading. Every picture and icon is a file (ART-PROMPTS.md). */
+:root {
+  --display: "Bricolage Grotesque", system-ui, sans-serif;
+  --read: "Andika", system-ui, sans-serif;
+
+  --bg: #e8ece3; --ink: #22150f; --ink-2: #55453a; --card: #fbfcf8; --edge: #c3cabb;
+  --bar: #3a2016; --bar-ink: #fff;
+  --main: #f2b823; --main-edge: #a9790a; --main-ink: #22150f;
+  --good: #2c6e49; --good-edge: #1c4a31; --good-pale: #dcefe2; --bad: #b3361f;
+  --focus: #0d6b8a;
+  --c-ask: #ee7b5c; --c-ask-ink: #22150f;
+  --c-be: #f2b823; --c-be-ink: #22150f;
+  --c-who: #0d6b8a; --c-who-ink: #ffffff;
+  --c-key: #2c6e49; --c-key-ink: #ffffff;
+
+  --tint: #0d6b8a; --tint-mid: #bfdfe8; --tint-pale: #e2f1f5; --tint-edge: #094d64; --tint-ink: #ffffff;
+}
+[data-tint="jade"]  { --tint: #0d6b8a; --tint-mid: #bfdfe8; --tint-pale: #e2f1f5; --tint-edge: #094d64; --tint-ink: #ffffff; }
+[data-tint="maize"] { --tint: #f2b823; --tint-mid: #fbe2a0; --tint-pale: #fdf1cf; --tint-edge: #a9790a; --tint-ink: #22150f; }
+[data-tint="coral"] { --tint: #ee7b5c; --tint-mid: #f8c8b9; --tint-pale: #fde6df; --tint-edge: #b24a2e; --tint-ink: #22150f; }
+[data-tint="river"] { --tint: #2b58a0; --tint-mid: #c5d5ee; --tint-pale: #e6edf8; --tint-edge: #1b3b70; --tint-ink: #ffffff; }
+[data-tint="leaf"]  { --tint: #2c6e49; --tint-mid: #bfdfca; --tint-pale: #e2f1e7; --tint-edge: #1c4a31; --tint-ink: #ffffff; }
+[data-tint="clay"]  { --tint: #8a4b2d; --tint-mid: #e6c8b8; --tint-pale: #f6e8e0; --tint-edge: #5d2f19; --tint-ink: #ffffff; }
+[data-tint="cacao"] { --tint: #3a2016; --tint-mid: #d8c6bc; --tint-pale: #efe6e1; --tint-edge: #1f100a; --tint-ink: #ffffff; }
+
+.ic { display: inline-block; width: 1.1em; height: 1.1em; flex: none; object-fit: contain; vertical-align: middle; }
+.pv-tool .ic, .pv-back-link .ic { width: 26px; height: 26px; }
+.pv-round .ic { width: 55%; height: 55%; }
+
+/* ---------- frame and start screen ---------- */
+.pv-top { background: var(--card); }
+.pv-foot { background: var(--bar); color: var(--bar-ink); }
+.pv-where-chapter { font-family: var(--display); border-radius: 6px 16px 6px 16px; }
+.pv-tool { border-radius: 12px; }
+.pv-round { border-radius: 14px; }
+.pv-start { background: var(--bar); }
+.pv-start-shade { background: rgba(34, 21, 15, .45); }
+.pv-start-card { background: var(--bar); color: #fff; border-radius: 8px 32px 8px 32px; }
+.pv-start-card .pv-start-title { font-family: var(--display); font-weight: 700; color: #fff; }
+.pv-start-card .pv-start-title span { display: block; font-family: var(--read); font-weight: 400; color: #f3dfb8; }
+.pv-start-card .pv-start-vi { color: #f3dfb8; }
+.pv-start .pv-btn, .pv-back-link { border-radius: 14px; }
+.pv-mission { border-radius: 6px 20px 6px 20px; box-shadow: 0 6px 0 var(--tint); }
+.pv-mission-pic { border-radius: 10px; }
+.pv-keys-box { background: var(--card); color: var(--ink); border-radius: 12px; padding: 4px 14px; width: fit-content; max-width: 100%; }
+.pv-keys-box summary { list-style: none; }
+.pv-keys-box summary::-webkit-details-marker { display: none; }
+
+/* ---------- pictures and words ---------- */
+.pv-pic.is-photo { border-radius: 24px; padding: 10px; background: var(--card); box-shadow: 0 0 0 4px var(--tint), 0 12px 0 var(--tint-edge); }
+.pv-pic img { border-radius: 16px; }
+.pv-big, .pv-ask, .pv-counter { font-family: var(--display); }
+.pv-kicker { border-radius: 8px; }
+.pv-example, .pv-bubble, .pv-match-words li { border-radius: 16px; }
+.pv-chip { font-family: var(--display); border-radius: 12px; box-shadow: 0 6px 0 rgba(34, 21, 15, .35); }
+.pv-tile { border-radius: 20px; background: var(--card); box-shadow: 0 6px 0 var(--edge); }
+.pv-thumbs li { border-radius: 18px; }
+.pv-listen, .pv-act, .pv-guess-q { border-radius: 28px; animation: none; }
+.pv-listen .ic, .pv-act .ic { width: 60%; height: 60%; }
+.pv-box-lid .ic { grid-area: 1/1; width: 82%; height: 82%; }
+.pv-tick .ic, .pv-verdict span .ic, .pv-no .ic, .pv-yes .ic { width: .85em; height: .85em; }
+.pv-wheel li::before { background: var(--tint-edge); }
+
+.pv-bubble-a .pv-mark, .pv-bubble-a .pv-vi { color: var(--tint-ink); }
+
+/* ---------- this unit's own slides ---------- */
+.pv-head { font-family: var(--display); font-size: var(--t-head); line-height: 1.15; text-align: center; }
+.pv-head [lang="vi"] { display: block; font: 400 var(--t-read)/1.3 var(--read); color: var(--ink-2); }
+.pv-wrap, .pv-verse, .pv-hear, .pv-write, .pv-whole, .pv-message, .pv-choice { grid-template-columns: minmax(0, 1fr); text-align: center; }
+
+.pv-wrap ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.6vmin; width: 100%; }
+.pv-wrap li { width: clamp(120px, 20vmin, 280px); display: grid; justify-items: center; gap: 4px; padding: 8px; border-radius: 18px; background: var(--card); box-shadow: 0 6px 0 var(--edge); }
+.pv-wrap ul[data-n="9"] li, .pv-wrap ul[data-n="8"] li { width: clamp(110px, 18vmin, 240px); }
+.pv-wrap ul[data-n="4"] li { width: clamp(200px, 36vmin, 420px); }
+.pv-wrap ul[data-n="6"] li { width: clamp(160px, 27vmin, 330px); }
+.pv-wrap li img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 12px; }
+.pv-wrap li b { font-family: var(--display); font-size: var(--t-small); line-height: 1.2; }
+.pv-wrap li.is-now { outline: 6px solid var(--tint); }
+
+.pv-bench .pv-join { display: inline-flex; gap: 4px; white-space: nowrap; }
+
+.pv-verse ol { display: grid; gap: 1vh; width: min(1100px, 100%); }
+.pv-verse li { padding: .2em .6em; border-radius: 14px; font-size: calc(var(--t-read) * 1.2); }
+.pv-verse ol:not([data-n="8"]) li { font-size: calc(var(--t-head) * .65); }
+.pv-verse li.is-now { background: var(--card); box-shadow: 0 0 0 5px var(--tint); font-family: var(--display); font-size: calc(var(--t-head) * .8); line-height: 1.25; }
+.pv-verse li p { font: 400 var(--t-small)/1.3 var(--read); color: var(--ink-2); }
+
+.pv-prompt { font-family: var(--display); font-size: var(--t-head); line-height: 1.25; }
+.pv-filled { color: var(--good); }
+.pv-gap { display: inline-block; width: 3.4em; border-bottom: .12em solid var(--ink); }
+.pv-passage, .pv-para { max-width: 30em; font-size: var(--t-read); line-height: 1.5; }
+.pv-choices { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.6vmin; }
+.pv-choices button, .pv-opts button, .pv-play { display: inline-flex; align-items: center; gap: .4em; min-height: 62px; padding: .3em 1em; border: 0; border-radius: 16px; background: var(--card); box-shadow: 0 6px 0 var(--edge); font-family: var(--display); font-size: calc(var(--t-head) * .7); }
+.pv-choices button.is-right { background: var(--good); color: #fff; box-shadow: 0 6px 0 var(--good-edge); }
+.pv-choices button.is-wrong { background: #d9d9d3; color: #55453a; text-decoration: line-through; }
+
+.pv-read .pv-text { justify-items: start; }
+.pv-read .pv-head { text-align: left; }
+.pv-read .pv-para { font-size: calc(var(--t-head) * .72); }
+.pv-whole > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2vmin; text-align: left; }
+.pv-whole section { padding: 1.6vmin; border-radius: 16px; background: var(--card); font-size: var(--t-read); line-height: 1.45; }
+.pv-whole h3 { font-family: var(--display); color: var(--tint-edge); font-size: var(--t-read); }
+
+.pv-play { background: var(--tint); color: var(--tint-ink); }
+.pv-hear ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.8vmin; }
+.pv-hear li button { position: relative; display: block; padding: 8px; border: 6px solid var(--card); border-radius: 22px; background: var(--card); box-shadow: 0 6px 0 var(--edge); }
+.pv-hear li img { width: clamp(180px, 30vmin, 420px); aspect-ratio: 4/3; object-fit: cover; border-radius: 14px; }
+.pv-hear ul[data-n="6"] li img { width: clamp(160px, 26vmin, 360px); }
+.pv-hear li button b { position: absolute; top: 14px; left: 14px; width: 1.5em; border-radius: 8px; background: var(--bar); color: var(--bar-ink); font-family: var(--display); }
+.pv-hear li button.is-right { border-color: var(--good); }
+.pv-hear li button.is-wrong { opacity: .4; }
+.pv-ordnum { display: block; min-height: 1.3em; font-family: var(--display); font-size: var(--t-read); }
+
+.pv-write ol { display: grid; gap: 1.4vmin; width: min(1200px, 100%); text-align: left; }
+.pv-write li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1vmin; padding: 1vmin 1.6vmin; border-radius: 16px; background: var(--card); font-size: var(--t-read); }
+.pv-write li b { color: var(--tint-edge); font-family: var(--display); }
+.pv-opts { display: flex; flex-wrap: wrap; gap: 1vmin; }
+.pv-opts button { font-size: var(--t-small); min-height: 50px; background: var(--tint-pale); }
+
+.pv-message ol { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.4vmin; width: min(1300px, 100%); padding: 2vmin; border-radius: 28px; background: var(--bar); }
+.pv-message li { height: min(24vh, 210px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border-radius: 16px; background: #8f9484; color: #fff; }
+.pv-message li.is-open { background: var(--card); color: var(--ink); }
+.pv-message li img { height: 56%; aspect-ratio: 1; object-fit: contain; }
+.pv-message li .ic { width: auto; height: 40%; }
+.pv-message li b { font-family: var(--display); font-size: var(--t-read); }
+
+/* six pages side by side on the unit map, so the slide is not shrunk */
+.pv-review-map .pv-rmap { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.pv-review-map .pv-rmap img { aspect-ratio: 4/5; }
+@media (max-width: 900px) { .pv-review-map .pv-rmap { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+[data-immersive] .pv-slide.is-imm > .pv-text .pv-options li.is-right .pv-letter { color: #fff; }
+
+/* a wide screen shows the pattern on the left and its numbered arrows on the right */
+@media (min-width: 1000px) {
+  .pv-struct .pv-text { display: grid; grid-template-columns: minmax(0, auto) minmax(0, auto); grid-auto-rows: max-content; align-content: center; justify-content: center; align-items: center; column-gap: 5vw; }
+  .pv-struct .pv-text > * { grid-column: 1; }
+  .pv-struct .pv-text > .ps-rows { grid-column: 2; grid-row: 1 / span 7; }
+}
+.pv-cando-done { background: var(--bg); }
+
+/* on the dark, blurred picture of an immersive slide the text is light and the cards keep dark text */
+[data-immersive] .pv-slide.is-imm .pv-head [lang="vi"] { color: rgba(255, 255, 255, .88); }
+[data-immersive] .pv-slide.is-imm .pv-para { color: #fff; }
+[data-immersive] .pv-slide.is-imm .pv-choices button { text-shadow: none; }
+[data-immersive] .pv-slide.is-imm .pv-choices button:not(.is-right):not(.is-wrong) { color: var(--ink); }
+[data-immersive] .pv-slide.is-imm .pv-chip.b-plain { color: var(--ink); text-shadow: none; }
+
+@media (max-width: 900px) {
+  .pv-message ol { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pv-whole > div { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
