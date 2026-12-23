@@ -55,6 +55,9 @@
      intro      { title: [en, vi], names: { kindName: [en, vi] }, words: [kindName] } the plan's heading, the names of the
                 unit's own slides, and which of them bring in the lesson's words
      review     { title, prompt, cando, done: [en, vi], doneImage } the end-of-unit review's headings and its badge picture
+     icons      { name: picture path or HTML } in place of the kit's drawn marks: cross check star ear hand box,
+                the plan's words phrases story grammar talk song chant reading listen writing goals play (or plan-words …),
+                passage close (the reading passage), bar up (or barShow), arrow down
      eyebrows   true draws the small label above each slide's text; by default it goes in the top bar  (default false)
    Read aloud starts off; the teacher turns it on with the button or A, and the choice is kept. */
 (() => {
@@ -91,6 +94,14 @@
       hand: svg('<path d="M8 11V5.5a1.5 1.5 0 0 1 3 0V10M11 9.5V4a1.5 1.5 0 0 1 3 0v6M14 9.5V5.5a1.5 1.5 0 0 1 3 0V13c0 4-2.5 7-6 7-2.6 0-4-1.4-5.5-4L4 12.6a1.5 1.5 0 0 1 2.5-1.6L8 13"/>'),
       box: svg('<path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/>'),
     };
+    /* a unit's own icons: each is HTML (starts with "<") or the path of a picture file */
+    const OWN = {};
+    for (const [k, v] of Object.entries(o.icons || {})) {
+      if (!v) continue;
+      OWN[k] = String(v).trim().startsWith("<") ? v : `<img class="pv-ico pv-ic pv-ico-${k}" src="${esc(v)}" alt="">`;
+    }
+    for (const k of Object.keys(ICON)) if (OWN[k]) ICON[k] = OWN[k];
+    const MARK = { arrow: OWN.arrow || "→", down: OWN.down || "↓" };
     const GUIDE = U.guide || {};
     const SUMMARY = (U.final && U.final.summary) || [];
 
@@ -371,7 +382,7 @@
         const words = [
           isAsk ? kicker("Your turn", "Đến lượt em") : "",
           sl.top ? `<p class="pv-topline">${esc(nice(sl.top))}</p>` : "",
-          sl.pair ? `<p class="pv-line pv-pair"><span class="pv-chip b-who">${esc(nice(sl.pair[0]))}</span><span class="pv-mark">${esc(sl.mark || "=")}</span><span class="pv-chip b-plain">${esc(nice(sl.pair[1]))}</span></p>` : "",
+          sl.pair ? `<p class="pv-line pv-pair"><span class="pv-chip b-who">${esc(nice(sl.pair[0]))}</span><span class="pv-mark">${sl.mark === "→" ? MARK.arrow : esc(sl.mark || "=")}</span><span class="pv-chip b-plain">${esc(nice(sl.pair[1]))}</span></p>` : "",
           sl.line ? chips(sl.line, sl.slot === "line2" && sl.hot ? { from: 999 } : sl.hot ? { from: sl.from, hot: true } : {}) : "",
           sl.line2 ? chips(sl.line2, sl.slot === "line2" && sl.hot ? { from: sl.from, hot: true } : {}) : "",
           sl.hot && sl.means ? `<p class="pv-means"><b>${esc(nice(sl.piece))}</b><span class="pv-mark">=</span><span lang="vi">${esc(sl.means)}</span></p>` : "",
@@ -812,9 +823,9 @@
         add(ch, "grammar", `Step ${k + 1}: structure`, rows.length + 2, (ctx) => `<article class="pv-slide pv-struct" data-step="${k + 1}/${steps.length}">
             <div class="pv-text">${kicker(`Step ${k + 1} · General structure`, "Cấu trúc chung")}
               <p class="pv-pattern-title">${esc(nice(g.title || ""))}</p>${vi(g.titleVi)}
-              ${formulaHtml(g, `<p class="ps-then" aria-hidden="true">↓</p>`)}
+              ${formulaHtml(g, `<p class="ps-then" aria-hidden="true">${MARK.down}</p>`)}
               <ol class="ps-rows">${rows.map(([a, b, why], j) => (j < ctx.f ? `<li class="${j === ctx.f - 1 && ctx.fresh ? "is-new" : ""}">
-                <span class="ps-n">${j + 1}</span><span class="ps-from">${esc(nice(a))}</span><span class="ps-arrow" aria-label="becomes">→</span><span class="ps-to">${esc(nice(b))}</span>
+                <span class="ps-n">${j + 1}</span><span class="ps-from">${esc(nice(a))}</span><span class="ps-arrow" aria-label="becomes">${MARK.arrow}</span><span class="ps-to">${esc(nice(b))}</span>
                 <span class="ps-why" lang="vi">${esc(why || "")}</span></li>` : "")).join("")}</ol>
               ${ex ? at(ctx, rows.length + 1, `<p class="ps-example"><b>${esc(nice(ex[0]))}</b>${vi(ex[1])}</p>`) : ""}
             </div></article>`, (f) => (f === 0 ? g.title || "" : f <= rows.length ? rows[f - 1][1] : ex ? ex[0] : ""));
@@ -866,6 +877,7 @@
       goals: svg('<circle cx="12" cy="12" r="8.5"/><path d="M8 12.3l2.8 2.8L16.5 9"/>'),
       play: svg('<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.4"/><circle cx="16" cy="8" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="8" cy="16" r="1.4"/><circle cx="16" cy="16" r="1.4"/>'),
     };
+    for (const k of Object.keys(PLAN_ICON)) if (OWN[`plan-${k}`] || OWN[k]) PLAN_ICON[k] = OWN[`plan-${k}`] || OWN[k];
     const PLAN_LABEL = {
       words: ["New words", "Từ mới"], phrases: ["New phrases", "Câu mới"], story: ["Story", "Truyện"], grammar: ["Grammar", "Ngữ pháp"],
       talk: ["Useful language", "Mẫu câu"], song: ["Song", "Bài hát"], chant: ["Chant", "Bài vè"], reading: ["Reading", "Bài đọc"],
@@ -1270,7 +1282,7 @@
     const passBtn = document.createElement("button");
     passBtn.type = "button"; passBtn.id = "pvPassageBtn"; passBtn.className = "pv-tool pv-readbtn"; passBtn.hidden = true;
     passBtn.setAttribute("aria-expanded", "false"); passBtn.title = "Show the reading passage (P)";
-    passBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h5M9 13h5"/></svg><span>Show passage <span lang="vi">Hiện bài đọc</span></span>';
+    passBtn.innerHTML = (OWN.passage || '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h5M9 13h5"/></svg>') + '<span>Show passage <span lang="vi">Hiện bài đọc</span></span>';
     const passView = document.createElement("div");
     passView.id = "pvPassage"; passView.className = "pv-readview"; passView.hidden = true;
     passView.setAttribute("role", "dialog"); passView.setAttribute("aria-modal", "true"); passView.setAttribute("aria-label", "Reading passage");
@@ -1280,7 +1292,7 @@
         const ch = CHAPTERS[SLIDES[pos.i].ch], P = ch && ch.L && K.passageRows ? K.passageRows(ch.L.id) : null;
         if (!P) return;
         passView.innerHTML = `<div class="pv-readview-in"><div class="pv-readview-head"><h2>${esc(nice(P.title))}${P.titleVi ? ` <span lang="vi">${esc(nice(P.titleVi))}</span>` : ""}</h2>
-          <button class="pv-tool pv-icon" type="button" data-passage-close aria-label="Close the passage (P)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>
+          <button class="pv-tool pv-icon" type="button" data-passage-close aria-label="Close the passage (P)">${OWN.close || OWN.cross || '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>'}</button></div>
           <div class="pv-readview-body">${P.rows.map((r) => `<p>${r.name ? `<b>${esc(nice(r.name))}. </b>` : ""}${esc(nice(r.en))}${r.vi ? ` <span lang="vi">${esc(nice(r.vi))}</span>` : ""}</p>`).join("")}</div></div>`;
         passView.hidden = false; passBtn.setAttribute("aria-expanded", "true");
         const x = passView.querySelector("[data-passage-close]"); if (x) x.focus({ preventScroll: true });
@@ -1410,13 +1422,13 @@
     let barBtn = $("pvBarBtn"), barShow = $("pvBarShow");
     if (!barBtn) {
       const tools = document.querySelector(".pv-tools"), before = $("pvMapBtn");
-      barBtn = make("button", "pv-tool pv-icon", `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="15" width="18" height="5" rx="1.6"/><path d="M8 10l4-4 4 4"/></svg>`);
+      barBtn = make("button", "pv-tool pv-icon", OWN.bar || `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="15" width="18" height="5" rx="1.6"/><path d="M8 10l4-4 4 4"/></svg>`);
       barBtn.type = "button"; barBtn.id = "pvBarBtn";
       barBtn.setAttribute("aria-label", "Slide bar (H)"); barBtn.title = "Hide or show the slide bar (H)";
       if (tools && tools.insertBefore && before && before.parentNode === tools) tools.insertBefore(barBtn, before); else if (tools && tools.appendChild) tools.appendChild(barBtn);
     }
     if (!barShow) {
-      barShow = make("button", "pv-bar-show", `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14l5-5 5 5"/></svg>Show slide bar <span lang="vi">Hiện thanh slide</span>`);
+      barShow = make("button", "pv-bar-show", `${OWN.up || OWN.barShow || '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14l5-5 5 5"/></svg>'}Show slide bar <span lang="vi">Hiện thanh slide</span>`);
       barShow.type = "button"; barShow.id = "pvBarShow"; barShow.hidden = true;
       if (show.appendChild) show.appendChild(barShow);
     }
