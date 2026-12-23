@@ -20,8 +20,12 @@
   const art = (file) => {
     try { return new URL(`../assets/img/${file}`, ART_BASE).href; } catch { return `../assets/img/${file}`; }
   };
-  const KNIGHT_IMAGES = [art("knight-player.png"), art("knight-rival.png")];
-  const CASTLE_IMAGE = art("castle-goal.png");
+  // A unit can bring its own pictures for the games: window.PEA_GAME_ART = { crests, knights, castle, flag, check, star },
+  // each a picture path as the page would write it. Without it the games look as they always did.
+  const OWN = window.PEA_GAME_ART || {};
+  const KNIGHT_IMAGES = OWN.knights || [art("knight-player.png"), art("knight-rival.png")];
+  const CASTLE_IMAGE = OWN.castle || art("castle-goal.png");
+  const mark = (name, text) => (OWN[name] ? `<img class="frg-own-${name}" src="${OWN[name]}" alt="">` : text);
   const mounts = new WeakMap();
   const escape = (value) => String(value).replace(/[&<>"']/g, (c) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
@@ -157,7 +161,7 @@
           const revealed = matched || selected || round.mismatch?.[column] === index;
           return `<button type="button" data-frg-card="${column}:${index}" aria-pressed="${selected}" ${matched ? "disabled" : ""}>
             ${revealed ? `${column === 0 ? imageMarkup(item.image, item.clue ? "" : "Picture clue", item.clue ? "" : "frg-pic") : ""}
-              ${column === 0 && !item.clue ? (matched ? '<span aria-label="Matched">✓</span>' : "") : `<span>${escape(column ? item.answer : item.clue)}${matched ? ' <span aria-label="Matched">✓</span>' : ""}</span>`}`
+              ${column === 0 && !item.clue ? (matched ? `<span aria-label="Matched">${mark("check", "✓")}</span>` : "") : `<span>${escape(column ? item.answer : item.clue)}${matched ? ` <span aria-label="Matched">${mark("check", "✓")}</span>` : ""}</span>`}`
               : `<span class="frg-tile-number"><span class="frg-sr">${column ? "Answer" : "Clue"} </span>${tile + 1}</span>`}
           </button>`;
         }).join("")}
@@ -175,7 +179,7 @@
     return `
       ${round.game === "trail" ? `<ol class="frg-trail" aria-label="${round.score} of ${round.items.length} steps toward the flag">
         ${round.items.map((_, index) => `<li aria-hidden="true" class="${index < round.score ? "frg-reached" : ""}">${index + 1}</li>`).join("")}
-        <li aria-hidden="true">⚑</li>
+        <li aria-hidden="true">${mark("flag", "⚑")}</li>
       </ol>` : ""}
       <section class="frg-qcard">
         <p class="frg-lesson">${escape(item.lesson)}</p>
@@ -197,11 +201,11 @@
     const jo = { stage: "setup", teams: 2, perTeam: 5, names: [] };
     const nameOf = (index) => (jo.names[index] ?? "").trim() || `Team ${index + 1}`;
     const color = (index) => TEAM_COLORS[index % TEAM_COLORS.length];
-    const crest = (index) => TEAM_CRESTS[index % TEAM_CRESTS.length];
+    const crest = (index) => (OWN.crests ? `<img class="frg-own-crest" src="${OWN.crests[index % OWN.crests.length]}" alt="">` : TEAM_CRESTS[index % TEAM_CRESTS.length]);
     const teamStyle = (index) => `style="--team:${color(index)}"`;
     const active = () => jo.sequence[jo.turn];
     const progress = (steps) => Math.min(Math.max(steps, 0) / jo.perTeam, 1);
-    const stepsLabel = (steps) => (steps > jo.perTeam ? `${jo.perTeam}★` : String(steps));
+    const stepsLabel = (steps) => (steps > jo.perTeam ? `${jo.perTeam}${mark("star", "★")}` : String(steps));
 
     function draw() {
       if (!jo.deck.length) {
@@ -327,7 +331,7 @@
           <span class="frg-lane-plate">
             <span class="frg-crest" aria-hidden="true">${crest(index)}</span>
             <span class="frg-jteam-name">${escape(nameOf(index))}</span>
-            <strong class="frg-jhits"><span class="frg-sr">${bilingual("Steps", "Số bước")}: </span>${Math.min(steps, jo.perTeam)}/${jo.perTeam}${steps > jo.perTeam ? " ★" : ""}</strong>
+            <strong class="frg-jhits"><span class="frg-sr">${bilingual("Steps", "Số bước")}: </span>${Math.min(steps, jo.perTeam)}/${jo.perTeam}${steps > jo.perTeam ? ` ${mark("star", "★")}` : ""}</strong>
           </span>
           <span class="frg-lane-run">
             <span class="frg-lane-path" aria-hidden="true"></span>
