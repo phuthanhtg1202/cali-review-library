@@ -1,0 +1,101 @@
+/* Robot Routes, Family and Friends 4 Unit 5: presentation mode on a class screen.
+   Layout comes from ../_kit/present-base.css; this file sets its variables, then dresses the slides like the review page:
+   map paper with a faint street grid, an asphalt top bar and slide bar with a dashed lane line, pictures framed as street
+   signs, mystery boxes as parcels, the wheel as a traffic circle, and a compass slide of the unit's own (Bolt's turns).
+   Bai Jamjuree for signs, numbers and the big word; Mulish for reading. */
+:root {
+  --display: "Bai Jamjuree", "Mulish", system-ui, sans-serif;
+  --read: "Mulish", system-ui, sans-serif;
+
+  --bg: #f7f1e6; --ink: #1f1410; --ink-2: #5a4a3f; --card: #fffdf8; --edge: #ddcfb8;
+  --bar: #3c3f45; --bar-ink: #ffffff;
+  --main: #ffcc33; --main-edge: #c99600; --main-ink: #1f1410;
+  --good: #2e7d32; --good-edge: #1d5a20; --good-pale: #d4ecd5; --bad: #c0392b;
+  --focus: #1c6fb0;
+  --c-ask: #cfe6f8; --c-ask-ink: #1f1410;
+  --c-be: #ffe9a6; --c-be-ink: #1f1410;
+  --c-who: #d4ecd5; --c-who-ink: #1f1410;
+  --c-key: #ffd3c2; --c-key-ink: #1f1410;
+
+  --tint: #ffcc33; --tint-mid: #ffe9a6; --tint-pale: #fff6d6; --tint-edge: #c99600; --tint-ink: #1f1410;
+}
+/* one road-sign colour per block; --tint-ink is the text on --tint */
+[data-tint="amber"] { --tint: #ffcc33; --tint-mid: #ffe9a6; --tint-pale: #fff6d6; --tint-edge: #c99600; --tint-ink: #1f1410; }
+[data-tint="blue"]  { --tint: #1c6fb0; --tint-mid: #bcdaf2; --tint-pale: #e7f2fb; --tint-edge: #0e4b7c; --tint-ink: #ffffff; }
+[data-tint="green"] { --tint: #2e7d32; --tint-mid: #c3e2c5; --tint-pale: #e8f4e8; --tint-edge: #1d5a20; --tint-ink: #ffffff; }
+[data-tint="sky"]   { --tint: #9ad0f5; --tint-mid: #d3ebfb; --tint-pale: #eef7fd; --tint-edge: #4f97c8; --tint-ink: #1f1410; }
+[data-tint="brick"] { --tint: #4a2318; --tint-mid: #e6c9bd; --tint-pale: #f6ebe6; --tint-edge: #2e140d; --tint-ink: #ffffff; }
+[data-tint="road"]  { --tint: #3c3f45; --tint-mid: #d1d3d8; --tint-pale: #eeeff1; --tint-edge: #1f2125; --tint-ink: #ffffff; }
+[data-tint="night"] { --tint: #2c2e33; --tint-mid: #ffe9a6; --tint-pale: #f4efe4; --tint-edge: #16171a; --tint-ink: #ffcc33; }
+
+/* ---------- the town map around a paper slide ---------- */
+.pv-show { background-color: var(--bg);
+  background-image: linear-gradient(rgba(74, 35, 24, .05) 2px, transparent 2px), linear-gradient(90deg, rgba(74, 35, 24, .05) 2px, transparent 2px);
+  background-size: 120px 120px; }
+.pv-top, .pv-foot { background: var(--bar); color: var(--bar-ink); }
+.pv-foot { background-image: repeating-linear-gradient(90deg, #ffcc33 0 26px, transparent 26px 52px); background-size: 100% 3px; background-repeat: no-repeat; background-position: 0 0; }
+.pv-where-chapter { font-family: var(--display); font-weight: 700; }
+.pv-where-part { color: #e6e2da; }
+.pv-tool { color: var(--ink); border-radius: 10px; }
+.pv-round { border-radius: 50%; }
+
+/* start screen */
+.pv-start-shade { background: linear-gradient(180deg, rgba(31, 20, 16, .15) 0%, rgba(31, 20, 16, .35) 45%, rgba(31, 20, 16, .85) 100%); }
+.pv-start-card { background: #2e7d32; color: #fff; border: 4px solid #fff; border-radius: 18px; }
+.pv-start-title { font-family: var(--display); font-weight: 700; }
+.pv-start-title span { color: #ffcc33; font-weight: 600; }
+.pv-start-vi { color: #f4ead9; }
+.pv-mission { border-radius: 14px; background: var(--card); color: var(--ink); border: 3px solid var(--tint); }
+.pv-mission-pic { border-radius: 10px; }
+.pv-scrub-tip { background: #2c2e33; color: #fff; border-radius: 8px; font-family: var(--display); }
+.pv-bar-show { background: #3c3f45; color: #fff; border-radius: 10px; }
+.pv-mini span { background: #ffcc33; }
+
+/* pictures framed like street signs: a dark sign edge and a coloured plate under the word */
+.pv-pic.is-photo { padding: 8px; border-radius: 16px; background: #3c3f45; box-shadow: 0 16px 28px -18px rgba(0, 0, 0, .55); }
+.pv-pic.is-photo img { border-radius: 10px; }
+.pv-word { font-family: var(--display); font-weight: 700; }
+.pv-kicker { border-radius: 999px; font-family: var(--display); font-weight: 600; letter-spacing: .04em; background: var(--tint); color: var(--tint-ink); }
+.pv-cover-num { font-family: var(--display); border-radius: 50%; background: var(--tint); color: var(--tint-ink); border: 6px solid #fff; box-shadow: 0 0 0 4px var(--tint-edge); }
+.pv-cover-title { font-family: var(--display); }
+.pv-example { border-radius: 14px; background: var(--tint-pale); border: 2px solid var(--tint-mid); }
+.pv-chip { border-radius: 10px; border: 2px solid rgba(31, 20, 16, .18); font-family: var(--display); }
+.pv-bubble { border-radius: 16px; }
+.pv-tile { border-radius: 14px; border: 3px solid #3c3f45; }
+.pv-thumbs img { border-radius: 10px; }
+.pv-trail { font-family: var(--display); }
+.pv-guide { filter: drop-shadow(0 6px 6px rgba(0, 0, 0, .25)); }
+.pv-end { font-family: var(--display); }
+
+/* games in the town's own objects: parcels for mystery boxes, a traffic circle for the wheel */
+.pv-box { border-radius: 8px; background: #c98d4c; box-shadow: inset 0 0 0 5px #8a5a2b; color: #1f1410; }
+.pv-box-lid { background: #ffcc33; }
+.pv-wheel { border: 10px solid #3c3f45; border-radius: 50%; }
+.pv-wheel-pin { color: #c0392b; }
+.pv-team { border-radius: 14px; }
+.pv-score { font-family: var(--display); }
+.pv-letter, .pv-letterbox { border-radius: 8px; font-family: var(--display); }
+
+/* the unit's own slide: Bolt on a compass */
+.pv-compass { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 4vmin; align-items: center; }
+.pv-rose { position: relative; width: min(46vmin, 420px); aspect-ratio: 1; margin: auto; border-radius: 50%; background: #3c3f45;
+  background-image: linear-gradient(transparent calc(50% - 3px), #ffcc33 calc(50% - 3px), #ffcc33 calc(50% + 3px), transparent calc(50% + 3px)),
+    linear-gradient(90deg, transparent calc(50% - 3px), #ffcc33 calc(50% - 3px), #ffcc33 calc(50% + 3px), transparent calc(50% + 3px));
+  border: 8px solid #fff; box-shadow: 0 0 0 6px #3c3f45; }
+.pv-rose > span:not(.pv-car) { position: absolute; display: grid; place-items: center; width: 13%; aspect-ratio: 1; border-radius: 50%; background: #fff; color: #1f1410;
+  font: 700 clamp(18px, 3.4vmin, 34px) / 1 var(--display); }
+.pv-n { top: 3%; left: 43.5%; } .pv-s { bottom: 3%; left: 43.5%; } .pv-e { right: 3%; top: 43.5%; } .pv-w { left: 3%; top: 43.5%; }
+.pv-car { position: absolute; inset: 30%; display: grid; place-items: center; border-radius: 50%; background: #fff; transition: transform .5s ease; }
+.pv-car svg { width: 78%; height: 78%; }
+.pv-car::after { content: ""; position: absolute; top: -12%; left: 50%; margin-left: -9%; border: 0 solid transparent; border-width: 0 9% 14% 9%; border-bottom-color: #ffcc33; }
+.pv-car.d-E { transform: rotate(90deg); } .pv-car.d-S { transform: rotate(180deg); } .pv-car.d-W { transform: rotate(270deg); }
+.pv-turns { list-style: none; margin: 2vmin 0; padding: 0; display: grid; gap: 1.2vmin; }
+.pv-turns li { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 12px; padding: 1.2vmin 2.4vmin; border-radius: 12px; background: #ffe9a6;
+  font: 700 clamp(22px, 4vmin, 44px) / 1.2 var(--display); }
+.pv-turns [lang="vi"] { font: 400 .55em var(--read); }
+.pv-compass .pv-ask { font-family: var(--display); }
+@media (max-width: 760px) { .pv-compass { grid-template-columns: 1fr; } .pv-rose { width: min(60vmin, 320px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
