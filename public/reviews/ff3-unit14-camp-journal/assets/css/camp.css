@@ -335,3 +335,4 @@ dialog#slides::backdrop { background: rgba(42, 22, 12, .65); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+.games .frg-lane.is-active .frg-lane-plate::after { content: ""; display: inline-block; width: 16px; height: 16px; background: url("../img/icon-arrow.webp") center / contain no-repeat; transform: scaleX(-1); }
