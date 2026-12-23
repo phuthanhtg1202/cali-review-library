@@ -1,0 +1,79 @@
+/* Passport Gates presentation: the departure hall on a class screen. Same fonts and palette as assets/css/passport.css.
+   Layout comes from ../_kit/present-base.css. Every icon is a picture file; this file draws surfaces and type only. */
+:root{
+  --display:"Overpass",system-ui,sans-serif;--read:"Signika",system-ui,sans-serif;
+  --bg:#f4f1ea;--ink:#10202e;--ink-2:#44586a;--card:#fff;--edge:#d8d2c2;
+  --bar:#0c3320;--bar-ink:#fff;--main:#ffd23f;--main-edge:#d9a900;--main-ink:#10202e;
+  --good:#1f7a4d;--good-edge:#155636;--good-pale:#def2e6;--bad:#a92339;--focus:#2456c9;
+  --c-ask:#a92339;--c-be:#2456c9;--c-who:#14532d;--c-key:#7a4a00;
+  --c-ask-ink:#fff;--c-be-ink:#fff;--c-who-ink:#fff;--c-key-ink:#fff;
+  --tint:#14532d;--tint-mid:#b8d6ea;--tint-pale:#e3f0f8;--tint-edge:#0c3320;--tint-ink:#fff;
+}
+[data-tint="sky"]{--tint:#1f4f96;--tint-mid:#bcd0f0;--tint-pale:#e7eefb;--tint-edge:#163a70;--tint-ink:#fff}
+[data-tint="red"]{--tint:#a92339;--tint-mid:#f0c3cb;--tint-pale:#fbe9ec;--tint-edge:#7d1829;--tint-ink:#fff}
+[data-tint="mint"]{--tint:#7fd1c4;--tint-mid:#bfe8e1;--tint-pale:#e6f6f3;--tint-edge:#3f9f91;--tint-ink:#10202e}
+[data-tint="sun"]{--tint:#ffd23f;--tint-mid:#ffe79a;--tint-pale:#fff6d4;--tint-edge:#d9a900;--tint-ink:#10202e}
+[data-tint="leaf"]{--tint:#1f7a4d;--tint-mid:#bfe3cf;--tint-pale:#e7f4ed;--tint-edge:#155636;--tint-ink:#fff}
+[data-tint="plum"]{--tint:#5b3a86;--tint-mid:#d8c8ee;--tint-pale:#f1ebfa;--tint-edge:#41276a;--tint-ink:#fff}
+[data-tint="night"]{--tint:#14532d;--tint-mid:#b8d6ea;--tint-pale:#e3f0f8;--tint-edge:#0c3320;--tint-ink:#fff}
+
+.pv-show{background:var(--bg)}
+.pv-start-shade{background:linear-gradient(180deg,rgba(12,51,32,.45),rgba(12,51,32,.92))}
+.pv-start-card{background:var(--bar);color:#fff;border-radius:18px}
+.pv-start-title{font-family:var(--display)}
+.pv-start-title span{color:var(--main)}
+.pv-mission{border-radius:14px;background:#fff;box-shadow:0 0 0 3px var(--tint)}
+.pv-mission-pic{border-radius:10px}
+.pv-pic.is-photo{padding:10px;border-radius:18px;background:var(--card);box-shadow:0 14px 24px -18px rgba(0,0,0,.55)}
+.pv-example{border-radius:14px;box-shadow:0 0 0 3px var(--tint)}
+.pv-kicker{border-radius:999px}
+.pv-chip{border-radius:10px;font-family:var(--display)}
+.pv-cover-title,.pv-big,.pv-call,.pv-ask{font-family:var(--display)}
+.pv-bar-show,.pv-scrub-tip{font-family:var(--display)}
+.pv-ico{width:1.5em;height:1.5em;object-fit:contain;display:inline-block;vertical-align:-.3em}
+.pv-tool.pv-icon .pv-ico{width:28px;height:28px}
+.pv-round .pv-ico{width:34px;height:34px}
+.pv-cover-num .pv-ico{width:1.4em;height:1.4em}
+.pv-verdict .pv-ico,.pv-no .pv-ico,.pv-yes .pv-ico,.pv-tick .pv-ico{width:1.4em;height:1.4em}
+.pv-pic.pv-listen .pv-ico,.pv-pic.pv-act .pv-ico,.pv-box-lid .pv-ico{width:55%;height:55%;margin:auto}
+
+/* this unit's own slides */
+.pv-listen-q .pv-picks img{width:min(22vw,30vh)}
+.ps-arrow{color:var(--ink)!important}
+.pv-small{font-size:2.1vmin;color:var(--ink-2);max-width:40ch}
+.pv-long{font-size:min(6vmin,3.8vw)!important;line-height:1.2}
+.pv-board-air .pv-air{font-size:2.6vmin}
+.pv-profile .pv-big{font-size:6vmin;margin:0}
+.pv-profile .pv-ask{font-size:3.6vmin;margin:.6vmin 0}
+.pv-profile .pv-example{font-size:3.6vmin;margin:.4vmin 0;padding:.6vmin 1.4vmin}
+.pv-sing .pv-big{font-size:6vmin}
+.pv-sing .pv-ask{font-size:3.4vmin}
+.pv-air{list-style:none;margin:0;padding:1.4vmin;background:var(--bar);color:var(--main);border-radius:14px;display:grid;gap:.6vmin;font-family:var(--display);font-size:3.2vmin;width:100%}
+.pv-air li{display:grid;grid-template-columns:6em 1fr auto;gap:1em;padding:.5vmin 1.4vmin;background:#14532d;border-radius:8px}
+.pv-air li.is-now{background:var(--main);color:#10202e}
+.pv-air li span:first-child{color:#fff}
+.pv-air li.is-now span:first-child{color:#10202e}
+.pv-thumbrow{list-style:none;margin:1vmin 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:1.4vmin}
+.pv-thumbrow li{position:relative;width:min(22vw,30vh)}
+.pv-thumbrow img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;border:5px solid var(--card);box-shadow:0 8px 18px -12px rgba(0,0,0,.6)}
+.pv-thumbrow li.is-placed img{border-color:var(--good)}
+.pv-thumbrow b{position:absolute;top:-8px;left:-8px;min-width:1.8em;border-radius:50%;background:var(--main);font-family:var(--display);text-align:center;font-size:3vmin;line-height:1.8em}
+.pv-sheet{margin:1vmin 0;padding:0 0 0 1.4em;font-size:3vmin;line-height:1.5;text-align:left}
+.pv-picks{list-style:none;padding:0;margin:1.4vmin 0;display:flex;gap:2vmin;justify-content:center;flex-wrap:wrap}
+.pv-picks button{border:5px solid var(--edge);background:var(--card);border-radius:20px;padding:1vmin;font-family:var(--display);font-size:3vmin;cursor:pointer;color:var(--ink)}
+.pv-picks img{width:min(24vw,34vh);aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}
+.pv-picks .is-right button{border-color:var(--good);background:var(--good-pale)}
+.pv-picks .is-out button{opacity:.4}
+
+/* over the blurred picture of a big-picture slide */
+[data-immersive] .pv-slide.is-imm>.pv-text .pv-small{color:rgba(255,255,255,.85)}
+[data-immersive] .pv-slide.is-imm>.pv-text .pv-air li span{color:inherit;text-shadow:none}
+[data-immersive] .pv-slide.is-imm>.pv-text .pv-air li.is-now span{color:#10202e}
+[data-immersive] .pv-slide.is-imm>.pv-text .pv-air li{text-shadow:none}
+
+/* readable on the tinted answer bubble, the mint and sun tints */
+.pv-bubble-a .pv-vi,.pv-bubble-a .pv-mark{color:var(--tint-ink)}
+.ps-then{color:var(--ink)}
+.pv-review-tag{color:var(--ink-2)}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
