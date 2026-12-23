@@ -7,11 +7,16 @@ colours, so keep a clear light–dark difference between character, ground and s
 - **Characters:** big head, big eyes, short body. Readable at 40 pixels tall. Different shapes, not only colours.
 - **Depth:** fog in the sky's colour, large things far away, small things near, slow drifting background.
 - **Light:** one warm sun, one sky/ground light. Rounded edges catch it; perfect sharp boxes look unfinished.
-- **Fake the costly things:** a dark blob under a character for a shadow, a bright flat material for lava. Real shadows
-  only if the slowest school computer copes.
+- **Rich first, lighter by itself:** build for a good computer and let `stage.js` step down (pixels, fur layers, shadow
+  size) when frames come slowly. Do not flatten the art for everyone because one school computer is slow.
+- **Make the danger the light.** Lava lights everything from below, fading with height (`lava-climb/shading.js`). It ties
+  the scene together more than any lamp. Keep it orange: too much brightness turns lava pale yellow and washes faces out.
 
 ## Where models come from
-1. **Built from shapes in code:** rocks, platforms, submarine, bomb. Free, tiny, matches the palette. First choice.
+1. **Sculpted here with code.** `pip install bpy` gives a full Blender in this container. `art/build-climbers.py` blends
+   soft shapes into one body, makes the mesh, colours, fur length, shading and bones, and writes a .glb (about 250 KB each, 20 seconds
+   for four). `art/build-textures.py` paints seamless rock and lava. First choice for heroes: original and ours.
+   Rocks, platforms, plants: shapes in code, with a rock picture, bumps, uneven sizes and colours on top.
 2. **CC0 packs:** Kenney (kenney.nl), Quaternius (quaternius.com), KayKit (kaylousberg.itch.io). Kenney's support page
    and KayKit's pages state CC0; Quaternius is listed as CC0 by others, so check its page. Use one family per game or
    it looks like a jumble. This session's network may not reach these sites: ask the user to download the pack and add it.
@@ -20,6 +25,14 @@ colours, so keep a clear light–dark difference between character, ground and s
 
 Write each one in `public/reviews/_3d/CREDITS.md`: name, author, link, licence, date, changes. No licence, no use.
 No models of real people, and no characters from films, games or brands.
+
+## What makes a character feel alive
+- **Fur** is 10 to 20 see-through copies of the skin, each a little further out; thin tips, dark roots, bends with speed.
+- **Eyes:** big, wet, two highlights, coloured rings, a lid that follows the mood. Clamp how far they turn: eyes rolled out
+  of sight look broken. Half-closed lids look bored, so rest with the lids up.
+- **Every joint is a spring.** A pose only sets where the springs want to go, so ears, arms and belly overlap by
+  themselves. Squash keeps the volume: shorter means wider. Stretch over about 1.35 stops looking like the same animal.
+- **Between events** they blink, look about, look down at the lava, shiver when it is near.
 
 ## Bringing in a .glb
 - Budget: about 5,000 triangles for a character, 500–1,500 for a prop, under 1 MB each, under 5 MB for a game.

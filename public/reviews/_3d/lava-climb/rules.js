@@ -36,6 +36,7 @@ export function createClimb({ deck, players = 1, height = 12, speed = "normal", 
     s.teams.forEach((t, i) => {
       if (t.result) t.right++;
       else if (!solo && t.leap) slip(i);
+      else if (!solo) say("miss", { team: i });
       t.base = t.steps;
     });
   }

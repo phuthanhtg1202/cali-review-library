@@ -1,26 +1,51 @@
 /* Sounds made in the browser: no files, no licences. Off until someone turns them on (the library's rule). */
 export function createSound() {
-  let ctx = null, out = null, on = false;
+  let ctx = null, out = null, on = false, hiss = null, bed = null;
   function wake() {                                               // only works from a click or a key
-    if (!ctx) { ctx = new AudioContext(); out = ctx.createGain(); out.gain.value = 0.6; out.connect(ctx.destination); }
+    if (!ctx) {
+      ctx = new AudioContext(); out = ctx.createGain(); out.gain.value = 0.6;
+      const soft = ctx.createDynamicsCompressor(); out.connect(soft).connect(ctx.destination);
+      hiss = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate); const d = hiss.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
     if (ctx.state === "suspended") ctx.resume();
   }
-  function note(freq, { at = 0, len = 0.15, type = "triangle", gain = 0.25, slide = 0 } = {}) {
+  function note(freq, { at = 0, len = 0.15, type = "triangle", gain = 0.25, slide = 0, via = 0 } = {}) {
     if (!on || !ctx) return;
     const t = ctx.currentTime + at, o = ctx.createOscillator(), g = ctx.createGain();
     o.type = type; o.frequency.setValueAtTime(freq, t);
+    if (via) o.frequency.exponentialRampToValueAtTime(via, t + len * 0.35);
     if (slide) o.frequency.exponentialRampToValueAtTime(slide, t + len);
     g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(gain, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
     o.connect(g).connect(out); o.start(t); o.stop(t + len + 0.02);
   }
+  /* wind, thuds, splashes and rumbles are filtered noise */
+  function air(from, to, { at = 0, len = 0.4, gain = 0.3, q = 1, type = "bandpass", attack = 0.02 } = {}) {
+    if (!on || !ctx) return;
+    const t = ctx.currentTime + at, s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    s.buffer = hiss; s.loop = true; f.type = type; f.Q.value = q; f.frequency.setValueAtTime(from, t); f.frequency.exponentialRampToValueAtTime(to, t + len);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(gain, t + attack); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+    s.connect(f).connect(g).connect(out); s.start(t, Math.random()); s.stop(t + len + 0.05);
+  }
   return {
     get on() { return on; },
-    set(value) { on = !!value; if (on) wake(); if (out) out.gain.value = on ? 0.6 : 0; },
-    right() { [523, 659, 784].forEach((f, i) => note(f, { at: i * 0.08 })); },
-    wrong() { note(220, { len: 0.3, slide: 150, gain: 0.18 }); },
-    jump() { note(260, { len: 0.18, slide: 620, type: "sine" }); },
-    crumble() { [90, 70, 110].forEach((f, i) => note(f, { at: i * 0.05, len: 0.12, type: "sawtooth", gain: 0.12 })); },
+    set(value) { on = !!value; if (on) wake(); if (out) out.gain.value = on ? 0.6 : 0; if (!on) this.rumbleBed(0); },
+    right() { [523, 659, 784, 1047].forEach((f, i) => note(f, { at: i * 0.07, len: 0.22 })); },
+    wrong() { note(233, { len: 0.28, slide: 175, gain: 0.16 }); note(175, { at: 0.2, len: 0.45, slide: 110, gain: 0.16 }); },
+    gather() { note(180, { len: 0.26, slide: 95, type: "sine", gain: 0.2 }); },
+    jump(big = false) { note(170, { len: big ? 0.55 : 0.34, via: 520, slide: big ? 1100 : 760, type: "sine", gain: 0.3 }); note(172, { len: 0.3, via: 260, slide: 540, type: "triangle", gain: 0.12 }); air(500, big ? 2600 : 1700, { len: big ? 0.8 : 0.45, gain: 0.14, attack: 0.08 }); },
+    land(power = 1) { note(130, { len: 0.2, slide: 48, type: "sine", gain: 0.42 * power }); air(420, 90, { len: 0.22, gain: 0.32 * power, type: "lowpass" }); note(300, { at: 0.07, len: 0.16, slide: 420, type: "sine", gain: 0.08 }); },
+    crumble() { for (let i = 0; i < 7; i++) air(900 - i * 80, 240, { at: i * 0.055 + Math.random() * 0.03, len: 0.13, gain: 0.26, q: 2 }); note(70, { len: 0.5, slide: 38, type: "sine", gain: 0.35 }); },
+    splash() { air(260, 1300, { len: 0.5, gain: 0.3, type: "lowpass" }); note(90, { len: 0.4, slide: 40, type: "sine", gain: 0.3 }); },
+    sizzle() { air(5200, 3000, { len: 0.9, gain: 0.16, q: 0.6 }); note(420, { len: 0.5, via: 1200, slide: 1500, type: "sine", gain: 0.2 }); },
+    rumble(power = 1) { air(110, 50, { len: 1.8, gain: 0.7 * power, type: "lowpass", attack: 0.35 }); note(46, { len: 1.6, slide: 34, type: "sine", gain: 0.35 * power }); },
+    heart() { note(62, { len: 0.16, slide: 42, type: "sine", gain: 0.4 }); note(56, { at: 0.2, len: 0.18, slide: 38, type: "sine", gain: 0.3 }); },
+    /* the volcano's voice under everything: 0 silent, 1 loud */
+    rumbleBed(level) {
+      if (!ctx || (!on && !bed)) return;
+      if (!bed) { const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(); bed = ctx.createGain(); s.buffer = hiss; s.loop = true; f.type = "lowpass"; f.frequency.value = 95; bed.gain.value = 0; s.connect(f).connect(bed).connect(out); s.start(); }
+      bed.gain.setTargetAtTime(level * 0.55, ctx.currentTime, 0.5);
+    },
     tick() { note(880, { len: 0.05, type: "sine", gain: 0.12 }); },
-    win() { [523, 659, 784, 1047].forEach((f, i) => note(f, { at: i * 0.13, len: 0.3 })); },
+    win() { [392, 523, 659, 784].forEach((f, i) => { note(f, { at: i * 0.14, len: 0.4 }); note(f * 1.5, { at: i * 0.14, len: 0.4, gain: 0.1 }); }); [523, 659, 784, 1047].forEach((f) => note(f, { at: 0.6, len: 1.3, gain: 0.16 })); },
   };
 }

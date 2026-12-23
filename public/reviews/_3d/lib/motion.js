@@ -40,30 +40,40 @@ export function createMotion() {
   };
 }
 
-/* the camera eases towards a place and a point to look at; the same speed on every computer */
-export function createCameraRig(camera, { ease: rate = 3 } = {}) {
-  const speed = { rate };
-  const place = camera.position.clone(), look = new THREE.Vector3(), at = new THREE.Vector3();
-  let shake = 0, time = 0;
+/* the camera: a soft follow, small shakes, a breath of handheld sway, a push of the lens, and staged shots.
+   options: ease = how fast it follows, sway = handheld movement (0 = none) */
+export function createCameraRig(camera, { ease: rate = 3, sway = 0 } = {}) {
+  const speed = { rate }, fov = camera.fov;
+  const place = camera.position.clone(), look = new THREE.Vector3(), at = new THREE.Vector3(), aimAt = new THREE.Vector3();
+  let shake = 0, time = 0, shot = null, lens = 0, push = 0;
   return {
-    place, look, speed,
+    place, look, speed, at,
     /* Fit every point into the part of the screen no panel covers. free = { top, bottom, left, right } in pixels.
        Slides the picture (view offset) so its middle is the middle of the free part, then stands far enough back. */
     frame(points, free, canvas, { from = new THREE.Vector3(0, 0.35, 1), pad = 0.5, side = pad, min = 0 } = {}) {
       const W = canvas.clientWidth, H = canvas.clientHeight, left = free.left ?? 0, right = Math.max(free.right ?? W, left + 80);
       const top = Math.min(free.top ?? 0, H - 80), bottom = Math.max(free.bottom ?? H, top + 80);
-      const box = new THREE.Box3().setFromPoints(points), size = box.getSize(new THREE.Vector3()), tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+      const box = new THREE.Box3().setFromPoints(points), size = box.getSize(new THREE.Vector3()), tan = Math.tan(THREE.MathUtils.degToRad(fov / 2));
       const far = Math.max((size.y / 2 + pad) / (tan * (bottom - top) / H), (size.x / 2 + side) / (tan * (right - left) / H), min) + size.z / 2 + pad;
       camera.setViewOffset(W, H, Math.round(W / 2 - (left + right) / 2), Math.round(H / 2 - (top + bottom) / 2), W, H);
       box.getCenter(look); place.copy(from).normalize().multiplyScalar(far).add(look);
     },
-    bump(amount = 0.4) { if (!still()) shake = Math.min(0.6, shake + amount); },
-    snap() { camera.position.copy(place); at.copy(look); camera.lookAt(at); },
+    bump(amount = 0.4) { if (!still()) shake = Math.min(0.7, shake + amount); },
+    /* the lens widens (+) or tightens (-) by some degrees and comes back */
+    kick(degrees) { if (!still()) push += degrees * 6; },
+    /* a staged picture: go there now (cut) or glide there, then return to following */
+    shot(from, to, seconds, { cut = false, rate: r = 2 } = {}) { if (still()) return; shot = { from: from.clone(), to: to.clone(), left: seconds, rate: r }; if (cut) { camera.position.copy(from); at.copy(to); } },
+    get staged() { return !!shot; }, release() { shot = null; },
+    snap() { shot = null; shake = lens = push = 0; camera.fov = fov; camera.updateProjectionMatrix(); camera.position.copy(place); at.copy(look); camera.lookAt(at); },
     tick(dt) {
-      time += dt; shake = Math.max(0, shake - dt * 1.6);
-      const k = 1 - Math.exp(-speed.rate * dt), s = shake * shake;
-      camera.position.lerp(place, k); at.lerp(look, k);
-      camera.lookAt(at.x + s * Math.sin(time * 37) * 0.5, at.y + s * Math.sin(time * 29) * 0.5, at.z);
+      time += dt; shake = Math.max(0, shake - dt * 1.3);
+      if (shot && (shot.left -= dt) <= 0) shot = null;
+      const k = 1 - Math.exp(-(shot?.rate ?? speed.rate) * dt), s = shake * shake, far = camera.position.distanceTo(at) * 0.011, w = still() ? 0 : sway * far;
+      camera.position.lerp(shot?.from ?? place, k); at.lerp(shot?.to ?? look, k);
+      push += (-lens * 60 - push * 11) * dt; lens += push * dt;
+      if (Math.abs(lens) > 0.01 || camera.fov !== fov) { camera.fov = Math.abs(lens) > 0.01 ? fov + lens : fov; camera.updateProjectionMatrix(); }
+      aimAt.set(at.x + s * Math.sin(time * 37) * 0.6 + w * (Math.sin(time * 0.53) + Math.sin(time * 1.1) * 0.4), at.y + s * Math.sin(time * 29) * 0.6 + w * (Math.sin(time * 0.41 + 2) + Math.sin(time * 0.97) * 0.4), at.z);
+      camera.lookAt(aimAt); if (w) camera.rotateZ(Math.sin(time * 0.37) * 0.006 * sway + s * Math.sin(time * 31) * 0.02);
     },
   };
 }

@@ -41,16 +41,21 @@ The 3D world is the reward and the tension; the English question is always the t
 2. **Grey boxes.** The shared parts are already in `public/reviews/_3d/lib/`, the libraries in `_3d/vendor/` and the unit
    list in `_3d/units.js`. Make a folder `_3d/<game>/` beside `lava-climb/`, write its `rules.js` first, and make the whole game work with plain shapes: start,
    question, right, wrong, time up, end, play again, solo and teams. If it is not fun with boxes, art will not save it.
-3. **Let the user play it** before any art. Ask what felt slow, unfair or confusing.
-4. **Art, then motion, then sound**, one at a time, checking speed after each.
+3. **Do not hand over grey boxes as the game.** Shown plain shapes, the user answered: "everything is drawn with so
+   little details. I want like disney style animations". Show boxes only if you say it is a rules test; finish to the
+   standard in "The finish this user expects" below.
+4. **Art, then motion, then sound**, one at a time, checking speed after each. Judge motion from a strip of pictures
+   taken 0.1 to 0.2 seconds apart, never from one picture.
 5. **Test** (`references/sound-speed-testing.md`) and look at the screenshots yourself: passing tests did not notice a
    team hidden behind the question card; a picture did.
 6. **Link it** from the unit pages only when the user agrees.
 
 ## Lava Climb, the finished example
 
-`public/reviews/_3d/lava-climb/`: `rules.js` (no 3D), `world.js` (all shapes made in code), `game.js` (card, menu, end
-screen, keys), `style.css`. Open with `?unit=<unit folder>` to start on a unit. Tests, about 20 seconds side by side:
+`public/reviews/_3d/lava-climb/`: `rules.js` (no 3D), `world.js` (rock, ledges, lava, meadow, sky), `climber.js` (fur,
+face, springs, every acted scene), `shading.js` (lava light and air for any material), `game.js` (card, menu, camera,
+which rule event plays which scene), `style.css`, `art/`. `?unit=<unit folder>` starts on a unit, `?quality=0` (best) to
+`3` (lightest) fixes the picture. Tests, about a minute side by side:
 
 ```bash
 for part in rules solo lose teams wide small units; do node scripts/test-lava-climb.cjs <repo-root> $part & done; wait
@@ -58,6 +63,16 @@ for part in rules solo lose teams wide small units; do node scripts/test-lava-cl
 
 `UNIT=<unit folder>` makes `wide` and `small` check another unit. When a unit gets a `review-games-data.js`, add it to
 `_3d/units.js`; the `rules` test fails until it is there.
+
+## The finish this user expects
+
+- **Characters with a face, fur and weight**, not capsules. `art/build-climbers.py` sculpts them (see `references/art.md`).
+- **Every jump has four parts:** gather (squash), launch (stretch), air (tuck, a somersault when it is big), landing
+  (deep squash, then a bounce back and a cheer). The ground answers too: the ledge dips, dust flies, pebbles fall.
+- **Every rule event is a little scene:** wrong = the ledge cracks and arms windmill; slip = the ledge falls away under
+  them; caught by lava = shot up like a firework, smoking; win = party, confetti, a low camera.
+- **The place acts:** lava heaves, spits and climbs the cracks in the wall; the picture warms as danger grows.
+- **The camera acts:** it dives in from the sky at the start, leans in on a leap, follows whoever is moving.
 
 Learned while building it, true for the next game too:
 
@@ -68,6 +83,10 @@ Learned while building it, true for the next game too:
   its head under the rim.
 - **Some questions need their picture** ("What sport is this?"). `needsPicture()` finds them and the game holds them back
   until the picture is a real one.
+- **Two events can come in the same moment** (time up and lava arrives). The second scene must not cancel the first one's
+  flight, or the climber stays where the rules say it is not. The `lose` test caught this.
+- **Handheld sway is an angle:** right on a wide screen, it hid a head on a phone. Look at settled phone pictures.
+- **Keep shouts off the action:** they sit at the bottom of the picture, because everything exciting goes up.
 - When the card is too full: smaller picture, then slightly smaller words, then answers side by side. Never smaller buttons.
 
 ## Starter code
@@ -80,8 +99,10 @@ Every file was run in Chromium with the library's real questions. They are parts
 |---|---|
 | `starter/questions.js` | any unit's questions in one shape; no repeats; missed ones come back |
 | `starter/rules.js` | phases, clock, pause, speeds, teams, catch-up; no 3D inside, so easy to test |
-| `starter/stage.js` | renderer, light, loop, resize, lower resolution on slow computers, clean-up |
-| `starter/motion.js` | tweens, an exact jump, a camera that keeps every team in the free part of the screen |
+| `starter/stage.js` | renderer, light, loop, resize, clean-up; `film: true` adds real shadows, glow and four levels of detail that drop by themselves on a slow computer; `freeze`, `advance`, `draw` for tests |
+| `starter/film.js` | the film look: true brightness, glow, heat haze, danger mood (used by `stage.js`) |
+| `starter/particles.js` | sparks, lava drops, dust, smoke, confetti in one draw |
+| `starter/motion.js` | tweens, an exact jump, a camera that keeps every team in the free part of the screen, plus staged shots, lens kicks, sway |
 | `starter/debris.js` | pooled physics pieces for show |
 | `starter/sound.js` | sounds made in the browser, no files |
 | `starter/index.html`, `layout.css`, `bench.js` | a bench that uses all of them once |
