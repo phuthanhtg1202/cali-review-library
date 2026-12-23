@@ -25,15 +25,16 @@ export function createDebris(scene, { max = 80, size = 0.22, life = 3.5, gravity
   let at = 0;
   return {
     world, mesh,
+    reset() { pieces.forEach((p, i) => { if (p.left > 0) world.removeBody(p.body); p.left = 0; dummy.scale.setScalar(0); dummy.updateMatrix(); mesh.setMatrixAt(i, dummy.matrix); }); mesh.instanceMatrix.needsUpdate = true; },
     active: () => pieces.filter((p) => p.left > 0).length,
-    burst(position, { count = 16, power = 4, colors = ["#ffffff"] } = {}) {
+    burst(position, { count = 16, power = 4, up = 1, colors = ["#ffffff"] } = {}) {
       for (let n = 0; n < Math.min(count, max); n++) {
         const i = at, p = pieces[i]; at = (at + 1) % max;
         if (p.left <= 0) world.addBody(p.body);
         p.left = life;
         p.body.wakeUp();
         p.body.position.set(position.x + (Math.random() - 0.5), position.y + Math.random() * 0.4, position.z + (Math.random() - 0.5));
-        p.body.velocity.set((Math.random() - 0.5) * power, (0.5 + Math.random()) * power, (Math.random() - 0.5) * power);
+        p.body.velocity.set((Math.random() - 0.5) * power, (0.5 + Math.random()) * power * up, (Math.random() - 0.5) * power);
         p.body.angularVelocity.set(Math.random() * 8, Math.random() * 8, Math.random() * 8);
         mesh.setColorAt(i, tint.set(colors[n % colors.length]));
       }

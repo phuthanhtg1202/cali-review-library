@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lava Climb</title>
+<meta name="claude:search" content="Lava Climb is a 3D English review game for a classroom. One child plays alone, or two to four teams race up the inside of a volcano: right answers climb, and the lava keeps rising. It shows a volcano with cartoon climbers beside a large question card, in English and Vietnamese. Also called a quiz race or a the-floor-is-lava game.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3a1822">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "../vendor/three.js", "cannon-es": "../vendor/cannon.js" } }</script>
+</head>
+<body class="menu">
+<canvas id="stage" aria-hidden="true"></canvas>
+<h1 id="title">Lava Climb <span lang="vi">Leo núi lửa</span></h1>
+<ol id="teams" class="teams" aria-label="Teams"></ol>
+<div id="gauge" class="gauge" aria-hidden="true"></div>
+<p id="shout" class="shout" role="status"></p>
+<main id="card" class="card">
+  <p class="prompt">Lava Climb is loading… <span lang="vi">Đang tải trò chơi…</span></p>
+</main>
+<noscript>This game needs JavaScript.</noscript>
+<script type="module" src="game.js"></script>
+</body>
+</html>

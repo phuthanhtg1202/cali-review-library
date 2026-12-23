@@ -38,8 +38,8 @@ The 3D world is the reward and the tension; the English question is always the t
 ## Workflow
 
 1. **One-page design first.** Fill in the template at the end of `game-design.md` and show it to the user.
-2. **Grey boxes.** Copy `starter/` to `public/reviews/_3d/<game>/`, build the libraries once with
-   `bash scripts/build-vendor.sh public/reviews/_3d/vendor`, and make the whole game work with plain shapes: start,
+2. **Grey boxes.** The shared parts are already in `public/reviews/_3d/lib/`, the libraries in `_3d/vendor/` and the unit
+   list in `_3d/units.js`. Make a folder `_3d/<game>/` beside `lava-climb/`, write its `rules.js` first, and make the whole game work with plain shapes: start,
    question, right, wrong, time up, end, play again, solo and teams. If it is not fun with boxes, art will not save it.
 3. **Let the user play it** before any art. Ask what felt slow, unfair or confusing.
 4. **Art, then motion, then sound**, one at a time, checking speed after each.
@@ -47,7 +47,32 @@ The 3D world is the reward and the tension; the English question is always the t
    team hidden behind the question card; a picture did.
 6. **Link it** from the unit pages only when the user agrees.
 
+## Lava Climb, the finished example
+
+`public/reviews/_3d/lava-climb/`: `rules.js` (no 3D), `world.js` (all shapes made in code), `game.js` (card, menu, end
+screen, keys), `style.css`. Open with `?unit=<unit folder>` to start on a unit. Tests, about 20 seconds side by side:
+
+```bash
+for part in rules solo lose teams wide small units; do node scripts/test-lava-climb.cjs <repo-root> $part & done; wait
+```
+
+`UNIT=<unit folder>` makes `wide` and `small` check another unit. When a unit gets a `review-games-data.js`, add it to
+`_3d/units.js`; the `rules` test fails until it is there.
+
+Learned while building it, true for the next game too:
+
+- **Play thousands of games in code before drawing anything.** At first the risky leap was always the best choice and
+  the lava caught nobody. Simulate players who are right 40, 55, 70 and 85 % of the time and tune until risk is a choice.
+- **Measure every real question on every screen of the game** (question, answers up, marking), not one at random.
+- **Look at the extremes:** one team far ahead on a phone sent the camera into the fog; a climber on the last step had
+  its head under the rim.
+- **Some questions need their picture** ("What sport is this?"). `needsPicture()` finds them and the game holds them back
+  until the picture is a real one.
+- When the card is too full: smaller picture, then slightly smaller words, then answers side by side. Never smaller buttons.
+
 ## Starter code
+
+`starter/` holds the same parts with a small test bench. After changing one in `_3d/lib/`, copy it here and run both tests.
 
 Every file was run in Chromium with the library's real questions. They are parts, not a game.
 

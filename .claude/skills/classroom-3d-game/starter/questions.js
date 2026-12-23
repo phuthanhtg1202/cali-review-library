@@ -7,6 +7,10 @@ export const shuffle = (list) => {
   return a;
 };
 
+/* "What sport is this?" cannot be answered without its picture, and some units still have blank placeholders. */
+const PICTURE = /^(true or false: )?(this|these|what( \w+)? (is|are) (this|these))\b/i;
+export const needsPicture = (q) => !!q.image && !/_{2,}/.test(q.prompt) && !q.passage && PICTURE.test(q.prompt);
+
 export function readQuestions(data, { lessons = null, kinds = ["mc", "tf", "fill"] } = {}) {
   const out = [];
   for (const L of data?.lessons || []) {
