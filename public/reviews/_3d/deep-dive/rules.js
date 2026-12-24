@@ -2,6 +2,7 @@
    phase: ready -> (choose) -> question -> (hold) -> reveal -> ... -> over
    Treasure counts only when it is home on the boat. Air is the clock: it runs while the question is open, faster when deeper,
    and a wrong answer spills a lot of it. Beside the boat there is always a new breath: only divers who go down are in danger. No air: the sea monster swallows the diver, and that diver is out. */
+import { createLuck } from "../lib/luck.js";
 export const SPEEDS = { slow: 1.6, normal: 1, fast: 0.7 };
 export const TUNE = {
   base: 6, perWord: 0.55, min: 9, max: 40,      // seconds: time to start, per word, shortest, longest
@@ -14,13 +15,13 @@ export const TUNE = {
 };
 export const LENGTHS = { short: 10, normal: 15, long: 20 };
 export const STARS = [1, 2.2, 3.4];           // alone: treasure for one, two, three stars, for every question asked
-/* Power-ups wait at the same depths for every team and grow back after a trip home. You carry one at a time.
+/* Power-ups come by luck (../lib/luck.js): other clams for every team, new ones in every game and after every trip home, and surprises
+   while you dive. You carry one at a time.
    They can be tapped at ANY time. What cannot help in this moment is `armed`: it starts with the next question. Nothing is wasted.
    tank: more air now; if you forget it, it opens by itself when the air is gone
    fins: the next right answer goes two deeper and takes both treasures; they stay on until then
    lamp: works by itself, scares the monster once    clue: up to two wrong answers go away (alone only) */
-export const ITEMS = { solo: { 2: "clue", 3: "tank", 5: "fins", 7: "lamp" }, teams: { 2: "fins", 4: "tank", 6: "lamp" } };
-export const itemAt = (depth, solo) => ITEMS[solo ? "solo" : "teams"][depth] ?? null;
+export const ITEMS = { solo: ["clue", "tank", "fins", "lamp"], teams: ["fins", "tank", "lamp"] };
 export const useAt = (depth) => TUNE.use + TUNE.deeper * depth;
 
 export function secondsFor(q, speed = "normal") {
@@ -34,6 +35,7 @@ export function createDive({ deck, players = 1, length = "normal", speed = "norm
     phase: "ready", solo, floor, length, speed, paused: false, round: 0, maxShown: rounds, q: null, picked: null, left: 0, total: 0, gone: [], missed: [], end: null, outs: 0,
     teams: Array.from({ length: players }, () => ({ depth: 0, air: 1, bag: [], bank: 0, dives: 0, right: 0, out: 0, result: null, home: false, item: null, taken: [], boost: false, armed: null, spent: false, keep: null })),
   };
+  const luck = createLuck(s, { last: floor, kinds: ITEMS[solo ? "solo" : "teams"], at: (t) => t.depth });
   const say = (type, more = {}) => on({ type, state: s, ...more });
   const alive = () => s.teams.filter((t) => !t.out), carried = (t) => t.bag.reduce((a, b) => a + b, 0);
   const cost = (t) => useAt(t.depth) + TUNE.miss;                                    // the most one question can take
@@ -73,13 +75,13 @@ export function createDive({ deck, players = 1, length = "normal", speed = "norm
   /* up to the boat: the bag is emptied into the chest, the tank is filled, the power-ups below grow back */
   function surface(i) {
     const t = s.teams[i], got = carried(t), from = t.depth, items = t.bag;
-    t.bank += got; t.bag = []; t.depth = 0; t.air = 1; t.home = false; t.taken = []; if (from) t.dives++;
+    t.bank += got; t.bag = []; t.depth = 0; t.air = 1; t.home = false; t.taken = []; if (from) { t.dives++; luck.again(i); }
     say("home", { team: i, got, items, from });
   }
   function collect(i, from) {
     const t = s.teams[i];
     for (let n = from + 1; n <= t.depth; n++) {
-      const item = itemAt(n, solo); if (!item || t.taken.includes(n) || t.item) continue;
+      const item = s.items[i][n]; if (!item || t.taken.includes(n) || t.item) continue;
       t.taken.push(n); t.item = item; say("item", { team: i, item, ledge: n });
     }
   }
@@ -99,7 +101,7 @@ export function createDive({ deck, players = 1, length = "normal", speed = "norm
   }
   function ask() {
     s.teams.forEach((t, i) => { if (t.home) surface(i); if (!t.depth && !t.out) t.air = 1; t.result = null; t.boost &&= !t.spent; t.spent = false; t.keep = null; });
-    s.round++; s.picked = null; s.gone = []; s.q = deck.draw(); s.total = s.left = secondsFor(s.q, speed); s.paused = false; s.phase = "question"; const now = wake(); say("question"); now.forEach((u) => say("use", u));
+    s.round++; s.picked = null; s.gone = []; s.q = deck.draw(); s.total = s.left = secondsFor(s.q, speed); s.paused = false; s.phase = "question"; const now = wake(), drop = s.round > 1 && luck.surprise(); say("question"); now.forEach((u) => say("use", u)); if (drop) say("drop", drop);
   }
   const hide = () => { s.gone = s.q.options.filter((o) => o !== s.q.answer).sort(() => Math.random() - 0.5).slice(0, Math.min(2, s.q.options.length - 2)); };
   const canHide = () => !s.gone.length && s.q.options.length > 2;

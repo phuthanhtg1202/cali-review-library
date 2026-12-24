@@ -3,10 +3,12 @@
 const path = require("path"), assert = require("assert"), { harness, source, units, ok, run } = require("./harness.cjs");
 const root = path.resolve(process.argv[2]), part = process.argv[3], shots = process.argv[4];
 
+const PLACES = { solo: { 2: "ice", 5: "clue", 8: "shield", 11: "rocket" }, teams: { 2: "ice", 5: "rocket", 8: "shield", 11: "ice" } };          // luck switched off: the same places in every test
+const fix = (s) => { s.items = s.teams.map(() => ({ ...PLACES[s.solo ? "solo" : "teams"] })); s.luck = 0; };
 async function rules() {
-  const { createClimb, TUNE, itemAt } = await source(root, "lava-climb/rules.js"), { createDeck } = await source(root, "lib/questions.js");
+  const { createClimb, TUNE } = await source(root, "lava-climb/rules.js"), { createDeck } = await source(root, "lib/questions.js");
   const qs = Array.from({ length: 30 }, (_, i) => ({ id: "q" + i, kind: "mc", passage: "", prompt: "p", options: ["a", "b"], answer: "a" }));
-  const make = (o) => createClimb({ deck: createDeck(qs), ...o });
+  const make = (o) => { const g = createClimb({ deck: createDeck(qs), ...o }); if (!o.luck) fix(g.state); return g; };
   let g = make({ players: 4 }); g.next();
   const round = (m) => { if (g.state.phase === "leap") g.go(); g.hold(); g.reveal(); m.forEach((i) => g.mark(i)); g.next(); };
   round([0, 1]); round([0, 1]); round([0]); if (g.state.phase === "leap") g.go();
@@ -20,7 +22,17 @@ async function rules() {
   let s = watch({ players: 1 }); g.answer("b"); assert.deepEqual([s.teams[0].steps, seen.at(-1).type, seen.at(-1).moved], [0, "fall", 0]); g.next(); s.teams[0].steps = s.teams[0].base = 5; g.answer("b"); assert.equal(s.teams[0].steps, 4); g.next(); assert.equal(s.phase, "leap"); g.setLeap(0, false); g.answer("b"); assert.deepEqual([s.teams[0].steps, seen.at(-1).type], [4, "fall"]); ok("every wrong answer breaks the rock and falls one; the safe step only breaks it");
   s = watch({ players: 3 }); s.teams.forEach((t) => { t.steps = t.base = 4; }); s.teams[1].item = "shield"; g.hold(); g.reveal(); g.mark(0); assert.deepEqual(s.teams.map((t) => t.steps), [5, 4, 4]); g.next(); assert.deepEqual([s.teams.map((t) => t.steps), s.teams[1].item, s.teams[0].item], [[5, 4, 3], null, "rocket"]); ok("teams fall when the teacher goes on; a shield holds once");
   /* power-ups */
-  assert.deepEqual([1, 2, 3, 5, 8, 11, 14].map((n) => itemAt(n, true)), [null, "ice", null, "clue", "shield", "rocket", "ice"]);
+
+  /* luck: other places for every team and every game, never a ledge where all get something, nobody far behind, surprises just ahead */
+  { const { createLuck, LUCK } = await source(root, "lib/luck.js"); const maps = new Set(); let none = 0, all = 0, pops = 0, asks = 0;
+    for (let n = 0; n < 3000; n++) for (const players of [1, 2, 3, 4]) {
+      const s = { teams: Array.from({ length: players }, () => ({ steps: 0, out: 0, taken: [] })) }, L = createLuck(s, { last: 11, kinds: ["ice", "rocket", "shield"], at: (t) => t.steps }), many = () => s.items.map((x) => Object.keys(x).length);
+      const calm = (why) => { for (let k = 1; k <= 12; k++) assert(players === 1 ? k >= 2 || !s.items[0][k] : !s.items.every((x) => x[k]), `${why}: every team at ${k}`); s.items.forEach((x) => Object.keys(x).forEach((k) => assert(k >= 2 && k <= 11 && !x[+k + 1], `${why}: ${JSON.stringify(x)}`))); assert(Math.max(...many()) - Math.min(...many()) <= 2, `${why}: ${many()}`); };
+      calm("dealt"); assert(many().reduce((a, b) => a + b, 0) >= players); if (players === 4) { maps.add(JSON.stringify(s.items)); all += many().reduce((a, b) => a + b, 0); none += many().includes(0); }
+      for (let r = 0; r < 6; r++) { s.teams.forEach((t) => { t.steps = Math.min(11, t.steps + Math.round(Math.random())); }); const e = L.surprise(); if (players === 4) asks++; if (e) { if (players === 4) pops++; assert(s.items[e.team][e.ledge] === e.item && e.ledge > s.teams[e.team].steps && e.ledge <= s.teams[e.team].steps + LUCK.far); calm("surprise"); } }
+      L.again(0); s.luck = 0; const was = JSON.stringify(s.items); L.again(0); assert.equal(L.surprise(), null); assert.equal(JSON.stringify(s.items), was);
+    }
+    assert(maps.size > 2900); ok(`luck: ${maps.size} different deals in 3000 games; four teams start with ${(all / 12000).toFixed(1)} each, in ${Math.round(none / 30)}% of games a team starts with none; a surprise with ${Math.round((pops / asks) * 100)}% of new questions`); }
   s = watch({ players: 1 }); s.teams[0].steps = s.teams[0].base = 1; g.answer("a"); assert.equal(s.teams[0].item, "ice"); assert(g.ready(0)); g.next(); if (s.phase === "leap") g.setLeap(0, false); const cold = s.lava; g.use(0); g.tick(3); assert.deepEqual([s.lava, s.teams[0].item, s.frozen], [cold, null, true]); g.answer("a"); g.next(); assert.equal(s.frozen, false); if (s.phase === "leap") g.setLeap(0, false); g.tick(1); assert(s.lava > cold); ok("ice is picked up once and stops the lava for one question");
   s = watch({ players: 1 }); s.teams[0].item = "rocket"; g.use(0); g.answer("a"); assert.deepEqual([s.teams[0].steps, s.teams[0].item], [1 + TUNE.rocket, "ice"]); s = watch({ players: 1 }); s.teams[0].item = "clue"; Object.assign(s.q, { options: ["a", "b", "c", "d"] }); g.use(0); assert(s.gone.length === 2 && !s.gone.includes("a")); g.answer(s.gone[0]); assert.equal(s.phase, "question"); s.q.options = ["a", "b"]; ok("a rocket adds two steps; a clue takes two wrong answers away, never the right one");
   /* easy to use: any moment is a good moment, nothing is wasted, and ice helps by itself at the last moment */
@@ -31,7 +43,7 @@ async function rules() {
   on("ice"); s.lava = -0.2; g.tick(s.total * 0.5); assert.deepEqual([s.phase, s.teams[0].out, s.teams[0].item, s.frozen, seen.at(-1).auto], ["question", 0, null, true, true]); const kept = s.lava; g.tick(s.total * 0.2); assert.equal(s.lava, kept); ok("forgotten ice freezes the lava by itself, just in time");
   s = watch({ players: 2 }); s.teams[0].item = "rocket"; g.hold(); g.reveal(); g.use(0); g.mark(0); assert.equal(s.teams[0].steps, 1); g.mark(0); assert.deepEqual([s.teams[0].item, s.teams[0].armed], [null, "rocket"]); g.next(); assert.equal(s.teams[0].boost, true); ok("after the answer is shown a rocket counts for the next question, also when a tap is undone");
   s = watch({ players: 2 }); s.teams[0].steps = s.teams[0].base = 1; g.hold(); g.reveal(); g.mark(0); assert.equal(s.teams[0].item, "ice"); g.mark(0); assert.deepEqual([s.teams[0].item, s.teams[0].taken], [null, []]); g.mark(0); assert.equal(s.teams[0].item, "ice"); ok("undoing a tap gives the power-up back to its ledge");
-  s = watch({ players: 1 }); s.teams[0].item = "shield"; s.lava = -0.2; g.tick(s.total * 0.6); assert.deepEqual([s.phase, s.teams[0].out, s.teams[0].item, seen.some((e) => e.type === "burn")], ["question", 0, itemAt(2, true), true]); assert(s.teams[0].steps > s.lava); ok("a shield throws you clear of the lava, once");
+  s = watch({ players: 1 }); s.teams[0].item = "shield"; s.lava = -0.2; g.tick(s.total * 0.6); assert.deepEqual([s.phase, s.teams[0].out, s.teams[0].item, seen.some((e) => e.type === "burn")], ["question", 0, PLACES.solo[2], true]); assert(s.teams[0].steps > s.lava); ok("a shield throws you clear of the lava, once");
   /* one touch and you are out */
   s = watch({ players: 1 }); s.lava = -0.2; g.tick(s.total * 0.3); assert.deepEqual([s.phase, s.end, s.teams[0].out, s.missed.length], ["over", "lava", 1, 1]); s = watch({ players: 1 }); s.teams[0].steps = s.teams[0].base = 3; s.lava = 2.2; g.answer("b"); assert.deepEqual([s.phase, s.end, seen.map((e) => e.type).slice(-3)], ["over", "lava", ["fall", "caught", "over"]]); ok("alone, one touch of the lava ends the game; so does falling into it");
   s = watch({ players: 3 }); [3, 5, 6].forEach((n, i) => { s.teams[i].steps = s.teams[i].base = n; }); s.lava = 2.85; g.tick(s.total * 0.1); assert.deepEqual([s.phase, s.teams.map((t) => t.out)], ["question", [1, 0, 0]]); g.hold(); g.reveal(); g.mark(0); assert.equal(s.teams[0].result, null); g.mark(1); g.mark(2); g.next(); assert.deepEqual(s.teams.map((t) => t.steps), [3, 6, 7]); s.lava = 5.8; g.tick(s.total * 0.1); assert.deepEqual([s.phase, s.end, g.winners(), g.ranking().map((t) => t.team)], ["over", "last", [2], [2, 1, 0]]); assert.equal(s.missed.length, 1); ok("with teams the others go on, and the last one left wins");
@@ -40,7 +52,7 @@ async function rules() {
   g = make({ players: 1 }); g.next(); g.pause(); const l = g.state.lava; g.tick(3); g.answer("a"); assert.deepEqual([g.state.lava, g.state.phase], [l, "question"]); ok("pause stops the lava and the answers");
   g = make({ players: 1, speed: "off" }); g.next(); g.tick(9999); assert.equal(g.state.phase, "question"); g.answer("b"); assert(g.state.lava > TUNE.lavaStart); ok("with no clock the lava rises once per question");
   for (const players of [1, 2, 3, 4]) for (const height of [8, 12, 16]) for (const speed of ["slow", "fast", "off"]) for (let n = 0; n < 60; n++) {
-    g = make({ players, height, speed }); g.next(); let guard = 0;
+    g = make({ players, height, speed, luck: true }); g.next(); let guard = 0;
     while (g.state.phase !== "over" && guard++ < 5000) {
       const s = g.state;
       if (s.phase === "leap") { if (players === 1) g.setLeap(0, Math.random() < 0.5); else { s.teams.forEach((_, i) => g.setLeap(i, Math.random() < 0.5)); g.go(); } }
@@ -55,7 +67,7 @@ async function rules() {
 }
 
 const browser = (work) => async () => {
-  const H = await harness({ game: "lava-climb", root, part, shots }), { page: open, st, S, go, begin, answer, shot } = H;
+  const H = await harness({ game: "lava-climb", places: PLACES, root, part, shots }), { page: open, st, S, go, begin, answer, shot } = H;
   const landed = async (p) => assert(await p.evaluate(() => { for (let i = 0; i < 180; i++) { if (__game.game.state.teams.every((t, i) => !__game.world.climbers[i].flying && __game.world.climbers[i].group.position.distanceTo(__game.world.spot(i, t.steps)) < 1e-6)) return true; __game.stage.advance(1 / 30, 1 / 30); } return false; }), "a climber did not land on its ledge in six seconds");
   await work({ ...H, H, open, landed }); await H.finish();
 };
@@ -75,6 +87,8 @@ parts.solo = browser(async ({ open, st, S, go, begin, answer, shot, landed, H })
   const live = await open({ height: 8 }, [480, 320], { live: true }); await live.click("#start"); await live.waitForFunction(() => __game.game?.state.phase === "question", null, { timeout: 60000 }); ok("the real clock plays the opening by itself, then asks");
 });
 parts.powers = browser(async ({ open, st, S, go, begin, answer, shot, landed, H }) => {
+  for (const size of [[1280, 720], [390, 844], [844, 390]]) { const w = await open({ players: 4 }, size); await begin(w); const got = await st(w, () => { const G = __game, s = G.game.state; s.items = s.teams.map(() => ({})); G.world.powers.deal(s.items); s.luck = 1; G.game.hold(); G.game.reveal(); [0, 1, 2, 3].forEach((i) => G.game.mark(i)); G.game.next(); if (s.phase === "choose") G.game.go(); const all = s.items.flatMap((x, i) => Object.entries(x).map(([k, kind]) => [i, +k, kind])); G.stage.advance(2.6, 1 / 30); return { all, seen: G.world.powers.items.filter((p) => p.here && p.size > 0.8).map((p) => [p.team, p.ledge, p.kind]), words: document.getElementById("shout").innerText, clear: G.world.powers.items.filter((p) => p.here).every((p) => { const v = p.at.clone(); v.y += 0.86; v.project(G.stage.camera); const x = ((v.x + 1) / 2) * innerWidth, y = ((1 - v.y) / 2) * innerHeight; return y > 0 && y < innerHeight - 10 && x > 0 && !["card", "teams", "shout"].some((id) => { const b = document.getElementById(id).getBoundingClientRect(); return x > b.left && x < b.right && y > b.top && y < b.bottom; }); }) }; });
+    assert.equal(got.all.length, 1); assert(got.clear, "nobody can see the surprise"); assert.deepEqual(got.seen, got.all); assert.match(got.words, /Surprise! (Blue|Red|Yellow|Green): \w+/); await shot(w, `surprise-${size[0]}`); await w.close(); } ok("a surprise pops up for one team, in sight, and the picture says whose it is");
   const p = await open({ height: 12 }, [1000, 562]); await begin(p); const icon = () => st(p, () => document.querySelector("#teams .pow img")?.getAttribute("src") || ""), quiet = () => go(p, 3.2);
   const place = (n) => st(p, (n) => { const t = __game.game.state.teams[0], k = __game.world.climbers[0]; t.steps = t.base = n; k.place(__game.world.spot(0, n)); k.from = n; }, n), step = async () => { await p.keyboard.press("Enter"); if ((await S(p)).phase === "leap") await p.click('[data-do="safe"]'); };
   await place(1); await answer(p, true); assert.equal(await icon(), ""); await landed(p); await go(p, 0.1); await p.waitForFunction(() => /power-ice/.test(document.querySelector("#teams .pow img")?.src)); assert.equal(await st(p, () => __game.world.powers.items.find((x) => x.ledge === 2).here), false); ok("landing on a power-up pops its bubble and its icon flies to the bag");

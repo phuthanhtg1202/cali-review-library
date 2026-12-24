@@ -8,7 +8,7 @@ import { sea } from "./shading.js";
 import { POWERS, powerIcon } from "./powers.js";
 
 const P = (x, y, z) => new THREE.Vector3(x, y, z), clamp = THREE.MathUtils.clamp;
-let world = null, built = "", party = 0, beat = 0, stirred = false, mood = 0, tour = null, saver = null;
+let peek = null, world = null, built = "", party = 0, beat = 0, stirred = false, mood = 0, tour = null, saver = null;
 const shown = [1, 1, 1, 1], held = [null, null, null, null];            // the air that the picture shows; held: not yet, the clam has not shut
 
 const ui = createShell({
@@ -23,13 +23,13 @@ const ui = createShell({
     length: ["How long?", "Chơi bao lâu?", [["short", "10 questions", "10 câu"], ["normal", "15 questions", "15 câu"], ["long", "20 questions", "20 câu"]]],
     speed: ["Time to answer", "Thời gian trả lời", [["slow", "Slow", "Chậm"], ["normal", "Normal", "Vừa"], ["fast", "Fast", "Nhanh"], ["off", "No clock", "Không giờ"]]],
   },
-  powers: { kinds: POWERS, icon: powerIcon, boost: "fins", list: (solo) => [...new Set(Object.values(ITEMS[solo ? "solo" : "teams"]))] },
+  powers: { kinds: POWERS, icon: powerIcon, boost: "fins", list: (solo) => ITEMS[solo ? "solo" : "teams"] },
   chipMoods: { dive: "up", home: "up", snap: "hurt", eaten: "hurt" },
   stage: { sky: "#0a3a60", fog: [900, 1000] },
   hooks: {
     build, aim, heard, opening, chips, bar, ending, phase,
     detail(d) { if (world) world.detail = d; },
-    create: (o) => createDive({ ...o, players: opts.players, length: opts.length, speed: opts.speed }),
+    create(o) { const g = createDive({ ...o, players: opts.players, length: opts.length, speed: opts.speed }); world.powers.deal(g.state.items); return g; },
     chip(t, i) { const n = ui.game.carried(t); return [ui.game.state.solo ? "Safe" : ui.name(i), t.bank, t.out ? "" : `<span class="sea"><span class="bagged ${n ? "" : "none"}" role="img" aria-label="${many(n)} in the bag, not safe yet">+${n}</span><span class="air" role="img" aria-label="air"><i></i></span></span>`]; },
     mark: () => "Right!",
     intro: () => ({ head: ["The treasure is down there!", "Kho báu ở dưới kia!"], body: `<p class="note">Your bubble is your air. Small and red? Swim home!${vi("Bong bóng là không khí của em. Nhỏ và đỏ? Bơi về ngay!")}</p>` }),
@@ -52,7 +52,7 @@ const full = () => ui.game.state.maxShown * STARS[2] * (opts.players === 1 ? 1 :
 function build(fresh) {
   const want = `${opts.players}/${opts.players === 1 ? opts.who : ""}`;
   if (!fresh && want === built) return false;
-  world?.dispose(); world = createWorld(stage, { floor: 8, players: opts.players, who: opts.who }); built = want;
+  world?.dispose(); world = createWorld(stage, { floor: 8, players: opts.players, who: opts.who }); built = want; peek = null; world.powers.deal(createDive({ players: opts.players }).state.items);
   world.detail = ui.detail; stage.speed = 1; party = mood = 0; tour = saver = null; shown.fill(1); held.fill(null); world.evening = 0; sea.evening.value = 0;
   const M = world.monster, near = () => (M.at.y > (stage.focus?.y ?? 0) - 9 ? 1 : 0.4);
   M.on("rise", () => { sound.roar(); rig.bump(0.3); }); M.on("open", () => { rig.kick(-5); sound.rumble(0.8); });
@@ -91,8 +91,10 @@ function aim(now = false, soon = false) {
   }
   if (s && !over && world.monster.busy && !world.monster.feeding && saver) pts.push(saver.clone().add(P(-1, -3.4, 0)), saver.clone().add(P(1, 2.6, 0)));
   if (s && !over) world.friends.forEach((k) => { if (k.sinking) pts.push(k.mealAt.clone().add(P(0, 3.6, 0)), k.mealAt.clone().add(P(0, -2.6, 0))); if (k.busy && !k.gone) { const g = k.group.position; pts.push(P(g.x, g.y - 0.4, g.z), P(g.x, g.y + 1.8, g.z)); } });
+  if (peek && !over) pts.push(peek.at.clone().add(P(0, 0.6, 0)), peek.at.clone().add(P(0, -0.8, 0)));               // a surprise must be seen
   const turn = still() || menu ? 0.10 : Math.sin((s?.round ?? 0) * 1.7) * 0.13;
   rig.frame(pts, ui.free(), area, { from: P(turn, menu || over ? -0.015 : 0.07, 1), pad: 0.35, side: solo ? 1.25 : 1.45, min: menu ? 6.5 : 7.4 });
+  if (!(ui.intro > 0)) rig.speed.max = Math.max(6, rig.place.distanceTo(rig.look) / 3);                                  // from far away (a phone, four teams) the same speed looks slow
   if (now) rig.snap();
 }
 
@@ -161,13 +163,13 @@ function opening() {
 function heard(e) {
   const s = e.state, i = e.team, k = i === undefined ? null : actor(i), t = i === undefined ? null : s.teams[i], vn = i === undefined ? "" : TEAMS[i][1];
   if (e.type === "dive") { sound.right(); pickUp(i); act3d(i, k.dive(e.got.map((n) => world.clamOf(i, n)), home(i), { quick: e.got.length > 1 })); if (s.solo) ui.auto = 0; }
-  if (e.type === "undo") { coming[i].length = 0; world.powers.sync(i, t.taken); world.settle(i); const n = ui.game.carried(t); k.bag.count = n; world.bag(i, n); act3d(i, k.back(home(i))); }
+  if (e.type === "undo") { coming[i].length = 0; world.powers.sync(i, t.taken, s.items[i]); world.settle(i); const n = ui.game.carried(t); k.bag.count = n; world.bag(i, n); act3d(i, k.back(home(i))); }
   if (e.type === "snap") {
     sound.wrong(); pickUp(i); held[i] = shown[i]; ui.together("snapped", i, (n) => { if (!ui.hush("lost") && !ui.hush("saved")) shout(e.late ? "Time’s up! Snap!" : n.length > 1 ? "Snap! The clams bite!" : "Snap! The clam bites!", e.late ? "Hết giờ! Sò kẹp rồi!" : "Phập! Sò kẹp rồi!"); });
     if (t.air > 0) act3d(i, k.snap(world.clamOf(i, e.to), home(i))); else k.bite = world.clamOf(i, e.to);
   }
   if (e.type === "home") {
-    pickUp(i); held[i] = null; k.banked = e.got; world.powers.sync(i, t.taken); if (e.from) { const p = home(i); k.play(k.home(P(p.x, 0, 1.6), p, e.got), p); if (still()) { k.bag.count = 0; world.bag(i, 0); world.fill(i, t.bank, full()); } if (e.got) ui.together("banked", i, (n) => shout(s.solo ? `${many(e.got)} safe!` : `${list(n.map(name))}: treasure safe!`, "Cất kho báu an toàn!")); }
+    pickUp(i); held[i] = null; k.banked = e.got; world.powers.sync(i, t.taken, s.items[i]); if (e.from) { const p = home(i); k.play(k.home(P(p.x, 0, 1.6), p, e.got), p); if (still()) { k.bag.count = 0; world.bag(i, 0); world.fill(i, t.bank, full()); } if (e.got) ui.together("banked", i, (n) => shout(s.solo ? `${many(e.got)} safe!` : `${list(n.map(name))}: treasure safe!`, "Cất kho báu an toàn!")); }
   }
   if (e.type === "saved") {
     ui.together("saved", i, (n) => shout(s.solo ? "Your lamp scares the monster away!" : `The lamp saved ${list(n.map(name))}!`, s.solo ? "Đèn làm quái vật sợ chạy mất!" : `Đèn đã cứu đội ${list(n.map((x) => TEAMS[x][1]), "và")}!`, { seconds: 3.4, high: true })); held[i] = null; const p = home(i), bite = e.snapped ? k.bite : null; saver = p;
@@ -186,12 +188,15 @@ function heard(e) {
     if (e.item === "fins") { sound.rocket(); shout(s.solo ? "Flippers on!" : `${name(i)}: flippers on!`, "Đeo chân vịt rồi! Đúng thì lấy hai!"); k.kick("squash", 5); }
     if (e.item === "clue") { sound.power(); shout(s.gone.length > 1 ? "Two wrong answers are gone!" : "One wrong answer is gone!", s.gone.length > 1 ? "Bớt hai đáp án sai rồi!" : "Bớt một đáp án sai rồi!"); }
   }
+  if (e.type === "drop") {                                                                                        // luck: a power-up pops up ahead of somebody
+    peek = { at: world.powers.put(i, e.ledge, e.item), left: 4 }; sound.pop(); if (!$("shout").classList.contains("on")) shout(s.solo ? "Look! A surprise!" : `Surprise! ${name(i)}: ${POWERS[e.item].en}!`, s.solo ? `Nhìn kìa! ${POWERS[e.item].vi}!` : `Bất ngờ! Đội ${TEAMS[i][1]}: ${POWERS[e.item].vi}!`, { high: true });
+  }
   if (e.type === "question") { world.evening = Math.max(0, (s.round - 1) / Math.max(1, s.maxShown - 1)) ** 1.4; if (s.round === s.maxShown) shout("Last question!", "Câu cuối cùng!"); }
 }
 
 const focus = new THREE.Vector3(); stage.focus = focus;
 stage.onTick((dt, _, real) => {
-  stage.speed += (1 - stage.speed) * Math.min(1, real * 6); ui.tick(real); let worst = 0, who = null, far = 0;
+  stage.speed += (1 - stage.speed) * Math.min(1, real * 6); if (peek && (peek.left -= real) <= 0) { peek = null; aim(); } ui.tick(real); let worst = 0, who = null, far = 0;
   if (ui.game) {
     const s = ui.game.state;
     s.teams.forEach((t, i) => {
@@ -210,4 +215,4 @@ stage.onTick((dt, _, real) => {
 });
 /* the water starts to hide things only behind the divers, however far back the camera goes */
 function clearWater() { const cam = stage.camera, away = cam.position.z; sea.near.value = Math.max(8, away * 1.03 + 0.5 + Math.max(0, away - 16) * 0.12); sea.thick.value = 15 + Math.max(0, away - 16) * 0.5; if (Math.abs(cam.far - away - 200) > 4) { cam.far = away + 200; cam.near = Math.max(0.1, away / 60); cam.updateProjectionMatrix(); } }
-await ui.open({ get world() { return world; }, sea, clearWater });
+await ui.open({ deal(items) { ui.game.state.items = items; ui.game.state.luck = 0; world.powers.deal(items); }, get world() { return world; }, sea, clearWater });

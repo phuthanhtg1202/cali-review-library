@@ -37,6 +37,7 @@ export function createSound() {
     crumble() { for (let i = 0; i < 7; i++) air(900 - i * 80, 240, { at: i * 0.055 + Math.random() * 0.03, len: 0.13, gain: 0.26, q: 2 }); note(70, { len: 0.5, slide: 38, type: "sine", gain: 0.35 }); },
     shatter() { for (let i = 0; i < 12; i++) air(1500 - i * 95, 200, { at: i * 0.04 + Math.random() * 0.03, len: 0.16, gain: 0.34, q: 1.6 }); note(88, { len: 0.7, slide: 30, type: "sine", gain: 0.5 }); air(300, 60, { len: 0.8, gain: 0.45, type: "lowpass" }); },
     power() { [784, 988, 1319, 1568].forEach((f, i) => note(f, { at: i * 0.055, len: 0.28, type: "sine", gain: 0.2 })); },
+    pop() { note(420, { len: 0.16, slide: 1250, type: "sine", gain: 0.22 }); [1319, 1760].forEach((f, i) => note(f, { at: 0.12 + i * 0.07, len: 0.22, type: "sine", gain: 0.12 })); },
     freeze() { [2093, 1760, 1397, 1047].forEach((f, i) => note(f, { at: i * 0.06, len: 0.5, type: "sine", gain: 0.12 })); air(6000, 900, { len: 1.1, gain: 0.2, q: 0.8 }); },
     rocket() { air(200, 2400, { len: 0.9, gain: 0.4, q: 0.7, attack: 0.1 }); note(110, { len: 0.8, slide: 420, type: "triangle", gain: 0.2 }); },
     shield() { note(660, { len: 0.5, slide: 990, type: "sine", gain: 0.25 }); note(1320, { at: 0.05, len: 0.6, type: "sine", gain: 0.12 }); },

@@ -10,7 +10,7 @@ import { COLORS } from "../lib/shell.js";
 import { scenes } from "./scenes.js";
 import { createGulper } from "./monster.js";
 import { POWERS } from "./powers.js";
-import { itemAt } from "./rules.js";
+import { ITEMS } from "./rules.js";
 import { sea, wet, clay, WATER } from "./shading.js";
 
 export const STEP = 2.7, LANE = 2.75;
@@ -177,8 +177,8 @@ export function createWorld(stage, { floor, players, who = 0 }) {
     fragmentShader: "uniform float uTime, uLow; uniform vec3 uTeam; varying vec3 n, p, o; void main(){ vec3 N = normalize(n); float f = 1. - abs(dot(N, normalize(p))), e = pow(f, 2.8); vec3 film = .7 + .3 * cos(6.283 * (f * 1.5 + N.y * .4 + uTime * .05 + vec3(0.,.33,.67))); vec3 c = mix(mix(vec3(.45,.95,1.15) * film, uTeam * 1.5, .30), vec3(1.7,.30,.12), uLow); float shine = smoothstep(.972, .992, dot(N, normalize(vec3(-.5,.62,.6)))) + .4 * smoothstep(.986, .995, dot(N, normalize(vec3(.45,-.5,.74)))); gl_FragColor = vec4(c * (e * 1.45 + .045 + uLow * .07) + vec3(1.15) * shine, e * .30); }" });
   const airGeo = new THREE.SphereGeometry(1, 40, 28), airs = friends.map((k, i) => { root.add(k.group); k.place(spot(i, 0)); const m = new THREE.Mesh(airGeo, airMat()); m.material.uniforms.uTeam.value.set(COLORS[solo ? who : i]); m.renderOrder = 5; m.frustumCulled = false; root.add(m); return { m, air: 1, r: 1.1, v: 0, on: true, low: 0, leak: 0, puff: 0 }; });
   const radius = (a) => 0.76 + 0.36 * a;
-  const powerList = []; for (let i = 0; i < players; i++) for (let k = 1; k <= floor; k++) { const kind = itemAt(k, solo); if (kind) powerList.push({ team: i, ledge: k, kind, at: clamAt(i, k).add(new V3(side(k) * (solo ? 0.55 : 0.1), 0.62, 0.55)), side: side(k) }); }
-  const powers = createPowers(root, { env: kit.env, list: powerList, bits, kinds: POWERS, paint: wet, scale: solo ? 0.85 : 0.72 });
+  const places = []; for (let i = 0; i < players; i++) for (let k = 1; k <= floor; k++) places.push({ team: i, ledge: k, at: clamAt(i, k).add(new V3(side(k) * (solo ? 0.55 : 0.1), 0.62, 0.55)), side: side(k) });
+  const powers = createPowers(root, { env: kit.env, places, use: ITEMS[solo ? "solo" : "teams"], bits, kinds: POWERS, paint: wet, scale: solo ? 0.85 : 0.72 });
   const monster = kit.monster; monster.gone(); monster.group.scale.setScalar(solo ? 1 : 0.92); root.add(monster.group);
   const heads = friends.map(() => new V3());
 

@@ -10,7 +10,7 @@ import { scenes } from "./scenes.js";
 import { createPowers, bubbleMaterial } from "../lib/powers.js";
 import { POWERS } from "./powers.js";
 import { COLORS } from "../lib/shell.js";
-import { itemAt } from "./rules.js";
+import { ITEMS } from "./rules.js";
 import { air, volcanic, HEAD } from "./shading.js";
 
 export const STEP = 2.2, LANE = 2.55;
@@ -216,8 +216,8 @@ export function createWorld(stage, { height, players, who = 0 }) {
 
   const friends = players === 1 ? [kit.climbers[who]] : kit.climbers.slice(0, players); friends.forEach((k, i) => { k.place(spot(i, 0)); k.danger = 0; root.add(k.group); });
   let level = -1.8 * STEP, seen = null, time = 0, heatGoal = 1, calm = 0, ember = 0, fume = 0, tremor = 0;
-  const powerList = []; for (let i = 0; i < players; i++) for (let k = 1; k < height; k++) { const kind = itemAt(k, players === 1); if (kind) powerList.push({ team: i, ledge: k, kind, at: spot(i, k), side: Math.sign(spot(i, k).x - lane(i)) || 1 }); }
-  const powers = createPowers(root, { env: kit.env, list: powerList, bits, kinds: POWERS, paint: volcanic });
+  const places = []; for (let i = 0; i < players; i++) for (let k = 1; k < height; k++) places.push({ team: i, ledge: k, at: spot(i, k), side: Math.sign(spot(i, k).x - lane(i)) || 1 });
+  const powers = createPowers(root, { env: kit.env, places, use: ITEMS[players === 1 ? "solo" : "teams"], bits, kinds: POWERS, paint: volcanic });
   const guardGeo = new THREE.SphereGeometry(1.02, 32, 22), guards = friends.map(() => { const m = new THREE.Mesh(guardGeo, bubbleMaterial(0)); m.visible = false; m.renderOrder = 4; root.add(m); return { m, on: false, glow: 0, size: 0 }; });
   /* a wave of lava that climbs over one ledge: a thick mound, flat on top, one for each climber */
   const moundGeo = (() => { const pts = []; for (let k = 0; k <= 26; k++) { const r = k / 26 * 1.95; pts.push(new THREE.Vector2(Math.max(0.0001, r), 1 - smooth(0.95, 1.95, r) + Math.cos(Math.min(1, r / 1.1) * Math.PI) * 0.03)); } return new THREE.LatheGeometry(pts.reverse(), 44); })();

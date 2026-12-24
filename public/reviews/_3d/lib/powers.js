@@ -71,33 +71,41 @@ export function bubbleMaterial(strength = 1) {
     fragmentShader: "uniform float uTime, k; varying vec3 n, p, c; void main(){ vec3 N = normalize(n); float f = 1. - abs(dot(N, normalize(p))), e = pow(f, 2.6); float shine = smoothstep(.93, .985, dot(N, normalize(vec3(-.5,.62,.6)))) + .5 * smoothstep(.965, .99, dot(N, normalize(vec3(.45,-.5,.74)))); vec3 film = .72 + .28 * cos(6.283 * (f * 1.6 + N.y * .4 + uTime * .06 + vec3(0.,.33,.67))); gl_FragColor = vec4((c * film * (e * 1.7 + .10) + vec3(1.1) * shine) * k, 1.); }" });
 }
 
-/* every power-up of one game. `list`: { team, ledge, kind, at, side }; `gone(p)` true where the danger has already covered it */
-export function createPowers(root, { env, list, bits, kinds: POWERS, paint, scale = 1 }) {
-  const kinds = [...new Set(list.map((p) => p.kind))], mat = powerMaterial(env, paint), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), S = new V3(), P = new V3(), col = new THREE.Color();
-  const mesh = Object.fromEntries(kinds.map((k) => { const m = new THREE.InstancedMesh(powerShape(k), mat, list.filter((p) => p.kind === k).length); m.castShadow = true; m.frustumCulled = false; root.add(m); return [k, m]; }));
-  const bubbles = new THREE.InstancedMesh(new THREE.SphereGeometry(0.47, 28, 20), bubbleMaterial(), Math.max(1, list.length)); bubbles.frustumCulled = false; bubbles.renderOrder = 3; root.add(bubbles);
-  const count = {}, items = list.map((p, i) => { count[p.kind] ??= 0; bubbles.setColorAt(i, col.set(POWERS[p.kind].color)); return { ...p, n: count[p.kind]++, here: true, size: 1, grow: 0, aside: 0, asideGoal: 0, spark: Math.random() * 2 }; });
+/* every power-up of one game. `places`: { team, ledge, at, side }, everywhere one could ever be; `use`: the kinds this game can have.
+   Luck says what is where (luck.js): `deal(items)` for all, `put` for a surprise. `gone(p)` is true where the danger has already covered it */
+export function createPowers(root, { env, places, use, bits, kinds: POWERS, paint, scale = 1 }) {
+  const mat = powerMaterial(env, paint), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), S = new V3(), P = new V3(), col = new THREE.Color();
+  const mesh = Object.fromEntries(use.map((k) => { const m = new THREE.InstancedMesh(powerShape(k), mat, places.length); m.count = 0; m.castShadow = true; m.frustumCulled = false; root.add(m); return [k, m]; }));
+  const bubbles = new THREE.InstancedMesh(new THREE.SphereGeometry(0.47, 28, 20), bubbleMaterial(), places.length); bubbles.count = 0; bubbles.setColorAt(0, col); bubbles.frustumCulled = false; bubbles.renderOrder = 3; root.add(bubbles);
+  const items = places.map((p) => ({ ...p, kind: null, here: false, size: 0, grow: 0, aside: 0, asideGoal: 0, spark: Math.random() * 2 }));
   let time = 0; const find = (team, ledge) => items.find((p) => p.team === team && p.ledge === ledge);
   const where = (p, to) => to.copy(p.at).add(S.set(p.aside * p.side * 0.78, 0.86 + p.aside * 0.42 + Math.sin(time * 1.9 + p.ledge + p.team) * 0.06, 0.12 + p.aside * 0.25));
+  const set = (p, kind, here) => { if (kind && kind !== p.kind) { p.size = p.grow = 0; p.kind = kind; } p.here = !!kind && here; };
   return {
     items,
+    /* the whole game's luck; `now`: already there, not popping up */
+    deal(all, now = true) { items.forEach((p) => { set(p, all[p.team]?.[p.ledge], true); if (now) p.size = p.here ? 1 : 0; }); },
+    /* a surprise: it swells up out of nothing. Gives back where, for the sparkle */
+    put(team, ledge, kind) { const p = find(team, ledge); if (!p) return null; p.size = 0; p.grow = 9; set(p, kind, true); where(p, P); const c = POWERS[kind].color; bits.burst(22, (i, r) => { const a = r(0, TAU), v = r(1.2, 3); return { kind: 0, at: P, v: { x: Math.cos(a) * v, y: Math.sin(a) * v, z: r(0, 1) }, life: r(0.6, 1.1), size: r(0.06, 0.14), color: i % 3 ? c : "#ffffff", glow: 2.4, drag: 2.4 }; }); return P.clone(); },
     /* picked up: the bubble pops. Gives back where it was, so the page can send its icon to the team */
     take(team, ledge) { const p = find(team, ledge); if (!p?.here) return null; p.here = false; where(p, P); const c = POWERS[p.kind].color; bits.burst(26, (i, r) => { const a = r(0, TAU), b = r(-1, 1), v = r(2, 4.4), q = Math.sqrt(1 - b * b); return { kind: 0, at: P, v: { x: Math.cos(a) * q * v, y: b * v + 1, z: Math.sin(a) * q * v }, life: r(0.45, 0.9), size: r(0.06, 0.15), color: i % 3 ? c : "#ffffff", glow: 2.6, drag: 2.6, gravity: 2 }; }); return P.clone(); },
     /* this team is out: nothing waits for it any more */
     clear(team) { items.forEach((p) => { if (p.team === team) p.here = false; }); },
-    /* after an undo: exactly these ledges are empty */
-    sync(team, taken) { items.forEach((p) => { if (p.team === team) p.here = !taken.includes(p.ledge); }); },
+    /* after an undo or a new deal for this team: `now` is its { ledge: kind }, and the ledges in `taken` are empty */
+    sync(team, taken, now) { items.forEach((p) => { if (p.team === team) set(p, now[p.ledge], !taken.includes(p.ledge)); }); },
     /* a power-up nobody may take now moves aside for the climber on its ledge */
     aside(team, ledge) { items.forEach((p) => { if (p.team === team) p.asideGoal = p.ledge === ledge ? 1 : 0; }); },
     tick(dt, gone = () => false) {
-      time += dt; clock.value += dt;
-      items.forEach((p, i) => {
+      time += dt; clock.value += dt; use.forEach((k) => { mesh[k].count = 0; }); let n = 0;
+      items.forEach((p) => {
+        if (!p.kind) return;
         const want = p.here && !gone(p) ? 1 : 0; p.grow += ((want - p.size) * 190 - p.grow * 15) * dt; p.size = Math.max(0, p.size + p.grow * dt); p.aside += (p.asideGoal - p.aside) * Math.min(1, dt * 6);
-        const k = (p.size < 0.02 ? 0 : p.size) * (1 - p.aside * 0.22); where(p, P); E.set(0.08, Math.sin(time * 1.3 + p.team * 0.7 + p.ledge) * 0.75, Math.sin(time * 1.1 + p.ledge) * 0.07);
-        mesh[p.kind].setMatrixAt(p.n, M.compose(P, Q.setFromEuler(E), S.setScalar(k * 1.02 * scale))); const w = Math.sin(time * 3 + p.ledge * 2) * 0.025; bubbles.setMatrixAt(i, M.compose(P, Q.identity(), S.set(k * (1 + w), k * (1 - w), k).multiplyScalar(scale)));
+        if (p.size < 0.02) return;
+        const k = p.size * (1 - p.aside * 0.22), m = mesh[p.kind]; where(p, P); E.set(0.08, Math.sin(time * 1.3 + p.team * 0.7 + p.ledge) * 0.75, Math.sin(time * 1.1 + p.ledge) * 0.07);
+        m.setMatrixAt(m.count++, M.compose(P, Q.setFromEuler(E), S.setScalar(k * 1.02 * scale))); const w = Math.sin(time * 3 + p.ledge * 2) * 0.025; bubbles.setColorAt(n, col.set(POWERS[p.kind].color)); bubbles.setMatrixAt(n++, M.compose(P, Q.identity(), S.set(k * (1 + w), k * (1 - w), k).multiplyScalar(scale)));
         if (want && dt && (p.spark -= dt) < 0) { p.spark = 0.7 + Math.random(); bits.add({ kind: 0, at: { x: P.x + (Math.random() - 0.5) * 0.7, y: P.y + (Math.random() - 0.5) * 0.7, z: P.z + 0.3 }, v: { x: 0, y: 0.35, z: 0 }, life: 1.1, size: 0.07, color: POWERS[p.kind].color, glow: 1.8 }); }
       });
-      kinds.forEach((k) => { mesh[k].instanceMatrix.needsUpdate = true; }); bubbles.instanceMatrix.needsUpdate = true;
+      use.forEach((k) => { mesh[k].instanceMatrix.needsUpdate = true; }); bubbles.count = n; bubbles.instanceMatrix.needsUpdate = bubbles.instanceColor.needsUpdate = true;
     },
   };
 }

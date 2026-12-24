@@ -8,7 +8,7 @@ import { air } from "./shading.js";
 import { POWERS, powerIcon } from "./powers.js";
 
 const P = (x, y, z) => new THREE.Vector3(x, y, z);
-let world = null, built = "", warned = false, party = 0, slow = 0, beat = 0, stirred = false, mood = 0, flood = 0;   // flood: the lake over the last one
+let peek = null, world = null, built = "", warned = false, party = 0, slow = 0, beat = 0, stirred = false, mood = 0, flood = 0;   // flood: the lake over the last one
 
 const ui = createShell({
   id: "lava-climb",
@@ -28,7 +28,7 @@ const ui = createShell({
   hooks: {
     build, aim, heard, opening,
     detail(d) { if (world) world.detail = d; },
-    create: (o) => createClimb({ ...o, players: opts.players, height: opts.height, speed: opts.speed }),
+    create(o) { const g = createClimb({ ...o, players: opts.players, height: opts.height, speed: opts.speed }); world.powers.deal(g.state.items); return g; },
     chip: (t, i) => [ui.game.state.solo ? "Step" : ui.name(i), t.steps],
     chips, bar, ending, phase, mark: (t) => `Up ${t.steps - t.base}`, menu: () => { warned = false; },
     intro: () => ({ head: ["Look up! That is the way out.", "Nhìn lên! Lối thoát ở trên kia."] }),
@@ -53,7 +53,8 @@ const shown = (lava) => (lava < -0.6 ? -0.6 + (lava + 0.6) * 0.5 : lava);
 function build(fresh) {
   const want = `${opts.height}/${opts.players}/${opts.players === 1 ? opts.who : ""}`;
   if (!fresh && want === built) return false;
-  world?.dispose(); world = createWorld(stage, { height: opts.height, players: opts.players, who: opts.who }); built = want;
+  world?.dispose(); world = createWorld(stage, { height: opts.height, players: opts.players, who: opts.who }); built = want; peek = null;
+  world.powers.deal(createClimb({ players: opts.players, height: opts.height }).state.items);                     // something to see behind the menu
   world.detail = ui.detail; world.setLava(-1.8, true); stage.speed = 1; slow = party = mood = flood = 0; air.heat.value = 1;
   world.onSplash = (power) => { if (power > 0.6) sound.splash(); };
   world.climbers.forEach((k, i) => {
@@ -86,6 +87,7 @@ function aim(now = false, soon = false) {
   const lava = ui.game ? shown(ui.game.state.lava) : -1.8, next = Math.min(opts.height, high + (far ? 0 : 1)), sky = high >= opts.height;
   if (!menu && !sky && !over) { pts.push(P(0, Math.max(lava, low - (far ? 0.7 : opts.players === 1 ? 1.25 : 1.3)) * STEP, 1.2)); if (!far) pts.push(world.spot(0, next).add(P(0, next === opts.height ? 1.6 : 0.5, 0))); }
   world.climbers.forEach((k, i) => { if (k.busy && (!over || winners.includes(i))) { const g = k.group.position, y = k.sinking ? Math.max(g.y, world.spot(i, step(i)).y - 0.2) : g.y; pts.push(P(g.x, y - 0.2, g.z), P(g.x, y + 1.5, g.z)); } });   // whoever is moving stays in the picture
+  if (peek && !over) pts.push(peek.at.clone().add(P(0, 0.7, 0)));                                                // a surprise must be seen
   if (menu) pts.push(P(0, -1.5, 2)); if (sky) pts.push(P(0, high * STEP + (over ? 3.4 : 2.6), 1));
   const near = Math.max(0, Math.min(1, 1 - (low - lava - 0.5) / 2)), turn = still() ? 0 : Math.sin((ui.game?.state.round ?? 0) * 1.9) * 0.16;
   rig.frame(pts, ui.free(), area, { from: P(menu ? 0.22 : turn, sky ? 0.06 : menu ? 0.2 : 0.22 + near * 0.16, 1), pad: 0.45, side: opts.players > 1 ? 1.3 : 1.15, min: menu ? 5.2 : 7 });
@@ -104,7 +106,8 @@ function chips() {
   const s = ui.game.state; world.cold = s.frozen; $("gauge").classList.toggle("cold", s.frozen);
   s.teams.forEach((t, i) => { world.shield(i, t.item === "shield" && !coming[i].some((c) => c.item === "shield") ? "on" : "away"); world.powers.aside(i, coming[i].some((c) => c.ledge === t.steps) ? -1 : t.steps); });
   const at = (n) => `${Math.max(0, Math.min(100, ((n + 2) / (s.height + 2)) * 100))}%`;
-  if (!$("hot")) $("gauge").innerHTML = `<div class="hot" id="hot"></div>${s.teams.map((_, i) => `<div class="dot" style="${tint(i)};--dx:${(i - (s.teams.length - 1) / 2) * 7}px"></div>`).join("")}<span class="end">Top</span>${world.powers.items.filter((p) => p.team === 0).map((p) => `<img class="on" src="${powerIcon(p.kind)}" alt="" style="bottom:${at(p.ledge)}">`).join("")}`;
+  if (!$("hot")) $("gauge").innerHTML = `<div class="hot" id="hot"></div>${s.teams.map((_, i) => `<div class="dot" style="${tint(i)};--dx:${(i - (s.teams.length - 1) / 2) * 7}px"></div>`).join("")}<span class="end">Top</span><span id="marks"></span>`;
+  if (s.solo) { const waits = world.powers.items.filter((p) => p.here).map((p) => `<img class="on" src="${powerIcon(p.kind)}" alt="" style="bottom:${at(p.ledge)}">`).join(""); if ($("marks").innerHTML !== waits) $("marks").innerHTML = waits; }   // with teams every lane has its own
   document.querySelectorAll(".gauge .dot").forEach((d, i) => { d.style.bottom = `min(${at(s.teams[i].steps)}, 100% - 12px)`; d.classList.toggle("out", !!s.teams[i].out); });
 }
 function bar(s) { if ($("hot")) $("hot").style.height = `${Math.max(0, Math.min(100, ((shown(s.lava) + 2) / (s.height + 2)) * 100))}%`; }
@@ -176,7 +179,7 @@ function takeAway(i, from) {
 function heard(e) {
   const s = e.state, i = e.team;
   if (e.type === "climb") {
-    if (e.undo) { coming[i].length = 0; world.powers.sync(i, s.teams[i].taken); } else sound.right();
+    if (e.undo) { coming[i].length = 0; world.powers.sync(i, s.teams[i].taken, s.items[i]); } else sound.right();
     actor(i).rocket = !e.undo && s.teams[i].boost; climbTo(i, e.undo);
   }
   if (e.type === "fall") { sound.wrong(); if (!e.into) { fallDown(i, e); ui.together("fallen", i, (n) => { if (!ui.hush("lost")) shout(e.late ? "Time’s up! The rock breaks!" : n.length > 1 ? "Crack! The rocks break!" : "Crack! The rock breaks!", e.late ? "Hết giờ! Đá vỡ rồi!" : "Rắc! Đá vỡ rồi!"); }); } }
@@ -190,6 +193,9 @@ function heard(e) {
     if (e.item === "clue") { sound.power(); shout(s.gone.length > 1 ? "Two wrong answers are gone!" : "One wrong answer is gone!", s.gone.length > 1 ? "Bớt hai đáp án sai rồi!" : "Bớt một đáp án sai rồi!"); }
   }
   if (e.type === "burn") { world.erupt(1.3); world.shield(i, "off"); sound.shield(); act3d(i, actor(i).scorch(home(i))); shout(s.solo ? "The shield saved you!" : `The shield saved ${name(i)}!`, s.solo ? "Khiên đã cứu em!" : `Khiên đã cứu đội ${TEAMS[i][1]}!`); }
+  if (e.type === "drop") {                                                                                        // luck: a power-up pops up ahead of somebody
+    peek = { at: world.powers.put(i, e.ledge, e.item), left: 4 }; sound.pop(); if (!$("shout").classList.contains("on")) shout(s.solo ? "Look! A surprise!" : `Surprise! ${name(i)}: ${POWERS[e.item].en}!`, s.solo ? `Nhìn kìa! ${POWERS[e.item].vi}!` : `Bất ngờ! Đội ${TEAMS[i][1]}: ${POWERS[e.item].vi}!`);
+  }
   if (e.type === "leap") { sound.rumble(0.9); world.erupt(1); shout("Big leap!", "Cú nhảy lớn!", { seconds: 1.6 }); world.climbers.forEach((k) => { if (!k.busy && !still()) k.play(k.gulp()); }); }
   if (e.type === "question") {
     if (!warned && Math.max(...s.teams.map((t) => t.steps)) > s.height * 0.6 && s.speed !== "off") { warned = true; world.erupt(1.4); sound.rumble(1.2); rig.bump(0.4); shout("The lava is speeding up!", "Dung nham dâng nhanh hơn!"); }
@@ -205,6 +211,7 @@ stage.onTick((dt, _, real) => {
   const g = ui.game;
   if (slow > 0) { const k = world.climbers.find((c) => c.flying && c.apex > 0.55); if (k) slow -= real; stage.speed += ((k && slow > 0 ? 0.38 : 1) - stage.speed) * Math.min(1, real * 9); } else stage.speed += (1 - stage.speed) * Math.min(1, real * 6);
   if (g?.state.teams.every((t) => t.out)) flood = Math.min(0.95, flood + real * 0.35);                                  // nobody left: the lake goes on rising
+  if (peek && (peek.left -= real) <= 0) { peek = null; aim(); }
   ui.tick(real); let danger = 0;
   if (ui.game) {
     const s = ui.game.state; world.setLava(shown(s.lava) + flood, still());
@@ -218,4 +225,4 @@ stage.onTick((dt, _, real) => {
   world.tick(dt); rig.tick(real); clearAir();
   const f = stage.film.u, c = stage.camera; f.time.value += real; f.mood.value = mood; lavaUp.set(0, world.lavaY(), 2).project(c); f.hazeY.value = lavaUp.y * 0.5 + 0.5; f.haze.value = still() ? 0 : 0.9 + mood * 0.5;
 });
-await ui.open({ get world() { return world; }, air, clearAir });
+await ui.open({ deal(items) { ui.game.state.items = items; ui.game.state.luck = 0; world.powers.deal(items); }, get world() { return world; }, air, clearAir });

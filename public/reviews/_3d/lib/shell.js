@@ -240,7 +240,7 @@ export function createShell(cfg) {
     document.body.classList.remove("menu"); chips();
     const own = hooks.intro?.() ?? {}, solo = +opts.players === 1, P = cfg.powers?.list(solo) ?? [];
     card.innerHTML = `<div class="ask"><p class="prompt">${say(own.head ?? ["Ready?", "Sẵn sàng chưa?"])}</p>${own.body ?? ""}<p class="note">${solo ? `Tap an answer, or press A, B, C or D.${vi("Chạm vào đáp án, hoặc nhấn A, B, C, D.")}` : `Everyone answers every question. Hold up A, B, C or D.${vi("Tất cả các đội cùng trả lời. Giơ A, B, C hoặc D.")}`}</p>
-      ${P.length ? `<p class="note">Power-ups: tap them any time.${vi("Vật phẩm: chạm vào lúc nào cũng được.")}</p><ul class="powers">${P.map((k) => `<li><img src="${icon(k)}" alt=""><span><b>${POW[k].en}.</b> ${POW[k].say}${vi(POW[k].viet)}</span></li>`).join("")}</ul>` : ""}</div><div class="foot">${button("skip", "Start now", "Vào luôn", "go")}</div>`;
+      ${P.length ? `<p class="note">Power-ups come by luck. Tap them any time.${vi("Vật phẩm đến ngẫu nhiên. Chạm vào lúc nào cũng được.")}</p><ul class="powers">${P.map((k) => `<li><img src="${icon(k)}" alt=""><span><b>${POW[k].en}.</b> ${POW[k].say}${vi(POW[k].viet)}</span></li>`).join("")}</ul>` : ""}</div><div class="foot">${button("skip", "Start now", "Vào luôn", "go")}</div>`;
     fit(); intro = 0; hooks.aim(true);
     const film = still() ? null : hooks.opening?.(); if (!film) { game.next(); return; }
     intro = film.seconds; script = film.script ?? [];

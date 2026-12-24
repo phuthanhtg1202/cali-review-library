@@ -1,6 +1,7 @@
 /* Lava Climb: the rules only. No 3D and no page in here, so they can be tested alone.
    phase: ready -> (leap) -> question -> (hold) -> reveal -> ... -> over
    Alone: the player answers. Teams: everyone holds up a letter (hold), the answer shows (reveal), the teacher marks. */
+import { createLuck } from "../lib/luck.js";
 export const SPEEDS = { slow: 1.6, normal: 1, fast: 0.7 };
 export const TUNE = {
   base: 6, perWord: 0.55, min: 9, max: 40,      // seconds: time to start, per word, shortest, longest
@@ -9,17 +10,17 @@ export const TUNE = {
   fall: 1,                                     // a wrong answer breaks the rock: down this many
   leapEvery: 3, leap: 3, slip: 3,               // every third question is a big leap: up 3, or down 3
   behind: 3, touch: 0.1, clear: 2,              // this far behind climbs 2; the lava catches you this close under your feet; where the shield throws you, above the lava
-  itemFirst: 2, itemEvery: 3, rocket: 2,        // a power-up on ledges 2, 5, 8 ...; how many more steps a rocket gives
+  itemFirst: 2, rocket: 2,                      // no power-up below this ledge; how many more steps a rocket gives
 };
 /* One touch of the lava and you are out: no lives. Alone the game is over; with teams the others go on, and the last one left wins. */
-/* Power-ups wait on the same ledges for every team, so it is fair. You carry one at a time; what you cannot take stays there.
+/* Power-ups come by luck (../lib/luck.js): other ledges for every team, new ones in every game, and surprises while you climb.
+   You carry one at a time; what you cannot take stays there.
    They can be tapped at ANY time. What cannot help in this moment is `armed`: it starts with the next question. Nothing is wasted.
    ice: the lava stops for a question; if you forget it, it freezes by itself when the lava touches you
    shield: works by itself, saves you once from a broken rock or the lava
    rocket: the next right answer goes up 2 more; it stays on until then
    clue: up to two wrong answers go away (alone only) */
 export const ITEMS = { solo: ["ice", "clue", "shield", "rocket"], teams: ["ice", "rocket", "shield"] };
-export const itemAt = (ledge, solo) => { const list = solo ? ITEMS.solo : ITEMS.teams, n = (ledge - TUNE.itemFirst) / TUNE.itemEvery; return n >= 0 && Number.isInteger(n) ? list[n % list.length] : null; };
 
 export function secondsFor(q, speed = "normal") {
   const words = [q.passage, q.prompt, ...q.options].join(" ").split(/\s+/).filter(Boolean).length;
@@ -33,6 +34,7 @@ export function createClimb({ deck, players = 1, height = 12, speed = "normal", 
     lava: TUNE.lavaStart, isLeap: false, frozen: false, gone: [], missed: [], end: null, outs: 0,
     teams: Array.from({ length: players }, () => ({ steps: 0, base: 0, out: 0, right: 0, leap: false, result: null, worth: 1, item: null, taken: [], boost: false, armed: null, keep: null })),
   };
+  const luck = createLuck(s, { first: TUNE.itemFirst, last: height - 1, kinds: ITEMS[solo ? "solo" : "teams"], at: (t) => t.steps });
   const say = (type, more = {}) => on({ type, state: s, ...more });
   const alive = () => s.teams.filter((t) => !t.out);
   const lead = () => Math.max(0, ...alive().map((t) => t.steps));
@@ -73,7 +75,7 @@ export function createClimb({ deck, players = 1, height = 12, speed = "normal", 
   function collect(i, from) {
     const t = s.teams[i];
     for (let n = from + 1; n <= t.steps && n < height; n++) {
-      const item = itemAt(n, solo);
+      const item = s.items[i][n];
       if (!item || t.taken.includes(n) || t.item) continue;
       t.taken.push(n); t.item = item;
       say("item", { team: i, item, ledge: n });
@@ -95,7 +97,7 @@ export function createClimb({ deck, players = 1, height = 12, speed = "normal", 
   }
   function ask() {
     s.q = deck.draw(); s.total = s.left = secondsFor(s.q, speed); s.paused = false; s.phase = "question";
-    const now = wake(); say("question"); now.forEach((u) => say("use", u));
+    const now = wake(), drop = s.round > 1 && luck.surprise(); say("question"); now.forEach((u) => say("use", u)); if (drop) say("drop", drop);
   }
   const hide = () => { s.gone = s.q.options.filter((o) => o !== s.q.answer).sort(() => Math.random() - 0.5).slice(0, Math.min(2, s.q.options.length - 2)); };
   const canHide = () => !s.gone.length && s.q.options.length > 2;

@@ -8,6 +8,7 @@ A game is five small files on top of the kit: `rules.js` (no 3D), `world.js` (th
 | `shell.js` | the whole page: menu, units, card, clock, team chips, marking, power-up buttons, keys, saved choices, end screen |
 | `game.css` | its look at every screen size; a game's `style.css` only sets colours (and its own small extras) |
 | `friends.js` | moves any cast from `art/workshop.py`: every joint is a spring; poses, jumps, swims, faces. `castFiles(folder)` |
+| `luck.js` | who gets a power-up, which one and where: dealt anew for every game, with surprises. No 3D, used by `rules.js` |
 | `powers.js` | power-ups in bubbles and their shapes: `ice shield rocket clue tank fins lamp` |
 | `questions.js` | any unit's questions in one shape; no repeats; missed ones come back after four others |
 | `stage.js`, `film.js` | drawing, light, shadows, glow, four levels of detail that drop by themselves on a slow computer |
@@ -31,6 +32,16 @@ The child has a question to read, so using a power-up may not need good timing. 
 - What saves you (ice, tank) works by itself in the last moment: `use` with `auto: true`.
 - In `powers.js` each one has `en, vi, color, say, viet` (the list before the game), `tip` (on the button), `on` (after the tap),
   `wait` (why not now), `auto` (no button). The shell draws the button: wide beside the chip for one player, one in every team's chip.
+
+## Power-ups that come by luck
+- `rules.js`: `const luck = createLuck(s, { first, last, kinds, at: (t) => t.steps })`. It fills `state.items`, one `{ ledge: kind }` for
+  each team. `luck.surprise()` with every new question gives `{ team, item, ledge }` or null: send it as a `drop` event. `luck.again(i)`
+  deals one team anew.
+- The world makes `createPowers(root, { places, use, ... })` with every place there could ever be; the game calls
+  `world.powers.deal(state.items)` in `create`, `put(team, ledge, kind)` on `drop`, and `sync(team, taken, items)` after an undo.
+- A surprise nobody sees is no surprise: `peek` in `game.js` keeps it in the picture for four seconds, away from the words.
+- Luck may be wild but not cruel: nobody is more than two ahead in what luck gave. Change the chances in `LUCK`, then simulate.
+- Tests switch luck off: `begin()` calls `__game.deal(places)`, so give the harness `places`. `state.luck = 1` makes a surprise certain.
 
 ## Hooks (`createShell({ hooks })`)
 - Must: `build(again)`, `aim(now)`, `create({ deck, on })`, `opening()` → `{ seconds, script: [[seconds left, job]] }`,

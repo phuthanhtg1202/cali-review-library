@@ -5,12 +5,13 @@ const http = require("http"), fs = require("fs"), path = require("path"), assert
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".webp": "image/webp", ".glb": "model/gltf-binary", ".woff2": "font/woff2" };
 const WIDE = [[1366, 768], [1280, 720], [1920, 1080], [1024, 768]], SMALL = [[390, 844], [360, 640], [844, 390], [768, 1024]];
 const ok = (t) => console.log("ok  " + t);
-const source = (root, f) => import("data:text/javascript;base64," + fs.readFileSync(path.join(root, "public/reviews/_3d", f)).toString("base64"));
+const asData = (f) => "data:text/javascript;base64," + Buffer.from(fs.readFileSync(f, "utf8").replace(/from "(\.[^"]+)"/g, (_, g) => `from "${asData(path.join(path.dirname(f), g))}"`)).toString("base64");   // with what it imports
+const source = (root, f) => import(asData(path.join(root, "public/reviews/_3d", f)));
 const units = (root) => fs.readdirSync(path.join(root, "public/reviews")).filter((d) => fs.existsSync(path.join(root, "public/reviews", d, "review-games-data.js"))).sort();
 /* "units-2of3" is the second third of the units: long parts are cut into pieces that run at the same time */
 const share = (list, part) => { const m = part.match(/-(\d+)of(\d+)$/); return m ? list.filter((_, i) => i % +m[2] === +m[1] - 1) : list; };
 
-async function harness({ game, root, part, shots }) {
+async function harness({ game, root, part, shots, places }) {
   const { chromium } = require("playwright"), pub = path.join(root, "public"), bad = [], problems = [];
   const server = http.createServer((q, r) => {
     const f = path.join(pub, decodeURIComponent(new URL(q.url, "http://x").pathname));
@@ -36,7 +37,7 @@ async function harness({ game, root, part, shots }) {
   H.S = (p) => st(p, () => JSON.parse(JSON.stringify(__game.game.state)));
   H.go = (p, s) => p.evaluate((s) => __game.stage.advance(s, 1 / 30), s);
   H.skip = (p) => st(p, () => { __game.skipIntro(); __game.stage.advance(0.05); });
-  H.begin = async (p) => { await p.click("#start"); await H.skip(p); await p.waitForFunction(() => __game.game?.state.phase === "question"); };
+  H.begin = async (p) => { await p.click("#start"); await H.skip(p); await p.waitForFunction(() => __game.game?.state.phase === "question"); if (places) await st(p, (all) => { const n = __game.game.state.teams.length; __game.deal?.(Array.from({ length: n }, () => ({ ...all[n === 1 ? "solo" : "teams"] }))); }, places); };   // power-ups come by luck: a test needs to know where they are
   H.answer = (p, right) => p.evaluate((r) => { const q = __game.game.state.q; document.querySelector(`[data-opt="${q.options.findIndex((o) => (o === q.answer) === r)}"]`).click(); }, right);
   H.shot = async (p, n) => shots && (await p.evaluate(() => new Promise((r) => requestAnimationFrame(() => { __game.stage.draw(); r(); }))), fs.mkdirSync(shots, { recursive: true }), p.screenshot({ path: path.join(shots, n + ".png") }));
 

@@ -4,10 +4,12 @@ const path = require("path"), assert = require("assert"), { harness, source, ok,
 const root = path.resolve(process.argv[2]), part = process.argv[3], shots = process.argv[4];
 const near = (a, b, why) => assert(Math.abs(a - b) < 1e-6, `${why ?? ""} ${a} is not ${b}`);
 
+const PLACES = { solo: { 2: "clue", 3: "tank", 5: "fins", 7: "lamp" }, teams: { 2: "fins", 4: "tank", 6: "lamp" } };          // luck switched off: the same places in every test
+const fix = (s) => { s.items = s.teams.map(() => ({ ...PLACES[s.solo ? "solo" : "teams"] })); s.luck = 0; };
 async function rules() {
-  const { createDive, TUNE, itemAt, useAt, LENGTHS } = await source(root, "deep-dive/rules.js"), { createDeck } = await source(root, "lib/questions.js");
+  const { createDive, TUNE, useAt, LENGTHS } = await source(root, "deep-dive/rules.js"), { createDeck } = await source(root, "lib/questions.js");
   const qs = Array.from({ length: 40 }, (_, i) => ({ id: "q" + i, kind: "mc", passage: "", prompt: "p", options: ["a", "b", "c", "d"], answer: "a" })), seen = []; let g, s;
-  const make = (o) => { seen.length = 0; g = createDive({ deck: createDeck(qs), on: (e) => seen.push(e), ...o }); s = g.state; g.next(); return s; }, types = (n) => seen.map((e) => e.type).slice(-n);
+  const make = (o) => { seen.length = 0; g = createDive({ deck: createDeck(qs), on: (e) => seen.push(e), ...o }); s = g.state; if (!o.luck) fix(s); g.next(); return s; }, types = (n) => seen.map((e) => e.type).slice(-n);
   /* alone */
   make({ players: 1 }); g.answer("a"); assert.deepEqual([s.teams[0].depth, g.carried(s.teams[0]), s.teams[0].bank], [1, 1, 0]); g.next(); g.answer("a"); assert.deepEqual([s.teams[0].depth, g.carried(s.teams[0]), s.teams[0].item], [2, 3, "clue"]); ok("right goes one deeper and takes that clam's treasure: 1, then 2");
   g.home(0); assert.deepEqual([s.phase, s.teams[0].bank, s.teams[0].depth, s.teams[0].air, s.teams[0].taken.length, s.round], ["question", 3, 0, 1, 0, 3]); ok("swimming home makes the treasure safe, fills the air and goes on with the next question");
@@ -21,7 +23,7 @@ async function rules() {
   poor({ players: 1 }, TUNE.miss + useAt(3) + 0.001); assert(!g.risky(s.teams[0])); s.teams[0].air = TUNE.miss + useAt(3) - 0.001; assert(g.risky(s.teams[0])); ok("the warning comes exactly when the next wrong answer could be the last");
   poor({ players: 1, speed: "off" }, 0.5); g.tick(9999); assert.equal(s.teams[0].air, 0.5); g.answer("a"); near(s.teams[0].air, 0.5 - useAt(3) * TUNE.calm); ok("with no clock every question uses a little air, however long you think");
   /* power-ups */
-  assert.deepEqual([1, 2, 3, 5, 7].map((n) => itemAt(n, true)), [null, "clue", "tank", "fins", "lamp"]);
+  { const was = new Set(); for (let n = 0; n < 200; n++) { make({ players: 1, luck: true }); s.luck = 1e-9; const before = JSON.stringify(s.items); for (let k = 0; k < 2; k++) { s.teams[0].item = null; g.answer("a"); if (k) g.home(0); else g.next(); } assert.equal(s.teams[0].taken.length, 0); was.add(before === JSON.stringify(s.items)); } assert(was.has(false)); ok("after a trip home luck gives new power-ups in new places"); }
   make({ players: 1 }); s.teams[0].item = "clue"; g.use(0); assert(s.gone.length === 2 && !s.gone.includes("a")); g.answer(s.gone[0]); assert.equal(s.phase, "question"); s.teams[0].item = "tank"; assert(!g.ready(0)); s.teams[0].air = 0.4; g.use(0); near(s.teams[0].air, 0.4 + TUNE.tank); s.teams[0].item = "fins"; g.use(0); g.answer("a"); assert.deepEqual([s.teams[0].depth, s.teams[0].bag, s.teams[0].item], [2, [1, 2], "clue"]); ok("clue, tank and flippers: two wrong answers less, more air, two clams at once");
   /* easy to use: any moment is a good moment, nothing is wasted, and the spare tank opens by itself at the last moment */
   make({ players: 1 }); s.teams[0].item = "fins"; g.use(0); g.answer("b"); g.next(); assert.equal(s.teams[0].boost, true); g.answer("a"); assert.equal(s.teams[0].depth, 2); g.next(); assert.equal(s.teams[0].boost, false); ok("flippers stay on after a wrong answer, until a right one uses them");
@@ -36,7 +38,7 @@ async function rules() {
   make({ players: 2 }); s.teams.forEach((t) => Object.assign(t, { depth: 2, bag: [3], air: 0.05 })); g.hold(); g.reveal(); g.next(); assert.deepEqual([s.end, g.winners()], ["eaten", [0, 1]]); ok("eaten together is a draw");
   make({ players: 2, length: "short" }); for (let i = 0; i < 40 && s.phase !== "over"; i++) round([0], [0]); assert.deepEqual([s.end, s.round, g.winners(), g.carried(s.teams[0])], ["sunset", LENGTHS.short, [0], 0]); ok("at sunset everybody still in the water swims home with the bag");
   g = null; for (const players of [1, 2, 3, 4]) for (const length of ["short", "normal", "long"]) for (const speed of ["slow", "fast", "off"]) for (let n = 0; n < 60; n++) {
-    make({ players, length, speed }); let guard = 0;
+    make({ players, length, speed, luck: true }); let guard = 0;
     while (s.phase !== "over" && guard++ < 5000) {
       if (s.phase === "choose") { s.teams.forEach((_, i) => Math.random() < 0.4 && g.home(i)); g.go(); }
       else if (s.phase === "question") { if (Math.random() < 0.3) s.teams.forEach((_, i) => g.use(i)); g.tick(Math.random() * 6); if (s.phase === "question" && Math.random() < 0.4) players === 1 ? g.answer(Math.random() < 0.6 ? "a" : "b") : g.hold(); }
@@ -49,7 +51,7 @@ async function rules() {
 }
 
 const browser = (work) => async () => {
-  const H = await harness({ game: "deep-dive", root, part, shots });
+  const H = await harness({ game: "deep-dive", places: PLACES, root, part, shots });
   const settled = async (p) => assert(await p.evaluate(() => { const G = __game; for (let i = 0; i < 300; i++) { if (!G.world.monster.feeding && G.game.state.teams.every((t, i) => (t.out ? G.world.friends[i].gone : !G.world.friends[i].busy && G.world.friends[i].group.position.distanceTo(G.world.spot(i, t.depth)) < 1e-6))) return true; G.stage.advance(1 / 30, 1 / 30); } return false; }), "a diver is not where the rules say after ten seconds");
   const put = (p, i, o) => H.st(p, ([i, o]) => { const G = __game, t = G.game.state.teams[i]; Object.assign(t, o); G.world.friends[i].place(G.world.spot(i, t.depth)); G.ui.chips(); G.draw(); G.aim(true); }, [i, o]);
   await work({ ...H, H, open: H.page, settled, put }); await H.finish();
@@ -70,6 +72,8 @@ parts.solo = browser(async ({ open, st, S, go, begin, answer, shot, settled, H }
   const live = await open({}, [480, 320], { live: true }); await live.click("#start"); await live.waitForFunction(() => __game.game?.state.phase === "question", null, { timeout: 60000 }); ok("the real clock plays the opening by itself, then asks");
 });
 parts.powers = browser(async ({ open, st, S, go, begin, answer, shot, settled, put }) => {
+  for (const size of [[1280, 720], [390, 844], [844, 390]]) { const w = await open({ players: 4 }, size); await begin(w); const got = await st(w, () => { const G = __game, s = G.game.state; s.items = s.teams.map(() => ({})); G.world.powers.deal(s.items); s.luck = 1; G.game.hold(); G.game.reveal(); [0, 1, 2, 3].forEach((i) => G.game.mark(i)); G.game.next(); if (s.phase === "choose") G.game.go(); const all = s.items.flatMap((x, i) => Object.entries(x).map(([k, kind]) => [i, +k, kind])); G.stage.advance(2.6, 1 / 30); return { all, seen: G.world.powers.items.filter((p) => p.here && p.size > 0.8).map((p) => [p.team, p.ledge, p.kind]), words: document.getElementById("shout").innerText, clear: G.world.powers.items.filter((p) => p.here).every((p) => { const v = p.at.clone(); v.y += 0.86; v.project(G.stage.camera); const x = ((v.x + 1) / 2) * innerWidth, y = ((1 - v.y) / 2) * innerHeight; return y > 0 && y < innerHeight - 10 && x > 0 && !["card", "teams", "shout"].some((id) => { const b = document.getElementById(id).getBoundingClientRect(); return x > b.left && x < b.right && y > b.top && y < b.bottom; }); }) }; });
+    assert.equal(got.all.length, 1); assert(got.clear, "nobody can see the surprise"); assert.deepEqual(got.seen, got.all); assert.match(got.words, /Surprise! (Blue|Red|Yellow|Green): \w+/); await shot(w, `surprise-${size[0]}`); await w.close(); } ok("a surprise pops up for one team, in sight, and the picture says whose it is");
   const p = await open({ length: "long" }, [1000, 562]), icon = () => st(p, () => document.querySelector("#teams .pow img")?.getAttribute("src") || ""), next = () => p.click('[data-do="next"]'); await begin(p);
   await put(p, 0, { depth: 1, bag: [1] }); await answer(p, true); assert.equal(await icon(), ""); await settled(p); await go(p, 0.1); await p.waitForFunction(() => /power-clue/.test(document.querySelector("#teams .pow img")?.src)); assert.equal(await st(p, () => __game.world.powers.items.find((x) => x.ledge === 2).here), false); ok("a power-up beside the clam pops when the diver gets there, and its icon flies to the bag");
   await next(); await put(p, 0, { item: "tank", air: 0.3 }); await go(p, 1); const small = await st(p, () => __game.world.friends[0].group.position.y), bar = () => st(p, () => +document.querySelector(".air i").style.transform.match(/[\d.]+/)[0]); const b = await bar(); await p.click("[data-use]"); await go(p, 1.2); assert((await bar()) > b + 0.25, "the air bar did not grow"); assert(Number.isFinite(small)); assert.equal(await icon(), ""); ok("tapping the tank fills the bar and the bubble");

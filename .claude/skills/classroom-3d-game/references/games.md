@@ -20,8 +20,8 @@
 - **Risky choice:** treasure counts only on the boat. Swim home, or go deeper? Alone after every question, teams every second one.
 - **Power-ups:** clue, air tank (opens by itself when the air is gone), flippers (two clams on the next right answer), lamp (scares the monster away once, by itself).
 - **Ends:** at sunset (10, 15 or 20 questions), or when one team is left.
-- **What the simulation said** (alone, 15 questions): never going home is eaten in 67 to 95 % of games. Going home after every treasure
-  is safe but brings only 8 to 13 treasures. Going home when the red warning shows is best: 27 to 64 treasures, never eaten. So the
+- **What the simulation said** (alone, 15 questions): never going home is eaten in 86 to 95 % of games. Going home after every treasure
+  is safe but brings only 8 to 13 treasures. Going home when the red warning shows is best: 24 to 64 treasures, never eaten. So the
   warning makes it fair for children and rewards those who listen. To make it more daring, warn later or less exactly.
 - **Worth copying:** a creature with a queue of victims, the acted home trip, coins that fly to the chest, a day that ends.
 

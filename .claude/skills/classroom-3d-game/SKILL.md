@@ -53,6 +53,7 @@ The user's own words, about the first versions:
 - *"there must be powerup icons, lava must rise faster, rocks must break when answers are wrong"*.
 - *"as long as lava engulf the character that character loses"*. So no lives: one touch, you see it happen, you are out.
 - *"Powerups are a bit hard to use, and I want you to design new characters (take inspiration from the review) for each game"*.
+- *"I want the powerups to be more random and not all team gets them"*.
 
 What that means each time:
 - **Every game has its own four characters, taken from the review units** (a unit's place, words or guide), each with a face, a
@@ -63,8 +64,10 @@ What that means each time:
 - **Wrong is a scene, not a buzzer:** the rock bursts, the clam bites and spits you out.
 - **Danger does what it looks like**, fast. The end card waits until the scene is over. With teams the others go on; the
   last one left wins.
-- **Power-ups are seen, then used:** they wait in bubbles in the same places for every team, the bubble pops when the
+- **Power-ups are seen, then used:** they wait in bubbles, the bubble pops when the
   friend arrives, the icon flies to the team's bag. The icon is a photograph of the 3D shape.
+- **Power-ups come by luck** (`lib/luck.js`): other places for every team and every game, never one place where all teams get
+  something, and surprises that pop up during play, in sight, with the team's name.
 - **Power-ups are easy:** a big button with the name and what it does; it works whenever it is tapped, stays on until it has
   helped, and what could save you works by itself at the last moment. A child must never need the right second.
 - **The place acts:** it changes as danger grows and as the game goes on (Deep Dive's sun sets with the last question).
