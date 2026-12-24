@@ -60,24 +60,30 @@ select { width: 100%; min-height: 48px; border: 3px solid var(--stone); border-r
 
 .teams { position: fixed; left: 12px; top: 12px; right: calc(var(--w) + 24px); list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; }
 .menu .teams { display: none; }
-.teams li { flex: 0 1 max(190px, 9.8em); background: var(--paper); border-bottom: 9px solid var(--team); border-radius: 14px; padding: .3em .65em .2em; font-size: clamp(15px, 1.35vw, 28px); line-height: 1.15; }
+.teams li { flex: 0 1 max(190px, 9.8em); background: var(--paper); border-bottom: 9px solid var(--team); border-radius: 14px; padding: .3em .65em .4em; font-size: clamp(15px, 1.35vw, 28px); line-height: 1.15; }
 .teams .n { display: flex; justify-content: space-between; gap: .4em; align-items: baseline; font-weight: 800; } .teams .n b { font-size: 1.55em; }
-.teams li { display: grid; grid-template-columns: 1fr auto; column-gap: .4em; align-items: center; } .teams .pow, .teams .lost { grid-area: 1 / 2; }
-.teams .lost { font-weight: 800; color: var(--bad); line-height: 1; min-height: max(52px, 2.7em); display: grid; align-content: center; justify-items: center; } .teams .lost [lang="vi"] { font-size: .75em; }
+.teams li { display: grid; grid-template-columns: 1fr; row-gap: .25em; align-content: start; } .teams .pow, .teams .lost { grid-area: 2 / 1; }
+/* alone there is one chip and a lot of room: the power-up is a wide button beside it */
+.teams li.solo { flex: 0 1 auto; grid-template-columns: minmax(6.6em, auto) auto; column-gap: .7em; align-items: center; } .teams .solo .pow, .teams .solo .lost { grid-area: 1 / 2 / 3 / 3; } .teams .solo .pow.empty { width: 0; border: 0; padding: 0; margin-left: -.7em; }
+.teams .lost { font-weight: 800; color: var(--bad); line-height: 1; min-height: max(52px, 2.9em); display: grid; align-content: center; justify-items: center; } .teams .lost [lang="vi"] { font-size: .75em; }
 .teams li.out { background: var(--dim); } .teams li.out .n { opacity: .65; }
 .card.wait { opacity: .55; transition: opacity .6s; }
-/* the bag: one power-up, a real button when it can be used */
-.pow { width: max(52px, 2.7em); height: max(52px, 2.7em); min-height: 0; padding: 0; border-radius: 50%; display: grid; place-items: center; background: #fff; box-shadow: inset 0 0 0 3px var(--c, #6ab4ff); } .pow img { width: calc(100% - 6px); height: calc(100% - 6px); display: block; }
+/* a power-up in the hand is a big button with its name; it can be tapped at any time. `on`: it was tapped and waits for its moment; `auto`: works by itself */
+.pow { --h: max(52px, 2.9em); min-height: var(--h); padding: 3px .5em 3px 4px; border-radius: 15px; display: flex; align-items: center; gap: .45em; text-align: left; font-weight: 800; background: color-mix(in srgb, var(--c) 42%, #fff); box-shadow: inset 0 0 0 3px var(--c), 0 4px 0 color-mix(in srgb, var(--c) 60%, #000); }
+.pow .face { position: relative; width: calc(var(--h) - 6px); height: calc(var(--h) - 6px); flex: none; } .pow img { width: 100%; height: 100%; display: block; } .pow .also { position: absolute; width: 46%; height: 46%; right: -5px; bottom: -5px; padding: 1px; box-shadow: 0 0 0 2px #fff; }
+.pow .what { line-height: 1.08; } .pow b { display: block; } .teams .pow b { font-size: 1.02em; } .pow small { display: block; font-size: .8em; font-weight: 700; } .teams .pow i { font-size: .85em; } .pow [lang="vi"] { display: block; font-style: normal; font-weight: 700; opacity: .85; } .teams li:not(.solo) .pow { width: 100%; } button.pow:active { translate: 0 3px; }
+.solo .pow { --h: max(66px, 3.6em); padding-right: .9em; } .solo .pow b { font-size: 1.22em; }
 .pow img, .fly, .powers img, .icon { box-sizing: border-box; border-radius: 50%; padding: 2px; background: radial-gradient(circle at 34% 26%, var(--bag-lit), var(--bag) 46%, var(--bag-dark)); }
 .fly { padding: 6px; box-shadow: 0 0 0 3px #fff8; }
-.pow.empty { background: none; box-shadow: none; border: 3px dashed #d9c4ae; } .pow.on { box-shadow: inset 0 0 0 4px #ffb52e; background: #fff3cf; }
-button.pow:not(:disabled) img { animation: ready 1.8s ease-in-out infinite; } button.pow:not(:disabled) { box-shadow: inset 0 0 0 4px var(--c), 0 3px 0 #0003; } button.pow:disabled { opacity: .8; }
+.pow.empty { background: none; box-shadow: none; border: 3px dashed #d9c4ae; } .pow.auto, .pow.on { box-shadow: inset 0 0 0 2px var(--c); background: #fff; } .pow.on { background: #fff3cf; box-shadow: inset 0 0 0 4px #ffb52e; } button.pow:disabled { opacity: 1; background: var(--stone); box-shadow: none; } button.pow:disabled .face { opacity: .6; }
+button.pow:not(:disabled) .face { animation: ready 1.8s ease-in-out infinite; }
 @keyframes ready { 50% { scale: 1.09; } } .teams li.got .pow { animation: pop .7s cubic-bezier(.3,1.8,.5,1); }
 /* three or four teams on a small screen: name and step on top, the bag under them */
 .teams { container-type: inline-size; } .menu .teams { display: none; }
-@container (max-width: 560px) {
-  .teams li:nth-child(1):nth-last-child(n+3), .teams li:nth-child(1):nth-last-child(n+3) ~ li { grid-template-columns: 1fr; justify-items: center; padding: .15em 4px .1em 5px; font-size: 14px; }
-  .teams li:nth-child(1):nth-last-child(n+3), .teams li:nth-child(1):nth-last-child(n+3) ~ li { & .n { width: 100%; gap: .1em; & b { font-size: 1.3em; } } & .pow, & .lost { grid-area: 2 / 1; min-height: 44px; } & .pow { width: 44px; height: 44px; } }
+@container (min-width: 500px) and (max-width: 620px) { .teams li:nth-child(1):nth-last-child(n+4), .teams li:nth-child(1):nth-last-child(n+4) ~ li { & .pow { --h: 48px; gap: 5px; padding: 3px 2px 3px 3px; font-size: 13px; & b { font-size: 13.5px; } } & .face { width: 34px; height: 34px; } } }
+@container (max-width: 499px) {
+  .teams li:nth-child(1):nth-last-child(n+3), .teams li:nth-child(1):nth-last-child(n+3) ~ li { justify-items: center; padding: .15em 4px .1em 5px; font-size: 14px; }
+  .teams li:nth-child(1):nth-last-child(n+3), .teams li:nth-child(1):nth-last-child(n+3) ~ li { & .n { width: 100%; gap: .1em; & b { font-size: 1.3em; } } & .lost { min-height: 44px; } & .pow { --h: 46px; padding: 1px; justify-content: center; } & .what { display: none; } }
 }
 .fly { position: fixed; z-index: 5; width: 84px; height: 84px; pointer-events: none; }
 .powers { list-style: none; margin: .2em 0 0; padding: 0; display: grid; gap: .5em; font-weight: 600; } .powers li { display: flex; gap: .6em; align-items: center; line-height: 1.2; } .powers img { width: 2.9em; height: 2.9em; flex: none; } .powers [lang="vi"] { display: block; font-size: .85em; }

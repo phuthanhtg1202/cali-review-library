@@ -15,10 +15,8 @@ colours, so keep a clear light–dark difference between character, ground and s
 ## Where models come from
 1. **Sculpted here with code.** For creatures, shells, corals, rocks: `art/sculpt.py` (soft shapes blended together, with colour,
    shade and glow in the corners of the mesh, each moving part its own node; `build-sea.py` is the example, about a minute a
-   thing). Look at it with `scripts/look.cjs` from the front, side and three-quarters before it goes into a game. For furry
-   friends with bones: `pip install bpy` gives a full Blender in this container. `art/build-climbers.py` blends
-   soft shapes into one body, makes the mesh, colours, fur length, shading and bones, and writes a .glb (about 250 KB each, 20 seconds
-   for four). `art/build-textures.py` paints seamless rock and lava. First choice for heroes: original and ours.
+   thing). Look at it with `scripts/look.cjs` from the front, side and three-quarters before it goes into a game. For
+   characters with bones see "A game's own cast" below. `art/build-textures.py` paints seamless rock and lava. First choice for heroes: original and ours.
    Rocks, platforms, plants: shapes in code, with a rock picture, bumps, uneven sizes and colours on top.
 2. **CC0 packs:** Kenney (kenney.nl), Quaternius (quaternius.com), KayKit (kaylousberg.itch.io). Kenney's support page
    and KayKit's pages state CC0; Quaternius is listed as CC0 by others, so check its page. Use one family per game or
@@ -28,6 +26,22 @@ colours, so keep a clear light–dark difference between character, ground and s
 
 Write each one in `public/reviews/_3d/CREDITS.md`: name, author, link, licence, date, changes. No licence, no use.
 No models of real people, and no characters from films, games or brands.
+
+## A game's own cast
+Every game has its own four, one for each team colour (blue, red, yellow, green), taken from the review units.
+1. **Look at the reviews first:** unit names, `ART-PROMPTS.md` (guides and places), the words in `review-games-data.js`. Take an
+   idea, not a drawing: Deep Dive's penguin comes from Zoo Watch, the crab with a sun hat from Crab Club Beach, the starfish from
+   Star Forecast, the snorkelling turtle from Adventure Games. Animals that fit the place, and words the children know.
+   The textbook's own people and mascots stay in the textbook.
+2. **Four silhouettes:** tall, wide, pointed, round. Cover the colours: can you still tell who is who? One thing each wears.
+3. **Write `art/build-<cast>.py`:** copy `build-divers.py`. `workshop.py` blends the shapes, makes the mesh, colours, fur
+   length, soft shadows, shine and bones. Useful: `m.both` (left and right), `paddle` (flippers), `ring`, `dots` (bumps),
+   `m.paint` (patterns), `m.crisp` (clean colours), `hard=True` (hats, shells, goggles), `m.meta` (`fur`, `arm`, `elbow`, `wear`).
+   `uv venv v && uv pip install --python v/bin/python bpy scipy scikit-image`, then about 20 seconds for four, 250 to 530 KB each.
+4. **Look:** `node scripts/cast.cjs <repo-root> <folder> out.png cheer,shock,brave,sad`. Do raised arms hide the face? Lower
+   `m.meta["arm"]`. Is the hat visible from the front? Do the claws reach the floor? Turn it round (last number 2.6) too.
+5. **Use it:** files in the game's own `art/`; `castFiles(new URL("./art/", import.meta.url))` in the world file. Give the
+   characters' names in the menu (`picks.who`): Penguin, Crab, Starfish, Turtle. The tests need no change.
 
 ## What makes a character feel alive
 - **Fur** is 10 to 20 see-through copies of the skin, each a little further out; thin tips, dark roots, bends with speed.

@@ -19,7 +19,7 @@ const ui = createShell({
   },
   defaults: { length: "normal" }, order: ["players", "who", "length", "speed"],
   picks: {
-    who: ["Your diver", "Bạn thợ lặn", TEAMS.map(([en, v], i) => [i, en, v])],
+    who: ["Your diver", "Bạn thợ lặn", [[0, "Penguin", "Cánh cụt"], [1, "Crab", "Cua"], [2, "Starfish", "Sao biển"], [3, "Turtle", "Rùa"]]],
     length: ["How long?", "Chơi bao lâu?", [["short", "10 questions", "10 câu"], ["normal", "15 questions", "15 câu"], ["long", "20 questions", "20 câu"]]],
     speed: ["Time to answer", "Thời gian trả lời", [["slow", "Slow", "Chậm"], ["normal", "Normal", "Vừa"], ["fast", "Fast", "Nhanh"], ["off", "No clock", "Không giờ"]]],
   },
@@ -180,8 +180,9 @@ function heard(e) {
     k.taken((function* () { if (bite) yield* k.snap(bite, p, true); held[i] = null; world.pop(i); world.monster.feed({ at: () => k.group.position, shut: () => { shut = true; } }); yield* k.eaten_(() => shut); })());
   }
   if (e.type === "item") { if (still() || !k.busy) pickUp(i); }
-  if (e.type === "use") {
-    if (e.item === "tank") { sound.bubbles(14); sound.power(); world.bubbles(k.group.position.clone().add(P(0, 0.6, 0.5)), 24, 1.4); shout(s.solo ? "More air!" : `${name(i)}: more air!`, "Thêm không khí rồi!"); k.kick("squash", 6); }
+  if (e.type === "use" && e.later) { sound.power(); shout(s.solo ? `${POWERS[e.item].en} on!` : `${name(i)}: ${POWERS[e.item].en} on!`, "Đã bật cho câu sau!"); k.kick("squash", 5); }
+  else if (e.type === "use") {
+    if (e.item === "tank") { sound.bubbles(14); sound.power(); world.bubbles(k.group.position.clone().add(P(0, 0.6, 0.5)), 24, 1.4); shout(e.auto ? "Just in time! The spare tank opens!" : s.solo ? "More air!" : `${name(i)}: more air!`, e.auto ? "Vừa kịp! Bình khí tự mở rồi!" : "Thêm không khí rồi!"); k.kick("squash", 6); }
     if (e.item === "fins") { sound.rocket(); shout(s.solo ? "Flippers on!" : `${name(i)}: flippers on!`, "Đeo chân vịt rồi! Đúng thì lấy hai!"); k.kick("squash", 5); }
     if (e.item === "clue") { sound.power(); shout(s.gone.length > 1 ? "Two wrong answers are gone!" : "One wrong answer is gone!", s.gone.length > 1 ? "Bớt hai đáp án sai rồi!" : "Bớt một đáp án sai rồi!"); }
   }

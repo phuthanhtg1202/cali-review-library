@@ -15,8 +15,10 @@ export const TUNE = {
 export const LENGTHS = { short: 10, normal: 15, long: 20 };
 export const STARS = [1, 2.2, 3.4];           // alone: treasure for one, two, three stars, for every question asked
 /* Power-ups wait at the same depths for every team and grow back after a trip home. You carry one at a time.
-   tank: more air now    fins: right goes two deeper and takes both treasures    lamp: works by itself, scares the monster once
-   clue: up to two wrong answers go away (alone only) */
+   They can be tapped at ANY time. What cannot help in this moment is `armed`: it starts with the next question. Nothing is wasted.
+   tank: more air now; if you forget it, it opens by itself when the air is gone
+   fins: the next right answer goes two deeper and takes both treasures; they stay on until then
+   lamp: works by itself, scares the monster once    clue: up to two wrong answers go away (alone only) */
 export const ITEMS = { solo: { 2: "clue", 3: "tank", 5: "fins", 7: "lamp" }, teams: { 2: "fins", 4: "tank", 6: "lamp" } };
 export const itemAt = (depth, solo) => ITEMS[solo ? "solo" : "teams"][depth] ?? null;
 export const useAt = (depth) => TUNE.use + TUNE.deeper * depth;
@@ -30,7 +32,7 @@ export function createDive({ deck, players = 1, length = "normal", speed = "norm
   const solo = players === 1, rounds = LENGTHS[length] ?? LENGTHS.normal, floor = TUNE.floor;
   const s = {
     phase: "ready", solo, floor, length, speed, paused: false, round: 0, maxShown: rounds, q: null, picked: null, left: 0, total: 0, gone: [], missed: [], end: null, outs: 0,
-    teams: Array.from({ length: players }, () => ({ depth: 0, air: 1, bag: [], bank: 0, dives: 0, right: 0, out: 0, result: null, home: false, item: null, taken: [], boost: false, keep: null })),
+    teams: Array.from({ length: players }, () => ({ depth: 0, air: 1, bag: [], bank: 0, dives: 0, right: 0, out: 0, result: null, home: false, item: null, taken: [], boost: false, armed: null, spent: false, keep: null })),
   };
   const say = (type, more = {}) => on({ type, state: s, ...more });
   const alive = () => s.teams.filter((t) => !t.out), carried = (t) => t.bag.reduce((a, b) => a + b, 0);
@@ -49,14 +51,17 @@ export function createDive({ deck, players = 1, length = "normal", speed = "norm
   }
   /* wrong: the clam shuts on the diver, and air bubbles away */
   function snap(i, late = false) {
-    const t = s.teams[i]; t.air = Math.max(0, t.air - TUNE.miss);
-    say("snap", { team: i, late, to: Math.min(floor, t.depth + 1), last: t.air <= 0 && t.item !== "lamp" }); breathe(i, true);
+    const t = s.teams[i]; t.air = Math.max(0, t.air - TUNE.miss); const spare = opens(t);
+    say("snap", { team: i, late, to: Math.min(floor, t.depth + 1), last: t.air <= 0 && t.item !== "lamp" }); if (spare) say("use", { team: i, item: "tank", auto: true }); else breathe(i, true);
   }
+  /* the spare tank opens by itself in the last moment */
+  function opens(t) { if (t.air > 0 || t.item !== "tank") return false; t.item = null; t.air = TUNE.tank; return true; }
   /* no air left: the lamp helps once, then the monster comes */
   function breathe(i, snapped = false) {
     const t = s.teams[i]; if (t.air > 0 || t.out) return;
+    if (opens(t)) { say("use", { team: i, item: "tank", auto: true }); return; }
     if (t.item === "lamp") { t.item = null; t.air = TUNE.lamp; say("saved", { team: i, snapped }); return; }
-    t.air = 0; t.out = s.outs + 1; t.lost = carried(t); t.bag = []; t.item = null; t.boost = false; say("eaten", { team: i, snapped });
+    t.air = 0; t.out = s.outs + 1; t.lost = carried(t); t.bag = []; t.item = t.armed = null; t.boost = false; say("eaten", { team: i, snapped });
   }
   function count() {
     const left = alive().length; s.outs = Math.max(0, ...s.teams.map((t) => t.out));
@@ -81,6 +86,7 @@ export function createDive({ deck, players = 1, length = "normal", speed = "norm
   function dive(i) {
     const t = s.teams[i], from = t.depth, got = [];
     for (let n = 0; n < (t.boost ? 2 : 1); n++) { if (n && t.depth >= floor) break; t.depth = Math.min(floor, t.depth + 1); got.push(t.depth); t.bag.push(t.depth); }
+    t.spent = t.boost && got.length > 1;
     say("dive", { team: i, from, got }); collect(i, from);
   }
   function next() {
@@ -92,16 +98,29 @@ export function createDive({ deck, players = 1, length = "normal", speed = "norm
     ask();
   }
   function ask() {
-    s.teams.forEach((t, i) => { if (t.home) surface(i); if (!t.depth && !t.out) t.air = 1; t.result = null; t.boost = false; t.keep = null; });
-    s.round++; s.picked = null; s.gone = []; s.q = deck.draw(); s.total = s.left = secondsFor(s.q, speed); s.paused = false; s.phase = "question"; say("question");
+    s.teams.forEach((t, i) => { if (t.home) surface(i); if (!t.depth && !t.out) t.air = 1; t.result = null; t.boost &&= !t.spent; t.spent = false; t.keep = null; });
+    s.round++; s.picked = null; s.gone = []; s.q = deck.draw(); s.total = s.left = secondsFor(s.q, speed); s.paused = false; s.phase = "question"; const now = wake(); say("question"); now.forEach((u) => say("use", u));
+  }
+  const hide = () => { s.gone = s.q.options.filter((o) => o !== s.q.answer).sort(() => Math.random() - 0.5).slice(0, Math.min(2, s.q.options.length - 2)); };
+  const canHide = () => !s.gone.length && s.q.options.length > 2;
+  /* a new question: what was tapped too early for the last one starts now */
+  function wake() {
+    const now = [];
+    s.teams.forEach((t, team) => {
+      const item = t.armed; if (!item || t.out || (item === "fins" ? t.boost : !canHide())) return;
+      t.armed = null; if (item === "fins") t.boost = true; else hide(); now.push({ team, item, armed: true });
+    });
+    return now;
   }
   function reveal() {
     if (s.phase !== "question" && s.phase !== "hold") return;
     s.phase = "reveal"; s.paused = false;
     if (speed === "off") { s.teams.forEach((t, i) => { if (!t.out) { t.air = Math.max(0, t.air - useAt(t.depth) * TUNE.calm); breathe(i); } }); if (count()) return; }
-    s.teams.forEach((t) => { t.keep = { depth: t.depth, bag: [...t.bag], item: t.item, taken: [...t.taken] }; });   // so a wrong tap can be undone
+    s.teams.forEach((t) => { t.keep = { depth: t.depth, bag: [...t.bag], item: t.item, armed: t.armed, taken: [...t.taken] }; });   // so a wrong tap can be undone
     say("reveal");
   }
+  /* does it help in this moment? */
+  const works = (t) => (t.item === "fins" ? !t.boost && ["question", "hold", "choose"].includes(s.phase) : s.phase === "question" && canHide());
   return {
     state: s, next, carried, risky, canGoHome, cost,
     /* deeper or home? Alone: after an answer. Teams: in the choose phase; a tap changes it back */
@@ -123,19 +142,16 @@ export function createDive({ deck, players = 1, length = "normal", speed = "norm
     mark(i, right = !s.teams[i]?.result) {
       const t = s.teams[i]; if (solo || !t || t.out || s.phase !== "reveal" || !!t.result === !!right) return;
       t.result = !!right;
-      if (right) dive(i); else { const from = t.depth; Object.assign(t, { depth: t.keep.depth, bag: [...t.keep.bag], item: t.keep.item, taken: [...t.keep.taken] }); say("undo", { team: i, from }); }
+      if (right) dive(i); else { const from = t.depth; Object.assign(t, { depth: t.keep.depth, bag: [...t.keep.bag], item: t.keep.item, armed: t.keep.armed, spent: false, taken: [...t.keep.taken] }); say("undo", { team: i, from }); }
     },
-    ready(i) {
-      const t = s.teams[i], item = t?.item, asking = s.phase === "question" && !s.paused;
-      return item === "tank" ? t.air < 0.98 && s.phase !== "over" : item === "clue" ? asking && !s.gone.length && s.q.options.length > 2 : item === "fins" ? (asking || s.phase === "hold") && t.depth < floor - 1 : false;
-    },
+    /* can team i use what it carries? Always, but the lamp works by itself, a tank needs room, and only one thing can wait for the next question */
+    ready(i) { const t = s.teams[i], item = t?.item; return !!item && item !== "lamp" && !t.out && s.phase !== "over" && (item === "tank" ? t.air < 0.98 : !t.armed || works(t)); },
     use(i) {
       const t = s.teams[i], item = t?.item; if (!this.ready(i)) return;
-      t.item = null; if (t.keep && s.phase === "reveal") t.keep.item = null;
-      if (item === "tank") t.air = Math.min(1, t.air + TUNE.tank);
-      if (item === "fins") t.boost = true;
-      if (item === "clue") s.gone = s.q.options.filter((o) => o !== s.q.answer).sort(() => Math.random() - 0.5).slice(0, Math.min(2, s.q.options.length - 2));
-      say("use", { team: i, item });
+      const now = item === "tank" || works(t); t.item = null;
+      if (s.phase === "reveal" && t.keep?.item) Object.assign(t.keep, { item: null, armed: now ? t.keep.armed : item });
+      if (!now) t.armed = item; else if (item === "tank") t.air = Math.min(1, t.air + TUNE.tank); else if (item === "fins") t.boost = true; else hide();
+      say("use", { team: i, item, later: !now });
     },
     pause(yes = !s.paused) { if (s.phase === "question" && speed !== "off") { s.paused = !!yes; say("pause"); } },
     tick(dt) {

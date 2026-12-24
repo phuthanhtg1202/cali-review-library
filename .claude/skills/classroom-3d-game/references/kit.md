@@ -7,7 +7,7 @@ A game is five small files on top of the kit: `rules.js` (no 3D), `world.js` (th
 |---|---|
 | `shell.js` | the whole page: menu, units, card, clock, team chips, marking, power-up buttons, keys, saved choices, end screen |
 | `game.css` | its look at every screen size; a game's `style.css` only sets colours (and its own small extras) |
-| `friends.js` | the four furry friends: every joint is a spring; poses, jumps, swims, faces |
+| `friends.js` | moves any cast from `art/workshop.py`: every joint is a spring; poses, jumps, swims, faces. `castFiles(folder)` |
 | `powers.js` | power-ups in bubbles and their shapes: `ice shield rocket clue tank fins lamp` |
 | `questions.js` | any unit's questions in one shape; no repeats; missed ones come back after four others |
 | `stage.js`, `film.js` | drawing, light, shadows, glow, four levels of detail that drop by themselves on a slow computer |
@@ -19,9 +19,18 @@ A game is five small files on top of the kit: `rules.js` (no 3D), `world.js` (th
 ## Rules a game must have
 `createX({ deck, players, on, ... })` gives `state, next, answer, hold, reveal, mark, pause, tick, ready, use, ranking, winners`.
 `state` needs `phase, solo, speed, paused, round, q, picked, left, total, gone, missed, end, teams[]`; a team needs
-`right, out, result`, and `item, boost` when there are power-ups. `phase`: ready, question, hold, reveal, over, plus your own.
+`right, out, result`, and `item, armed, boost` when there are power-ups. `phase`: ready, question, hold, reveal, over, plus your own.
 Events go out through `on({ type, state, team })`: always `question, hold, reveal, over, pause`; `item` and `use` for power-ups; the
 rest are yours. **Results count only on `next()`**, so the teacher can undo a wrong tap, power-up and all.
+
+## Power-ups that are easy to use
+The child has a question to read, so using a power-up may not need good timing. Both games do it like this; keep it so:
+- `ready(i)` is true at any time, also while the answer is shown. What cannot help now goes into `team.armed` and starts with the next
+  question (`wake()`); `use` then comes twice: first with `later: true`, then with `armed: true`.
+- A boost stays on after a wrong answer, until a right one has used it. A clue waits for a question with enough answers.
+- What saves you (ice, tank) works by itself in the last moment: `use` with `auto: true`.
+- In `powers.js` each one has `en, vi, color, say, viet` (the list before the game), `tip` (on the button), `on` (after the tap),
+  `wait` (why not now), `auto` (no button). The shell draws the button: wide beside the chip for one player, one in every team's chip.
 
 ## Hooks (`createShell({ hooks })`)
 - Must: `build(again)`, `aim(now)`, `create({ deck, on })`, `opening()` → `{ seconds, script: [[seconds left, job]] }`,

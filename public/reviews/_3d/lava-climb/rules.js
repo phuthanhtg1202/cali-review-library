@@ -13,8 +13,11 @@ export const TUNE = {
 };
 /* One touch of the lava and you are out: no lives. Alone the game is over; with teams the others go on, and the last one left wins. */
 /* Power-ups wait on the same ledges for every team, so it is fair. You carry one at a time; what you cannot take stays there.
-   ice: the lava stops for this question    shield: works by itself, saves you once from a broken rock or the lava
-   rocket: right goes up 2 more             clue: up to two wrong answers go away (alone only) */
+   They can be tapped at ANY time. What cannot help in this moment is `armed`: it starts with the next question. Nothing is wasted.
+   ice: the lava stops for a question; if you forget it, it freezes by itself when the lava touches you
+   shield: works by itself, saves you once from a broken rock or the lava
+   rocket: the next right answer goes up 2 more; it stays on until then
+   clue: up to two wrong answers go away (alone only) */
 export const ITEMS = { solo: ["ice", "clue", "shield", "rocket"], teams: ["ice", "rocket", "shield"] };
 export const itemAt = (ledge, solo) => { const list = solo ? ITEMS.solo : ITEMS.teams, n = (ledge - TUNE.itemFirst) / TUNE.itemEvery; return n >= 0 && Number.isInteger(n) ? list[n % list.length] : null; };
 
@@ -28,7 +31,7 @@ export function createClimb({ deck, players = 1, height = 12, speed = "normal", 
   const s = {
     phase: "ready", solo, height, speed, paused: false, round: 0, maxRounds: height * 2, q: null, picked: null, left: 0, total: 0,
     lava: TUNE.lavaStart, isLeap: false, frozen: false, gone: [], missed: [], end: null, outs: 0,
-    teams: Array.from({ length: players }, () => ({ steps: 0, base: 0, out: 0, right: 0, leap: false, result: null, worth: 1, item: null, taken: [], boost: false, keep: null })),
+    teams: Array.from({ length: players }, () => ({ steps: 0, base: 0, out: 0, right: 0, leap: false, result: null, worth: 1, item: null, taken: [], boost: false, armed: null, keep: null })),
   };
   const say = (type, more = {}) => on({ type, state: s, ...more });
   const alive = () => s.teams.filter((t) => !t.out);
@@ -58,7 +61,7 @@ export function createClimb({ deck, players = 1, height = 12, speed = "normal", 
     say("fall", { team: i, from, moved: from - t.steps, late, into });
     if (into) caught(i, from);                                                       // nothing below but lava
   }
-  function caught(i, from = null) { const t = s.teams[i]; t.out = s.outs + 1; t.item = null; t.boost = false; say("caught", { team: i, from }); }
+  function caught(i, from = null) { const t = s.teams[i]; t.out = s.outs + 1; t.item = t.armed = null; t.boost = false; say("caught", { team: i, from }); }
   /* after someone was caught: is it over? */
   function count() {
     const left = alive().length; s.outs = Math.max(0, ...s.teams.map((t) => t.out));
@@ -85,27 +88,39 @@ export function createClimb({ deck, players = 1, height = 12, speed = "normal", 
     if (s.round >= s.maxRounds) return finish("rounds");
     s.round++;
     const top = lead();
-    s.teams.forEach((t) => { t.result = null; t.leap = t.boost = false; t.base = t.steps; t.worth = top - t.steps >= TUNE.behind ? 2 : 1; });
+    s.teams.forEach((t) => { t.boost &&= !t.result; t.result = null; t.leap = false; t.base = t.steps; t.worth = top - t.steps >= TUNE.behind ? 2 : 1; });
     s.q = null; s.picked = null; s.frozen = false; s.gone = [];
     s.isLeap = s.round % TUNE.leapEvery === 0;
     if (s.isLeap) { s.phase = "leap"; say("leap"); } else ask();
   }
   function ask() {
     s.q = deck.draw(); s.total = s.left = secondsFor(s.q, speed); s.paused = false; s.phase = "question";
-    say("question");
+    const now = wake(); say("question"); now.forEach((u) => say("use", u));
+  }
+  const hide = () => { s.gone = s.q.options.filter((o) => o !== s.q.answer).sort(() => Math.random() - 0.5).slice(0, Math.min(2, s.q.options.length - 2)); };
+  const canHide = () => !s.gone.length && s.q.options.length > 2;
+  /* a new question: what was tapped too early for the last one starts now */
+  function wake() {
+    const now = [];
+    s.teams.forEach((t, team) => {
+      const item = t.armed; if (!item || t.out || (item === "rocket" ? t.boost : item === "clue" ? !canHide() : s.frozen)) return;
+      t.armed = null; if (item === "rocket") t.boost = true; if (item === "ice") s.frozen = true; if (item === "clue") hide(); now.push({ team, item, armed: true });
+    });
+    return now;
   }
   const gain = (t) => Math.min(height - t.base, (t.leap ? TUNE.leap : t.worth) + (t.boost ? TUNE.rocket : 0));
   function reveal() {
     if (s.phase !== "question" && s.phase !== "hold") return;
     s.phase = "reveal"; s.paused = false;
     if (speed === "off" && !s.frozen) s.lava += TUNE.calmRise;
-    s.teams.forEach((t) => { t.keep = { item: t.item, taken: [...t.taken] }; });   // so a wrong tap can be undone
+    s.teams.forEach((t) => { t.keep = { item: t.item, armed: t.armed, taken: [...t.taken] }; });   // so a wrong tap can be undone
     say("reveal");
   }
   function burn() {
     let hit = false;
     s.teams.forEach((t, i) => {
       if (t.out || !under(t)) return;
+      if (t.item === "ice" && !s.frozen) { t.item = null; s.frozen = true; s.lava = Math.min(s.lava, t.steps - TUNE.touch - 0.05); if (t.keep) t.keep.item = null; say("use", { team: i, item: "ice", auto: true }); return; }
       if (t.item !== "shield") { hit = true; caught(i); return; }
       const from = t.steps; t.item = null;
       t.steps = t.base = Math.min(height - 1, Math.floor(s.lava) + TUNE.clear);
@@ -113,6 +128,8 @@ export function createClimb({ deck, players = 1, height = 12, speed = "normal", 
     });
     if (hit) count();
   }
+  /* does it help in this moment? */
+  const works = (t) => (t.item === "rocket" ? !t.boost && ["question", "hold", "leap"].includes(s.phase) : t.item === "ice" ? !s.frozen && (s.phase === "question" || (s.phase === "hold" && speed === "off")) : s.phase === "question" && canHide());
   return {
     state: s, next,
     setLeap(i, yes) { if (s.phase === "leap" && s.teams[i] && !s.teams[i].out) { s.teams[i].leap = !!yes; say("choose", { team: i }); if (solo) ask(); } },
@@ -133,23 +150,19 @@ export function createClimb({ deck, players = 1, height = 12, speed = "normal", 
       const t = s.teams[i];
       if (solo || !t || t.out || s.phase !== "reveal" || !!t.result === !!right) return;
       t.result = !!right; t.steps = t.base + (right ? gain(t) : 0);
-      if (!right) { t.item = t.keep.item; t.taken = [...t.keep.taken]; }
+      if (!right) { t.item = t.keep.item; t.armed = t.keep.armed; t.taken = [...t.keep.taken]; }
       say("climb", { team: i, undo: !right });
       if (right) collect(i, t.base);
     },
-    /* can team i use what it carries now? The shield works by itself */
-    ready(i) {
-      const item = s.teams[i]?.item, asking = s.phase === "question" && !s.paused;
-      return item === "ice" ? asking && !s.frozen : item === "clue" ? asking && !s.gone.length && s.q.options.length > 2 : item === "rocket" ? asking || s.phase === "hold" : false;
-    },
+    /* can team i use what it carries? Always, but the shield works by itself, and only one thing can wait for the next question */
+    ready(i) { const t = s.teams[i]; return !!t?.item && t.item !== "shield" && !t.out && s.phase !== "over" && (!t.armed || works(t)); },
     use(i) {
       const t = s.teams[i], item = t?.item;
       if (!this.ready(i)) return;
-      t.item = null;
-      if (item === "ice") s.frozen = true;
-      if (item === "rocket") t.boost = true;
-      if (item === "clue") s.gone = s.q.options.filter((o) => o !== s.q.answer).sort(() => Math.random() - 0.5).slice(0, Math.min(2, s.q.options.length - 2));
-      say("use", { team: i, item });
+      const now = works(t); t.item = null;
+      if (s.phase === "reveal" && t.keep?.item) Object.assign(t.keep, { item: null, armed: item });
+      if (!now) t.armed = item; else if (item === "ice") s.frozen = true; else if (item === "rocket") t.boost = true; else hide();
+      say("use", { team: i, item, later: !now });
     },
     pause(yes = !s.paused) { if (s.phase === "question" && speed !== "off") { s.paused = !!yes; say("pause"); } },
     tick(dt) {

@@ -1,3 +1,4 @@
 /* Lava Climb: its colours. Everything else is in ../lib/game.css. */
 @import url("../lib/game.css");
 :root { --ink: #2a1319; --paper: #fff8ec; --stone: #f0e0cf; --go: #7a1f12; --night: #3a1822; --edge: #6b1c10; --line: #3a1018; --clock: #e07b1a; }
+.teams .solo .n { grid-row: 1 / 3; }

@@ -98,6 +98,7 @@ export function createShell(cfg) {
   function free() {
     const c = card.getBoundingClientRect(), side = c.left > innerWidth * 0.3, menu = document.body.classList.contains("menu");
     const head = (menu ? $("title") : $("teams")).getBoundingClientRect(), gauge = $("gauge"), edge = !menu && gauge?.offsetWidth ? 52 : 0;
+    if (!menu && gauge) gauge.style.top = Math.round(head.bottom + (innerHeight < 480 ? 6 : 16)) + "px";    // the height bar starts below the teams, however tall their boxes are
     return side ? { left: edge, right: c.left, top: innerHeight < 480 && menu ? 0 : head.bottom, bottom: innerHeight } : { left: 0, right: innerWidth, top: head.bottom, bottom: c.top };
   }
 
@@ -117,15 +118,19 @@ export function createShell(cfg) {
   function chips(e = {}) {
     const s = game.state;
     const slot = (t, i) => {
-      const kind = t.boost ? cfg.powers.boost : t.item, p = POW[kind];
-      if (!kind || (!t.boost && coming[i].some((c) => c.item === kind))) return `<span class="pow empty"></span>`;
-      const pic = `<img src="${icon(kind)}" alt="">`, w = `${p.en}: ${p.say}`;
-      return t.boost || p.auto ? `<span class="pow on" role="img" aria-label="${t.boost ? `${p.en} ready` : w}">${pic}</span>` : `<button type="button" class="pow" data-use="${i}" style="--c:${p.color}" aria-label="${s.solo ? "" : `${name(i)}, `}${w}" title="${w} (${s.solo ? "S" : "QWER"[i]})" ${game.ready(i) ? "" : "disabled"}>${pic}</button>`;
+      /* in the hand: a big button that says its name and what it does. After the tap: it is on, and waits for its moment */
+      const waits = t.boost && !(t.result && t.spent !== false) ? cfg.powers.boost : t.armed, held = t.item && !coming[i].some((c) => c.item === t.item) ? t.item : null, kind = held ?? waits, p = POW[kind];
+      if (!kind) return `<span class="pow empty"></span>`;
+      const lit = !held, can = !lit && !p.auto && game.ready(i), words = lit ? p.on : !can && p.wait ? p.wait : p.tip;
+      const tap = can ? ["Tap!", "Chạm!"] : lit ? ["It’s on!", "Đã bật!"] : p.auto ? ["By itself", "Tự động"] : ["Not yet", "Chưa cần"];
+      const pic = `<span class="face"><img src="${icon(kind)}" alt="">${held && waits ? `<img class="also" src="${icon(waits)}" alt="">` : ""}</span>`, text = s.solo ? `<span class="what"><b>${can ? "Tap: " : ""}${p.en}</b><small>${words[0]}</small><small lang="vi">${words[1]}</small></span>` : `<span class="what"><b>${p.en}</b><small>${tap[0]} <i lang="vi">${tap[1]}</i></small></span>`;
+      const w = `${s.solo ? "" : `${name(i)}, `}${p.en}: ${lit ? words[0] : p.say}`;
+      return lit || p.auto ? `<span class="pow ${lit ? "on" : "auto"}" style="--c:${p.color}" role="img" aria-label="${w}">${pic}${text}</span>` : `<button type="button" class="pow" data-use="${i}" style="--c:${p.color}" aria-label="${w}" title="${s.solo ? "S" : "QWER"[i]}" ${can ? "" : "disabled"}>${pic}${text}</button>`;
     };
     const mood = { climb: "up", got: "got", ...cfg.chipMoods };
     $("teams").innerHTML = s.teams.map((t, i) => {
       const [label, number, more = ""] = hooks.chip(t, i);
-      return `<li style="${tint(i)}" class="${t.out ? "out" : ""} ${e.team === i ? mood[e.type] || "" : ""}"><span class="n">${label}<b>${number}</b></span>${t.out ? `<span class="lost">Out${vi("Bị loại")}</span>` : cfg.powers ? slot(t, i) : ""}${more}</li>`;
+      return `<li style="${tint(s.solo ? opts.who : i)}" class="${s.solo && cfg.powers ? "solo" : ""} ${t.out ? "out" : ""} ${e.team === i ? mood[e.type] || "" : ""}"><span class="n">${label}<b>${number}</b></span>${t.out ? `<span class="lost">Out${vi("Bị loại")}</span>` : cfg.powers ? slot(t, i) : ""}${more}</li>`;
     }).join("");
     hooks.chips?.(e);
   }
@@ -134,8 +139,8 @@ export function createShell(cfg) {
   function arrive(i, pop) {
     for (const got of coming[i].filter((c) => !c.sent)) {
       const { item } = got, p = POW[item], img = document.createElement("img"), at = pop(got); got.sent = true; sound.power(); rig.bump(0.12);
-      shout(game.state.solo ? `${p.en}!` : `${name(i)}: ${p.en}!`, game.state.solo ? p.viet : `Đội ${TEAMS[i][1]}: ${p.vi}`, { seconds: 2.6, more: game.state.solo ? p.say : "" });
-      const slot = $("teams").children[i]?.querySelector(".pow");
+      shout(game.state.solo ? `${p.en}!` : `${name(i)}: ${p.en}!`, game.state.solo ? p.viet : `Đội ${TEAMS[i][1]}: ${p.vi}`, { seconds: 2.6, more: game.state.solo ? p.say : p.auto ? "" : "Tap it any time." });
+      const slot = $("teams").children[i]?.querySelector(".pow .face, .pow");
       const show = () => { img.remove(); coming[i] = coming[i].filter((c) => c !== got); if (game) chips({ type: "got", team: i }); };
       if (!at || !slot || still()) { show(); continue; }
       at.project(stage.camera); const x = ((at.x + 1) / 2) * innerWidth, y = ((1 - at.y) / 2) * innerHeight, b = slot.getBoundingClientRect(), X = b.left + b.width / 2 - x, Y = b.top + b.height / 2 - y;
@@ -173,7 +178,7 @@ export function createShell(cfg) {
     card.innerHTML = `${toolbar(s)}${s.q && s.speed !== "off" ? `<div class="time" id="time"><i></i></div>` : ""}${body}<div class="foot">${foot}</div>`;
     if (s.q?.image && $("pic")) {
       const q = s.q, src = link(opts.unit, q.image);
-      realPicture(src).then((ok) => { if (ok && game?.state.q === q && $("pic")) { $("pic").onload = () => { fit(); hooks.aim(); }; $("pic").src = src; $("pic").classList.add("on"); } });
+      realPicture(src).then((ok) => { if (ok && game?.state.q === q && $("pic")) { const im = $("pic"); im.onload = () => { im.classList.add("on"); if (im.isConnected) { fit(); hooks.aim(); } }; im.src = src; } });
     }
     card.classList.toggle("done", s.phase === "hold" || s.phase === "reveal");
     bar(); fit();
@@ -235,7 +240,7 @@ export function createShell(cfg) {
     document.body.classList.remove("menu"); chips();
     const own = hooks.intro?.() ?? {}, solo = +opts.players === 1, P = cfg.powers?.list(solo) ?? [];
     card.innerHTML = `<div class="ask"><p class="prompt">${say(own.head ?? ["Ready?", "Sẵn sàng chưa?"])}</p>${own.body ?? ""}<p class="note">${solo ? `Tap an answer, or press A, B, C or D.${vi("Chạm vào đáp án, hoặc nhấn A, B, C, D.")}` : `Everyone answers every question. Hold up A, B, C or D.${vi("Tất cả các đội cùng trả lời. Giơ A, B, C hoặc D.")}`}</p>
-      ${P.length ? `<ul class="powers">${P.map((k) => `<li><img src="${icon(k)}" alt=""><span><b>${POW[k].en}.</b> ${POW[k].say}${vi(POW[k].viet)}</span></li>`).join("")}</ul>` : ""}</div><div class="foot">${button("skip", "Start now", "Vào luôn", "go")}</div>`;
+      ${P.length ? `<p class="note">Power-ups: tap them any time.${vi("Vật phẩm: chạm vào lúc nào cũng được.")}</p><ul class="powers">${P.map((k) => `<li><img src="${icon(k)}" alt=""><span><b>${POW[k].en}.</b> ${POW[k].say}${vi(POW[k].viet)}</span></li>`).join("")}</ul>` : ""}</div><div class="foot">${button("skip", "Start now", "Vào luôn", "go")}</div>`;
     fit(); intro = 0; hooks.aim(true);
     const film = still() ? null : hooks.opening?.(); if (!film) { game.next(); return; }
     intro = film.seconds; script = film.script ?? [];

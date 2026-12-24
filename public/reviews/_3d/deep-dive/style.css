@@ -1,7 +1,8 @@
 /* Deep Dive: its colours, and the air and bag of every team. Everything else is in ../lib/game.css. */
 @import url("../lib/game.css");
 :root { --ink: #0f2438; --paper: #f7fcff; --stone: #dcebf3; --go: #0b5c86; --night: #0b2c4a; --edge: #083f5e; --line: #0b2c4a; --clock: #1a9bc9; --dim: #cfdde6; --bag-lit: #2f7fb0; --bag: #124a78; --bag-dark: #08263f; }
-.sea { grid-area: 2 / 1 / 3 / 3; display: flex; align-items: center; gap: .4em; padding: .12em 0 .2em; min-width: 0; }
+.teams .pow, .teams .lost { grid-area: 3 / 1; } .teams .solo .pow, .teams .solo .lost { grid-area: 1 / 2 / 3 / 3; }
+.sea { grid-area: 2 / 1; display: flex; align-items: center; gap: .4em; padding: .12em 0 .2em; min-width: 0; }
 .bagged { flex: none; font-weight: 800; background: #ffe39a; color: #4a2c00; border-radius: 99px; padding: 0 .5em; line-height: 1.45; min-width: 2.6em; text-align: center; }
 .bagged.none { background: var(--stone); color: #35516a; }
 .air { flex: 1; height: 12px; border-radius: 99px; background: #0f243822; box-shadow: inset 0 0 0 1.5px #0f243855; overflow: hidden; min-width: 24px; } .air i { display: block; height: 100%; border-radius: 99px; background: #1f9ed0; transform-origin: left; transition: background .4s; } .air.low i { background: #d8481c; }
@@ -10,8 +11,8 @@
 .teams li:nth-child(1):nth-last-child(4), .teams li:nth-child(1):nth-last-child(4) ~ li { padding-inline: .45em; column-gap: .25em; & .n { gap: .2em; & b { font-size: 1.28em; } } }
 .teams li.out .sea { visibility: hidden; }
 /* three or four teams on a small screen: bag over air, beside the power-up */
-@container (max-width: 560px) {
-  .teams li:nth-child(1):nth-last-child(n+3), .teams li:nth-child(1):nth-last-child(n+3) ~ li { grid-template-columns: 1fr auto; column-gap: 3px; & .n { grid-column: 1 / 3; } & .pow, & .lost { grid-area: 2 / 2; } & .lost { grid-column: 1 / 3; } & .sea { grid-area: 2 / 1; justify-self: stretch; flex-direction: column; align-items: stretch; gap: 4px; padding: 0; } & .bagged { padding: 0; min-width: 0; font-size: 13px; } & .air { flex: none; min-width: 0; } }
+@container (max-width: 499px) {
+  .teams li:nth-child(1):nth-last-child(n+3), .teams li:nth-child(1):nth-last-child(n+3) ~ li { grid-template-columns: 1fr auto; column-gap: 3px; & .n { grid-column: 1 / 3; } & .pow, & .lost { grid-area: 2 / 2; } & .pow { width: 46px; } & .lost { grid-column: 1 / 3; } & .sea { grid-area: 2 / 1; justify-self: stretch; flex-direction: column; align-items: stretch; gap: 4px; padding: 0; } & .bagged { padding: 0; min-width: 0; font-size: 13px; } & .air { flex: none; min-width: 0; } }
 }
 .plan .warn [lang="vi"] { font-size: .85em; } @media (max-width: 600px) { .plan { grid-template-columns: 1fr 1fr; } }
 .tight .plan { display: none; }   /* a very small phone: the chips on top already show every bag and all the air */

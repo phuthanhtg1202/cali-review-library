@@ -5,7 +5,7 @@ import * as THREE from "three";
 import { clear } from "../lib/stage.js";
 import { still } from "../lib/motion.js";
 import { createParticles } from "../lib/particles.js";
-import { createFriend, friendFile, FRIENDS } from "../lib/friends.js";
+import { createFriend, castFiles } from "../lib/friends.js";
 import { scenes } from "./scenes.js";
 import { createPowers, bubbleMaterial } from "../lib/powers.js";
 import { POWERS } from "./powers.js";
@@ -25,7 +25,7 @@ let kit = null;
 export async function loadKit(renderer) {
   if (kit) return kit;
   const T = new THREE.TextureLoader(), G = new THREE.GLTFLoader();
-  const [rock, bumps, flow, ...friends] = await Promise.all([...["rock", "bumps", "flow"].map((n) => T.loadAsync(new URL(`../art/${n}.webp`, import.meta.url).href)), ...FRIENDS.map((n) => G.loadAsync(friendFile(n)))]);
+  const [rock, bumps, flow, ...friends] = await Promise.all([...["rock", "bumps", "flow"].map((n) => T.loadAsync(new URL(`../art/${n}.webp`, import.meta.url).href)), ...castFiles().map((f) => G.loadAsync(f))]);
   rock.colorSpace = THREE.SRGBColorSpace;
   for (const t of [rock, bumps, flow]) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.keep = true; t.anisotropy = 4; }
   /* what shiny things reflect: blue light from the opening above, fire below */

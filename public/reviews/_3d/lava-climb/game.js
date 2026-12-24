@@ -184,8 +184,8 @@ function heard(e) {
   if (e.type === "saved") { sound.shield(); if (settled(i, s.teams[i].steps)) act3d(i, actor(i).saved()); world.shield(i, "off"); shout(s.solo ? "The shield saved you!" : `The shield saved ${name(i)}!`, s.solo ? "Khiên đã cứu em!" : `Khiên đã cứu đội ${TEAMS[i][1]}!`); }
   if (e.type === "item") { if (still() || !actor(i).busy) pickUp(i); }
   if (e.type === "use") {
-    const p = POWERS[e.item];
-    if (e.item === "ice") { sound.freeze(); rig.bump(0.25); shout("The lava is frozen!", "Dung nham đóng băng rồi!"); }
+    if (e.later) { sound.power(); shout(s.solo ? `${POWERS[e.item].en} is on!` : `${name(i)}: ${POWERS[e.item].en} is on!`, "Đã bật cho câu sau!"); actor(i).kick("squash", 5); return; }
+    if (e.item === "ice") { sound.freeze(); rig.bump(0.25); shout(e.auto ? "Just in time! The ice stops the lava!" : "The lava is frozen!", e.auto ? "Vừa kịp! Băng chặn dung nham rồi!" : "Dung nham đóng băng rồi!"); }
     if (e.item === "rocket") { sound.rocket(); shout(s.solo ? "Rocket ready!" : `${name(i)}: rocket ready!`, "Tên lửa sẵn sàng!"); actor(i).kick("squash", 5); }
     if (e.item === "clue") { sound.power(); shout(s.gone.length > 1 ? "Two wrong answers are gone!" : "One wrong answer is gone!", s.gone.length > 1 ? "Bớt hai đáp án sai rồi!" : "Bớt một đáp án sai rồi!"); }
   }

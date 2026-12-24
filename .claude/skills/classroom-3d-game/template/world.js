@@ -2,14 +2,14 @@
    Everything the rules say has ONE exact place: spot(team, step). Friends always end there. */
 import * as THREE from "three";
 import { clear } from "../lib/stage.js";
-import { createFriend, friendFile, FRIENDS } from "../lib/friends.js";
+import { createFriend, castFiles } from "../lib/friends.js";
 import { createParticles } from "../lib/particles.js";
 import { scenes } from "./scenes.js";
 export const RISE = 1.1, BACK = 1.5, LANE = 2.4;
 let kit = null;
 export async function loadKit(renderer) {
   if (kit) return kit;
-  const G = new THREE.GLTFLoader(), all = await Promise.all(FRIENDS.map((n) => G.loadAsync(friendFile(n))));
+  const G = new THREE.GLTFLoader(), all = await Promise.all(castFiles().map((f) => G.loadAsync(f)));
   const friends = all.map((g, i) => { g.model = g.scene; const c = createFriend(g, { seed: i + 1, scenes }); c.group.traverse((o) => { if (o.geometry) o.geometry.keep = true; if (o.material) o.material.keep = true; }); return c; });
   /* what shiny things reflect: a bright sky over a warm ground. `keep`: shared by every game, so clear() leaves it alone */
   const room = new THREE.Scene(), p = new THREE.PMREMGenerator(renderer); room.add(new THREE.Mesh(new THREE.SphereGeometry(10, 24, 16), new THREE.ShaderMaterial({ side: THREE.BackSide, vertexShader: "varying vec3 d; void main(){ d = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }", fragmentShader: "varying vec3 d; void main(){ gl_FragColor = vec4(mix(vec3(.5,.42,.34), vec3(1.5,1.9,2.4), smoothstep(-.2, .8, normalize(d).y)), 1.); }" })));

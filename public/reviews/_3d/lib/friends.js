@@ -1,4 +1,4 @@
-/* The four friends: sculpted bodies with fur, living eyes and a face, on a skeleton where every joint is a spring.
+/* A cast of friends: sculpted bodies with fur or smooth skin, living eyes and a face, on a skeleton where every joint is a spring.
    Nobody draws the in-between pictures: a pose only says where each joint WANTS to be, and the springs overshoot, wobble and
    settle. That is where the bounce comes from. Where a friend stands is never left to a spring: jumps are exact arcs and
    swims are exact curves.
@@ -12,7 +12,8 @@ import { plain } from "./powers.js";
 const TAU = Math.PI * 2;
 
 export const FRIENDS = ["blue", "red", "yellow", "green"];
-export const friendFile = (name) => new URL(`../art/${name}.glb`, import.meta.url).href;
+/* the first cast (Lava Climb's); every other game sculpts its own four and gives its own folder: castFiles(new URL("./art/", import.meta.url)) */
+export const castFiles = (folder = new URL("../art/", import.meta.url)) => FRIENDS.map((name) => new URL(`${name}.glb`, folder).href);
 export const hash3 = `float hash3(vec3 p){ p = fract(p * vec3(.1031,.1030,.0973)); p += dot(p, p.yxz + 33.33); return fract((p.x + p.y) * p.z); }`;
 
 const G = 17;                                                     // gravity of this world, in units per second squared
@@ -133,7 +134,7 @@ export function createFriend(gltf, { shells = 18, seed = 1, paint = plain, scene
   group.add(model);
   let skin = null; const bone = {};
   model.traverse((o) => { if (o.isSkinnedMesh) skin = o; if (o.isBone) bone[o.name] = o; });
-  meta.furry = meta.mouth && meta.nose.r > 0;                       // the green one is smooth like a lizard
+  meta.furry = meta.fur ?? meta.nose.r > 0;                        // the green climber is smooth like a lizard; a cast can say it itself
   const u = { uMouth: { value: new THREE.Vector4(0.5, 0.1, 1, 0) }, uMouthAt: { value: new V3(meta.mouth.y, meta.mouth.w, 1) }, uWind: { value: new V3() }, uSoot: { value: 0 } };
   const fur = body(skin, meta, shells, u, paint);
 
@@ -270,12 +271,13 @@ export function createFriend(gltf, { shells = 18, seed = 1, paint = plain, scene
       else if (!m.carry) { S.armL.goal = -0.32 + Math.sin(stroke * 0.5) * 0.2; S.armR.goal = -0.32 + Math.sin(stroke * 0.5 + 0.5) * 0.2; S.swingL.goal = 0.25 + Math.cos(stroke * 0.5) * 0.35; S.swingR.goal = 0.25 + Math.cos(stroke * 0.5 + 0.5) * 0.35; }
     }
   }
+  const reach = meta.arm ?? 1, fold = meta.elbow ?? 1;                // short arms or big claws: smaller swings, so the face stays free
   function draw() {
     const s = (k) => S[k].x, q = clamp(s("squash"), -0.52, 0.36), y = 1 + q, w = 1 / Math.sqrt(y);
     bone.hips.scale.set(w, y, w); bone.hips.position.set(0, rest.hips.y * y + s("hop") * 0.1, 0); bone.hips.rotation.set(s("lean") * 0.5, s("twist") + s("turn") * 0.15, s("tilt") * 0.6);
     bone.spine.rotation.set(s("lean") * 0.5, s("turn") * 0.2, s("tilt") * 0.5); bone.head.rotation.set(s("nod"), s("turn") * 0.75, s("roll") + s("tilt") * 0.3);
     for (const [k, d] of [["L", 1], ["R", -1]]) {
-      bone[`arm${k}`].rotation.set(0, s(`swing${k}`) * d, (s(`arm${k}`) + 0.32) * d, "YZX"); bone[`fore${k}`].rotation.set(0, -s(`elbow${k}`) * d, s(`elbow${k}`) * 0.25 * d); bone[`hand${k}`].rotation.set(0, 0, (s(`hand${k}`) - S[`arm${k}`].v * 0.03) * d);
+      bone[`arm${k}`].rotation.set(0, s(`swing${k}`) * d, (s(`arm${k}`) + 0.32) * d * reach, "YZX"); bone[`fore${k}`].rotation.set(0, -s(`elbow${k}`) * d * fold, s(`elbow${k}`) * 0.25 * d * fold); bone[`hand${k}`].rotation.set(0, 0, (s(`hand${k}`) - S[`arm${k}`].v * 0.03) * d);
       const f = bone[`foot${k}`]; f.position.set(rest[`foot${k}`].x + s(`foot${k}x`) + (w - 1) * 0.12 * d, rest[`foot${k}`].y + s(`foot${k}y`), rest[`foot${k}`].z + s(`foot${k}z`)); f.rotation.set(s(`foot${k}p`), 0.12 * d, 0);
     }
     for (const k in soft) bone[k].rotation.set(soft[k].x.x, 0, soft[k].z.x);

@@ -15,7 +15,7 @@ node .claude/skills/classroom-3d-game/scripts/new-game.mjs . runaway-train "Runa
 ```
 
 This makes `public/reviews/_3d/runaway-train/` and `scripts/test-runaway-train.cjs`: a whole small game that already
-works, in boxes, with the menu, all units, one to four teams, clock, marking, end screen, furry friends and tests.
+works, in boxes, with the menu, all units, one to four teams, clock, marking, end screen, characters (Lava Climb's, only until the new game has its own) and tests.
 Then change it piece by piece, and never leave it broken.
 
 | Step | Do | Read |
@@ -23,7 +23,7 @@ Then change it piece by piece, and never leave it broken.
 | 1. Plan | Fill in the one-page design; tell the user in a few lines | `references/game-design.md`, `references/games.md` |
 | 2. Rules | Rewrite `rules.js`, simulate children until the risk is a real choice | `references/game-design.md` |
 | 3. World and scenes | `world.js`, `scenes.js`: every rule event becomes a little scene | `references/kit.md`, `references/physics-and-motion.md` |
-| 4. Art | Sculpt the danger, the ground and the prizes; light them | `references/art.md` |
+| 4. Art | Sculpt this game's own four characters, the danger, the ground and the prizes; light them | `references/art.md` |
 | 5. Power-ups, sound, opening, ending | `powers.js`, icons, `opening()`, `ending()` | `references/kit.md` |
 | 6. Test | Every screen, every unit, no flashing, then look at pictures yourself | `references/sound-speed-testing.md`, `references/layout.md` |
 | 7. Show | A private preview. Link it from unit pages only when the user agrees | |
@@ -52,9 +52,11 @@ The user's own words, about the first versions:
   spring, the bounciness, game must be more dramatic"*. So boxes are for you, not for showing.
 - *"there must be powerup icons, lava must rise faster, rocks must break when answers are wrong"*.
 - *"as long as lava engulf the character that character loses"*. So no lives: one touch, you see it happen, you are out.
+- *"Powerups are a bit hard to use, and I want you to design new characters (take inspiration from the review) for each game"*.
 
 What that means each time:
-- **Characters with a face, fur and weight.** The four friends are ready in the kit. The game's own creature (a monster, a
+- **Every game has its own four characters, taken from the review units** (a unit's place, words or guide), each with a face, a
+  silhouette you know from far away and one thing it wears. How: `references/art.md`. The game's own creature (a monster, a
   giant, a dragon) is sculpted with a face too.
 - **Every move has four parts:** gather (squash), launch (stretch), air, landing (deep squash, bounce, joy). The place
   answers: ledges dip, dust flies, bubbles rise.
@@ -63,6 +65,8 @@ What that means each time:
   last one left wins.
 - **Power-ups are seen, then used:** they wait in bubbles in the same places for every team, the bubble pops when the
   friend arrives, the icon flies to the team's bag. The icon is a photograph of the 3D shape.
+- **Power-ups are easy:** a big button with the name and what it does; it works whenever it is tapped, stays on until it has
+  helped, and what could save you works by itself at the last moment. A child must never need the right second.
 - **The place acts:** it changes as danger grows and as the game goes on (Deep Dive's sun sets with the last question).
 - **The camera acts:** an opening flight that shows the goal and the danger, a lean in on a leap, a low shot for the winner.
 
@@ -77,8 +81,10 @@ Judge movement from strips of pictures 0.1 to 0.2 seconds apart (`scripts/film.c
 | `_3d/units.js` | the unit list. After adding a unit: `node scripts/build-units.mjs <repo-root>` |
 | `_3d/vendor/` | three.js and cannon-es, made by `scripts/build-vendor.sh` |
 | `template/` | what `new-game.mjs` copies |
-| `art/sculpt.py` | clay: soft shapes in code become a `.glb`. `build-climbers.py`, `build-sea.py` use it or show how |
+| `art/workshop.py` | makes characters with bones, faces and fur or smooth skin. A cast is one small file: `build-climbers.py`, `build-divers.py` |
+| `art/sculpt.py` | clay for everything else: soft shapes in code become a `.glb`. `build-sea.py` shows how |
 | `art/build-icons.cjs` | photographs a game's power-ups for its buttons |
+| `scripts/cast.cjs` | shows a cast as the game does, with eyes, mouth and fur, in any poses |
 | `scripts/look.cjs` | looks at a `.glb` from several sides |
 | `scripts/film.cjs` | film strips of any moment of a game |
 | `scripts/flash.cjs` | measures flashing |

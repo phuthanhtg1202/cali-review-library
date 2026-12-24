@@ -4,7 +4,7 @@ import * as THREE from "three";
 import { clear } from "../lib/stage.js";
 import { still } from "../lib/motion.js";
 import { createParticles } from "../lib/particles.js";
-import { createFriend, friendFile, FRIENDS, eyeball } from "../lib/friends.js";
+import { createFriend, castFiles, eyeball } from "../lib/friends.js";
 import { createPowers, join, solid, curve, lathe, powerMaterial, powerShape } from "../lib/powers.js";
 import { COLORS } from "../lib/shell.js";
 import { scenes } from "./scenes.js";
@@ -26,7 +26,7 @@ let kit = null;
 export async function loadKit(renderer) {
   if (kit) return kit;
   const T = new THREE.TextureLoader(), G = new THREE.GLTFLoader(), here = (f) => new URL(`./art/${f}.glb`, import.meta.url).href;
-  const [rock, bumps, flow, clam, coral, fish, gulper, ...friends] = await Promise.all([...["rock", "bumps", "flow"].map((n) => T.loadAsync(new URL(`../art/${n}.webp`, import.meta.url).href)), ...["clam", "coral", "fish", "monster"].map((n) => G.loadAsync(here(n))), ...FRIENDS.map((n) => G.loadAsync(friendFile(n)))]);
+  const [rock, bumps, flow, clam, coral, fish, gulper, ...friends] = await Promise.all([...["rock", "bumps", "flow"].map((n) => T.loadAsync(new URL(`../art/${n}.webp`, import.meta.url).href)), ...["clam", "coral", "fish", "monster"].map((n) => G.loadAsync(here(n))), ...castFiles(new URL("./art/", import.meta.url)).map((f) => G.loadAsync(f))]);
   rock.colorSpace = THREE.SRGBColorSpace; for (const t of [rock, bumps, flow]) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.keep = true; t.anisotropy = 4; } sea.flow.value = flow;
   /* what shiny things reflect: the bright window of the surface above, blue all around */
   const room = new THREE.Scene(); room.add(new THREE.Mesh(new THREE.SphereGeometry(10, 24, 16), new THREE.ShaderMaterial({ side: THREE.BackSide, vertexShader: "varying vec3 d; void main(){ d = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }", fragmentShader: "varying vec3 d; void main(){ float y = normalize(d).y; vec3 c = mix(vec3(.02,.10,.22), vec3(.10,.55,.75), smoothstep(-.4,.5,y)); c += vec3(2.6,3.2,3.4) * smoothstep(.68,.88,y); gl_FragColor = vec4(c, 1.); }" })));
@@ -39,12 +39,13 @@ export async function loadKit(renderer) {
 
 /* what a diver wears: flippers, a small air bottle, and a net bag that grows with the treasure */
 function dress(k, env) {
+  const { tank: tankAt, bag: bagAt } = k.meta.wear, at = (o, bone) => { k.group.updateMatrixWorld(true); return bone.worldToLocal(o.applyMatrix4(k.group.matrixWorld)); };      // every diver says where the bottle and the bag sit
   const gear = Object.assign(powerMaterial(env, wet), { clearcoat: 0.25, roughness: 0.55, envMapIntensity: 0.4 }), mesh = (g, m = gear) => { const o = new THREE.Mesh(g, m); o.castShadow = true; o.frustumCulled = false; return o; };
   const blade = join([[solid(curve([-0.11, 0], [-0.15, 0.2, -0.24, 0.42, -0.21, 0.56], [-0.08, 0.50, 0.08, 0.50, 0.21, 0.56], [0.24, 0.42, 0.15, 0.2, 0.11, 0]), 0.022, 0.016, 3).rotateX(Math.PI / 2), "#f0600a", 0], ...[-0.09, 0, 0.09].map((x) => [new THREE.CapsuleGeometry(0.013, 0.34, 4, 8).rotateX(Math.PI / 2).rotateY(x * 1.6).translate(x * 1.3, 0.025, 0.28), "#ff9a3a", 0]), [new THREE.TorusGeometry(0.15, 0.035, 10, 24).rotateX(0.5).translate(0, 0.05, 0.0), "#1c3d80", 0]]);
   for (const s of ["L", "R"]) { const f = mesh(blade); f.position.set(0, -0.045, 0.16); f.rotation.x = 0.06; k.bone[`foot${s}`].add(f); }
-  const tank = mesh(join([[new THREE.CapsuleGeometry(0.135, 0.34, 8, 20), "#ffb81f", 0.1], [new THREE.CylinderGeometry(0.142, 0.142, 0.05, 24), "#1f62e6", 0.1], [new THREE.CylinderGeometry(0.03, 0.04, 0.14, 12).translate(0, 0.36, 0), "#aeb6c6", 0], [new THREE.SphereGeometry(0.05, 14, 10).translate(0, 0.44, 0), "#ef2f2a", 0.1]])); tank.position.set(0, 0.16, -0.52); k.bone.spine.add(tank);
+  const tank = mesh(join([[new THREE.CapsuleGeometry(0.135, 0.34, 8, 20), "#ffb81f", 0.1], [new THREE.CylinderGeometry(0.142, 0.142, 0.05, 24), "#1f62e6", 0.1], [new THREE.CylinderGeometry(0.03, 0.04, 0.14, 12).translate(0, 0.36, 0), "#aeb6c6", 0], [new THREE.SphereGeometry(0.05, 14, 10).translate(0, 0.44, 0), "#ef2f2a", 0.1]])); tank.position.copy(at(new V3(...tankAt), k.bone.spine)); k.bone.spine.add(tank);
   const bag = new THREE.Group(), gold = mesh(join(Array.from({ length: 13 }, (_, i) => { const a = i * 2.4, y = 1 - 2 * (i + 0.5) / 13, r = Math.sqrt(1 - y * y) * 0.62; return [new THREE.CylinderGeometry(0.42, 0.42, 0.12, 16).rotateX(a).rotateZ(a * 1.7).translate(Math.cos(a) * r, y * 0.62, Math.sin(a) * r), i % 4 === 1 ? "#ffe9a8" : i % 4 === 3 ? "#ff9d1c" : "#ffc22e", 0.22]; }))), net = mesh(new THREE.IcosahedronGeometry(1.06, 2), wet(new THREE.MeshStandardMaterial({ color: "#e8f3d8", wireframe: true, roughness: 0.9 }), null, "plain")); net.castShadow = false;
-  bag.add(gold, net); bag.position.set(0.44, 0.10, 0.24); bag.visible = false; k.bone.hips.add(bag); k.bag = bag;
+  bag.add(gold, net); bag.position.copy(at(new V3(...bagAt), k.bone.hips)); bag.visible = false; k.bone.hips.add(bag); k.bag = bag;
   /* the lamp, only seen in the moment it scares the monster away */
   const lamp = new THREE.Group(), body = mesh(powerShape("lamp").rotateZ(0.6 + Math.PI)), beam = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 1.7, 5.2, 36, 1, true).translate(0, -2.75, 0), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, uniforms: { k: { value: 0 } }, vertexShader: "varying vec2 v; varying vec3 n, p; void main(){ v = uv; n = normalMatrix * normal; vec4 q = modelViewMatrix * vec4(position, 1.); p = q.xyz; gl_Position = projectionMatrix * q; }", fragmentShader: "uniform float k; varying vec2 v; varying vec3 n, p; void main(){ float e = pow(abs(dot(normalize(n), normalize(p))), 1.6); gl_FragColor = vec4(vec3(1.,.93,.62) * e * pow(v.y, 1.4) * .75 * k, 1.); }" }));
   beam.frustumCulled = false; beam.renderOrder = 6; body.scale.setScalar(1.15); lamp.add(body, beam); lamp.position.set(0.34, 0.42, 0.72); lamp.rotation.x = -0.18; lamp.visible = false; k.group.add(lamp); k.lamp = { on: 0, lamp, beam };
