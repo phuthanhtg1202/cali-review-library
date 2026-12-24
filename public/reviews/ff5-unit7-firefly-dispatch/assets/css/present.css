@@ -1,0 +1,186 @@
+/* Firefly Dispatch, Family and Friends 5 Unit 7: presentation mode on a class screen.
+   Layout comes from ../_kit/present-base.css; this file sets its variables, then dresses the slides like the review page:
+   the night desk of the call centre, pictures framed as monitors, firefly dots for progress, a radio screen for rules,
+   the newspaper and the dark town that lights up window by window.
+   Lexend carries the words children read; Oswald the signs: titles, call lines, kickers, times. */
+:root {
+  --display: "Lexend", system-ui, sans-serif;
+  --read: "Lexend", system-ui, sans-serif;
+  --sign: "Oswald", "Lexend", sans-serif;
+
+  --bg: #eef3f6; --ink: #0f2233; --ink-2: #44566a; --card: #ffffff; --edge: #c8d3dc;
+  --bar: #071827; --bar-ink: #ffffff;
+  --main: #f2e85c; --main-edge: #b8a92a; --main-ink: #0f2233;
+  --good: #2f7d4f; --good-edge: #1f5a37; --good-pale: #e2f3e8; --bad: #9e2a2b;
+  --focus: #ffb547;
+  --c-ask: #d4e3fb; --c-ask-ink: #0f2233;
+  --c-be: #ffe1ad; --c-be-ink: #0f2233;
+  --c-who: #f4efa6; --c-who-ink: #0f2233;
+  --c-key: #f8d0cf; --c-key-ink: #0f2233;
+
+  --tint: #f2e85c; --tint-mid: #f8f3b2; --tint-pale: #fcfadf; --tint-edge: #b8a92a; --tint-ink: #0f2233;
+  --fly: #f2e85c; --glow: #fbf6b0; --deep: #0d2a3f; --night: #071827; --lamp: #ffb547; --red: #9e2a2b; --blue: #2f5fb0;
+}
+/* one lamp colour per call line; --tint-ink is the text on --tint */
+[data-tint="amber"]  { --tint: #ffb547; --tint-mid: #ffe0ad; --tint-pale: #fff3df; --tint-edge: #c27b12; --tint-ink: #0f2233; }
+[data-tint="kit"]    { --tint: #9e2a2b; --tint-mid: #efc3c3; --tint-pale: #f9e6e6; --tint-edge: #6d1b1c; --tint-ink: #ffffff; }
+[data-tint="relay"]  { --tint: #f2e85c; --tint-mid: #f8f3b2; --tint-pale: #fcfadf; --tint-edge: #b8a92a; --tint-ink: #0f2233; }
+[data-tint="ward"]   { --tint: #2f5fb0; --tint-mid: #c7d6f1; --tint-pale: #e6edf9; --tint-edge: #1e4180; --tint-ink: #ffffff; }
+[data-tint="engine"] { --tint: #c44a2b; --tint-mid: #f2c6b8; --tint-pale: #fbe8e1; --tint-edge: #8c311b; --tint-ink: #ffffff; }
+[data-tint="radio"]  { --tint: #1f6f78; --tint-mid: #bfe0e3; --tint-pale: #e3f2f3; --tint-edge: #134b51; --tint-ink: #ffffff; }
+[data-tint="press"]  { --tint: #3d4a5c; --tint-mid: #cfd6df; --tint-pale: #edf0f4; --tint-edge: #262f3b; --tint-ink: #ffffff; }
+[data-tint="calm"]   { --tint: #8fd3b6; --tint-mid: #cdeedf; --tint-pale: #ebf8f2; --tint-edge: #4f9b7a; --tint-ink: #0f2233; }
+[data-tint="night"]  { --tint: #0d2a3f; --tint-mid: #c9d6e2; --tint-pale: #e9eff4; --tint-edge: #071827; --tint-ink: #f2e85c; }
+
+/* ---------- the desk at night ---------- */
+.pv-show { background-color: #e3eaf0; background-image: radial-gradient(circle at 12% 18%, rgba(242, 232, 92, .22) 0 3px, transparent 4px), radial-gradient(circle at 78% 62%, rgba(242, 232, 92, .18) 0 3px, transparent 4px); background-size: 220px 180px, 260px 240px; }
+.pv-top, .pv-foot { background: var(--bar); color: var(--bar-ink); }
+.pv-where-chapter { font-family: var(--sign); font-weight: 700; color: var(--fly); letter-spacing: .02em; }
+.pv-where-part { color: #c9d6e2; }
+.pv-tool { color: var(--ink); }
+.pv-scrub-tip { background: var(--deep); color: #fff; border-radius: 8px; }
+.pv-bar-show { background: var(--deep); color: #fff; border-radius: 999px; }
+.pv-mini span { background: var(--fly); }
+
+/* ---------- start screen: the switchboard sign ---------- */
+.pv-start { background: var(--night); }
+.pv-start-shade { background: linear-gradient(0deg, rgba(7, 24, 39, .95) 0%, rgba(7, 24, 39, .55) 48%, rgba(7, 24, 39, .05) 100%); }
+.pv-start-card { background: var(--deep); color: #fff; border-radius: 16px; box-shadow: inset 0 0 0 3px var(--fly), 0 22px 44px rgba(0, 0, 0, .5); }
+.pv-start-card .pv-start-title { font-family: var(--sign); font-weight: 700; line-height: 1; color: var(--fly); }
+.pv-start-card .pv-start-title span { display: block; margin-top: .55em; font: 600 .3em/1.25 var(--read); color: #fff; }
+.pv-start-card .pv-start-vi { color: #c9d6e2; }
+.pv-start .pv-btn-main { background: var(--fly); color: var(--ink); border-radius: 999px; font-family: var(--sign); font-weight: 700; }
+.pv-start .pv-btn-plain { border-radius: 999px; }
+.pv-back-link { border-radius: 999px; }
+.pv-mission { border-radius: 12px; box-shadow: inset 0 0 0 3px var(--tint); }
+.pv-mission-pic { border-radius: 8px; }
+.pv-keys-box { border-radius: 12px; }
+
+/* ---------- pictures framed like a dispatch monitor ---------- */
+.pv-pic.is-photo { position: relative; padding: clamp(6px, 1vmin, 12px); border-radius: 16px; background: #10283a; box-shadow: inset 0 0 0 2px #2b4c63, 0 18px 34px -14px rgba(7, 24, 39, .6); }
+.pv-pic.is-photo img { border-radius: 10px; }
+.pv-pic.is-photo::after { content: ""; position: absolute; right: clamp(12px, 1.6vmin, 20px); bottom: clamp(-7px, -.8vmin, -5px); width: clamp(12px, 1.6vmin, 18px); height: clamp(12px, 1.6vmin, 18px); border-radius: 50%; background: var(--fly); box-shadow: 0 0 0 3px #10283a; }
+.pv-pic-small.is-photo { padding: clamp(4px, .6vmin, 8px); }
+.pv-pic-small.is-photo::after { display: none; }
+.pv-tile { border-radius: 12px; box-shadow: 0 0 0 clamp(4px, .6vmin, 7px) var(--tint); }
+.pv-tile img { border-radius: 8px; }
+.pv-tile-name { font-weight: 700; border-radius: 8px; }
+
+/* ---------- words and text ---------- */
+.pv-big { font-weight: 700; letter-spacing: -.005em; }
+.pv-kicker { font-family: var(--sign); font-weight: 700; border-radius: 6px; }
+.pv-example { border-radius: 12px; box-shadow: 0 0 0 3px var(--tint); background: #fff; }
+.pv-chip { border-radius: 10px; }
+.pv-bubble { border-radius: 20px 20px 20px 6px; border: 3px solid var(--deep); }
+
+/* ---------- covers and the plan ---------- */
+.pv-cover-num { font-family: var(--sign); font-weight: 700; border-radius: 12px; }
+.pv-cover-title { font-family: var(--sign); font-weight: 700; letter-spacing: .01em; line-height: 1.02; }
+.pv-intro-num, .pv-intro-title { font-family: var(--sign); font-weight: 700; }
+.pv-intro-badge { border-radius: 18px; box-shadow: inset 0 0 0 3px var(--fly); }
+
+/* ---------- kit games in the call centre's look ---------- */
+.pv-box-lid { border-radius: 12px; background: var(--deep); color: var(--fly); box-shadow: inset 0 0 0 3px #2b4c63; }
+.pv-end { border-radius: 18px; }
+
+/* =========== the unit's own slides =========== */
+.pv-fly { width: 1.1em; height: 1.1em; flex: none; fill: var(--fly); stroke: var(--ink); stroke-width: 1.3; }
+.pv-hot { padding: 0 .18em; border-radius: 8px; background: var(--fly); color: var(--ink); text-shadow: none; }
+.pv-slide .pv-text .pv-hot { color: var(--ink); }
+
+/* choices (said or told, true or false, safe or not, headlines, the call record) */
+.pv-opts { list-style: none; margin: clamp(10px, 2vh, 22px) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: clamp(10px, 1.6vmin, 18px); }
+.pv-opts li { min-height: 56px; padding: clamp(10px, 1.6vmin, 18px) clamp(18px, 2.4vmin, 30px); border-radius: 14px; background: #fff; color: var(--ink); font: 700 var(--t-read)/1.2 var(--read); text-shadow: none; cursor: pointer; box-shadow: 0 0 0 3px var(--edge); }
+.pv-opts li.is-right { background: var(--good-pale); color: #164b2c; box-shadow: 0 0 0 4px var(--good); }
+.pv-opts li.is-out, .pv-opts li.is-miss { opacity: .4; cursor: default; }
+.pv-opts.is-wide li { flex: 1 1 30%; text-align: center; }
+.pv-gapline, .pv-prompt { margin: 0; font: 700 var(--t-head)/1.2 var(--read); }
+.pv-gap { display: inline-block; width: 3.5em; border-bottom: .12em solid var(--fly); }
+.pv-proof { margin: 10px 0 0; padding: 12px 16px; border-radius: 12px; background: rgba(242, 232, 92, .16); font-size: var(--t-read); }
+
+/* the message relay */
+.pv-hops { list-style: none; margin: 0 0 clamp(8px, 1.6vh, 16px); padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.pv-hops li { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: rgba(255, 255, 255, .1); color: #c9d6e2; font: 600 var(--t-small)/1.1 var(--read); }
+.pv-hops li .pv-fly { fill: #3a5367; }
+.pv-hops li.is-done .pv-fly, .pv-hops li.is-now .pv-fly { fill: var(--fly); }
+.pv-hops li.is-now { background: rgba(242, 232, 92, .2); color: #fff; box-shadow: 0 0 0 2px var(--fly); }
+.pv-hop-name { margin: 0 0 8px; font: 700 var(--t-read)/1.2 var(--sign); color: var(--fly); }
+.pv-hop-name [lang="vi"] { display: block; font: 600 var(--t-small) var(--read); color: #c9d6e2; }
+.pv-relay-line { margin: 0; font: 700 var(--t-head)/1.25 var(--read); }
+.pv-relay-line.is-quote { font-style: italic; }
+.pv-relay-line.is-done { padding: 10px 16px; border-radius: 14px; background: rgba(255, 255, 255, .12); box-shadow: inset 0 0 0 2px var(--fly); }
+
+/* the reading: guesses, the shift log, the whole text, the order */
+.pv-ideas { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 10px; }
+.pv-ideas li { padding: 10px 14px; border-radius: 12px; background: rgba(255, 255, 255, .1); font-size: var(--t-read); }
+.pv-ideas li.is-now { box-shadow: 0 0 0 3px var(--fly); }
+.pv-time { margin: 0 0 6px; display: inline-block; padding: 4px 14px; border-radius: 10px; background: var(--fly); color: var(--ink); font: 700 var(--t-read) var(--sign); text-shadow: none; }
+.pv-para { margin: 0; font-size: var(--t-read); line-height: 1.45; }
+.pv-slide.is-imm.pv-log > .pv-pic img { max-width: 44vw; }
+.pv-whole { align-content: center; padding: clamp(16px, 3vmin, 40px); border-radius: 20px; background: #fff; }
+.pv-whole ol { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(6px, 1.2vh, 12px); }
+.pv-whole li { display: grid; grid-template-columns: 7.5em 1fr; gap: 12px; font-size: calc(var(--t-read) * .92); line-height: 1.4; }
+.pv-whole b { font-family: var(--sign); font-weight: 700; color: var(--red); }
+.pv-order-shift ul, .pv-hear ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: clamp(10px, 1.6vmin, 18px); }
+.pv-order-shift ul { --n: 5; }
+.pv-order-shift li, .pv-hear li { position: relative; display: grid; gap: 6px; padding: clamp(6px, 1vmin, 10px); border-radius: 14px; background: #fff; box-shadow: 0 0 0 3px var(--edge); cursor: pointer; }
+.pv-order-shift img, .pv-hear img { width: 100%; height: clamp(110px, 24vh, 300px); object-fit: cover; border-radius: 10px; }
+.pv-order-shift b, .pv-hear b { font: 700 var(--t-read) var(--sign); color: var(--deep); }
+.pv-order-shift span, .pv-hear span { font-size: var(--t-small); font-weight: 600; }
+.pv-order-shift li.is-placed { box-shadow: 0 0 0 4px var(--fly); cursor: default; }
+.pv-order-shift li.is-miss, .pv-hear li.is-miss, .pv-hear li.is-out { opacity: .4; cursor: default; }
+.pv-hear li.is-right { box-shadow: 0 0 0 5px var(--good); }
+.pv-hear b { position: absolute; top: 14px; left: 14px; display: grid; place-items: center; width: 1.8em; height: 1.8em; border-radius: 50%; background: var(--deep); color: var(--fly); }
+.pv-play { justify-self: start; display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 10px 24px; border: 0; border-radius: 999px; background: var(--red); color: #fff; font: 700 var(--t-read) var(--read); cursor: pointer; }
+.pv-hear, .pv-order-shift { align-content: center; gap: clamp(10px, 2vh, 20px); }
+
+/* the call line by line and the call record */
+.pv-callscript ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.pv-callscript li { display: grid; gap: 2px; padding: 8px 14px; border-radius: 14px; background: rgba(255, 255, 255, .1); font-size: var(--t-small); }
+.pv-callscript li.is-now { font-size: var(--t-read); background: rgba(255, 255, 255, .16); box-shadow: 0 0 0 2px var(--fly); }
+.pv-callscript li.is-caller { margin-left: 2em; }
+.pv-callscript b { font-family: var(--sign); font-weight: 700; color: var(--fly); font-size: var(--t-small); }
+.pv-record { width: 100%; border-collapse: separate; border-spacing: 0 6px; font-size: var(--t-small); }
+.pv-record th { padding: 8px 12px; border-radius: 10px 0 0 10px; background: rgba(255, 255, 255, .14); text-align: left; }
+.pv-record th [lang="vi"] { display: block; font-weight: 700; color: #c9d6e2; }
+.pv-record td { padding: 8px 12px; border-radius: 0 10px 10px 0; background: rgba(255, 255, 255, .08); font-weight: 700; color: var(--fly); }
+.pv-record tr.is-now th, .pv-record tr.is-now td { box-shadow: inset 0 0 0 2px var(--fly); }
+
+/* the newspaper and the plan */
+.pv-paper { align-content: center; justify-items: center; }
+.pv-paper-in { width: min(1200px, 100%); padding: clamp(14px, 2.6vmin, 34px); border-radius: 8px; background: #fbfaf4; color: var(--ink); box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .55); font-family: Georgia, "Times New Roman", serif; }
+.pv-mast { margin: 0 0 10px; padding-bottom: 6px; border-bottom: 4px double var(--ink); font: 700 var(--t-head) var(--sign); text-align: center; }
+.pv-part { display: grid; gap: 4px; padding: clamp(6px, 1vh, 12px) 0; border-bottom: 1px solid #e2dccb; opacity: .7; }
+.pv-part.is-now { opacity: 1; }
+.pv-part p { margin: 0; font-size: var(--t-read); line-height: 1.35; }
+.pv-part.is-head p { font-size: var(--t-head); font-weight: 700; line-height: 1.1; }
+.pv-tag { justify-self: start; padding: 2px 12px; border-radius: 999px; background: var(--deep); color: var(--fly); font: 600 var(--t-small) var(--read); }
+.pv-tag [lang="vi"] { color: #c9d6e2; }
+.pv-part .pv-vi { font-family: var(--read); color: var(--ink-2); }
+.pv-plan { align-content: center; gap: clamp(12px, 2vh, 22px); }
+.pv-draft { margin: 0; padding: clamp(12px, 2vmin, 24px); border-radius: 14px; background: #fbfaf4; border: 3px dashed #bcae7f; font: 600 var(--t-read)/1.5 var(--read); }
+
+/* the song */
+.pv-listen { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 14px; }
+.pv-listen li { display: inline-flex; align-items: center; gap: 10px; min-height: 64px; padding: 10px 26px; border-radius: 16px; background: #fff; color: var(--ink); font: 700 var(--t-head) var(--read); text-shadow: none; cursor: pointer; box-shadow: 0 0 0 3px var(--edge); }
+.pv-listen li.is-heard { background: var(--fly); box-shadow: 0 0 0 4px var(--lamp); }
+
+/* the night shift: the dark town lights up */
+.pv-town { align-content: center; gap: clamp(10px, 2vh, 18px); padding: clamp(14px, 2.4vmin, 30px); border-radius: 22px; background: linear-gradient(180deg, #0c2238, #071827 75%); color: #fff; }
+.pv-town .pv-head [lang="vi"] { color: #c9d6e2; }
+.pv-town ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(10px, 1.8vmin, 18px); }
+.pv-town li { height: clamp(110px, 25vh, 290px); display: grid; place-items: center; border-radius: 14px 14px 4px 4px; }
+.pv-town li.is-dark { background: #16283a; box-shadow: inset 0 0 0 3px #2b4459; cursor: pointer; }
+.pv-town li.is-dark span { font: 700 var(--t-head) var(--sign); color: #4c6579; }
+.pv-town li.is-lit { grid-template-rows: 1fr auto; gap: 4px; padding: 6px; background: var(--glow); box-shadow: 0 0 0 4px var(--fly); color: var(--ink); }
+.pv-town li.is-lit img { width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 10px; }
+.pv-town li.is-lit b { font-size: var(--t-small); }
+.pv-count-lit { margin: 0; font: 700 var(--t-read) var(--sign); color: var(--fly); text-align: right; }
+
+@media (max-width: 900px) {
+  .pv-order-shift ul { --n: 3; }
+  .pv-town ol { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
