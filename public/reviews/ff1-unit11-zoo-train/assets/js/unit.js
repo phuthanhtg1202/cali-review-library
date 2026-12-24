@@ -1,12 +1,11 @@
 /* Zoo Train Day, Family and Friends 1 Unit 11 “I like monkeys!” (Cali Book 1, Student Book pages 88–94, with Science Time).
    The unit's content (window.PEA_UNIT), read by ../_kit/review-kit.js and drawn by assets/js/zootrain.js.
    The story, the riddles, the chant, the clues and the fact cards are our own short texts with the unit's words; the song's words stay in the book.
-   The pictures under assets/img/ are placeholders for now: ART-PROMPTS.md has the prompt for each one (same file names). */
+   The pictures under assets/img/ are the finished artwork: ART-PROMPTS.md has the prompt for each one. */
 (() => {
   const img = (name) => `assets/img/${name}.webp`;
   /* one word card: word, Vietnamese, picture, model sentence, its Vietnamese, then extras */
-  /* extras may hold zoom: [x %, y %, scale], where the presentation's close-up aims (the part the class can guess from);
-     the lesson 5 aims follow ART-PROMPTS.md while the pictures are placeholders: check them when the art arrives */
+  /* extras may hold zoom: [x %, y %, scale], where the presentation's close-up aims (the part the class can guess from) */
   const w = (word, vi, image, model, modelVi, extra = {}) => ({ word, vi, image: img(image), model, modelVi, ...extra });
 
   const story = {

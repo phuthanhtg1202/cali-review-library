@@ -1,6 +1,6 @@
 /* City Heroes, Family and Friends 1 (Cali Book 1) Unit 4 “He’s a hero!” (Student Book pages 32–37).
    The unit's content (window.PEA_UNIT), read by ../_kit/review-kit.js and drawn by assets/js/citymap.js.
-   Every picture under assets/img/ is a blank placeholder for now: ART-PROMPTS.md has the prompt for each one.
+   The pictures under assets/img/ are the finished artwork: ART-PROMPTS.md has the prompt for each one.
    Source: the PEA lesson guide (public/Lesson-Guide.csv, Book 1 Unit 4): people and jobs (teacher, student, cook, firefighter,
    pilot); He’s / She’s + a job, Is he / she …? Yes or no; the song “Two kind doctors” (doctor, police officer, farmer, mailman,
    zookeeper); initial m, n, o, p (mom, nurse, orange, pen); Milly’s family and what her parents do; listening for people and

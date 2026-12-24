@@ -1,7 +1,7 @@
 /* Rosy’s Tidy Room, Family and Friends 1 Unit 13 “Clean up!” (Cali Book 1, Student Book pages 104–109).
    The unit's content (window.PEA_UNIT), read by ../_kit/review-kit.js and drawn by assets/js/tidy.js.
-   Most pictures under assets/img/ are the finished Cali Book 1 Unit 13 artwork; the number cards are drawn for this page;
-   a few are still placeholders. ART-PROMPTS.md lists every picture and the prompt behind it. */
+   Most pictures under assets/img/ are the finished Cali Book 1 Unit 13 artwork; the number cards are drawn for this page.
+   ART-PROMPTS.md lists every picture and the prompt behind it. */
 (() => {
   const img = (name) => `assets/img/${name}.webp`;
   /* one word: word, Vietnamese, picture, model sentence, its Vietnamese, then extras */

@@ -1,7 +1,7 @@
 # Lunchbox Festival: pictures to make
 
-Family and Friends 1 (Cali Book 1), Unit 9 “Lunchtime!”. Every picture in `assets/img/` is a **blank placeholder** with its file name on it.
-There are 41 pictures. Make each one from its prompt below, export it at the size given, and save it as WebP under the **same file name** (overwrite the placeholder) in the folder `public/reviews/ff1-unit9-lunchbox-festival/assets/img/`. The page and the presentation pick it up with no code change.
+Family and Friends 1 (Cali Book 1), Unit 9 “Lunchtime!”. The pictures in `assets/img/` are now the finished artwork, made from the prompts below.
+There are 41 pictures. Make each one from its prompt below, export it at the size given, and save it as WebP under the **same file name** (overwrite the old one) in the folder `public/reviews/ff1-unit9-lunchbox-festival/assets/img/`. The page and the presentation pick it up with no code change.
 
 ## Visual direction (the same for every picture)
 
