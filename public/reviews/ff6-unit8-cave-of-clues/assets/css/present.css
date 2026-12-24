@@ -1,0 +1,201 @@
+/* Cave of Clues, Family and Friends 6 Unit 8: presentation mode on a class screen.
+   Layout comes from ../_kit/present-base.css; this file sets its variables, then dresses the slides as the review page
+   does: parchment notes laid on dark cave rock, the bars in rock brown, pictures framed in rough stone with a warm torch
+   glow, chapter numbers in round torch lamps, the stencil display font. Unit's own slides: first or then? (two clue
+   stones), evidence or an idea?, the tour advert, the leaflet and the song. */
+:root {
+  --display: "Saira Stencil One", "Roboto Slab", system-ui, sans-serif;
+  --read: "Roboto Slab", Georgia, serif;
+
+  --bg: #efe6d2; --ink: #1b1612; --ink-2: #5a4a3a; --card: #fbf6ea; --edge: #cfc0a4;
+  --bar: #2d241c; --bar-ink: #fbf6ea;
+  --main: #ffc94a; --main-edge: #1b1612; --main-ink: #1b1612;
+  --good: #1f7a6d; --good-edge: #135148; --good-pale: #d8efe9; --bad: #b8402a;
+  --focus: #c99313;
+  /* sentence colours: the same values as the page's --c-* (torchlight.css) */
+  --c-ask: #3b5ba5; --c-ask-ink: #ffffff;
+  --c-be: #1f7a6d; --c-be-ink: #ffffff;
+  --c-who: #ffc94a; --c-who-ink: #1b1612;
+  --c-key: #f08a5d; --c-key-ink: #1b1612;
+
+  --tint: #ffc94a; --tint-mid: #ffe5a3; --tint-pale: #fff6dc; --tint-edge: #c99313; --tint-ink: #1b1612;
+}
+/* one lamp colour per chamber; --tint-ink is the text on --tint */
+[data-tint="torch"] { --tint: #ffc94a; --tint-mid: #ffe5a3; --tint-pale: #fff6dc; --tint-edge: #c99313; --tint-ink: #1b1612; }
+[data-tint="moss"]  { --tint: #1f7a6d; --tint-mid: #b9dfd8; --tint-pale: #e5f3f0; --tint-edge: #135148; --tint-ink: #ffffff; }
+[data-tint="clay"]  { --tint: #f08a5d; --tint-mid: #f8cdb8; --tint-pale: #fdece4; --tint-edge: #b5532a; --tint-ink: #1b1612; }
+[data-tint="lake"]  { --tint: #3b5ba5; --tint-mid: #c3cfec; --tint-pale: #e9eef9; --tint-edge: #26407c; --tint-ink: #ffffff; }
+[data-tint="sand"]  { --tint: #d9a35b; --tint-mid: #f0d6b0; --tint-pale: #fbf1e2; --tint-edge: #9b6c2b; --tint-ink: #1b1612; }
+[data-tint="cave"]  { --tint: #5b4c3d; --tint-mid: #d5c9b8; --tint-pale: #f2ece3; --tint-edge: #3a2f25; --tint-ink: #ffffff; }
+[data-tint="chalk"] { --tint: #9fd6cb; --tint-mid: #d4eee8; --tint-pale: #eef8f6; --tint-edge: #4f9a8c; --tint-ink: #1b1612; }
+[data-tint="ember"] { --tint: #b8402a; --tint-mid: #ecc0b5; --tint-pale: #fbebe7; --tint-edge: #7d2a1b; --tint-ink: #ffffff; }
+[data-tint="deep"]  { --tint: #211a14; --tint-mid: #d5c9b8; --tint-pale: #f2ece3; --tint-edge: #000000; --tint-ink: #ffffff; }
+
+/* ---------- parchment on rock ---------- */
+.pv-show { background-color: var(--bg);
+  background-image: radial-gradient(ellipse 70% 50% at 20% 15%, rgba(255, 255, 255, .5), transparent 70%), radial-gradient(ellipse 60% 50% at 90% 90%, rgba(91, 76, 61, .12), transparent 70%); }
+.pv-top, .pv-foot { background: var(--bar); color: var(--bar-ink); }
+.pv-where-chapter { font-family: var(--display); letter-spacing: .03em; }
+.pv-where-part { color: #d9ccb6; }
+.pv-tool { border-radius: 10px; }
+.pv-round { border-radius: 50%; }
+
+/* ---------- start screen ---------- */
+.pv-start { background: #211a14; }
+.pv-start-shade { background: radial-gradient(circle at 70% 40%, rgba(15, 11, 8, 0) 0 20%, rgba(15, 11, 8, .45) 45%, rgba(15, 11, 8, .92) 100%); }
+.pv-start-card { background: var(--card); color: var(--ink); border-radius: 16px; box-shadow: 0 0 0 4px #2d241c, 0 0 0 7px #ffc94a, 0 24px 40px -18px #000; }
+.pv-start-card .pv-start-title { font-family: var(--display); line-height: .95; color: var(--ink); }
+.pv-start-card .pv-start-title span { display: block; margin-top: .5em; font: 600 .3em/1.2 var(--read); color: var(--ink-2); }
+.pv-start-card .pv-start-vi { color: var(--ink-2); }
+.pv-start .pv-btn-main { background: var(--main); color: var(--main-ink); border: 3px solid var(--ink); border-radius: 12px; font-family: var(--read); font-weight: 700; box-shadow: 0 5px 0 var(--ink); }
+.pv-start .pv-btn-main:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--ink); }
+.pv-start .pv-btn-plain { border-radius: 12px; }
+.pv-back-link { border-radius: 10px; }
+.pv-mission { border-radius: 14px; border: 3px solid var(--tint); background: var(--card); }
+.pv-mission-pic { border-radius: 10px; }
+.pv-keys-box { border-radius: 10px; }
+
+/* ---------- pictures framed in rough stone with a torch glow ---------- */
+.pv-pic.is-photo { padding: clamp(8px, 1.2vmin, 14px); border-radius: 22px 14px 26px 16px; background: #3a2f25; box-shadow: 0 0 0 3px var(--tint), 0 18px 34px -20px #000; }
+.pv-pic.is-photo img { border-radius: 14px 8px 18px 10px; }
+.pv-pic-small.is-photo { padding: clamp(5px, .7vmin, 9px); }
+.pv-tile { border-radius: 16px; border: clamp(3px, .5vmin, 6px) solid #3a2f25; background: var(--card); }
+.pv-tile img { border-radius: 10px; }
+.pv-tile-name { font-family: var(--display); border-radius: 8px; }
+.pv-thumbs img, .pv-thumbs .pv-pic { border-radius: 10px; }
+
+/* ---------- words and text ---------- */
+.pv-big { font-family: var(--display); letter-spacing: .01em; }
+.pv-kicker { border-radius: 999px; font-family: var(--read); font-weight: 600; }
+.pv-kicker, .pv-cover-kicker { display: none; }   /* no labels above titles (the teacher's rule) */
+.pv-example { border-radius: 16px; border: 3px dashed var(--tint-edge); background: var(--tint-pale); }
+.pv-chip { border-radius: 8px; }
+.pv-bubble { border-radius: 18px 18px 18px 4px; border: 3px solid #3a2f25; }
+
+/* ---------- covers: the chamber number in a torch lamp ---------- */
+.pv-cover-num { font-family: var(--display); border-radius: 50%; box-shadow: 0 0 0 clamp(4px, .7vmin, 8px) #2d241c, 0 0 clamp(18px, 3vmin, 34px) rgba(255, 201, 74, .55); }
+.pv-cover-title { font-family: var(--display); }
+
+/* ---------- games in the cave ---------- */
+.pv-box-lid { border-radius: 14px; background: #5a3b1c; color: #fbf6ea; border: 3px solid #2d241c; box-shadow: inset 0 clamp(10px, 1.8vmin, 20px) 0 #7d5a33, 0 4px 0 #1b1612; }
+.pv-box-lid b { font-family: var(--display); color: #ffc94a; }
+.pv-wheel { box-shadow: 0 0 0 clamp(6px, 1vmin, 12px) var(--tint), 0 0 0 clamp(9px, 1.4vmin, 16px) #2d241c; }
+.pv-team { border-radius: 14px; }
+.pv-score { font-family: var(--display); }
+.pv-letter { border-radius: 8px; }
+.pv-letterbox { border-radius: 8px; }
+.pv-end .pv-big { font-family: var(--display); }
+.pv-scrub-tip { border-radius: 8px; }
+.pv-bar-show { border-radius: 10px; }
+.pv-mini span { background: #ffc94a; }
+
+/* ---------- the unit's own slide: first or then? two clue stones, a tap picks the earlier one ---------- */
+.pv-timeline { display: grid; gap: clamp(10px, 2vh, 24px); align-content: center; }
+.pv-tl-head { text-align: center; }
+.pv-tl-stones { display: grid; grid-template-columns: minmax(0, 1fr) clamp(20px, 4vw, 60px) minmax(0, 1fr); align-items: stretch; margin: 0; padding: 0; list-style: none; }
+.pv-tl-stone { position: relative; display: grid; gap: 10px; align-content: start; padding: clamp(10px, 1.6vmin, 18px); border-radius: 26px 16px 30px 18px; background: #e2ddd3;
+  box-shadow: inset 0 -8px 0 #cfc7b8, 0 4px 0 #1b1612; color: var(--ink); text-shadow: none; cursor: pointer; transition: opacity .3s ease, box-shadow .3s ease; }
+.pv-tl-stone img { width: 100%; height: clamp(150px, 34vh, 380px); object-fit: cover; border-radius: 16px 10px 20px 12px; }
+.pv-tl-stone p { font: 600 var(--t-body, 24px)/1.25 var(--read); }
+.pv-tl-stone.is-miss { opacity: .35; cursor: default; }
+.pv-tl-stone.is-first { box-shadow: inset 0 -8px 0 #cfc7b8, 0 0 0 5px var(--good); }
+.pv-tl-stone.is-then { box-shadow: inset 0 -8px 0 #cfc7b8, 0 0 0 5px #3b5ba5; }
+.pv-tl-tag { position: absolute; top: -18px; right: 16px; display: grid; place-items: center; width: clamp(56px, 8vmin, 90px); height: clamp(56px, 8vmin, 90px); border-radius: 50%;
+  background: #ffc94a; color: #1b1612; font: 400 clamp(22px, 3.4vmin, 40px)/1 var(--display); box-shadow: 0 0 0 4px #2d241c; }
+.pv-tl-stone.is-then .pv-tl-tag { background: #c3cfec; }
+.pv-tl-gap { align-self: center; height: 8px; border-radius: 4px; background: repeating-linear-gradient(90deg, #7d5a33 0 10px, transparent 10px 16px); }
+.pv-tl-line { justify-self: center; padding: .3em .7em; border-radius: 14px; background: var(--card); border: 3px solid #3a2f25; font: 700 var(--t-head, 30px)/1.25 var(--read); text-align: center; }
+@media (max-width: 760px) { .pv-tl-stones { grid-template-columns: 1fr; gap: 12px; } .pv-tl-gap { display: none; } }
+
+/* evidence or an idea? two big plaques */
+.pv-evidence { display: grid; gap: clamp(14px, 3vh, 30px); align-content: center; justify-items: center; text-align: center; }
+.pv-ev-head .pv-call { font-size: var(--t-head, 34px); }
+.pv-ev-sides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 3vw, 40px); width: min(900px, 90%); margin: 0; padding: 0; list-style: none; }
+.pv-ev-sides li { display: grid; gap: 4px; justify-items: center; padding: clamp(16px, 3vmin, 34px); border-radius: 22px; border: 4px solid #2d241c; background: var(--card); color: var(--ink); cursor: pointer; transition: opacity .3s ease; }
+.pv-ev-sides li b { font: 400 clamp(32px, 6vmin, 64px)/1 var(--display); }
+.pv-ev-sides li span { font-size: var(--t-small, 20px); color: var(--ink-2); }
+.pv-ev-sides .ev-know { background: #e5f3f0; }
+.pv-ev-sides .ev-maybe { background: #fff1d1; }
+.pv-ev-sides li.is-right { box-shadow: 0 0 0 6px var(--good); }
+.pv-ev-sides li.is-out, .pv-ev-sides li.is-miss { opacity: .3; }
+
+/* the book's parts: the interview, the advert, the leaflet, the song */
+.cv-hear { display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 8px 18px; border: 3px solid #1b1612; border-radius: 12px; background: #ffc94a; color: #1b1612; text-shadow: none;
+  font: 700 var(--t-small, 20px)/1.2 var(--read); box-shadow: 0 4px 0 #1b1612; cursor: pointer; }
+.cv-hear svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.cv-hear [lang="vi"] { font-weight: 400; color: inherit; }
+.cv-say { font-size: var(--t-body, 24px); }
+.cv-q { font: 700 var(--t-body, 26px)/1.25 var(--read); color: #ffc94a; }
+.cv-a { color: var(--ink); text-shadow: none; background: var(--card); font-size: var(--t-body, 26px); line-height: 1.4; }
+.cv-qs ol { margin: .4em 0 0; padding-left: 1.4em; font-size: var(--t-body, 24px); }
+.cv-whole { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.cv-whole li { display: grid; grid-template-columns: clamp(80px, 12vh, 140px) minmax(0, 1fr); gap: 10px; padding: 10px; border-radius: 14px; background: var(--card); font-size: clamp(15px, 2vh, 20px); }
+.cv-whole img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 10px; }
+.cv-whole .cv-q { color: var(--ink); font-size: inherit; }
+.pv-whole { display: grid; gap: 12px; align-content: start; }
+.cv-opts { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.cv-opts li { padding: .5em .8em; border-radius: 14px; border: 3px solid #1b1612; background: var(--card); color: var(--ink); text-shadow: none; font: 700 var(--t-body, 26px)/1.2 var(--read); cursor: pointer; transition: opacity .3s ease; }
+.cv-opts li.is-right { background: var(--good-pale); box-shadow: 0 0 0 5px var(--good); }
+.cv-opts li.is-right::before { content: "✓ "; color: var(--good); }
+.cv-opts li.is-out, .cv-opts li.is-miss { opacity: .35; }
+.pv-facts { display: grid; gap: 14px; align-content: center; }
+.cv-facts { display: grid; gap: 10px; margin: 0; }
+.cv-facts div { display: grid; grid-template-columns: minmax(160px, 28%) minmax(0, 1fr); gap: 14px; align-items: center; padding: 12px 16px; border-radius: 14px; background: var(--card); font-size: var(--t-body, 24px); }
+.cv-facts dt { font-weight: 700; }
+.cv-facts dd { margin: 0; }
+.cv-facts div.is-open { box-shadow: 0 0 0 3px var(--tint); }
+.cv-label { font: 700 var(--t-small, 20px)/1.2 var(--read); text-transform: uppercase; letter-spacing: .06em; color: #ffc94a; }
+.cv-parts { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.cv-parts li { padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, .15); font-size: clamp(14px, 1.8vh, 18px); }
+.cv-parts li.is-done { background: rgba(255, 201, 74, .35); }
+.cv-parts li.is-now { background: #ffc94a; color: #1b1612; text-shadow: none; }
+.pv-mine { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(14px, 3vw, 40px); align-items: center; }
+.cv-mine-pic img { width: 100%; max-height: 70vh; object-fit: cover; border-radius: 22px 14px 26px 16px; box-shadow: 0 0 0 4px #3a2f25; }
+.cv-pick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.cv-key { display: inline-flex; align-items: center; min-height: 52px; padding: 6px 16px; border: 3px solid #1b1612; border-radius: 12px; background: var(--card); color: #1b1612; text-shadow: none;
+  font: 600 var(--t-small, 20px)/1.2 var(--read); cursor: pointer; }
+.cv-key.is-on { background: #ffc94a; box-shadow: 0 0 0 3px #2d241c; }
+.cv-pick.is-big .cv-key { font-size: var(--t-body, 26px); min-height: 64px; }
+.cv-mine-text { display: grid; gap: 6px; margin-top: 12px; padding: 14px; border-radius: 14px; background: #fff6dc; color: #1b1612; text-shadow: none; font-size: var(--t-body, 24px); }
+@media (max-width: 760px) { .pv-mine { grid-template-columns: 1fr; } }
+.pv-three { display: grid; gap: 12px; align-content: center; }
+.cv-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 2vw, 24px); margin: 0; padding: 0; list-style: none; }
+.cv-three li { display: grid; gap: 8px; align-content: start; padding: 10px; border-radius: 18px; background: var(--card); }
+.cv-three img { width: 100%; height: clamp(120px, 26vh, 300px); object-fit: cover; border-radius: 12px; }
+.cv-three b { font: 400 clamp(24px, 3.6vmin, 40px)/1 var(--display); color: #1f7a6d; }
+.cv-three p { font-size: var(--t-small, 20px); }
+.cv-useful { font-size: var(--t-small, 20px); color: var(--ink-2); }
+.cv-gap { display: inline-block; min-width: 3.5em; border-bottom: 4px solid #f08a5d; }
+.pv-gap mark { padding: 0 .2em; border-radius: 6px; background: #ffc94a; color: #1b1612; }
+
+/* ---------- today's cave map, full-screen slides and the cave map review (lesson opening, immersive, unit review) ----------
+   Dark rock behind the quarters, numbers in round torch lamps, the badge a stone disc ringed in torch gold;
+   review ticks are lit carved symbols. */
+.pv-intro, .pv-quad, .pv-storyall-grid > li { background: #211a14; }
+.pv-quad.is-shut .pv-quad-shade { background: rgba(33, 26, 20, .7); }
+.pv-quad-shade { background: linear-gradient(var(--shade-dir, to top), rgba(33, 26, 20, .92) 0%, rgba(33, 26, 20, .58) 40%, rgba(33, 26, 20, 0) 72%); }
+.pv-quad.is-here { box-shadow: inset 0 0 0 6px #ffc94a; }
+.pv-quad .pv-plan-num { border-radius: 50%; background: #ffc94a; color: #1b1612; font-family: var(--display); box-shadow: 0 0 0 3px #2d241c; }
+.pv-quad .pv-plan-icon svg { stroke: #ffc94a; }
+.pv-quad-chips li { background: #fbf6ea; color: #1b1612; border-radius: 8px; }
+.pv-quad-label, .pv-quad-count b, .pv-intro-badge .pv-intro-title, .pv-cover-chip, .pv-review-name, .pv-rmap-name, .pv-cando-name { font-family: var(--display); }
+.pv-intro-badge { border-radius: 24px; background: #fbf6ea; box-shadow: 0 0 0 8px #211a14, 0 0 0 11px #ffc94a, 0 24px 46px -14px rgba(0, 0, 0, .7); }
+.pv-intro-num { border-radius: 50%; background: #ffc94a; color: #1b1612; font-family: var(--display); box-shadow: 0 0 0 4px #2d241c; }
+.pv-intro-badge .pv-intro-title { color: #1b1612; }
+.pv-cover-chip .pv-cover-num { border-radius: 50%; }
+.pv-cover-full .pv-cover-count { border-radius: 10px; background: #ffc94a; color: #1b1612; font-family: var(--display); }
+.pv-review-head .pv-cover-num { border-radius: 50%; box-shadow: 0 0 0 4px var(--bg), 0 0 0 7px #ffc94a; }
+.pv-review-grid li, .pv-rmap li, .pv-cando-list > li { border-radius: 14px; }
+.pv-rmap li { box-shadow: 0 0 0 3px var(--tint); }
+.pv-review-grid img, .pv-rmap img { border-radius: 10px; box-shadow: 0 0 0 3px var(--tint); }
+.pv-goal-check { border-color: #2d241c; border-radius: 50%; }
+.pv-goal-list.is-done .pv-goal-check { border: 2px solid #c99313; background: #fff6dc; }
+.pv-goal-list.is-done .pv-goal-check svg { stroke: #9b6c2b; }
+.pv-cando-list > li.is-ticked { background: #fff6dc; }
+.pv-cando-done img { border-radius: 22px; border: 10px solid #2d241c; box-shadow: 0 0 0 4px #ffc94a; }
+.pv-cando-done .pv-big { color: #1b1612; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  .pv-start .pv-btn-main:active { transform: none; }
+}
