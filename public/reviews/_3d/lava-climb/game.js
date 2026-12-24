@@ -8,6 +8,8 @@ import { UNITS } from "../units.js";
 import { createClimb } from "./rules.js";
 import { createWorld, loadKit, COLORS, STEP } from "./world.js";
 import { air } from "./shading.js";
+import { POWERS, powerIcon } from "./powers.js";
+import { ITEMS } from "./rules.js";
 
 const $ = (id) => document.getElementById(id), card = $("card");
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -92,10 +94,10 @@ function buildWorld(fresh = true) {
   world.onSplash = (power) => { if (power > 0.6) sound.splash(); };
   world.climbers.forEach((k, i) => {
     k.on("gather", ({ big }) => { sound.gather(); if (big) { rig.kick(-5); sound.rumble(0.5); } });
-    k.on("takeoff", ({ big }) => { sound.jump(big); rig.kick(big ? 7 : 3); if (game) world.press(i, k.from ?? 0, 5); if (big && opts.players < 3) slow = 0.75; });
-    k.on("land", ({ power, big, hard }) => { const n = game ? game.state.teams[i].steps : 0; world.press(i, n, power); sound.land(Math.min(1.3, power / 9)); rig.bump(hard ? 0.5 : big ? 0.45 : 0.2); rig.kick(hard || big ? -4 : -1.6); k.from = n; });
+    k.on("takeoff", ({ big }) => { sound.jump(big); rig.kick(big ? 7 : 3); if (game && !k.falling) world.press(i, k.from ?? 0, 5); if (k.rocket) sound.rocket(); if (big && opts.players < 3) slow = 0.75; });
+    k.on("land", ({ power, big, hard }) => { const n = game ? game.state.teams[i].steps : 0; world.press(i, n, power); sound.land(Math.min(1.3, power / 9)); rig.bump(hard ? 0.5 : big ? 0.45 : 0.2); rig.kick(hard || big ? -4 : -1.6); k.from = n; k.rocket = false; pickUp(i); });
     k.on("crack", () => { world.crack(i, k.from ?? 0); sound.crumble(); rig.bump(0.4); });
-    k.on("break", () => { world.drop(i, k.from ?? 0); sound.crumble(); rig.bump(0.4); });
+    k.on("break", ({ quick }) => { world.shatter(i, k.from ?? 0, quick); sound.shatter(); rig.bump(0.6); rig.kick(4); });
     k.on("scorch", () => { sound.sizzle(); world.splash(k.group.position.x, k.group.position.z + 0.4, 1.7); rig.bump(0.55); rig.kick(5); });
   });
 }
@@ -122,10 +124,28 @@ function aim(now = false) {
 /* ---------- acting: the climbers always end exactly where the rules say ---------- */
 const actor = (i) => world.climbers[i], home = (i) => world.spot(i, game.state.teams[i].steps);
 function act3d(i, scene, end = home(i)) { const k = actor(i), n = game.state.teams[i].steps; world.steady(i, n); k.play(scene, end); if (still()) k.from = n; }
-function climbTo(i, undo) { const k = actor(i), to = home(i), up = game.state.teams[i].steps - (k.from ?? 0); act3d(i, k.jump(to, { big: up >= 3, quick: undo })); }
+function climbTo(i, undo) { const k = actor(i), to = home(i), up = game.state.teams[i].steps - (k.from ?? 0); act3d(i, k.jump(to, { big: up >= 3 || k.rocket, quick: undo, rocket: k.rocket })); }
+
+/* power-ups are taken by the rules at once, but seen when the climber gets there: the bubble pops, the icon flies to the team */
+const coming = [[], [], [], []];
+function pickUp(i) {
+  for (const got of coming[i].filter((c) => !c.sent)) {
+    const { item, ledge } = got; got.sent = true;
+    const at = world.pop(i, ledge), p = POWERS[item], img = document.createElement("img"); sound.power(); rig.bump(0.12);
+    shout(game.state.solo ? `${p.en}!` : `${name(i)}: ${p.en}!`, game.state.solo ? p.viet : `Đội ${TEAMS[i][1]}: ${p.vi}`, 2.6, game.state.solo ? p.say : "");
+    const slot = $("teams").children[i]?.querySelector(item === "heart" ? ".h" : ".pow");
+    const show = () => { img.remove(); coming[i] = coming[i].filter((c) => c !== got); if (game) drawTeams({ type: "got", team: i }); };
+    if (!at || !slot || still()) { show(); continue; }
+    at.project(stage.camera); const x = ((at.x + 1) / 2) * innerWidth, y = ((1 - at.y) / 2) * innerHeight, b = slot.getBoundingClientRect(), X = b.left + b.width / 2 - x, Y = b.top + b.height / 2 - y;
+    img.src = powerIcon(item); img.alt = ""; img.className = "fly"; img.style.left = `${x}px`; img.style.top = `${y}px`; document.body.append(img);
+    img.animate([{ transform: "translate(-50%,-50%) scale(.6)" }, { transform: "translate(-50%,-70%) scale(1.5)", offset: 0.35, easing: "ease-in-out" }, { transform: `translate(calc(-50% + ${X * 0.5}px), calc(-50% + ${Y * 0.7}px)) scale(1.1)`, offset: 0.75 }, { transform: `translate(calc(-50% + ${X}px), calc(-50% + ${Y}px)) scale(.6)` }], { duration: 950, easing: "ease-out" }).onfinish = show;
+  }
+}
+/* what the picture must show besides the climbers: shields, moved-aside power-ups, frozen lava */
+function showPowers() { const s = game.state; world.cold = s.frozen; $("gauge").classList.toggle("cold", s.frozen); s.teams.forEach((t, i) => { world.shield(i, t.item === "shield" && !coming[i].some((c) => c.item === "shield") ? "on" : "away"); world.powers.aside(i, coming[i].some((c) => c.ledge === t.steps) ? -1 : t.steps); }); }
 
 /* ---------- words on the picture ---------- */
-function shout(en, v, seconds = 1.9) { $("shout").innerHTML = esc(en) + vi(esc(v)); $("shout").classList.add("on"); shoutTimer = seconds; const f = free(); $("shout").style.top = `${Math.round(f.bottom - $("shout").offsetHeight - Math.min(48, (f.bottom - f.top) * 0.06))}px`; }
+function shout(en, v, seconds = 1.9, more = "") { $("shout").innerHTML = esc(en) + (more ? `<small>${esc(more)}</small>` : "") + vi(esc(v)); $("shout").classList.add("on"); shoutTimer = seconds; const f = free(); $("shout").style.top = `${Math.round(f.bottom - $("shout").offsetHeight - Math.min(48, (f.bottom - f.top) * 0.06))}px`; }
 function speak(text) {
   if (!sound.on || !window.speechSynthesis) return;
   speechSynthesis.cancel();
@@ -137,9 +157,16 @@ const name = (i) => (opts.players === 1 ? "You" : TEAMS[i][0]);
 const button = (act, en, v, cls = "", extra = "") => `<button type="button" data-do="${act}" class="${cls}" ${extra}>${en}${vi(v)}</button>`;
 function drawTeams(e = {}) {
   const s = game.state;
-  $("teams").innerHTML = s.teams.map((t, i) => `<li style="${tint(i)}" class="${e.team === i ? (e.type === "climb" ? "up" : ["burn", "slip"].includes(e.type) ? "hurt" : "") : ""}"><span class="n">${s.solo ? "Step" : name(i)}<b>${t.steps}</b></span><span class="h" role="img" aria-label="${t.hearts} lives left">${"♥".repeat(t.hearts)}<i>${"♥".repeat(3 - t.hearts)}</i></span></li>`).join("");
+  const slot = (t, i) => {
+    const kind = t.boost ? "rocket" : t.item, p = POWERS[kind];
+    if (!kind || (!t.boost && coming[i].some((c) => c.item === kind))) return `<span class="pow empty"></span>`;
+    const pic = `<img src="${powerIcon(kind)}" alt="">`, words = `${p.en}: ${p.say}`;
+    return t.boost || kind === "shield" ? `<span class="pow on" role="img" aria-label="${t.boost ? "Rocket ready" : words}">${pic}</span>` : `<button type="button" class="pow" data-use="${i}" style="--c:${p.color}" aria-label="${s.solo ? "" : `${name(i)}, `}${words}" title="${words} (${s.solo ? "S" : "QWER"[i]})" ${game.ready(i) ? "" : "disabled"}>${pic}</button>`;
+  };
+  $("teams").innerHTML = s.teams.map((t, i) => { const h = t.hearts - (coming[i].some((c) => c.item === "heart") ? 1 : 0); return `<li style="${tint(i)}" class="${e.team === i ? ({ climb: "up", got: "got", burn: "hurt", fall: "hurt" }[e.type] || "") : ""}"><span class="n">${s.solo ? "Step" : name(i)}<b>${t.steps}</b></span><span class="h" role="img" aria-label="${h} lives left"><span>${"♥".repeat(h)}<i>${"♥".repeat(3 - h)}</i></span><em>♥${h}</em></span>${slot(t, i)}</li>`; }).join("");
+  showPowers();
   const at = (n) => `${Math.max(0, Math.min(100, ((n + 2) / (s.height + 2)) * 100))}%`;
-  if (!$("hot")) $("gauge").innerHTML = `<div class="hot" id="hot"></div>${s.teams.map((_, i) => `<div class="dot" style="${tint(i)};--dx:${(i - (s.teams.length - 1) / 2) * 7}px"></div>`).join("")}<span class="end">Top</span>`;
+  if (!$("hot")) $("gauge").innerHTML = `<div class="hot" id="hot"></div>${s.teams.map((_, i) => `<div class="dot" style="${tint(i)};--dx:${(i - (s.teams.length - 1) / 2) * 7}px"></div>`).join("")}<span class="end">Top</span>${world.powers.items.filter((p) => p.team === 0).map((p) => `<img class="on" src="${powerIcon(p.kind)}" alt="" style="bottom:${at(p.ledge)}">`).join("")}`;
   document.querySelectorAll(".gauge .dot").forEach((d, i) => { d.style.bottom = `min(${at(s.teams[i].steps)}, 100% - 12px)`; });
 }
 const toolbar = (s) => `<div class="bar"><span class="where">Question ${s.round}</span>
@@ -156,7 +183,7 @@ function questionHtml(s) {
     ${/[?.!]["”]?$|_{2,}/.test(q.prompt.trim()) ? "" : `<p class="note">Which word means this?${vi("Từ nào có nghĩa này?")}</p>`}<p class="prompt">${sentence(q, shown)}</p>
     <div class="options ${q.kind}">${q.options.map((o, i) => {
       const cls = shown ? (o === q.answer ? "yes" : o === s.picked ? "no" : "") : "", inside = `<b>${"ABCD"[i]}</b><span>${esc(o)}</span>`;
-      return s.solo && s.phase === "question" ? `<button type="button" class="opt" data-opt="${i}" ${s.paused ? "disabled" : ""}>${inside}</button>` : `<div class="opt ${cls}">${inside}</div>`;
+      return s.solo && s.phase === "question" ? `<button type="button" class="opt ${s.gone.includes(o) ? "gone" : ""}" data-opt="${i}" ${s.paused || s.gone.includes(o) ? "disabled" : ""}>${inside}</button>` : `<div class="opt ${cls}">${inside}</div>`;
     }).join("")}</div></div>`;
 }
 function draw() {
@@ -165,7 +192,7 @@ function draw() {
   let body = "", foot = "";
   if (s.phase === "leap") {
     body = `<div class="ask"><p class="prompt">Big leap! How brave are you?${vi("Cú nhảy lớn! Em có dám không?")}</p>
-      <p class="note">Leap: right goes up 3, wrong slips down 2.${vi("Nhảy xa: đúng lên 3 bậc, sai tụt 2 bậc.")}</p><p class="note">Step: right goes up 1. Wrong is safe.${vi("Bước an toàn: đúng lên 1 bậc, sai không tụt.")}</p></div>`;
+      <p class="note">Leap: right goes up 3, wrong falls down 3.${vi("Nhảy xa: đúng lên 3 bậc, sai rơi 3 bậc.")}</p><p class="note">Step: right goes up 1, wrong stays at the same height.${vi("Bước an toàn: đúng lên 1 bậc, sai vẫn ở bậc cũ.")}</p></div>`;
     foot = s.solo ? `<div class="row">${button("safe", "Safe step", "Bước an toàn", "go")}${button("leap", "Big leap", "Nhảy xa", "go")}</div>`
       : `<p class="note">Tap the teams that want to leap.${vi("Chạm vào đội muốn nhảy xa.")}</p><div class="row">${s.teams.map((t, i) => button(`leap-${i}`, t.leap ? "Leap!" : name(i), t.leap ? name(i) : TEAMS[i][1], "team", `style="${tint(i)}" aria-pressed="${t.leap}"`)).join("")}</div>${button("go", "Show the question", "Xem câu hỏi", "go")}`;
   } else if (s.phase === "question" || s.phase === "hold" || s.phase === "reveal") {
@@ -216,7 +243,7 @@ function menu(note = "") {
   const group = (key) => { const [en, v, list] = PICKS[key]; return `<div class="set" role="group" aria-label="${en}"><label>${en}${vi(v)}</label><div class="pick">${list.map(([val, a, b]) => `<button type="button" data-set="${key}" data-val="${val}" aria-pressed="${String(opts[key]) === String(val)}">${a}${vi(b)}</button>`).join("")}</div></div>`; };
   const books = [...new Set(UNITS.map((u) => u.book))];
   const lessons = unitData?.lessons || [];
-  card.innerHTML = `<p class="goal">Get out before the lava gets you! Right answers climb.${vi("Thoát ra trước khi dung nham tới! Trả lời đúng để leo lên.")}</p>
+  card.innerHTML = `<p class="goal">Get out before the lava gets you! Right answers climb, wrong answers break the rock.${vi("Thoát ra trước khi dung nham tới! Đúng thì leo lên, sai thì đá vỡ.")}</p>
     <div class="set"><label for="unit">Unit${vi("Bài học")}</label><select id="unit">${books.map((b) => `<optgroup label="${esc(b)}">${UNITS.filter((u) => u.book === b).map((u) => `<option value="${u.id}" ${u.id === opts.unit ? "selected" : ""}>${esc(u.title)}</option>`).join("")}</optgroup>`).join("")}</select></div>
     <div class="set"><label for="lesson">Lessons${vi("Phần ôn")}</label><select id="lesson"><option value="all">All lessons</option>${lessons.map((L) => `<option value="${esc(L.id)}" ${L.id === opts.lesson ? "selected" : ""}>${esc(L.label)}</option>`).join("")}</select></div>
     ${group("players")}${+opts.players === 1 ? group("who") : ""}${group("height")}${group("speed")}
@@ -263,14 +290,15 @@ function start() {
   const questions = readQuestions(unitData, { lessons: opts.lesson === "all" ? null : [opts.lesson] }).filter((q) => !hidden.has(`${opts.unit}/${q.id}`));
   if (!questions.length) return menu(`This lesson has no questions for the game. Please choose another.${vi("Phần này chưa có câu hỏi. Hãy chọn phần khác.")}`);
   saved.opts = { ...opts }; save();
-  buildWorld(); played = true; $("gauge").innerHTML = ""; warned = false; auto = 0;
+  buildWorld(); played = true; $("gauge").innerHTML = ""; warned = false; auto = 0; coming.forEach((c) => { c.length = 0; });
   game = createClimb({ deck: createDeck(questions), players: opts.players, height: opts.height, speed: opts.speed, on: heard });
   document.body.classList.remove("menu"); drawTeams();
-  card.innerHTML = `<div class="ask"><p class="prompt">Look up! That is the way out.${vi("Nhìn lên! Lối thoát ở trên kia.")}</p>${opts.players > 1 ? `<p class="note">Everyone answers every question. Hold up A, B, C or D.${vi("Tất cả các đội cùng trả lời. Giơ A, B, C hoặc D.")}</p>` : `<p class="note">Tap an answer, or press A, B, C or D.${vi("Chạm vào đáp án, hoặc nhấn A, B, C, D.")}</p>`}</div><div class="foot">${button("skip", "Start now", "Vào luôn", "go")}</div>`;
+  card.innerHTML = `<div class="ask"><p class="prompt">Look up! That is the way out.${vi("Nhìn lên! Lối thoát ở trên kia.")}</p>${opts.players > 1 ? `<p class="note">Everyone answers every question. Hold up A, B, C or D.${vi("Tất cả các đội cùng trả lời. Giơ A, B, C hoặc D.")}</p>` : `<p class="note">Tap an answer, or press A, B, C or D.${vi("Chạm vào đáp án, hoặc nhấn A, B, C, D.")}</p>`}
+    <ul class="powers">${ITEMS[opts.players > 1 ? "teams" : "solo"].map((k) => `<li><img src="${powerIcon(k)}" alt=""><span><b>${POWERS[k].en}.</b> ${POWERS[k].say}${vi(POWERS[k].viet)}</span></li>`).join("")}</ul></div><div class="foot">${button("skip", "Start now", "Vào luôn", "go")}</div>`;
   fit(); intro = 0; aim(true);
   if (still()) { game.next(); return; }
   /* the opening: down from the sky, over the rim, into the fire */
-  const top = opts.height * STEP; rig.speed.rate = 1.7; intro = 6;
+  const top = opts.height * STEP; rig.speed.rate = 1.7; intro = 7.5;
   rig.frame([P(-4, 0, 1), P(4, 4, 1)], free(), $("stage"), { min: 9 });
   rig.shot(P(7, top + 7.5, 24), P(0, top + 1.2, -6), 1.7, { cut: true, rate: 0.7 });
   world.climbers.forEach((k) => k.play(k.watchUp()));
@@ -282,19 +310,33 @@ const SCRIPT = [
 ];
 function runIntro(dt) {
   const was = intro; intro -= dt;
-  for (const [at, job] of SCRIPT) if (was > at && intro <= at && was < 6.5) job();
+  for (const [at, job] of SCRIPT) if (was > at && intro <= at && was < 8) job();
   if (intro <= 0) { intro = 0; rig.release(); rig.speed.rate = 2.6; game.next(); }
 }
 /* a climber already flying somewhere (the lava came in the same moment) must finish that flight */
-function trip(i) { const k = actor(i); if (still() || k.group.position.distanceTo(home(i)) < 0.05) act3d(i, k.stumble()); }
-const burned = [];
+function settled(i, from) { return still() || (!actor(i).flying && actor(i).group.position.distanceTo(world.spot(i, from)) < 0.05); }
+function fallDown(i, e) {
+  const k = actor(i), to = home(i); k.rocket = false;
+  if (!settled(i, e.from)) act3d(i, k.jump(to, { quick: true }));                                             // still in the air from the lava: just land in the right place
+  else act3d(i, e.moved ? k.drop(to, e.moved > 1 ? -1 : 0) : k.scramble(to));
+}
+const burned = [], fallen = [];
 function heard(e) {
   const s = e.state, i = e.team;
-  if (e.type === "climb") { if (!e.undo) sound.right(); climbTo(i, e.undo); }
-  if (e.type === "wrong") { sound.wrong(); trip(i); if (e.late) shout("Time’s up!", "Hết giờ!"); }
-  if (e.type === "miss") trip(i);
-  if (e.type === "slip") { sound.wrong(); act3d(i, actor(i).drop(home(i))); world.erupt(0.7); if (s.solo) shout("The ledge is breaking!", "Đá vỡ rồi!"); }
-  if (e.type === "burn") { world.erupt(1.3); act3d(i, actor(i).scorch(home(i))); burned.push(i); if (burned.length === 1) queueMicrotask(() => { const many = burned.length > 1; shout(s.solo ? "Hot! Hot! Hot!" : many ? "Hot feet!" : `${name(i)}: hot feet!`, s.solo ? "Nóng quá! Mất một tim." : many ? "Các đội mất một tim!" : `Đội ${TEAMS[i][1]} mất một tim!`); burned.length = 0; }); }
+  if (e.type === "climb") {
+    if (e.undo) { coming[i].length = 0; world.powers.sync(i, s.teams[i].taken); } else sound.right();
+    actor(i).rocket = !e.undo && s.teams[i].boost; climbTo(i, e.undo);
+  }
+  if (e.type === "fall") { sound.wrong(); fallDown(i, e); fallen.push(i); if (fallen.length === 1) queueMicrotask(() => { shout(e.late ? "Time’s up! The rock breaks!" : fallen.length > 1 ? "Crack! The rocks break!" : "Crack! The rock breaks!", e.late ? "Hết giờ! Đá vỡ rồi!" : "Rắc! Đá vỡ rồi!"); fallen.length = 0; }); }
+  if (e.type === "saved") { sound.shield(); if (settled(i, s.teams[i].steps)) act3d(i, actor(i).saved()); world.shield(i, "off"); shout(s.solo ? "The shield saved you!" : `The shield saved ${name(i)}!`, s.solo ? "Khiên đã cứu em!" : `Khiên đã cứu đội ${TEAMS[i][1]}!`); }
+  if (e.type === "item") { coming[i].push(e); if (still() || !actor(i).busy) pickUp(i); }
+  if (e.type === "use") {
+    const p = POWERS[e.item];
+    if (e.item === "ice") { sound.freeze(); rig.bump(0.25); shout("The lava is frozen!", "Dung nham đóng băng rồi!"); }
+    if (e.item === "rocket") { sound.rocket(); shout(s.solo ? "Rocket ready!" : `${name(i)}: rocket ready!`, "Tên lửa sẵn sàng!"); actor(i).kick("squash", 5); }
+    if (e.item === "clue") { sound.power(); shout(s.gone.length > 1 ? "Two wrong answers are gone!" : "One wrong answer is gone!", s.gone.length > 1 ? "Bớt hai đáp án sai rồi!" : "Bớt một đáp án sai rồi!"); }
+  }
+  if (e.type === "burn") { world.erupt(1.3); if (e.saved) { world.shield(i, "off"); sound.shield(); } act3d(i, actor(i).scorch(home(i))); burned.push(i); if (burned.length === 1) queueMicrotask(() => { const many = burned.length > 1; shout(s.solo ? "Hot! Hot! Hot!" : many ? "Hot feet!" : `${name(i)}: hot feet!`, e.saved ? "Khiên đã cứu một tim!" : s.solo ? "Nóng quá! Mất một tim." : many ? "Các đội mất một tim!" : `Đội ${TEAMS[i][1]} mất một tim!`); burned.length = 0; }); }
   if (e.type === "hold" && e.late) shout("Time’s up! Answers up!", "Hết giờ! Giơ đáp án!");
   if (e.type === "reveal") { speak(s.q.answer); auto = 0; }
   if (e.type === "leap") { sound.rumble(0.9); world.erupt(1); shout("Big leap!", "Cú nhảy lớn!", 1.6); world.climbers.forEach((k) => { if (!k.busy && !still()) k.play(k.gulp()); }); }
@@ -302,7 +344,8 @@ function heard(e) {
     lastTick = 0; auto = 0;
     if (!warned && Math.max(...s.teams.map((t) => t.steps)) > s.height * 0.6 && s.speed !== "off") { warned = true; world.erupt(1.4); sound.rumble(1.2); rig.bump(0.4); shout("The lava is speeding up!", "Dung nham dâng nhanh hơn!"); }
   }
-  if (s.solo && e.type === "climb") auto = s.teams[0].leap ? 3.9 : 2.5;  // alone, a right answer moves on by itself, after the landing
+  if (s.solo && e.type === "climb") auto = s.teams[0].leap || s.teams[0].boost ? 3.9 : 2.5;  // alone, a right answer moves on by itself, after the landing
+  if (e.type === "item" && s.solo && auto) auto += 1.6;                                                      // time to read what it does
   drawTeams(e);
   if (e.type === "over") ending(); else draw();
   aim();
@@ -349,8 +392,10 @@ addEventListener("keydown", (e) => {
   if (k === "enter" && !e.target.closest?.("button")) press(".foot > .go, #start");
   else if (/^[a-d]$/.test(k)) press(`[data-opt="${"abcd".indexOf(k)}"]`);
   else if (/^[1-4]$/.test(k) && game && !game.state.solo) press(`[data-do="mark-${k - 1}"], [data-do="leap-${k - 1}"]`);
+  else if (game && (game.state.solo ? k === "s" : /^[qwer]$/.test(k))) game.use(game.state.solo ? 0 : "qwer".indexOf(k));
   else if (k === "p") press('[data-do="pause"]');
 });
+$("teams").addEventListener("click", (e) => { const b = e.target.closest("[data-use]"); if (b && !b.disabled) game?.use(+b.dataset.use); });
 document.addEventListener("visibilitychange", () => { if (document.hidden) game?.pause(true); });
 let sizing = 0;
 addEventListener("resize", () => { cancelAnimationFrame(sizing); sizing = requestAnimationFrame(() => { if (game?.state.phase !== "over") fit(); aim(true); }); });
@@ -367,13 +412,13 @@ stage.onTick((dt, _, real) => {
   if (game) {
     game.tick(real); const s = game.state;
     world.setLava(s.lava); bar();
-    s.teams.forEach((t, i) => { const d = s.phase === "over" ? 0 : Math.max(0, Math.min(1, 1 - (t.steps - s.lava - 0.35) / 1.5)); actor(i).danger += (d - actor(i).danger) * Math.min(1, real * 2); danger = Math.max(danger, d); });
-    if (s.phase === "question" && !s.paused && s.speed !== "off" && s.left < 5) { const n = Math.ceil(s.left); if (n !== lastTick) { if (n === 5) { sound.rumble(0.7); world.erupt(0.8); } lastTick = n; sound.tick(); } }
+    s.teams.forEach((t, i) => { const d = s.phase === "over" || s.frozen ? 0 : Math.max(0, Math.min(1, 1 - (t.steps - s.lava - 0.35) / 1.5)); actor(i).danger += (d - actor(i).danger) * Math.min(1, real * 2); danger = Math.max(danger, d); });
+    if (s.phase === "question" && !s.paused && s.speed !== "off" && !s.frozen && s.left < 5) { const n = Math.ceil(s.left); if (n !== lastTick) { if (n === 5) { sound.rumble(0.7); world.erupt(0.8); } lastTick = n; sound.tick(); } }
     if (danger > 0.45 && s.phase === "question" && (beat -= real) <= 0) { beat = 1.15 - danger * 0.45; sound.heart(); }
     if (party && !world.climbers.some((k) => k.flying)) { if ((party += real) > 0.7) celebrate(); }
     const moving = world.climbers.some((k) => k.busy); rig.speed.rate = intro > 0 ? rig.speed.rate : world.climbers.some((k) => k.flying) ? 4.2 : 2.6; if ((moving || stirred) && intro <= 0 && !rig.staged) { aim(); stirred = moving; }
   }
-  world.climbers.forEach((k) => { if (k.flying && k.scorched) world.smokeTrail(k.group.position); });
+  world.climbers.forEach((k) => { if (k.flying && k.scorched) world.smokeTrail(k.group.position); else if (k.flying && k.rocket) world.rocketTrail(k.group.position); });
   mood += (danger * 0.8 - mood) * Math.min(1, real * 1.5); sound.rumbleBed(game ? 0.25 + mood * 0.6 : 0);
   world.tick(dt); rig.tick(real); clearAir();
   const f = stage.film.u, c = stage.camera; f.time.value += real; f.mood.value = mood; lavaUp.set(0, world.lavaY(), 2).project(c); f.hazeY.value = lavaUp.y * 0.5 + 0.5; f.haze.value = still() ? 0 : 0.9 + mood * 0.5;

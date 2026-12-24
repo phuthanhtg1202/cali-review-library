@@ -183,10 +183,10 @@ export function createClimber(gltf, { shells = 18, seed = 1 } = {}) {
     kick(joint, v) { S[joint].v += v; },
     soot(x = 1) { soot = x; },
     /* ---------- scenes ---------- */
-    *jump(to, { big = false, quick = false } = {}) {
+    *jump(to, { big = false, quick = false, rocket = false } = {}) {
       goTo("crouch", 1.3); if (big) { S.squash.goal = -0.5; } say("gather", { big });
       if (big) for (let i = 0; i < 7; i++) { S.tilt.v += (i % 2 ? 1 : -1) * 1.5; yield 0.07; } else yield quick ? 0.16 : 0.27;
-      goTo("fly", 2.2); S.squash.v += big ? 9 : 7; const T = leap(to, { over: big ? 1.35 : 0.95, out: big ? 2.6 : 1.55, turn: big ? 1 : 0 });
+      goTo("fly", 2.2); S.squash.v += big ? 9 : 7; const T = leap(to, { over: big ? 1.35 : 0.95, out: big ? 2.6 : 1.55, turn: big && !rocket ? 1 : 0, slow: rocket ? 1.25 : 1 });
       say("takeoff", { big });
       yield flightTime(0.62); goTo("float", 1.1); yield flightTime(1.06, true); goTo("fall", 1.3); yield () => !flight;
       const hit = clamp(impact, 5, 14); goTo("land", 1.6); S.squash.v -= hit * 0.78; S.nod.v += hit * 0.55; S.armL.v -= hit; S.armR.v -= hit; say("land", { power: hit, big });
@@ -198,10 +198,18 @@ export function createClimber(gltf, { shells = 18, seed = 1 } = {}) {
       for (let i = 0; i < 6; i++) { S.tilt.v += (i % 2 ? 1 : -1) * (3.4 - i * 0.35); S.lean.v += (i % 2 ? -1 : 1) * 1.8; yield 0.17; }
       wobble = 0; goTo("scared", 1.2); yield 0.45; goTo("phew"); yield 1.0; goTo("sad"); yield 0.7; goTo("stand"); idle = true;
     },
+    /* the rock bursts and there is no lower one: legs run in the air until a new rock slides in underneath */
+    *scramble(to) {
+      goTo("shock", 1.6); say("crack"); wobble = 1; S.squash.v += 4; yield 0.45; say("break", { quick: true }); goTo("shock", 1.4); leap(to, { over: 1.0, out: 0.25 });
+      for (let i = 0; flight && i < 9; i++) { S.armL.v += i % 2 ? 9 : -9; S.armR.v += i % 2 ? -9 : 9; S.footLz.v += i % 2 ? 3 : -3; S.footRz.v += i % 2 ? -3 : 3; S.tilt.v += i % 2 ? 1.6 : -1.6; yield 0.1; } yield () => !flight;
+      wobble = 0; goTo("land", 1.6); S.squash.v -= 9; say("land", { power: 11, hard: true }); yield 0.3; goTo("scared", 1.3); yield 0.6; goTo("phew"); yield 1; goTo("stand"); idle = true;
+    },
+    /* the shield holds: a flinch, one eye open, then very proud */
+    *saved() { goTo("shock", 1.6); S.squash.v -= 6; say("crack"); yield 0.5; goTo("scared", 1.4); yield 0.4; goTo("tada", 1.2); S.squash.v += 4; yield 1.0; goTo("stand"); idle = true; },
     /* the ledge gives way */
-    *drop(to) {
-      goTo("shock", 1.6); say("crack"); wobble = 1; S.squash.v += 3; yield 0.5; say("break");
-      if (to.distanceTo(group.position) > 0.1) { leap(to, { over: 0.28, out: 1.5, turn: -1 }); yield () => !flight; }
+    *drop(to, turn = -1) {
+      goTo("shock", 1.6); say("crack"); wobble = 1; S.squash.v += 3; yield 0.5; say("break", {});
+      if (to.distanceTo(group.position) > 0.1) { leap(to, { over: 0.28, out: 1.5, turn }); yield () => !flight; }
       wobble = 0; goTo("dizzy", 1.4); S.squash.v -= 11; S.nod.v += 5; S.roll.v += 4; say("land", { power: 12, hard: true });
       yield 1.15; S.turn.v += 7; S.roll.v -= 5; yield 0.25; S.turn.v -= 9; yield 0.3; goTo("brave"); yield 0.8; goTo("stand"); idle = true;
     },

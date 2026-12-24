@@ -52,13 +52,13 @@ The 3D world is the reward and the tension; the English question is always the t
 
 ## Lava Climb, the finished example
 
-`public/reviews/_3d/lava-climb/`: `rules.js` (no 3D), `world.js` (rock, ledges, lava, meadow, sky), `climber.js` (fur,
+`public/reviews/_3d/lava-climb/`: `rules.js` (no 3D), `world.js` (rock, ledges, lava, meadow, sky), `powers.js` (power-ups: shapes, names, bubbles), `climber.js` (fur,
 face, springs, every acted scene), `shading.js` (lava light and air for any material), `game.js` (card, menu, camera,
 which rule event plays which scene), `style.css`, `art/`. `?unit=<unit folder>` starts on a unit, `?quality=0` (best) to
 `3` (lightest) fixes the picture. Tests, about a minute side by side:
 
 ```bash
-for part in rules solo lose teams wide small units; do node scripts/test-lava-climb.cjs <repo-root> $part & done; wait
+for part in rules solo powers lose teams wide small units; do node scripts/test-lava-climb.cjs <repo-root> $part & done; wait
 ```
 
 `UNIT=<unit folder>` makes `wide` and `small` check another unit. When a unit gets a `review-games-data.js`, add it to
@@ -69,8 +69,12 @@ for part in rules solo lose teams wide small units; do node scripts/test-lava-cl
 - **Characters with a face, fur and weight**, not capsules. `art/build-climbers.py` sculpts them (see `references/art.md`).
 - **Every jump has four parts:** gather (squash), launch (stretch), air (tuck, a somersault when it is big), landing
   (deep squash, then a bounce back and a cheer). The ground answers too: the ledge dips, dust flies, pebbles fall.
-- **Every rule event is a little scene:** wrong = the ledge cracks and arms windmill; slip = the ledge falls away under
-  them; caught by lava = shot up like a firework, smoking; win = party, confetti, a low camera.
+- **Every rule event is a little scene:** wrong = the ledge bursts into its own pillars and the climber falls to the next
+  one; caught by lava = shot up like a firework, smoking; win = party, confetti, a low camera.
+- **Power-ups are seen, then used:** they float on the same ledges for every team, the bubble pops on landing, and the
+  icon flies to the team's bag. The icon is a photograph of the 3D shape (`art/build-icons.cjs`), so both look the same.
+  The rules give it at once; the picture shows it on landing. Undoing a mark must give it back.
+- **A target never moves:** let the icon inside a button pulse, not the button.
 - **The place acts:** lava heaves, spits and climbs the cracks in the wall; the picture warms as danger grows.
 - **The camera acts:** it dives in from the sky at the start, leans in on a leap, follows whoever is moving.
 

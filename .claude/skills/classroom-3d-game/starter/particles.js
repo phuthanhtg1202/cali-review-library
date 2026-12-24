@@ -10,7 +10,7 @@ export function createParticles(scene, { max = 420, flow = null, light = null, c
     transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, uniforms: { flow: { value: flow }, ...(light || {}) },
     vertexShader: `attribute vec4 at, tint, move; attribute vec2 kind; varying vec2 p; varying vec4 c; varying vec2 k; varying vec3 vP; varying float seed;
       void main(){ p = position.xy; c = tint; k = kind; seed = move.w; vec4 m = viewMatrix * vec4(at.xyz, 1.); vec2 q = position.xy * at.w;
-        if (kind.x < 1.5) { vec2 d = (viewMatrix * vec4(move.xyz, 0.)).xy; float l = length(d); if (l > .3) { d /= l; q = d * q.y * (1. + min(l * .16, 4.)) + vec2(-d.y, d.x) * q.x * .8; } }
+        if (kind.x < 1.5) { vec2 d = (viewMatrix * vec4(move.xyz, 0.)).xy; float l = length(d); if (l > .3) { d /= l; q = d * q.y * (1. + min(l * .16, 4.)) + vec2(d.y, -d.x) * q.x * .8; } }
         else { float a = move.w + kind.y * (kind.x > 2.5 ? 7. : .6), s = sin(a), o = cos(a); if (kind.x > 2.5) q.x *= .25 + .75 * abs(cos(kind.y * 9. + move.w)); q = mat2(o, s, -s, o) * q; }
         m.xy += q; vP = -m.xyz; gl_Position = projectionMatrix * m; }`,
     fragmentShader: `uniform sampler2D flow; varying vec2 p; varying vec4 c; varying vec2 k; varying vec3 vP; varying float seed; ${chunk}
