@@ -1,0 +1,126 @@
+/* Ground Control, Family and Friends 6 Unit 11: presentation mode on a class screen.
+   Layout comes from ../_kit/present-base.css; this file sets its variables, then dresses the slides as the review page
+   does: a midnight console frame, pictures behind round-cornered portholes with rivets, radio messages with a red
+   on-air light, mystery boxes as radio buttons, the console number in a round channel badge. Goldman carries the labels,
+   titles and the big word; Lexend the reading. */
+:root {
+  --display: "Goldman", "Lexend", system-ui, sans-serif;
+  --read: "Lexend", system-ui, sans-serif;
+  --hand: "Lexend", system-ui, sans-serif;
+
+  --bg: #eef0ff; --ink: #14162b; --ink-2: #474b6e; --card: #ffffff; --edge: #c9cbe8;
+  --bar: #0e1030; --bar-ink: #f2f3ff;
+  --main: #8ff0dc; --main-edge: #1d8f6e; --main-ink: #14162b;
+  --good: #1d8f6e; --good-edge: #136b52; --good-pale: #d8fbf2; --bad: #c23b62;
+  --focus: #5b3fd4;
+  /* sentence colours: the same values as the page's --r-* (groundcontrol.css) */
+  --c-ask: #5b3fd4; --c-ask-ink: #ffffff;
+  --c-be: #1d6f96; --c-be-ink: #ffffff;
+  --c-who: #8ff0dc; --c-who-ink: #14162b;
+  --c-key: #ffb0c8; --c-key-ink: #14162b;
+
+  --tint: #5b3fd4; --tint-mid: #d9d0ff; --tint-pale: #f0ecff; --tint-edge: #3d2a9a; --tint-ink: #ffffff;
+}
+/* one channel colour per console; --tint-ink is the text on --tint */
+[data-tint="mint"]   { --tint: #8ff0dc; --tint-mid: #c9f8ee; --tint-pale: #ebfdf8; --tint-edge: #1d8f6e; --tint-ink: #14162b; }
+[data-tint="violet"] { --tint: #5b3fd4; --tint-mid: #d9d0ff; --tint-pale: #f0ecff; --tint-edge: #3d2a9a; --tint-ink: #ffffff; }
+[data-tint="rose"]   { --tint: #ffb0c8; --tint-mid: #ffd6e3; --tint-pale: #fff0f5; --tint-edge: #b3325e; --tint-ink: #14162b; }
+[data-tint="ocean"]  { --tint: #1d6f96; --tint-mid: #bfe2f3; --tint-pale: #e8f5fb; --tint-edge: #124b66; --tint-ink: #ffffff; }
+[data-tint="sun"]    { --tint: #ffd38a; --tint-mid: #ffe8c2; --tint-pale: #fff6e6; --tint-edge: #b37d1f; --tint-ink: #14162b; }
+[data-tint="lime"]   { --tint: #c7f59b; --tint-mid: #e3fbcc; --tint-pale: #f4feeb; --tint-edge: #5e9a2a; --tint-ink: #14162b; }
+[data-tint="coral"]  { --tint: #d9574a; --tint-mid: #f5c3bd; --tint-pale: #fdeceb; --tint-edge: #9a3328; --tint-ink: #ffffff; }
+[data-tint="night"]  { --tint: #0e1030; --tint-mid: #c9cbe8; --tint-pale: #eef0ff; --tint-edge: #06071a; --tint-ink: #f2f3ff; }
+
+/* ---------- the console room ---------- */
+.pv-show { background-color: var(--bg); background-image: radial-gradient(80% 60% at 50% 0, rgba(91, 63, 212, .10), transparent 70%); }
+.pv-top, .pv-foot { background: var(--bar); color: var(--bar-ink); }
+.pv-where-chapter { font-family: var(--display); font-weight: 800; letter-spacing: .02em; }
+.pv-where-part { color: #c9ccf2; }
+.pv-tool { color: var(--ink); }
+.pv-round { border-radius: 50%; }
+
+/* ---------- start screen ---------- */
+.pv-start { background: #06071a; }
+.pv-start-shade { background: linear-gradient(0deg, rgba(14, 16, 48, .94) 0%, rgba(14, 16, 48, .55) 45%, rgba(14, 16, 48, .1) 100%); }
+.pv-start-card { background: #0e1030; color: #f2f3ff; border-radius: 26px; box-shadow: inset 0 0 0 2px #8ff0dc66, 0 20px 50px -20px #000; }
+.pv-start-card .pv-start-title { font-family: var(--display); font-weight: 800; line-height: .95; text-transform: uppercase; color: #f2f3ff; }
+.pv-start-card .pv-start-title span { display: block; margin-top: .5em; font: 600 .3em/1.2 var(--read); text-transform: none; color: #8ff0dc; }
+.pv-start-card .pv-start-vi { color: #d9dbff; }
+.pv-start .pv-btn-main { background: var(--main); color: var(--main-ink); border-radius: 16px; font-family: var(--display); font-weight: 800; }
+.pv-start .pv-btn-plain { border-radius: 16px; }
+.pv-back-link { border-radius: 14px; }
+.pv-mission { border-radius: 20px; box-shadow: 0 0 0 4px var(--tint); }
+.pv-mission-pic { border-radius: 50%; }
+.pv-keys-box { border-radius: 16px; }
+
+/* ---------- pictures behind portholes ---------- */
+.pv-pic.is-photo { position: relative; padding: clamp(8px, 1.1vmin, 14px); border-radius: clamp(26px, 4vmin, 48px); background: conic-gradient(from 20deg, #9aa0c8, #e9ebf7, #8c92bd, #dfe2f3, #9aa0c8); box-shadow: 0 18px 34px -16px rgba(14, 16, 48, .6); }
+.pv-pic.is-photo::before { content: ""; position: absolute; inset: 4px; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(circle at 50% 1.2%, #555b8a 3px, transparent 4px), radial-gradient(circle at 98.8% 50%, #555b8a 3px, transparent 4px),
+    radial-gradient(circle at 50% 98.8%, #555b8a 3px, transparent 4px), radial-gradient(circle at 1.2% 50%, #555b8a 3px, transparent 4px); }
+.pv-pic.is-photo img { border-radius: clamp(20px, 3.2vmin, 40px); }
+.pv-pic-small.is-photo { padding: clamp(5px, .7vmin, 9px); border-radius: 22px; }
+.pv-pic-small.is-photo img { border-radius: 16px; }
+.pv-tile { border-radius: 22px; box-shadow: 0 0 0 clamp(4px, .6vmin, 8px) var(--tint); }
+.pv-tile img { border-radius: 16px; }
+.pv-tile-name { font-family: var(--display); font-weight: 800; border-radius: 10px; }
+.pv-thumbs img, .pv-thumbs .pv-pic { border-radius: 16px; }
+
+/* ---------- words and text ---------- */
+.pv-big { font-family: var(--display); font-weight: 800; letter-spacing: .005em; }
+.pv-kicker { border-radius: 999px; font-family: var(--display); font-weight: 700; }
+.pv-example { border-radius: 18px; box-shadow: 0 0 0 3px var(--tint); }
+.pv-chip { border-radius: 10px; }
+.pv-bubble { border-radius: 24px 24px 24px 6px; border: 3px solid var(--ink); }
+.pv-act-vi, .pv-vi-big { font-family: var(--display); font-weight: 700; }
+
+/* ---------- covers: the console number in a round channel badge ---------- */
+.pv-cover-num { font-family: var(--display); font-weight: 800; border-radius: 50%; box-shadow: 0 0 0 8px color-mix(in srgb, var(--tint) 40%, transparent); }
+.pv-cover-title { font-family: var(--display); font-weight: 800; }
+
+/* ---------- games at mission control ---------- */
+.pv-box-lid { border-radius: 18px; background: var(--tint); color: var(--tint-ink); box-shadow: inset 0 -10px 0 rgba(0, 0, 0, .14), inset 0 0 0 4px rgba(255, 255, 255, .25); }
+.pv-box-lid svg { display: none; }
+.pv-box-lid b { font-family: var(--display); font-weight: 800; }
+.pv-wheel { box-shadow: 0 0 0 clamp(6px, 1vmin, 12px) var(--tint), 0 0 0 clamp(10px, 1.6vmin, 18px) var(--bar); }
+.pv-team { border-radius: 20px; }
+.pv-score { font-family: var(--display); font-weight: 800; }
+.pv-letter, .pv-letterbox { border-radius: 10px; }
+.pv-end .pv-big { font-family: var(--display); }
+.pv-scrub-tip { border-radius: 12px; }
+.pv-bar-show { border-radius: 14px; }
+.pv-mini span { background: #8ff0dc; }
+
+/* ---------- today's plan, reviews ---------- */
+.pv-intro, .pv-quad, .pv-storyall-grid > li { border-radius: 22px; }
+.pv-quad-label, .pv-intro-badge .pv-intro-title, .pv-cover-chip, .pv-review-name, .pv-rmap-name, .pv-cando-name { font-family: var(--display); font-weight: 800; }
+.pv-review-grid li, .pv-rmap li, .pv-cando-list > li { border-radius: 20px; }
+.pv-review-grid img, .pv-rmap img { border-radius: 16px; }
+
+/* ---------- the unit's own slides: relay the message, the poem, the listening gaps, the writing notes ---------- */
+.pv-radio { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 8px; padding: 6px 16px; border-radius: 999px; background: var(--bar); color: #fff; font: 700 var(--t-small)/1.2 var(--display); letter-spacing: .06em; text-transform: uppercase; text-shadow: none; }
+.pv-radio [lang="vi"] { text-transform: none; letter-spacing: 0; opacity: .8; }
+.pv-radio-dot { width: 14px; height: 14px; border-radius: 50%; background: #ff5d7d; box-shadow: 0 0 0 4px rgba(255, 93, 125, .3); }
+.pv-said { margin: 0 0 6px; font: 700 var(--t-head)/1.25 var(--read); }
+.pv-relay-opts, .pv-clue-opts, .pv-gap-opts { display: grid; gap: clamp(8px, 1.2vmin, 14px); margin: clamp(10px, 1.6vmin, 18px) 0; padding: 0; list-style: none; }
+.pv-clue-opts, .pv-gap-opts { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+.pv-relay-opts li, .pv-clue-opts li, .pv-gap-opts li { display: flex; align-items: center; gap: 14px; min-height: 64px; padding: clamp(10px, 1.4vmin, 16px) clamp(12px, 1.8vmin, 20px); border-radius: 18px; background: var(--card); color: var(--ink); text-shadow: none; box-shadow: inset 0 0 0 3px var(--edge); font: 600 var(--t-read)/1.3 var(--read); cursor: pointer; transition: opacity .3s ease, box-shadow .3s ease; }
+.pv-clue-opts li, .pv-gap-opts li { justify-content: center; flex-direction: column; gap: 2px; text-align: center; font-family: var(--display); font-weight: 800; }
+.pv-clue-opts li span { font: 500 var(--t-small)/1.2 var(--read); color: var(--ink-2); }
+.pv-relay-opts b { display: grid; place-items: center; flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%; background: var(--tint); color: var(--tint-ink); font: 800 22px/1 var(--display); }
+.pv-relay-opts li.is-right, .pv-clue-opts li.is-right, .pv-gap-opts li.is-right { box-shadow: inset 0 0 0 4px var(--good); background: var(--good-pale); }
+.pv-relay-opts li.is-out, .pv-clue-opts li.is-out, .pv-gap-opts li.is-out { opacity: .35; }
+.pv-relay-opts li.is-miss, .pv-clue-opts li.is-miss, .pv-gap-opts li.is-miss { opacity: .4; text-decoration: line-through; cursor: default; }
+.pv-poem { margin: 0; font: 600 var(--t-head)/1.5 var(--read); }
+.pv-poem-vi { margin: 12px 0 0; font: 500 var(--t-read)/1.5 var(--read); opacity: .9; }
+.pv-gap { display: inline-block; min-width: 3.5em; padding: 0 .3em; border-radius: 10px; background: rgba(255, 255, 255, .18); text-align: center; }
+.pv-gap.is-open { background: var(--main); color: var(--main-ink); text-shadow: none; }
+.pv-note-list { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 14px; padding: 0; list-style: none; }
+.pv-note-list li { padding: 8px 16px; border-radius: 14px; background: #fff6d6; color: var(--ink); text-shadow: none; font: 600 var(--t-read)/1.3 var(--read); }
+.pv-count-words { margin: 10px 0 0; font: 700 var(--t-read)/1.3 var(--display); color: var(--good); }
+.pv-story-all .pv-said { max-width: 34em; }
+@media (max-width: 760px) { .pv-clue-opts, .pv-gap-opts { grid-auto-flow: row; } }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
