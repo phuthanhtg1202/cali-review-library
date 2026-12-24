@@ -9,7 +9,6 @@ export const POWERS = {
   shield: { en: "Shield", vi: "Khiên", color: "#5aa2ff", say: "It saves you once, by itself.", viet: "Tự cứu em một lần." },
   rocket: { en: "Rocket", vi: "Tên lửa", color: "#ff7a4a", say: "Tap it before you answer: right goes up 2 more.", viet: "Chạm trước khi trả lời: đúng thì lên thêm 2 bậc." },
   clue: { en: "Clue", vi: "Gợi ý", color: "#ffd84a", say: "Tap it: wrong answers go away.", viet: "Chạm vào: bớt đáp án sai." },
-  heart: { en: "Heart", vi: "Trái tim", color: "#ff5f86", say: "One life back.", viet: "Thêm một mạng." },
 };
 export const powerIcon = (kind) => new URL(`./art/power-${kind}.webp`, import.meta.url).href;
 
@@ -28,7 +27,6 @@ const lathe = (pts, seg = 28) => new THREE.LatheGeometry(pts.map(([x, y]) => new
 const star = (R, r) => { const s = new THREE.Shape(); for (let i = 0; i <= 10; i++) { const a = Math.PI / 2 + i * TAU / 10, q = i % 2 ? r : R; s[i ? "lineTo" : "moveTo"](Math.cos(a) * q, Math.sin(a) * q); } return s; };
 
 const SHAPES = {
-  heart: () => join([[solid(curve([0, -0.27], [-0.06, -0.19, -0.29, -0.06, -0.29, 0.10], [-0.29, 0.29, -0.06, 0.30, 0, 0.15], [0.06, 0.30, 0.29, 0.29, 0.29, 0.10], [0.29, -0.06, 0.06, -0.19, 0, -0.27]), 0.07, 0.075, 8), "#f01f4e", 0.25]]),
   shield: () => {
     const s = (k) => curve([0, 0.30 * k], [0.10 * k, 0.24 * k, 0.18 * k, 0.21 * k, 0.27 * k, 0.21 * k], [0.28 * k, -0.06 * k, 0.17 * k, -0.22 * k, 0, -0.32 * k], [-0.17 * k, -0.22 * k, -0.28 * k, -0.06 * k, -0.27 * k, 0.21 * k], [-0.18 * k, 0.21 * k, -0.10 * k, 0.24 * k, 0, 0.30 * k]);
     return join([[solid(s(1), 0.07, 0.03), "#ffa51c", 0.1], [solid(s(0.76), 0.14, 0.02), "#1f62e6", 0.2], [solid(star(0.125, 0.055), 0.19, 0.014, 2).translate(0, 0.02, 0), "#fff1c4", 0.35]]);
@@ -76,6 +74,8 @@ export function createPowers(root, env, list, bits) {
     items,
     /* picked up: the bubble pops. Gives back where it was, so the page can send its icon to the team */
     take(team, ledge) { const p = find(team, ledge); if (!p?.here) return null; p.here = false; where(p, P); const c = POWERS[p.kind].color; bits.burst(26, (i, r) => { const a = r(0, TAU), b = r(-1, 1), v = r(2, 4.4), q = Math.sqrt(1 - b * b); return { kind: 0, at: P, v: { x: Math.cos(a) * q * v, y: b * v + 1, z: Math.sin(a) * q * v }, life: r(0.45, 0.9), size: r(0.06, 0.15), color: i % 3 ? c : "#ffffff", glow: 2.6, drag: 2.6, gravity: 2 }; }); return P.clone(); },
+    /* this team is out: nothing waits for it any more */
+    clear(team) { items.forEach((p) => { if (p.team === team) p.here = false; }); },
     /* after an undo: exactly these ledges are empty */
     sync(team, taken) { items.forEach((p) => { if (p.team === team) p.here = !taken.includes(p.ledge); }); },
     /* a power-up nobody may take now moves aside for the climber on its ledge */

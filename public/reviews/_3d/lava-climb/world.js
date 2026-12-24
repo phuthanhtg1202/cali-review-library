@@ -171,7 +171,7 @@ export function createWorld(stage, { height, players, who = 0 }) {
       void main(){ vec2 p = w.xz * .085; float t = uTime * .011; vec2 d1 = texture2D(flow, p * .6 + vec2(t, -t * .7)).rb - .5; vec2 q = p + d1 * .16 + vec2(t * 1.3, t * .4);
         vec3 A = texture2D(flow, q).rgb, B = texture2D(flow, q * 2.3 - vec2(t * 1.1, -t * .8)).rgb; float plate = A.g * .72 + B.g * .42, cloud = A.r * .65 + B.r * .35;
         float crust = smoothstep(.09, .27, plate - (cloud - .5) * .38 - lift * .5 - (uHeat - 1.) * .13);
-        float hot = 1. - crust; vec3 fire = mix(vec3(.95,.07,.004), vec3(2.1,.34,.015), hot); fire = mix(fire, vec3(2.9,.84,.06), smoothstep(.80, 1.15, hot + (cloud - .5) * .5));
+        float hot = 1. - crust; vec3 fire = mix(vec3(.95,.07,.004), vec3(2.1,.34,.015), hot); fire = mix(fire, vec3(2.4,.60,.04), smoothstep(.80, 1.15, hot + (cloud - .5) * .5));
         vec3 skin = mix(vec3(.050,.022,.020), vec3(.17,.045,.025), B.b) * (.4 + 1.1 * A.b); skin += vec3(.85,.07,.004) * smoothstep(.62, .12, plate) * .55; skin += vec3(.05,.06,.09) * smoothstep(.45,.8,B.b);
         vec3 c = mix(fire, skin, crust * .93) * (.80 + .14 * uHeat); float edge = length(vec2(w.x, w.z - 11.5)); c += vec3(2.2,.40,.03) * smoothstep(9.8, 11.6, edge) * step(w.z, 14.) * .5;
         if (uCold > .003) { float vein = smoothstep(.30, .0, plate), frost = smoothstep(.42, .75, B.b * .6 + A.r * .5); vec3 ice = mix(vec3(.030,.085,.15), vec3(.11,.27,.40), A.b) + vec3(.10,.95,1.7) * vein * .85 + vec3(.55,.75,.85) * frost * .55; float reach = smoothstep(0., 1., uCold * 1.7 - cloud * .7); c = mix(c, ice, reach); }
@@ -194,8 +194,8 @@ export function createWorld(stage, { height, players, who = 0 }) {
   const stoneGeo = (() => { const o = { pos: [], uv: [], col: [] }; pillar(o, 0, 0, 0.5, 0.4, 0.8, 5, 1.1); return solid(o); })(), stones = new THREE.InstancedMesh(stoneGeo, rockMat, ROCKS); stones.castShadow = true; stones.frustumCulled = false; root.add(stones);
   const rubble = Array.from({ length: ROCKS }, () => ({ on: false, p: new V3(), v: new V3(), r: new THREE.Euler(), w: new V3(), s: 0, form: new V3(1, 1, 1), wait: 0, big: false })); let rubbleAt = 0; const zero = new THREE.Matrix4().makeScale(0, 0, 0); for (let i = 0; i < ROCKS; i++) stones.setMatrixAt(i, zero);
   const lavaTop = { get value() { return seen; } };
-  function drops(x, z, power) { bits.burst(Math.round(7 + power * 9), (i, r) => { const a = r(0, TAU), s = r(0.5, 1.9) * power; return { kind: 1, at: { x, y: seen + 0.1, z }, v: { x: Math.cos(a) * s, y: r(3, 6.5) * Math.sqrt(power), z: Math.sin(a) * s }, life: 1.8, size: r(0.05, 0.13), color: i % 3 ? "#ff5a10" : "#ffb040", glow: 5, gravity: 12, floor: lavaTop }; }); }
-  function splash(x, z, power = 1) { rings[ringAt = (ringAt + 1) % 5].set(x, z, 0, 0.34 * power); drops(x, z, power); fx.onSplash?.(power); }
+  function drops(x, z, power, y = seen) { bits.burst(Math.round(7 + power * 9), (i, r) => { const a = r(0, TAU), s = r(0.5, 1.9) * power; return { kind: 1, at: { x, y: y + 0.1, z }, v: { x: Math.cos(a) * s, y: r(3, 6.5) * Math.sqrt(power), z: Math.sin(a) * s }, life: 1.8, size: r(0.05, 0.13), color: i % 3 ? "#ff4a0c" : "#ff9a2c", glow: 2.6, gravity: 12, floor: lavaTop }; }); }
+  function splash(x, z, power = 1, y = seen) { rings[ringAt = (ringAt + 1) % 5].set(x, z, 0, 0.34 * power); drops(x, z, power, y); fx.onSplash?.(power); }
   function throwRock(p, n, { power = 3, up = 1, size = 0.3 } = {}) { for (let i = 0; i < n; i++) { const q = rubble[rubbleAt = (rubbleAt + 1) % ROCKS]; q.on = true; q.big = false; q.wait = 0; q.form.set(1, 1, 1); q.p.set(p.x + (Math.random() - 0.5) * 1.3, p.y - Math.random() * 0.4, p.z + (Math.random() - 0.2) * 0.8); q.v.set((Math.random() - 0.5) * power, Math.random() * power * up, 0.5 + Math.random() * power * 0.7); q.r.set(Math.random() * 6, Math.random() * 6, 0); q.w.set(Math.random() * 9 - 4, Math.random() * 9 - 4, Math.random() * 9 - 4); q.s = size * (0.4 + Math.random() * 0.9); } }
   /* the ledge comes apart into its own pillars: the front goes first, the rest follows within a third of a second */
   function shatter(l) {
@@ -218,7 +218,11 @@ export function createWorld(stage, { height, players, who = 0 }) {
   const powerList = []; for (let i = 0; i < players; i++) for (let k = 1; k < height; k++) { const kind = itemAt(k, players === 1); if (kind) powerList.push({ team: i, ledge: k, kind, at: spot(i, k), side: Math.sign(spot(i, k).x - lane(i)) || 1 }); }
   const powers = createPowers(root, kit.env, powerList, bits);
   const guardGeo = new THREE.SphereGeometry(1.02, 32, 22), guards = friends.map(() => { const m = new THREE.Mesh(guardGeo, bubbleMaterial(0)); m.visible = false; m.renderOrder = 4; root.add(m); return { m, on: false, glow: 0, size: 0 }; });
-  let coldGoal = 0; air.cold.value = 0;
+  /* a wave of lava that climbs over one ledge: a thick mound, flat on top, one for each climber */
+  const moundGeo = (() => { const pts = []; for (let k = 0; k <= 26; k++) { const r = k / 26 * 1.95; pts.push(new THREE.Vector2(Math.max(0.0001, r), 1 - smooth(0.95, 1.95, r) + Math.cos(Math.min(1, r / 1.1) * Math.PI) * 0.03)); } return new THREE.LatheGeometry(pts.reverse(), 44); })();
+  const mounds = friends.map(() => { const m = new THREE.Mesh(moundGeo, lavaMat); m.visible = false; m.frustumCulled = false; root.add(m); return { m, on: false, y: 0, amp: 0, v: 0 }; });
+  const surface = (i) => (seen ?? level) + mounds[i].amp;
+  let dim = 0, coldGoal = 0; air.cold.value = 0;
   const fx = {
     root, spot, height, lava, top, bits, climbers: friends, splash, dust, throwRock, erupt, lipZ,
     onSplash: null,
@@ -232,6 +236,11 @@ export function createWorld(stage, { height, players, who = 0 }) {
     /* wrong: the ledge bursts, and after a moment a new one slides out of the wall. `quick`: just in time to land on */
     shatter(i, k, quick = false) { if (k >= height || quiet) return; const l = ledgeAt(i, k); if (["gone", "grow"].includes(l.state)) return; shatter(l); l.state = "gone"; l.wait = quick ? 0.42 : 1.5; l.rush = quick; },
     steady(i, k) { const l = ledges[i * height + k]; if (l && k < height && ["gone", "grow"].includes(l.state) && !l.rush) { l.state = "still"; l.y = l.rx = l.rz = l.slide = 0; hideTufts(l, false); setLedge(l); } },
+    /* the lava reaches for climber i: the wave rises `rise` above that ledge; `null` lets it fall back */
+    engulf(i, at, rise) { const w = mounds[i]; if (rise === null) { w.on = false; return; } if (!w.on && w.amp < 0.02) { w.amp = 0; w.v = 0; } w.on = true; w.y = at.y + rise; w.m.position.set(at.x, 0, at.z + 0.1); },
+    surface,
+    /* swallowed: the lava closes with a heavy splash, a puff of smoke and a ring of sparks */
+    gulp(i, p) { const y = surface(i); splash(p.x, p.z + 0.3, 2.2, y); bits.burst(16, (n, r) => { const a = n / 16 * TAU; return { kind: 2, at: { x: p.x + Math.cos(a) * 0.3, y: y + 0.2, z: p.z + 0.4 + Math.sin(a) * 0.3 }, v: { x: Math.cos(a) * 1.5, y: 1.1 + r(0, 0.6), z: Math.sin(a) * 1.2 }, life: r(1.2, 2), size: 0.3, grow: 0.7, color: "#5a4c50", alpha: 0.4, drag: 1.3 }; }); },
     powers, pop: (i, k) => powers.take(i, k),
     /* the shield: a big bubble around the climber; `hit` lights it up, and `off` pops it */
     shield(i, state) { const b = guards[i]; if (state === "off" && b.on) { b.glow = 2.4; const g = friends[i].group.position; bits.burst(34, (n, r) => { const a = r(0, TAU), y = r(-0.8, 0.9); return { kind: 0, at: { x: g.x + Math.cos(a) * 0.9, y: g.y + 0.75 + y, z: g.z + Math.sin(a) * 0.9 }, v: { x: Math.cos(a) * 3, y: y * 3, z: Math.sin(a) * 3 }, life: r(0.5, 1), size: r(0.07, 0.17), color: n % 3 ? "#6ab4ff" : "#ffffff", glow: 2.4, drag: 2 }; }); } b.on = state === "on"; },
@@ -247,8 +256,13 @@ export function createWorld(stage, { height, players, who = 0 }) {
       time += dt; if (seen === null) seen = level; seen += (level - seen) * (1 - Math.exp(-2.6 * dt));
       calm = Math.max(0, calm - dt); if (!calm) heatGoal += (1 - heatGoal) * (1 - Math.exp(-0.9 * dt)); air.heat.value += (heatGoal - air.heat.value) * (1 - Math.exp(-2.2 * dt));
       air.lavaY.value = seen; if (!quiet) { air.time.value = time; flowTime.value += dt * (1 - air.cold.value); }
-      { const c = air.cold; c.value += Math.sign(coldGoal - c.value) * Math.min(Math.abs(coldGoal - c.value), dt / 0.9); lamp.color.set("#ff6a1c").lerp(ICE, c.value); } lava.position.y = seen; lamp.position.set(Math.sin(time * 0.4) * 2, seen + 1.6, 4.4); lamp.intensity = 52 * air.heat.value;
+      { const c = air.cold; c.value += Math.sign(coldGoal - c.value) * Math.min(Math.abs(coldGoal - c.value), dt / 0.9); lamp.color.set("#ff6a1c").lerp(ICE, c.value); } lava.position.y = seen; lamp.position.set(Math.sin(time * 0.4) * 2, seen + 1.6, 4.4); { const near = Math.max(0, ...friends.map((k) => (k.gone ? 0 : 1 - Math.max(0, k.group.position.y - seen) / 2.6))); dim += (near - dim) * (1 - Math.exp(-3 * dt)); lamp.intensity = 52 * air.heat.value * (1 - 0.82 * dim); }        // close to the lava its own glow is enough: more would wash the faces out
       for (const r of rings) r.z += dt;
+      mounds.forEach((w, i) => {
+        const goal = w.on ? Math.max(0.05, w.y - seen) : 0; w.v += ((goal - w.amp) * 26 - w.v * 8.5) * dt; w.amp = Math.max(0, w.amp + w.v * dt); w.m.visible = w.amp > 0.03; if (!w.m.visible) return;
+        const p = w.m.position; p.y = seen - 0.12; w.m.scale.set(1 + Math.sin(time * 3.1 + i) * 0.04, w.amp + 0.12, 1 + Math.cos(time * 2.7 + i) * 0.04); w.m.rotation.set(Math.sin(time * 2.3) * 0.03, 0, Math.cos(time * 1.9 + i) * 0.04);
+        if (w.on && !quiet && Math.random() < dt * 9) drops(p.x + (Math.random() - 0.5) * 2, p.z + 0.4 + Math.random(), 0.3, seen + w.amp * 0.9);
+      });
       ledges.forEach((l) => {
         if (l.state === "still") return;
         if (l.state === "gone") { if ((l.wait -= dt) <= 0) { l.state = "grow"; l.y = l.rx = l.rz = 0; l.slide = 2.4; hideTufts(l, false); } else { l.slide = 9; setLedge(l); } return; }

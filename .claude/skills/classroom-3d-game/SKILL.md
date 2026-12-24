@@ -70,10 +70,13 @@ for part in rules solo powers lose teams wide small units; do node scripts/test-
 - **Every jump has four parts:** gather (squash), launch (stretch), air (tuck, a somersault when it is big), landing
   (deep squash, then a bounce back and a cheer). The ground answers too: the ledge dips, dust flies, pebbles fall.
 - **Every rule event is a little scene:** wrong = the ledge bursts into its own pillars and the climber falls to the next
-  one; caught by lava = shot up like a firework, smoking; win = party, confetti, a low camera.
+  one; caught by lava = the lava climbs over the rock as a wave, up to the chest, one last wave of the hand, gone; win = party, confetti, a low camera.
 - **Power-ups are seen, then used:** they float on the same ledges for every team, the bubble pops on landing, and the
   icon flies to the team's bag. The icon is a photograph of the 3D shape (`art/build-icons.cjs`), so both look the same.
   The rules give it at once; the picture shows it on landing. Undoing a mark must give it back.
+- **Danger must do what it looks like.** The first version had three lives and threw the climber clear of the lava. The
+  user: "as long as lava engulf the character that character loses". So one touch and you are out, and you see it happen.
+  The end card waits until the scene is over (`fin` in `game.js`). With teams the others go on; the last one left wins.
 - **A target never moves:** let the icon inside a button pulse, not the button.
 - **The place acts:** lava heaves, spits and climbs the cracks in the wall; the picture warms as danger grows.
 - **The camera acts:** it dives in from the sky at the start, leans in on a leap, follows whoever is moving.

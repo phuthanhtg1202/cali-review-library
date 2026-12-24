@@ -4,18 +4,19 @@
 export const SPEEDS = { slow: 1.6, normal: 1, fast: 0.7 };
 export const TUNE = {
   base: 6, perWord: 0.55, min: 9, max: 40,      // seconds: time to start, per word, shortest, longest
-  lavaStart: -1.8, riseFirst: 1.4, riseLast: 2.1, // steps the lava climbs over one full question, at the bottom and near the top
+  lavaStart: -3, riseFirst: 1.4, riseLast: 2.1, // steps the lava climbs over one full question, at the bottom and near the top
   calmRise: 0.5,                               // the same with the clock off: once per question
   fall: 1,                                     // a wrong answer breaks the rock: down this many
   leapEvery: 3, leap: 3, slip: 3,               // every third question is a big leap: up 3, or down 3
-  behind: 3, hearts: 3, clear: 2,               // this far behind climbs 2; lives; where a burn throws you, above the lava
+  behind: 3, touch: 0.1, clear: 2,              // this far behind climbs 2; the lava catches you this close under your feet; where the shield throws you, above the lava
   itemFirst: 2, itemEvery: 3, rocket: 2,        // a power-up on ledges 2, 5, 8 ...; how many more steps a rocket gives
 };
+/* One touch of the lava and you are out: no lives. Alone the game is over; with teams the others go on, and the last one left wins. */
 /* Power-ups wait on the same ledges for every team, so it is fair. You carry one at a time; what you cannot take stays there.
    ice: the lava stops for this question    shield: works by itself, saves you once from a broken rock or the lava
-   rocket: right goes up 2 more             clue: up to two wrong answers go away (alone only)     heart: one life back, at once */
-export const ITEMS = { solo: ["ice", "clue", "shield", "rocket", "heart"], teams: ["ice", "rocket", "shield", "heart"] };
-export const itemAt = (ledge, solo) => (ledge >= TUNE.itemFirst && (ledge - TUNE.itemFirst) % TUNE.itemEvery === 0 ? (solo ? ITEMS.solo : ITEMS.teams)[((ledge - TUNE.itemFirst) / TUNE.itemEvery) % (solo ? 5 : 4)] : null);
+   rocket: right goes up 2 more             clue: up to two wrong answers go away (alone only) */
+export const ITEMS = { solo: ["ice", "clue", "shield", "rocket"], teams: ["ice", "rocket", "shield"] };
+export const itemAt = (ledge, solo) => { const list = solo ? ITEMS.solo : ITEMS.teams, n = (ledge - TUNE.itemFirst) / TUNE.itemEvery; return n >= 0 && Number.isInteger(n) ? list[n % list.length] : null; };
 
 export function secondsFor(q, speed = "normal") {
   const words = [q.passage, q.prompt, ...q.options].join(" ").split(/\s+/).filter(Boolean).length;
@@ -26,11 +27,13 @@ export function createClimb({ deck, players = 1, height = 12, speed = "normal", 
   const solo = players === 1;
   const s = {
     phase: "ready", solo, height, speed, paused: false, round: 0, maxRounds: height * 2, q: null, picked: null, left: 0, total: 0,
-    lava: TUNE.lavaStart, isLeap: false, frozen: false, gone: [], missed: [], end: null,
-    teams: Array.from({ length: players }, () => ({ steps: 0, base: 0, hearts: TUNE.hearts, right: 0, leap: false, result: null, worth: 1, item: null, taken: [], boost: false, keep: null })),
+    lava: TUNE.lavaStart, isLeap: false, frozen: false, gone: [], missed: [], end: null, outs: 0,
+    teams: Array.from({ length: players }, () => ({ steps: 0, base: 0, out: 0, right: 0, leap: false, result: null, worth: 1, item: null, taken: [], boost: false, keep: null })),
   };
   const say = (type, more = {}) => on({ type, state: s, ...more });
-  const lead = () => Math.max(...s.teams.map((t) => t.steps));
+  const alive = () => s.teams.filter((t) => !t.out);
+  const lead = () => Math.max(0, ...alive().map((t) => t.steps));
+  const under = (t) => s.lava >= t.steps - TUNE.touch;
   const rise = () => TUNE.riseFirst + (TUNE.riseLast - TUNE.riseFirst) * Math.min(1, lead() / height);
 
   function finish(end) { s.phase = "over"; s.end = end; say("over"); }
@@ -42,7 +45,7 @@ export function createClimb({ deck, players = 1, height = 12, speed = "normal", 
     if (!got) { deck.missed(s.q); s.missed.push(s.q); }
     s.teams.forEach((t, i) => {
       if (t.result) t.right++;
-      else if (!solo) fall(i);
+      else if (!solo && !t.out) fall(i);
       t.base = t.steps;
     });
   }
@@ -51,15 +54,25 @@ export function createClimb({ deck, players = 1, height = 12, speed = "normal", 
     const t = s.teams[i], from = t.steps;
     if (t.item === "shield") { t.item = null; say("saved", { team: i, late }); return; }
     t.steps = Math.max(0, from - (t.leap ? TUNE.slip : s.isLeap ? 0 : TUNE.fall));   // who chose the safe step keeps the height
-    say("fall", { team: i, from, moved: from - t.steps, late });
+    const into = under(t);
+    say("fall", { team: i, from, moved: from - t.steps, late, into });
+    if (into) caught(i, from);                                                       // nothing below but lava
+  }
+  function caught(i, from = null) { const t = s.teams[i]; t.out = s.outs + 1; t.item = null; t.boost = false; say("caught", { team: i, from }); }
+  /* after someone was caught: is it over? */
+  function count() {
+    const left = alive().length; s.outs = Math.max(0, ...s.teams.map((t) => t.out));
+    if (left > (solo ? 0 : 1) || s.phase === "over") return false;
+    if (!s.teams.some((t) => t.result) && s.q && !s.missed.some((q) => q.id === s.q.id)) s.missed.push(s.q);
+    finish(left ? "last" : "lava"); return true;
   }
   /* pick up what waits on the ledges just passed or reached */
   function collect(i, from) {
     const t = s.teams[i];
     for (let n = from + 1; n <= t.steps && n < height; n++) {
       const item = itemAt(n, solo);
-      if (!item || t.taken.includes(n) || (item === "heart" ? t.hearts >= TUNE.hearts : t.item)) continue;
-      t.taken.push(n); if (item === "heart") t.hearts++; else t.item = item;
+      if (!item || t.taken.includes(n) || t.item) continue;
+      t.taken.push(n); t.item = item;
       say("item", { team: i, item, ledge: n });
     }
   }
@@ -67,6 +80,8 @@ export function createClimb({ deck, players = 1, height = 12, speed = "normal", 
     if (!["ready", "reveal"].includes(s.phase)) return;
     if (s.phase === "reveal") settle();
     if (lead() >= height) return finish("top");
+    if (count()) return;
+    burn(); if (s.phase === "over") return;                                         // with the clock off the lava rose with the answer
     if (s.round >= s.maxRounds) return finish("rounds");
     s.round++;
     const top = lead();
@@ -84,25 +99,23 @@ export function createClimb({ deck, players = 1, height = 12, speed = "normal", 
     if (s.phase !== "question" && s.phase !== "hold") return;
     s.phase = "reveal"; s.paused = false;
     if (speed === "off" && !s.frozen) s.lava += TUNE.calmRise;
-    s.teams.forEach((t) => { t.keep = { item: t.item, hearts: t.hearts, taken: [...t.taken] }; });   // so a wrong tap can be undone
+    s.teams.forEach((t) => { t.keep = { item: t.item, taken: [...t.taken] }; });   // so a wrong tap can be undone
     say("reveal");
-    if (speed === "off") burn();
   }
   function burn() {
-    for (let i = 0; i < s.teams.length; i++) {
-      const t = s.teams[i];
-      if (s.lava < t.steps - 0.1) continue;
-      const from = t.steps, saved = t.item === "shield";
-      if (saved) t.item = null; else t.hearts = Math.max(0, t.hearts - 1);
+    let hit = false;
+    s.teams.forEach((t, i) => {
+      if (t.out || !under(t)) return;
+      if (t.item !== "shield") { hit = true; caught(i); return; }
+      const from = t.steps; t.item = null;
       t.steps = t.base = Math.min(height - 1, Math.floor(s.lava) + TUNE.clear);
-      say("burn", { team: i, saved });
-      if (t.hearts || !solo) collect(i, from);
-      if (solo && t.hearts === 0) { if (!t.result && s.q && !s.missed.some((q) => q.id === s.q.id)) s.missed.push(s.q); finish("lava"); return; }
-    }
+      say("burn", { team: i }); collect(i, from);
+    });
+    if (hit) count();
   }
   return {
     state: s, next,
-    setLeap(i, yes) { if (s.phase === "leap" && s.teams[i]) { s.teams[i].leap = !!yes; say("choose", { team: i }); if (solo) ask(); } },
+    setLeap(i, yes) { if (s.phase === "leap" && s.teams[i] && !s.teams[i].out) { s.teams[i].leap = !!yes; say("choose", { team: i }); if (solo) ask(); } },
     go() { if (s.phase === "leap" && !solo) ask(); },
     answer(option) {
       if (!solo || s.phase !== "question" || s.paused || s.gone.includes(option)) return;
@@ -110,16 +123,17 @@ export function createClimb({ deck, players = 1, height = 12, speed = "normal", 
       s.picked = option; t.result = option === s.q.answer;
       reveal();
       if (s.phase === "over") return;
-      if (t.result) { t.steps = t.base + gain(t); say("climb", { team: 0 }); collect(0, t.base); } else fall(0);
+      if (t.result) { t.steps = t.base + gain(t); say("climb", { team: 0 }); collect(0, t.base); } else { fall(0); count(); }
+      if (s.phase === "reveal" && t.steps < height) burn();
     },
     hold() { if (!solo && s.phase === "question") { s.phase = "hold"; s.paused = false; say("hold"); } },
     reveal() { if (!solo) reveal(); },
     /* tap a team: right; tap again: undo */
     mark(i, right = !s.teams[i]?.result) {
       const t = s.teams[i];
-      if (solo || !t || s.phase !== "reveal" || !!t.result === !!right) return;
+      if (solo || !t || t.out || s.phase !== "reveal" || !!t.result === !!right) return;
       t.result = !!right; t.steps = t.base + (right ? gain(t) : 0);
-      if (!right) { t.item = t.keep.item; t.hearts = t.keep.hearts; t.taken = [...t.keep.taken]; }
+      if (!right) { t.item = t.keep.item; t.taken = [...t.keep.taken]; }
       say("climb", { team: i, undo: !right });
       if (right) collect(i, t.base);
     },
@@ -143,11 +157,11 @@ export function createClimb({ deck, players = 1, height = 12, speed = "normal", 
       const before = s.left; s.left = Math.max(0, s.left - dt);
       if (!s.frozen) { s.lava += (rise() * Math.min(dt, before)) / s.total; burn(); }
       if (s.phase === "question" && s.left === 0) {
-        if (solo) { s.teams[0].result = false; reveal(); if (s.phase !== "over") fall(0, true); } else { s.phase = "hold"; say("hold", { late: true }); }
+        if (solo) { s.teams[0].result = false; reveal(); if (s.phase !== "over") { fall(0, true); count(); } } else { s.phase = "hold"; say("hold", { late: true }); }
       }
     },
-    /* best first: higher, then more lives */
-    ranking() { return s.teams.map((t, i) => ({ team: i, ...t })).sort((a, b) => b.steps - a.steps || b.hearts - a.hearts); },
-    winners() { const r = this.ranking(); return r.filter((t) => t.steps === r[0].steps && t.hearts === r[0].hearts).map((t) => t.team); },
+    /* best first: who is still climbing, by height; then who lasted longest */
+    ranking() { return s.teams.map((t, i) => ({ team: i, ...t })).sort((a, b) => !!a.out - !!b.out || b.out - a.out || b.steps - a.steps); },
+    winners() { const r = this.ranking(); return r.filter((t) => t.out === r[0].out && t.steps === r[0].steps).map((t) => t.team); },
   };
 }

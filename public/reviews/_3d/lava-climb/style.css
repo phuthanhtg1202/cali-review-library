@@ -62,7 +62,10 @@ select { width: 100%; min-height: 48px; border: 3px solid var(--stone); border-r
 .menu .teams, .menu .gauge { display: none; }
 .teams li { flex: 0 1 max(190px, 9.8em); background: var(--paper); border-bottom: 9px solid var(--team); border-radius: 14px; padding: .3em .65em .2em; font-size: clamp(15px, 1.35vw, 28px); line-height: 1.15; }
 .teams .n { display: flex; justify-content: space-between; gap: .4em; align-items: baseline; font-weight: 800; } .teams .n b { font-size: 1.55em; }
-.teams li { display: grid; grid-template-columns: 1fr auto; column-gap: .4em; align-items: center; } .teams .n, .teams .h { grid-column: 1; } .teams .pow { grid-area: 1 / 2 / 3 / 3; }
+.teams li { display: grid; grid-template-columns: 1fr auto; column-gap: .4em; align-items: center; } .teams .pow, .teams .lost { grid-area: 1 / 2; }
+.teams .lost { font-weight: 800; color: var(--bad); line-height: 1; min-height: max(52px, 2.7em); display: grid; align-content: center; justify-items: center; } .teams .lost [lang="vi"] { font-size: .75em; }
+.teams li.out { background: #cdbfb4; } .teams li.out .n { opacity: .65; } .gauge .dot.out { opacity: .35; }
+.card.wait { opacity: .55; transition: opacity .6s; }
 /* the bag: one power-up, a real button when it can be used */
 .pow { width: max(52px, 2.7em); height: max(52px, 2.7em); min-height: 0; padding: 0; border-radius: 50%; display: grid; place-items: center; background: #fff; box-shadow: inset 0 0 0 3px var(--c, #6ab4ff); } .pow img { width: calc(100% - 6px); height: calc(100% - 6px); display: block; }
 .pow img, .fly, .powers img, .gauge img { box-sizing: border-box; border-radius: 50%; padding: 2px; background: radial-gradient(circle at 34% 26%, #7fa4e8, #35509b 46%, #1a2558); }
@@ -70,16 +73,15 @@ select { width: 100%; min-height: 48px; border: 3px solid var(--stone); border-r
 .pow.empty { background: none; box-shadow: none; border: 3px dashed #d9c4ae; } .pow.on { box-shadow: inset 0 0 0 4px #ffb52e; background: #fff3cf; }
 button.pow:not(:disabled) img { animation: ready 1.8s ease-in-out infinite; } button.pow:not(:disabled) { box-shadow: inset 0 0 0 4px var(--c), 0 3px 0 #0003; } button.pow:disabled { opacity: .8; }
 @keyframes ready { 50% { scale: 1.09; } } .teams li.got .pow { animation: pop .7s cubic-bezier(.3,1.8,.5,1); }
-/* three or four teams on a small screen: name and step on top; one heart with a number beside the bag */
+/* three or four teams on a small screen: name and step on top, the bag under them */
 .teams { container-type: inline-size; } .menu .teams { display: none; }
 @container (max-width: 560px) {
-  .teams li:nth-child(1):nth-last-child(n+3), .teams li:nth-child(1):nth-last-child(n+3) ~ li { grid-template-columns: 1fr 44px; column-gap: 1px; padding: .15em 4px .1em 5px; font-size: 14px; }
-  .teams li:nth-child(1):nth-last-child(n+3), .teams li:nth-child(1):nth-last-child(n+3) ~ li { & .n { grid-column: 1 / 3; gap: .1em; & b { font-size: 1.3em; } } & .h { letter-spacing: 0; & span { display: none; } & em { display: inline; font-size: 14px; } } & .pow { grid-area: 2 / 2 / 3 / 3; width: 44px; height: 44px; } }
+  .teams li:nth-child(1):nth-last-child(n+3), .teams li:nth-child(1):nth-last-child(n+3) ~ li { grid-template-columns: 1fr; justify-items: center; padding: .15em 4px .1em 5px; font-size: 14px; }
+  .teams li:nth-child(1):nth-last-child(n+3), .teams li:nth-child(1):nth-last-child(n+3) ~ li { & .n { width: 100%; gap: .1em; & b { font-size: 1.3em; } } & .pow, & .lost { grid-area: 2 / 1; min-height: 44px; } & .pow { width: 44px; height: 44px; } }
 }
 .fly { position: fixed; z-index: 5; width: 84px; height: 84px; pointer-events: none; }
 .powers { list-style: none; margin: .2em 0 0; padding: 0; display: grid; gap: .5em; font-weight: 600; } .powers li { display: flex; gap: .6em; align-items: center; line-height: 1.2; } .powers img { width: 2.9em; height: 2.9em; flex: none; } .powers [lang="vi"] { display: block; font-size: .85em; }
 .opt.gone { opacity: .3; text-decoration: line-through; }
-.teams .h { display: block; letter-spacing: .1em; color: var(--bad); white-space: nowrap; } .teams .h em { display: none; font-style: normal; font-weight: 800; } .teams .h i { font-style: normal; color: #cbb8a6; }
 .teams li.up b { animation: pop .7s cubic-bezier(.3,1.8,.5,1); } .teams li.hurt { animation: jolt .6s ease-out; }
 @keyframes pop { 0% { scale: 1; } 35% { scale: 1.7; translate: 0 -.1em; } 100% { scale: 1; } }
 @keyframes jolt { 0%, 100% { translate: 0 0; } 25% { translate: -7px 3px; } 55% { translate: 6px 0; } 80% { translate: -3px 0; } }
@@ -89,7 +91,7 @@ button.pow:not(:disabled) img { animation: ready 1.8s ease-in-out infinite; } bu
 .gauge.cold .hot { background: #2aa9ec; }
 .gauge img { position: absolute; left: 30px; width: 26px; height: 26px; translate: 0 50%; }
 .gauge .end { position: absolute; left: 32px; top: -4px; color: #fff; font-weight: 800; text-shadow: 0 1px 5px #000; white-space: nowrap; }
-.shout { position: fixed; left: 60px; right: calc(var(--w) + 24px); top: 60%; margin: 0; text-align: center; color: #fff; font: 400 clamp(24px, 3.4vw, 64px)/1.05 "Alfa Slab One", Georgia, serif; paint-order: stroke fill; -webkit-text-stroke: .16em #3a1018; text-shadow: 0 4px 0 #3a1018; opacity: 0; scale: .7; transition: opacity .3s, scale .5s cubic-bezier(.3,1.9,.5,1); pointer-events: none; }
+.shout { position: fixed; left: 88px; right: calc(var(--w) + 24px); top: 60%; margin: 0; text-align: center; color: #fff; font: 400 clamp(24px, 3.4vw, 64px)/1.05 "Alfa Slab One", Georgia, serif; paint-order: stroke fill; -webkit-text-stroke: .16em #3a1018; text-shadow: 0 4px 0 #3a1018; opacity: 0; scale: .7; transition: opacity .3s, scale .5s cubic-bezier(.3,1.9,.5,1); pointer-events: none; }
 .shout small { display: block; font: 800 .46em/1.25 "Nunito", sans-serif; -webkit-text-stroke-width: .3em; margin-top: .2em; }
 .shout.on { opacity: 1; scale: 1; } .shout [lang="vi"] { display: block; -webkit-text-stroke-width: .3em; font: 800 .5em/1.3 "Nunito", sans-serif; opacity: 1; }
 .list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; } .list li { background: var(--stone); border-radius: 12px; padding: .5em .7em; } .list b { color: var(--good); }

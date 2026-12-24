@@ -150,7 +150,7 @@ export function createClimber(gltf, { shells = 18, seed = 1 } = {}) {
   for (const [name, f, z, gain] of [["earL", 3.2, 0.16, 1], ["earR", 3.2, 0.16, 1], ["hornL", 9, 0.5, 0.1], ["hornR", 9, 0.5, 0.1], ["tuft", 2.6, 0.13, 1.5], ["tail1", 2.1, 0.2, 0.8], ["tail2", 2.6, 0.16, 1.2]])
     if (bone[name] && !name.startsWith("horn")) soft[name] = { x: new Spring(0, f, z), z: new Spring(0, f, z), gain };
   const rest = Object.fromEntries(Object.entries(bone).map(([k, b]) => [k, b.position.clone()]));
-  let pose = "stand", script = null, wait = 0, flight = null, time = seed * 7.3, blink = 1 + seed, glance = 2, idle = true, danger = 0, spin = new Spring(0, 2, 1), flip = 0, soot = 0, wobble = 0, watch = null, impact = 8;
+  let pose = "stand", script = null, wait = 0, flight = null, time = seed * 7.3, blink = 1 + seed, glance = 2, idle = true, danger = 0, spin = new Spring(0, 2, 1), flip = 0, soot = 0, wobble = 0, sink = null, sinking = false, watch = null, impact = 8;
   const was = new V3(), vel = new V3(), wasVel = new V3(), acc = new V3(), wind = new V3(), tmp = new V3(), listeners = {};
   const say = (what, more) => listeners[what]?.(more);
 
@@ -169,6 +169,8 @@ export function createClimber(gltf, { shells = 18, seed = 1 } = {}) {
     on(what, f) { listeners[what] = f; return api; },
     get busy() { return !!script || !!flight; },
     get flying() { return !!flight; }, get scorched() { return !!flight && wobble > 0 && soot > 0.3; },
+    /* true from the moment the lava has them until they are gone */
+    get sinking() { return sinking; }, taken(scene) { api.play(scene); sinking = true; }, get gone() { return !group.visible; }, vanish() { sinking = false; sink = null; group.visible = false; },
     get landing() { return flight ? flight.to : null; },
     get apex() { return flight ? Math.min(1, flight.t / flight.up) : 0; },
     velocity: vel,
@@ -176,8 +178,8 @@ export function createClimber(gltf, { shells = 18, seed = 1 } = {}) {
     look(x, y) { watch = x === null ? null : [x, y]; },
     set danger(d) { danger = d; }, get danger() { return danger; },
     /* act out a scene: `scene` is a generator that yields the seconds to wait; a new scene cuts the old one short */
-    play(scene, home) { if (still() && home) { api.place(home); return; } script = scene; wait = 0; flight = null; idle = false; flip = 0; model.rotation.set(0, 0, 0); },
-    place(to) { script = flight = null; idle = true; flip = 0; model.rotation.set(0, 0, 0); group.position.copy(to); was.copy(to); vel.set(0, 0, 0); wasVel.set(0, 0, 0); goTo("stand"); },
+    play(scene, home) { sinking = false; sink = null; wobble = 0; model.rotation.z = 0; group.visible = true; if (still() && home) { api.place(home); return; } script = scene; wait = 0; flight = null; idle = false; flip = 0; model.rotation.set(0, 0, 0); },
+    place(to) { script = flight = sink = null; sinking = false; wobble = 0; group.visible = true; idle = true; flip = 0; model.rotation.set(0, 0, 0); group.position.copy(to); was.copy(to); vel.set(0, 0, 0); wasVel.set(0, 0, 0); goTo("stand"); },
     /* fewer layers of fur for a slower computer */
     setShells(n) { if (!fur || fur.geometry.instanceCount === n) return; const a = fur.geometry.attributes.shell; n = Math.min(n, a.count); for (let i = 0; i < n; i++) a.array[i] = (i + 1) / n; a.needsUpdate = true; fur.geometry.instanceCount = n; },
     kick(joint, v) { S[joint].v += v; },
@@ -213,14 +215,33 @@ export function createClimber(gltf, { shells = 18, seed = 1 } = {}) {
       wobble = 0; goTo("dizzy", 1.4); S.squash.v -= 11; S.nod.v += 5; S.roll.v += 4; say("land", { power: 12, hard: true });
       yield 1.15; S.turn.v += 7; S.roll.v -= 5; yield 0.25; S.turn.v -= 9; yield 0.3; goTo("brave"); yield 0.8; goTo("stand"); idle = true;
     },
+    /* the lava takes them. `surface()` is the height of the lava here. rising: it climbs over the rock, first the feet, then up to
+       the chest. broken: the rock bursts and there is only lava below. falling: already in the air. Then up once more, one last wave, and gone. */
+    *swallow(surface, how, spot) {
+      const deep = (d, T, bob = 0) => { sink = { surface, from: sink ? sink.d : surface() - group.position.y, d: 0, to: d, T, t: 0, bob }; return () => !sink || sink.t >= sink.T; };
+      if (how === "rising") {
+        goTo("shock", 1.8); S.squash.v += 6; S.nod.goal = 0.35; S.lookY.goal = -1; say("caught", { rise: 0.3 });
+        for (let i = 0; i < 5; i++) { S.hop.v += 2.6; S[i % 2 ? "footLy" : "footRy"].v += 5; S.tilt.v += i % 2 ? 3 : -3; S.squash.v += 2.5; yield 0.15; }     // hot! hot! hot!
+        say("caught", { rise: 0.85 }); wobble = 1; const feet = group.position.y; let waited = 0; yield () => surface() > feet + 0.62 || (waited += 1 / 90) > 1.2;
+      } else {
+        goTo("shock", 1.7); if (how === "broken") { say("crack"); wobble = 1; S.squash.v += 4; yield 0.5; say("break", {}); }
+        const p = group.position; say("caught", { rise: 0.15 }); leap(tmp.set(spot.x, Math.min(p.y - 0.4, surface() - 0.5), spot.z + 0.35).clone(), { over: 0.6, out: 0.9, turn: -1 }); wobble = 1; yield () => !flight;
+        say("splash", { power: 1.9 }); S.squash.v -= 7; yield deep(1.75, 0.3); yield 0.25; say("splash", { power: 0.8 }); S.squash.v += 9; yield deep(0.5, 0.35);
+      }
+      goTo("shock", 1.6); wobble = 1; say("glub"); yield deep(0.78, 0.5, 1); yield deep(0.5, 0.45, 1);                                       // nearly free...
+      say("glub"); goTo("scared", 1.3); wobble = 1; yield deep(1.02, 0.6, 1); wobble = 0; for (const [k, v] of [["armR", 1.6], ["swingR", 0], ["elbowR", 0.05], ["armL", 0.2], ["elbowL", 0.3], ["nod", -0.45], ["lookY", 0.7], ["browTilt", 0.9], ["squash", 0.36], ["open", 0.7]]) S[k].goal = v;
+      say("glub"); const down = deep(1.56, 0.9); for (let i = 0; i < 6; i++) { S.handR.v += i % 2 ? 11 : -11; S.armR.v += i % 2 ? 4 : -4; yield 0.16; } yield down;          // only the hand
+      say("glub"); yield deep(2.6, 0.55); api.vanish(); say("gone");
+    },
     /* hot feet: straight up like a firework, smoke behind */
     *scorch(to) {
       goTo("shock", 2); soot = 1; S.squash.v += 9; say("scorch"); leap(to, { over: 1.7, out: 2.1, turn: 2 }); wobble = 1; yield () => !flight;
       wobble = 0; goTo("land", 1.6); S.squash.v -= 12; say("land", { power: 12, hard: true }); yield 0.25; goTo("scared", 1.3);
       for (let i = 0; i < 6; i++) { S.hop.v += 1.2; S.tilt.v += (i % 2 ? 2 : -2); yield 0.15; } goTo("phew"); yield 1; goTo("stand"); idle = true;
     },
-    *party() {
-      for (let i = 0; ; i++) { goTo("crouch", 1.5); yield 0.2; goTo("fly", 2); S.squash.v += 4.4; leap(group.position.clone(), { over: 0.85 + (i % 3) * 0.2, out: 0, turn: i % 3 === 2 ? 1 : 0 }); say("takeoff", {}); yield () => !flight; goTo("land", 1.6); S.squash.v -= 8; say("land", { power: 7 }); yield 0.14; goTo(i % 2 ? "tada" : "cheer", 1.1); S.tilt.v += i % 2 ? 3 : -3; yield 0.55; }
+    *party(low = false) {                                                    // low: there is a rock overhead, so to the front of this one, and small hops
+      const at = group.position.clone(); if (low) at.z += 0.6;
+      for (let i = 0; ; i++) { goTo("crouch", 1.5); yield 0.2; goTo("fly", 2); S.squash.v += 4.4; leap(at.clone(), { over: low ? 0.3 : 0.85 + (i % 3) * 0.2, out: 0, turn: i % 3 === 2 && !low ? 1 : 0 }); say("takeoff", {}); yield () => !flight; goTo("land", 1.6); S.squash.v -= 8; say("land", { power: 7 }); yield 0.14; goTo(i % 2 ? "tada" : "cheer", 1.1); S.tilt.v += i % 2 ? 3 : -3; yield 0.55; }
     },
     *gulp() { goTo("scared", 1.2); yield 1.4; goTo("brave", 1); yield 1.6; goTo("stand"); idle = true; },
     *droop() { goTo("sad"); yield 1e9; },
@@ -246,6 +267,7 @@ export function createClimber(gltf, { shells = 18, seed = 1 } = {}) {
       if (f.turn) { const e = clamp((k - 0.12) / 0.74, 0, 1); model.rotation.x = -f.turn * Math.PI * 2 * (e * e * (3 - 2 * e)); model.position.set(0, 0.68 - 0.68 * Math.cos(model.rotation.x), -0.68 * Math.sin(model.rotation.x)); }
       if (f.t >= f.T) { impact = Math.abs(f.v0 - G * f.T); p.copy(f.to); flight = null; model.rotation.x = 0; model.position.set(0, 0, 0); }
     }
+    if (sink) { const k = sink; k.t = Math.min(k.T, k.t + dt); const e = k.t / k.T; k.d = k.from + (k.to - k.from) * e * e * (3 - 2 * e); p.y = k.surface() - k.d + (k.bob ? Math.sin(time * 7) * 0.035 : 0); if (k.d > 0) model.rotation.z = Math.sin(time * 3.1) * 0.1 * Math.min(1, k.d); }
     vel.copy(p).sub(was).divideScalar(dt); was.copy(p); acc.copy(vel).sub(wasVel).divideScalar(dt).clampLength(0, 120); wasVel.copy(vel);
     if (wobble) { const s = time * 15; S.armL.goal = 0.35 + Math.sin(s) * 1.1; S.armR.goal = 0.35 + Math.sin(s + 2.2) * 1.1; S.swingL.goal = Math.cos(s) * 0.9; S.swingR.goal = Math.cos(s + 2.2) * 0.9; }
     if (idle && !still()) {

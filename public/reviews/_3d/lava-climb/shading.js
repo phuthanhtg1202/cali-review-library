@@ -13,7 +13,7 @@ float worldY(vec3 view){ return cameraPosition.y - dot(view, (viewMatrix * vec4(
 vec3 lavaLight(float y, vec3 n){
   float up = dot(n, (viewMatrix * vec4(0.,1.,0.,0.)).xyz), h = max(y - uLavaY, 0.);
   float under = .5 - .5 * up; under = under * under * 1.35 + .07;
-  return mix(vec3(1., .30, .055), vec3(.10, .42, .85), uCold) * under * (.7 + .3 * uHeat) * (1.9 * exp(-h * .60) + .50 * exp(-h * .15));
+  return mix(vec3(1., .30, .055), vec3(.10, .42, .85), uCold) * under * (.7 + .3 * uHeat) * (1.3 * exp(-h * .47) + .42 * exp(-h * .15));
 }
 vec3 airColor(float y){ return mix(mix(uFogHot, vec3(.04,.12,.24), uCold) * (.6 + .4 * uHeat), uFogCool, smoothstep(0., 1., clamp((y - uLavaY) / max(uTopY - uLavaY, 9.), 0., 1.))); }
 `;

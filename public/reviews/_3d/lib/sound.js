@@ -41,6 +41,7 @@ export function createSound() {
     rocket() { air(200, 2400, { len: 0.9, gain: 0.4, q: 0.7, attack: 0.1 }); note(110, { len: 0.8, slide: 420, type: "triangle", gain: 0.2 }); },
     shield() { note(660, { len: 0.5, slide: 990, type: "sine", gain: 0.25 }); note(1320, { at: 0.05, len: 0.6, type: "sine", gain: 0.12 }); },
     splash() { air(260, 1300, { len: 0.5, gain: 0.3, type: "lowpass" }); note(90, { len: 0.4, slide: 40, type: "sine", gain: 0.3 }); },
+    glub() { [150, 210, 175].forEach((f, i) => note(f, { at: i * 0.09, len: 0.12, slide: f * 1.9, type: "sine", gain: 0.32 })); },
     sizzle() { air(5200, 3000, { len: 0.9, gain: 0.16, q: 0.6 }); note(420, { len: 0.5, via: 1200, slide: 1500, type: "sine", gain: 0.2 }); },
     rumble(power = 1) { air(110, 50, { len: 1.8, gain: 0.7 * power, type: "lowpass", attack: 0.35 }); note(46, { len: 1.6, slide: 34, type: "sine", gain: 0.35 * power }); },
     heart() { note(62, { len: 0.16, slide: 42, type: "sine", gain: 0.4 }); note(56, { at: 0.2, len: 0.18, slide: 38, type: "sine", gain: 0.3 }); },
