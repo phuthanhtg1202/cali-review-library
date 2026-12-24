@@ -1,15 +1,15 @@
-/* Club Computer, Family and Friends 6 Unit 6 “You’ve won a computer!” (Student Book pages 58–65).
-   The unit's content (window.PEA_UNIT), read by ../_kit/review-kit.js and drawn by assets/js/desktop.js.
+/* Deep-Sea Cable, Family and Friends 6 Unit 6 “You’ve won a computer!” (Student Book pages 58–65).
+   The unit's content (window.PEA_UNIT), read by ../_kit/review-kit.js and drawn by assets/js/cable.js.
    Words and grammar follow the Student Book and the class reminder sheets (Dặn dò) for Unit 6.
    The story is retold in short lines; the reading, the listening, the report and the chant are written for this page
    (the book's own texts and song are in the Student Book). Every picture under assets/img/ is a blank placeholder
    for now: ART-PROMPTS.md has the prompt for each one. */
 (() => {
   const img = (name) => `assets/img/${name}.webp`;
-  /* one file card: word, Vietnamese, picture, model sentence, its Vietnamese, then extras (tag = the file's colour) */
+  /* one message capsule: word, Vietnamese, picture, model sentence, its Vietnamese, then extras (tag = the capsule's colour) */
   const w = (word, vi, image, model, modelVi, extra = {}) => ({ word, vi, image: img(image), model, modelVi, ...extra });
 
-  const colors = { deep: "#2d2a26", accent1: "#45d0e6", accent2: "#6b3fd4", accent3: "#8ee3a8", accent4: "#1f5fd6", paper: "#eef3f8", ink: "#141821" };
+  const colors = { deep: "#061423", accent1: "#ffc15e", accent2: "#0d7482", accent3: "#ff9ec4", accent4: "#6a44c2", paper: "#e8f5f4", ink: "#0c1a20" };
 
   const story = {
     title: "The flying bike", titleVi: "Chiếc xe đạp bay", right: ["Fin"],
@@ -596,24 +596,24 @@
   const L = (id) => lessons.find((x) => x.id === id);
 
   window.PEA_UNIT = {
-    meta: { id: "ff6-unit6-club-computer", title: "Club Computer", titleWords: ["Club", "Computer"], course: "Family and Friends 6 · Unit 6", home: "../../Family-and-Friends.html#book-6" },
+    meta: { id: "ff6-unit6-deep-sea-cable", title: "Deep-Sea Cable", titleWords: ["Deep-Sea", "Cable"], course: "Family and Friends 6 · Unit 6", home: "../../Family-and-Friends.html#book-6" },
     design: {
-      concept: "the new computer the club has won: log on, and each lesson is an app window on the club’s desktop",
-      navigation: "a taskbar of app icons along the top, one per lesson, each with a download bar that fills as its words are heard; then Restore, Files and Games",
-      signature: "words are files in a folder that download when heard; grammar runs in a console window; the big review restores twelve corrupted files until the screen says System restored",
-      fonts: ["Chakra Petch", "Mulish", "Roboto Mono"],
+      concept: "a message from the club’s new computer travels along the Internet cable on the bottom of the ocean: dive down and follow it from one repeater station to the next, one station per lesson",
+      navigation: "a map of the cable itself: one repeater station per lesson strung along a cable line that turns amber as each station’s words are played; then the repair dive, the question log and the games",
+      signature: "words are message capsules that light up when heard; grammar is read off a sonar screen; the big review sends a repair robot to mend twelve breaks in the cable until the signal reaches the far shore",
+      fonts: ["Maven Pro", "Nunito Sans"],
       palette: [colors.deep, colors.accent1, colors.accent2, colors.accent3, colors.accent4, colors.paper],
-      motifs: ["app windows with title bars", "download bars", "file icons", "console lines"],
+      motifs: ["a glowing cable on the sea floor", "repeater stations", "message capsules", "sonar rings", "bubbles"],
     },
     theme: { colors },
-    hero: { image: img("hero"), alt: "The friends gather round a brand-new computer in their clubhouse, with the flying-bike drawing on the wall behind them",
-      line: "Log on to the club’s new computer, open eight apps and restore every file.", lineVi: "Đăng nhập máy tính mới của câu lạc bộ, mở tám ứng dụng và khôi phục mọi tệp.", start: "Log on", focus: "50% 45%" },
+    hero: { image: img("hero"), alt: "Under the sea, a long Internet cable glows with light pulses as it runs across the ocean floor past fish and seaweed, while Chip follows it in a little yellow submarine",
+      line: "The club’s photos are on their way. Dive down, follow the cable past eight stations and mend every break.", lineVi: "Ảnh của câu lạc bộ đang được gửi đi. Lặn xuống, đi theo dây cáp qua tám trạm và nối lại mọi chỗ đứt.", start: "Dive in", focus: "50% 55%" },
     guide: { name: "Chip", image: img("chip"), alt: "Chip, a small round helper robot, waving",
-      hello: "Hi, I’m Chip! My files have been mixed up. Answer the questions and they will be restored!", helloVi: "Chào, mình là Chip! Các tệp của mình bị xáo trộn rồi. Trả lời câu hỏi để khôi phục chúng nhé!" },
+      hello: "Hi, I’m Chip! The cable has been broken in twelve places. Answer the questions and it will be repaired!", helloVi: "Chào, mình là Chip! Dây cáp bị đứt ở mười hai chỗ. Trả lời câu hỏi để nối lại nhé!" },
     lessons,
     final: {
-      intro: "Twelve files on the club computer have been corrupted. Answer a question to restore each one.",
-      introVi: "Mười hai tệp trên máy tính câu lạc bộ bị lỗi. Trả lời đúng để khôi phục từng tệp.",
+      intro: "The cable on the bottom of the ocean has been broken in twelve places. Answer a question to mend each break.",
+      introVi: "Dây cáp dưới đáy đại dương bị đứt ở mười hai chỗ. Trả lời đúng để nối lại từng chỗ.",
       summary: [
         { lesson: "You’ve won!", lessonVi: "Các em đã thắng!", cue: "Did we win the trip?", cueVi: "Tụi em có thắng chuyến đi không?", reply: "I’m afraid not. But you’ve won a new computer!", replyVi: "Tiếc là không. Nhưng các em đã thắng một chiếc máy tính mới!", key: "I’m afraid not · You’ve won …", keyVi: "I’m afraid not (tiếc là không) · You’ve won … (bạn đã thắng …)" },
         { lesson: "Computer verbs", lessonVi: "Động từ về máy tính", cue: "What do you do first?", cueVi: "Bạn làm gì trước tiên?", reply: "I log on and connect to the Internet.", replyVi: "Mình đăng nhập và kết nối Internet.", key: "download from · upload to", keyVi: "tải xuống từ · tải lên đến" },
@@ -628,15 +628,15 @@
       stop: img("hero"),
     },
     collect: {
-      lock: "corrupted",
+      lock: "broken",
       items: collectIds.map(([l, i]) => { const x = L(l).words[i]; return { word: x.word, vi: x.vi, image: x.image, tag: x.tag }; }),
-      board: "{n} of {total} files restored", boardVi: "Đã khôi phục {n}/{total} tệp",
-      got: "File restored: {word}!", gotVi: "Đã khôi phục tệp: {vi}!",
-      all: "System restored! Every file works again.", allVi: "Hệ thống đã khôi phục! Mọi tệp đều hoạt động lại.",
-      some: "Keep going: more files to restore.", someVi: "Tiếp tục nào: còn tệp chưa khôi phục.",
-      again: "Restore again", againVi: "Khôi phục lại từ đầu",
-      how: "Answer the question. A right answer restores the next file.",
-      finish: "The club computer is as good as new!", cheerAll: "System restored!", cheerSome: "Good progress!",
+      board: "{n} of {total} breaks mended", boardVi: "Đã nối {n}/{total} chỗ đứt",
+      got: "Break mended: {word}!", gotVi: "Đã nối xong: {vi}!",
+      all: "Cable repaired! The signal has reached the far shore.", allVi: "Dây cáp đã được sửa! Tín hiệu đã đến bờ bên kia.",
+      some: "Keep going: more breaks to mend.", someVi: "Tiếp tục nào: còn chỗ đứt chưa nối.",
+      again: "Dive again", againVi: "Lặn lại từ đầu",
+      how: "Answer the question. A right answer mends the next break.",
+      finish: "The club’s photos have arrived on the other side of the ocean!", cheerAll: "Signal restored!", cheerSome: "Good progress!",
     },
     questions: Q,
   };

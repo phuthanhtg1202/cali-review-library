@@ -1,8 +1,9 @@
-/* Club Computer: this unit's own design.
-   The club has won a new computer. The child logs on, and each lesson opens as an app window on the desktop:
-   the taskbar along the top holds one app per lesson (its download bar fills as the words are heard), words are
-   files in a folder that download when heard, grammar runs in a console window, practice comes as a pop-up quiz,
-   and the big review restores twelve corrupted files until the screen says System restored.
+/* Deep-Sea Cable: this unit's own design.
+   The club's photos travel from the new computer down the Internet cable on the bottom of the ocean. The child dives
+   down and follows the message from one repeater station to the next: the cable map under the top bar holds one
+   station per lesson (its ring fills with light as the words are heard), words are message capsules that light up when
+   heard, grammar is read off a sonar screen, practice is a signal check, and the big review sends Chip to mend twelve
+   breaks in the cable until the signal reaches the far shore.
    Content comes from window.PEA_UNIT through window.PeaKit; window.PeaPage keeps the contract the checks use. */
 (() => {
   const K = window.PeaKit, U = K.data, { esc, nice, store } = K;
@@ -10,12 +11,12 @@
   const vi = (t, tag = "span") => (t ? ` <${tag} lang="vi">${esc(nice(t))}</${tag}>` : "");
   const LESSONS = K.lessons, VIEWS = [...LESSONS.map((L) => `lesson-${L.id}`), "review", "bank", "games"];
   const C = U.theme.colors;
-  const TONES = ["cyan", "violet", "mint", "blue"];
+  const TONES = ["amber", "sea", "pink", "violet"];
   const tone = (i) => TONES[i % TONES.length];
-  const TAG = { start: "mint", end: "violet", web: "cyan", mail: "blue", thing: "cyan", action: "violet", place: "mint", story: "blue", person: "violet", time: "mint", doc: "blue" };
+  const TAG = { start: "sea", end: "pink", web: "amber", mail: "violet", thing: "amber", action: "pink", place: "sea", story: "violet", person: "pink", time: "sea", doc: "violet" };
   let current = VIEWS[0];
 
-  /* ---------- icons (simple line drawings, one per app) ---------- */
+  /* ---------- icons (simple line drawings, one per station) ---------- */
   const svg = (d, cls = "ico") => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
   const ICONS = {
     story: '<rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/>',
@@ -43,74 +44,72 @@
     : `<span class="blk">${b.parts.map((p) => `<span class="r-${p.role}">${esc(nice(p.text))}</span>`).join("")}</span>`))}</span>`;
   const formula = (src) => `<p class="formula">${String(src || "").split(/\s+(→)\s+/).map((part) => (part === "→" ? '<span class="then" aria-hidden="true">→</span>'
     : part.split(/\s+\+\s+/).map((c) => `<span class="fchip">${esc(nice(c.trim()))}</span>`).join('<span class="plus" aria-hidden="true">+</span>'))).join("")}</p>`;
-  /* a window: title bar (icon, name, path) and a body */
-  const pane = (cls, land, title, titleVi, body, { path = "", ico = "file", extra = "" } = {}) => `<section class="pane ${cls}"${land ? ` data-pea="${land}"` : ""}${extra}>
-    <header class="pane-bar">${icon(ico, "ico pane-ico")}<h3>${esc(nice(title))}${vi(titleVi)}</h3>${path ? `<span class="pane-path" aria-hidden="true">${esc(path)}</span>` : ""}</header>
+  /* a glass panel in the station: a round icon, its name, and a body */
+  const pane = (cls, land, title, titleVi, body, { ico = "file", extra = "" } = {}) => `<section class="pane ${cls}"${land ? ` data-pea="${land}"` : ""}${extra}>
+    <header class="pane-bar"><span class="pane-ico">${icon(ico)}</span><h3>${esc(nice(title))}${vi(titleVi)}</h3></header>
     <div class="pane-body">${body}</div></section>`;
   const bar = (frac, label = "") => `<span class="dl"${label ? ` role="img" aria-label="${esc(label)}"` : ' aria-hidden="true"'}><span style="width:${Math.round(Math.max(0, Math.min(1, frac)) * 100)}%"></span></span>`;
 
-  /* ---------- landing: the log-on screen ---------- */
+  /* ---------- landing: the dive ---------- */
   function renderLanding() {
     const H = U.hero;
     return `<img class="landing-pic" src="${H.image}" alt="${esc(H.alt)}" style="object-position:${H.focus || "50% 50%"}">
       <div class="landing-shade" aria-hidden="true"></div>
-      <div class="logon">
-        ${U.guide ? `<img class="logon-face" src="${U.guide.image}" alt="">` : ""}
-        <p class="logon-course">${esc(U.meta.course)}</p>
-        <h1 class="logon-title">${U.meta.titleWords.map((t) => `<span>${esc(t)}</span>`).join(" ")}</h1>
-        <p class="logon-line">${esc(nice(H.line))}${vi(H.lineVi)}</p>
-        <p class="logon-pass" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></p>
-        <button class="logon-go" type="button" data-go="lesson-1">${esc(H.start)} <span lang="vi">Đăng nhập</span></button>
+      <div class="dive">
+        <p class="dive-course">${esc(U.meta.course)}</p>
+        <h1 class="dive-title">${U.meta.titleWords.map((t) => `<span>${esc(t)}</span>`).join(" ")}</h1>
+        <p class="dive-line">${esc(nice(H.line))}${vi(H.lineVi)}</p>
+        <button class="dive-go" type="button" data-go="lesson-1">${esc(H.start)} <span lang="vi">Lặn xuống</span></button>
       </div>`;
   }
 
-  /* ---------- the taskbar ---------- */
+  /* ---------- the cable map ---------- */
   function heardIn(L) { const h = store.ticked("heard"); return L.words.filter((w) => h.has(`${L.id}:${w.word}`)).length; }
   function renderNav() {
-    const apps = LESSONS.map((L, i) => {
+    const stations = LESSONS.map((L, i) => {
       const n = heardIn(L), frac = n / L.words.length;
-      return `<li><button type="button" class="app t-${tone(i)}${frac >= 1 ? " is-full" : ""}" data-go="lesson-${L.id}"${current === `lesson-${L.id}` ? ' aria-current="page"' : ""}
-        aria-label="App ${esc(L.id)}: ${esc(nice(L.title))}, ${n} of ${L.words.length} files downloaded">
-        <span class="app-tile">${icon(appOf(L))}<b aria-hidden="true">${esc(L.id)}</b></span>
-        <span class="app-name" aria-hidden="true">${esc(nice(L.title))}</span>${bar(frac)}</button></li>`;
+      return `<li><button type="button" class="station t-${tone(i)}${frac >= 1 ? " is-full" : ""}" style="--fill:${Math.round(frac * 360)}deg" data-go="lesson-${L.id}"${current === `lesson-${L.id}` ? ' aria-current="page"' : ""}
+        aria-label="Station ${esc(L.id)}: ${esc(nice(L.title))}, ${n} of ${L.words.length} words heard">
+        <span class="ring"><span class="ring-in">${icon(appOf(L))}<b aria-hidden="true">${esc(L.id)}</b></span></span>
+        <span class="station-name" aria-hidden="true">${esc(nice(L.title))}</span></button></li>`;
     }).join("");
-    const extra = [["review", "Restore", "Khôi phục"], ["bank", "Files", "Kho câu hỏi"], ["games", "Games", "Trò chơi"]]
-      .map(([v, t, tv]) => `<li class="is-sys"><button type="button" class="app is-sys" data-go="${v}"${current === v ? ' aria-current="page"' : ""}><span class="app-tile">${icon(v)}</span><span class="app-name">${t} <span lang="vi">${tv}</span></span></button></li>`).join("");
-    return `<ol class="taskbar" aria-label="Apps">${apps}${extra}</ol>`;
+    const extra = [["review", "Repair dive", "Lặn sửa cáp"], ["bank", "Signal log", "Kho câu hỏi"], ["games", "Games", "Trò chơi"]]
+      .map(([v, t, tv]) => `<li class="is-sys"><button type="button" class="station is-sys" data-go="${v}"${current === v ? ' aria-current="page"' : ""}><span class="ring"><span class="ring-in">${icon(v)}</span></span><span class="station-name">${t} <span lang="vi">${tv}</span></span></button></li>`).join("");
+    return `<ol class="cable" aria-label="Stations along the cable">${stations}${extra}</ol>`;
   }
 
-  /* ---------- the files folder (words) ---------- */
+  /* ---------- message capsules (words) ---------- */
   function fileCard(w, L, i) {
     const key = `${L.id}:${w.word}`, heard = store.ticked("heard").has(key), c = TAG[w.tag] || tone(i);
     return `<li class="file f-${c}${heard ? " is-heard" : ""}${w.scene ? " is-scene" : ""}">
       <button type="button" class="file-in" data-word="${esc(key)}" data-say="${esc(K.plain(w.say || w.word))}" aria-label="${esc(nice(w.word))}: tap to hear it">
         <span class="file-pic"><img src="${w.image}" alt="" loading="lazy"></span>
         <span class="file-name">${esc(nice(w.word))}</span><span class="file-vi" lang="vi">${esc(w.vi)}</span>
-        <span class="file-state">${heard ? `${icon("done")}<span>Downloaded</span>` : `<span>Tap to download</span>`}${bar(heard ? 1 : 0)}</span>
+        <span class="file-state">${heard ? `${icon("done")}<span>Sent</span>` : `<span>Tap to send</span>`}</span>
       </button>
       ${w.model ? `<button type="button" class="file-line" data-say="${esc(K.plain(w.model))}">${icon("ear")}<span>${esc(nice(w.model))}${vi(w.modelVi)}</span></button>` : ""}
     </li>`;
   }
   function vocab(L) {
     const talk = L.grammar && L.grammar.kind === "talk", n = heardIn(L);
-    return pane("folder", "vocab", talk ? "Phrases folder" : "Words folder", talk ? "Thư mục mẫu câu" : "Thư mục từ vựng",
-      `<p class="how">Tap a file to hear it. Each file you hear is downloaded.${vi("Chạm vào tệp để nghe. Mỗi tệp đã nghe sẽ được tải xuống.")}</p>
-       <p class="got" aria-live="polite"><b data-got="${esc(L.id)}">${n}</b> of ${L.words.length} files downloaded <span lang="vi">tệp đã tải</span>${bar(n / L.words.length)}</p>
-       <ul class="files" style="--cols:${L.cols || (L.words.length > 6 ? 4 : 3)}">${L.words.map((w, i) => fileCard(w, L, i)).join("")}</ul>`, { path: `C:/club/app${L.id}/words`, ico: "bank" });
+    return pane("capsules", "vocab", talk ? "Phrase capsules" : "Word capsules", talk ? "Viên nang mẫu câu" : "Viên nang từ vựng",
+      `<p class="how">Tap a capsule to hear it. Each capsule you hear lights up and is sent along the cable.${vi("Chạm vào viên nang để nghe. Mỗi viên nang đã nghe sẽ sáng lên và được gửi đi theo dây cáp.")}</p>
+       <p class="got" aria-live="polite"><b data-got="${esc(L.id)}">${n}</b> of ${L.words.length} capsules sent <span lang="vi">viên nang đã gửi</span>${bar(n / L.words.length)}</p>
+       <ul class="files" style="--cols:${L.cols || (L.words.length > 6 ? 4 : 3)}">${L.words.map((w, i) => fileCard(w, L, i)).join("")}</ul>`, { ico: "ear" });
   }
 
-  /* ---------- the console (grammar) ---------- */
+  /* ---------- the sonar screen (grammar) ---------- */
   function consoleBlock(L) {
     const G = L.grammar, talk = G.kind === "talk";
-    return pane("console", "grammar", G.title || (talk ? "Useful language" : "Grammar"), G.titleVi || (talk ? "Mẫu câu" : "Ngữ pháp"),
+    return pane("sonar", "grammar", G.title || (talk ? "Useful language" : "Grammar"), G.titleVi || (talk ? "Mẫu câu" : "Ngữ pháp"),
       `<ol class="runs">${G.steps.map((s, i) => `<li class="run">
-          <div class="run-text"><p class="run-no"><span aria-hidden="true">&gt;</span> step ${i + 1}</p><h4>${esc(nice(s.title))}${vi(s.titleVi)}</h4>
+          <div class="run-text"><p class="run-no">Step ${i + 1}</p><h4>${esc(nice(s.title))}${vi(s.titleVi)}</h4>
             <p class="gen">General structure <span lang="vi">Cấu trúc chung</span></p>${formula(s.formula)}
             ${s.arrows && s.arrows.length ? `<ol class="arrows">${s.arrows.map(([a, b, why], k) => `<li><span class="arr-no" aria-hidden="true">${k + 1}</span><span class="arr-from">${esc(nice(a))}</span><span class="arr-to" aria-hidden="true">→</span><span class="arr-new">${esc(nice(b))}</span><span class="arr-why" lang="vi">${esc(nice(why))}</span></li>`).join("")}</ol>` : ""}
             <p class="run-why">${esc(nice(s.en))}${vi(s.vi)}</p>
             <div class="run-ex">${(s.examples || []).map(([en, v]) => listen(en, v)).join("")}</div>
-            <button type="button" class="run-go" data-slides="${esc(L.id)}" data-step="${i + 1}">Run it step by step <span lang="vi">Chạy từng bước</span></button></div>
-          <div class="run-pics n-${(s.images || [s.image]).length}">${(s.images || [s.image]).map((p) => `<img src="${p}" alt="" loading="lazy">`).join("")}</div></li>`).join("")}</ol>`, { path: "console", ico: appOf(L) });
+            <button type="button" class="run-go" data-slides="${esc(L.id)}" data-step="${i + 1}">Step by step <span lang="vi">Xem từng bước</span></button></div>
+          <div class="run-pics n-${(s.images || [s.image]).length}">${(s.images || [s.image]).map((p) => `<img src="${p}" alt="" loading="lazy">`).join("")}</div></li>`).join("")}</ol>`, { ico: appOf(L) });
   }
 
   /* ---------- the sentence maker (builder) ---------- */
@@ -133,12 +132,12 @@
     return pane("comic", "story", st.title || "Story", st.titleVi || "Truyện",
       `<ol class="frames">${st.panels.map((p, i) => `<li class="frame"><figure><span class="frame-no" aria-hidden="true">${i + 1}</span><img src="${p.image}" alt="${esc(p.alt || "")}" loading="lazy"><figcaption>
         ${p.lines.map(([who, en, v]) => `<p class="msg${(st.right || []).includes(who) ? " is-right" : ""}"><b>${esc(who)}</b>${listen(en, v, "say say-line")}</p>`).join("")}</figcaption></figure></li>`).join("")}</ol>
-       ${st.note ? `<p class="source">${esc(st.note)}${vi(st.noteVi)}</p>` : ""}`, { path: "story.player", ico: "story" });
+       ${st.note ? `<p class="source">${esc(st.note)}${vi(st.noteVi)}</p>` : ""}`, { ico: "story" });
   }
   const factOpen = new Set();
   function website(R) {
     return pane("site", "", R.title, R.titleVi,
-      `<div class="browser"><p class="url" aria-hidden="true"><span></span>funfacts / computers</p>
+      `<div class="browser">
         <ol class="site-cards">${R.paras.map((p, i) => `<li class="site-card t-${tone(i)}"><img src="${p.image}" alt="" loading="lazy"><div><h4>${esc(nice(p.head))}${vi(p.headVi)}</h4>${listen(p.en, p.vi, "say say-para")}</div></li>`).join("")}</ol></div>
        <h4 class="sub-h">Fact finder <span lang="vi">Tìm thông tin</span></h4>
        <p class="how">Read the question, say the answer, then tap to check.${vi("Đọc câu hỏi, nói câu trả lời, rồi chạm để kiểm tra.")}</p>
@@ -146,7 +145,7 @@
          const open = factOpen.has(i);
          return `<li><p class="fact-q">${esc(nice(q))}${vi(qv)}</p>${open ? listen(a, av, "say fact-a") : `<button type="button" class="fact-open" data-fact="${i}">Show the answer <span lang="vi">Xem đáp án</span></button>`}</li>`;
        }).join("")}</ol>
-       <p class="source">${esc(R.note)}${vi(R.noteVi)}</p>`, { path: "browser", ico: "facts" });
+       <p class="source">${esc(R.note)}${vi(R.noteVi)}</p>`, { ico: "facts" });
   }
   const cellOpen = new Set();
   function survey(N) {
@@ -160,7 +159,7 @@
          const id = `${r}:${k}`, open = cellOpen.has(id);
          return `<td><button type="button" class="cell${open ? " is-open" : ""}" data-cell="${id}" data-say="${esc(c === "—" ? `${T.people[k]}: not in the talk` : `${T.people[k]}: ${c}`)}" aria-label="${esc(`${T.people[k]}, ${act}`)}">${open ? esc(c) : "?"}</button></td>`;
        }).join("")}</tr>`).join("")}</tbody></table></div>
-       <p class="source">${esc(N.note)}${vi(N.noteVi)}</p>`, { path: "survey.sheet", ico: "survey" });
+       <p class="source">${esc(N.note)}${vi(N.noteVi)}</p>`, { ico: "survey" });
   }
   const headPick = {};
   function report(R) {
@@ -178,7 +177,7 @@
                  <p class="feedback" aria-live="polite">${miss ? `Not that one. What does this part answer?${vi("Chưa đúng. Phần này trả lời câu hỏi nào?")}` : ""}</p>`}
             ${listen(s.en, s.vi, "say say-para")}</div></li>`;
         }).join("")}</ol></div>
-       <p class="source">${esc(R.note)}${vi(R.noteVi)}</p>`, { path: "report.doc", ico: "report" });
+       <p class="source">${esc(R.note)}${vi(R.noteVi)}</p>`, { ico: "report" });
   }
   function chant(S) {
     const bank = [...new Set(S.lines.map((l) => l.answer.toLowerCase()))], done = store.get("chant", {});
@@ -193,12 +192,12 @@
            <div class="track-opts">${ok ? listen(full, "", "say say-sing") : opts.map((o) => `<button type="button" data-chant="${esc(o)}">${esc(o)}</button>`).join("")}</div></li>`;
        }).join("")}${S.last ? `<li class="track is-last"><span class="track-no" aria-hidden="true">${String(S.lines.length + 1).padStart(2, "0")}</span><p class="track-text">${esc(nice(S.last))}</p><div class="track-opts">${listen(S.last, "", "say say-sing")}</div></li>` : ""}</ol>
        ${all ? `<p class="chant-all">${listen([...S.lines.map((l) => l.line.replace("___", l.answer)), S.last || ""].join(" "), "Nghe cả bài vè", "say")}</p>` : ""}
-       <p class="source">${esc(S.note)}${vi(S.noteVi)}</p>`, { path: "chant.playlist", ico: "chant" });
+       <p class="source">${esc(S.note)}${vi(S.noteVi)}</p>`, { ico: "chant" });
   }
   function quiz(Q) {
     return pane("quiz", "", Q.title, Q.titleVi,
-      `<p class="how">Say your answer first, then open the file to check.${vi("Nói câu trả lời trước, rồi mở tệp để kiểm tra.")}</p>
-       <ol class="quiz-list">${Q.items.map(([q, a], i) => `<li><details><summary><span class="quiz-no" aria-hidden="true">${i + 1}</span>${esc(nice(q))}</summary>${listen(a, "", "say say-quiz")}</details></li>`).join("")}</ol>`, { path: "quiz.txt", ico: "report" });
+      `<p class="how">Say your answer first, then open it to check.${vi("Nói câu trả lời trước, rồi mở ra để kiểm tra.")}</p>
+       <ol class="quiz-list">${Q.items.map(([q, a], i) => `<li><details><summary><span class="quiz-no" aria-hidden="true">${i + 1}</span>${esc(nice(q))}</summary>${listen(a, "", "say say-quiz")}</details></li>`).join("")}</ol>`, { ico: "report" });
   }
 
   /* ---------- questions ---------- */
@@ -215,12 +214,12 @@
   function practiceOf(L) { return practiceList[L.id] || (practiceList[L.id] = K.questions({ lesson: L.id, modes: ["mc", "tf"], shuffle: false })); }
   function practice(L) {
     const list = practiceOf(L), i = practiceAt[L.id] || 0;
-    return pane("popup", "practice", "Pop-up quiz", "Câu hỏi bật lên",
+    return pane("popup", "practice", "Signal check", "Kiểm tra tín hiệu",
       `<p class="pop-count">Question ${i + 1} of ${list.length} <span lang="vi">Câu ${i + 1}/${list.length}</span><span class="pop-dots" aria-hidden="true">${list.map((q, k) => `<i class="${store.ticked("done").has(q.id) ? "is-done" : ""}${k === i ? " is-now" : ""}"></i>`).join("")}</span></p>
        <div class="pop-card" data-flow="practice" data-lesson="${esc(L.id)}">${question(list[i])}</div>`, { ico: "warn" });
   }
   function oops(o) {
-    return pane("error", "", "Error found!", "Phát hiện lỗi!",
+    return pane("error", "", "Watch out!", "Cẩn thận!",
       `<div class="error-card">${icon("warn", "ico err-ico")}<div><p class="err-wrong"><s>${esc(nice(o.wrong))}</s></p>${listen(o.right, o.rightVi || "", "say err-right")}<p class="err-tip">${esc(nice(o.tip))}${vi(o.tipVi)}</p></div></div>`, { ico: "warn" });
   }
 
@@ -228,19 +227,19 @@
     const n = LESSONS.indexOf(L), next = VIEWS[n + 1];
     return `<section class="window w-${tone(n)}" data-pea="lesson" aria-labelledby="h-${esc(L.id)}">
       <header class="win-bar"><span class="win-app">${icon(appOf(L))}</span>
-        <div class="win-title"><h2 id="h-${esc(L.id)}"><span class="win-no">App ${esc(L.id)}</span> ${esc(nice(L.title))}${vi(L.titleVi)}</h2>
+        <div class="win-title"><h2 id="h-${esc(L.id)}"><span class="win-no">Station ${esc(L.id)}</span> ${esc(nice(L.title))}${vi(L.titleVi)}</h2>
           <p class="win-sub">${esc(nice(L.sub))}${vi(L.subVi)}</p></div>
         ${L.page ? `<p class="win-page">Student Book p. ${esc(L.page)} <span lang="vi">Sách học sinh trang ${esc(L.page)}</span></p>` : ""}</header>
       <div class="win-body">
         ${L.story ? storyBlock(L.story) : ""}${L.reading ? website(L.reading) : ""}
         ${vocab(L)}${L.listening ? survey(L.listening) : ""}${L.report ? report(L.report) : ""}${L.chant ? chant(L.chant) : ""}${L.quiz ? quiz(L.quiz) : ""}
         ${consoleBlock(L)}${L.builder ? maker(L) : ""}${L.oops ? oops(L.oops) : ""}${practice(L)}
-        <p class="next-app"><button type="button" data-go="${next}">${next === "review" ? "Open Restore" : `Open app ${LESSONS[n + 1].id}: ${esc(nice(LESSONS[n + 1].title))}`} <span lang="vi">${next === "review" ? "Mở phần Khôi phục" : `Mở ứng dụng ${LESSONS[n + 1].id}`}</span></button></p>
+        <p class="next-app"><button type="button" data-go="${next}">${next === "review" ? "Start the repair dive" : `Swim to station ${LESSONS[n + 1].id}: ${esc(nice(LESSONS[n + 1].title))}`} <span lang="vi">${next === "review" ? "Bắt đầu lặn sửa cáp" : `Bơi đến trạm ${LESSONS[n + 1].id}`}</span></button></p>
       </div>
     </section>`;
   }
 
-  /* ---------- Restore (the big review) ---------- */
+  /* ---------- the repair dive (the big review) ---------- */
   const COL = U.collect, ITEMS = COL.items;
   const POOL = K.interleave(K.questions({ modes: ["mc", "tf", "blank"], shuffle: false }));
   const fixed = () => store.ticked("restore");
@@ -251,9 +250,9 @@
       <div class="restore-screen">
         <p class="restore-status" aria-live="polite">${full ? `${icon("done")} ${esc(COL.all)}${vi(COL.allVi)}` : `${esc(K.fill(COL.board, { n: f.size, total: ITEMS.length }))}${vi(K.fill(COL.boardVi, { n: f.size, total: ITEMS.length }))}`}</p>
         ${bar(f.size / ITEMS.length, `${f.size} of ${ITEMS.length}`)}
-        <ol class="restore-files">${ITEMS.map((w, i) => {
+        <ol class="breaks">${ITEMS.map((w, i) => {
           const on = f.has(String(i)), c = TAG[w.tag] || tone(i);
-          return `<li class="rf f-${c}${on ? " is-on" : ""}"><span class="rf-pic"><img src="${w.image}" alt=""></span><span class="rf-name">${on ? esc(nice(w.word)) : `<span aria-hidden="true">file_${String(i + 1).padStart(2, "0")}.err</span><span class="sr">File ${i + 1}, not restored yet</span>`}</span></li>`;
+          return `<li class="rf f-${c}${on ? " is-on" : ""}"><span class="rf-cable" aria-hidden="true"></span><span class="rf-pic"><img src="${w.image}" alt=""></span><span class="rf-name">${on ? esc(nice(w.word)) : `<span aria-hidden="true">Break ${i + 1}</span><span class="sr">Break ${i + 1}, not mended yet</span>`}</span></li>`;
         }).join("")}</ol></div>
       <div class="restore-desk">${U.guide ? `<img class="guide" src="${U.guide.image}" alt="${esc(U.guide.alt)}">` : ""}
         <p class="guide-say">${full ? `${esc(COL.finish)}` : `${esc(nice(U.guide ? U.guide.hello : ""))}${vi(U.guide && U.guide.helloVi)}`}</p></div>
@@ -263,21 +262,21 @@
   function renderReview() {
     const F = U.final;
     return `<section class="window w-sys" data-pea="review" aria-labelledby="h-review">
-      <header class="win-bar"><span class="win-app">${icon("review")}</span><div class="win-title"><h2 id="h-review">System restore${vi("Khôi phục hệ thống")}</h2><p class="win-sub">${esc(F.intro)}${vi(F.introVi)}</p></div></header>
+      <header class="win-bar"><span class="win-app">${icon("review")}</span><div class="win-title"><h2 id="h-review">Repair dive${vi("Lặn sửa cáp")}</h2><p class="win-sub">${esc(F.intro)}${vi(F.introVi)}</p></div></header>
       <div class="win-body">
-        ${pane("restore-pane", "", "Restore the files", "Khôi phục các tệp", restore(), { path: "C:/club/restore", ico: "review" })}
-        ${pane("recent", "", "Recent files: one line from every app", "Tệp gần đây: mỗi ứng dụng một câu", `<ol class="recent-list">${F.summary.map((s, i) => `<li class="recent-card t-${tone(i)}"><h4><span class="recent-no">${i + 1}</span> ${esc(nice(s.lesson))}${vi(s.lessonVi)}</h4>
-          ${listen(s.cue, s.cueVi, "say say-cue")}${listen(s.reply, s.replyVi, "say say-reply")}<p class="recent-key">${esc(nice(s.key))}${vi(s.keyVi)}</p></li>`).join("")}</ol>`, { ico: "bank" })}
+        ${pane("restore-pane", "", "Mend the cable", "Nối lại dây cáp", restore(), { ico: "repair" })}
+        ${pane("recent", "", "One message from every station", "Mỗi trạm một tin nhắn", `<ol class="recent-list">${F.summary.map((s, i) => `<li class="recent-card t-${tone(i)}"><h4><span class="recent-no">${i + 1}</span> ${esc(nice(s.lesson))}${vi(s.lessonVi)}</h4>
+          ${listen(s.cue, s.cueVi, "say say-cue")}${listen(s.reply, s.replyVi, "say say-reply")}<p class="recent-key">${esc(nice(s.key))}${vi(s.keyVi)}</p></li>`).join("")}</ol>`, { ico: "ear" })}
         <details class="pane again"><summary>Read the story again <span lang="vi">Đọc lại truyện</span></summary>${storyBlock(LESSONS[0].story)}</details>
       </div></section>`;
   }
 
-  /* ---------- Files (the question bank) ---------- */
+  /* ---------- the signal log (the question bank) ---------- */
   function renderBank() {
     const f = store.get("bankFilter", "all"), list = K.questions({ shuffle: false }).filter((q) => f === "all" || q.lesson === f);
     return `<section class="window w-sys bank" data-pea="bank" aria-labelledby="h-bank">
-      <header class="win-bar"><span class="win-app">${icon("bank")}</span><div class="win-title"><h2 id="h-bank">Question files${vi("Kho câu hỏi")}</h2></div>
-        <label class="bank-filter">Show <span lang="vi">Hiện</span> <select id="bankFilter">${[["all", "All apps"], ...LESSONS.map((L) => [L.id, `App ${L.id}: ${nice(L.title)}`]), ["mix", "Mixed"]]
+      <header class="win-bar"><span class="win-app">${icon("bank")}</span><div class="win-title"><h2 id="h-bank">Signal log${vi("Kho câu hỏi")}</h2></div>
+        <label class="bank-filter">Show <span lang="vi">Hiện</span> <select id="bankFilter">${[["all", "All stations"], ...LESSONS.map((L) => [L.id, `Station ${L.id}: ${nice(L.title)}`]), ["mix", "Mixed"]]
           .map(([v, t]) => `<option value="${v}"${v === f ? " selected" : ""}>${esc(t)} (${v === "all" ? K.questions({ shuffle: false }).length : K.questions({ lesson: v, shuffle: false }).length})</option>`).join("")}</select></label></header>
       <ol class="bank-list">${list.map((q) => `<li class="pop-card">${question(q)}</li>`).join("")}</ol></section>`;
   }
@@ -296,24 +295,24 @@
     current = VIEWS.includes(view) ? view : VIEWS[0];
     $("#page").innerHTML = render(current);
     $("#nav").innerHTML = renderNav();
-    if (current === "games") K.games.mount($("#gamesHost"), { colors: { deep: C.deep, ink: C.ink, paper: C.paper, card: "#ffffff", accent: C.accent1, accentEdge: "#1e9fb5", cool: C.accent2, good: "#2f9e5b", bad: "#c4344f", display: "Chakra Petch", read: "Mulish" } });
-    /* bring the open app into view along the taskbar only: never scroll the page itself */
-    const cur = $("#nav [aria-current]"), rail = $("#nav .taskbar"); const li = cur && cur.parentNode;
+    if (current === "games") K.games.mount($("#gamesHost"), { colors: { deep: C.deep, ink: C.ink, paper: C.paper, card: "#ffffff", accent: C.accent1, accentEdge: "#c98a1c", cool: C.accent2, good: "#1f7a5a", bad: "#c23b4e", display: "Maven Pro", read: "Nunito Sans" } });
+    /* bring the open station into view along the cable only: never scroll the page itself */
+    const cur = $("#nav [aria-current]"), rail = $("#nav .cable"); const li = cur && cur.parentNode;
     if (li && rail && typeof li.offsetLeft === "number") rail.scrollLeft = li.offsetLeft - ((rail.clientWidth || 0) - (cur.offsetWidth || 0)) / 2;
     if (scroll) { $("#nav").scrollIntoView({ behavior: K.still() ? "auto" : "smooth" }); $("#page").focus({ preventScroll: true }); }
     try { if (typeof history !== "undefined" && history.replaceState) history.replaceState(null, "", `#${current}`); } catch (e) { /* file: pages */ }
   }
 
-  /* ---------- the console deck (grammar slides) ---------- */
+  /* ---------- the sonar deck (grammar slides) ---------- */
   const line = (src, sl = {}) => `<p class="d-line">${K.slides.marked(src, sl.hot ? { from: sl.from, hot: true } : {}).map((b) => (b.mark ? `<span class="mk">${esc(nice(b.mark))}</span>`
     : `<span class="blk${b.old ? " is-old" : ""}${b.hot ? " is-hot" : ""}">${b.parts.map((p) => `<span class="r-${p.role}">${esc(nice(p.text))}</span>`).join("")}</span>`)).join(" ")}</p>`;
   function drawSlide(v) {
     const sl = v.slide, pics = sl.images || (sl.image ? [sl.image] : []), L = v.L || {}, c = tone(Math.max(0, LESSONS.indexOf(L)));
     return `<div class="deck d-${c}" data-dir="${v.dir || ""}">
-      <header class="deck-bar">${icon(appOf(L))}<p>App ${esc(L.id || "")}: ${esc(nice(L.title || ""))} <span aria-hidden="true">· console</span></p><button type="button" class="deck-x" data-deck="close" aria-label="Close">×</button></header>
+      <header class="deck-bar">${icon(appOf(L))}<p>Station ${esc(L.id || "")}: ${esc(nice(L.title || ""))}</p><button type="button" class="deck-x" data-deck="close" aria-label="Close">×</button></header>
       <article class="deck-sheet${pics.length ? "" : " no-pic"}" aria-live="polite">
         ${pics.length ? `<div class="deck-pics n-${pics.length}">${pics.map((p) => `<img src="${p}" alt="">`).join("")}</div>` : ""}
-        <div class="deck-text">${sl.top ? `<p class="deck-head"><span aria-hidden="true">&gt;</span> ${esc(nice(sl.top))}</p>` : ""}
+        <div class="deck-text">${sl.top ? `<p class="deck-head">${esc(nice(sl.top))}</p>` : ""}
         ${sl.pair ? `<p class="d-pair"><span>${esc(nice(sl.pair[0]))}</span><b aria-hidden="true">=</b><span>${esc(nice(sl.pair[1]))}</span></p>` : ""}
         ${sl.bad ? `<p class="d-bad">${icon("warn")}<s>${esc(nice(sl.bad))}</s></p>` : ""}
         ${sl.line ? line(sl.line, sl.slot === "line" ? sl : {}) : ""}${sl.line2 ? line(sl.line2, sl.slot === "line2" ? sl : {}) : ""}
@@ -327,7 +326,7 @@
       <ol class="deck-load" aria-label="Slide ${v.at + 1} of ${v.total}">${Array.from({ length: v.total }, (_, i) => `<li><button type="button" data-deck="go" data-i="${i}" aria-label="Slide ${i + 1}"${i === v.at ? ' aria-current="step"' : ""} class="${i <= v.at ? "is-on" : ""}"></button></li>`).join("")}</ol>
     </div>`;
   }
-  const deck = K.slides.deck({ el: $("#slides"), draw: drawSlide, label: "Console" });
+  const deck = K.slides.deck({ el: $("#slides"), draw: drawSlide, label: "Sonar" });
 
   /* ---------- answering ---------- */
   function autoSay(text) { if (store.get("auto", false)) K.say(text); }
@@ -376,7 +375,7 @@
     const key = btn.dataset.word, li = btn.closest(".file");
     if (store.ticked("heard").has(key)) return;
     store.tick("heard", key); li.classList.add("is-heard", "just-on");
-    const st = li.querySelector(".file-state"); if (st) st.innerHTML = `${icon("done")}<span>Downloaded</span>${bar(1)}`;
+    const st = li.querySelector(".file-state"); if (st) st.innerHTML = `${icon("done")}<span>Sent</span>`;
     const L = K.lesson(key.split(":")[0]), got = $(`[data-got="${L.id}"]`);
     if (got) { got.textContent = heardIn(L); const d = got.parentNode.querySelector(".dl span"); if (d) d.style.width = `${Math.round((heardIn(L) / L.words.length) * 100)}%`; }
     $("#nav").innerHTML = renderNav();
