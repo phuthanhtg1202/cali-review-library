@@ -13,7 +13,10 @@ colours, so keep a clear light–dark difference between character, ground and s
   the scene together more than any lamp. Keep it orange: too much brightness turns lava pale yellow and washes faces out.
 
 ## Where models come from
-1. **Sculpted here with code.** `pip install bpy` gives a full Blender in this container. `art/build-climbers.py` blends
+1. **Sculpted here with code.** For creatures, shells, corals, rocks: `art/sculpt.py` (soft shapes blended together, with colour,
+   shade and glow in the corners of the mesh, each moving part its own node; `build-sea.py` is the example, about a minute a
+   thing). Look at it with `scripts/look.cjs` from the front, side and three-quarters before it goes into a game. For furry
+   friends with bones: `pip install bpy` gives a full Blender in this container. `art/build-climbers.py` blends
    soft shapes into one body, makes the mesh, colours, fur length, shading and bones, and writes a .glb (about 250 KB each, 20 seconds
    for four). `art/build-textures.py` paints seamless rock and lava. First choice for heroes: original and ours.
    Rocks, platforms, plants: shapes in code, with a rock picture, bumps, uneven sizes and colours on top.
@@ -35,7 +38,8 @@ No models of real people, and no characters from films, games or brands.
 - **Between events** they blink, look about, look down at the lava, shiver when it is near.
 
 ## Bringing in a .glb
-- Budget: about 5,000 triangles for a character, 500–1,500 for a prop, under 1 MB each, under 5 MB for a game.
+- Budget: under 1 MB a file, under 5 MB for a game. Whole scenes so far: 0.3 to 0.8 million triangles alone at the lightest level,
+  up to 1.9 million with four teams; `stage.js` lowers detail by itself. Not yet measured on a school computer.
 - Measure it with `Box3`; scale to a known height; feet at y = 0; turn it to face the camera. Then look at a picture.
 - Copy a moving character with `cloneSkinned` (SkeletonUtils), not `.clone()`, or it freezes in a T shape.
 - Print the animation names; they differ in every pack. Fade between them, and update the mixer every frame.

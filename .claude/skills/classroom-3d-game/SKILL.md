@@ -1,129 +1,112 @@
 ---
 name: classroom-3d-game
-description: "Design, build and test 3D review games for the PEA Review Library: games one child plays alone or a class plays in teams on one screen, with a clock, using any unit's questions. Covers game design, 3D art, physics and movement, screen layout, sound, speed on school computers and testing, with tested starter code. Use it whenever the user asks for a 3D game, an immersive or team review game, Lava Climb, Deep Dive, Runaway Train, Meteor Defence, Pass the Bomb or Wake the Giant, or wants to change the art, physics, timing, teams, layout or sound of one. For a unit's review page or its presentation use adventure-review-page instead."
+description: "Design, build and test 3D review games for the PEA Review Library: games one child plays alone or a class plays in teams on one screen, with a clock, using any unit's questions. Holds a command that makes a new working game, the shared game kit, sculpting tools, film-strip and test tools, and two finished examples (Lava Climb, Deep Dive). Use it whenever the user asks for a 3D game, an immersive or team review game, Lava Climb, Deep Dive, Runaway Train, Meteor Defence, Pass the Bomb or Wake the Giant, or wants to change the art, physics, timing, teams, power-ups, layout or sound of one. For a unit's review page or its presentation use adventure-review-page instead."
 ---
 
 # Classroom 3D review games
 
-One game, every unit: the game reads `public/reviews/<unit>/review-games-data.js`, so a new unit needs no new code.
+One game, every unit: a game reads `public/reviews/<unit>/review-games-data.js`, so a new unit needs no new code.
 The 3D world is the reward and the tension; the English question is always the thing the class is looking at.
 
-## Read what the step needs
+## Start a new game
 
-| Step | Read |
-|---|---|
-| Choosing or shaping the game, teams, clock, difficulty | `references/game-design.md` |
-| Models, colour, light, characters, asset licences | `references/art.md` |
-| Jumping, falling, cameras, crumbling, collisions | `references/physics-and-motion.md` |
-| Question card, team bar, class screen, phone, Vietnamese | `references/layout.md` |
-| Sound, speed on slow computers, testing | `references/sound-speed-testing.md` |
-| Where this advice came from, plugins, what was left out | `references/sources.md` |
+```bash
+node .claude/skills/classroom-3d-game/scripts/new-game.mjs . runaway-train "Runaway Train" "Tàu lao dốc"
+```
+
+This makes `public/reviews/_3d/runaway-train/` and `scripts/test-runaway-train.cjs`: a whole small game that already
+works, in boxes, with the menu, all units, one to four teams, clock, marking, end screen, furry friends and tests.
+Then change it piece by piece, and never leave it broken.
+
+| Step | Do | Read |
+|---|---|---|
+| 1. Plan | Fill in the one-page design; tell the user in a few lines | `references/game-design.md`, `references/games.md` |
+| 2. Rules | Rewrite `rules.js`, simulate children until the risk is a real choice | `references/game-design.md` |
+| 3. World and scenes | `world.js`, `scenes.js`: every rule event becomes a little scene | `references/kit.md`, `references/physics-and-motion.md` |
+| 4. Art | Sculpt the danger, the ground and the prizes; light them | `references/art.md` |
+| 5. Power-ups, sound, opening, ending | `powers.js`, icons, `opening()`, `ending()` | `references/kit.md` |
+| 6. Test | Every screen, every unit, no flashing, then look at pictures yourself | `references/sound-speed-testing.md`, `references/layout.md` |
+| 7. Show | A private preview. Link it from unit pages only when the user agrees | |
+
+Where the advice came from: `references/sources.md`.
 
 ## Rules that do not bend
 
-1. **The words are HTML, never 3D.** Questions, answers and team names stay in the page over the canvas: sharp at any
-   distance, right Vietnamese accents, readable by a screen reader.
-2. **Physics never decides a result.** Rules decide; tweens move things exactly where the rules say; physics is for
-   debris. A team must never lose because a box bounced badly.
+1. **The words are HTML, never 3D.** Sharp at any distance, right Vietnamese accents, readable by a screen reader.
+2. **Physics never decides a result.** Rules decide; scenes end exactly where the rules say; physics is for debris.
 3. **Everyone plays every question.** Teams answer the same question at once (cards, hands, mini whiteboards); the
-   teacher marks who was right. No team sits waiting.
+   teacher marks who was right.
 4. **The teacher can always pause**, choose slow / normal / fast, and play with the clock stopped.
 5. **Exciting, not flashing.** The teacher finds flashing slides hard on the eyes. Tension comes from things getting
    closer, height, speed and sound. No strobes, no full-screen flashes, no blinking; shake is small and short, and off
-   under `prefers-reduced-motion`.
-6. **Sound starts off**, with a button to turn it on, like the rest of the library.
-7. **No CDN, no accounts, no trackers, no ads or payments.** Libraries, models and fonts are served from `public/`.
-8. **Never ask the user to paste an API key in chat**, and never add a model without writing down its source and licence.
-
-## Workflow
-
-1. **One-page design first.** Fill in the template at the end of `game-design.md` and show it to the user.
-2. **Grey boxes.** The shared parts are already in `public/reviews/_3d/lib/`, the libraries in `_3d/vendor/` and the unit
-   list in `_3d/units.js`. Make a folder `_3d/<game>/` beside `lava-climb/`, write its `rules.js` first, and make the whole game work with plain shapes: start,
-   question, right, wrong, time up, end, play again, solo and teams. If it is not fun with boxes, art will not save it.
-3. **Do not hand over grey boxes as the game.** Shown plain shapes, the user answered: "everything is drawn with so
-   little details. I want like disney style animations". Show boxes only if you say it is a rules test; finish to the
-   standard in "The finish this user expects" below.
-4. **Art, then motion, then sound**, one at a time, checking speed after each. Judge motion from a strip of pictures
-   taken 0.1 to 0.2 seconds apart, never from one picture.
-5. **Test** (`references/sound-speed-testing.md`) and look at the screenshots yourself: passing tests did not notice a
-   team hidden behind the question card; a picture did.
-6. **Link it** from the unit pages only when the user agrees.
-
-## Lava Climb, the finished example
-
-`public/reviews/_3d/lava-climb/`: `rules.js` (no 3D), `world.js` (rock, ledges, lava, meadow, sky), `powers.js` (power-ups: shapes, names, bubbles), `climber.js` (fur,
-face, springs, every acted scene), `shading.js` (lava light and air for any material), `game.js` (card, menu, camera,
-which rule event plays which scene), `style.css`, `art/`. `?unit=<unit folder>` starts on a unit, `?quality=0` (best) to
-`3` (lightest) fixes the picture. Tests, about a minute side by side:
-
-```bash
-for part in rules solo powers lose teams wide small units; do node scripts/test-lava-climb.cjs <repo-root> $part & done; wait
-```
-
-`UNIT=<unit folder>` makes `wide` and `small` check another unit. When a unit gets a `review-games-data.js`, add it to
-`_3d/units.js`; the `rules` test fails until it is there.
+   under `prefers-reduced-motion`. `scripts/flash.cjs` measures it.
+6. **Sound starts off**, with a button to turn it on.
+7. **No CDN, no accounts, no trackers, no ads or payments.** Everything is served from `public/`.
+8. **Never ask the user to paste an API key in chat**, and never add a model without its source and licence in
+   `_3d/CREDITS.md`. Original characters only.
 
 ## The finish this user expects
 
-- **Characters with a face, fur and weight**, not capsules. `art/build-climbers.py` sculpts them (see `references/art.md`).
-- **Every jump has four parts:** gather (squash), launch (stretch), air (tuck, a somersault when it is big), landing
-  (deep squash, then a bounce back and a cheer). The ground answers too: the ledge dips, dust flies, pebbles fall.
-- **Every rule event is a little scene:** wrong = the ledge bursts into its own pillars and the climber falls to the next
-  one; caught by lava = the lava climbs over the rock as a wave, up to the chest, one last wave of the hand, gone; win = party, confetti, a low camera.
-- **Power-ups are seen, then used:** they float on the same ledges for every team, the bubble pops on landing, and the
-  icon flies to the team's bag. The icon is a photograph of the 3D shape (`art/build-icons.cjs`), so both look the same.
-  The rules give it at once; the picture shows it on landing. Undoing a mark must give it back.
-- **Danger must do what it looks like.** The first version had three lives and threw the climber clear of the lava. The
-  user: "as long as lava engulf the character that character loses". So one touch and you are out, and you see it happen.
-  The end card waits until the scene is over (`fin` in `game.js`). With teams the others go on; the last one left wins.
-- **A target never moves:** let the icon inside a button pulse, not the button.
-- **The place acts:** lava heaves, spits and climbs the cracks in the wall; the picture warms as danger grows.
-- **The camera acts:** it dives in from the sky at the start, leans in on a leap, follows whoever is moving.
+The user's own words, about the first versions:
+- *"everything is drawn with so little details. I want like disney style animations and physics"*, *"a jump must feel the
+  spring, the bounciness, game must be more dramatic"*. So boxes are for you, not for showing.
+- *"there must be powerup icons, lava must rise faster, rocks must break when answers are wrong"*.
+- *"as long as lava engulf the character that character loses"*. So no lives: one touch, you see it happen, you are out.
 
-Learned while building it, true for the next game too:
+What that means each time:
+- **Characters with a face, fur and weight.** The four friends are ready in the kit. The game's own creature (a monster, a
+  giant, a dragon) is sculpted with a face too.
+- **Every move has four parts:** gather (squash), launch (stretch), air, landing (deep squash, bounce, joy). The place
+  answers: ledges dip, dust flies, bubbles rise.
+- **Wrong is a scene, not a buzzer:** the rock bursts, the clam bites and spits you out.
+- **Danger does what it looks like**, fast. The end card waits until the scene is over. With teams the others go on; the
+  last one left wins.
+- **Power-ups are seen, then used:** they wait in bubbles in the same places for every team, the bubble pops when the
+  friend arrives, the icon flies to the team's bag. The icon is a photograph of the 3D shape.
+- **The place acts:** it changes as danger grows and as the game goes on (Deep Dive's sun sets with the last question).
+- **The camera acts:** an opening flight that shows the goal and the danger, a lean in on a leap, a low shot for the winner.
 
-- **Play thousands of games in code before drawing anything.** At first the risky leap was always the best choice and
-  the lava caught nobody. Simulate players who are right 40, 55, 70 and 85 % of the time and tune until risk is a choice.
-- **Measure every real question on every screen of the game** (question, answers up, marking), not one at random.
-- **Look at the extremes:** one team far ahead on a phone sent the camera into the fog; a climber on the last step had
-  its head under the rim.
-- **Some questions need their picture** ("What sport is this?"). `needsPicture()` finds them and the game holds them back
-  until the picture is a real one.
-- **Two events can come in the same moment** (time up and lava arrives). The second scene must not cancel the first one's
-  flight, or the climber stays where the rules say it is not. The `lose` test caught this.
-- **Handheld sway is an angle:** right on a wide screen, it hid a head on a phone. Look at settled phone pictures.
-- **Keep shouts off the action:** they sit at the bottom of the picture, because everything exciting goes up.
-- When the card is too full: smaller picture, then slightly smaller words, then answers side by side. Never smaller buttons.
+Judge movement from strips of pictures 0.1 to 0.2 seconds apart (`scripts/film.cjs`), never from one picture or a passing test.
 
-## Starter code
+## What is where
 
-`starter/` holds the same parts with a small test bench. After changing one in `_3d/lib/`, copy it here and run both tests.
-
-Every file was run in Chromium with the library's real questions. They are parts, not a game.
-
-| File | Gives you |
+| Place | What |
 |---|---|
-| `starter/questions.js` | any unit's questions in one shape; no repeats; missed ones come back |
-| `starter/rules.js` | phases, clock, pause, speeds, teams, catch-up; no 3D inside, so easy to test |
-| `starter/stage.js` | renderer, light, loop, resize, clean-up; `film: true` adds real shadows, glow and four levels of detail that drop by themselves on a slow computer; `freeze`, `advance`, `draw` for tests |
-| `starter/film.js` | the film look: true brightness, glow, heat haze, danger mood (used by `stage.js`) |
-| `starter/particles.js` | sparks, lava drops, dust, smoke, confetti in one draw |
-| `starter/motion.js` | tweens, an exact jump, a camera that keeps every team in the free part of the screen, plus staged shots, lens kicks, sway |
-| `starter/debris.js` | pooled physics pieces for show |
-| `starter/sound.js` | sounds made in the browser, no files |
-| `starter/index.html`, `layout.css`, `bench.js` | a bench that uses all of them once |
+| `public/reviews/_3d/lib/` | the shared kit, the only copy: a fix here reaches every game. List in `references/kit.md` |
+| `public/reviews/_3d/lava-climb/`, `deep-dive/` | the two finished games; copy ideas and scenes from them |
+| `_3d/units.js` | the unit list. After adding a unit: `node scripts/build-units.mjs <repo-root>` |
+| `_3d/vendor/` | three.js and cannon-es, made by `scripts/build-vendor.sh` |
+| `template/` | what `new-game.mjs` copies |
+| `art/sculpt.py` | clay: soft shapes in code become a `.glb`. `build-climbers.py`, `build-sea.py` use it or show how |
+| `art/build-icons.cjs` | photographs a game's power-ups for its buttons |
+| `scripts/look.cjs` | looks at a `.glb` from several sides |
+| `scripts/film.cjs` | film strips of any moment of a game |
+| `scripts/flash.cjs` | measures flashing |
+| `scripts/run-tests.sh` | runs a game's tests, three parts at a time |
+| `scripts/harness.cjs` | the checks that are the same for every game |
+
+`?unit=<unit folder>` starts a game on a unit; `?quality=0` (best) to `3` (lightest) fixes the picture.
+
+## After changing the kit
+
+A change in `_3d/lib/` can break every game, so run them all (each command takes one to three minutes):
 
 ```bash
-bash scripts/build-vendor.sh /tmp/vendor
-for part in rules solo teams units; do node scripts/test-starter.cjs <repo-root> /tmp/vendor $part /tmp/shots & done; wait
+sh scripts/test-template.sh <repo-root>
+```
+```bash
+sh scripts/run-tests.sh <repo-root> lava-climb
+```
+```bash
+sh scripts/run-tests.sh <repo-root> deep-dive
 ```
 
 ## House facts
 
 - Static site on Cloudflare, no build step: ES modules plus an import map. Modules do not load from a double-clicked
-  file, so these games need the website (or a local server), unlike pages made of plain scripts.
+  file, so these games need the website or a local server.
 - Data: `window.PEA_REVIEW_GAMES = { unit, lessons: [{ id, label, match, fill, trail }] }`. `trail` is `mc` and `tf`;
-  `fill` has options too. The three units checked gave 98, 113 and 115 usable questions.
-- Many unit pictures are still blank placeholders: a game must work with words alone and treat pictures as a bonus.
-- For Book 3 units the user asked for no drawn pictures or icons, only prompts. Ask before adding art tied to a unit.
+  `fill` has options too.
+- Many unit pictures are still blank placeholders: a game must work with words alone. The shell shows a picture only when
+  it is a real one, and holds back questions that need theirs ("What sport is this?").
+- For Book 3 units the user asked for no drawn pictures or icons on the review pages. Ask before adding art tied to a unit.

@@ -23,9 +23,10 @@ Prefer rising lava, falling oxygen or an approaching junction to a number. Also 
 ## Teams on one screen
 - 2–4 teams. The same question for all, then everyone shows an answer on a signal.
 - The teacher marks each team with one tap. The order of tapping must change nothing: work out bonuses from the scores
-  when the question opened (the starter got this wrong at first, and a test caught it).
+  when the question opened (the first version got this wrong, and a test caught it).
 - A team far behind gets a bigger step. Keep it visible and small so the leaders do not feel robbed.
-- No team is out before the end. Falling costs height or treasure, never the right to play.
+- A wrong answer costs height or treasure. Only the danger itself puts a team out, late in the game and after a clear warning
+  (red bubble, heartbeat, "One wrong answer and the monster gets you"). A team that is out still answers with the class.
 - Colour is never the only sign of a team: name it, and give each character its own shape.
 
 ## Alone
@@ -33,10 +34,15 @@ Same rules with one climber: tap or press A–D. Beat your own best, not a stran
 four others.
 
 ## Losing
-Funny, short and hopeful: a splash, a soot-covered face, a parachute. Never death, never shame, never "You failed".
-Always finish by showing the questions the class missed.
+The user wants danger that is real: the lava swallows, the monster eats, and that player is out. So show it, whole and fast, but as
+a cartoon: a big gulp, a burp, bubbles, one last wave of the hand. No blood, no pain, no shame, never "You failed". Then say what was
+won ("5 treasures safe on the boat"), show the questions that were missed, and let them play again with one tap.
 
 ## Difficulty
+- **Play thousands of games in code before drawing anything** (the `rules` test does). Simulate children who are right 40, 55, 70
+  and 85 % of the time, careful and brave ones. Tune until daring sometimes pays and sometimes does not. In Lava Climb's first
+  numbers the leap was always best and the lava caught nobody. Try the simple plans too: always safe, always brave, brave until warned.
+- About 70 % right should win most games alone; 40 % should win a few.
 - Early: longer time, two or three answers. Later: shorter time, four answers, mixed lessons.
 - Raise one thing at a time.
 - A typical class should get most right. If it misses half, slow the world down.

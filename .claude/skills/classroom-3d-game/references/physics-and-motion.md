@@ -26,5 +26,6 @@ Danger should move steadily and visibly. A sudden jump forward feels like cheati
 ## Camera
 - One calm camera that children never have to steer. Ease with `1 - exp(-rate * dt)`, not a fixed fraction.
 - Keep every team in the free part of the screen with `rig.frame()`; call it when scores, the card or the window change.
+- Set `rig.speed.max` (units a second) for long flights: racing past pale shelves and dark gaps flickers like a strobe.
 - Moving through tunnels or falling makes some people feel sick on a big screen: keep the horizon level, turn slowly,
   no rolling, shake under half a second. Offer the still version under `prefers-reduced-motion`.

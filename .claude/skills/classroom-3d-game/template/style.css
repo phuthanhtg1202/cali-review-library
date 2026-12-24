@@ -1,0 +1,3 @@
+/* GAME_NAME: its colours. Everything else is in ../lib/game.css. */
+@import url("../lib/game.css");
+:root { --ink: #14242f; --paper: #f7fbfd; --stone: #dbe7ee; --go: #0e567d; --night: #24384a; --edge: #0a3f5c; --line: #14242f; --clock: #1c8fc0; }

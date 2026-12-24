@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GAME_NAME</title>
+<meta name="claude:search" content="GAME_NAME is a 3D English review game for a classroom. One child plays alone, or two to four teams play on one screen. It shows a 3D scene beside a large question card, in English and Vietnamese.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#24384a">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "../vendor/three.js", "cannon-es": "../vendor/cannon.js" } }</script>
+</head>
+<body class="menu">
+<canvas id="stage" aria-hidden="true"></canvas>
+<h1 id="title">GAME_NAME <span lang="vi">GAME_VIET</span></h1>
+<ol id="teams" class="teams" aria-label="Teams"></ol>
+<p id="shout" class="shout" role="status"></p>
+<main id="card" class="card">
+  <p class="prompt">GAME_NAME is loading… <span lang="vi">Đang tải trò chơi…</span></p>
+</main>
+<noscript>This game needs JavaScript.</noscript>
+<script type="module" src="game.js"></script>
+</body>
+</html>

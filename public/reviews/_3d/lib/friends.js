@@ -2,7 +2,8 @@
    Nobody draws the in-between pictures: a pose only says where each joint WANTS to be, and the springs overshoot, wobble and
    settle. That is where the bounce comes from. Where a friend stands is never left to a spring: jumps are exact arcs and
    swims are exact curves.
-     createFriend(gltf, { paint, scenes, water })   paint: gives a material the light of the game's place
+     createFriend(gltf, { paint, scenes, water })   paint: gives a material the light of the game's place: (material, more, key) and it MUST
+                                                    run more(shader): that draws the fur and the irises. Leave it out for daylight
                                                     scenes: (tools) => ({ *name() {...} }), the game's own acted scenes
                                                     water: hangs in the water and kicks softly instead of standing */
 import * as THREE from "three";
