@@ -8,5 +8,10 @@
 .warn { color: #8f2b05; font-weight: 700; } .stars { font-size: 2.2em; line-height: 1; letter-spacing: .1em; color: #d98a00; margin: .1em 0; } .stars .off { color: #b7c7d3; }
 .plan { list-style: none; margin: .3em 0 0; padding: 0; display: grid; gap: .35em; } .plan li { border-left: 8px solid var(--team); padding: .1em .6em; border-radius: 6px; background: #ffffffa8; font-weight: 600; line-height: 1.25; }
 .teams li:nth-child(1):nth-last-child(4), .teams li:nth-child(1):nth-last-child(4) ~ li { padding-inline: .45em; column-gap: .25em; & .n { gap: .2em; & b { font-size: 1.28em; } } }
+.teams li.out .sea { visibility: hidden; }
+/* three or four teams on a small screen: bag over air, beside the power-up */
+@container (max-width: 560px) {
+  .teams li:nth-child(1):nth-last-child(n+3), .teams li:nth-child(1):nth-last-child(n+3) ~ li { grid-template-columns: 1fr auto; column-gap: 3px; & .n { grid-column: 1 / 3; } & .pow, & .lost { grid-area: 2 / 2; } & .lost { grid-column: 1 / 3; } & .sea { grid-area: 2 / 1; justify-self: stretch; flex-direction: column; align-items: stretch; gap: 4px; padding: 0; } & .bagged { padding: 0; min-width: 0; font-size: 13px; } & .air { flex: none; min-width: 0; } }
+}
 .plan .warn [lang="vi"] { font-size: .85em; } @media (max-width: 600px) { .plan { grid-template-columns: 1fr 1fr; } }
 .tight .plan { display: none; }   /* a very small phone: the chips on top already show every bag and all the air */

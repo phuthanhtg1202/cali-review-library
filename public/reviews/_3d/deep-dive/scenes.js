@@ -28,7 +28,7 @@ export const scenes = ({ m, S, api, group, goTo, say, leap, swim }) => {
     },
     /* up, up, up, out of the water like a dolphin; the treasure flies into the chest, and back in with a splash */
     *home(surface, home, got) {
-      const p = group.position, deep = -p.y, T = 0.75 + Math.sqrt(deep) * 0.32; goTo("crouch", 1.5); say("gather"); yield 0.2; goTo("fly", 1.6); S.squash.v += 7; say("push");
+      const p = group.position, deep = -p.y, T = 0.8 + deep * 0.125; goTo("crouch", 1.5); say("gather"); yield 0.2; goTo("fly", 1.6); S.squash.v += 7; say("push");
       const pts = []; for (let k = 1; k < Math.max(2, Math.round(deep / 3)); k++) { const f = k / Math.max(2, Math.round(deep / 3)); pts.push(P(p.x + (surface.x - p.x) * f + Math.sin(f * 9) * 0.45, p.y + (surface.y - 1.2 - p.y) * f, 1.2 + Math.cos(f * 9) * 0.45)); }
       yield swim([...pts, P(surface.x, surface.y - 1.1, surface.z)], T, { ease: 0 }); say("burst"); const t = leap(home, { over: 1.55, out: 0.2 }); goTo("fly", 1.5); S.squash.v += 6; yield t * 0.42; goTo(got ? "tada" : "cheer", 1.5); if (got) say("bank"); yield () => !m.flight; say("splash"); goTo("land", 1.4); S.squash.v -= 6; yield 0.3; if (got) { goTo("cheer"); yield 0.8; } rest();
     },

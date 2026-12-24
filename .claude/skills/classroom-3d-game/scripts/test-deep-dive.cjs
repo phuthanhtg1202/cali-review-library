@@ -92,7 +92,7 @@ parts.teams = browser(async ({ open, st, S, go, begin, shot, settled }) => {
 });
 /* everyone in the free part of the screen, with the water still clear in front of them */
 const seen = () => {
-  const G = __game, k = document.getElementById("card").getBoundingClientRect(), side = k.left > innerWidth * 0.3, cam = G.stage.camera; G.aim(true); cam.updateMatrixWorld(); const head = document.getElementById("teams").getBoundingClientRect().bottom;
+  const G = __game, k = document.getElementById("card").getBoundingClientRect(), side = k.left > innerWidth * 0.3, cam = G.stage.camera; G.aim(true); G.clearWater(); cam.updateMatrixWorld(); const head = document.getElementById("teams").getBoundingClientRect().bottom;
   return G.game.state.teams.every((t, i) => t.out || [0.05, 1.45].every((y) => { const v = G.world.spot(i, t.depth); v.y += y; v.project(cam); const X = (v.x + 1) / 2 * innerWidth, Y = (1 - v.y) / 2 * innerHeight; return X > 8 && X < (side ? k.left : innerWidth) - 8 && Y > head - 4 && Y < (side ? innerHeight : k.top); }));
 };
 parts.wide = parts.small = browser(async ({ open, st, begin, shot, H }) => {

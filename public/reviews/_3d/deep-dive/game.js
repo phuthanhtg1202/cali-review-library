@@ -145,16 +145,17 @@ function celebrate() {
 /* ---------- playing ---------- */
 /* the opening: the boat in the sun, over the side, down the reef into the dark... two eyes... and quickly up again */
 function opening() {
-  const deep = -world.floor * STEP; rig.speed.rate = 1.7; tour = null;
-  rig.frame([P(-3, 0, 1), P(3, 3, 1)], ui.free(), area, { min: 9 }); rig.shot(P(-5.5, 2.6, 13), P(0, 1.0, 0), 1.6, { cut: true, rate: 0.8 });
+  const deep = -world.floor * STEP; rig.speed.rate = 1.7; rig.speed.max = 2.6; tour = null;   // never faster: the pale shelves would flicker past
+  rig.frame([P(-3, 0, 1), P(3, 3, 1)], ui.free(), area, { min: 9 }); rig.shot(P(-5.5, 2.6, 13), P(0, 1.0, 0), 0.7, { cut: true, rate: 0.8 });
   world.friends.forEach((k) => k.play(k.wave()));
   const script = [
-    [5.7, () => { rig.shot(P(1.6, -5, 12.5), P(0, -6, 0), 1.0, { rate: 1.5 }); sound.splash(); world.bubbles(P(0, -1.5, 3), 50, 3.2); }],
-    [4.7, () => { tour = { p: P(0.4, deep + 5.2, 1.0), near: 0.15 }; rig.shot(P(2.2, deep + 1.5, 13), P(0, deep + 0.2, 0), 2.6, { rate: 1.6 }); shout("Who lives down there?", "Ai sống dưới đó vậy?", { seconds: 2.2 }); sound.rumble(0.7); }],
-    [3.1, () => { tour.near = 1; sound.roar(); rig.bump(0.4); }],
-    [2.0, () => { tour = null; world.monster.lurk(null); rig.release(); aim(false, true); rig.speed.rate = 2.2; world.friends.forEach((k, i) => setTimeout(() => ui.intro > 0 && k.play(k.gulp()), i * 90)); }],
+    [8.6, () => rig.shot(P(1.6, -5, 12.5), P(0, -6, 0), 3, { rate: 1.5 })],
+    [7.5, () => { sound.splash(); world.bubbles(P(0, -1.5, 3), 50, 3.2); }],
+    [6.3, () => { rig.speed.max = 6; tour = { p: P(0.4, deep + 5.2, 1.0), near: 0.15 }; rig.shot(P(2.2, deep + 1.5, 13), P(0, deep + 0.2, 0), 3.9, { rate: 1.6 }); shout("Who lives down there?", "Ai sống dưới đó vậy?", { seconds: 2.2 }); sound.rumble(0.7); }],
+    [4.1, () => { tour.near = 1; sound.roar(); rig.bump(0.4); }],
+    [2.9, () => { tour = null; world.monster.lurk(null); rig.release(); aim(false, true); rig.speed.rate = 2.2; world.friends.forEach((k, i) => setTimeout(() => ui.intro > 0 && k.play(k.gulp()), i * 90)); }],
   ];
-  return { seconds: 7.4, script };
+  return { seconds: 9.2, script };
 }
 
 function heard(e) {
@@ -207,5 +208,5 @@ stage.onTick((dt, _, real) => {
   const f = stage.film.u; f.time.value += real; f.mood.value = mood * 0.5; f.haze.value = 0;
 });
 /* the water starts to hide things only behind the divers, however far back the camera goes */
-function clearWater() { const cam = stage.camera, away = cam.position.z; sea.near.value = Math.max(8, away + 0.5); sea.thick.value = 15; if (Math.abs(cam.far - away - 200) > 4) { cam.far = away + 200; cam.near = Math.max(0.1, away / 60); cam.updateProjectionMatrix(); } }
-await ui.open({ get world() { return world; }, sea, aimNow: () => aim(true) });
+function clearWater() { const cam = stage.camera, away = cam.position.z; sea.near.value = Math.max(8, away * 1.03 + 0.5 + Math.max(0, away - 16) * 0.12); sea.thick.value = 15 + Math.max(0, away - 16) * 0.5; if (Math.abs(cam.far - away - 200) > 4) { cam.far = away + 200; cam.near = Math.max(0.1, away / 60); cam.updateProjectionMatrix(); } }
+await ui.open({ get world() { return world; }, sea, clearWater });

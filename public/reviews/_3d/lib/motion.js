@@ -43,7 +43,7 @@ export function createMotion() {
 /* the camera: a soft follow, small shakes, a breath of handheld sway, a push of the lens, and staged shots.
    options: ease = how fast it follows, sway = handheld movement (0 = none) */
 export function createCameraRig(camera, { ease: rate = 3, sway = 0 } = {}) {
-  const speed = { rate }, fov = camera.fov;
+  const speed = { rate, max: Infinity }, step = new THREE.Vector3(), glide = (v, to, k, most) => { step.subVectors(to, v).multiplyScalar(k); const l = step.length(); if (l > most) step.multiplyScalar(most / l); v.add(step); }, fov = camera.fov;   // speed.max, in units a second: racing past light and dark things is flicker
   const place = camera.position.clone(), look = new THREE.Vector3(), at = new THREE.Vector3(), aimAt = new THREE.Vector3();
   let shake = 0, time = 0, shot = null, lens = 0, push = 0;
   return {
@@ -69,7 +69,7 @@ export function createCameraRig(camera, { ease: rate = 3, sway = 0 } = {}) {
       time += dt; shake = Math.max(0, shake - dt * 1.3);
       if (shot && (shot.left -= dt) <= 0) shot = null;
       const k = 1 - Math.exp(-(shot?.rate ?? speed.rate) * dt), s = shake * shake, far = camera.position.distanceTo(at) * 0.011, w = still() ? 0 : sway * far;
-      camera.position.lerp(shot?.from ?? place, k); at.lerp(shot?.to ?? look, k);
+      glide(camera.position, shot?.from ?? place, k, speed.max * dt); glide(at, shot?.to ?? look, k, speed.max * dt);
       push += (-lens * 60 - push * 11) * dt; lens += push * dt;
       if (Math.abs(lens) > 0.01 || camera.fov !== fov) { camera.fov = Math.abs(lens) > 0.01 ? fov + lens : fov; camera.updateProjectionMatrix(); }
       aimAt.set(at.x + s * Math.sin(time * 37) * 0.6 + w * (Math.sin(time * 0.53) + Math.sin(time * 1.1) * 0.4), at.y + s * Math.sin(time * 29) * 0.6 + w * (Math.sin(time * 0.41 + 2) + Math.sin(time * 0.97) * 0.4), at.z);
