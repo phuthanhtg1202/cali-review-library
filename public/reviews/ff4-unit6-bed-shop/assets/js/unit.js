@@ -372,88 +372,85 @@
     },
   ];
 
-  /* questions: about ten per lesson plus a mixed set */
-  const Q = [];
-  const mc = (id, lesson, prompt, options, extra = {}) => Q.push({ id, lesson, mode: "mc", prompt, answer: options[0], options, ...extra });
-  const tf = (id, lesson, prompt, yes, extra = {}) => Q.push({ id, lesson, mode: "tf", prompt: `True or False: ${prompt}`, answer: yes ? "True" : "False", ...extra });
-  const blank = (id, lesson, prompt, answer, accept = [], extra = {}) => Q.push({ id, lesson, mode: "blank", prompt, answer, accept: [...new Set([answer, answer.replace(/’/g, "'"), ...accept])], ...extra });
-  const scramble = (id, lesson, answer, extra = {}) => Q.push({ id, lesson, mode: "scramble", prompt: "Put the words in order.", answer, words: answer.split(" "), ...extra });
-
-  mc("l1-01", "1", "Why does Max need a new bed?", ["His bed is broken.", "His bed is too small.", "He wants an airplane bed."], { image: img("story-1"), hint: "Look at panel 1." });
-  mc("l1-02", "1", "The big bed in the shop is ___. Max doesn’t like it.", ["hard", "soft", "cheap"], { image: img("story-2"), hint: "Max sits on it and frowns." });
-  mc("l1-03", "1", "This pillow is not hard. It’s ___.", ["soft", "metal", "expensive"], { image: img("soft"), hint: "The opposite of hard." });
-  mc("l1-04", "1", "This lamp costs only one dollar. It’s ___.", ["cheap", "expensive", "modern"], { image: img("cheap"), hint: "It doesn’t cost a lot." });
-  mc("l1-05", "1", "This chair is made of wood. It’s a ___ chair.", ["wooden", "metal", "soft"], { image: img("wooden"), hint: "wood → wooden" });
-  mc("l1-06", "1", "Can you ___ my bike? It’s broken.", ["repair", "break", "share"], { image: img("repair"), hint: "Make it work again." });
-  tf("l1-07", "1", "Max wants the airplane bed.", true, { image: img("story-4"), hint: "“Can I have it, please?”" });
-  tf("l1-08", "1", "The airplane bed is cheap.", false, { image: img("story-5"), hint: "It’s the most expensive bed in the shop." });
-  tf("l1-09", "1", "In the end, Max’s old bed is repaired.", true, { image: img("story-6"), hint: "Look at panel 6." });
-  scramble("l1-10", "1", "My old bed is very comfortable.", { image: img("comfortable"), hint: "Start with My." });
-
-  mc("l2-01", "2", "My bed is ___ than this one.", ["more comfortable", "most comfortable", "comfortabler"], { image: img("wooden-bed"), hint: "Two beds: more … than." });
-  mc("l2-02", "2", "It’s ___ bed in the shop.", ["the most expensive", "the more expensive", "most expensive than"], { image: img("spaceship-bed"), hint: "Top of the group: the most." });
-  mc("l2-03", "2", "A repair is ___ expensive than a new bed.", ["less", "least", "most"], { image: img("repair"), hint: "Not so expensive: less." });
-  mc("l2-04", "2", "This is the ___ expensive bed. It costs only fifty dollars.", ["least", "less", "more"], { image: img("metal-bed"), hint: "The cheapest of all: the least." });
-  mc("l2-05", "2", "Max is ___ than Holly today.", ["happier", "more happy", "happyer"], { image: img("happier"), hint: "happy → happier" });
-  mc("l2-06", "2", "Which house is the most beautiful?", ["House C", "House A", "House B"], { image: img("most-beautiful"), hint: "Look at the flowers." });
-  tf("l2-07", "2", "The spaceship bed is more modern than the wooden bed.", true, { image: img("spaceship-bed"), hint: "Rockets and lights!" });
-  tf("l2-08", "2", "We say “the beautifulest house”.", false, { image: img("beautiful"), hint: "Long word: the most beautiful." });
-  blank("l2-09", "2", "The wooden bed is ___ comfortable than the metal one. (more / less)", "more", [], { image: img("wooden-bed"), hint: "The wooden bed is soft and cosy." });
-  scramble("l2-10", "2", "This is the most expensive bed.", { image: img("expensive"), hint: "Start with This." });
-
-  mc("l3-01", "3", "This bike is good. That bike is ___.", ["better", "gooder", "more good"], { image: img("bike-better"), hint: "good → better" });
-  mc("l3-02", "3", "Bike number three is ___ of all.", ["the best", "the better", "the goodest"], { image: img("bike-best"), hint: "good → better → the best" });
-  mc("l3-03", "3", "This cake is bad. That one is ___.", ["worse", "badder", "the worst"], { image: img("cake-worse"), hint: "bad → worse" });
-  mc("l3-04", "3", "This cake is burnt and black. It’s ___ cake!", ["the worst", "the best", "worse"], { image: img("cake-worst"), hint: "bad → worse → the worst" });
-  mc("l3-05", "3", "In the song, which day was the best?", ["Saturday", "Monday", "Wednesday"], { image: img("song-saturday"), hint: "My friends came over." });
-  mc("l3-06", "3", "In the song, what happened on Wednesday?", ["I missed the bus in the rain.", "I swam fast in the pool.", "I found my red train."], { image: img("song-wednesday"), hint: "It was the worst day." });
-  tf("l3-07", "3", "In the song, Tuesday was worse than Monday.", true, { image: img("song-tuesday"), hint: "A bee stung me!" });
-  tf("l3-08", "3", "We say “more good”.", false, { hint: "good → better" });
-  blank("l3-09", "3", "Friday was good, but Saturday was ___. (good)", "better", [], { image: img("song-friday"), hint: "good → better" });
-  scramble("l3-10", "3", "My old bed is the best of all!", { image: img("story-6"), hint: "Start with My." });
-
-  mc("l4-01", "4", "In which word does c say s?", ["city", "cat", "camera"], { image: img("city"), hint: "c before i." });
-  mc("l4-02", "4", "In which word does g say j?", ["giraffe", "goal", "guitar"], { image: img("giraffe"), hint: "g before i." });
-  mc("l4-03", "4", "In which word does c say k?", ["cucumber", "rice", "dance"], { hint: "c before u." });
-  mc("l4-04", "4", "The bird is in a ___.", ["cage", "page", "stage"], { image: img("cage"), hint: "A little house for a bird." });
-  mc("l4-05", "4", "The children sing on the ___.", ["stage", "cage", "rice"], { image: img("stage"), hint: "Where you do a show." });
-  mc("l4-06", "4", "In which word does g say g?", ["goal", "page", "stage"], { hint: "g before o." });
-  tf("l4-07", "4", "In “pencil”, the c says s.", true, { hint: "c before i." });
-  tf("l4-08", "4", "In “guitar”, the g says j.", false, { hint: "g before u says g." });
-  blank("l4-09", "4", "I eat ___ with chicken and vegetables.", "rice", [], { image: img("rice"), hint: "r _ c e" });
-  blank("l4-10", "4", "Skate on the ___ in the winter.", "ice", [], { image: img("ice"), hint: "_ c e" });
-
-  mc("l5-01", "5", "What does the grasshopper play?", ["the violin", "the guitar", "the piano"], { image: img("grasshopper"), hint: "Read paragraph 1." });
-  mc("l5-02", "5", "What does the ant carry on his back?", ["a piece of corn", "a violin", "a leaf"], { image: img("enormous"), hint: "Read paragraph 1." });
-  mc("l5-03", "5", "Why can’t the ant play?", ["He must prepare food for the winter.", "He is lazy.", "He is sick."], { image: img("prepare"), hint: "Read paragraph 2." });
-  mc("l5-04", "5", "There was ___ snow everywhere.", ["deep", "lazy", "enormous"], { image: img("deep"), hint: "A lot of snow, high on the ground." });
-  mc("l5-05", "5", "The grasshopper doesn’t work. He is ___.", ["lazy", "kind", "deep"], { image: img("lazy"), hint: "He sleeps and plays all day." });
-  mc("l5-06", "5", "“Can I ___ your food, please?”", ["share", "worry", "prepare"], { image: img("share"), hint: "Eat some of it together." });
-  tf("l5-07", "5", "The ant gives the grasshopper some corn.", true, { image: img("fable-4"), hint: "The ant was kind." });
-  tf("l5-08", "5", "In the winter, the grasshopper has lots of food.", false, { image: img("fable-3"), hint: "He couldn’t find any food." });
-  tf("l5-09", "5", "“Enormous” means very, very big.", true, { image: img("enormous"), hint: "Look at the piece of corn." });
-  blank("l5-10", "5", "Don’t ___ about the winter! (not be worried)", "worry", [], { image: img("worry"), hint: "w _ _ _ y" });
-
-  mc("l6-01", "6", "What is the moral of The Boy Who Cried Wolf?", ["Never say things that are not true.", "Always work hard.", "Share your food."], { image: img("wolf-fable"), hint: "The boy didn’t tell the truth." });
-  mc("l6-02", "6", "one foot, two ___", ["feet", "foots", "feets"], { image: img("feet"), hint: "oo → ee" });
-  mc("l6-03", "6", "one tooth, two ___", ["teeth", "tooths", "teeths"], { image: img("teeth"), hint: "oo → ee" });
-  mc("l6-04", "6", "one person, two ___", ["people", "persons", "peoples"], { image: img("people"), hint: "A different word." });
-  mc("l6-05", "6", "one sheep, two ___", ["sheep", "sheeps", "shoop"], { image: img("sheep"), hint: "It stays the same." });
-  mc("l6-06", "6", "Why does Lily’s mom stay inside the next day?", ["She thinks it’s not true.", "She is asleep.", "She is at work."], { image: img("lily-5"), hint: "Lily told a joke before." });
-  tf("l6-07", "6", "The first time, there is a snake in the garden.", false, { image: img("lily-3"), hint: "“There’s no snake. It’s a joke!”" });
-  tf("l6-08", "6", "In the fable, nobody comes when the real wolf comes.", true, { image: img("wolf-fable"), hint: "Read the last line." });
-  blank("l6-09", "6", "one woman, two ___", "women", [], { image: img("women"), hint: "a → e" });
-  blank("l6-10", "6", "one fish, two ___", "fish", [], { image: img("fish"), hint: "It stays the same." });
-
-  mc("mx-01", "mix", "The spaceship bed is ___ than the metal bed.", ["more modern", "modern", "the most modern"], { image: img("spaceship-bed"), hint: "Two beds: more … than." });
-  mc("mx-02", "mix", "Saturday was ___ day of all!", ["the best", "better", "good"], { image: img("song-saturday"), hint: "good → better → the best" });
-  mc("mx-03", "mix", "Which word has a soft c (c says s)?", ["dance", "cucumber", "crayon"], { image: img("dance"), hint: "c before e." });
-  tf("mx-04", "mix", "The ant is lazy.", false, { image: img("ant"), hint: "The ant works hard." });
-  mc("mx-05", "mix", "My old bed is ___ than a new one.", ["cheaper", "more cheap", "cheapest"], { image: img("story-6"), hint: "Short word: -er." });
-  scramble("mx-06", "mix", "Always tell the truth.", { image: img("lily-5"), hint: "Start with Always." });
-
   const collectIds = [["1", 0], ["1", 1], ["1", 2], ["1", 7], ["2", 2], ["3", 2], ["3", 5], ["4", 6], ["5", 1], ["5", 7], ["6", 1], ["6", 6]];
   const L = (id) => lessons.find((x) => x.id === id);
+
+  /* ---------- questions: one per line. Any question about a reading or a story carries its text in `passage` ---------- */
+  const QUESTIONS = [
+    /* lesson 1 */
+    { id: "l1-01", lesson: "1", mode: "mc", prompt: "Why does Max need a new bed?", passage: "Max: Oh no, Mom! My bed is broken. I’m sorry! Mom: It’s OK, Max. That bed is very old. Let’s go and buy a new one.", answer: "His bed is broken.", options: ["His bed is broken.", "His bed is too small.", "He wants an airplane bed."], hint: "Look at panel 1." },
+    { id: "l1-02", lesson: "1", mode: "mc", prompt: "Why doesn’t Max like the big bed?", passage: "Mom: Look at this big bed. It’s bigger than your old bed. Max: Hmm, it’s hard. My old bed is more comfortable.", answer: "It’s hard.", options: ["It’s hard.", "It’s small.", "It’s old."], hint: "Read what Max says." },
+    { id: "l1-03", lesson: "1", mode: "mc", prompt: "This pillow is not hard. It’s ___.", answer: "soft", options: ["soft", "metal", "expensive"], image: "assets/img/soft.webp", hint: "The opposite of hard." },
+    { id: "l1-04", lesson: "1", mode: "mc", prompt: "This lamp costs only one dollar. It’s ___.", answer: "cheap", options: ["cheap", "expensive", "modern"], image: "assets/img/cheap.webp", hint: "It doesn’t cost a lot." },
+    { id: "l1-05", lesson: "1", mode: "mc", prompt: "This chair is made of wood. It’s a ___ chair.", answer: "wooden", options: ["wooden", "metal", "soft"], image: "assets/img/wooden.webp", hint: "Look at “wood”." },
+    { id: "l1-06", lesson: "1", mode: "mc", prompt: "Can you ___ my bike? It’s broken.", answer: "repair", options: ["repair", "break", "share"], image: "assets/img/repair.webp", hint: "Make it work again." },
+    { id: "l1-07", lesson: "1", mode: "mc", prompt: "Which bed does Max want?", passage: "Max: Wow! An airplane bed! It’s so modern. Can I have it, please?", answer: "the airplane bed", options: ["the airplane bed", "the big bed", "the soft bed"], hint: "Can I have it, please?" },
+    { id: "l1-08", lesson: "1", mode: "tf", prompt: "True or False: The airplane bed is expensive.", passage: "Dad: Sorry, Max. It’s the most expensive bed in the shop. Let’s look at something less expensive. Assistant: Or we can repair your old bed!", answer: "True", hint: "Read what Dad says." },
+    { id: "l1-09", lesson: "1", mode: "mc", prompt: "What do they do in the end?", passage: "Dad: Sorry, Max. It’s the most expensive bed in the shop. Let’s look at something less expensive. Assistant: Or we can repair your old bed! Max: Yes, please! My old bed is the best of all! Dad: Great. And a repair is cheaper than a new bed!", answer: "They repair Max’s old bed.", options: ["They repair Max’s old bed.", "They buy a new bed.", "They buy the airplane bed."], hint: "Read the assistant’s idea." },
+    { id: "l1-10", lesson: "1", mode: "scramble", prompt: "Put the words in order.", answer: "My old bed is very comfortable.", words: ["My", "old", "bed", "is", "very", "comfortable."], image: "assets/img/comfortable.webp", hint: "Start with My." },
+    /* lesson 2 */
+    { id: "l2-01", lesson: "2", mode: "mc", prompt: "My bed is ___ than this one.", answer: "more comfortable", options: ["more comfortable", "most comfortable", "comfortabler"], image: "assets/img/wooden-bed.webp", hint: "Two beds: more … than." },
+    { id: "l2-02", lesson: "2", mode: "mc", prompt: "It’s ___ bed in the shop.", answer: "the most expensive", options: ["the most expensive", "the more expensive", "most expensive than"], image: "assets/img/spaceship-bed.webp", hint: "Top of the group: the most." },
+    { id: "l2-03", lesson: "2", mode: "mc", prompt: "A repair is ___ expensive than a new bed.", answer: "less", options: ["less", "least", "most"], image: "assets/img/repair.webp" },
+    { id: "l2-04", lesson: "2", mode: "mc", prompt: "This is the ___ expensive bed. It costs only fifty dollars.", answer: "least", options: ["least", "less", "more"], image: "assets/img/metal-bed.webp" },
+    { id: "l2-05", lesson: "2", mode: "mc", prompt: "Max is ___ than Holly today.", answer: "happier", options: ["happier", "more happy", "happyer"], image: "assets/img/happier.webp" },
+    { id: "l2-06", lesson: "2", mode: "mc", prompt: "Which house is the most beautiful?", answer: "House C", options: ["House C", "House A", "House B"], image: "assets/img/most-beautiful.webp", hint: "Look at the flowers." },
+    { id: "l2-07", lesson: "2", mode: "tf", prompt: "True or False: The spaceship bed is more modern than the wooden bed.", answer: "True", image: "assets/img/spaceship-bed.webp", hint: "Rockets and lights!" },
+    { id: "l2-08", lesson: "2", mode: "mc", prompt: "Which one is right?", answer: "the most beautiful house", options: ["the most beautiful house", "the beautifulest house", "the more beautifuler house"], image: "assets/img/most-beautiful.webp" },
+    { id: "l2-09", lesson: "2", mode: "blank", prompt: "The metal bed is hard. The wooden bed is soft. The wooden bed is ___ comfortable.", answer: "more", image: "assets/img/wooden-bed.webp", accept: ["more"] },
+    { id: "l2-10", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "This is the most expensive bed.", words: ["This", "is", "the", "most", "expensive", "bed."], image: "assets/img/expensive.webp", hint: "Start with This." },
+    /* lesson 3 */
+    { id: "l3-01", lesson: "3", mode: "mc", prompt: "This bike is good. That bike is ___.", answer: "better", options: ["better", "gooder", "more good"], image: "assets/img/bike-better.webp", hint: "Look at “good”." },
+    { id: "l3-02", lesson: "3", mode: "mc", prompt: "Bike number three is ___ of all.", answer: "the best", options: ["the best", "the better", "the goodest"], image: "assets/img/bike-best.webp" },
+    { id: "l3-03", lesson: "3", mode: "mc", prompt: "This cake is bad. That one is ___.", answer: "worse", options: ["worse", "badder", "the worst"], image: "assets/img/cake-worse.webp", hint: "Look at “bad”." },
+    { id: "l3-04", lesson: "3", mode: "mc", prompt: "This cake is burnt and black. It’s ___ cake!", answer: "the worst", options: ["the worst", "the best", "worse"], image: "assets/img/cake-worst.webp" },
+    { id: "l3-05", lesson: "3", mode: "mc", prompt: "Which day was the best?", passage: "Thursday was good. I found my little red train. Friday was better. I swam fast in the pool. Saturday was the best of all. My friends came over. So cool!", answer: "Saturday", options: ["Saturday", "Thursday", "Friday"], hint: "Find “the best”." },
+    { id: "l3-06", lesson: "3", mode: "mc", prompt: "What happened on Wednesday?", passage: "On Monday my kite got stuck in a tree. On Tuesday a bee stung me on the knee. But Wednesday was the worst. I missed the bus in the rain.", answer: "I missed the bus.", options: ["I missed the bus.", "A bee stung me.", "My kite got stuck."], hint: "Find Wednesday." },
+    { id: "l3-07", lesson: "3", mode: "tf", prompt: "True or False: Tuesday was worse than Monday.", passage: "On Monday my day was bad. My kite got stuck in a tree. On Tuesday my day was worse. A bee stung me on the knee.", answer: "True", hint: "Find the word worse." },
+    { id: "l3-08", lesson: "3", mode: "mc", prompt: "Which one is right?", answer: "My bike is better than your bike.", options: ["My bike is better than your bike.", "My bike is more good than your bike.", "My bike is gooder than your bike."], image: "assets/img/bike-better.webp" },
+    { id: "l3-09", lesson: "3", mode: "blank", prompt: "Friday was good, but Saturday was ___ than Friday. (good)", answer: "better", image: "assets/img/song-saturday.webp", accept: ["better"] },
+    { id: "l3-10", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "My old bed is the best of all!", words: ["My", "old", "bed", "is", "the", "best", "of", "all!"], image: "assets/img/story-6.webp", hint: "Start with My." },
+    /* lesson 4 */
+    { id: "l4-01", lesson: "4", mode: "mc", prompt: "In which word does c say s?", answer: "city", options: ["city", "cat", "camera"], image: "assets/img/city.webp", hint: "c before i." },
+    { id: "l4-02", lesson: "4", mode: "mc", prompt: "In which word does g say j?", answer: "giraffe", options: ["giraffe", "goal", "guitar"], image: "assets/img/giraffe.webp", hint: "g before i." },
+    { id: "l4-03", lesson: "4", mode: "mc", prompt: "In which word does c say k?", answer: "cucumber", options: ["cucumber", "rice", "dance"], hint: "c before u." },
+    { id: "l4-04", lesson: "4", mode: "mc", prompt: "The bird is in a ___.", answer: "cage", options: ["cage", "page", "stage"], image: "assets/img/cage.webp", hint: "A little house for a bird." },
+    { id: "l4-05", lesson: "4", mode: "mc", prompt: "The children sing on the ___.", answer: "stage", options: ["stage", "cage", "rice"], image: "assets/img/stage.webp", hint: "Where you do a show." },
+    { id: "l4-06", lesson: "4", mode: "mc", prompt: "In which word does g say g?", answer: "goal", options: ["goal", "page", "stage"], hint: "g before o." },
+    { id: "l4-07", lesson: "4", mode: "mc", prompt: "In which word does c say s?", answer: "pencil", options: ["pencil", "picnic", "cake"] },
+    { id: "l4-08", lesson: "4", mode: "mc", prompt: "In which word does g say j?", answer: "page", options: ["page", "goat", "guitar"] },
+    { id: "l4-09", lesson: "4", mode: "blank", prompt: "I eat ___ with chicken and vegetables.", answer: "rice", accept: ["rice"], image: "assets/img/rice.webp", hint: "r _ c e" },
+    { id: "l4-10", lesson: "4", mode: "blank", prompt: "Skate on the ___ in the winter.", answer: "ice", accept: ["ice"], image: "assets/img/ice.webp", hint: "_ c e" },
+    /* lesson 5 */
+    { id: "l5-01", lesson: "5", mode: "mc", prompt: "What does the grasshopper play?", passage: "One hot summer day, a grasshopper sat in the sun and played his violin. An ant walked past with an enormous piece of corn on his back.", answer: "the violin", options: ["the violin", "the guitar", "the piano"], hint: "Read the first sentence." },
+    { id: "l5-02", lesson: "5", mode: "mc", prompt: "What does the ant carry on his back?", passage: "One hot summer day, a grasshopper sat in the sun and played his violin. An ant walked past with an enormous piece of corn on his back.", answer: "a piece of corn", options: ["a piece of corn", "a violin", "a leaf"], hint: "Read the last sentence." },
+    { id: "l5-03", lesson: "5", mode: "mc", prompt: "Why can’t the ant play?", passage: "“Stop and play with me!” said the grasshopper. “I can’t,” said the ant. “I must prepare food for the winter.” The grasshopper laughed. “Don’t worry about the winter!”", answer: "He must prepare food for the winter.", options: ["He must prepare food for the winter.", "He is lazy.", "He is sick."], hint: "Read paragraph 2." },
+    { id: "l5-04", lesson: "5", mode: "mc", prompt: "There was ___ snow everywhere.", answer: "deep", options: ["deep", "lazy", "enormous"], image: "assets/img/deep.webp", hint: "A lot of snow, high on the ground." },
+    { id: "l5-05", lesson: "5", mode: "mc", prompt: "The grasshopper sat in the sun all summer. He didn’t work. He was ___.", answer: "lazy", options: ["lazy", "kind", "busy"], image: "assets/img/lazy.webp" },
+    { id: "l5-06", lesson: "5", mode: "mc", prompt: "“Can I ___ your food, please?”", answer: "share", options: ["share", "worry", "prepare"], image: "assets/img/share.webp", hint: "Eat some of it together." },
+    { id: "l5-07", lesson: "5", mode: "tf", prompt: "True or False: The ant gives the grasshopper some corn.", passage: "“Can I share your food, please?” he asked the ant. The ant was kind and gave him some corn. “Next summer, don’t be lazy,” said the ant. “Work hard and get ready!”", answer: "True", hint: "The ant was kind." },
+    { id: "l5-08", lesson: "5", mode: "mc", prompt: "What was the grasshopper like in the winter?", passage: "Then the winter came. There was deep snow everywhere. The grasshopper couldn’t find any food. He was cold and hungry.", answer: "cold and hungry", options: ["cold and hungry", "warm and happy", "kind and busy"], hint: "Read the last sentence." },
+    { id: "l5-09", lesson: "5", mode: "mc", prompt: "“Enormous” means ___.", answer: "very big", options: ["very big", "very small", "very fast"], image: "assets/img/enormous.webp" },
+    { id: "l5-10", lesson: "5", mode: "blank", prompt: "Don’t ___ about the winter! (not be worried)", answer: "worry", accept: ["worry"], image: "assets/img/worry.webp", hint: "w _ _ _ y" },
+    /* lesson 6 */
+    { id: "l6-01", lesson: "6", mode: "mc", prompt: "What is the moral of The Boy Who Cried Wolf?", passage: "A boy looked after the sheep on a hill. He was bored. He shouted, “Wolf! Wolf!” The people ran up the hill. There was no wolf. He did it again, and the people ran up the hill again. No wolf! Then a real wolf came. “Wolf! Wolf!” he shouted. Nobody came.", answer: "Never say things that are not true.", options: ["Never say things that are not true.", "Always work hard.", "Share your food."], hint: "The boy didn’t tell the truth." },
+    { id: "l6-02", lesson: "6", mode: "mc", prompt: "one foot, two ___", answer: "feet", options: ["feet", "foots", "feets"], image: "assets/img/feet.webp", hint: "oo → ee" },
+    { id: "l6-03", lesson: "6", mode: "mc", prompt: "one tooth, two ___", answer: "teeth", options: ["teeth", "tooths", "teeths"], image: "assets/img/teeth.webp", hint: "oo → ee" },
+    { id: "l6-04", lesson: "6", mode: "mc", prompt: "one person, two ___", answer: "people", options: ["people", "persons", "peoples"], image: "assets/img/people.webp", hint: "A different word." },
+    { id: "l6-05", lesson: "6", mode: "mc", prompt: "one sheep, two ___", answer: "sheep", options: ["sheep", "sheeps", "shoop"], image: "assets/img/sheep.webp", hint: "It stays the same." },
+    { id: "l6-06", lesson: "6", mode: "mc", prompt: "Why does Lily’s mom stay inside?", passage: "The next day, there was a real snake. Lily: Help! A snake! It’s true this time! Mom: That’s not true, Lily. I’m staying inside. Now Lily always tells the truth.", answer: "She thinks it’s a joke.", options: ["She thinks it’s a joke.", "She is asleep.", "She is at work."], hint: "“That’s not true, Lily.”" },
+    { id: "l6-07", lesson: "6", mode: "tf", prompt: "True or False: The first time, there was a real snake.", passage: "Lily: Help! Help! I can see a snake! Mom: Where’s the snake? Lily: There’s no snake. It’s a joke!", answer: "False", hint: "It’s a …!" },
+    { id: "l6-08", lesson: "6", mode: "mc", prompt: "Why does nobody come when the real wolf comes?", passage: "He shouted, “Wolf! Wolf!” The people ran up the hill. There was no wolf. He did it again, and the people ran up the hill again. No wolf! Then a real wolf came. “Wolf! Wolf!” he shouted. Nobody came.", answer: "They think it isn’t true.", options: ["They think it isn’t true.", "They are asleep.", "They can’t run."], hint: "The boy said “Wolf!” two times before." },
+    { id: "l6-09", lesson: "6", mode: "blank", prompt: "one woman, two ___", answer: "women", accept: ["women"], image: "assets/img/women.webp", hint: "a → e" },
+    { id: "l6-10", lesson: "6", mode: "blank", prompt: "one fish, two ___", answer: "fish", accept: ["fish"], image: "assets/img/fish.webp", hint: "It stays the same." },
+    /* mixed */
+    { id: "mx-01", lesson: "mix", mode: "mc", prompt: "The spaceship bed is ___ than the metal bed.", answer: "more modern", options: ["more modern", "modern", "the most modern"], image: "assets/img/spaceship-bed.webp", hint: "Two beds: more … than." },
+    { id: "mx-02", lesson: "mix", mode: "mc", prompt: "Saturday was ___ day of all!", answer: "the best", options: ["the best", "better", "good"], image: "assets/img/song-saturday.webp" },
+    { id: "mx-03", lesson: "mix", mode: "mc", prompt: "Which word has a soft c (c says s)?", answer: "dance", options: ["dance", "cucumber", "crayon"], image: "assets/img/dance.webp", hint: "c before e." },
+    { id: "mx-04", lesson: "mix", mode: "mc", prompt: "Who works hard all summer?", passage: "One hot summer day, a grasshopper sat in the sun and played his violin. An ant walked past with an enormous piece of corn on his back. “Stop and play with me!” said the grasshopper. “I can’t,” said the ant. “I must prepare food for the winter.” The grasshopper laughed. “Don’t worry about the winter!”", answer: "the ant", options: ["the ant", "the grasshopper", "the sheep"], hint: "I must prepare food …" },
+    { id: "mx-05", lesson: "mix", mode: "mc", prompt: "It is ___ to repair the bed than to buy a new one.", answer: "cheaper", options: ["cheaper", "more cheap", "cheapest"], image: "assets/img/repair.webp" },
+    { id: "mx-06", lesson: "mix", mode: "scramble", prompt: "Put the words in order.", answer: "Always tell the truth.", words: ["Always", "tell", "the", "truth."], image: "assets/img/lily-5.webp", hint: "Start with Always." },
+  ];
 
   window.PEA_UNIT = {
     meta: { id: "ff4-unit6-bed-shop", title: "Sweet Dreams Bed Shop", titleWords: ["Sweet", "Dreams", "Bed Shop"], course: "Family and Friends 4 · Unit 6", home: "../../Family-and-Friends.html#book-4" },
@@ -499,6 +496,6 @@
       how: "Answer the question. A right answer fixes the next part of the bed.",
       finish: "The bed is ready. Sweet dreams!", cheerAll: "Master repairer!", cheerSome: "Good fixing!",
     },
-    questions: Q,
+    questions: QUESTIONS,
   };
 })();

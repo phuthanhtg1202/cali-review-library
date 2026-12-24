@@ -442,140 +442,128 @@
     },
   ];
 
-  /* ---------- questions ---------- */
-  const questions = [];
-  const mc = (lesson, prompt, answer, others, extra = {}) => questions.push({ lesson, mode: "mc", prompt, answer, options: [answer, ...others], ...extra });
-  const tf = (lesson, prompt, answer, extra = {}) => questions.push({ lesson, mode: "tf", prompt: `True or False: ${prompt}`, answer: answer ? "True" : "False", ...extra });
-  const bl = (lesson, prompt, answer, extra = {}) => questions.push({ lesson, mode: "blank", prompt, answer, ...extra });
-  const sc = (lesson, answer, extra = {}) => questions.push({ lesson, mode: "scramble", prompt: "Put the words in order.", answer, words: answer.split(" "), ...extra });
-  const P = (name) => ({ image: img(name) });
-
-  /* 1 */
-  mc("1", "Which word is this?", "server", ["customer", "menu", "uniform"], P("server"));
-  mc("1", "Which word is this?", "menu", ["uniform", "server", "customer"], P("menu"));
-  mc("1", "Which word means “khách hàng”?", "customer", ["server", "menu", "uniform"]);
-  mc("1", "Which word means “đồng phục”?", "uniform", ["menu", "customer", "server"]);
-  mc("1", "Can I have a ___ of soup, please?", "bowl", ["glass", "bottle", "cup"], P("bowl-of-soup"));
-  mc("1", "Dad has a ___ of coffee.", "cup", ["plate", "bowl", "bottle"], P("cup-of-coffee"));
-  mc("1", "I’d like a ___ of milk.", "glass", ["plate", "bowl", "tray"], P("glass-of-milk"));
-  mc("1", "Holly has a ___ of salad.", "plate", ["bottle", "glass", "cup"], P("plate-of-salad"));
-  mc("1", "___ I have a bottle of water, please?", "Can", ["Do", "Am", "Is"], P("bottle-of-water"));
-  tf("1", "The servers are wearing green today.", true, P("story-2"));
-  tf("1", "The restaurant has a lot of soup today.", false, P("story-3"));
-  tf("1", "Max, Holly and Dad are the first customers.", true, P("story-4"));
-  tf("1", "The new restaurant is called Ken’s Café.", false, P("story-5"));
-  bl("1", "The food here is ___! (very good)", "great", P("story-1"));
-  bl("1", "Can I have a bowl of soup, ___? (lịch sự)", "please", P("bowl-of-soup"));
-  sc("1", "The food here is great!");
-  sc("1", "Can I have a glass of milk, please?");
-
-  /* 2 */
-  mc("2", "They usually ___ blue uniforms.", "wear", ["wears", "wearing", "are wear"], P("wear-uniform"));
-  mc("2", "They’re ___ green uniforms today.", "wearing", ["wear", "wears", "to wear"], P("story-2"));
-  mc("2", "She’s ___ a glass of water now.", "drinking", ["drink", "drinks", "drinked"], P("drink-water"));
-  mc("2", "The family are ___ by the door today.", "sitting", ["sit", "sits", "siting"], P("sit-door"));
-  mc("2", "They usually ___ by the window.", "sit", ["sitting", "sits", "are sit"], P("sit-window"));
-  mc("2", "He never ___ soup for dinner.", "has", ["have", "having", "is have"], P("have-soup"));
-  mc("2", "We usually have soup, but we’re ___ pizza now.", "having", ["have", "has", "had"], P("eat-pizza"));
-  mc("2", "Alex sometimes ___ her cookies with us.", "shares", ["share", "sharing", "is share"], P("share-cookies"));
-  tf("2", "“They’re wearing green today” is about now.", true);
-  tf("2", "“She drinking water now” is correct.", false);
-  tf("2", "We use the simple present for things we do again and again.", true);
-  bl("2", "At recess, I usually ___ with my friends. (play)", "play", P("play-friends"));
-  bl("2", "Dad is ___ pizza now. (eat)", "eating", P("eat-pizza"));
-  bl("2", "She usually ___ salad. (have)", "has", { hint: "she + have → has" });
-  bl("2", "He’s ___ by the door. (sit)", "sitting", { hint: "sit → double the t" });
-  sc("2", "They usually wear blue uniforms.");
-  sc("2", "We’re having pizza now.");
-
-  /* 3 */
-  mc("3", "He ___ has noodles.", "usually", ["now", "today", "at the moment"], P("usually"));
-  mc("3", "I’m eating carrots ___.", "right now", ["always", "rarely", "usually"], P("right-now"));
-  mc("3", "Which word means “hiếm khi”?", "rarely", ["always", "never", "sometimes"], P("rarely"));
-  mc("3", "Which word means “không bao giờ”?", "never", ["rarely", "usually", "today"], P("never"));
-  mc("3", "Which sentence is correct?", "I rarely eat carrots.", ["I eat rarely carrots.", "I eat carrots rarely now.", "Rarely I am eat carrots."]);
-  mc("3", "Which sentence is correct?", "Max is always hungry.", ["Max always is hungry.", "Max is hungry always now.", "Always Max hungry."]);
-  mc("3", "Dad is cooking ___.", "at the moment", ["always", "usually", "never"], P("at-the-moment"));
-  mc("3", "In the song, the child is at a friend’s ___.", "house", ["school", "restaurant", "train"]);
-  tf("3", "always, usually and never go before the verb.", true);
-  tf("3", "“now” goes with the simple present: I eat now.", false);
-  tf("3", "Sarah always has a glass of milk.", true, P("girl-sarah"));
-  tf("3", "Amy is eating noodles right now.", false, P("girl-amy"));
-  bl("3", "I’m drinking juice ___. (hôm nay)", "today", P("today"));
-  bl("3", "She ___ has an egg. (thỉnh thoảng)", "sometimes", P("sometimes"));
-  sc("3", "He usually has noodles.");
-  sc("3", "I’m eating carrots right now.");
-
-  /* 4 */
-  mc("4", "Which word has long a?", "train", ["tree", "key", "leaves"], P("train"));
-  mc("4", "Which word has long e?", "tree", ["tray", "cake", "rain"], P("tree"));
-  mc("4", "Which word has a different sound? train, tray, tree, play", "tree", ["train", "tray", "play"]);
-  mc("4", "Which word has a different sound? cake, peas, day, rain", "peas", ["cake", "day", "rain"]);
-  mc("4", "Which word has a different sound? leaves, key, queen, same", "same", ["leaves", "key", "queen"]);
-  mc("4", "Which word has a different sound? case, race, sea, lake", "sea", ["case", "race", "lake"]);
-  mc("4", "Which word is this?", "tray", ["train", "tree", "rain"], P("tray"));
-  mc("4", "Which word is this?", "leaves", ["key", "tree", "sea"], P("leaves"));
-  tf("4", "“cake” and “rain” have the same vowel sound.", true);
-  tf("4", "“key” and “tray” have the same vowel sound.", false);
-  tf("4", "In “cake”, you say the e at the end.", false, P("cake"));
-  bl("4", "Write the word: I can’t find my k _ _ .", "key", P("key"));
-  bl("4", "Write the word: I’m sitting on a tr _ _ n.", "train", P("train"));
-  bl("4", "Write the word: the s _ _ is blue.", "sea", P("sea"));
-  sc("4", "There is a cake on a tray.");
-
-  /* 5 */
-  mc("5", "Where is Huong from?", "Vietnam", ["Mexico", "Egypt", "the U.S.A."], P("kid-huong"));
-  mc("5", "Where is Pete from?", "the U.S.A.", ["Vietnam", "Mexico", "Egypt"], P("kid-pete"));
-  mc("5", "What is fuul?", "beans", ["noodles", "corn", "toast"], { passage: "Fuul is beans, and it’s great with olive oil and flat bread." });
-  mc("5", "What does Pete have with his toast?", "butter", ["olive oil", "chili", "beans"], { passage: "I usually have a bowl of cereal with milk, and then toast with butter." });
-  mc("5", "Who makes Huong’s noodle soup?", "her grandma", ["her mom", "her dad", "a server"], { passage: "I usually have noodle soup. My grandma makes it every morning." });
-  mc("5", "Under Mariana’s eggs there is a ___ pancake.", "corn", ["coconut", "chili", "toast"], P("pancake"));
-  mc("5", "Which word is this?", "coconut", ["corn", "chili", "beans"], P("coconut"));
-  mc("5", "Which word is this?", "chili", ["corn", "toast", "olive oil"], P("chili"));
-  mc("5", "Which word means “bánh mì nướng”?", "toast", ["pancake", "noodles", "corn"]);
-  tf("5", "Pete eats a very big breakfast.", false, P("kid-pete"));
-  tf("5", "Mariana doesn’t have lunch at school.", true, P("kid-mariana"));
-  tf("5", "Xoi is sticky rice with beans.", true, P("kid-huong"));
-  tf("5", "Abd Allah sometimes has an egg.", true, P("kid-abd-allah"));
-  bl("5", "I’m ___ Mexico. (đến từ)", "from", P("kid-mariana"));
-  bl("5", "Fuul is great ___ olive oil.", "with", P("olive-oil"));
-  sc("5", "I usually have noodle soup.");
-
-  /* 6 */
-  const HEARD = listening.talks.map((t) => t.en);
-  mc("6", "Ben has ___ at school.", "lunch", ["dinner", "breakfast", "coffee"], { image: img("listen-c"), passage: HEARD[0] });
-  mc("6", "Leo’s dad cooks pancakes on ___.", "Saturdays", ["Sundays", "Mondays", "Fridays"], { image: img("listen-b"), passage: HEARD[1] });
-  mc("6", "At the restaurant, Lily always has ___.", "chicken", ["salad", "soup", "pizza"], { image: img("listen-a"), passage: HEARD[2] });
-  mc("6", "What ___ you usually eat for breakfast?", "do", ["are", "does", "is"], P("breakfast"));
-  mc("6", "How many syllables are in “avocado”?", "4", ["2", "3", "5"], P("avocado"));
-  mc("6", "How many syllables are in “corn”?", "1", ["2", "3", "4"], P("corn"));
-  mc("6", "How many syllables are in “restaurant”?", "3", ["1", "2", "4"], P("restaurant"));
-  mc("6", "Which word is this?", "tomato", ["avocado", "chicken", "coconut"], P("tomato"));
-  mc("6", "Which meal do you eat in the evening?", "dinner", ["breakfast", "lunch", "toast"], P("dinner"));
-  tf("6", "“coconut” has three syllables.", true);
-  tf("6", "“dinner” has one syllable.", false);
-  tf("6", "Do you go to restaurants? → Yes, I do.", true, P("restaurant"));
-  bl("6", "Who ___ in your family? (cook)", "cooks", P("cook"));
-  bl("6", "I eat my ___ at school. (bữa trưa)", "lunch", P("lunch"));
-  sc("6", "What do you usually eat for breakfast?");
-  sc("6", "I usually have a bowl of cereal.");
-
-  /* mixed, for the big review */
-  mc("mix", "Can I have a ___ of water, please?", "bottle", ["bowl", "plate", "tray"], P("bottle-of-water"));
-  mc("mix", "We usually have soup, but we’re ___ pizza today.", "eating", ["eat", "eats", "ate"], P("eat-pizza"));
-  mc("mix", "She ___ drinks milk. (every day)", "always", ["now", "today", "right now"], P("always"));
-  mc("mix", "Which word has long e?", "leaves", ["cake", "tray", "train"], P("leaves"));
-  tf("mix", "Huong is from Mexico.", false, P("kid-huong"));
-  tf("mix", "“server” has two syllables.", true, P("server"));
-  sc("mix", "They’re wearing green today.");
-  sc("mix", "I rarely eat carrots.");
-
   /* ---------- the dinner rush: ten dishes to carry out, one per right answer ---------- */
   const dish = (word, vi, image) => ({ word, vi, image: img(image) });
   const dishes = [
     dish("bowl of soup", "bát súp", "bowl-of-soup"), dish("plate of salad", "đĩa salad", "plate-of-salad"), dish("glass of milk", "cốc sữa", "glass-of-milk"),
     dish("bottle of water", "chai nước", "bottle-of-water"), dish("cup of coffee", "tách cà phê", "cup-of-coffee"), dish("noodles", "mì, phở, bún", "noodles"),
     dish("pancake", "bánh kếp", "pancake"), dish("toast", "bánh mì nướng", "toast"), dish("chicken", "thịt gà", "chicken"), dish("cake", "bánh ngọt", "cake"),
+  ];
+
+  /* ---------- questions: one per line. Any question about a reading or a story carries its text in `passage` ---------- */
+  const QUESTIONS = [
+    /* lesson 1 */
+    { id: "q1", lesson: "1", mode: "mc", prompt: "Which word is this?", answer: "server", options: ["server", "customer", "menu", "uniform"], image: "assets/img/server.webp" },
+    { id: "q2", lesson: "1", mode: "mc", prompt: "Which word is this?", answer: "menu", options: ["menu", "uniform", "server", "customer"], image: "assets/img/menu.webp" },
+    { id: "q3", lesson: "1", mode: "mc", prompt: "A person who comes to a restaurant to eat is a ___.", answer: "customer", options: ["customer", "server", "menu", "uniform"] },
+    { id: "q4", lesson: "1", mode: "mc", prompt: "The servers all wear the same clothes. They wear a ___.", answer: "uniform", options: ["uniform", "menu", "customer", "tray"] },
+    { id: "q5", lesson: "1", mode: "mc", prompt: "Can I have a ___ of soup, please?", answer: "bowl", options: ["bowl", "glass", "bottle", "cup"], image: "assets/img/bowl-of-soup.webp" },
+    { id: "q6", lesson: "1", mode: "mc", prompt: "Dad has a ___ of coffee.", answer: "cup", options: ["cup", "plate", "bowl", "bottle"], image: "assets/img/cup-of-coffee.webp" },
+    { id: "q7", lesson: "1", mode: "mc", prompt: "I’d like a ___ of milk.", answer: "glass", options: ["glass", "plate", "bowl", "tray"], image: "assets/img/glass-of-milk.webp" },
+    { id: "q8", lesson: "1", mode: "mc", prompt: "Holly has a ___ of salad.", answer: "plate", options: ["plate", "bottle", "glass", "cup"], image: "assets/img/plate-of-salad.webp" },
+    { id: "q9", lesson: "1", mode: "mc", prompt: "___ I have a bottle of water, please?", answer: "Can", options: ["Can", "Do", "Am", "Is"], image: "assets/img/bottle-of-water.webp" },
+    { id: "q10", lesson: "1", mode: "tf", prompt: "True or False: The servers are wearing green today.", passage: "Max: We always come to this restaurant. The food here is great! Holly: Look, Max! The servers are wearing green today.", answer: "True", image: "assets/img/story-2.webp" },
+    { id: "q11", lesson: "1", mode: "tf", prompt: "True or False: The restaurant has lots of pizzas.", passage: "Dad: Can I have a bowl of soup and some salad, please? Server: Sorry, we don’t have any soup. But we have lots of pizzas!", answer: "True", hint: "Read what the server says." },
+    { id: "q12", lesson: "1", mode: "mc", prompt: "Who are the first customers?", passage: "Holly: That’s strange! You usually have soup. Server: Usually? But you’re our first customers!", answer: "Max, Holly and Dad", options: ["Max, Holly and Dad", "Ken and his friends", "Amy and Leo", "the servers"], hint: "“You’re our first customers!”" },
+    { id: "q13", lesson: "1", mode: "mc", prompt: "What is the new restaurant called?", passage: "Max: Isn’t this Ken’s Café? Server: No, it’s The Pizza Place. It’s new today! Dad: So that’s why it’s different! Let’s try it.", answer: "The Pizza Place", options: ["The Pizza Place", "Ken’s Café", "The Soup Shop", "The Green Café"], hint: "Read what the server says." },
+    { id: "q14", lesson: "1", mode: "blank", prompt: "The food here is ___! (very good)", answer: "great", image: "assets/img/story-1.webp" },
+    { id: "q15", lesson: "1", mode: "blank", prompt: "Can I have a bowl of soup, ___? (lịch sự)", answer: "please", image: "assets/img/bowl-of-soup.webp" },
+    { id: "q16", lesson: "1", mode: "scramble", prompt: "Put the words in order.", answer: "The food here is great!", words: ["The", "food", "here", "is", "great!"] },
+    { id: "q17", lesson: "1", mode: "scramble", prompt: "Put the words in order.", answer: "Can I have a glass of milk, please?", words: ["Can", "I", "have", "a", "glass", "of", "milk,", "please?"] },
+    /* lesson 2 */
+    { id: "q18", lesson: "2", mode: "mc", prompt: "They usually ___ blue uniforms.", answer: "wear", options: ["wear", "wears", "wearing", "are wear"], image: "assets/img/wear-uniform.webp" },
+    { id: "q19", lesson: "2", mode: "mc", prompt: "They’re ___ green uniforms today.", answer: "wearing", options: ["wearing", "wear", "wears", "to wear"], image: "assets/img/story-2.webp" },
+    { id: "q20", lesson: "2", mode: "mc", prompt: "She’s ___ a glass of water now.", answer: "drinking", options: ["drinking", "drink", "drinks", "drinked"], image: "assets/img/drink-water.webp" },
+    { id: "q21", lesson: "2", mode: "mc", prompt: "The family are ___ by the door today.", answer: "sitting", options: ["sitting", "sit", "sits", "siting"], image: "assets/img/sit-door.webp" },
+    { id: "q22", lesson: "2", mode: "mc", prompt: "They usually ___ by the window.", answer: "sit", options: ["sit", "sitting", "sits", "are sit"], image: "assets/img/sit-window.webp" },
+    { id: "q23", lesson: "2", mode: "mc", prompt: "He never ___ soup for dinner.", answer: "has", options: ["has", "have", "having", "is have"], image: "assets/img/have-soup.webp" },
+    { id: "q24", lesson: "2", mode: "mc", prompt: "We usually have soup, but we’re ___ pizza now.", answer: "having", options: ["having", "have", "has", "had"], image: "assets/img/eat-pizza.webp" },
+    { id: "q25", lesson: "2", mode: "mc", prompt: "Alex sometimes ___ her cookies with us.", answer: "shares", options: ["shares", "share", "sharing", "is share"], image: "assets/img/share-cookies.webp" },
+    { id: "q26", lesson: "2", mode: "mc", prompt: "Which one is about now?", answer: "They’re wearing green today.", options: ["They’re wearing green today.", "They usually wear blue.", "They wear blue every day.", "They never wear red."], hint: "wearing = now" },
+    { id: "q27", lesson: "2", mode: "mc", prompt: "Which one is right?", answer: "She’s drinking water now.", options: ["She’s drinking water now.", "She drinking water now.", "She’s drink water now.", "She drinks water now."], hint: "’s + -ing", image: "assets/img/drink-water.webp" },
+    { id: "q28", lesson: "2", mode: "mc", prompt: "Which one is about every day?", answer: "I eat lunch at school.", options: ["I eat lunch at school.", "I’m eating lunch now.", "I’m having soup today.", "I’m drinking milk right now."] },
+    { id: "q29", lesson: "2", mode: "blank", prompt: "At recess, I usually ___ with my friends. (play)", answer: "play", image: "assets/img/play-friends.webp" },
+    { id: "q30", lesson: "2", mode: "blank", prompt: "Dad is ___ pizza now. (eat)", answer: "eating", image: "assets/img/eat-pizza.webp" },
+    { id: "q31", lesson: "2", mode: "blank", prompt: "She usually ___ salad. (have)", answer: "has" },
+    { id: "q32", lesson: "2", mode: "blank", prompt: "He’s ___ by the door. (sit)", answer: "sitting", hint: "sit → double the t" },
+    { id: "q33", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "They usually wear blue uniforms.", words: ["They", "usually", "wear", "blue", "uniforms."] },
+    { id: "q34", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "We’re having pizza now.", words: ["We’re", "having", "pizza", "now."] },
+    /* lesson 3 */
+    { id: "q35", lesson: "3", mode: "mc", prompt: "He ___ has noodles.", answer: "usually", options: ["usually", "now", "today", "at the moment"], image: "assets/img/usually.webp" },
+    { id: "q36", lesson: "3", mode: "mc", prompt: "I’m eating carrots ___.", answer: "right now", options: ["right now", "always", "rarely", "usually"], image: "assets/img/right-now.webp" },
+    { id: "q37", lesson: "3", mode: "mc", prompt: "I don’t like fish very much. I eat it only one time a year. I ___ eat fish.", answer: "rarely", options: ["rarely", "always", "usually", "now"], image: "assets/img/rarely.webp" },
+    { id: "q38", lesson: "3", mode: "mc", prompt: "I don’t like milk. I ___ drink it.", answer: "never", options: ["never", "always", "usually", "today"], image: "assets/img/never.webp" },
+    { id: "q39", lesson: "3", mode: "mc", prompt: "Which sentence is correct?", answer: "I rarely eat carrots.", options: ["I rarely eat carrots.", "I eat rarely carrots.", "I eat carrots rarely now.", "Rarely I am eat carrots."] },
+    { id: "q40", lesson: "3", mode: "mc", prompt: "Which sentence is correct?", answer: "Max is always hungry.", options: ["Max is always hungry.", "Max always is hungry.", "Max is hungry always now.", "Always Max hungry."] },
+    { id: "q41", lesson: "3", mode: "mc", prompt: "Dad is cooking ___.", answer: "at the moment", options: ["at the moment", "always", "usually", "never"], image: "assets/img/at-the-moment.webp" },
+    { id: "q42", lesson: "3", mode: "mc", prompt: "Today, what is the child drinking?", passage: "I usually drink water. But I’m drinking juice today.", answer: "juice", options: ["juice", "water", "milk", "coffee"], hint: "Find the word today." },
+    { id: "q43", lesson: "3", mode: "mc", prompt: "Which one is right?", answer: "I always eat breakfast.", options: ["I always eat breakfast.", "I eat always breakfast.", "Always I breakfast eat.", "I eat breakfast never."], hint: "always + eat" },
+    { id: "q44", lesson: "3", mode: "mc", prompt: "Which word goes with “I’m eating”?", answer: "now", options: ["now", "always", "usually", "never"] },
+    { id: "q45", lesson: "3", mode: "mc", prompt: "What is Sarah drinking today?", passage: "Sarah always has a glass of milk. She’s drinking orange juice today.", answer: "orange juice", options: ["orange juice", "milk", "water", "coffee"], hint: "Find the word today." },
+    { id: "q46", lesson: "3", mode: "mc", prompt: "What is Amy eating right now?", passage: "Amy usually has noodles. She’s eating a sandwich right now.", answer: "a sandwich", options: ["a sandwich", "noodles", "an egg", "pancakes"], hint: "Find “right now”." },
+    { id: "q47", lesson: "3", mode: "blank", prompt: "I’m drinking juice ___. (hôm nay)", answer: "today", image: "assets/img/today.webp" },
+    { id: "q48", lesson: "3", mode: "blank", prompt: "She ___ has an egg. (thỉnh thoảng)", answer: "sometimes", image: "assets/img/sometimes.webp" },
+    { id: "q49", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "He usually has noodles.", words: ["He", "usually", "has", "noodles."] },
+    { id: "q50", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "I’m eating carrots right now.", words: ["I’m", "eating", "carrots", "right", "now."] },
+    /* lesson 4 */
+    { id: "q51", lesson: "4", mode: "mc", prompt: "Which word has long a?", answer: "train", options: ["train", "tree", "key", "leaves"], image: "assets/img/train.webp" },
+    { id: "q52", lesson: "4", mode: "mc", prompt: "Which word has long e?", answer: "tree", options: ["tree", "tray", "cake", "rain"], image: "assets/img/tree.webp" },
+    { id: "q53", lesson: "4", mode: "mc", prompt: "Which word has a different sound? train, tray, tree, play", answer: "tree", options: ["tree", "train", "tray", "play"] },
+    { id: "q54", lesson: "4", mode: "mc", prompt: "Which word has a different sound? cake, peas, day, rain", answer: "peas", options: ["peas", "cake", "day", "rain"] },
+    { id: "q55", lesson: "4", mode: "mc", prompt: "Which word has a different sound? leaves, key, queen, same", answer: "same", options: ["same", "leaves", "key", "queen"] },
+    { id: "q56", lesson: "4", mode: "mc", prompt: "Which word has a different sound? case, race, sea, lake", answer: "sea", options: ["sea", "case", "race", "lake"] },
+    { id: "q57", lesson: "4", mode: "mc", prompt: "Which word is this?", answer: "tray", options: ["tray", "train", "tree", "rain"], image: "assets/img/tray.webp" },
+    { id: "q58", lesson: "4", mode: "mc", prompt: "Which word is this?", answer: "leaves", options: ["leaves", "key", "tree", "sea"], image: "assets/img/leaves.webp" },
+    { id: "q59", lesson: "4", mode: "mc", prompt: "Which word has the same sound as “cake”?", answer: "rain", options: ["rain", "cat", "key", "leaves"], hint: "long a" },
+    { id: "q60", lesson: "4", mode: "mc", prompt: "Which word has the same sound as “key”?", answer: "sea", options: ["sea", "tray", "cake", "rain"], hint: "long e", image: "assets/img/key.webp" },
+    { id: "q61", lesson: "4", mode: "mc", prompt: "Which letter is quiet in “cake”?", answer: "e", options: ["e", "c", "a", "k"], image: "assets/img/cake.webp", hint: "We don’t say it." },
+    { id: "q62", lesson: "4", mode: "blank", prompt: "Write the word: I can’t find my k _ _ .", answer: "key", image: "assets/img/key.webp" },
+    { id: "q63", lesson: "4", mode: "blank", prompt: "Write the word: I’m sitting on a tr _ _ n.", answer: "train", image: "assets/img/train.webp" },
+    { id: "q64", lesson: "4", mode: "blank", prompt: "Write the word: the s _ _ is blue.", answer: "sea", image: "assets/img/sea.webp" },
+    { id: "q65", lesson: "4", mode: "scramble", prompt: "Put the words in order.", answer: "There is a cake on a tray.", words: ["There", "is", "a", "cake", "on", "a", "tray."] },
+    /* lesson 5 */
+    { id: "q66", lesson: "5", mode: "mc", prompt: "What does Huong usually have for breakfast?", passage: "Huong: Hi, I’m Huong and I’m from Vietnam. I usually have noodle soup. My grandma makes it every morning. Sometimes I have xoi: sticky rice with beans in a coconut leaf. Yummy!", answer: "noodle soup", options: ["noodle soup", "cereal", "eggs", "beans"], hint: "I usually have …" },
+    { id: "q67", lesson: "5", mode: "mc", prompt: "What does Pete have with his cereal?", passage: "Pete: My name’s Pete and I’m from the U.S.A. I usually have a bowl of cereal with milk, and then toast with butter. I don’t eat a big breakfast because I have lunch early at school.", answer: "milk", options: ["milk", "beans", "butter", "olive oil"], hint: "Read the second sentence." },
+    { id: "q68", lesson: "5", mode: "mc", prompt: "What is fuul?", passage: "Abd Allah: Hi! I’m Abd Allah and I’m from Egypt. I usually have fuul for breakfast. Fuul is beans, and it’s great with olive oil and flat bread. Sometimes I have an egg, too.", answer: "beans", options: ["beans", "noodles", "corn", "toast"] },
+    { id: "q69", lesson: "5", mode: "mc", prompt: "What does Pete have with his toast?", passage: "Pete: My name’s Pete and I’m from the U.S.A. I usually have a bowl of cereal with milk, and then toast with butter. I don’t eat a big breakfast because I have lunch early at school.", answer: "butter", options: ["butter", "olive oil", "chili", "beans"] },
+    { id: "q70", lesson: "5", mode: "mc", prompt: "Who makes Huong’s noodle soup?", passage: "Huong: Hi, I’m Huong and I’m from Vietnam. I usually have noodle soup. My grandma makes it every morning. Sometimes I have xoi: sticky rice with beans in a coconut leaf. Yummy!", answer: "her grandma", options: ["her grandma", "her mom", "her dad", "a server"] },
+    { id: "q71", lesson: "5", mode: "mc", prompt: "Under Mariana’s eggs there is a ___ pancake.", passage: "Mariana: I’m Mariana and I’m from Mexico. My favorite breakfast is huevos rancheros: eggs with a tomato and chili sauce on a corn pancake. I always eat a big breakfast because we don’t have lunch at school.", answer: "corn", options: ["corn", "coconut", "chili", "toast"] },
+    { id: "q72", lesson: "5", mode: "mc", prompt: "Which word is this?", answer: "coconut", options: ["coconut", "corn", "chili", "beans"], image: "assets/img/coconut.webp" },
+    { id: "q73", lesson: "5", mode: "mc", prompt: "Which word is this?", answer: "chili", options: ["chili", "corn", "toast", "olive oil"], image: "assets/img/chili.webp" },
+    { id: "q74", lesson: "5", mode: "mc", prompt: "It’s bread. It’s hot and brown. I put butter on it. What is it?", answer: "toast", options: ["toast", "pancake", "noodles", "corn"] },
+    { id: "q75", lesson: "5", mode: "mc", prompt: "Why doesn’t Pete eat a big breakfast?", passage: "Pete: My name’s Pete and I’m from the U.S.A. I usually have a bowl of cereal with milk, and then toast with butter. I don’t eat a big breakfast because I have lunch early at school.", answer: "He has lunch early at school.", options: ["He has lunch early at school.", "He doesn’t like bread.", "He gets up late.", "He isn’t hungry."], hint: "Find the word because." },
+    { id: "q76", lesson: "5", mode: "tf", prompt: "True or False: Mariana doesn’t have lunch at school.", passage: "Mariana: I’m Mariana and I’m from Mexico. My favorite breakfast is huevos rancheros: eggs with a tomato and chili sauce on a corn pancake. I always eat a big breakfast because we don’t have lunch at school.", answer: "True" },
+    { id: "q77", lesson: "5", mode: "tf", prompt: "True or False: Xoi is sticky rice with beans.", passage: "Huong: Hi, I’m Huong and I’m from Vietnam. I usually have noodle soup. My grandma makes it every morning. Sometimes I have xoi: sticky rice with beans in a coconut leaf. Yummy!", answer: "True" },
+    { id: "q78", lesson: "5", mode: "tf", prompt: "True or False: Abd Allah sometimes has an egg.", passage: "Abd Allah: Hi! I’m Abd Allah and I’m from Egypt. I usually have fuul for breakfast. Fuul is beans, and it’s great with olive oil and flat bread. Sometimes I have an egg, too.", answer: "True" },
+    { id: "q79", lesson: "5", mode: "blank", prompt: "I’m ___ Mexico. (đến từ)", answer: "from", image: "assets/img/kid-mariana.webp" },
+    { id: "q80", lesson: "5", mode: "blank", prompt: "Fuul is great ___ olive oil.", answer: "with", image: "assets/img/olive-oil.webp" },
+    { id: "q81", lesson: "5", mode: "scramble", prompt: "Put the words in order.", answer: "I usually have noodle soup.", words: ["I", "usually", "have", "noodle", "soup."] },
+    /* lesson 6 */
+    { id: "q82", lesson: "6", mode: "mc", prompt: "Ben has ___ at school.", passage: "Ben: I have lunch at school with my friends. I usually have a sandwich and an apple.", answer: "lunch", options: ["lunch", "dinner", "breakfast", "coffee"] },
+    { id: "q83", lesson: "6", mode: "mc", prompt: "Leo’s dad cooks pancakes on ___.", passage: "Leo: On Saturdays, my dad cooks pancakes for breakfast. I love Saturdays!", answer: "Saturdays", options: ["Saturdays", "Sundays", "Mondays", "Fridays"] },
+    { id: "q84", lesson: "6", mode: "mc", prompt: "At the restaurant, Lily always has ___.", passage: "Lily: My mom and I sometimes eat dinner at a restaurant. I always have chicken.", answer: "chicken", options: ["chicken", "salad", "soup", "pizza"] },
+    { id: "q85", lesson: "6", mode: "mc", prompt: "What ___ you usually eat for breakfast?", answer: "do", options: ["do", "are", "does", "is"], image: "assets/img/breakfast.webp" },
+    { id: "q86", lesson: "6", mode: "mc", prompt: "How many syllables are in “avocado”?", answer: "4", options: ["4", "2", "3", "5"], image: "assets/img/avocado.webp" },
+    { id: "q87", lesson: "6", mode: "mc", prompt: "How many syllables are in “corn”?", answer: "1", options: ["1", "2", "3", "4"], image: "assets/img/corn.webp" },
+    { id: "q88", lesson: "6", mode: "mc", prompt: "How many syllables are in “restaurant”?", answer: "3", options: ["3", "1", "2", "4"], image: "assets/img/restaurant.webp" },
+    { id: "q89", lesson: "6", mode: "mc", prompt: "Which word is this?", answer: "tomato", options: ["tomato", "avocado", "chicken", "coconut"], image: "assets/img/tomato.webp" },
+    { id: "q90", lesson: "6", mode: "mc", prompt: "Which meal do you eat in the evening?", answer: "dinner", options: ["dinner", "breakfast", "lunch", "toast"], image: "assets/img/dinner.webp" },
+    { id: "q91", lesson: "6", mode: "mc", prompt: "Which word has three syllables?", answer: "coconut", options: ["coconut", "dinner", "lunch", "chicken"], hint: "Clap: co-co-nut" },
+    { id: "q92", lesson: "6", mode: "mc", prompt: "Which word has two syllables?", answer: "dinner", options: ["dinner", "lunch", "avocado", "corn"], hint: "Clap: din-ner" },
+    { id: "q93", lesson: "6", mode: "mc", prompt: "Do you go to restaurants with your family?", answer: "Yes, I do.", options: ["Yes, I do.", "Yes, I am.", "Yes, I can.", "Yes, I does."], image: "assets/img/restaurant.webp", hint: "Do …? → do" },
+    { id: "q94", lesson: "6", mode: "blank", prompt: "Who ___ in your family? (cook)", answer: "cooks", image: "assets/img/cook.webp" },
+    { id: "q95", lesson: "6", mode: "blank", prompt: "I eat my ___ at school. (bữa trưa)", answer: "lunch", image: "assets/img/lunch.webp" },
+    { id: "q96", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "What do you usually eat for breakfast?", words: ["What", "do", "you", "usually", "eat", "for", "breakfast?"] },
+    { id: "q97", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "I usually have a bowl of cereal.", words: ["I", "usually", "have", "a", "bowl", "of", "cereal."] },
+    /* mixed */
+    { id: "q98", lesson: "mix", mode: "mc", prompt: "Can I have a ___ of water, please?", answer: "bottle", options: ["bottle", "bowl", "plate", "tray"], image: "assets/img/bottle-of-water.webp" },
+    { id: "q99", lesson: "mix", mode: "mc", prompt: "We usually have soup, but we’re ___ pizza today.", answer: "eating", options: ["eating", "eat", "eats", "ate"], image: "assets/img/eat-pizza.webp" },
+    { id: "q100", lesson: "mix", mode: "mc", prompt: "She ___ drinks milk. (every day)", answer: "always", options: ["always", "now", "today", "right now"], image: "assets/img/always.webp" },
+    { id: "q101", lesson: "mix", mode: "mc", prompt: "Which word has long e?", answer: "leaves", options: ["leaves", "cake", "tray", "train"], image: "assets/img/leaves.webp" },
+    { id: "q102", lesson: "mix", mode: "tf", prompt: "True or False: Huong is from Vietnam.", passage: "Huong: Hi, I’m Huong and I’m from Vietnam. I usually have noodle soup. My grandma makes it every morning. Sometimes I have xoi: sticky rice with beans in a coconut leaf. Yummy!", answer: "True", hint: "Read the first sentence." },
+    { id: "q103", lesson: "mix", mode: "mc", prompt: "Which word has two syllables?", answer: "server", options: ["server", "bowl", "uniform", "avocado"], image: "assets/img/server.webp", hint: "Clap: ser-ver" },
+    { id: "q104", lesson: "mix", mode: "scramble", prompt: "Put the words in order.", answer: "They’re wearing green today.", words: ["They’re", "wearing", "green", "today."] },
+    { id: "q105", lesson: "mix", mode: "scramble", prompt: "Put the words in order.", answer: "I rarely eat carrots.", words: ["I", "rarely", "eat", "carrots."] },
   ];
 
   window.PEA_UNIT = {
@@ -615,6 +603,6 @@
       again: "New shift", againVi: "Ca làm mới", how: "Each right answer carries one dish out to the table.", finish: "The dinner rush is over.",
       cheerAll: "Everything is served. The food here is great!", cheerSome: "Keep going, the customers are waiting!",
     },
-    questions,
+    questions: QUESTIONS,
   };
 })();

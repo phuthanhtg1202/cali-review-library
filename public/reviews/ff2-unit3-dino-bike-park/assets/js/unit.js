@@ -376,92 +376,89 @@
     },
   ];
 
-  /* questions: 9 or 10 per lesson plus a mixed set. The first option of mc() is the right one (they are shuffled on screen). */
-  const Q = [];
-  const mc = (id, lesson, prompt, options, extra = {}) => Q.push({ id, lesson, mode: "mc", prompt, answer: options[0], options, ...extra });
-  const tf = (id, lesson, prompt, yes, extra = {}) => Q.push({ id, lesson, mode: "tf", prompt: `True or False: ${prompt}`, answer: yes ? "True" : "False", ...extra });
-  const blank = (id, lesson, prompt, answer, accept = [], extra = {}) => Q.push({ id, lesson, mode: "blank", prompt, answer, accept: [...new Set([answer, answer.replace(/’/g, "'"), ...accept])], ...extra });
-  const scramble = (id, lesson, answer, extra = {}) => Q.push({ id, lesson, mode: "scramble", prompt: "Put the words in order.", answer, words: answer.split(" "), ...extra });
-
-  mc("l1-01", "1", "What’s this activity?", ["ride a horse", "ride a bike", "skate"], { image: img("ride-a-horse"), hint: "Look at the animal." });
-  mc("l1-02", "1", "What’s this activity?", ["skateboard", "skate", "play soccer"], { image: img("skateboard"), hint: "One long board." });
-  mc("l1-03", "1", "What’s this activity?", ["play tennis", "play soccer", "ride a bike"], { image: img("play-tennis"), hint: "Look at the racket." });
-  mc("l1-04", "1", "In the story, what can’t Tim do at first?", ["ride a bike", "skate", "skateboard"], { image: img("story-1"), hint: "Read picture 1." });
-  mc("l1-05", "1", "Who helps Tim?", ["Grandpa", "Rosy", "Billy"], { image: img("story-2"), hint: "Look at picture 2." });
-  tf("l1-06", "1", "Tim is scared on the bike.", true, { image: img("story-3"), hint: "He says, “I’m scared.”" });
-  tf("l1-07", "1", "At the end, Tim can ride a bike.", true, { image: img("story-6"), hint: "Look at the last picture." });
-  blank("l1-08", "1", "I can ___ a bike.", "ride", [], { image: img("ride-a-bike"), hint: "r _ d e" });
-  scramble("l1-09", "1", "I can play soccer.", { image: img("play-soccer"), hint: "Start with I." });
-
-  mc("l2-01", "2", "Can Tim ride a bike now?", ["Yes, he can.", "No, he can’t.", "Yes, she can."], { image: img("tim-face"), hint: "Remember the story." });
-  mc("l2-02", "2", "Rosy ___ play tennis.", ["can", "cans", "is"], { image: img("play-tennis"), hint: "No -s." });
-  mc("l2-03", "2", "___ he skateboard?", ["Can", "Is", "Does can"], { image: img("skateboard"), hint: "Ask with Can." });
-  mc("l2-04", "2", "Can Billy ride a horse?", ["No, he can’t.", "No, she can’t.", "Yes, she can."], { image: img("billy"), hint: "Billy is a boy. Look at the chart." });
-  mc("l2-05", "2", "Can Rosy ride a horse?", ["Yes, she can.", "No, she can’t.", "Yes, he can."], { image: img("rosy"), hint: "Look at the chart." });
-  tf("l2-06", "2", "Billy can ride a bike.", false, { image: img("billy"), hint: "Look at the chart." });
-  tf("l2-07", "2", "Rosy can skate.", true, { image: img("rosy"), hint: "Look at the chart." });
-  blank("l2-08", "2", "Can he ride a bike? No, he ___.", "can’t", ["cannot"], { image: img("cant-ride"), hint: "The answer is no." });
-  scramble("l2-09", "2", "Can she play tennis?", { image: img("play-tennis"), hint: "Start with Can." });
-  scramble("l2-10", "2", "He can’t ride a horse.", { image: img("ride-a-horse"), hint: "Start with He." });
-
-  mc("l3-01", "3", "Where’s Teddy?", ["behind the door", "in front of the door", "between the chairs"], { image: img("behind"), hint: "He is at the back." });
-  mc("l3-02", "3", "Where’s Teddy?", ["in front of the sofa", "behind the sofa", "next to the box"], { image: img("in-front-of"), hint: "He is at the front." });
-  mc("l3-03", "3", "Where’s Teddy?", ["next to the toy box", "behind the toy box", "between the chairs"], { image: img("next-to"), hint: "He is at the side." });
-  mc("l3-04", "3", "Teddy is ___ the two chairs.", ["between", "behind", "next"], { image: img("between"), hint: "In the middle." });
-  tf("l3-05", "3", "Teddy is behind the sofa.", false, { image: img("in-front-of"), hint: "Look: front or back?" });
-  tf("l3-06", "3", "Teddy is between the chairs.", true, { image: img("between"), hint: "One chair here, one chair there." });
-  blank("l3-07", "3", "Teddy is next ___ the box.", "to", [], { image: img("next-to"), hint: "next _" });
-  blank("l3-08", "3", "Teddy is in front ___ the sofa.", "of", [], { image: img("in-front-of"), hint: "in front _ _" });
-  scramble("l3-09", "3", "Where is my teddy bear?", { image: img("teddy"), hint: "Start with Where." });
-
-  mc("l4-01", "4", "Which word is this?", ["cat", "van", "bus"], { image: img("cat"), hint: "It says meow." });
-  mc("l4-02", "4", "Which word is this?", ["pen", "pig", "mop"], { image: img("pen"), hint: "You write with it." });
-  mc("l4-03", "4", "Which word has the sound o?", ["fox", "fig", "bug"], { hint: "Say each word slowly." });
-  mc("l4-04", "4", "Which word has the sound i?", ["pig", "bed", "bus"], { hint: "Say each word slowly." });
-  mc("l4-05", "4", "Which word has the sound u?", ["bug", "bed", "cat"], { hint: "Like in bus." });
-  tf("l4-06", "4", "bed and pen have the same middle sound.", true, { image: img("bed"), hint: "Say: bed, pen." });
-  tf("l4-07", "4", "van and fox have the same middle sound.", false, { image: img("van"), hint: "a or o?" });
-  blank("l4-08", "4", "Write the word.", "mop", [], { image: img("mop"), hint: "m _ p" });
-  blank("l4-09", "4", "Write the word.", "bus", [], { image: img("bus"), hint: "b _ s" });
-  blank("l4-10", "4", "Write the word.", "fig", [], { image: img("fig"), hint: "f _ g" });
-
-  mc("l5-01", "5", "Which toy has big wheels?", ["the bike", "the scooter", "the swing"], { hint: "Read card 1." });
-  mc("l5-02", "5", "Which toy is green, fast and fun?", ["the scooter", "the bike", "the skates"], { image: img("toy-scooter"), hint: "Read card 2." });
-  mc("l5-03", "5", "How many wheels does one skate have?", ["four", "two", "three"], { image: img("toy-skates"), hint: "Read card 3." });
-  mc("l5-04", "5", "How many seats does the swing set have?", ["two", "one", "four"], { image: img("toy-swing"), hint: "Read card 4." });
-  tf("l5-05", "5", "You can ride the bike on the sand.", true, { image: img("toy-bike"), hint: "Read card 1." });
-  tf("l5-06", "5", "The scooter has big wheels.", false, { image: img("toy-scooter"), hint: "Read card 2." });
-  tf("l5-07", "5", "Two children can play on the swings.", true, { image: img("toy-swing"), hint: "Read card 4." });
-  blank("l5-08", "5", "It ___ two wheels. (have)", "has", [], { image: img("wheel"), hint: "With It." });
-  scramble("l5-09", "5", "You can ride it.", { image: img("toy-bike"), hint: "Start with You." });
-
-  mc("l6-01", "6", "Where’s the skateboard?", ["in front of the table", "behind the table", "on the bed"], { image: img("skateboard-table"), hint: "Look: front or back?" });
-  mc("l6-02", "6", "Where’s the ball?", ["next to the bed", "behind the bed", "between the chairs"], { image: img("ball-bed"), hint: "Look at its side." });
-  mc("l6-03", "6", "Where are the skates? ___ next to the bed.", ["They’re", "It’s", "He’s"], { image: img("skates-bed"), hint: "Two skates." });
-  mc("l6-04", "6", "This is ___ apple.", ["an", "a", "the two"], { image: img("apple"), hint: "apple starts with a." });
-  mc("l6-05", "6", "She has ___ umbrella.", ["an", "a", "are"], { image: img("umbrella"), hint: "umbrella starts with u." });
-  mc("l6-06", "6", "He has ___ banana.", ["a", "an", "are"], { image: img("banana"), hint: "banana starts with b." });
-  tf("l6-07", "6", "We say “a orange bike”.", false, { image: img("orange-bike"), hint: "orange starts with o." });
-  blank("l6-08", "6", "___ the skateboard? It’s in front of the table.", "Where’s", ["where is"], { image: img("skateboard-table"), hint: "Ask about a place." });
-  scramble("l6-09", "6", "The ball is next to the bed.", { image: img("ball-bed"), hint: "Start with The ball." });
-
-  mc("l7-01", "7", "What sport is this?", ["badminton", "baseball", "hockey"], { image: img("badminton"), hint: "A shuttlecock." });
-  mc("l7-02", "7", "What sport is this?", ["baseball", "badminton", "table tennis"], { image: img("baseball"), hint: "A bat and a ball." });
-  mc("l7-03", "7", "What sport is this?", ["hockey", "baseball", "soccer"], { image: img("hockey"), hint: "A long curved stick." });
-  mc("l7-04", "7", "I can ___ the ball with my foot.", ["kick", "hit", "ride"], { image: img("kick"), hint: "Use your foot." });
-  tf("l7-05", "7", "We play table tennis on a table.", true, { image: img("table-tennis"), hint: "Look at the picture." });
-  blank("l7-06", "7", "I can ___ badminton.", "play", [], { image: img("badminton"), hint: "p _ a _" });
-  scramble("l7-07", "7", "She can play hockey.", { image: img("hockey"), hint: "Start with She." });
-
-  mc("mx-01", "mix", "Can a fish ride a bike?", ["No, it can’t.", "Yes, it can.", "No, they aren’t."], { hint: "Think!" });
-  mc("mx-02", "mix", "Which word is a place word?", ["between", "skate", "bus"], { hint: "Lesson 3." });
-  mc("mx-03", "mix", "I ___ ride a horse, but I can ride a bike.", ["can’t", "can", "am"], { image: img("ride-a-horse"), hint: "but: the first part is no." });
-  tf("mx-04", "mix", "Grandpa helps Tim.", true, { image: img("story-4"), hint: "The story." });
-  mc("mx-05", "mix", "Which one can you ride?", ["a scooter", "an apple", "a banana"], { image: img("toy-scooter"), hint: "It has wheels." });
-  scramble("mx-06", "mix", "Can you help me, please?", { image: img("story-2"), hint: "Start with Can." });
-
   const collectIds = [["1", 0], ["1", 1], ["1", 3], ["1", 4], ["3", 0], ["3", 3], ["4", 0], ["4", 7], ["5", 1], ["5", 3], ["6", 4], ["7", 0]];
   const L = (id) => lessons.find((x) => x.id === id);
+
+  /* ---------- questions: one per line. Any question about a reading or a story carries its text in `passage` ---------- */
+  const QUESTIONS = [
+    /* lesson 1 */
+    { id: "l1-01", lesson: "1", mode: "mc", prompt: "What’s this activity?", answer: "ride a horse", options: ["ride a horse", "ride a bike", "skate"], image: "assets/img/ride-a-horse.webp", hint: "Look at the animal." },
+    { id: "l1-02", lesson: "1", mode: "mc", prompt: "What’s this activity?", answer: "skateboard", options: ["skateboard", "skate", "play soccer"], image: "assets/img/skateboard.webp", hint: "One long board." },
+    { id: "l1-03", lesson: "1", mode: "mc", prompt: "What’s this activity?", answer: "play tennis", options: ["play tennis", "play soccer", "ride a bike"], image: "assets/img/play-tennis.webp", hint: "Look at the racket." },
+    { id: "l1-04", lesson: "1", mode: "mc", prompt: "What can’t Tim do?", passage: "Tim: Look, Grandpa! I can skate. I can skateboard, too. Tim: But I can’t ride a bike.", answer: "ride a bike", options: ["ride a bike", "skate", "skateboard"], hint: "But I can’t …" },
+    { id: "l1-05", lesson: "1", mode: "mc", prompt: "Who helps Tim?", passage: "Tim: Can you help me, please? Grandpa: Yes, I can. Put on your helmet. Let’s go!", answer: "Grandpa", options: ["Grandpa", "Rosy", "Billy"], hint: "Read who says “Yes, I can”." },
+    { id: "l1-06", lesson: "1", mode: "tf", prompt: "True or False: Tim is scared on the bike.", passage: "Tim: Oh! I’m scared. Grandpa: Be brave. I can hold your bike.", answer: "True", image: "assets/img/story-3.webp", hint: "He says, “I’m scared.”" },
+    { id: "l1-07", lesson: "1", mode: "tf", prompt: "True or False: At the end, Tim can ride a bike.", passage: "Grandpa: Look! You can ride a bike now! Tim: Wow! I can! Thank you, Grandpa!", answer: "True", image: "assets/img/story-6.webp", hint: "Look at the last picture." },
+    { id: "l1-08", lesson: "1", mode: "blank", prompt: "I can ___ a bike.", answer: "ride", accept: ["ride"], image: "assets/img/ride-a-bike.webp", hint: "r _ d e" },
+    { id: "l1-09", lesson: "1", mode: "scramble", prompt: "Put the words in order.", answer: "I can play soccer.", words: ["I", "can", "play", "soccer."], image: "assets/img/play-soccer.webp", hint: "Start with I." },
+    /* lesson 2 */
+    { id: "l2-01", lesson: "2", mode: "mc", prompt: "Can Tim ride a bike now?", passage: "Grandpa: Look! You can ride a bike now! Tim: Wow! I can! Thank you, Grandpa!", answer: "Yes, he can.", options: ["Yes, he can.", "No, he can’t.", "Yes, she can."], hint: "Read what Grandpa says." },
+    { id: "l2-02", lesson: "2", mode: "mc", prompt: "She ___ play tennis.", answer: "can", options: ["can", "cans", "is"], image: "assets/img/play-tennis.webp" },
+    { id: "l2-03", lesson: "2", mode: "mc", prompt: "___ he skateboard?", answer: "Can", options: ["Can", "Is", "Does"], image: "assets/img/skateboard.webp" },
+    { id: "l2-04", lesson: "2", mode: "mc", prompt: "Can Billy ride a horse?", passage: "Billy can play soccer. He can’t ride a horse and he can’t ride a bike.", answer: "No, he can’t.", options: ["No, he can’t.", "No, she can’t.", "Yes, he can."], image: "assets/img/billy.webp", hint: "Billy is a boy." },
+    { id: "l2-05", lesson: "2", mode: "mc", prompt: "Can Rosy ride a horse?", passage: "Rosy can ride a horse. She can skate and she can play tennis, too.", answer: "Yes, she can.", options: ["Yes, she can.", "No, she can’t.", "Yes, he can."], image: "assets/img/rosy.webp", hint: "Rosy is a girl." },
+    { id: "l2-06", lesson: "2", mode: "tf", prompt: "True or False: Billy can ride a bike.", passage: "Billy can play soccer. He can’t ride a horse and he can’t ride a bike.", answer: "False", image: "assets/img/billy.webp", hint: "Find the word bike." },
+    { id: "l2-07", lesson: "2", mode: "tf", prompt: "True or False: Rosy can skate.", passage: "Rosy can ride a horse. She can skate and she can play tennis, too.", answer: "True", image: "assets/img/rosy.webp", hint: "Find the word skate." },
+    { id: "l2-08", lesson: "2", mode: "blank", prompt: "Can he ride a bike? No, he ___.", answer: "can’t", accept: ["can’t", "can't", "cannot"], image: "assets/img/cant-ride.webp", hint: "The answer is no." },
+    { id: "l2-09", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "Can she play tennis?", words: ["Can", "she", "play", "tennis?"], image: "assets/img/play-tennis.webp", hint: "Start with Can." },
+    { id: "l2-10", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "He can’t ride a horse.", words: ["He", "can’t", "ride", "a", "horse."], image: "assets/img/ride-a-horse.webp", hint: "Start with He." },
+    /* lesson 3 */
+    { id: "l3-01", lesson: "3", mode: "mc", prompt: "Where’s Teddy?", answer: "behind the door", options: ["behind the door", "in front of the door", "between the chairs"], image: "assets/img/behind.webp", hint: "He is at the back." },
+    { id: "l3-02", lesson: "3", mode: "mc", prompt: "Where’s Teddy?", answer: "in front of the sofa", options: ["in front of the sofa", "behind the sofa", "next to the box"], image: "assets/img/in-front-of.webp", hint: "He is at the front." },
+    { id: "l3-03", lesson: "3", mode: "mc", prompt: "Where’s Teddy?", answer: "next to the toy box", options: ["next to the toy box", "behind the toy box", "between the chairs"], image: "assets/img/next-to.webp", hint: "He is at the side." },
+    { id: "l3-04", lesson: "3", mode: "mc", prompt: "Teddy is ___ the two chairs.", answer: "between", options: ["between", "behind", "next"], image: "assets/img/between.webp", hint: "In the middle." },
+    { id: "l3-05", lesson: "3", mode: "tf", prompt: "True or False: Teddy is behind the sofa.", answer: "False", image: "assets/img/in-front-of.webp", hint: "Look: front or back?" },
+    { id: "l3-06", lesson: "3", mode: "tf", prompt: "True or False: Teddy is between the chairs.", answer: "True", image: "assets/img/between.webp", hint: "One chair here, one chair there." },
+    { id: "l3-07", lesson: "3", mode: "blank", prompt: "Teddy is next ___ the box.", answer: "to", accept: ["to"], image: "assets/img/next-to.webp", hint: "next _" },
+    { id: "l3-08", lesson: "3", mode: "blank", prompt: "Teddy is in front ___ the sofa.", answer: "of", accept: ["of"], image: "assets/img/in-front-of.webp", hint: "in front _ _" },
+    { id: "l3-09", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "Where is my teddy bear?", words: ["Where", "is", "my", "teddy", "bear?"], image: "assets/img/teddy.webp", hint: "Start with Where." },
+    /* lesson 4 */
+    { id: "l4-01", lesson: "4", mode: "mc", prompt: "Which word is this?", answer: "cat", options: ["cat", "van", "bus"], image: "assets/img/cat.webp", hint: "It says meow." },
+    { id: "l4-02", lesson: "4", mode: "mc", prompt: "Which word is this?", answer: "pen", options: ["pen", "pig", "mop"], image: "assets/img/pen.webp", hint: "You write with it." },
+    { id: "l4-03", lesson: "4", mode: "mc", prompt: "Which word has the sound o?", answer: "fox", options: ["fox", "fig", "bug"], hint: "Say each word slowly." },
+    { id: "l4-04", lesson: "4", mode: "mc", prompt: "Which word has the sound i?", answer: "pig", options: ["pig", "bed", "bus"], hint: "Say each word slowly." },
+    { id: "l4-05", lesson: "4", mode: "mc", prompt: "Which word has the sound u?", answer: "bug", options: ["bug", "bed", "cat"], hint: "Like in bus." },
+    { id: "l4-06", lesson: "4", mode: "mc", prompt: "Which two words have the same middle sound?", answer: "bed and pen", options: ["bed and pen", "bed and pig", "pen and bus"], hint: "b-e-d" },
+    { id: "l4-07", lesson: "4", mode: "mc", prompt: "Which word has the same middle sound as van?", answer: "cat", options: ["cat", "fox", "fig"], image: "assets/img/van.webp", hint: "v-a-n" },
+    { id: "l4-08", lesson: "4", mode: "blank", prompt: "Write the word.", answer: "mop", accept: ["mop"], image: "assets/img/mop.webp", hint: "m _ p" },
+    { id: "l4-09", lesson: "4", mode: "blank", prompt: "Write the word.", answer: "bus", accept: ["bus"], image: "assets/img/bus.webp", hint: "b _ s" },
+    { id: "l4-10", lesson: "4", mode: "blank", prompt: "Write the word.", answer: "fig", accept: ["fig"], image: "assets/img/fig.webp", hint: "f _ g" },
+    /* lesson 5 */
+    { id: "l5-01", lesson: "5", mode: "mc", prompt: "Which toy has two big wheels?", passage: "Here is a red bike. It has two big wheels. You can ride it in the park or on the sand. This green scooter is fast and fun. It has two small wheels. It is easy to ride.", answer: "the bike", options: ["the bike", "the scooter", "the swing"], hint: "Find the words big wheels." },
+    { id: "l5-02", lesson: "5", mode: "mc", prompt: "Which toy is green, fast and fun?", passage: "Here is a red bike. It has two big wheels. You can ride it in the park or on the sand. This green scooter is fast and fun. It has two small wheels. It is easy to ride. These are new skates. Each skate has four wheels. They are good for new skaters.", answer: "the scooter", options: ["the scooter", "the bike", "the skates"], hint: "Find the word green." },
+    { id: "l5-03", lesson: "5", mode: "mc", prompt: "How many wheels does one skate have?", passage: "These are new skates. Each skate has four wheels. They are good for new skaters.", answer: "four", options: ["four", "two", "three"], image: "assets/img/toy-skates.webp", hint: "Read card 3." },
+    { id: "l5-04", lesson: "5", mode: "mc", prompt: "How many children can play on the swing set?", passage: "This swing set is for your yard. It has two seats. Two children can play.", answer: "two", options: ["two", "one", "four"], hint: "Read the last sentence." },
+    { id: "l5-05", lesson: "5", mode: "tf", prompt: "True or False: You can ride the bike on the sand.", passage: "Here is a red bike. It has two big wheels. You can ride it in the park or on the sand.", answer: "True", image: "assets/img/toy-bike.webp", hint: "Read card 1." },
+    { id: "l5-06", lesson: "5", mode: "tf", prompt: "True or False: The scooter has big wheels.", passage: "This green scooter is fast and fun. It has two small wheels. It is easy to ride.", answer: "False", image: "assets/img/toy-scooter.webp", hint: "Read card 2." },
+    { id: "l5-07", lesson: "5", mode: "tf", prompt: "True or False: The swing set is for the yard.", passage: "This swing set is for your yard. It has two seats. Two children can play.", answer: "True", image: "assets/img/toy-swing.webp", hint: "Read the first sentence." },
+    { id: "l5-08", lesson: "5", mode: "blank", prompt: "Look at my scooter! It ___ two wheels.", answer: "has", image: "assets/img/toy-scooter.webp", hint: "Look at “it”.", accept: ["has"] },
+    { id: "l5-09", lesson: "5", mode: "scramble", prompt: "Put the words in order.", answer: "You can ride it.", words: ["You", "can", "ride", "it."], image: "assets/img/toy-bike.webp", hint: "Start with You." },
+    /* lesson 6 */
+    { id: "l6-01", lesson: "6", mode: "mc", prompt: "Where’s the skateboard?", answer: "in front of the table", options: ["in front of the table", "behind the table", "on the bed"], image: "assets/img/skateboard-table.webp", hint: "Look: front or back?" },
+    { id: "l6-02", lesson: "6", mode: "mc", prompt: "Where’s the ball?", answer: "next to the bed", options: ["next to the bed", "behind the bed", "between the chairs"], image: "assets/img/ball-bed.webp", hint: "Look at its side." },
+    { id: "l6-03", lesson: "6", mode: "mc", prompt: "Where are the skates? ___ next to the bed.", answer: "They’re", options: ["They’re", "It’s", "He’s"], image: "assets/img/skates-bed.webp", hint: "Two skates." },
+    { id: "l6-04", lesson: "6", mode: "mc", prompt: "This is ___ apple.", answer: "an", options: ["an", "a", "the two"], image: "assets/img/apple.webp", hint: "apple starts with a." },
+    { id: "l6-05", lesson: "6", mode: "mc", prompt: "She has ___ umbrella.", answer: "an", options: ["an", "a", "are"], image: "assets/img/umbrella.webp", hint: "umbrella starts with u." },
+    { id: "l6-06", lesson: "6", mode: "mc", prompt: "He has ___ banana.", answer: "a", options: ["a", "an", "are"], image: "assets/img/banana.webp", hint: "banana starts with b." },
+    { id: "l6-07", lesson: "6", mode: "mc", prompt: "This is ___ orange bike.", answer: "an", options: ["an", "a", "two"], image: "assets/img/orange-bike.webp", hint: "orange starts with o." },
+    { id: "l6-08", lesson: "6", mode: "blank", prompt: "___ is the skateboard? It’s in front of the table.", answer: "Where", image: "assets/img/skateboard-table.webp", accept: ["Where"] },
+    { id: "l6-09", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "The ball is next to the bed.", words: ["The", "ball", "is", "next", "to", "the", "bed."], image: "assets/img/ball-bed.webp", hint: "Start with The ball." },
+    /* lesson 7 */
+    { id: "l7-01", lesson: "7", mode: "mc", prompt: "What sport is this?", answer: "badminton", options: ["badminton", "baseball", "hockey"], image: "assets/img/badminton.webp", hint: "A shuttlecock." },
+    { id: "l7-02", lesson: "7", mode: "mc", prompt: "What sport is this?", answer: "baseball", options: ["baseball", "badminton", "table tennis"], image: "assets/img/baseball.webp", hint: "A bat and a ball." },
+    { id: "l7-03", lesson: "7", mode: "mc", prompt: "What sport is this?", answer: "hockey", options: ["hockey", "baseball", "soccer"], image: "assets/img/hockey.webp", hint: "A long curved stick." },
+    { id: "l7-04", lesson: "7", mode: "mc", prompt: "I can ___ the ball with my foot.", answer: "kick", options: ["kick", "hit", "ride"], image: "assets/img/kick.webp", hint: "Use your foot." },
+    { id: "l7-05", lesson: "7", mode: "tf", prompt: "True or False: We play table tennis on a table.", answer: "True", image: "assets/img/table-tennis.webp", hint: "Look at the picture." },
+    { id: "l7-06", lesson: "7", mode: "blank", prompt: "I can ___ badminton.", answer: "play", accept: ["play"], image: "assets/img/badminton.webp", hint: "p _ a _" },
+    { id: "l7-07", lesson: "7", mode: "scramble", prompt: "Put the words in order.", answer: "She can play hockey.", words: ["She", "can", "play", "hockey."], image: "assets/img/hockey.webp", hint: "Start with She." },
+    /* mixed */
+    { id: "mx-01", lesson: "mix", mode: "mc", prompt: "Can a fish ride a bike?", answer: "No, it can’t.", options: ["No, it can’t.", "Yes, it can.", "No, they aren’t."], hint: "Think!" },
+    { id: "mx-02", lesson: "mix", mode: "mc", prompt: "Which word is a place word?", answer: "between", options: ["between", "skate", "bus"], hint: "Lesson 3." },
+    { id: "mx-03", lesson: "mix", mode: "mc", prompt: "I ___ ride a horse, but I can ride a bike.", answer: "can’t", options: ["can’t", "can", "am"], image: "assets/img/ride-a-horse.webp", hint: "but: the first part is no." },
+    { id: "mx-04", lesson: "mix", mode: "mc", prompt: "Grandpa says, “Try again.” What does he want?", passage: "Tim: I can’t do it. I can’t ride a bike. Grandpa: Try again. You can do it!", answer: "Tim rides the bike again.", options: ["Tim rides the bike again.", "Tim goes home.", "Tim plays tennis."], image: "assets/img/story-4.webp", hint: "You can do it!" },
+    { id: "mx-05", lesson: "mix", mode: "mc", prompt: "Which one can you ride?", answer: "a scooter", options: ["a scooter", "an apple", "a banana"], image: "assets/img/toy-scooter.webp", hint: "It has wheels." },
+    { id: "mx-06", lesson: "mix", mode: "scramble", prompt: "Put the words in order.", answer: "Can you help me, please?", words: ["Can", "you", "help", "me,", "please?"], image: "assets/img/story-2.webp", hint: "Start with Can." },
+  ];
 
   window.PEA_UNIT = {
     meta: { id: "ff2-unit3-dino-bike-park", title: "Dino Bike Park", titleWords: ["Dino", "Bike", "Park"], course: "Family and Friends 2 · Unit 3", home: "../../Family-and-Friends.html#book-2" },
@@ -505,6 +502,6 @@
       how: "Answer the question. A right answer moves the bike.",
       finish: "What a great ride!", cheerAll: "Champion rider!", cheerSome: "Good riding!",
     },
-    questions: Q,
+    questions: QUESTIONS,
   };
 })();

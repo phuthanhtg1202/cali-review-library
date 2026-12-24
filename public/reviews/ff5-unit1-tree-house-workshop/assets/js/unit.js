@@ -307,96 +307,90 @@
     },
   ];
 
-  /* ---------- questions ---------- */
-  const Q = [
-    /* Lessons 1–2 */
-    { id: "l1-01", lesson: "1", mode: "mc", prompt: "We use a ___ to hit nails.", answer: "hammer", options: ["hammer", "saw", "paintbrush"], image: img("hammer"), hint: "Bang, bang!" },
-    { id: "l1-02", lesson: "1", mode: "mc", prompt: "We use a ___ to cut wood.", answer: "saw", options: ["saw", "glue", "rope"], image: img("saw"), hint: "It has sharp teeth." },
-    { id: "l1-03", lesson: "1", mode: "mc", prompt: "A small, sharp piece of metal is a ___.", answer: "nail", options: ["nail", "string", "ladder"], image: img("nails"), hint: "You hit it with a hammer." },
-    { id: "l1-04", lesson: "1", mode: "mc", prompt: "We use a ___ to see how long the wood is.", answer: "tape measure", options: ["tape measure", "paintbrush", "hammer"], image: img("tape-measure"), hint: "It measures things." },
-    { id: "l1-05", lesson: "1", mode: "mc", prompt: "We use ___ to pull things or to tie things together.", answer: "rope", options: ["rope", "glue", "paint"], image: img("rope"), hint: "It is long and strong." },
-    { id: "l1-06", lesson: "1", mode: "mc", prompt: "We use a paintbrush ___ paint.", answer: "to", options: ["to", "for", "and"], image: img("paintbrush"), hint: "to + a verb." },
-    { id: "l1-07", lesson: "1", mode: "tf", prompt: "True or False: We use glue to cut wood.", answer: "False", image: img("glue"), hint: "Glue sticks things." },
-    { id: "l1-08", lesson: "1", mode: "tf", prompt: "True or False: We use string to tie things together.", answer: "True", image: img("string"), hint: "Look at the knot." },
-    { id: "l1-09", lesson: "1", mode: "mc", prompt: "What do we use a saw ___?", answer: "for", options: ["for", "to", "with"], image: img("saw"), hint: "What … for?" },
-    { id: "l1-10", lesson: "1", mode: "blank", prompt: "We use ___ to stick paper and wood. (g _ _ _)", answer: "glue", accept: ["glue"], image: img("glue"), hint: "It is sticky." },
-    { id: "l1-11", lesson: "1", mode: "scramble", prompt: "Put the words in order.", answer: "We use a saw to cut wood.", words: ["We", "use", "a", "saw", "to", "cut", "wood."], image: img("saw") },
-
-    /* Lesson 3 */
-    { id: "l3-01", lesson: "3", mode: "mc", prompt: "Have you ever ___ a horse?", answer: "ridden", options: ["ridden", "rode", "ride"], image: img("ride-horse"), hint: "have + past participle." },
-    { id: "l3-02", lesson: "3", mode: "mc", prompt: "Have you ever ___ in a play?", answer: "been", options: ["been", "was", "be"], image: img("in-a-play"), hint: "be → been." },
-    { id: "l3-03", lesson: "3", mode: "mc", prompt: "I’ve ___ swum in the ocean. I can’t swim!", answer: "never", options: ["never", "ever", "yes"], image: img("swim-ocean"), hint: "Not in my life." },
-    { id: "l3-04", lesson: "3", mode: "mc", prompt: "___ your dad ever written a song?", answer: "Has", options: ["Has", "Have", "Did"], image: img("write-song"), hint: "One person: your dad." },
-    { id: "l3-05", lesson: "3", mode: "mc", prompt: "Have you ever made a cake? Yes, I ___.", answer: "have", options: ["have", "did", "am"], image: img("make-cake"), hint: "Answer with have." },
-    { id: "l3-06", lesson: "3", mode: "mc", prompt: "Has she ever climbed a mountain? No, she ___.", answer: "hasn’t", options: ["hasn’t", "haven’t", "isn’t"], image: img("climb-mountain"), hint: "she → has." },
-    { id: "l3-07", lesson: "3", mode: "tf", prompt: "True or False: “I’ve never ridden a horse” means I rode a horse last week.", answer: "False", image: img("ride-horse"), hint: "never = not in my life." },
-    { id: "l3-08", lesson: "3", mode: "tf", prompt: "True or False: The present perfect is have / has + past participle.", answer: "True", image: img("chip-kitchen"), hint: "Look at Step 1." },
-    { id: "l3-09", lesson: "3", mode: "mc", prompt: "Which one is right?", answer: "Have you ever written a song?", options: ["Have you ever written a song?", "Have you ever wrote a song?", "Did you ever written a song?"], image: img("write-song"), hint: "write → written." },
-    { id: "l3-10", lesson: "3", mode: "blank", prompt: "Have you ever ___ a kitchen? (clean)", answer: "cleaned", accept: ["cleaned"], image: img("chip-kitchen"), hint: "Add -ed." },
-    { id: "l3-11", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "Have you ever made a cake?", words: ["Have", "you", "ever", "made", "a", "cake?"], image: img("make-cake") },
-
-    /* Lesson 4 */
-    { id: "l4-01", lesson: "4", mode: "mc", prompt: "We’ve worked on this tree house ___ Monday.", answer: "since", options: ["since", "for", "ever"], image: img("since-monday"), hint: "Monday is a day." },
-    { id: "l4-02", lesson: "4", mode: "mc", prompt: "I’ve lived here ___ three years.", answer: "for", options: ["for", "since", "never"], image: img("for-three-years"), hint: "three years = how long." },
-    { id: "l4-03", lesson: "4", mode: "mc", prompt: "They’ve worked ___ five hours.", answer: "for", options: ["for", "since", "at"], image: img("for-five-hours"), hint: "a number of hours." },
-    { id: "l4-04", lesson: "4", mode: "mc", prompt: "Ben has made things ___ January.", answer: "since", options: ["since", "for", "in"], image: img("since-january"), hint: "January is a month name." },
-    { id: "l4-05", lesson: "4", mode: "mc", prompt: "My grandpa has had this toolbox ___ 2010.", answer: "since", options: ["since", "for", "ago"], image: img("since-2010"), hint: "2010 is a year." },
-    { id: "l4-06", lesson: "4", mode: "mc", prompt: "She’s had her saw ___ a month.", answer: "for", options: ["for", "since", "on"], image: img("for-a-month"), hint: "a month = how long." },
-    { id: "l4-07", lesson: "4", mode: "tf", prompt: "True or False: We say “since three years”.", answer: "False", image: img("for-three-years"), hint: "three years = how long → for." },
-    { id: "l4-08", lesson: "4", mode: "tf", prompt: "True or False: We use since with a day, a month or a year.", answer: "True", image: img("since-monday"), hint: "since + a point in time." },
-    { id: "l4-09", lesson: "4", mode: "mc", prompt: "Which one is right?", answer: "I’ve had my bike since my birthday.", options: ["I’ve had my bike since my birthday.", "I’ve had my bike for my birthday.", "I have my bike since my birthday."], image: img("ben-workbench"), hint: "have + had + since." },
-    { id: "l4-10", lesson: "4", mode: "blank", prompt: "We’ve been in the workshop ___ two hours.", answer: "for", accept: ["for"], image: img("for-five-hours"), hint: "two hours = how long." },
-    { id: "l4-11", lesson: "4", mode: "scramble", prompt: "Put the words in order.", answer: "I’ve lived here for three years.", words: ["I’ve", "lived", "here", "for", "three", "years."], image: img("for-three-years") },
-
-    /* Lesson 5 */
-    { id: "l5-01", lesson: "5", mode: "mc", prompt: "Who drew the plans for the tree house?", answer: "Dad", options: ["Dad", "Mom", "a friend"], image: img("poem-plans"), hint: "Read verse 1." },
-    { id: "l5-02", lesson: "5", mode: "mc", prompt: "The ___ were two different sizes.", answer: "windows", options: ["windows", "walls", "doors"], image: img("poem-crooked"), hint: "Read verse 2." },
-    { id: "l5-03", lesson: "5", mode: "mc", prompt: "Dad thought the tree house was ___.", answer: "great", options: ["great", "crooked", "awful"], image: img("poem-crooked"), hint: "“But Dad thought my tree house was …”" },
-    { id: "l5-04", lesson: "5", mode: "mc", prompt: "Dad pulled the house into the ___.", answer: "tree", options: ["tree", "ladder", "house"], image: img("poem-tree"), hint: "Read verse 3." },
-    { id: "l5-05", lesson: "5", mode: "mc", prompt: "What did Dad get to pull up the house?", answer: "rope and a ladder", options: ["rope and a ladder", "glue and paper", "a saw and nails"], image: img("poem-tree"), hint: "“Dad got some … and a …”" },
-    { id: "l5-06", lesson: "5", mode: "tf", prompt: "True or False: The door was perfectly straight.", answer: "False", image: img("straight"), hint: "“the door wasn’t perfectly straight”" },
-    { id: "l5-07", lesson: "5", mode: "tf", prompt: "True or False: The boy thinks his tree house is perfect for him.", answer: "True", image: img("poem-tree"), hint: "Read the last line." },
-    { id: "l5-08", lesson: "5", mode: "mc", prompt: "The walls were a little bit ___.", answer: "crooked", options: ["crooked", "straight", "perfect"], image: img("crooked"), hint: "Not straight." },
-    { id: "l5-09", lesson: "5", mode: "mc", prompt: "My tree house looks funny, ___ I think it is perfect.", answer: "but", options: ["but", "and", "so"], image: img("poem-tree"), hint: "Two different ideas." },
-    { id: "l5-10", lesson: "5", mode: "blank", prompt: "Not straight = c _ _ _ _ _ _", answer: "crooked", accept: ["crooked"], image: img("crooked"), hint: "The walls were a little bit …" },
-
-    /* Lesson 6 */
-    { id: "l6-01", lesson: "6", mode: "mc", prompt: "Have you ever ___ a mask?", answer: "made", options: ["made", "make", "making"], image: img("mask"), hint: "make → made." },
-    { id: "l6-02", lesson: "6", mode: "mc", prompt: "What did you ___ to make it?", answer: "use", options: ["use", "used", "using"], image: img("paper"), hint: "After did, keep the verb plain." },
-    { id: "l6-03", lesson: "6", mode: "mc", prompt: "I ___ paper and glue.", answer: "used", options: ["used", "use", "have use"], image: img("glue"), hint: "Last week → used." },
-    { id: "l6-04", lesson: "6", mode: "mc", prompt: "Have you ever made a card? No, I ___.", answer: "haven’t", options: ["haven’t", "didn’t", "don’t"], image: img("card"), hint: "Have you …? → I haven’t." },
-    { id: "l6-05", lesson: "6", mode: "mc", prompt: "Which question asks about the details?", answer: "What did you use to make it?", options: ["What did you use to make it?", "Have you ever made a model?", "Do you like models?"], image: img("model"), hint: "Details → did." },
-    { id: "l6-06", lesson: "6", mode: "tf", prompt: "True or False: “Yes, I have.” answers “Have you ever made a model?”", answer: "True", image: img("model"), hint: "Have …? → I have." },
-    { id: "l6-07", lesson: "6", mode: "tf", prompt: "True or False: “What did you used?” is right.", answer: "False", image: img("paint"), hint: "did + use." },
-    { id: "l6-08", lesson: "6", mode: "mc", prompt: "We use ___ to make a picture colorful.", answer: "paint", options: ["paint", "nails", "rope"], image: img("paint"), hint: "Red, blue, yellow …" },
-    { id: "l6-09", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "What did you use to make it?", words: ["What", "did", "you", "use", "to", "make", "it?"], image: img("made-things") },
-    { id: "l6-10", lesson: "6", mode: "blank", prompt: "Have you ever made a ___? Yes! I used wood and paint. (m _ _ _ _)", answer: "model", accept: ["model"], image: img("model"), hint: "A small copy of a big thing." },
-
-    /* Lesson 7 */
-    { id: "l7-01", lesson: "7", mode: "mc", prompt: "What did the children make?", answer: "a kite", options: ["a kite", "a tree house", "a mask"], image: img("kite"), hint: "Read the title." },
-    { id: "l7-02", lesson: "7", mode: "mc", prompt: "Who drew the plans for the kite?", answer: "my brother", options: ["my brother", "my dad", "my sister"], image: img("kite-plans"), hint: "Read line 2." },
-    { id: "l7-03", lesson: "7", mode: "mc", prompt: "The kite looked like the ___.", answer: "sun", options: ["sun", "moon", "sky"], image: img("kite"), hint: "Read line 3." },
-    { id: "l7-04", lesson: "7", mode: "mc", prompt: "What color did they paint the kite?", answer: "yellow", options: ["yellow", "red", "blue"], image: img("painted"), hint: "Read verse 3." },
-    { id: "l7-05", lesson: "7", mode: "mc", prompt: "How many syllables are in “paper”?", answer: "2", options: ["2", "1", "3"], image: img("paper"), hint: "pa · per" },
-    { id: "l7-06", lesson: "7", mode: "mc", prompt: "How many syllables are in “amazing”?", answer: "3", options: ["3", "2", "4"], image: img("flew"), hint: "a · ma · zing" },
-    { id: "l7-07", lesson: "7", mode: "mc", prompt: "The kite ___ fast and high.", answer: "flew", options: ["flew", "flied", "fly"], image: img("flew"), hint: "fly → flew." },
-    { id: "l7-08", lesson: "7", mode: "tf", prompt: "True or False: The children used string, paper, nails, glue and wood.", answer: "True", image: img("kite-making"), hint: "Read verse 2." },
-    { id: "l7-09", lesson: "7", mode: "tf", prompt: "True or False: We say stressed syllables more quietly.", answer: "False", image: img("kite"), hint: "Stressed = stronger." },
-    { id: "l7-10", lesson: "7", mode: "blank", prompt: "We ___ and glued and hammered. (saw)", answer: "sawed", accept: ["sawed"], image: img("sawed"), hint: "Add -ed." },
-    { id: "l7-11", lesson: "7", mode: "scramble", prompt: "Put the words in order.", answer: "We painted the kite yellow.", words: ["We", "painted", "the", "kite", "yellow."], image: img("painted") },
-
-    /* mixed */
-    { id: "mix-01", lesson: "mix", mode: "mc", prompt: "Have you ever used a ___? Yes, I have. I cut some wood.", answer: "saw", options: ["saw", "paintbrush", "glue"], image: img("saw"), hint: "It cuts wood." },
-    { id: "mix-02", lesson: "mix", mode: "mc", prompt: "I’ve had my tool box ___ last summer.", answer: "since", options: ["since", "for", "never"], image: img("toolbox"), hint: "last summer = a point in time." },
-    { id: "mix-03", lesson: "mix", mode: "mc", prompt: "Have you ever made a kite? Yes, I have. I ___ string and paper.", answer: "used", options: ["used", "have use", "use"], image: img("kite"), hint: "The details → past: used." },
-    { id: "mix-04", lesson: "mix", mode: "tf", prompt: "True or False: We use a ladder to climb up to the tree house.", answer: "True", image: img("ladder"), hint: "Step by step, up we go." },
-    { id: "mix-05", lesson: "mix", mode: "mc", prompt: "Name a tool you’ve ___ used.", answer: "never", options: ["never", "ever", "since"], image: img("toolbox"), hint: "Not in your life." },
-    { id: "mix-06", lesson: "mix", mode: "scramble", prompt: "Put the words in order.", answer: "Have you ever used a hammer?", words: ["Have", "you", "ever", "used", "a", "hammer?"], image: img("hammer") },
-  ];
-
   const L = (id) => lessons.find((x) => x.id === id);
   /* move each lesson's slides into its grammar block (content.md: grammar.slides) */
   lessons.forEach((x) => { if (x.slides) { x.grammar.slides = x.slides; delete x.slides; } });
+
+  /* ---------- questions: one per line. Any question about a reading or a story carries its text in `passage` ---------- */
+  const QUESTIONS = [
+    /* lesson 1 */
+    { id: "l1-01", lesson: "1", mode: "mc", prompt: "We use a ___ to hit nails.", answer: "hammer", options: ["hammer", "saw", "paintbrush"], image: "assets/img/hammer.webp", hint: "Bang, bang!" },
+    { id: "l1-02", lesson: "1", mode: "mc", prompt: "We use a ___ to cut wood.", answer: "saw", options: ["saw", "glue", "rope"], image: "assets/img/saw.webp", hint: "It has sharp teeth." },
+    { id: "l1-03", lesson: "1", mode: "mc", prompt: "A small, sharp piece of metal is a ___.", answer: "nail", options: ["nail", "string", "ladder"], image: "assets/img/nails.webp", hint: "You hit it with a hammer." },
+    { id: "l1-04", lesson: "1", mode: "mc", prompt: "We use a ___ to see how long the wood is.", answer: "tape measure", options: ["tape measure", "paintbrush", "hammer"], image: "assets/img/tape-measure.webp", hint: "It measures things." },
+    { id: "l1-05", lesson: "1", mode: "mc", prompt: "We use ___ to pull things or to tie things together.", answer: "rope", options: ["rope", "glue", "paint"], image: "assets/img/rope.webp", hint: "It is long and strong." },
+    { id: "l1-06", lesson: "1", mode: "mc", prompt: "We use a paintbrush ___ paint.", answer: "to", options: ["to", "for", "and"], image: "assets/img/paintbrush.webp", hint: "to + a verb." },
+    { id: "l1-07", lesson: "1", mode: "mc", prompt: "What do we use glue for?", answer: "to stick things together", options: ["to stick things together", "to cut wood", "to hit nails"], image: "assets/img/glue.webp" },
+    { id: "l1-08", lesson: "1", mode: "mc", prompt: "What do we use string for?", answer: "to tie things together", options: ["to tie things together", "to paint wood", "to cut paper"], image: "assets/img/string.webp" },
+    { id: "l1-09", lesson: "1", mode: "mc", prompt: "What do we use a saw ___?", answer: "for", options: ["for", "to", "with"], image: "assets/img/saw.webp" },
+    { id: "l1-10", lesson: "1", mode: "blank", prompt: "We use ___ to stick paper and wood together. (keo dán)", answer: "glue", image: "assets/img/glue.webp", hint: "It starts with g.", accept: ["glue"] },
+    { id: "l1-11", lesson: "1", mode: "scramble", prompt: "Put the words in order.", answer: "We use a saw to cut wood.", words: ["We", "use", "a", "saw", "to", "cut", "wood."], image: "assets/img/saw.webp" },
+    /* lesson 3 */
+    { id: "l3-01", lesson: "3", mode: "mc", prompt: "Have you ever ___ a horse?", answer: "ridden", options: ["ridden", "rode", "ride"], image: "assets/img/ride-horse.webp", hint: "have + past participle." },
+    { id: "l3-02", lesson: "3", mode: "mc", prompt: "Have you ever ___ in a play?", answer: "been", options: ["been", "was", "be"], image: "assets/img/in-a-play.webp" },
+    { id: "l3-03", lesson: "3", mode: "mc", prompt: "I’ve ___ swum in the ocean. I can’t swim!", answer: "never", options: ["never", "ever", "yes"], image: "assets/img/swim-ocean.webp", hint: "Not in my life." },
+    { id: "l3-04", lesson: "3", mode: "mc", prompt: "___ your dad ever written a song?", answer: "Has", options: ["Has", "Have", "Did"], image: "assets/img/write-song.webp", hint: "One person: your dad." },
+    { id: "l3-05", lesson: "3", mode: "mc", prompt: "“Have you ever made a cake?” “Yes, I ___.”", answer: "have", options: ["have", "did", "am"], image: "assets/img/make-cake.webp" },
+    { id: "l3-06", lesson: "3", mode: "mc", prompt: "Has she ever climbed a mountain? No, she ___.", answer: "hasn’t", options: ["hasn’t", "haven’t", "isn’t"], image: "assets/img/climb-mountain.webp", hint: "she → has." },
+    { id: "l3-07", lesson: "3", mode: "mc", prompt: "I’ve never ridden a horse. What does it mean?", answer: "I haven’t ridden a horse in my life.", options: ["I haven’t ridden a horse in my life.", "I rode a horse last week.", "I ride a horse every day."], image: "assets/img/ride-horse.webp", hint: "never = not one time" },
+    { id: "l3-08", lesson: "3", mode: "mc", prompt: "I ___ cleaned a kitchen. My sister ___ made a cake.", answer: "have, has", options: ["have, has", "has, have", "have, have"], image: "assets/img/chip-kitchen.webp" },
+    { id: "l3-09", lesson: "3", mode: "mc", prompt: "Which one is right?", answer: "Have you ever written a song?", options: ["Have you ever written a song?", "Have you ever wrote a song?", "Did you ever written a song?"], image: "assets/img/write-song.webp", hint: "write → written." },
+    { id: "l3-10", lesson: "3", mode: "blank", prompt: "Have you ever ___ a kitchen? (clean)", answer: "cleaned", accept: ["cleaned"], image: "assets/img/chip-kitchen.webp", hint: "Add -ed." },
+    { id: "l3-11", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "Have you ever made a cake?", words: ["Have", "you", "ever", "made", "a", "cake?"], image: "assets/img/make-cake.webp" },
+    /* lesson 4 */
+    { id: "l4-01", lesson: "4", mode: "mc", prompt: "We’ve worked on this tree house ___ Monday.", answer: "since", options: ["since", "for", "ever"], image: "assets/img/since-monday.webp", hint: "Monday is a day." },
+    { id: "l4-02", lesson: "4", mode: "mc", prompt: "I’ve lived here ___ three years.", answer: "for", options: ["for", "since", "never"], image: "assets/img/for-three-years.webp", hint: "three years = how long." },
+    { id: "l4-03", lesson: "4", mode: "mc", prompt: "They’ve worked ___ five hours.", answer: "for", options: ["for", "since", "at"], image: "assets/img/for-five-hours.webp", hint: "a number of hours." },
+    { id: "l4-04", lesson: "4", mode: "mc", prompt: "Ben has made things ___ January.", answer: "since", options: ["since", "for", "in"], image: "assets/img/since-january.webp", hint: "January is a month name." },
+    { id: "l4-05", lesson: "4", mode: "mc", prompt: "My grandpa has had this toolbox ___ 2010.", answer: "since", options: ["since", "for", "ago"], image: "assets/img/since-2010.webp", hint: "2010 is a year." },
+    { id: "l4-06", lesson: "4", mode: "mc", prompt: "She’s had her saw ___ a month.", answer: "for", options: ["for", "since", "on"], image: "assets/img/for-a-month.webp", hint: "a month = how long." },
+    { id: "l4-07", lesson: "4", mode: "mc", prompt: "I’ve had this saw ___ three years.", answer: "for", options: ["for", "since", "ago"], image: "assets/img/for-three-years.webp" },
+    { id: "l4-08", lesson: "4", mode: "mc", prompt: "Which one goes after “since”?", answer: "Monday", options: ["Monday", "three years", "five hours"], image: "assets/img/since-monday.webp" },
+    { id: "l4-09", lesson: "4", mode: "mc", prompt: "Which one is right?", answer: "I’ve had my bike since my birthday.", options: ["I’ve had my bike since my birthday.", "I’ve had my bike for my birthday.", "I have my bike since my birthday."], image: "assets/img/ben-workbench.webp", hint: "have + had + since." },
+    { id: "l4-10", lesson: "4", mode: "blank", prompt: "We’ve been in the workshop ___ two hours.", answer: "for", accept: ["for"], image: "assets/img/for-five-hours.webp", hint: "two hours = how long." },
+    { id: "l4-11", lesson: "4", mode: "scramble", prompt: "Put the words in order.", answer: "I’ve lived here for three years.", words: ["I’ve", "lived", "here", "for", "three", "years."], image: "assets/img/for-three-years.webp" },
+    /* lesson 5 */
+    { id: "l5-01", lesson: "5", mode: "mc", prompt: "Who drew the plans for the tree house?", passage: "I’ve always wanted a tree house. I think they’re great places to play. My dad drew the plans for a tree house And we started to build it one day.", answer: "Dad", options: ["Dad", "Mom", "a friend"], hint: "Read verse 1." },
+    { id: "l5-02", lesson: "5", mode: "mc", prompt: "Which things were two different sizes?", passage: "The windows were two different sizes And the door wasn’t perfectly straight. The walls were a little bit crooked But Dad thought my tree house was great.", answer: "the windows", options: ["the windows", "the walls", "the doors"], hint: "Read the first line." },
+    { id: "l5-03", lesson: "5", mode: "mc", prompt: "Dad thought the tree house was ___.", passage: "The windows were two different sizes And the door wasn’t perfectly straight. The walls were a little bit crooked But Dad thought my tree house was great.", answer: "great", options: ["great", "crooked", "awful"], hint: "“But Dad thought my tree house was …”" },
+    { id: "l5-04", lesson: "5", mode: "mc", prompt: "Dad pulled the house into the ___.", passage: "Dad got some rope and a ladder. He pulled the house into the tree. My tree house looks crazy and funny But I think it is perfect for me.", answer: "tree", options: ["tree", "ladder", "house"], hint: "Read verse 3." },
+    { id: "l5-05", lesson: "5", mode: "mc", prompt: "What did Dad get to pull up the house?", passage: "Dad got some rope and a ladder. He pulled the house into the tree. My tree house looks crazy and funny But I think it is perfect for me.", answer: "rope and a ladder", options: ["rope and a ladder", "glue and paper", "a saw and nails"], hint: "“Dad got some … and a …”" },
+    { id: "l5-06", lesson: "5", mode: "mc", prompt: "Was the door perfectly straight?", passage: "The windows were two different sizes And the door wasn’t perfectly straight. The walls were a little bit crooked But Dad thought my tree house was great.", answer: "No, it wasn’t.", options: ["No, it wasn’t.", "Yes, it was.", "No, it didn’t."], hint: "Read the second line." },
+    { id: "l5-07", lesson: "5", mode: "mc", prompt: "What does the boy think of his tree house?", passage: "Dad got some rope and a ladder. He pulled the house into the tree. My tree house looks crazy and funny But I think it is perfect for me.", answer: "It’s perfect for him.", options: ["It’s perfect for him.", "It’s too small.", "It’s too high."], hint: "Read the last line." },
+    { id: "l5-08", lesson: "5", mode: "mc", prompt: "Which part of the tree house was crooked?", passage: "The windows were two different sizes And the door wasn’t perfectly straight. The walls were a little bit crooked But Dad thought my tree house was great.", answer: "the walls", options: ["the walls", "the ladder", "the rope"], hint: "Read the third line." },
+    { id: "l5-09", lesson: "5", mode: "mc", prompt: "My tree house looks funny, ___ I think it is perfect.", answer: "but", options: ["but", "and", "so"] },
+    { id: "l5-10", lesson: "5", mode: "blank", prompt: "The picture isn’t straight. It’s ___. (cong, lệch)", answer: "crooked", image: "assets/img/crooked.webp", accept: ["crooked"] },
+    /* lesson 6 */
+    { id: "l6-01", lesson: "6", mode: "mc", prompt: "Have you ever ___ a mask?", answer: "made", options: ["made", "make", "making"], image: "assets/img/mask.webp" },
+    { id: "l6-02", lesson: "6", mode: "mc", prompt: "What did you ___ to make it?", answer: "use", options: ["use", "used", "using"], image: "assets/img/paper.webp", hint: "After did, keep the verb plain." },
+    { id: "l6-03", lesson: "6", mode: "mc", prompt: "I ___ paper and glue.", answer: "used", options: ["used", "use", "have use"], image: "assets/img/glue.webp" },
+    { id: "l6-04", lesson: "6", mode: "mc", prompt: "Have you ever made a card? No, I ___.", answer: "haven’t", options: ["haven’t", "didn’t", "don’t"], image: "assets/img/card.webp", hint: "Look at “Have you …?”." },
+    { id: "l6-05", lesson: "6", mode: "mc", prompt: "You know your friend made a model. What do you ask next?", answer: "What did you use to make it?", options: ["What did you use to make it?", "Have you ever made a model?", "Do you like cakes?"], image: "assets/img/model.webp" },
+    { id: "l6-06", lesson: "6", mode: "mc", prompt: "“Have you ever made a model?” “___”", answer: "Yes, I have.", options: ["Yes, I have.", "Yes, I did it.", "Yes, I made."], image: "assets/img/model.webp" },
+    { id: "l6-07", lesson: "6", mode: "mc", prompt: "Which one is right?", answer: "What did you use?", options: ["What did you use?", "What did you used?", "What you did use?"], image: "assets/img/paint.webp", hint: "did + use" },
+    { id: "l6-08", lesson: "6", mode: "mc", prompt: "We use ___ to make a picture colorful.", answer: "paint", options: ["paint", "nails", "rope"], image: "assets/img/paint.webp", hint: "Red, blue, yellow …" },
+    { id: "l6-09", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "What did you use to make it?", words: ["What", "did", "you", "use", "to", "make", "it?"], image: "assets/img/made-things.webp" },
+    { id: "l6-10", lesson: "6", mode: "blank", prompt: "“Have you ever made a ___ of a car?” “Yes! I used wood and paint.” (mô hình)", answer: "model", image: "assets/img/model.webp", accept: ["model"] },
+    /* lesson 7 */
+    { id: "l7-01", lesson: "7", mode: "mc", prompt: "What did the children make?", passage: "Last week we made a big kite. My brother drew some great plans. The kite looked like the sun.", answer: "a kite", options: ["a kite", "a tree house", "a mask"], hint: "Read the title." },
+    { id: "l7-02", lesson: "7", mode: "mc", prompt: "Who drew the plans for the kite?", passage: "Last week we made a big kite. My brother drew some great plans. The kite looked like the sun.", answer: "my brother", options: ["my brother", "my dad", "my sister"], hint: "Read line 2." },
+    { id: "l7-03", lesson: "7", mode: "mc", prompt: "The kite looked like the ___.", passage: "Last week we made a big kite. My brother drew some great plans. The kite looked like the sun.", answer: "sun", options: ["sun", "moon", "sky"], hint: "Read line 3." },
+    { id: "l7-04", lesson: "7", mode: "mc", prompt: "What color did they paint the kite?", passage: "We painted the kite yellow Then we left it out to dry, And soon the kite was ready. It was time for it to fly!", answer: "yellow", options: ["yellow", "red", "blue"], hint: "Read verse 3." },
+    { id: "l7-05", lesson: "7", mode: "mc", prompt: "How many syllables are in “paper”?", answer: "2", options: ["2", "1", "3"], image: "assets/img/paper.webp", hint: "pa · per" },
+    { id: "l7-06", lesson: "7", mode: "mc", prompt: "How many syllables are in “amazing”?", answer: "3", options: ["3", "2", "4"], hint: "Clap: a-ma-zing" },
+    { id: "l7-07", lesson: "7", mode: "mc", prompt: "The kite ___ fast and high.", answer: "flew", options: ["flew", "flied", "fly"], image: "assets/img/flew.webp" },
+    { id: "l7-08", lesson: "7", mode: "mc", prompt: "What did the children use for the kite?", passage: "We found some string and paper, Some nails and glue and wood. We sawed and glued and hammered. The kite looked really good.", answer: "string, paper, nails, glue and wood", options: ["string, paper, nails, glue and wood", "a mask, a rope and a ladder", "paper, stones and water"], hint: "Read the first two lines." },
+    { id: "l7-09", lesson: "7", mode: "mc", prompt: "Which part do we say loudly in “paper”?", answer: "PA", options: ["PA", "per"], image: "assets/img/paper.webp", hint: "Say it: PA-per." },
+    { id: "l7-10", lesson: "7", mode: "blank", prompt: "We ___ and glued and hammered. (saw)", answer: "sawed", accept: ["sawed"], image: "assets/img/sawed.webp", hint: "Add -ed." },
+    { id: "l7-11", lesson: "7", mode: "scramble", prompt: "Put the words in order.", answer: "We painted the kite yellow.", words: ["We", "painted", "the", "kite", "yellow."], image: "assets/img/painted.webp" },
+    /* mixed */
+    { id: "mix-01", lesson: "mix", mode: "mc", prompt: "Have you ever used a ___? Yes, I have. I cut some wood.", answer: "saw", options: ["saw", "paintbrush", "glue"], image: "assets/img/saw.webp", hint: "It cuts wood." },
+    { id: "mix-02", lesson: "mix", mode: "mc", prompt: "I’ve had my tool box ___ last summer.", answer: "since", options: ["since", "for", "never"], image: "assets/img/toolbox.webp", hint: "last summer = a point in time." },
+    { id: "mix-03", lesson: "mix", mode: "mc", prompt: "Have you ever made a kite? Yes, I have. I ___ string and paper.", answer: "used", options: ["used", "have use", "use"], image: "assets/img/kite.webp" },
+    { id: "mix-04", lesson: "mix", mode: "tf", prompt: "True or False: We use a ladder to climb up to the tree house.", answer: "True", image: "assets/img/ladder.webp", hint: "Step by step, up we go." },
+    { id: "mix-05", lesson: "mix", mode: "mc", prompt: "There’s one tool I’ve ___ used. I want to try it!", answer: "never", options: ["never", "ever", "since"], image: "assets/img/toolbox.webp" },
+    { id: "mix-06", lesson: "mix", mode: "scramble", prompt: "Put the words in order.", answer: "Have you ever used a hammer?", words: ["Have", "you", "ever", "used", "a", "hammer?"], image: "assets/img/hammer.webp" },
+  ];
 
   window.PEA_UNIT = {
     meta: { id: "ff5-unit1-tree-house-workshop", title: "Tree House Workshop", titleWords: ["Tree House", "Workshop"], course: "Family and Friends 5 · Unit 1", home: "../../Family-and-Friends.html#book-5" },
@@ -437,6 +431,6 @@
       how: "Answer the question. A right answer builds the next part.",
       finish: "Our tree house is finished!", cheerAll: "Master builder!", cheerSome: "Good building!",
     },
-    questions: Q,
+    questions: QUESTIONS,
   };
 })();

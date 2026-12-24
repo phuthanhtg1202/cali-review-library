@@ -334,98 +334,94 @@
     { step: 2, image: img("story-3"), ask: { q: "[ask:Is] [who:your suitcase] [key:heavy]?", a: "[plain:Yes,] [who:it] [be:is]." }, vi: "Va li của bạn nặng không?", aVi: "Có, nặng." },
   ];
 
-  /* ---------- questions ---------- */
-  const Q = [];
-  const add = (mode, id, lesson, prompt, answer, extra = {}) => Q.push({ id, lesson, mode, prompt, answer, ...extra });
-  const mc = (id, l, prompt, options, extra) => add("mc", id, l, prompt, options[0], { options, ...extra });
-  const tf = (id, l, s, truth, extra) => add("tf", id, l, `True or False: ${s}`, truth ? "True" : "False", extra);
-  const blank = (id, l, prompt, answer, extra) => add("blank", id, l, prompt, answer, extra);
-  const scramble = (id, l, answer, extra) => add("scramble", id, l, "Put the words in order.", answer, { words: answer.split(" "), ...extra });
-
-  mc("l1-01", "1", "What’s this?", ["sunscreen", "shampoo", "soap"], { image: img("sunscreen"), hint: "You put it on in the sun." });
-  mc("l1-02", "1", "What’s this?", ["towel", "swimsuit", "suitcase"], { image: img("towel"), hint: "You dry yourself with it." });
-  mc("l1-03", "1", "What’s this?", ["hairbrush", "toothbrush", "toothpaste"], { image: img("hairbrush"), hint: "It’s for your hair." });
-  mc("l1-04", "1", "You brush your teeth with a toothbrush and ___.", ["toothpaste", "shampoo", "sunscreen"], { hint: "It goes on the toothbrush." });
-  mc("l1-05", "1", "You wash your hair with ___.", ["shampoo", "toothpaste", "a towel"], { image: img("shampoo"), hint: "Hair!" });
-  mc("l1-06", "1", "Who is going to skateboard every day?", ["Leo", "Max", "Dad"], { image: img("story-2"), hint: "Look at picture 2." });
-  tf("l1-07", "1", "Max is going to read books on vacation.", true, { image: img("story-3"), hint: "Read what Max says." });
-  tf("l1-08", "1", "Max has a lot of clothes in his suitcase.", false, { image: img("story-4"), hint: "Look in picture 4." });
-  blank("l1-09", "1", "Wash your hands with water and s___. (It’s for washing.)", "soap", { accept: ["soap"], image: img("soap"), hint: "s _ _ p" });
-  mc("l1-10", "1", "What do you put your clothes in?", ["a suitcase", "a towel", "a hairbrush"], { image: img("suitcase"), hint: "You carry it." });
-  scramble("l1-11", "1", "I can’t wait!", { hint: "Start with I." });
-  mc("l1-12", "1", "Dad says Max’s suitcase is so ___.", ["heavy", "small", "new"], { image: img("story-3"), hint: "Look at Dad’s face." });
-
-  mc("l2-01", "2", "I ___ going to skateboard every day.", ["am", "is", "are"], { image: img("skateboard"), hint: "I goes with am." });
-  mc("l2-02", "2", "He ___ going to play basketball tomorrow.", ["is", "am", "are"], { image: img("play-basketball"), hint: "He, one person." });
-  mc("l2-03", "2", "We ___ going to have a great vacation.", ["are", "is", "am"], { image: img("great-vacation"), hint: "We, more than one." });
-  mc("l2-04", "2", "___ you going to swim in the ocean?", ["Are", "Is", "Am"], { image: img("swim-ocean"), hint: "With you." });
-  mc("l2-05", "2", "Is she going to visit her cousins? Yes, ___.", ["she is", "she does", "she are"], { image: img("visit-cousins"), hint: "Answer with is." });
-  mc("l2-06", "2", "Are they going to swim in the ocean? No, ___.", ["they aren’t", "they isn’t", "they don’t"], { hint: "They + aren’t." });
-  mc("l2-07", "2", "She’s going to ___ a book.", ["read", "reads", "reading"], { image: img("read-book"), hint: "After going to: no s, no ing." });
-  tf("l2-08", "2", "“Are you going to swim? Yes, I are.” is correct.", false, { hint: "I goes with am." });
-  tf("l2-09", "2", "“We’re going to play tennis.” talks about a plan.", true, { hint: "going to = plan." });
-  blank("l2-10", "2", "Is he going to skateboard? No, he ___.", "isn’t", { accept: ["isn't", "isn’t", "is not"], hint: "is + not" });
-  scramble("l2-11", "2", "Are you going to swim in the ocean?", { hint: "Start with Are." });
-  scramble("l2-12", "2", "He’s going to play basketball tomorrow.", { hint: "Start with He’s." });
-
-  mc("l3-01", "3", "What’s she going to take? She’s going to take a ___.", ["camera", "sunscreen", "soap"], { image: img("camera"), hint: "It takes photos." });
-  mc("l3-02", "3", "He’s going to take ___ shampoo.", ["some", "a", "an"], { image: img("shampoo"), hint: "Shampoo is a liquid." });
-  mc("l3-03", "3", "She’s going to take ___ towel.", ["a", "some", "any"], { image: img("towel"), hint: "One towel." });
-  mc("l3-04", "3", "Alex isn’t going to take ___ sunscreen.", ["any", "some", "a"], { image: img("sunscreen"), hint: "A “not” sentence." });
-  mc("l3-05", "3", "Whose suitcase has a camera?", ["Emma’s", "Katie’s", "Tom’s"], { image: img("bag-emma"), hint: "Look at the three suitcases." });
-  mc("l3-06", "3", "What’s Tom going to take?", ["some soap", "a swimsuit", "a camera"], { image: img("bag-tom"), hint: "Open Tom’s bag." });
-  tf("l3-07", "3", "Katie is going to take a swimsuit.", true, { image: img("bag-katie"), hint: "Look in Katie’s bag." });
-  mc("l3-08", "3", "What’s he going to do on the water with a sail?", ["windsurf", "skateboard", "cook"], { image: img("windsurf"), hint: "wind + surf" });
-  blank("l3-09", "3", "I’m going to p___ my suitcase.", "pack", { accept: ["pack"], image: img("pack"), hint: "Put things inside." });
-  scramble("l3-10", "3", "What’s he going to take?", { hint: "Start with What’s." });
-  scramble("l3-11", "3", "I’m going to pack my suitcase.", { hint: "Start with I’m." });
-  mc("l3-12", "3", "We’re going to have a great ___!", ["time", "towel", "soap"], { image: img("great-time"), hint: "Lots of fun." });
-
-  mc("l4-01", "4", "Which word has the oo sound of book?", ["cook", "moon", "boot"], { hint: "Short oo, not long oo." });
-  mc("l4-02", "4", "What’s this?", ["wool", "wood", "hood"], { image: img("wool"), hint: "It comes from sheep." });
-  mc("l4-03", "4", "What’s this?", ["wood", "wool", "book"], { image: img("wood"), hint: "It comes from trees." });
-  mc("l4-04", "4", "What’s this?", ["hood", "cook", "wood"], { image: img("hood"), hint: "It goes on your head." });
-  mc("l4-05", "4", "Which word rhymes with wood?", ["good", "wool", "cook"], { hint: "Same ending sound." });
-  mc("l4-06", "4", "Which word rhymes with book?", ["cook", "wool", "hood"], { hint: "-ook" });
-  tf("l4-07", "4", "Wool and book rhyme.", false, { hint: "wool ends with l, book ends with k." });
-  blank("l4-08", "4", "c___k (someone who makes food)", "cook", { accept: ["cook", "oo"], image: img("cook"), hint: "c + oo + k" });
-  blank("l4-09", "4", "b___k (you read it)", "book", { accept: ["book", "oo"], image: img("book"), hint: "b + oo + k" });
-  mc("l4-10", "4", "Put on your ___.", ["hood", "wood", "book"], { image: img("hood"), hint: "The chant, line 1." });
-  tf("l4-11", "4", "The wool feels good.", true, { image: img("wool"), hint: "The chant." });
-
-  mc("l5-01", "5", "Where is Bruno on vacation?", ["Barcelona", "London", "Hanoi"], { image: img("bruno"), hint: "The first line of the email." });
-  mc("l5-02", "5", "When is Bruno going to visit an aquarium?", ["this afternoon", "tomorrow", "next week"], { image: img("aquarium"), hint: "Paragraph 2." });
-  mc("l5-03", "5", "When is Bruno going to eat seafood?", ["later", "tomorrow", "next week"], { image: img("seafood"), hint: "Paragraph 3." });
-  tf("l5-04", "5", "Bruno is having a bad time.", false, { image: img("bruno"), hint: "fantastic = very good" });
-  tf("l5-05", "5", "Tomorrow they are going to visit a castle.", true, { image: img("castle"), hint: "Tomorrow…" });
-  tf("l5-06", "5", "Tonight Bruno is going to go on the rides.", false, { image: img("tonight"), hint: "What happens tonight?" });
-  mc("l5-07", "5", "Where can you see sharks?", ["at the aquarium", "at the restaurant", "at the castle"], { image: img("aquarium"), hint: "Sea creatures live there." });
-  mc("l5-08", "5", "Who is going to take photos tonight?", ["Dad", "Bruno", "Dan"], { image: img("tonight"), hint: "Paragraph 3." });
-  blank("l5-09", "5", "The day after today is ___.", "tomorrow", { accept: ["tomorrow"], image: img("tomorrow"), hint: "t _ m _ rr _ w" });
-  scramble("l5-10", "5", "We’re going to visit a castle tomorrow.", { hint: "Start with We’re." });
-  mc("l5-11", "5", "Next week Bruno is going to be ___.", ["home", "at the park", "in a castle"], { image: img("next-week"), hint: "The last paragraph." });
-
-  mc("l6-01", "6", "What’s Harry going to do on Monday?", ["visit the zoo", "watch TV", "help his dad"], { image: img("harry"), hint: "Play the recording." });
-  mc("l6-02", "6", "What’s Harry going to do on Tuesday?", ["ride his bike", "play football", "visit the zoo"], { image: img("harry"), hint: "Play the recording." });
-  mc("l6-03", "6", "What’s Harry going to do on Wednesday?", ["help his dad", "watch TV", "ride his bike"], { image: img("harry"), hint: "Play the recording." });
-  mc("l6-04", "6", "What’s Harry going to do on Thursday?", ["watch TV", "help his dad", "play football"], { image: img("harry"), hint: "Play the recording." });
-  mc("l6-05", "6", "What’s Harry going to do on Friday?", ["play football", "watch TV", "visit the zoo"], { image: img("harry"), hint: "Play the recording." });
-  mc("l6-06", "6", "Which one starts a message?", ["Dear Grandma,", "Write soon.", "Bye for now."], { image: img("write-soon"), hint: "At the top." });
-  mc("l6-07", "6", "Which one ends a message?", ["See you soon.", "How are you?", "Hi Sam,"], { image: img("write-soon"), hint: "At the bottom." });
-  tf("l6-08", "6", "“Take care.” goes at the start of an email.", false, { hint: "It says goodbye." });
-  tf("l6-09", "6", "We say “on Monday”.", true, { hint: "on + day" });
-  blank("l6-10", "6", "___ Friday I’m going to play football.", "On", { accept: ["On", "on"], hint: "The word before a day." });
-  scramble("l6-11", "6", "What are you going to do next week?", { hint: "Start with What." });
-
-  mc("mx-01", "mix", "Which one do you use to dry yourself?", ["a towel", "a toothbrush", "a camera"], { image: img("towel"), hint: "Lesson 1." });
-  mc("mx-02", "mix", "What ___ you going to do tonight?", ["are", "is", "am"], { image: img("tonight"), hint: "With you." });
-  mc("mx-03", "mix", "She’s going to take ___ camera.", ["a", "some", "any"], { image: img("camera"), hint: "One camera." });
-  tf("mx-04", "mix", "Bruno is in Barcelona.", true, { image: img("bruno"), hint: "Lesson 5." });
-  scramble("mx-05", "mix", "We’re going to have a great vacation.", { image: img("great-vacation"), hint: "Start with We’re." });
-  mc("mx-06", "mix", "Which word has the short oo sound?", ["wood", "tooth", "spoon"], { hint: "book, wood…" });
-
   const collectIds = [["1", 0], ["1", 1], ["1", 2], ["1", 3], ["1", 4], ["1", 5], ["1", 6], ["1", 7], ["3", 0], ["3", 1], ["4", 0], ["4", 3]];
   const L = (id) => lessons.find((x) => x.id === id);
+
+  /* ---------- questions: one per line. Any question about a reading or a story carries its text in `passage` ---------- */
+  const QUESTIONS = [
+    /* lesson 1 */
+    { id: "l1-01", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "sunscreen", options: ["sunscreen", "shampoo", "soap"], image: "assets/img/sunscreen.webp", hint: "You put it on in the sun." },
+    { id: "l1-02", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "towel", options: ["towel", "swimsuit", "suitcase"], image: "assets/img/towel.webp", hint: "You dry yourself with it." },
+    { id: "l1-03", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "hairbrush", options: ["hairbrush", "toothbrush", "toothpaste"], image: "assets/img/hairbrush.webp", hint: "It’s for your hair." },
+    { id: "l1-04", lesson: "1", mode: "mc", prompt: "You brush your teeth with a toothbrush and ___.", answer: "toothpaste", options: ["toothpaste", "shampoo", "sunscreen"], hint: "It goes on the toothbrush." },
+    { id: "l1-05", lesson: "1", mode: "mc", prompt: "You wash your hair with ___.", answer: "shampoo", options: ["shampoo", "toothpaste", "a towel"], image: "assets/img/shampoo.webp", hint: "Hair!" },
+    { id: "l1-06", lesson: "1", mode: "mc", prompt: "Who is going to skateboard every day?", passage: "Amy: Your suitcase is very big, Leo! Leo: I’m going to skateboard every day.", answer: "Leo", options: ["Leo", "Max", "Dad"], hint: "Look at picture 2." },
+    { id: "l1-07", lesson: "1", mode: "mc", prompt: "What is Max going to do on vacation?", passage: "Dad: Max, your suitcase is so heavy! Max: I’m going to read books on vacation.", answer: "read books", options: ["read books", "skateboard", "play football"], hint: "Read what Max says." },
+    { id: "l1-08", lesson: "1", mode: "tf", prompt: "True or False: There are clothes in Max’s suitcase.", passage: "Mom: Are there any clothes in here? Max: No, there aren’t.", answer: "False", hint: "Read what Max says." },
+    { id: "l1-09", lesson: "1", mode: "blank", prompt: "Wash your hands with water and s___. (It’s for washing.)", answer: "soap", accept: ["soap"], image: "assets/img/soap.webp", hint: "s _ _ p" },
+    { id: "l1-10", lesson: "1", mode: "mc", prompt: "What do you put your clothes in?", answer: "a suitcase", options: ["a suitcase", "a towel", "a hairbrush"], image: "assets/img/suitcase.webp", hint: "You carry it." },
+    { id: "l1-11", lesson: "1", mode: "scramble", prompt: "Put the words in order.", answer: "I can’t wait!", words: ["I", "can’t", "wait!"], hint: "Start with I." },
+    { id: "l1-12", lesson: "1", mode: "mc", prompt: "Why is Max’s suitcase heavy?", passage: "Dad: Max, your suitcase is so heavy! Max: I’m going to read books on vacation. Mom: Are there any clothes in here? Max: No, there aren’t.", answer: "It is full of books.", options: ["It is full of books.", "It is full of clothes.", "It is full of towels."], hint: "What is he going to read?" },
+    /* lesson 2 */
+    { id: "l2-01", lesson: "2", mode: "mc", prompt: "I ___ going to skateboard every day.", answer: "am", options: ["am", "is", "are"], image: "assets/img/skateboard.webp", hint: "I goes with am." },
+    { id: "l2-02", lesson: "2", mode: "mc", prompt: "He ___ going to play basketball tomorrow.", answer: "is", options: ["is", "am", "are"], image: "assets/img/play-basketball.webp", hint: "He, one person." },
+    { id: "l2-03", lesson: "2", mode: "mc", prompt: "We ___ going to have a great vacation.", answer: "are", options: ["are", "is", "am"], image: "assets/img/great-vacation.webp", hint: "We, more than one." },
+    { id: "l2-04", lesson: "2", mode: "mc", prompt: "___ you going to swim in the ocean?", answer: "Are", options: ["Are", "Is", "Am"], image: "assets/img/swim-ocean.webp", hint: "With you." },
+    { id: "l2-05", lesson: "2", mode: "mc", prompt: "Is she going to visit her cousins? Yes, ___.", answer: "she is", options: ["she is", "she does", "she are"], image: "assets/img/visit-cousins.webp", hint: "Answer with is." },
+    { id: "l2-06", lesson: "2", mode: "mc", prompt: "Are they going to swim in the ocean? No, ___.", answer: "they aren’t", options: ["they aren’t", "they isn’t", "they don’t"] },
+    { id: "l2-07", lesson: "2", mode: "mc", prompt: "She’s going to ___ a book.", answer: "read", options: ["read", "reads", "reading"], image: "assets/img/read-book.webp", hint: "After going to: no s, no ing." },
+    { id: "l2-08", lesson: "2", mode: "mc", prompt: "Are you going to swim?", answer: "Yes, I am.", options: ["Yes, I am.", "Yes, I are.", "Yes, I do."], hint: "I → am", image: "assets/img/swim-ocean.webp" },
+    { id: "l2-09", lesson: "2", mode: "mc", prompt: "Which one talks about a plan?", answer: "We’re going to play tennis.", options: ["We’re going to play tennis.", "We played tennis.", "We like tennis."], hint: "going to" },
+    { id: "l2-10", lesson: "2", mode: "blank", prompt: "Is he going to skateboard? No, he ___.", answer: "isn’t", accept: ["isn't", "isn’t", "is not"], hint: "is + not" },
+    { id: "l2-11", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "Are you going to swim in the ocean?", words: ["Are", "you", "going", "to", "swim", "in", "the", "ocean?"], hint: "Start with Are." },
+    { id: "l2-12", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "He’s going to play basketball tomorrow.", words: ["He’s", "going", "to", "play", "basketball", "tomorrow."], hint: "Start with He’s." },
+    /* lesson 3 */
+    { id: "l3-01", lesson: "3", mode: "mc", prompt: "What’s she going to take? She’s going to take a ___.", answer: "camera", options: ["camera", "sunscreen", "soap"], image: "assets/img/camera.webp", hint: "It takes photos." },
+    { id: "l3-02", lesson: "3", mode: "mc", prompt: "He’s going to take ___ shampoo.", answer: "some", options: ["some", "a", "an"], image: "assets/img/shampoo.webp", hint: "Shampoo is a liquid." },
+    { id: "l3-03", lesson: "3", mode: "mc", prompt: "She’s going to take ___ towel.", answer: "a", options: ["a", "some", "any"], image: "assets/img/towel.webp", hint: "One towel." },
+    { id: "l3-04", lesson: "3", mode: "mc", prompt: "Alex isn’t going to take ___ sunscreen.", answer: "any", options: ["any", "some", "a"], image: "assets/img/sunscreen.webp", hint: "A “not” sentence." },
+    { id: "l3-05", lesson: "3", mode: "mc", prompt: "Whose suitcase is it?", passage: "Emma is going to take a camera, some sunscreen and some toothpaste. Katie is going to take a swimsuit, a towel and a hairbrush.", answer: "Emma’s", options: ["Emma’s", "Katie’s", "Tom’s"], image: "assets/img/bag-emma.webp", hint: "Look for the camera." },
+    { id: "l3-06", lesson: "3", mode: "mc", prompt: "What’s Tom going to take?", passage: "Tom is going to take some soap, a toothbrush and some shampoo.", answer: "some soap", options: ["some soap", "a swimsuit", "a camera"], image: "assets/img/bag-tom.webp" },
+    { id: "l3-07", lesson: "3", mode: "tf", prompt: "True or False: Katie is going to take a swimsuit.", passage: "Katie is going to take a swimsuit, a towel and a hairbrush.", answer: "True", image: "assets/img/bag-katie.webp" },
+    { id: "l3-08", lesson: "3", mode: "mc", prompt: "What’s he going to do on the water with a sail?", answer: "windsurf", options: ["windsurf", "skateboard", "cook"], image: "assets/img/windsurf.webp", hint: "wind + surf" },
+    { id: "l3-09", lesson: "3", mode: "blank", prompt: "I’m going to p___ my suitcase.", answer: "pack", accept: ["pack"], image: "assets/img/pack.webp", hint: "Put things inside." },
+    { id: "l3-10", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "What’s he going to take?", words: ["What’s", "he", "going", "to", "take?"], hint: "Start with What’s." },
+    { id: "l3-11", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "I’m going to pack my suitcase.", words: ["I’m", "going", "to", "pack", "my", "suitcase."], hint: "Start with I’m." },
+    { id: "l3-12", lesson: "3", mode: "mc", prompt: "We’re going to have a great ___!", answer: "time", options: ["time", "towel", "soap"], image: "assets/img/great-time.webp", hint: "Lots of fun." },
+    /* lesson 4 */
+    { id: "l4-01", lesson: "4", mode: "mc", prompt: "Which word has the oo sound of book?", answer: "cook", options: ["cook", "moon", "boot"], hint: "Short oo, not long oo." },
+    { id: "l4-02", lesson: "4", mode: "mc", prompt: "What’s this?", answer: "wool", options: ["wool", "wood", "hood"], image: "assets/img/wool.webp", hint: "It comes from sheep." },
+    { id: "l4-03", lesson: "4", mode: "mc", prompt: "What’s this?", answer: "wood", options: ["wood", "wool", "book"], image: "assets/img/wood.webp", hint: "It comes from trees." },
+    { id: "l4-04", lesson: "4", mode: "mc", prompt: "What’s this?", answer: "hood", options: ["hood", "cook", "wood"], image: "assets/img/hood.webp", hint: "It goes on your head." },
+    { id: "l4-05", lesson: "4", mode: "mc", prompt: "Which word rhymes with wood?", answer: "good", options: ["good", "wool", "cook"], hint: "Same ending sound." },
+    { id: "l4-06", lesson: "4", mode: "mc", prompt: "Which word rhymes with book?", answer: "cook", options: ["cook", "wool", "hood"], hint: "-ook" },
+    { id: "l4-07", lesson: "4", mode: "mc", prompt: "Which two words rhyme?", answer: "book and cook", options: ["book and cook", "book and wool", "wood and moon"] },
+    { id: "l4-08", lesson: "4", mode: "blank", prompt: "c___k (someone who makes food)", answer: "cook", accept: ["cook", "oo"], image: "assets/img/cook.webp", hint: "c + oo + k" },
+    { id: "l4-09", lesson: "4", mode: "blank", prompt: "b___k (you read it)", answer: "book", accept: ["book", "oo"], image: "assets/img/book.webp", hint: "b + oo + k" },
+    { id: "l4-10", lesson: "4", mode: "mc", prompt: "Put on your ___.", answer: "hood", options: ["hood", "wood", "book"], image: "assets/img/hood.webp", hint: "The chant, line 1." },
+    { id: "l4-11", lesson: "4", mode: "mc", prompt: "How does the wool feel?", passage: "Put on your hood. The wool feels good.", answer: "good", options: ["good", "bad", "cold"], image: "assets/img/wool.webp", hint: "Read the second line." },
+    /* lesson 5 */
+    { id: "l5-01", lesson: "5", mode: "mc", prompt: "Where is Bruno on vacation?", passage: "Hi Dan, how are you? I’m having a fantastic time in Barcelona!", answer: "Barcelona", options: ["Barcelona", "London", "Hanoi"], hint: "The first line of the email." },
+    { id: "l5-02", lesson: "5", mode: "mc", prompt: "When is Bruno going to visit an aquarium?", passage: "This afternoon we’re going to visit an aquarium. I’m going to see sharks and other sea creatures.", answer: "this afternoon", options: ["this afternoon", "tomorrow", "next week"], hint: "Paragraph 2." },
+    { id: "l5-03", lesson: "5", mode: "mc", prompt: "When is Bruno going to eat seafood?", passage: "This afternoon we’re going to visit an aquarium. I’m going to see sharks and other sea creatures. Later we’re going to eat seafood at a restaurant. Tonight Dad is going to take photos of the city. Tomorrow we’re going to visit a castle and swim in the ocean.", answer: "later", options: ["later", "tomorrow", "next week"], hint: "Paragraph 3." },
+    { id: "l5-04", lesson: "5", mode: "tf", prompt: "True or False: Bruno is having a great time.", passage: "Hi Dan, how are you? I’m having a fantastic time in Barcelona!", answer: "True", hint: "fantastic = very good" },
+    { id: "l5-05", lesson: "5", mode: "tf", prompt: "True or False: Tomorrow they are going to visit a castle.", passage: "Tomorrow we’re going to visit a castle and swim in the ocean.", answer: "True", hint: "Tomorrow…" },
+    { id: "l5-06", lesson: "5", mode: "mc", prompt: "What is Dad going to do tonight?", passage: "Later we’re going to eat seafood at a restaurant. Tonight Dad is going to take photos of the city. Tomorrow we’re going to visit a castle and swim in the ocean. Soon we’re going to go to an amusement park. I’m going to go on all the rides!", answer: "take photos of the city", options: ["take photos of the city", "go on the rides", "visit a castle"], hint: "Find the word Tonight." },
+    { id: "l5-07", lesson: "5", mode: "mc", prompt: "Where can you see sharks?", answer: "at the aquarium", options: ["at the aquarium", "at the restaurant", "at the castle"], image: "assets/img/aquarium.webp", hint: "Sea creatures live there." },
+    { id: "l5-08", lesson: "5", mode: "mc", prompt: "Who is the email from?", passage: "Hi Dan, how are you? I’m having a fantastic time in Barcelona! Next week I’m going to be home. Write soon! Bruno", answer: "Bruno", options: ["Bruno", "Dan", "Dad"], hint: "Read the last word." },
+    { id: "l5-09", lesson: "5", mode: "blank", prompt: "The day after today is ___.", answer: "tomorrow", accept: ["tomorrow"], image: "assets/img/tomorrow.webp", hint: "t _ m _ rr _ w" },
+    { id: "l5-10", lesson: "5", mode: "scramble", prompt: "Put the words in order.", answer: "We’re going to visit a castle tomorrow.", words: ["We’re", "going", "to", "visit", "a", "castle", "tomorrow."], hint: "Start with We’re." },
+    { id: "l5-11", lesson: "5", mode: "mc", prompt: "Next week Bruno is going to be ___.", passage: "Soon we’re going to go to an amusement park. I’m going to go on all the rides! Next week I’m going to be home. Write soon! Bruno", answer: "home", options: ["home", "at the park", "in a castle"], hint: "The last paragraph." },
+    /* lesson 6 */
+    { id: "l6-01", lesson: "6", mode: "mc", prompt: "What’s Harry going to do on Monday?", passage: "What are you going to do next week, Harry? — On Monday I’m going to visit the zoo.", answer: "visit the zoo", options: ["visit the zoo", "watch TV", "help his dad"], hint: "Find Monday." },
+    { id: "l6-02", lesson: "6", mode: "mc", prompt: "What’s Harry going to do on Tuesday?", passage: "On Monday I’m going to visit the zoo. — Great! And on Tuesday? — I’m going to ride my bike.", answer: "ride his bike", options: ["ride his bike", "play football", "visit the zoo"], hint: "Find Tuesday." },
+    { id: "l6-03", lesson: "6", mode: "mc", prompt: "What’s Harry going to do on Wednesday?", passage: "I’m going to ride my bike on Tuesday. — What about Wednesday? — I’m going to help my dad.", answer: "help his dad", options: ["help his dad", "watch TV", "ride his bike"], hint: "Find Wednesday." },
+    { id: "l6-04", lesson: "6", mode: "mc", prompt: "What’s Harry going to do on Thursday?", passage: "On Wednesday I’m going to help my dad. On Thursday I’m going to watch TV.", answer: "watch TV", options: ["watch TV", "help his dad", "play football"], hint: "Find Thursday." },
+    { id: "l6-05", lesson: "6", mode: "mc", prompt: "What’s Harry going to do on Friday?", passage: "On Thursday I’m going to watch TV. — And on Friday? — I’m going to play football!", answer: "play football", options: ["play football", "watch TV", "visit the zoo"], hint: "Find Friday." },
+    { id: "l6-06", lesson: "6", mode: "mc", prompt: "Which one starts a message?", answer: "Dear Grandma,", options: ["Dear Grandma,", "Write soon.", "Bye for now."], hint: "At the top." },
+    { id: "l6-07", lesson: "6", mode: "mc", prompt: "Which one ends a message?", answer: "See you soon.", options: ["See you soon.", "How are you?", "Hi Sam,"], image: "assets/img/write-soon.webp", hint: "At the bottom." },
+    { id: "l6-08", lesson: "6", mode: "mc", prompt: "Where does “Take care.” go in an email?", answer: "at the end", options: ["at the end", "at the start"], image: "assets/img/write-soon.webp" },
+    { id: "l6-09", lesson: "6", mode: "mc", prompt: "I’m going to visit the zoo ___ Monday.", answer: "on", options: ["on", "in", "at"], image: "assets/img/visit-zoo.webp" },
+    { id: "l6-10", lesson: "6", mode: "blank", prompt: "___ Friday I’m going to play football.", answer: "On", accept: ["On", "on"], hint: "The word before a day." },
+    { id: "l6-11", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "What are you going to do next week?", words: ["What", "are", "you", "going", "to", "do", "next", "week?"], hint: "Start with What." },
+    /* mixed */
+    { id: "mx-01", lesson: "mix", mode: "mc", prompt: "Which one do you use to dry yourself?", answer: "a towel", options: ["a towel", "a toothbrush", "a camera"], image: "assets/img/towel.webp", hint: "Lesson 1." },
+    { id: "mx-02", lesson: "mix", mode: "mc", prompt: "What ___ you going to do tonight?", answer: "are", options: ["are", "is", "am"], image: "assets/img/tonight.webp", hint: "With you." },
+    { id: "mx-03", lesson: "mix", mode: "mc", prompt: "She’s going to take ___ camera.", answer: "a", options: ["a", "some", "any"], image: "assets/img/camera.webp", hint: "One camera." },
+    { id: "mx-04", lesson: "mix", mode: "tf", prompt: "True or False: Bruno is on vacation in Barcelona.", passage: "Hi Dan, how are you? I’m having a fantastic time in Barcelona!", answer: "True", hint: "Read the last sentence." },
+    { id: "mx-05", lesson: "mix", mode: "scramble", prompt: "Put the words in order.", answer: "We’re going to have a great vacation.", words: ["We’re", "going", "to", "have", "a", "great", "vacation."], image: "assets/img/great-vacation.webp", hint: "Start with We’re." },
+    { id: "mx-06", lesson: "mix", mode: "mc", prompt: "Which word has the short oo sound?", answer: "wood", options: ["wood", "tooth", "spoon"] },
+  ];
 
   window.PEA_UNIT = {
     meta: { id: "ff3-unit15-sticker-suitcase", title: "Sticker Suitcase", titleWords: ["Sticker", "Suitcase"], course: "Family and Friends 3 · Unit 15", home: "../../Family-and-Friends.html#book-3" },
@@ -468,6 +464,6 @@
       how: "Answer the question. A right answer sticks a new sticker on the suitcase.",
       finish: "Ready to go!", cheerAll: "Sticker star!", cheerSome: "Good collecting!",
     },
-    questions: Q,
+    questions: QUESTIONS,
   };
 })();

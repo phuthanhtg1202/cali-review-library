@@ -125,7 +125,7 @@
     if (p.choices) body = `<div class="answers">${p.choices.map((c) => `<button type="button" class="answer" data-answer="${esc(c)}">${esc(nice(c))}</button>`).join("")}</div>`;
     else if (p.tiles) body = `<div class="built" data-built aria-label="Your sentence"></div><div class="answers">${p.tiles.map((t) => `<button type="button" class="answer" data-tile="${esc(t)}">${esc(nice(t))}</button>`).join("")}</div><button type="button" class="btn small" data-reset>Start again${vi("Làm lại")}</button>`;
     else body = `<div class="answers"><input type="text" aria-label="Your answer" autocomplete="off" data-type><button type="button" class="btn small" data-check>Check${vi("Kiểm tra")}</button></div>`;
-    return `<article class="q" data-q="${esc(q.id)}">${q.image ? `<img class="q-pic" src="${q.image}" alt="">` : ""}<div><p class="q-text">${esc(nice(q.prompt))}</p>${body}<p class="feedback" aria-live="polite"></p></div></article>`;
+    return `<article class="q" data-q="${esc(q.id)}">${q.image ? `<img class="q-pic" src="${q.image}" alt="">` : ""}<div>${q.passage ? `<blockquote>${esc(nice(q.passage))}</blockquote>` : ""}<p class="q-text">${esc(nice(q.prompt))}</p>${body}<p class="feedback" aria-live="polite"></p></div></article>`;
   }
 
   /* ---------- lesson, review, bank, games ---------- */

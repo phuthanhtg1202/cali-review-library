@@ -431,115 +431,103 @@
     },
   ];
 
-  /* ---------- questions ---------- */
-  const Q = [];
-  const add = (lesson, mode, prompt, answer, more = {}) => Q.push({ id: `l${lesson}-${String(Q.filter((q) => q.lesson === lesson).length + 1).padStart(2, "0")}`, lesson, mode, prompt, answer, ...more });
-  const mc = (l, prompt, answer, options, more) => add(l, "mc", prompt, answer, { options, ...more });
-  const tf = (l, prompt, answer, more) => add(l, "tf", `True or False: ${prompt}`, answer ? "True" : "False", more);
-  const blank = (l, prompt, answer, accept, more) => add(l, "blank", prompt, answer, { accept, ...more });
-  const scr = (l, answer, more) => add(l, "scramble", "Put the words in order.", answer, { words: answer.split(" "), ...more });
-
-  // Lesson 1
-  mc("1", "What’s this?", "blender", ["blender", "fridge", "lid"], { image: img("blender") });
-  mc("1", "What’s this?", "fridge", ["fridge", "blender", "milk"], { image: img("fridge") });
-  mc("1", "What’s this?", "mango", ["mango", "strawberry", "milk"], { image: img("mango") });
-  mc("1", "What’s this?", "lid", ["lid", "smoothie", "fridge"], { image: img("lid") });
-  mc("1", "What is he doing? He’s going to ___ the strawberries.", "chop", ["chop", "pour", "drink"], { image: img("chop") });
-  mc("1", "What is she doing? She’s going to ___ the milk.", "pour", ["pour", "peel", "chop"], { image: img("pour") });
-  mc("1", "You put this on top of the blender.", "lid", ["lid", "mango", "milk"]);
-  mc("1", "This is a big cold box in the kitchen. You keep milk in it.", "fridge", ["fridge", "blender", "lid"]);
-  tf("1", "Leo gets the milk from the fridge.", true, { image: img("story-2") });
-  tf("1", "Max peels the mango.", false, { hint: "Amy peels the mango. Max chops the strawberries.", image: img("story-3") });
-  tf("1", "Leo forgot to put the lid on the blender.", true, { image: img("story-4") });
-  mc("1", "Can you help me, please?", "Sure! I’ll chop the strawberries.", ["Sure! I’ll chop the strawberries.", "It’s a blender.", "No, it’s a mango."]);
-  blank("1", "Don’t forget the ___! (on top of the blender)", "lid", ["lid"], { image: img("lid") });
-  scr("1", "Get the milk from the fridge.");
-
-  // Lesson 2
-  mc("2", "Can you help ___, please?", "me", ["me", "I", "my"], { image: img("obj-me") });
-  mc("2", "Leo needs help. Let’s help ___.", "him", ["him", "he", "his"], { image: img("obj-him") });
-  mc("2", "Holly is thirsty. Give ___ a smoothie.", "her", ["her", "she", "him"], { image: img("obj-her") });
-  mc("2", "Here’s the milk. Pour ___ in the blender.", "it", ["it", "them", "him"], { image: img("obj-it") });
-  mc("2", "Here are the strawberries. Chop ___.", "them", ["them", "it", "they"], { image: img("obj-them") });
-  mc("2", "Aunt Sue makes smoothies for Max and me. She makes them for ___.", "us", ["us", "we", "they"], { image: img("obj-us") });
-  mc("2", "Can you help me? Sure! I’ll help ___.", "you", ["you", "I", "your"], { image: img("obj-you") });
-  mc("2", "Max and Amy are here. Give ___ the cups.", "them", ["them", "they", "their"]);
-  tf("2", "“Please help I.” is right.", false, { hint: "After a verb, I becomes me: Please help me." });
-  tf("2", "“Give her a smoothie.” is right.", true);
-  mc("2", "she → ?", "her", ["her", "him", "it"]);
-  blank("2", "we → ___ (after a verb)", "us", ["us"]);
-  blank("2", "Here’s the mango. Peel ___.", "it", ["it"], { image: img("mango") });
-  scr("2", "Can you help me, please?");
-
-  // Lesson 3
-  mc("3", "This is the boy ___ forgot the lid.", "who", ["who", "that", "what"], { image: img("who-boy-lid") });
-  mc("3", "This is the smoothie ___ was in the blender.", "that", ["that", "who", "where"], { image: img("that-smoothie-blender") });
-  mc("3", "This is the girl ___ peeled the mango.", "who", ["who", "that", "where"], { image: img("who-girl-mango") });
-  mc("3", "This is the cat ___ drank the milk!", "that", ["that", "who", "what"], { image: img("that-cat-milk") });
-  mc("3", "This is the woman ___ cleaned the kitchen.", "who", ["who", "that", "where"], { image: img("who-woman-clean") });
-  mc("3", "I want the cup ___ has a straw.", "that", ["that", "who", "where"], { image: img("that-cup-straw") });
-  mc("3", "Which one do you want?", "The one that has a straw.", ["The one that has a straw.", "The one who has a straw.", "Yes, I do."], { image: img("that-cup-straw") });
-  mc("3", "Look at the picture. Who is this?", "the boy who forgot the lid", ["the boy who forgot the lid", "the girl who peeled the mango", "the woman who cleaned the kitchen"], { image: img("who-boy-lid") });
-  tf("3", "We use who for things.", false, { hint: "who for people, that for things." });
-  tf("3", "“This is the cup that has a straw.” is right.", true);
-  tf("3", "“This is the boy who he forgot the lid.” is right.", false, { hint: "who takes the place of he: the boy who forgot the lid." });
-  blank("3", "A firefighter is a person ___ helps people. (who / that)", "who", ["who"], { image: img("firefighter") });
-  scr("3", "This is the boy who forgot the lid.");
-
-  // Lesson 4
-  mc("4", "Which ending?  cam___", "el", ["el", "il"], { image: img("camel"), speak: "camel" });
-  mc("4", "Which ending?  penc___", "il", ["il", "el"], { image: img("pencil"), speak: "pencil" });
-  mc("4", "Which ending?  tow___", "el", ["el", "il"], { image: img("towel"), speak: "towel" });
-  mc("4", "Which ending?  pup___", "il", ["il", "el"], { image: img("pupil"), speak: "pupil" });
-  mc("4", "What’s this?", "tunnel", ["tunnel", "travel", "towel"], { image: img("tunnel") });
-  mc("4", "What are these?", "lentils", ["lentils", "pencils", "camels"], { image: img("lentils") });
-  mc("4", "Which word is spelled right?", "pencil", ["pencil", "pencel", "pensil"]);
-  mc("4", "Which word is spelled right?", "camel", ["camel", "camil", "kamel"]);
-  mc("4", "The month after March is ___.", "April", ["April", "Aprel", "pupil"], { image: img("april") });
-  tf("4", "travel ends with -el.", true, { image: img("travel") });
-  tf("4", "pupil ends with -el.", false, { hint: "p, u, p, i, l: pupil." });
-  blank("4", "tunn___ (a long dark road under a mountain)", "el", ["el", "tunnel"], { image: img("tunnel") });
-  blank("4", "I dry my body with a tow___.", "el", ["el", "towel"], { image: img("towel") });
-
-  // Lesson 5
-  mc("5", "What happened in China in 2008?", "an earthquake", ["an earthquake", "a fire", "a storm"], { image: img("read-lin-1") });
-  mc("5", "How old was Lin Hao?", "nine", ["nine", "fourteen", "twelve"]);
-  mc("5", "What did Lin Hao do?", "He carried two friends to a safe place.", ["He carried two friends to a safe place.", "He woke up his mom and dad.", "He called the firefighters."], { image: img("read-lin-2") });
-  mc("5", "Where did Lin Hao go later?", "the Olympic Games", ["the Olympic Games", "the beach", "the zoo"]);
-  mc("5", "What woke Emilee up?", "the smoke alarm", ["the smoke alarm", "her brother", "an earthquake"], { image: img("read-emilee-2") });
-  mc("5", "Who did Emilee carry out of the house?", "her little brother", ["her little brother", "her friend", "her cat"], { image: img("read-emilee-2") });
-  mc("5", "What’s this?", "smoke", ["smoke", "earthquake", "towel"], { image: img("smoke") });
-  mc("5", "Look at the picture. She is ___.", "asleep", ["asleep", "a hero", "an earthquake"], { image: img("asleep") });
-  tf("5", "Emilee was fourteen years old.", true);
-  tf("5", "Lin Hao’s school collapsed.", true, { image: img("collapse") });
-  tf("5", "Somebody was hurt in Emilee’s house.", false, { hint: "Nobody was hurt." });
-  mc("5", "Lin Hao went back to help his friends. He was ___.", "brave", ["brave", "asleep", "sick"], { image: img("brave") });
-  blank("5", "Emilee ___ her little brother out of the house. (carry)", "carried", ["carried"]);
-  scr("5", "He carried them to a safe place.");
-
-  // Lesson 6
-  mc("6", "Who is this?", "firefighter", ["firefighter", "nurse", "vet"], { image: img("firefighter") });
-  mc("6", "Who is this?", "vet", ["vet", "lifeguard", "firefighter"], { image: img("vet") });
-  mc("6", "Who is this?", "lifeguard", ["lifeguard", "police officer", "nurse"], { image: img("lifeguard") });
-  mc("6", "Who helps sick animals?", "Ms. Green", ["Ms. Green", "Mr. Brown", "Sam"], { image: img("help-animals") });
-  mc("6", "Where does Sam work?", "at the beach", ["at the beach", "in a hospital", "at a fire station"], { image: img("lifeguard") });
-  mc("6", "What does Mrs. Diaz do?", "She looks after people who are sick.", ["She looks after people who are sick.", "She puts out fires.", "She helps swimmers."], { image: img("nurse") });
-  mc("6", "Does she wear a uniform?", "Yes, she does.", ["Yes, she does.", "Yes, she is.", "Yes, she wear."], { image: img("nurse") });
-  mc("6", "___ he work with animals?", "Does", ["Does", "Do", "Is"]);
-  mc("6", "A doctor is a person ___ helps sick people.", "who", ["who", "that", "what"], { image: img("doctor") });
-  tf("6", "“Does he works in a hospital?” is right.", false, { hint: "After Does, the verb has no s: Does he work …?" });
-  tf("6", "Mr. Brown is a firefighter.", true, { image: img("firefighter") });
-  blank("6", "I like my job ___ I help people. (because / so)", "because", ["because"]);
-  scr("6", "Does she wear a uniform?");
-
-  // mixed
-  const mix = (mode, prompt, answer, more) => Q.push({ id: `mix-${String(Q.filter((q) => q.lesson === "mix").length + 1).padStart(2, "0")}`, lesson: "mix", mode, prompt, answer, ...more });
-  mix("mc", "Here are the mangoes. Peel ___.", "them", { options: ["them", "it", "they"], image: img("mango") });
-  mix("mc", "This is the vet ___ helped my dog.", "who", { options: ["who", "that", "where"], image: img("vet") });
-  mix("mc", "Which word ends with -il?", "pencil", { options: ["pencil", "camel", "towel"] });
-  mix("mc", "Emilee was ___ when the fire started.", "asleep", { options: ["asleep", "a hero", "a vet"], image: img("asleep") });
-  mix("mc", "This is the blender ___ made a big mess.", "that", { options: ["that", "who", "him"], image: img("blender") });
-  mix("tf", "True or False: “Can you help I?” is right.", "False", { hint: "After a verb: me. Can you help me?" });
+  /* ---------- questions: one per line. Any question about a reading or a story carries its text in `passage` ---------- */
+  const QUESTIONS = [
+    /* lesson 1 */
+    { id: "l1-01", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "blender", options: ["blender", "fridge", "lid"], image: "assets/img/blender.webp" },
+    { id: "l1-02", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "fridge", options: ["fridge", "blender", "milk"], image: "assets/img/fridge.webp" },
+    { id: "l1-03", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "mango", options: ["mango", "strawberry", "milk"], image: "assets/img/mango.webp" },
+    { id: "l1-04", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "lid", options: ["lid", "smoothie", "fridge"], image: "assets/img/lid.webp" },
+    { id: "l1-05", lesson: "1", mode: "mc", prompt: "What is he doing? He’s going to ___ the strawberries.", answer: "chop", options: ["chop", "pour", "drink"], image: "assets/img/chop.webp" },
+    { id: "l1-06", lesson: "1", mode: "mc", prompt: "What is she doing? She’s going to ___ the milk.", answer: "pour", options: ["pour", "peel", "chop"], image: "assets/img/pour.webp" },
+    { id: "l1-07", lesson: "1", mode: "mc", prompt: "You put this on top of the blender. What is it?", answer: "the lid", options: ["the lid", "the fridge", "the milk"] },
+    { id: "l1-08", lesson: "1", mode: "mc", prompt: "This is a big cold box in the kitchen. You keep milk in it.", answer: "fridge", options: ["fridge", "blender", "lid"] },
+    { id: "l1-09", lesson: "1", mode: "mc", prompt: "Where is the milk?", passage: "Aunt Sue: Get the milk from the fridge, please. Leo: OK! I’ll pour it in the blender.", answer: "in the fridge", options: ["in the fridge", "in the blender", "on the table"], hint: "Read what Aunt Sue says." },
+    { id: "l1-10", lesson: "1", mode: "mc", prompt: "Who chops the strawberries?", passage: "Amy: I’ll peel the mango. Max: And I’ll chop the strawberries.", answer: "Max", options: ["Max", "Amy", "Leo"], hint: "Read the text again." },
+    { id: "l1-11", lesson: "1", mode: "mc", prompt: "What does Leo forget?", passage: "Leo: Ready? One, two, three … go! Amy: Leo, stop! The lid! Aunt Sue: This is the boy who didn’t put the lid on! Leo: Sorry! Can you help me clean up, please?", answer: "the lid", options: ["the lid", "the milk", "the mango"], hint: "Read what Amy says." },
+    { id: "l1-12", lesson: "1", mode: "mc", prompt: "“Can you help me, please?” “___”", answer: "Sure!", options: ["Sure!", "It’s a blender.", "I’m hot."] },
+    { id: "l1-13", lesson: "1", mode: "blank", prompt: "Oh no! What a mess! We forgot to put the ___ on the blender. (cái nắp)", answer: "lid", image: "assets/img/lid.webp", accept: ["lid"] },
+    { id: "l1-14", lesson: "1", mode: "scramble", prompt: "Put the words in order.", answer: "Get the milk from the fridge.", words: ["Get", "the", "milk", "from", "the", "fridge."] },
+    /* lesson 2 */
+    { id: "l2-01", lesson: "2", mode: "mc", prompt: "Can you help ___, please?", answer: "me", options: ["me", "I", "my"], image: "assets/img/obj-me.webp" },
+    { id: "l2-02", lesson: "2", mode: "mc", prompt: "Leo needs help. Let’s help ___.", answer: "him", options: ["him", "he", "his"], image: "assets/img/obj-him.webp" },
+    { id: "l2-03", lesson: "2", mode: "mc", prompt: "Holly is thirsty. Give ___ a smoothie.", answer: "her", options: ["her", "she", "him"], image: "assets/img/obj-her.webp" },
+    { id: "l2-04", lesson: "2", mode: "mc", prompt: "Here’s the milk. Pour ___ in the blender.", answer: "it", options: ["it", "them", "him"], image: "assets/img/obj-it.webp" },
+    { id: "l2-05", lesson: "2", mode: "mc", prompt: "Here are the strawberries. Chop ___.", answer: "them", options: ["them", "it", "they"], image: "assets/img/obj-them.webp" },
+    { id: "l2-06", lesson: "2", mode: "mc", prompt: "Aunt Sue makes smoothies for Max and me. She makes them for ___.", answer: "us", options: ["us", "we", "they"], image: "assets/img/obj-us.webp" },
+    { id: "l2-07", lesson: "2", mode: "mc", prompt: "Can you help me? Sure! I’ll help ___.", answer: "you", options: ["you", "I", "your"], image: "assets/img/obj-you.webp" },
+    { id: "l2-08", lesson: "2", mode: "mc", prompt: "Max and Amy are here. Give ___ the cups.", answer: "them", options: ["them", "they", "their"] },
+    { id: "l2-09", lesson: "2", mode: "mc", prompt: "Which one is right?", answer: "Please help me.", options: ["Please help me.", "Please help I.", "Please help my."], image: "assets/img/obj-me.webp" },
+    { id: "l2-10", lesson: "2", mode: "mc", prompt: "Which one is right?", answer: "Give her a smoothie.", options: ["Give her a smoothie.", "Give she a smoothie.", "Give hers a smoothie."], image: "assets/img/obj-her.webp" },
+    { id: "l2-11", lesson: "2", mode: "mc", prompt: "This is Amy. Can you see ___?", answer: "her", options: ["her", "him", "she"] },
+    { id: "l2-12", lesson: "2", mode: "blank", prompt: "We need help! Please help ___. (we)", answer: "us", accept: ["us"], image: "assets/img/obj-us.webp" },
+    { id: "l2-13", lesson: "2", mode: "blank", prompt: "Here’s the mango. Peel ___.", answer: "it", accept: ["it"], image: "assets/img/mango.webp" },
+    { id: "l2-14", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "Can you help me, please?", words: ["Can", "you", "help", "me,", "please?"] },
+    /* lesson 3 */
+    { id: "l3-01", lesson: "3", mode: "mc", prompt: "This is the boy ___ forgot the lid.", answer: "who", options: ["who", "that", "what"], image: "assets/img/who-boy-lid.webp" },
+    { id: "l3-02", lesson: "3", mode: "mc", prompt: "This is the smoothie ___ was in the blender.", answer: "that", options: ["that", "who", "where"], image: "assets/img/that-smoothie-blender.webp" },
+    { id: "l3-03", lesson: "3", mode: "mc", prompt: "This is the girl ___ peeled the mango.", answer: "who", options: ["who", "that", "where"], image: "assets/img/who-girl-mango.webp" },
+    { id: "l3-04", lesson: "3", mode: "mc", prompt: "This is the cat ___ drank the milk!", answer: "that", options: ["that", "who", "what"], image: "assets/img/that-cat-milk.webp" },
+    { id: "l3-05", lesson: "3", mode: "mc", prompt: "This is the woman ___ cleaned the kitchen.", answer: "who", options: ["who", "that", "where"], image: "assets/img/who-woman-clean.webp" },
+    { id: "l3-06", lesson: "3", mode: "mc", prompt: "I want the cup ___ has a straw.", answer: "that", options: ["that", "who", "where"], image: "assets/img/that-cup-straw.webp" },
+    { id: "l3-07", lesson: "3", mode: "mc", prompt: "Which one do you want?", answer: "The one that has a straw.", options: ["The one that has a straw.", "The one who has a straw.", "Yes, I do."], image: "assets/img/that-cup-straw.webp" },
+    { id: "l3-08", lesson: "3", mode: "mc", prompt: "Look at the picture. Who is this?", answer: "the boy who forgot the lid", options: ["the boy who forgot the lid", "the girl who peeled the mango", "the woman who cleaned the kitchen"], image: "assets/img/who-boy-lid.webp" },
+    { id: "l3-09", lesson: "3", mode: "mc", prompt: "A nurse is a person ___ works in a hospital.", answer: "who", options: ["who", "that", "where"], image: "assets/img/nurse.webp" },
+    { id: "l3-10", lesson: "3", mode: "mc", prompt: "The blender is the thing ___ makes smoothies.", answer: "that", options: ["that", "who", "where"], image: "assets/img/blender.webp" },
+    { id: "l3-11", lesson: "3", mode: "mc", prompt: "Which one is right?", answer: "This is the boy who forgot the lid.", options: ["This is the boy who forgot the lid.", "This is the boy who he forgot the lid.", "This is the boy forgot who the lid."], image: "assets/img/who-boy-lid.webp" },
+    { id: "l3-12", lesson: "3", mode: "blank", prompt: "A firefighter is a person ___ helps people. (who / that)", answer: "who", accept: ["who"], image: "assets/img/firefighter.webp" },
+    { id: "l3-13", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "This is the boy who forgot the lid.", words: ["This", "is", "the", "boy", "who", "forgot", "the", "lid."] },
+    /* lesson 4 */
+    { id: "l4-01", lesson: "4", mode: "mc", prompt: "Which ending?  cam___", answer: "el", options: ["el", "il"], image: "assets/img/camel.webp", speak: "camel" },
+    { id: "l4-02", lesson: "4", mode: "mc", prompt: "Which ending?  penc___", answer: "il", options: ["il", "el"], image: "assets/img/pencil.webp", speak: "pencil" },
+    { id: "l4-03", lesson: "4", mode: "mc", prompt: "Which ending?  tow___", answer: "el", options: ["el", "il"], image: "assets/img/towel.webp", speak: "towel" },
+    { id: "l4-04", lesson: "4", mode: "mc", prompt: "Which ending?  pup___", answer: "il", options: ["il", "el"], image: "assets/img/pupil.webp", speak: "pupil" },
+    { id: "l4-05", lesson: "4", mode: "mc", prompt: "What’s this?", answer: "tunnel", options: ["tunnel", "travel", "towel"], image: "assets/img/tunnel.webp" },
+    { id: "l4-06", lesson: "4", mode: "mc", prompt: "What are these?", answer: "lentils", options: ["lentils", "pencils", "camels"], image: "assets/img/lentils.webp" },
+    { id: "l4-07", lesson: "4", mode: "mc", prompt: "Which word is spelled right?", answer: "pencil", options: ["pencil", "pencel", "pensil"] },
+    { id: "l4-08", lesson: "4", mode: "mc", prompt: "Which word is spelled right?", answer: "camel", options: ["camel", "camil", "kamel"] },
+    { id: "l4-09", lesson: "4", mode: "mc", prompt: "The month after March is ___.", answer: "April", options: ["April", "Aprel", "pupil"], image: "assets/img/april.webp" },
+    { id: "l4-10", lesson: "4", mode: "mc", prompt: "Which word ends with -el?", answer: "travel", options: ["travel", "April", "pencil"], image: "assets/img/travel.webp" },
+    { id: "l4-11", lesson: "4", mode: "mc", prompt: "Which spelling is right?", answer: "pupil", options: ["pupil", "pupel", "pupile"], image: "assets/img/pupil.webp" },
+    { id: "l4-12", lesson: "4", mode: "blank", prompt: "The train goes through a long, dark ___. (đường hầm)", answer: "tunnel", image: "assets/img/tunnel.webp", accept: ["tunnel"], hint: "It ends with el." },
+    { id: "l4-13", lesson: "4", mode: "blank", prompt: "I’m all wet! Can I have a ___? (khăn tắm)", answer: "towel", image: "assets/img/towel.webp", accept: ["towel"], hint: "It ends with el." },
+    /* lesson 5 */
+    { id: "l5-01", lesson: "5", mode: "mc", prompt: "What happened in China in 2008?", passage: "Lin Hao: In 2008, a very strong earthquake hit China. Lin Hao was nine years old. His school collapsed.", answer: "an earthquake", options: ["an earthquake", "a fire", "a storm"] },
+    { id: "l5-02", lesson: "5", mode: "mc", prompt: "How old was Lin Hao?", passage: "Lin Hao: In 2008, a very strong earthquake hit China. Lin Hao was nine years old. His school collapsed.", answer: "nine", options: ["nine", "fourteen", "twelve"] },
+    { id: "l5-03", lesson: "5", mode: "mc", prompt: "What did Lin Hao do?", passage: "Lin Hao: Lin climbed out, but he went back. He carried two of his friends to a safe place. Later, he walked with the Chinese team at the Olympic Games.", answer: "He carried two friends to a safe place.", options: ["He carried two friends to a safe place.", "He woke up his mom and dad.", "He called the firefighters."] },
+    { id: "l5-04", lesson: "5", mode: "mc", prompt: "Where did Lin Hao walk with the Chinese team?", passage: "Lin Hao: Lin climbed out, but he went back. He carried two of his friends to a safe place. Later, he walked with the Chinese team at the Olympic Games.", answer: "at the Olympic Games", options: ["at the Olympic Games", "on the beach", "at his school"], hint: "Read the last sentence." },
+    { id: "l5-05", lesson: "5", mode: "mc", prompt: "What woke Emilee up?", passage: "Emilee: Emilee was fourteen. One night, she was asleep. A fire started in her house, and there was smoke everywhere. Emilee: The smoke alarm woke her up. She woke her mom and dad, and she carried her little brother out of the house. Nobody was hurt.", answer: "the smoke alarm", options: ["the smoke alarm", "her brother", "an earthquake"] },
+    { id: "l5-06", lesson: "5", mode: "mc", prompt: "Who did Emilee carry out of the house?", passage: "Emilee: The smoke alarm woke her up. She woke her mom and dad, and she carried her little brother out of the house. Nobody was hurt.", answer: "her little brother", options: ["her little brother", "her friend", "her cat"] },
+    { id: "l5-07", lesson: "5", mode: "mc", prompt: "What’s this?", answer: "smoke", options: ["smoke", "earthquake", "towel"], image: "assets/img/smoke.webp" },
+    { id: "l5-08", lesson: "5", mode: "mc", prompt: "Look at the picture. She is ___.", answer: "asleep", options: ["asleep", "a hero", "an earthquake"], image: "assets/img/asleep.webp" },
+    { id: "l5-09", lesson: "5", mode: "mc", prompt: "How old was Emilee?", passage: "Emilee: Emilee was fourteen. One night, she was asleep. A fire started in her house, and there was smoke everywhere.", answer: "fourteen", options: ["fourteen", "four", "nine"], hint: "Read the first sentence." },
+    { id: "l5-10", lesson: "5", mode: "mc", prompt: "What happened to Lin Hao’s school?", passage: "Lin Hao: In 2008, a very strong earthquake hit China. Lin Hao was nine years old. His school collapsed.", answer: "It collapsed.", options: ["It collapsed.", "It was on fire.", "It was closed."], hint: "Read the last sentence." },
+    { id: "l5-11", lesson: "5", mode: "tf", prompt: "True or False: Everybody in Emilee’s house was OK.", passage: "Emilee: The smoke alarm woke her up. She woke her mom and dad, and she carried her little brother out of the house. Nobody was hurt.", answer: "True", hint: "Read the last sentence." },
+    { id: "l5-12", lesson: "5", mode: "mc", prompt: "Lin Hao went back to help his friends. He was ___.", answer: "brave", options: ["brave", "asleep", "sick"], image: "assets/img/brave.webp" },
+    { id: "l5-13", lesson: "5", mode: "blank", prompt: "She ___ her little brother out of the house yesterday. (carry)", answer: "carried", accept: ["carried"] },
+    { id: "l5-14", lesson: "5", mode: "scramble", prompt: "Put the words in order.", answer: "He carried them to a safe place.", words: ["He", "carried", "them", "to", "a", "safe", "place."] },
+    /* lesson 6 */
+    { id: "l6-01", lesson: "6", mode: "mc", prompt: "Who is this?", answer: "firefighter", options: ["firefighter", "nurse", "vet"], image: "assets/img/firefighter.webp" },
+    { id: "l6-02", lesson: "6", mode: "mc", prompt: "Who is this?", answer: "vet", options: ["vet", "lifeguard", "firefighter"], image: "assets/img/vet.webp" },
+    { id: "l6-03", lesson: "6", mode: "mc", prompt: "Who is this?", answer: "lifeguard", options: ["lifeguard", "police officer", "nurse"], image: "assets/img/lifeguard.webp" },
+    { id: "l6-04", lesson: "6", mode: "mc", prompt: "Who helps sick animals?", passage: "Mr. Brown: I help people when there’s a fire. Ms. Green: I help cats and dogs that are sick. Mrs. Diaz: I look after people who are sick.", answer: "Ms. Green", options: ["Ms. Green", "Mr. Brown", "Mrs. Diaz"] },
+    { id: "l6-05", lesson: "6", mode: "mc", prompt: "Where does Sam work?", passage: "Hey! I’m Sam. I work at the beach. I help swimmers who are in trouble in the sea.", answer: "at the beach", options: ["at the beach", "in a hospital", "at a fire station"] },
+    { id: "l6-06", lesson: "6", mode: "mc", prompt: "What does Mrs. Diaz do?", passage: "I’m Mrs. Diaz. I work in a hospital, and I look after people who are sick.", answer: "She looks after sick people.", options: ["She looks after sick people.", "She puts out fires.", "She helps swimmers."] },
+    { id: "l6-07", lesson: "6", mode: "mc", prompt: "“Does the nurse wear a uniform?” “___”", answer: "Yes, she does.", options: ["Yes, she does.", "Yes, she is.", "Yes, she wears."], image: "assets/img/nurse.webp" },
+    { id: "l6-08", lesson: "6", mode: "mc", prompt: "___ he work with animals?", answer: "Does", options: ["Does", "Do", "Is"] },
+    { id: "l6-09", lesson: "6", mode: "mc", prompt: "A doctor is a person ___ helps sick people.", answer: "who", options: ["who", "that", "what"], image: "assets/img/doctor.webp" },
+    { id: "l6-10", lesson: "6", mode: "mc", prompt: "Which one is right?", answer: "Does he work in a hospital?", options: ["Does he work in a hospital?", "Does he works in a hospital?", "Do he work in a hospital?"], image: "assets/img/doctor.webp" },
+    { id: "l6-11", lesson: "6", mode: "mc", prompt: "What does Mr. Brown wear?", passage: "Hello! I’m Mr. Brown. I wear a big yellow uniform, and I help people when there’s a fire.", answer: "a big yellow uniform", options: ["a big yellow uniform", "a white hat", "a blue towel"] },
+    { id: "l6-12", lesson: "6", mode: "blank", prompt: "I like my job ___ I help people. (because / so)", answer: "because", accept: ["because"] },
+    { id: "l6-13", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "Does she wear a uniform?", words: ["Does", "she", "wear", "a", "uniform?"] },
+    /* mixed */
+    { id: "mix-01", lesson: "mix", mode: "mc", prompt: "Here are the mangoes. Peel ___.", answer: "them", options: ["them", "it", "they"], image: "assets/img/mango.webp" },
+    { id: "mix-02", lesson: "mix", mode: "mc", prompt: "This is the vet ___ helped my dog.", answer: "who", options: ["who", "that", "where"], image: "assets/img/vet.webp" },
+    { id: "mix-03", lesson: "mix", mode: "mc", prompt: "Which word ends with -il?", answer: "pencil", options: ["pencil", "camel", "towel"] },
+    { id: "mix-04", lesson: "mix", mode: "mc", prompt: "The girl is in bed. She is ___.", answer: "asleep", options: ["asleep", "brave", "a vet"], image: "assets/img/asleep.webp" },
+    { id: "mix-05", lesson: "mix", mode: "mc", prompt: "This is the blender ___ made a big mess.", answer: "that", options: ["that", "who", "him"], image: "assets/img/blender.webp" },
+    { id: "mix-06", lesson: "mix", mode: "mc", prompt: "Which one is right?", answer: "Can you help us?", options: ["Can you help us?", "Can you help we?", "Can you help our?"], image: "assets/img/obj-us.webp" },
+  ];
 
   window.PEA_UNIT = {
     meta: { id: "ff4-unit13-smoothie-stand", title: "The Smoothie Stand", titleWords: ["Smoothie", "Stand"], course: "Family and Friends 4 · Unit 13", unit: "Can you help me?",
@@ -594,6 +582,6 @@
       how: "Answer to add the next scoop.",
       cheerAll: "Smoothies for everyone!", cheerSome: "Keep going!",
     },
-    questions: Q,
+    questions: QUESTIONS,
   };
 })();

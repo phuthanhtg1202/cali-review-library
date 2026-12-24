@@ -367,124 +367,111 @@
     },
   ];
 
-  /* ---------- questions ---------- */
-  const Q = [];
-  let n = 0;
-  const qid = (l) => `l${l}-${String(++n).padStart(2, "0")}`;
-  const mc = (l, prompt, answer, options, x = {}) => Q.push({ id: qid(l), lesson: String(l), mode: "mc", prompt, answer, options, ...x });
-  const tf = (l, prompt, answer, x = {}) => Q.push({ id: qid(l), lesson: String(l), mode: "tf", prompt: `True or False: ${prompt}`, answer, options: ["True", "False"], ...x });
-  const bl = (l, prompt, answer, accept, x = {}) => Q.push({ id: qid(l), lesson: String(l), mode: "blank", prompt, answer, accept: accept || [answer], ...x });
-  const sc = (l, prompt, answer, x = {}) => Q.push({ id: qid(l), lesson: String(l), mode: "scramble", prompt, answer, words: answer.split(" "), ...x });
-
-  /* Lesson 1 */
-  mc(1, "What hair does she have?", "long", ["long", "short", "curly"], { image: img("long"), hint: "It goes down to her waist." });
-  mc(1, "What hair does he have?", "short", ["short", "long", "straight"], { image: img("short") });
-  mc(1, "What hair does he have?", "blond", ["blond", "brown", "black"], { image: img("blond"), hint: "It’s yellow." });
-  mc(1, "What hair does he have?", "brown", ["brown", "blond", "long"], { image: img("brown") });
-  mc(1, "What hair does he have?", "curly", ["curly", "straight", "long"], { image: img("curly"), hint: "Lots of little curls." });
-  mc(1, "What hair does she have?", "straight", ["straight", "curly", "blond"], { image: img("straight") });
-  mc(1, "Who is Rosy’s new friend?", "Alice", ["Alice", "Adam", "Tim"], { image: img("story-1"), hint: "Read panel 1." });
-  mc(1, "Who is Tim’s new friend?", "Adam", ["Adam", "Alice", "Rosy"], { image: img("story-2"), hint: "Read panel 2." });
-  tf(1, "Alice has blue eyes.", "True", { image: img("story-2") });
-  tf(1, "Adam has blue eyes.", "False", { image: img("story-2"), hint: "“He doesn’t have blue eyes.”" });
-  tf(1, "Alice and Adam are brother and sister.", "True", { image: img("story-4") });
-  mc(1, "Rosy and Tim are ___.", "cousins", ["cousins", "brother and sister", "teachers"], { image: img("story-4"), hint: "Read panel 4." });
-  sc(1, "Put the words in order.", "I have a new friend.");
-
-  /* Lesson 2 */
-  mc(2, "He ___ short hair.", "has", ["has", "have", "is"], { image: img("adam"), hint: "He goes with has." });
-  mc(2, "She ___ blue eyes.", "has", ["has", "doesn’t have", "have"], { image: img("alice") });
-  mc(2, "It ___ black eyes.", "has", ["has", "doesn’t have", "are"], { image: img("teddy") });
-  mc(2, "She ___ brown eyes.", "doesn’t have", ["doesn’t have", "has", "don’t has"], { image: img("alice"), hint: "Her eyes are blue." });
-  mc(2, "He ___ blond hair.", "has", ["has", "doesn’t have", "have"], { image: img("blond-boy") });
-  mc(2, "She ___ straight hair.", "has", ["has", "doesn’t have", "have"], { image: img("straight-girl") });
-  mc(2, "It ___ blue eyes.", "doesn’t have", ["doesn’t have", "has", "doesn’t has"], { image: img("teddy-face"), hint: "Look at the bear’s eyes." });
-  mc(2, "He ___ curly hair.", "doesn’t have", ["doesn’t have", "has", "don’t have"], { image: img("black-hair-boy"), hint: "His hair is straight." });
-  tf(2, "doesn’t = does not", "True");
-  tf(2, "We say “He doesn’t has blue eyes.”", "False", { hint: "After doesn’t, say have." });
-  bl(2, "It ___ have long hair. (does not)", "doesn’t", ["doesn’t", "doesn't", "does not"], { image: img("teddy") });
-  sc(2, "Put the words in order.", "She doesn’t have brown eyes.");
-  sc(2, "Put the words in order.", "He has short hair.");
-
-  /* Lesson 3 */
-  mc(3, "What shape is it?", "square", ["square", "circle", "triangle"], { image: img("square") });
-  mc(3, "What shape is it?", "circle", ["circle", "diamond", "rectangle"], { image: img("circle") });
-  mc(3, "What shape is it?", "triangle", ["triangle", "square", "circle"], { image: img("triangle") });
-  mc(3, "What shape is it?", "rectangle", ["rectangle", "square", "diamond"], { image: img("rectangle") });
-  mc(3, "What shape is it?", "diamond", ["diamond", "triangle", "circle"], { image: img("diamond") });
-  mc(3, "A triangle has ___ sides.", "three", ["three", "four", "five"]);
-  mc(3, "A square has ___ sides.", "four", ["four", "three", "two"]);
-  mc(3, "It doesn’t have sides. It’s smooth and round. It’s a ___!", "circle", ["circle", "square", "triangle"], { hint: "Sing the song." });
-  tf(3, "A circle has four sides.", "False", { hint: "It doesn’t have sides." });
-  tf(3, "The four sides of a square are all the same.", "True");
-  bl(3, "It has four sides. They’re all the ___.", "same", ["same"], { hint: "Sing the song." });
-  sc(3, "Put the words in order.", "It has three sides.");
-
-  /* Lesson 4 */
-  mc(4, "Which word has th?", "three", ["three", "ten", "seesaw"], { image: img("three") });
-  mc(4, "Which sound? ba___", "th", ["th", "t", "h"], { image: img("bath") });
-  mc(4, "Which sound? tee___", "th", ["th", "s", "t"], { image: img("teeth") });
-  mc(4, "Which sound? ___eo", "Th", ["Th", "H", "T"], { image: img("theo") });
-  mc(4, "Which sound starts the word for 10?", "t", ["t", "th", "h"], { hint: "ten" });
-  mc(4, "Which sound starts the word for a seesaw?", "s", ["s", "th", "sh"], { image: img("seesaw") });
-  mc(4, "Baby Theo’s in the ___.", "bath", ["bath", "bed", "park"], { image: img("theo-bath") });
-  mc(4, "Baby Theo counts his ___.", "teeth", ["teeth", "toys", "friends"], { image: img("theo-bath") });
-  tf(4, "three starts with th.", "True");
-  tf(4, "ten starts with th.", "False", { hint: "ten starts with t." });
-  bl(4, "One, two, ___.", "three", ["three", "3"]);
-
-  /* Lesson 5 */
-  mc(5, "How many friends are in Katie’s photo?", "four", ["four", "three", "five"], { image: img("park-photo"), hint: "“my four friends”" });
-  mc(5, "Where are they?", "on a roundabout at the park", ["on a roundabout at the park", "at school", "in the bath"], { image: img("park-photo") });
-  mc(5, "Who is Katie’s best friend?", "Emily", ["Emily", "Isabel", "Danny"], { image: img("emily") });
-  mc(5, "Who is five?", "Charlie", ["Charlie", "Danny", "Emily"], { image: img("charlie") });
-  mc(5, "Who has long, blond hair and blue eyes?", "Isabel", ["Isabel", "Emily", "Katie"], { image: img("isabel") });
-  mc(5, "Who has a blue shirt?", "Danny", ["Danny", "Charlie", "Isabel"], { image: img("danny") });
-  mc(5, "Who has very long, straight hair?", "Katie", ["Katie", "Emily", "Isabel"], { image: img("katie") });
-  mc(5, "Emily has ___ hair.", "long, curly, brown", ["long, curly, brown", "short, black", "long, blond"], { image: img("emily") });
-  tf(5, "Charlie is Emily’s little brother.", "True", { image: img("charlie") });
-  tf(5, "Danny is Katie’s brother.", "False", { hint: "He is her cousin." });
-  tf(5, "Isabel is tall.", "True", { image: img("isabel") });
-  bl(5, "Danny is my ___.", "cousin", ["cousin"], { image: img("danny") });
-  sc(5, "Put the words in order.", "Emily is my best friend.");
-
-  /* Lesson 6 */
-  mc(6, "She has long, blond hair. Who is it?", "the girl with the hoop", ["the girl with the hoop", "the boy with the ball", "the girl with the phone"], { image: img("schoolyard"), hint: "Look at the far left." });
-  mc(6, "I have blue eyes. = I ___ have blue eyes. (not)", "don’t", ["don’t", "doesn’t", "not"], { hint: "I goes with don’t." });
-  mc(6, "She has black hair. = She ___ have black hair. (not)", "doesn’t", ["doesn’t", "don’t", "isn’t"], { hint: "She goes with doesn’t." });
-  mc(6, "She has brown eyes. → ?", "She doesn’t have brown eyes.", ["She doesn’t have brown eyes.", "She don’t have brown eyes.", "She doesn’t has brown eyes."]);
-  mc(6, "It has black eyebrows. → ?", "It doesn’t have black eyebrows.", ["It doesn’t have black eyebrows.", "It don’t have black eyebrows.", "It isn’t black eyebrows."], { image: img("eyebrows") });
-  mc(6, "I have two sisters. → ?", "I don’t have two sisters.", ["I don’t have two sisters.", "I doesn’t have two sisters.", "I not have two sisters."], { image: img("sisters") });
-  mc(6, "He has a toy train. → ?", "He doesn’t have a toy train.", ["He doesn’t have a toy train.", "He don’t have a toy train.", "He doesn’t has a toy train."], { image: img("toy-train") });
-  mc(6, "Which letter is missing? n’t = n _ t", "o", ["o", "a", "i"]);
-  tf(6, "don’t = do not", "True");
-  tf(6, "We write “She don’t have long hair.”", "False", { hint: "She goes with doesn’t." });
-  bl(6, "I ___ have a toy train. (do not)", "don’t", ["don’t", "don't", "do not"], { image: img("toy-train") });
-  sc(6, "Put the words in order.", "He doesn’t have a toy train.");
-
-  /* Lesson 7 */
-  mc(7, "What is it?", "hat", ["hat", "coat", "sneakers"], { image: img("hat") });
-  mc(7, "What is it?", "sweater", ["sweater", "jacket", "hat"], { image: img("sweater") });
-  mc(7, "What is it?", "jacket", ["jacket", "sweater", "sneakers"], { image: img("jacket") });
-  mc(7, "What are they?", "sneakers", ["sneakers", "hats", "coats"], { image: img("sneakers") });
-  mc(7, "Mom: Get dressed, now! ___!", "Hurry up", ["Hurry up", "Sorry", "Thank you"], { image: img("kate-bed") });
-  mc(7, "Kate is late. She says: “___ I’m late.”", "Sorry", ["Sorry", "Hurry up", "Please"], { image: img("kate-late") });
-  mc(7, "Mrs. Smith: ___ your hat, please.", "Take off", ["Take off", "Put on", "Get dressed"], { image: img("kate-late"), hint: "Kate is inside now." });
-  mc(7, "It’s cold. ___ your coat, please.", "Put on", ["Put on", "Take off", "Sorry"], { image: img("coat") });
-  mc(7, "Oh, I have my hat ___!", "on", ["on", "off", "please"], { image: img("kate-home"), hint: "She still has it on her head." });
-  tf(7, "take off is the opposite of put on.", "True");
-  tf(7, "On the clothes cube, ✓ means Take off.", "False", { hint: "✓ = Put on." });
-  bl(7, "Kate, take off your shoes, ___.", "please", ["please"], { image: img("kate-home") });
-  sc(7, "Put the words in order.", "Put on your hat, please.");
-
-  /* Mixed */
-  mc("mix", "She has long hair. She ___ short hair.", "doesn’t have", ["doesn’t have", "has", "don’t have"], { image: img("long") });
-  mc("mix", "Which word has th at the end?", "teeth", ["teeth", "three", "Theo"]);
-  tf("mix", "A square and a rectangle both have four sides.", "True");
-
   const L = (id) => lessons.find((x) => x.id === id);
   /* the twelve headshots on the cast list in the big review */
   const collectIds = [["1", 0], ["1", 2], ["1", 4], ["1", 5], ["2", 1], ["2", 2], ["3", 0], ["3", 2], ["4", 0], ["5", 0], ["7", 0], ["7", 2]];
+
+  /* ---------- questions: one per line. Any question about a reading or a story carries its text in `passage` ---------- */
+  const QUESTIONS = [
+    /* lesson 1 */
+    { id: "l1-01", lesson: "1", mode: "mc", prompt: "What hair does she have?", answer: "long", options: ["long", "short", "curly"], image: "assets/img/long.webp", hint: "It goes down to her waist." },
+    { id: "l1-02", lesson: "1", mode: "mc", prompt: "What hair does he have?", answer: "short", options: ["short", "long", "straight"], image: "assets/img/short.webp" },
+    { id: "l1-03", lesson: "1", mode: "mc", prompt: "What hair does he have?", answer: "blond", options: ["blond", "brown", "black"], image: "assets/img/blond.webp", hint: "It’s yellow." },
+    { id: "l1-04", lesson: "1", mode: "mc", prompt: "What hair does he have?", answer: "brown", options: ["brown", "blond", "long"], image: "assets/img/brown.webp" },
+    { id: "l1-05", lesson: "1", mode: "mc", prompt: "What hair does he have?", answer: "curly", options: ["curly", "straight", "long"], image: "assets/img/curly.webp", hint: "Lots of little curls." },
+    { id: "l1-06", lesson: "1", mode: "mc", prompt: "What hair does she have?", answer: "straight", options: ["straight", "curly", "blond"], image: "assets/img/straight.webp" },
+    { id: "l1-07", lesson: "1", mode: "mc", prompt: "Who is Rosy’s new friend?", passage: "Rosy: I have a new friend. Look, this is Alice with her teddy bear. Tim: She has curly hair.", answer: "Alice", options: ["Alice", "Adam", "Tim"], image: "assets/img/story-1.webp", hint: "Read the first sentence." },
+    { id: "l1-08", lesson: "1", mode: "mc", prompt: "Who is Tim’s new friend?", passage: "Rosy: Yes. And she has blue eyes. Tim: My new friend is Adam. He has curly hair, too. But he doesn’t have blue eyes.", answer: "Adam", options: ["Adam", "Alice", "Rosy"], image: "assets/img/story-2.webp", hint: "Read Tim’s words." },
+    { id: "l1-09", lesson: "1", mode: "tf", prompt: "True or False: Alice has blue eyes.", passage: "Rosy: I have a new friend. Look, this is Alice with her teddy bear. Tim: She has curly hair. Rosy: Yes. And she has blue eyes. Tim: My new friend is Adam. He has curly hair, too. But he doesn’t have blue eyes.", answer: "True", image: "assets/img/story-2.webp", hint: "“She” is Alice." },
+    { id: "l1-10", lesson: "1", mode: "tf", prompt: "True or False: Adam has blue eyes.", passage: "Rosy: Yes. And she has blue eyes. Tim: My new friend is Adam. He has curly hair, too. But he doesn’t have blue eyes.", answer: "False", options: ["True", "False"], image: "assets/img/story-2.webp", hint: "“He doesn’t have blue eyes.”" },
+    { id: "l1-11", lesson: "1", mode: "tf", prompt: "True or False: Alice and Adam are brother and sister.", passage: "Tim: Are you friends? Alice and Adam: We’re brother and sister. Rosy: We’re cousins. And now we’re all friends.", answer: "True", options: ["True", "False"], image: "assets/img/story-4.webp" },
+    { id: "l1-12", lesson: "1", mode: "mc", prompt: "Who are cousins?", passage: "Tim: Look over there. It’s Adam. Rosy: He’s with Alice. Tim: Are you friends? Alice and Adam: We’re brother and sister. Rosy: We’re cousins. And now we’re all friends.", answer: "Rosy and Tim", options: ["Rosy and Tim", "Alice and Adam", "Rosy and Alice"], image: "assets/img/story-4.webp", hint: "Read what Rosy says." },
+    { id: "l1-13", lesson: "1", mode: "scramble", prompt: "Put the words in order.", answer: "I have a new friend.", words: ["I", "have", "a", "new", "friend."] },
+    /* lesson 2 */
+    { id: "l2-14", lesson: "2", mode: "mc", prompt: "He ___ short hair.", answer: "has", options: ["has", "have", "is"], image: "assets/img/adam.webp" },
+    { id: "l2-15", lesson: "2", mode: "mc", prompt: "She ___ blue eyes.", answer: "has", options: ["has", "doesn’t have", "have"], image: "assets/img/alice.webp" },
+    { id: "l2-16", lesson: "2", mode: "mc", prompt: "It ___ black eyes.", answer: "has", options: ["has", "doesn’t have", "are"], image: "assets/img/teddy.webp" },
+    { id: "l2-17", lesson: "2", mode: "mc", prompt: "She ___ brown eyes.", answer: "doesn’t have", options: ["doesn’t have", "has", "don’t has"], image: "assets/img/alice.webp", hint: "Her eyes are blue." },
+    { id: "l2-18", lesson: "2", mode: "mc", prompt: "He ___ blond hair.", answer: "has", options: ["has", "doesn’t have", "have"], image: "assets/img/blond-boy.webp" },
+    { id: "l2-19", lesson: "2", mode: "mc", prompt: "She ___ straight hair.", answer: "has", options: ["has", "doesn’t have", "have"], image: "assets/img/straight-girl.webp" },
+    { id: "l2-20", lesson: "2", mode: "mc", prompt: "It ___ blue eyes.", answer: "doesn’t have", options: ["doesn’t have", "has", "doesn’t has"], image: "assets/img/teddy-face.webp", hint: "Look at the bear’s eyes." },
+    { id: "l2-21", lesson: "2", mode: "mc", prompt: "He ___ curly hair.", answer: "doesn’t have", options: ["doesn’t have", "has", "don’t have"], image: "assets/img/black-hair-boy.webp", hint: "His hair is straight." },
+    { id: "l2-22", lesson: "2", mode: "mc", prompt: "The doll ___ have long hair. It has short hair.", answer: "doesn’t", options: ["doesn’t", "don’t", "isn’t"], hint: "Look at “it”." },
+    { id: "l2-23", lesson: "2", mode: "mc", prompt: "Which one is right?", answer: "He doesn’t have blue eyes.", options: ["He doesn’t have blue eyes.", "He doesn’t has blue eyes.", "He don’t have blue eyes."], hint: "doesn’t + have" },
+    { id: "l2-24", lesson: "2", mode: "blank", prompt: "It has short hair. It ___ have long hair.", answer: "doesn’t", image: "assets/img/teddy.webp", accept: ["doesn’t", "doesn't", "does not"], hint: "Look at “it”." },
+    { id: "l2-25", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "She doesn’t have brown eyes.", words: ["She", "doesn’t", "have", "brown", "eyes."] },
+    { id: "l2-26", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "He has short hair.", words: ["He", "has", "short", "hair."] },
+    /* lesson 3 */
+    { id: "l3-27", lesson: "3", mode: "mc", prompt: "What shape is it?", answer: "square", options: ["square", "circle", "triangle"], image: "assets/img/square.webp" },
+    { id: "l3-28", lesson: "3", mode: "mc", prompt: "What shape is it?", answer: "circle", options: ["circle", "diamond", "rectangle"], image: "assets/img/circle.webp" },
+    { id: "l3-29", lesson: "3", mode: "mc", prompt: "What shape is it?", answer: "triangle", options: ["triangle", "square", "circle"], image: "assets/img/triangle.webp" },
+    { id: "l3-30", lesson: "3", mode: "mc", prompt: "What shape is it?", answer: "rectangle", options: ["rectangle", "square", "diamond"], image: "assets/img/rectangle.webp" },
+    { id: "l3-31", lesson: "3", mode: "mc", prompt: "What shape is it?", answer: "diamond", options: ["diamond", "triangle", "circle"], image: "assets/img/diamond.webp" },
+    { id: "l3-32", lesson: "3", mode: "mc", prompt: "A triangle has ___ sides.", answer: "three", options: ["three", "four", "five"] },
+    { id: "l3-33", lesson: "3", mode: "mc", prompt: "A square has ___ sides.", answer: "four", options: ["four", "three", "two"] },
+    { id: "l3-34", lesson: "3", mode: "mc", prompt: "It doesn’t have sides. It’s smooth and round. It’s a ___!", answer: "circle", options: ["circle", "square", "triangle"], hint: "Sing the song." },
+    { id: "l3-35", lesson: "3", mode: "tf", prompt: "True or False: A circle has four sides.", answer: "False", options: ["True", "False"], hint: "It doesn’t have sides." },
+    { id: "l3-36", lesson: "3", mode: "tf", prompt: "True or False: The four sides of a square are all the same.", answer: "True", options: ["True", "False"] },
+    { id: "l3-37", lesson: "3", mode: "blank", prompt: "It has four sides. They’re all the same. It’s a ___.", answer: "square", hint: "It is a shape.", accept: ["square"] },
+    { id: "l3-38", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "It has three sides.", words: ["It", "has", "three", "sides."] },
+    /* lesson 4 */
+    { id: "l4-39", lesson: "4", mode: "mc", prompt: "Which word has th?", answer: "three", options: ["three", "ten", "seesaw"], image: "assets/img/three.webp" },
+    { id: "l4-40", lesson: "4", mode: "mc", prompt: "Which sound? ba___", answer: "th", options: ["th", "t", "h"], image: "assets/img/bath.webp" },
+    { id: "l4-41", lesson: "4", mode: "mc", prompt: "Which sound? tee___", answer: "th", options: ["th", "s", "t"], image: "assets/img/teeth.webp" },
+    { id: "l4-42", lesson: "4", mode: "mc", prompt: "Which sound? ___eo", answer: "Th", options: ["Th", "H", "T"], image: "assets/img/theo.webp" },
+    { id: "l4-43", lesson: "4", mode: "mc", prompt: "Which sound starts the word for 10?", answer: "t", options: ["t", "th", "h"], hint: "ten" },
+    { id: "l4-44", lesson: "4", mode: "mc", prompt: "Which sound starts the word for a seesaw?", answer: "s", options: ["s", "th", "sh"], image: "assets/img/seesaw.webp" },
+    { id: "l4-45", lesson: "4", mode: "mc", prompt: "Where is Baby Theo?", passage: "Baby Theo’s in the bath.", answer: "in the bath", options: ["in the bath", "in bed", "at the park"], image: "assets/img/theo-bath.webp", hint: "Baby Theo’s in …" },
+    { id: "l4-46", lesson: "4", mode: "mc", prompt: "What does Baby Theo count?", passage: "One, two, three. Baby Theo counts his teeth.", answer: "his teeth", options: ["his teeth", "his toys", "his friends"], image: "assets/img/theo-bath.webp", hint: "Baby Theo counts …" },
+    { id: "l4-47", lesson: "4", mode: "tf", prompt: "True or False: three starts with th.", answer: "True", options: ["True", "False"] },
+    { id: "l4-48", lesson: "4", mode: "tf", prompt: "True or False: ten starts with th.", answer: "False", options: ["True", "False"], hint: "ten starts with t." },
+    { id: "l4-49", lesson: "4", mode: "blank", prompt: "One, two, ___.", answer: "three", accept: ["three", "3"] },
+    /* lesson 5 */
+    { id: "l5-50", lesson: "5", mode: "mc", prompt: "How many friends are in Katie’s photo?", passage: "Dear Beth, This is a photo of me with my four friends. We are on a roundabout at the park. All my friends are great.", answer: "four", options: ["four", "three", "five"], image: "assets/img/park-photo.webp", hint: "Read the last sentence." },
+    { id: "l5-51", lesson: "5", mode: "mc", prompt: "Where are they?", passage: "Dear Beth, This is a photo of me with my four friends. We are on a roundabout at the park. All my friends are great.", answer: "on a roundabout at the park", options: ["on a roundabout at the park", "at school", "in the bath"], image: "assets/img/park-photo.webp" },
+    { id: "l5-52", lesson: "5", mode: "mc", prompt: "Who is Katie’s best friend?", passage: "Emily is my best friend. She has brown hair. It’s long and curly. Charlie is Emily’s little brother. He’s five. He’s very short and he has short, black hair.", answer: "Emily", options: ["Emily", "Isabel", "Danny"], image: "assets/img/emily.webp" },
+    { id: "l5-53", lesson: "5", mode: "mc", prompt: "Who is five?", passage: "Emily is my best friend. She has brown hair. It’s long and curly. Charlie is Emily’s little brother. He’s five. He’s very short and he has short, black hair.", answer: "Charlie", options: ["Charlie", "Danny", "Emily"], image: "assets/img/charlie.webp" },
+    { id: "l5-54", lesson: "5", mode: "mc", prompt: "Who has long, blond hair and blue eyes?", passage: "Emily is my best friend. She has brown hair. It’s long and curly. Charlie is Emily’s little brother. He’s five. He’s very short and he has short, black hair. Isabel is a good friend, too. She’s tall and she has long, blond hair. Her eyes are blue.", answer: "Isabel", options: ["Isabel", "Emily", "Katie"], hint: "Find the word blond." },
+    { id: "l5-55", lesson: "5", mode: "mc", prompt: "Who has a blue shirt?", passage: "Isabel is a good friend, too. She’s tall and she has long, blond hair. Her eyes are blue. Danny is my cousin. He’s in the photo, too. He’s tall and he has brown hair and brown eyes. Can you see him? He has a blue shirt.", answer: "Danny", options: ["Danny", "Charlie", "Isabel"], hint: "Read the last sentence." },
+    { id: "l5-56", lesson: "5", mode: "mc", prompt: "Who has very long, straight hair?", passage: "I’m in the photo, too. I have very long, straight hair and brown eyes. Can you see me? Do you have a photo of you and your friends? Please write soon. From, Katie", answer: "Katie", options: ["Katie", "Emily", "Isabel"], hint: "“I” is the girl who writes the letter." },
+    { id: "l5-57", lesson: "5", mode: "mc", prompt: "What is Emily’s hair like?", passage: "Emily is my best friend. She has brown hair. It’s long and curly. Charlie is Emily’s little brother. He’s five. He’s very short and he has short, black hair.", answer: "long, curly and brown", options: ["long, curly and brown", "short and black", "long and blond"], hint: "Read the first three sentences." },
+    { id: "l5-58", lesson: "5", mode: "tf", prompt: "True or False: Charlie is Emily’s little brother.", passage: "Emily is my best friend. She has brown hair. It’s long and curly. Charlie is Emily’s little brother. He’s five. He’s very short and he has short, black hair.", answer: "True", options: ["True", "False"], image: "assets/img/charlie.webp" },
+    { id: "l5-59", lesson: "5", mode: "tf", prompt: "True or False: Danny is Katie’s brother.", passage: "Danny is my cousin. He’s in the photo, too. He’s tall and he has brown hair and brown eyes. Can you see him? He has a blue shirt.", answer: "False", options: ["True", "False"], hint: "He is her cousin." },
+    { id: "l5-60", lesson: "5", mode: "tf", prompt: "True or False: Isabel is tall.", passage: "Isabel is a good friend, too. She’s tall and she has long, blond hair. Her eyes are blue.", answer: "True", options: ["True", "False"], image: "assets/img/isabel.webp" },
+    { id: "l5-61", lesson: "5", mode: "blank", prompt: "Danny is my aunt’s son. He is my ___.", answer: "cousin", image: "assets/img/danny.webp", accept: ["cousin"], hint: "Not my brother." },
+    { id: "l5-62", lesson: "5", mode: "scramble", prompt: "Put the words in order.", answer: "Emily is my best friend.", words: ["Emily", "is", "my", "best", "friend."] },
+    /* lesson 6 */
+    { id: "l6-63", lesson: "6", mode: "mc", prompt: "Who has blond hair?", passage: "Who has blond hair? She has long, blond hair. She has a hoop.", answer: "the girl with the hoop", options: ["the girl with the hoop", "the boy with the ball", "the girl with the phone"], image: "assets/img/schoolyard.webp", hint: "Find the word hoop." },
+    { id: "l6-64", lesson: "6", mode: "mc", prompt: "I have brown eyes. I ___ have blue eyes.", answer: "don’t", options: ["don’t", "doesn’t", "not"], hint: "Look at “I”." },
+    { id: "l6-65", lesson: "6", mode: "mc", prompt: "She has black hair. She ___ have blond hair.", answer: "doesn’t", options: ["doesn’t", "don’t", "isn’t"], hint: "Look at “she”." },
+    { id: "l6-66", lesson: "6", mode: "mc", prompt: "Which one is right?", answer: "She doesn’t have brown eyes.", options: ["She doesn’t have brown eyes.", "She don’t have brown eyes.", "She doesn’t has brown eyes."], hint: "she → doesn’t have" },
+    { id: "l6-67", lesson: "6", mode: "mc", prompt: "Which one is right?", answer: "It doesn’t have black eyebrows.", options: ["It doesn’t have black eyebrows.", "It don’t have black eyebrows.", "It isn’t black eyebrows."], hint: "it → doesn’t have" },
+    { id: "l6-68", lesson: "6", mode: "mc", prompt: "Which one is right?", answer: "I don’t have two sisters.", options: ["I don’t have two sisters.", "I doesn’t have two sisters.", "I not have two sisters."], hint: "I → don’t have" },
+    { id: "l6-69", lesson: "6", mode: "mc", prompt: "Which one is right?", answer: "He doesn’t have a toy train.", options: ["He doesn’t have a toy train.", "He don’t have a toy train.", "He doesn’t has a toy train."], hint: "he → doesn’t have" },
+    { id: "l6-70", lesson: "6", mode: "mc", prompt: "Which letter is missing? n’t = n _ t", answer: "o", options: ["o", "a", "i"] },
+    { id: "l6-71", lesson: "6", mode: "mc", prompt: "Which one is the same as “I don’t have a ball”?", answer: "I do not have a ball.", options: ["I do not have a ball.", "I does not have a ball.", "I am not a ball."], hint: "don’t = do + …" },
+    { id: "l6-72", lesson: "6", mode: "mc", prompt: "They ___ have long hair. They have short hair.", answer: "don’t", options: ["don’t", "doesn’t", "aren’t"], hint: "Look at “they”." },
+    { id: "l6-73", lesson: "6", mode: "blank", prompt: "My brother has a toy train, but I ___ have one.", answer: "don’t", accept: ["don’t", "don't", "do not"], hint: "I → …" },
+    { id: "l6-74", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "He doesn’t have a toy train.", words: ["He", "doesn’t", "have", "a", "toy", "train."] },
+    /* lesson 7 */
+    { id: "l7-75", lesson: "7", mode: "mc", prompt: "What is it?", answer: "hat", options: ["hat", "coat", "sneakers"], image: "assets/img/hat.webp" },
+    { id: "l7-76", lesson: "7", mode: "mc", prompt: "What is it?", answer: "sweater", options: ["sweater", "jacket", "hat"], image: "assets/img/sweater.webp" },
+    { id: "l7-77", lesson: "7", mode: "mc", prompt: "What is it?", answer: "jacket", options: ["jacket", "sweater", "sneakers"], image: "assets/img/jacket.webp" },
+    { id: "l7-78", lesson: "7", mode: "mc", prompt: "What are they?", answer: "sneakers", options: ["sneakers", "hats", "coats"], image: "assets/img/sneakers.webp" },
+    { id: "l7-79", lesson: "7", mode: "mc", prompt: "Mom: You’re late! ___, please!", answer: "Hurry up", options: ["Hurry up", "Sorry", "Thank you"], image: "assets/img/kate-bed.webp", hint: "Be fast!" },
+    { id: "l7-80", lesson: "7", mode: "mc", prompt: "Kate is late. She says: “___ I’m late.”", answer: "Sorry", options: ["Sorry", "Hurry up", "Please"], image: "assets/img/kate-late.webp" },
+    { id: "l7-81", lesson: "7", mode: "mc", prompt: "Mrs. Smith: ___ your hat, please.", answer: "Take off", options: ["Take off", "Put on", "Get dressed"], image: "assets/img/kate-late.webp", hint: "Kate is inside now." },
+    { id: "l7-82", lesson: "7", mode: "mc", prompt: "It’s cold. ___ your coat, please.", answer: "Put on", options: ["Put on", "Take off", "Sorry"], image: "assets/img/coat.webp" },
+    { id: "l7-83", lesson: "7", mode: "mc", prompt: "Oh, I have my hat ___!", answer: "on", options: ["on", "off", "please"], image: "assets/img/kate-home.webp", hint: "She still has it on her head." },
+    { id: "l7-84", lesson: "7", mode: "mc", prompt: "It’s hot now. ___ your coat, please.", answer: "Take off", options: ["Take off", "Put on", "Hurry up"], hint: "You are hot. What do you do?" },
+    { id: "l7-85", lesson: "7", mode: "tf", prompt: "True or False: Mom wants Kate to put on her coat.", passage: "Get dressed. Hurry up, please. Put on your coat, please. It’s cold. OK.", answer: "True", hint: "Read: It’s cold." },
+    { id: "l7-86", lesson: "7", mode: "blank", prompt: "Kate, take off your shoes, ___.", answer: "please", accept: ["please"], image: "assets/img/kate-home.webp" },
+    { id: "l7-87", lesson: "7", mode: "scramble", prompt: "Put the words in order.", answer: "Put on your hat, please.", words: ["Put", "on", "your", "hat,", "please."] },
+    /* mixed */
+    { id: "lmix-88", lesson: "mix", mode: "mc", prompt: "She has long hair. She ___ short hair.", answer: "doesn’t have", options: ["doesn’t have", "has", "don’t have"], image: "assets/img/long.webp" },
+    { id: "lmix-89", lesson: "mix", mode: "mc", prompt: "Which word has th at the end?", answer: "teeth", options: ["teeth", "three", "Theo"] },
+    { id: "lmix-90", lesson: "mix", mode: "tf", prompt: "True or False: A square and a rectangle both have four sides.", answer: "True", options: ["True", "False"] },
+  ];
 
   window.PEA_UNIT = {
     meta: { id: "ff1-unit10-backstage-mirror", title: "Backstage Mirror", titleWords: ["Backstage", "Mirror"], course: "Family and Friends 1, Unit 10" },
@@ -526,6 +513,6 @@
       how: "Answer the question. A right answer puts the next photo on the cast list.",
       finish: "The show can start!", cheerAll: "Star of the show!", cheerSome: "Good work!",
     },
-    questions: Q,
+    questions: QUESTIONS,
   };
 })();

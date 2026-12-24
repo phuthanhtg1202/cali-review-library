@@ -322,90 +322,87 @@
     },
   ];
 
-  /* questions: about 10 per lesson plus a mixed set */
-  const Q = [];
-  const mc = (id, lesson, prompt, options, extra = {}) => Q.push({ id, lesson, mode: "mc", prompt, answer: options[0], options, ...extra });
-  const tf = (id, lesson, prompt, yes, extra = {}) => Q.push({ id, lesson, mode: "tf", prompt: `True or False: ${prompt}`, answer: yes ? "True" : "False", ...extra });
-  const blank = (id, lesson, prompt, answer, accept = [], extra = {}) => Q.push({ id, lesson, mode: "blank", prompt, answer, accept: [...new Set([answer, answer.replace(/’/g, "'"), ...accept])], ...extra });
-  const scramble = (id, lesson, answer, extra = {}) => Q.push({ id, lesson, mode: "scramble", prompt: "Put the words in order.", answer, words: answer.split(" "), ...extra });
-
-  mc("l1-01", "1", "What’s this?", ["a sandcastle", "a boat", "a shell"], { image: img("sandcastle"), hint: "You make it with sand." });
-  mc("l1-02", "1", "What’s this?", ["a crab", "a shell", "a boat"], { image: img("crab"), hint: "It is red and it walks sideways." });
-  mc("l1-03", "1", "What’s this?", ["a shell", "a crab", "a sandcastle"], { image: img("shell"), hint: "You find it on the sand." });
-  mc("l1-04", "1", "What’s this?", ["a boat", "a beach", "a crab"], { image: img("boat"), hint: "It goes on the water." });
-  mc("l1-05", "1", "Blue water, very big:", ["the ocean", "the beach", "a sandcastle"], { image: img("ocean"), hint: "Boats go on it." });
-  mc("l1-06", "1", "Tim says: Let’s make a ___!", ["sandcastle", "crab", "boat"], { image: img("story-1"), hint: "Read panel 1." });
-  mc("l1-07", "1", "Let’s make a sandcastle! — ___", ["That’s a good idea.", "Sorry.", "Wait, Billy!"], { image: img("story-1"), hint: "Rosy says yes." });
-  tf("l1-08", "1", "Billy plays ball with Grandma.", true, { image: img("story-2"), hint: "Read panel 2." });
-  tf("l1-09", "1", "The ball falls on the boat.", false, { image: img("story-3"), hint: "It falls on the sandcastle." });
-  mc("l1-10", "1", "Billy says sorry. Dad says: ___", ["It’s OK.", "Catch!", "Oh no."], { image: img("story-3"), hint: "Dad is not angry." });
-  scramble("l1-11", "1", "Let’s make a sandcastle!", { image: img("sandcastle"), hint: "Start with Let’s." });
-
-  mc("l2-01", "2", "Let’s make a ___.", ["sandcastle", "ice cream", "crab"], { image: img("make-sandcastle"), hint: "Look at the picture." });
-  mc("l2-02", "2", "Let’s swim in the ___.", ["ocean", "house", "living room"], { image: img("swim-ocean"), hint: "Where can you swim?" });
-  mc("l2-03", "2", "Let’s find ___.", ["shells", "a yogurt", "play"], { image: img("find-shells"), hint: "You find them on the sand." });
-  mc("l2-04", "2", "Let’s play ___.", ["ball", "beach", "hat"], { image: img("play-ball"), hint: "It is round." });
-  mc("l2-05", "2", "Let’s play ball. — ___", ["Great. OK!", "Sorry.", "Oh no."], { image: img("play-ball"), hint: "Say yes." });
-  mc("l2-06", "2", "Which is right?", ["Let’s swim.", "Let’s swims.", "Let’s to swim."], { hint: "After Let’s: swim." });
-  tf("l2-07", "2", "“Let’s find shells.” asks a friend to find shells with you.", true, { image: img("find-shells"), hint: "Let’s = let us." });
-  tf("l2-08", "2", "“That’s a good idea.” means no.", false, { hint: "It means yes." });
-  blank("l2-09", "2", "___ play ball!", "Let’s", ["lets", "Let us"], { image: img("play-ball"), hint: "L _ _ ’ s" });
-  scramble("l2-10", "2", "Let’s swim in the ocean.", { image: img("swim-ocean"), hint: "Start with Let’s." });
-
-  mc("l3-01", "3", "What’s this?", ["sunscreen", "a pail", "a bat"], { image: img("sunscreen"), hint: "You put it on your skin." });
-  mc("l3-02", "3", "What’s this?", ["a bat", "a shovel", "an ice pop"], { image: img("bat"), hint: "You hit a ball with it." });
-  mc("l3-03", "3", "What’s this?", ["an ice pop", "a pail", "sunscreen"], { image: img("ice-pop"), hint: "It is cold and sweet." });
-  mc("l3-04", "3", "What’s this?", ["a pail", "a bat", "a shovel"], { image: img("pail"), hint: "You put sand in it." });
-  mc("l3-05", "3", "What’s this?", ["a shovel", "a pail", "a bat"], { image: img("shovel"), hint: "You dig with it." });
-  mc("l3-06", "3", "___ ice pop", ["an", "a", "the"], { image: img("ice-pop"), hint: "ice starts with i." });
-  mc("l3-07", "3", "Don’t forget ___ sunscreen.", ["your", "you", "a"], { image: img("sunscreen"), hint: "Your thing." });
-  tf("l3-08", "3", "In our song, the ice pops are yellow and pink.", true, { image: img("song-2"), hint: "Verse 2." });
-  tf("l3-09", "3", "You dig with a bat.", false, { image: img("shovel"), hint: "You dig with a shovel." });
-  scramble("l3-10", "3", "Don’t forget your sunscreen.", { image: img("sunscreen"), hint: "Start with Don’t." });
-
-  mc("l4-01", "4", "rug: which sound is in the middle?", ["u", "i", "o"], { image: img("rug"), hint: "r-u-g" });
-  mc("l4-02", "4", "bug: which sound is in the middle?", ["u", "o", "i"], { image: img("bug"), hint: "b-u-g" });
-  mc("l4-03", "4", "pin: which sound is in the middle?", ["i", "u", "o"], { image: img("pin"), hint: "p-i-n" });
-  mc("l4-04", "4", "pot: which sound is in the middle?", ["o", "u", "i"], { image: img("pot"), hint: "p-o-t" });
-  mc("l4-05", "4", "Which word has u in the middle?", ["sun", "pin", "pot"], { image: img("sun"), hint: "s-u-n" });
-  mc("l4-06", "4", "s + u + n = ___", ["sun", "son", "sin"], { image: img("sun"), hint: "It is in the sky." });
-  mc("l4-07", "4", "f + u + n = ___", ["fun", "fan", "fin"], { image: img("fun"), hint: "Fun, fun, fun!" });
-  tf("l4-08", "4", "In the chant, the bug is on a red rug.", true, { image: img("chant-1"), hint: "Line 1." });
-  blank("l4-09", "4", "b_g", "u", [], { image: img("bug"), hint: "u, i or o?" });
-  blank("l4-10", "4", "r_g", "u", [], { image: img("rug"), hint: "u, i or o?" });
-
-  mc("l5-01", "5", "Robbie is on vacation with his ___.", ["sister", "brother", "grandpa"], { image: img("robbie-beach"), hint: "Read the first line." });
-  mc("l5-02", "5", "The ocean is ___.", ["blue", "green", "red"], { image: img("ocean"), hint: "Blue and clean." });
-  mc("l5-03", "5", "There are ___ on the beach.", ["crabs", "frisbees", "boats"], { image: img("crab"), hint: "Shells and …" });
-  mc("l5-04", "5", "Robbie likes ___.", ["boats", "trains", "cars"], { image: img("boat"), hint: "I like …!" });
-  mc("l5-05", "5", "Robbie ___ see the ocean from his bedroom.", ["can", "can’t", "has"], { image: img("hotel"), hint: "Read about the hotel." });
-  mc("l5-06", "5", "The beach is long and ___.", ["sandy", "clean", "blue"], { image: img("sandy"), hint: "There is a lot of sand." });
-  tf("l5-07", "5", "Robbie has a new pail and shovel.", true, { image: img("pail"), hint: "Read about the beach." });
-  tf("l5-08", "5", "There is a swimming pool at the hotel.", true, { image: img("swimming-pool"), hint: "Read about the hotel." });
-  tf("l5-09", "5", "Robbie writes the postcard to his mom.", false, { image: img("postcard"), hint: "Hi Ben!" });
-  scramble("l5-10", "5", "We can swim in the ocean.", { image: img("swim-ocean"), hint: "Start with We." });
-
-  mc("l6-01", "6", "Let’s play with a bat and ball. Picture A or B?", ["A", "B"], { image: img("scene-a"), hint: "Look for the bat." });
-  mc("l6-02", "6", "Let’s make a sandcastle. Picture A or B?", ["B", "A"], { image: img("scene-b"), hint: "Look for the sandcastle." });
-  mc("l6-03", "6", "Let’s play frisbee. Picture A or B?", ["A", "B"], { image: img("scene-a"), hint: "Look for the frisbee." });
-  mc("l6-04", "6", "Let’s find crabs and shells. Picture A or B?", ["B", "A"], { image: img("scene-b"), hint: "Look by the rocks." });
-  mc("l6-05", "6", "Let’s run. Which word is the verb?", ["run", "Let’s", "us"], { image: img("run"), hint: "A doing word." });
-  mc("l6-06", "6", "Let’s find shells. Which word is the verb?", ["find", "shells", "Let’s"], { image: img("crabs-shells"), hint: "What do you do?" });
-  mc("l6-07", "6", "Let’s put on sunscreen. Which words are the verb?", ["put on", "sunscreen", "Let’s"], { image: img("put-sunscreen"), hint: "Two words." });
-  mc("l6-08", "6", "Let’s play soccer. — ___", ["Great. OK!", "Sorry.", "Oh no."], { image: img("soccer"), hint: "Say yes." });
-  tf("l6-09", "6", "“walk” is a verb.", true, { image: img("walk"), hint: "You can do it." });
-  tf("l6-10", "6", "“boat” is a verb.", false, { image: img("go-boat"), hint: "go is the verb: Let’s go in a boat." });
-  scramble("l6-11", "6", "Let’s go in a boat.", { image: img("go-boat"), hint: "Start with Let’s." });
-
-  mc("mx-01", "mix", "What’s this?", ["a shell", "a pail", "a rug"], { image: img("shell"), hint: "Lesson 1." });
-  mc("mx-02", "mix", "Let’s ___ in the ocean.", ["swim", "make", "find"], { image: img("swim-ocean"), hint: "Lesson 2." });
-  mc("mx-03", "mix", "I have ___ ice pop.", ["an", "a", "two"], { image: img("ice-pop"), hint: "Lesson 3." });
-  tf("mx-04", "mix", "bug, rug, sun and fun all have u in the middle.", true, { image: img("bug"), hint: "Lesson 4." });
-  mc("mx-05", "mix", "Sorry. — ___", ["It’s OK.", "Catch!", "Let’s play ball."], { image: img("story-3"), hint: "The story." });
-  scramble("mx-06", "mix", "There are shells on the beach.", { image: img("shell"), hint: "Start with There." });
-
   const collectIds = [["1", 0], ["1", 2], ["1", 4], ["1", 5], ["3", 0], ["3", 2], ["3", 3], ["3", 4], ["4", 1], ["4", 2]];
   const L = (id) => lessons.find((x) => x.id === id);
+
+  /* ---------- questions: one per line. Any question about a reading or a story carries its text in `passage` ---------- */
+  const QUESTIONS = [
+    /* lesson 1 */
+    { id: "l1-01", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "a sandcastle", options: ["a sandcastle", "a boat", "a shell"], image: "assets/img/sandcastle.webp", hint: "You make it with sand." },
+    { id: "l1-02", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "a crab", options: ["a crab", "a shell", "a boat"], image: "assets/img/crab.webp", hint: "It is red and it walks sideways." },
+    { id: "l1-03", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "a shell", options: ["a shell", "a crab", "a sandcastle"], image: "assets/img/shell.webp", hint: "You find it on the sand." },
+    { id: "l1-04", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "a boat", options: ["a boat", "a beach", "a crab"], image: "assets/img/boat.webp", hint: "It goes on the water." },
+    { id: "l1-05", lesson: "1", mode: "mc", prompt: "It’s blue and very big. You can swim in it. What is it?", answer: "the ocean", options: ["the ocean", "a pail", "a sandcastle"], image: "assets/img/ocean.webp" },
+    { id: "l1-06", lesson: "1", mode: "mc", prompt: "What does Tim want to make?", passage: "Tim: Come on. Let’s make a sandcastle! Rosy: That’s a good idea.", answer: "a sandcastle", options: ["a sandcastle", "a boat", "a cake"], hint: "Let’s make …" },
+    { id: "l1-07", lesson: "1", mode: "mc", prompt: "Let’s make a sandcastle! — ___", answer: "That’s a good idea.", options: ["That’s a good idea.", "Sorry.", "Wait, Billy!"], image: "assets/img/story-1.webp", hint: "Rosy says yes." },
+    { id: "l1-08", lesson: "1", mode: "tf", prompt: "True or False: Billy plays ball with Grandma.", passage: "Billy: Let’s play ball, Grandma! Grandma: Great. OK! Billy: Catch, Grandma! Grandma: Wait, Billy!", answer: "True", image: "assets/img/story-2.webp", hint: "Read panel 2." },
+    { id: "l1-09", lesson: "1", mode: "tf", prompt: "True or False: Dad is angry with Billy.", passage: "Tim: Oh no. Billy: Sorry. Dad: It’s OK. Let’s make another sandcastle together!", answer: "False", image: "assets/img/story-3.webp", hint: "Read what Dad says." },
+    { id: "l1-10", lesson: "1", mode: "mc", prompt: "What do they do next?", passage: "Tim: Oh no. Billy: Sorry. Dad: It’s OK. Let’s make another sandcastle together! Rosy: Look at our sandcastle now!", answer: "make another sandcastle", options: ["make another sandcastle", "go home", "swim in the ocean"], image: "assets/img/story-3.webp", hint: "Read what Dad says." },
+    { id: "l1-11", lesson: "1", mode: "scramble", prompt: "Put the words in order.", answer: "Let’s make a sandcastle!", words: ["Let’s", "make", "a", "sandcastle!"], image: "assets/img/sandcastle.webp", hint: "Start with Let’s." },
+    /* lesson 2 */
+    { id: "l2-01", lesson: "2", mode: "mc", prompt: "Let’s make a ___.", answer: "sandcastle", options: ["sandcastle", "ice cream", "crab"], image: "assets/img/make-sandcastle.webp", hint: "Look at the picture." },
+    { id: "l2-02", lesson: "2", mode: "mc", prompt: "Let’s swim in the ___.", answer: "ocean", options: ["ocean", "house", "living room"], image: "assets/img/swim-ocean.webp", hint: "Where can you swim?" },
+    { id: "l2-03", lesson: "2", mode: "mc", prompt: "Let’s find ___.", answer: "shells", options: ["shells", "a yogurt", "play"], image: "assets/img/find-shells.webp", hint: "You find them on the sand." },
+    { id: "l2-04", lesson: "2", mode: "mc", prompt: "Let’s play ___.", answer: "ball", options: ["ball", "beach", "hat"], image: "assets/img/play-ball.webp", hint: "It is round." },
+    { id: "l2-05", lesson: "2", mode: "mc", prompt: "Let’s play ball. — ___", answer: "Great. OK!", options: ["Great. OK!", "Sorry.", "Oh no."], image: "assets/img/play-ball.webp", hint: "Say yes." },
+    { id: "l2-06", lesson: "2", mode: "mc", prompt: "Which is right?", answer: "Let’s swim.", options: ["Let’s swim.", "Let’s swims.", "Let’s to swim."] },
+    { id: "l2-07", lesson: "2", mode: "mc", prompt: "Which one asks a friend to play?", answer: "Let’s play ball.", options: ["Let’s play ball.", "I play ball.", "He can play ball."], image: "assets/img/play-ball.webp" },
+    { id: "l2-08", lesson: "2", mode: "mc", prompt: "Let’s find shells! You want to. What do you say?", answer: "That’s a good idea.", options: ["That’s a good idea.", "No, thank you.", "Oh no."], image: "assets/img/find-shells.webp" },
+    { id: "l2-09", lesson: "2", mode: "blank", prompt: "___ play ball!", answer: "Let’s", accept: ["Let’s", "Let's", "lets", "Let us"], image: "assets/img/play-ball.webp", hint: "L _ _ ’ s" },
+    { id: "l2-10", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "Let’s swim in the ocean.", words: ["Let’s", "swim", "in", "the", "ocean."], image: "assets/img/swim-ocean.webp", hint: "Start with Let’s." },
+    /* lesson 3 */
+    { id: "l3-01", lesson: "3", mode: "mc", prompt: "What’s this?", answer: "sunscreen", options: ["sunscreen", "a pail", "a bat"], image: "assets/img/sunscreen.webp", hint: "You put it on your skin." },
+    { id: "l3-02", lesson: "3", mode: "mc", prompt: "What’s this?", answer: "a bat", options: ["a bat", "a shovel", "an ice pop"], image: "assets/img/bat.webp", hint: "You hit a ball with it." },
+    { id: "l3-03", lesson: "3", mode: "mc", prompt: "What’s this?", answer: "an ice pop", options: ["an ice pop", "a pail", "sunscreen"], image: "assets/img/ice-pop.webp", hint: "It is cold and sweet." },
+    { id: "l3-04", lesson: "3", mode: "mc", prompt: "What’s this?", answer: "a pail", options: ["a pail", "a bat", "a shovel"], image: "assets/img/pail.webp", hint: "You put sand in it." },
+    { id: "l3-05", lesson: "3", mode: "mc", prompt: "What’s this?", answer: "a shovel", options: ["a shovel", "a pail", "a bat"], image: "assets/img/shovel.webp", hint: "You dig with it." },
+    { id: "l3-06", lesson: "3", mode: "mc", prompt: "___ ice pop", answer: "an", options: ["an", "a", "the"], image: "assets/img/ice-pop.webp", hint: "ice starts with i." },
+    { id: "l3-07", lesson: "3", mode: "mc", prompt: "It’s very sunny. Put on your ___.", answer: "sunscreen", options: ["sunscreen", "shovel", "bat"], image: "assets/img/sunscreen.webp" },
+    { id: "l3-08", lesson: "3", mode: "tf", prompt: "True or False: The ice pops are yellow and pink.", passage: "Bat and ball, one, two, three! Play with me by the sea! Ice pop, yellow! Ice pop, pink! Yum, yum, yum! Let’s have a drink!", answer: "True", image: "assets/img/song-2.webp", hint: "Find the colors." },
+    { id: "l3-09", lesson: "3", mode: "tf", prompt: "True or False: You dig with a bat.", answer: "False", image: "assets/img/shovel.webp", hint: "You dig with a shovel." },
+    { id: "l3-10", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "Don’t forget your sunscreen.", words: ["Don’t", "forget", "your", "sunscreen."], image: "assets/img/sunscreen.webp", hint: "Start with Don’t." },
+    /* lesson 4 */
+    { id: "l4-01", lesson: "4", mode: "mc", prompt: "rug: which sound is in the middle?", answer: "u", options: ["u", "i", "o"], image: "assets/img/rug.webp", hint: "r-u-g" },
+    { id: "l4-02", lesson: "4", mode: "mc", prompt: "bug: which sound is in the middle?", answer: "u", options: ["u", "o", "i"], image: "assets/img/bug.webp", hint: "b-u-g" },
+    { id: "l4-03", lesson: "4", mode: "mc", prompt: "pin: which sound is in the middle?", answer: "i", options: ["i", "u", "o"], image: "assets/img/pin.webp", hint: "p-i-n" },
+    { id: "l4-04", lesson: "4", mode: "mc", prompt: "pot: which sound is in the middle?", answer: "o", options: ["o", "u", "i"], image: "assets/img/pot.webp", hint: "p-o-t" },
+    { id: "l4-05", lesson: "4", mode: "mc", prompt: "Which word has u in the middle?", answer: "sun", options: ["sun", "pin", "pot"], image: "assets/img/sun.webp", hint: "s-u-n" },
+    { id: "l4-06", lesson: "4", mode: "mc", prompt: "Which word is it? s – u – n", answer: "sun", options: ["sun", "son", "sin"], image: "assets/img/sun.webp" },
+    { id: "l4-07", lesson: "4", mode: "mc", prompt: "Which word is it? f – u – n", answer: "fun", options: ["fun", "fan", "fin"], image: "assets/img/fun.webp" },
+    { id: "l4-08", lesson: "4", mode: "mc", prompt: "Where is the bug?", passage: "A bug, a bug, on my red rug. Hug, hug, hug the little bug!", answer: "on a rug", options: ["on a rug", "in the sun", "in a pot"], image: "assets/img/chant-1.webp", hint: "A bug on my …" },
+    { id: "l4-09", lesson: "4", mode: "blank", prompt: "b_g", answer: "u", accept: ["u"], image: "assets/img/bug.webp", hint: "u, i or o?" },
+    { id: "l4-10", lesson: "4", mode: "blank", prompt: "r_g", answer: "u", accept: ["u"], image: "assets/img/rug.webp", hint: "u, i or o?" },
+    /* lesson 5 */
+    { id: "l5-01", lesson: "5", mode: "mc", prompt: "Who is Robbie on vacation with?", passage: "I’m Robbie. I’m on vacation at the beach with my sister, my mom and my dad.", answer: "his mom, dad and sister", options: ["his mom, dad and sister", "his mom, dad and brother", "his grandma and sister"], hint: "Read to the end." },
+    { id: "l5-02", lesson: "5", mode: "mc", prompt: "What is the ocean like?", passage: "The ocean is blue and clean. We can swim in the ocean. We can go in a boat, too. I like boats!", answer: "blue and clean", options: ["blue and clean", "green and cold", "long and sandy"], hint: "Read the first sentence." },
+    { id: "l5-03", lesson: "5", mode: "mc", prompt: "What is on the beach?", passage: "The beach is long and sandy. I have a new pail and a new shovel. We make sandcastles. There are shells and crabs on the beach. I have a bat and a ball, too.", answer: "shells and crabs", options: ["shells and crabs", "frisbees and boats", "bugs and rugs"], hint: "There are …" },
+    { id: "l5-04", lesson: "5", mode: "mc", prompt: "What does Robbie like?", passage: "The ocean is blue and clean. We can swim in the ocean. We can go in a boat, too. I like boats!", answer: "boats", options: ["boats", "trains", "cars"], hint: "I like …" },
+    { id: "l5-05", lesson: "5", mode: "mc", prompt: "What can Robbie see from his bedroom?", passage: "Our hotel is very nice. I can see the ocean from my bedroom. There is a swimming pool, too.", answer: "the ocean", options: ["the ocean", "the beach games", "a crab"], hint: "I can see …" },
+    { id: "l5-06", lesson: "5", mode: "mc", prompt: "What is the beach like?", passage: "The beach is long and sandy. I have a new pail and a new shovel. We make sandcastles. There are shells and crabs on the beach. I have a bat and a ball, too.", answer: "long and sandy", options: ["long and sandy", "blue and clean", "very small"], hint: "Read the first sentence." },
+    { id: "l5-07", lesson: "5", mode: "tf", prompt: "True or False: Robbie has a new pail and shovel.", passage: "The beach is long and sandy. I have a new pail and a new shovel. We make sandcastles. There are shells and crabs on the beach. I have a bat and a ball, too.", answer: "True", image: "assets/img/pail.webp", hint: "Read about the beach." },
+    { id: "l5-08", lesson: "5", mode: "tf", prompt: "True or False: There is a swimming pool at the hotel.", passage: "Our hotel is very nice. I can see the ocean from my bedroom. There is a swimming pool, too.", answer: "True", image: "assets/img/swimming-pool.webp", hint: "Read about the hotel." },
+    { id: "l5-09", lesson: "5", mode: "tf", prompt: "True or False: Robbie can go in a boat.", passage: "The ocean is blue and clean. We can swim in the ocean. We can go in a boat, too. I like boats!", answer: "True", hint: "We can …" },
+    { id: "l5-10", lesson: "5", mode: "scramble", prompt: "Put the words in order.", answer: "We can swim in the ocean.", words: ["We", "can", "swim", "in", "the", "ocean."], image: "assets/img/swim-ocean.webp", hint: "Start with We." },
+    /* lesson 6 */
+    { id: "l6-01", lesson: "6", mode: "mc", prompt: "Let’s play with a bat and ball. Picture A or B?", answer: "A", options: ["A", "B"], image: "assets/img/scene-a.webp", hint: "Look for the bat." },
+    { id: "l6-02", lesson: "6", mode: "mc", prompt: "Let’s make a sandcastle. Picture A or B?", answer: "B", options: ["B", "A"], image: "assets/img/scene-b.webp", hint: "Look for the sandcastle." },
+    { id: "l6-03", lesson: "6", mode: "mc", prompt: "Let’s play frisbee. Picture A or B?", answer: "A", options: ["A", "B"], image: "assets/img/scene-a.webp", hint: "Look for the frisbee." },
+    { id: "l6-04", lesson: "6", mode: "mc", prompt: "Let’s find crabs and shells. Picture A or B?", answer: "B", options: ["B", "A"], image: "assets/img/scene-b.webp", hint: "Look by the rocks." },
+    { id: "l6-05", lesson: "6", mode: "mc", prompt: "Let’s run. Which word is the verb?", answer: "run", options: ["run", "Let’s", "us"], image: "assets/img/run.webp", hint: "A doing word." },
+    { id: "l6-06", lesson: "6", mode: "mc", prompt: "Let’s find shells. Which word is the verb?", answer: "find", options: ["find", "shells", "Let’s"], image: "assets/img/crabs-shells.webp", hint: "What do you do?" },
+    { id: "l6-07", lesson: "6", mode: "mc", prompt: "Let’s put on sunscreen. Which words are the verb?", answer: "put on", options: ["put on", "sunscreen", "Let’s"], image: "assets/img/put-sunscreen.webp", hint: "Two words." },
+    { id: "l6-08", lesson: "6", mode: "mc", prompt: "Let’s play soccer. — ___", answer: "Great. OK!", options: ["Great. OK!", "Sorry.", "Oh no."], image: "assets/img/soccer.webp", hint: "Say yes." },
+    { id: "l6-09", lesson: "6", mode: "mc", prompt: "Which word is something you do?", answer: "walk", options: ["walk", "beach", "boat"], image: "assets/img/walk.webp" },
+    { id: "l6-10", lesson: "6", mode: "mc", prompt: "Which word is NOT something you do?", answer: "boat", options: ["boat", "run", "swim"], image: "assets/img/go-boat.webp" },
+    { id: "l6-11", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "Let’s go in a boat.", words: ["Let’s", "go", "in", "a", "boat."], image: "assets/img/go-boat.webp", hint: "Start with Let’s." },
+    /* mixed */
+    { id: "mx-01", lesson: "mix", mode: "mc", prompt: "What’s this?", answer: "a shell", options: ["a shell", "a pail", "a rug"], image: "assets/img/shell.webp", hint: "Lesson 1." },
+    { id: "mx-02", lesson: "mix", mode: "mc", prompt: "Let’s ___ in the ocean.", answer: "swim", options: ["swim", "make", "find"], image: "assets/img/swim-ocean.webp", hint: "Lesson 2." },
+    { id: "mx-03", lesson: "mix", mode: "mc", prompt: "I have ___ ice pop.", answer: "an", options: ["an", "a", "two"], image: "assets/img/ice-pop.webp", hint: "Lesson 3." },
+    { id: "mx-04", lesson: "mix", mode: "mc", prompt: "Which three words have u in the middle?", answer: "bug, rug, sun", options: ["bug, rug, sun", "bug, pin, pot", "sun, pot, pig"], image: "assets/img/bug.webp" },
+    { id: "mx-05", lesson: "mix", mode: "mc", prompt: "Sorry. — ___", answer: "It’s OK.", options: ["It’s OK.", "Catch!", "Let’s play ball."], image: "assets/img/story-3.webp", hint: "The story." },
+    { id: "mx-06", lesson: "mix", mode: "scramble", prompt: "Put the words in order.", answer: "There are shells on the beach.", words: ["There", "are", "shells", "on", "the", "beach."], image: "assets/img/shell.webp", hint: "Start with There." },
+  ];
 
   window.PEA_UNIT = {
     meta: { id: "ff1-unit15-crab-club-beach", title: "Crab Club Beach", titleWords: ["Crab Club", "Beach"], course: "Family and Friends 1 · Unit 15", home: "../../Family-and-Friends.html#book-1" },
@@ -448,6 +445,6 @@
       how: "Answer the question. A right answer adds the next piece.",
       finish: "Crab Club star!", cheerAll: "Super sandcastle!", cheerSome: "Good building!",
     },
-    questions: Q,
+    questions: QUESTIONS,
   };
 })();

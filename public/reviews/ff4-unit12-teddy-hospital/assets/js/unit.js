@@ -400,113 +400,101 @@
     },
   ];
 
-  /* ---------- questions ---------- */
-  const Q = [];
-  const add = (lesson, mode, prompt, answer, more = {}) => Q.push({ id: `l${lesson}-${String(Q.filter((q) => q.lesson === lesson).length + 1).padStart(2, "0")}`, lesson, mode, prompt, answer, ...more });
-  const mc = (l, prompt, answer, options, more) => add(l, "mc", prompt, answer, { options, ...more });
-  const tf = (l, prompt, answer, more) => add(l, "tf", `True or False: ${prompt}`, answer ? "True" : "False", more);
-  const blank = (l, prompt, answer, accept, more) => add(l, "blank", prompt, answer, { accept, ...more });
-  const scr = (l, answer, more) => add(l, "scramble", "Put the words in order.", answer, { words: answer.split(" "), ...more });
-
-  // Lesson 1
-  mc("1", "Your head hurts a lot. What do you have?", "a headache", ["a headache", "an earache", "a cough"], { image: img("headache") });
-  mc("1", "Your ear hurts. What do you have?", "an earache", ["an earache", "a sore throat", "a cold"], { image: img("earache") });
-  mc("1", "You eat too many cupcakes. Now you have ___.", "a stomachache", ["a stomachache", "a cough", "an earache"], { image: img("stomachache") });
-  mc("1", "It hurts when you talk. You have ___.", "a sore throat", ["a sore throat", "a headache", "a stomachache"], { image: img("sore-throat") });
-  mc("1", "Your nose is red and you sneeze. You have ___.", "a cold", ["a cold", "an earache", "a headache"], { image: img("cold") });
-  mc("1", "I ___ dizzy.", "feel", ["feel", "have", "am have"], { image: img("feel-dizzy") });
-  mc("1", "I have ___ earache.", "an", ["an", "a", "the"]);
-  mc("1", "What’s ___ matter?", "the", ["the", "a", "an"], { image: img("story-2") });
-  tf("1", "Max eats lots of cupcakes at the party.", true, { image: img("story-1") });
-  tf("1", "Max has an earache and a cough.", false, { image: img("story-2"), hint: "Max has a stomachache and a headache." });
-  tf("1", "Mom gives Max some medicine.", true, { image: img("story-3") });
-  tf("1", "In Holly’s teddy hospital, Teddy has a cold.", true, { image: img("story-4") });
-  blank("1", "I feel ___. (buồn nôn)", "sick", ["sick"], { image: img("feel-sick") });
-  scr("1", "What’s the matter, Max?");
-  scr("1", "I have a sore throat.");
-
-  // Lesson 2
-  mc("2", "I have a stomachache. You ___ drink some water.", "should", ["should", "shouldn’t", "could"], { image: img("drink-water") });
-  mc("2", "I have a sore throat. You ___ eat ice cream.", "shouldn’t", ["shouldn’t", "should", "can"], { image: img("no-ice-cream") });
-  mc("2", "I have a cold. You shouldn’t ___ outside.", "play", ["play", "plays", "to play"], { image: img("no-outside") });
-  mc("2", "I have a headache. What should I do?", "You should go to bed.", ["You should go to bed.", "You should use the computer.", "You shouldn’t go to bed."], { image: img("stay-in-bed") });
-  mc("2", "I have a cough. Should I go to school?", "No, you shouldn’t. You should stay in bed.", ["No, you shouldn’t. You should stay in bed.", "Yes, I have.", "Yes, it is."]);
-  mc("2", "I have a cold. What should I do?", "You should drink water and take medicine.", ["You should drink water and take medicine.", "You should eat lots of candy.", "You shouldn’t drink anything."], { image: img("take-medicine") });
-  mc("2", "You should ___ to the doctor.", "go", ["go", "goes", "going"], { image: img("go-doctor") });
-  tf("2", "You shouldn’t eat lots of cupcakes.", true, { image: img("no-cupcakes") });
-  tf("2", "With a headache, you should use the computer all day.", false, { image: img("no-computer"), hint: "You shouldn’t use the computer. You should go to bed." });
-  tf("2", "shouldn’t means should not.", true);
-  blank("2", "I have an earache. You ___ go to the doctor. (nên)", "should", ["should"], { image: img("go-doctor") });
-  blank("2", "You ___ eat lots of cupcakes. (không nên)", "shouldn’t", ["shouldn’t", "shouldn't", "should not"], { image: img("no-cupcakes") });
-  scr("2", "You should drink some water.");
-  scr("2", "You shouldn’t play outside.");
-
-  // Lesson 3
-  mc("3", "When I was four, I ___ swim.", "could", ["could", "can", "cans"], { image: img("swim") });
-  mc("3", "Max ___ eat his dinner. He had a stomachache.", "couldn’t", ["couldn’t", "could", "can"], { image: img("story-2") });
-  mc("3", "Could you read when you were four? No, I ___.", "couldn’t", ["couldn’t", "could", "can’t read"], { image: img("read") });
-  mc("3", "Could Max walk when he was one? Yes, he ___.", "could", ["could", "couldn’t", "can"], { image: img("walk") });
-  mc("3", "I have a ___. My tooth hurts.", "toothache", ["toothache", "temperature", "stomach"], { image: img("toothache") });
-  mc("3", "The doctor checks his ___. He is very hot.", "temperature", ["temperature", "toothache", "stomach"], { image: img("temperature") });
-  mc("3", "My ___ hurts. I ate too many cupcakes.", "stomach", ["stomach", "temperature", "toothache"], { image: img("stomach") });
-  tf("3", "could is the past of can.", true);
-  tf("3", "Max could talk when he was one.", false, { image: img("talk"), hint: "No, he couldn’t. He could walk." });
-  tf("3", "Max could swim when he was four.", true, { image: img("max-four") });
-  blank("3", "I ___ read when I was two. (chưa thể)", "couldn’t", ["couldn’t", "couldn't", "could not"], { image: img("read") });
-  scr("3", "Could you swim when you were four?");
-  scr("3", "Max couldn’t eat his dinner.");
-
-  // Lesson 4
-  mc("4", "You see this on a birthday cake.", "candle", ["candle", "castle", "cereal"], { image: img("candle") });
-  mc("4", "A king and a queen live in this big old building.", "castle", ["castle", "hospital", "table"], { image: img("castle") });
-  mc("4", "You wear this on your foot in summer.", "sandal", ["sandal", "candle", "animal"], { image: img("sandal") });
-  mc("4", "A dog, a cat and a lion are all this.", "animal", ["animal", "people", "cereal"], { image: img("animal") });
-  mc("4", "You eat this with milk for breakfast.", "cereal", ["cereal", "sandal", "castle"], { image: img("cereal") });
-  mc("4", "Doctors and nurses work here.", "hospital", ["hospital", "castle", "table"], { image: img("hospital") });
-  mc("4", "Which word ends in al?", "animal", ["animal", "table", "candle"]);
-  mc("4", "Which word ends in le?", "people", ["people", "sandal", "hospital"]);
-  tf("4", "castle ends in le.", true, { image: img("castle") });
-  tf("4", "hospital ends in le.", false, { image: img("hospital"), hint: "hospital ends in al." });
-  blank("4", "You put your plates on the t____.", "table", ["table"], { image: img("table") });
-  blank("4", "I wear my s____ at the beach.", "sandal", ["sandal", "sandals"], { image: img("sandal") });
-  scr("4", "People sit at the table.");
-
-  // Lesson 5
-  const P5 = leaflet.paras.map((p) => p.en).join(" ");
-  mc("5", "Walking and swimming make you fit, and they give you more ___.", "energy", ["energy", "sugar", "salt"], { image: img("tip-exercise"), passage: P5 });
-  mc("5", "Candy and chips have too much ___.", "sugar", ["sugar", "calcium", "energy"], { image: img("tip-sugar"), passage: P5 });
-  mc("5", "Which one is a vegetable?", "cabbage", ["cabbage", "chips", "sugar"], { image: img("cabbage") });
-  mc("5", "Milk has lots of ___. It keeps your bones strong.", "calcium", ["calcium", "sugar", "salt"], { image: img("tip-milk"), passage: P5 });
-  mc("5", "Which fish has lots of calcium?", "sardines", ["sardines", "chips", "cabbage"], { image: img("sardine"), passage: P5 });
-  mc("5", "Who gives the tips in the leaflet?", "the school nurse", ["the school nurse", "Max", "a cook"], { passage: [leaflet.intro[0], P5].join(" ") });
-  mc("5", "Exercise keeps you ___.", "fit", ["fit", "sick", "dizzy"], { image: img("fit") });
-  tf("5", "The leaflet says: eat vegetables every day.", true, { image: img("tip-vegetables"), passage: P5 });
-  tf("5", "The leaflet says: eat lots of candy and chips.", false, { image: img("tip-sugar"), passage: P5, hint: "Don’t eat lots of candy and chips." });
-  tf("5", "Milk keeps your teeth and bones strong.", true, { image: img("tip-milk"), passage: P5 });
-  blank("5", "We all want to be fit and h______.", "healthy", ["healthy"], { image: img("healthy") });
-  scr("5", "Get lots of exercise.");
-  scr("5", "Candy has too much sugar.");
-
-  // Lesson 6
-  mc("6", "Milk is good ___ it has lots of calcium.", "because", ["because", "so", "but"], { image: img("tip-milk") });
-  mc("6", "I want to be fit, ___ I go swimming.", "so", ["so", "because", "or"], { image: img("go-swimming") });
-  mc("6", "There is a lot of sugar in candy, so you ___ eat it every day.", "shouldn’t", ["shouldn’t", "should", "could"], { image: img("tip-sugar") });
-  mc("6", "I like to ___ for a walk on Sundays.", "go", ["go", "goes", "went"], { image: img("go-for-a-walk") });
-  mc("6", "What exercise do you do?", "I ride my bike and I go swimming.", ["I ride my bike and I go swimming.", "I have a cold.", "Yes, I could."], { image: img("exercise") });
-  mc("6", "Leo plays soccer ___ it’s fun.", "because", ["because", "so", "and so"], { image: img("leo") });
-  mc("6", "What exercise does Amy do?", "She goes swimming.", ["She goes swimming.", "She plays soccer.", "She goes for a walk."], { image: img("amy") });
-  mc("6", "Who goes for a walk with Grandpa?", "Max", ["Max", "Amy", "Leo"], { image: img("go-for-a-walk") });
-  tf("6", "Amy goes swimming twice a week.", true, { image: img("go-swimming") });
-  tf("6", "Leo plays soccer because he feels sick.", false, { image: img("play-soccer"), hint: "He plays soccer because it’s fun." });
-  blank("6", "I ride my bike every day ___ it gives me energy.", "because", ["because"], { image: img("ride-bike") });
-  scr("6", "What exercise do you do?");
-  scr("6", "I want to be fit, so I go swimming.");
-
-  // Mixed
-  mc("mix", "I have a cold. You ___ take medicine.", "should", ["should", "shouldn’t", "couldn’t"], { image: img("cold") });
-  mc("mix", "When I was one, I ___ read.", "couldn’t", ["couldn’t", "could", "should"], { image: img("max-baby") });
-  mc("mix", "Teddy is in the ___.", "hospital", ["hospital", "castle", "cereal"], { image: img("hospital") });
-  tf("mix", "You should eat lots of chips because they have too much salt.", false, { hint: "You shouldn’t eat lots of chips." });
+  /* ---------- questions: one per line. Any question about a reading or a story carries its text in `passage` ---------- */
+  const QUESTIONS = [
+    /* lesson 1 */
+    { id: "l1-01", lesson: "1", mode: "mc", prompt: "Your head hurts a lot. What do you have?", answer: "a headache", options: ["a headache", "an earache", "a cough"], image: "assets/img/headache.webp" },
+    { id: "l1-02", lesson: "1", mode: "mc", prompt: "Your ear hurts. What do you have?", answer: "an earache", options: ["an earache", "a sore throat", "a cold"], image: "assets/img/earache.webp" },
+    { id: "l1-03", lesson: "1", mode: "mc", prompt: "You eat too many cupcakes. Now you have ___.", answer: "a stomachache", options: ["a stomachache", "a cough", "an earache"], image: "assets/img/stomachache.webp" },
+    { id: "l1-04", lesson: "1", mode: "mc", prompt: "It hurts when you talk. You have ___.", answer: "a sore throat", options: ["a sore throat", "a headache", "a stomachache"], image: "assets/img/sore-throat.webp" },
+    { id: "l1-05", lesson: "1", mode: "mc", prompt: "Your nose is red and you sneeze. You have ___.", answer: "a cold", options: ["a cold", "an earache", "a headache"], image: "assets/img/cold.webp" },
+    { id: "l1-06", lesson: "1", mode: "mc", prompt: "I ___ dizzy.", answer: "feel", options: ["feel", "have", "am have"], image: "assets/img/feel-dizzy.webp" },
+    { id: "l1-07", lesson: "1", mode: "mc", prompt: "I have ___ earache.", answer: "an", options: ["an", "a", "the"] },
+    { id: "l1-08", lesson: "1", mode: "mc", prompt: "You look sad. What’s ___ matter?", answer: "the", options: ["the", "a", "an"], image: "assets/img/story-2.webp" },
+    { id: "l1-09", lesson: "1", mode: "mc", prompt: "How many cupcakes has Max had?", passage: "Max: These cupcakes are yummy! Can I have one more? Holly: Max, that’s your fourth cupcake!", answer: "four", options: ["four", "one", "fourteen"], hint: "Read what Holly says." },
+    { id: "l1-10", lesson: "1", mode: "mc", prompt: "What’s the matter with Max?", passage: "Mom: What’s the matter, Max? You aren’t eating your dinner. Max: I have a stomachache and a headache.", answer: "He has a stomachache and a headache.", options: ["He has a stomachache and a headache.", "He has an earache and a cough.", "He has a cold."], hint: "Read what Max says." },
+    { id: "l1-11", lesson: "1", mode: "mc", prompt: "What must Max do after he takes the medicine?", passage: "Max: I feel sick, and I feel dizzy. Mom: Take this medicine. Then go to bed.", answer: "go to bed", options: ["go to bed", "play outside", "eat a cupcake"], hint: "Read what Mom says." },
+    { id: "l1-12", lesson: "1", mode: "mc", prompt: "What’s the matter with Bunny?", passage: "Holly: Welcome to my teddy hospital! Teddy has a cold and a cough. Max: And Bunny has an earache and a sore throat!", answer: "an earache and a sore throat", options: ["an earache and a sore throat", "a cold and a cough", "a headache"], hint: "Read what Max says." },
+    { id: "l1-13", lesson: "1", mode: "blank", prompt: "I feel ___. (buồn nôn)", answer: "sick", accept: ["sick"], image: "assets/img/feel-sick.webp" },
+    { id: "l1-14", lesson: "1", mode: "scramble", prompt: "Put the words in order.", answer: "What’s the matter, Max?", words: ["What’s", "the", "matter,", "Max?"] },
+    { id: "l1-15", lesson: "1", mode: "scramble", prompt: "Put the words in order.", answer: "I have a sore throat.", words: ["I", "have", "a", "sore", "throat."] },
+    /* lesson 2 */
+    { id: "l2-01", lesson: "2", mode: "mc", prompt: "I have a stomachache. You ___ drink some water.", answer: "should", options: ["should", "shouldn’t", "could"], image: "assets/img/drink-water.webp" },
+    { id: "l2-02", lesson: "2", mode: "mc", prompt: "I have a sore throat. You ___ eat ice cream.", answer: "shouldn’t", options: ["shouldn’t", "should", "can"], image: "assets/img/no-ice-cream.webp" },
+    { id: "l2-03", lesson: "2", mode: "mc", prompt: "I have a cold. You shouldn’t ___ outside.", answer: "play", options: ["play", "plays", "to play"], image: "assets/img/no-outside.webp" },
+    { id: "l2-04", lesson: "2", mode: "mc", prompt: "I have a headache. What should I do?", answer: "You should go to bed.", options: ["You should go to bed.", "You should use the computer.", "You shouldn’t go to bed."], image: "assets/img/stay-in-bed.webp" },
+    { id: "l2-05", lesson: "2", mode: "mc", prompt: "I have a cough. Should I go to school?", answer: "No, you shouldn’t.", options: ["No, you shouldn’t.", "Yes, you have.", "No, you don’t."], image: "assets/img/cough.webp" },
+    { id: "l2-06", lesson: "2", mode: "mc", prompt: "I have a cold. What should I do?", answer: "You should drink water and take medicine.", options: ["You should drink water and take medicine.", "You should eat lots of candy.", "You shouldn’t drink anything."], image: "assets/img/take-medicine.webp" },
+    { id: "l2-07", lesson: "2", mode: "mc", prompt: "You should ___ to the doctor.", answer: "go", options: ["go", "goes", "going"], image: "assets/img/go-doctor.webp" },
+    { id: "l2-08", lesson: "2", mode: "mc", prompt: "You feel sick. What shouldn’t you do?", answer: "eat lots of cupcakes", options: ["eat lots of cupcakes", "drink some water", "go to bed"], image: "assets/img/no-cupcakes.webp" },
+    { id: "l2-09", lesson: "2", mode: "tf", prompt: "True or False: You have a headache. You should rest.", answer: "True", image: "assets/img/stay-in-bed.webp" },
+    { id: "l2-10", lesson: "2", mode: "mc", prompt: "You have a cold. You ___ play outside. (should not)", answer: "shouldn’t", options: ["shouldn’t", "shouldnt", "don’t should"], image: "assets/img/no-outside.webp" },
+    { id: "l2-11", lesson: "2", mode: "blank", prompt: "I have an earache. You ___ go to the doctor. (nên)", answer: "should", accept: ["should"], image: "assets/img/go-doctor.webp" },
+    { id: "l2-12", lesson: "2", mode: "blank", prompt: "You ___ eat lots of cupcakes. (không nên)", answer: "shouldn’t", accept: ["shouldn’t", "shouldn't", "should not"], image: "assets/img/no-cupcakes.webp" },
+    { id: "l2-13", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "You should drink some water.", words: ["You", "should", "drink", "some", "water."] },
+    { id: "l2-14", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "You shouldn’t play outside.", words: ["You", "shouldn’t", "play", "outside."] },
+    /* lesson 3 */
+    { id: "l3-01", lesson: "3", mode: "mc", prompt: "When I was four, I ___ swim.", answer: "could", options: ["could", "can", "cans"], image: "assets/img/swim.webp" },
+    { id: "l3-02", lesson: "3", mode: "mc", prompt: "Max ___ eat his dinner. He had a stomachache.", answer: "couldn’t", options: ["couldn’t", "could", "can"] },
+    { id: "l3-03", lesson: "3", mode: "mc", prompt: "Could you read when you were four? No, I ___.", answer: "couldn’t", options: ["couldn’t", "could", "can’t read"], image: "assets/img/read.webp" },
+    { id: "l3-04", lesson: "3", mode: "mc", prompt: "Could Max walk when he was one? Yes, he ___.", answer: "could", options: ["could", "couldn’t", "can"], image: "assets/img/walk.webp" },
+    { id: "l3-05", lesson: "3", mode: "mc", prompt: "I have a ___. My tooth hurts.", answer: "toothache", options: ["toothache", "temperature", "stomach"], image: "assets/img/toothache.webp" },
+    { id: "l3-06", lesson: "3", mode: "mc", prompt: "The doctor checks his ___. He is very hot.", answer: "temperature", options: ["temperature", "toothache", "stomach"], image: "assets/img/temperature.webp" },
+    { id: "l3-07", lesson: "3", mode: "mc", prompt: "My ___ hurts. I ate too many cupcakes.", answer: "stomach", options: ["stomach", "temperature", "toothache"], image: "assets/img/stomach.webp" },
+    { id: "l3-08", lesson: "3", mode: "mc", prompt: "Now I can swim. When I was one, I ___ swim.", answer: "couldn’t", options: ["couldn’t", "can’t", "could"], image: "assets/img/swim.webp" },
+    { id: "l3-09", lesson: "3", mode: "mc", prompt: "What could Max do when he was one?", passage: "Max could walk when he was one. He couldn’t talk. He could swim when he was four.", answer: "walk", options: ["walk", "talk", "read"], hint: "Read the first sentence." },
+    { id: "l3-10", lesson: "3", mode: "mc", prompt: "When could Max swim?", passage: "Max could walk when he was one. He couldn’t talk. He could swim when he was four.", answer: "when he was four", options: ["when he was four", "when he was one", "when he was two"], hint: "Find the word swim." },
+    { id: "l3-11", lesson: "3", mode: "blank", prompt: "I ___ read when I was two. (chưa thể)", answer: "couldn’t", accept: ["couldn’t", "couldn't", "could not"], image: "assets/img/read.webp" },
+    { id: "l3-12", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "Could you swim when you were four?", words: ["Could", "you", "swim", "when", "you", "were", "four?"] },
+    { id: "l3-13", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "Max couldn’t eat his dinner.", words: ["Max", "couldn’t", "eat", "his", "dinner."] },
+    /* lesson 4 */
+    { id: "l4-01", lesson: "4", mode: "mc", prompt: "You see this on a birthday cake.", answer: "candle", options: ["candle", "castle", "cereal"], image: "assets/img/candle.webp" },
+    { id: "l4-02", lesson: "4", mode: "mc", prompt: "A king and a queen live in this big old building.", answer: "castle", options: ["castle", "hospital", "table"], image: "assets/img/castle.webp" },
+    { id: "l4-03", lesson: "4", mode: "mc", prompt: "You wear this on your foot in summer.", answer: "sandal", options: ["sandal", "candle", "animal"], image: "assets/img/sandal.webp" },
+    { id: "l4-04", lesson: "4", mode: "mc", prompt: "A dog, a cat and a lion are all this.", answer: "animal", options: ["animal", "people", "cereal"], image: "assets/img/animal.webp" },
+    { id: "l4-05", lesson: "4", mode: "mc", prompt: "You eat this with milk for breakfast.", answer: "cereal", options: ["cereal", "sandal", "castle"], image: "assets/img/cereal.webp" },
+    { id: "l4-06", lesson: "4", mode: "mc", prompt: "Doctors and nurses work here.", answer: "hospital", options: ["hospital", "castle", "table"], image: "assets/img/hospital.webp" },
+    { id: "l4-07", lesson: "4", mode: "mc", prompt: "Which word ends in al?", answer: "animal", options: ["animal", "table", "candle"] },
+    { id: "l4-08", lesson: "4", mode: "mc", prompt: "Which word ends in le?", answer: "people", options: ["people", "sandal", "hospital"] },
+    { id: "l4-09", lesson: "4", mode: "mc", prompt: "Which spelling is right?", answer: "castle", options: ["castle", "castal", "cassel"], image: "assets/img/castle.webp" },
+    { id: "l4-10", lesson: "4", mode: "mc", prompt: "Which spelling is right?", answer: "hospital", options: ["hospital", "hospitle", "hospitel"], image: "assets/img/hospital.webp" },
+    { id: "l4-11", lesson: "4", mode: "blank", prompt: "Please put the plates on the ___. (cái bàn)", answer: "table", image: "assets/img/table.webp", accept: ["table"], hint: "It ends with le." },
+    { id: "l4-12", lesson: "4", mode: "blank", prompt: "Where is my other ___? I want to go to the beach. (dép quai hậu)", answer: "sandal", image: "assets/img/sandal.webp", accept: ["sandal"], hint: "It ends with al." },
+    { id: "l4-13", lesson: "4", mode: "scramble", prompt: "Put the words in order.", answer: "People sit at the table.", words: ["People", "sit", "at", "the", "table."] },
+    /* lesson 5 */
+    { id: "l5-01", lesson: "5", mode: "mc", prompt: "Walking and swimming make you fit, and they give you more ___.", passage: "Tip 1: Get lots of exercise. Walking, swimming and riding a bike make you fit, and they give you more energy.", answer: "energy", options: ["energy", "sugar", "salt"] },
+    { id: "l5-02", lesson: "5", mode: "mc", prompt: "Candy and chips have too much ___.", passage: "Tip 3: Don’t eat lots of candy and chips. They have too much sugar and salt.", answer: "sugar", options: ["sugar", "calcium", "energy"] },
+    { id: "l5-03", lesson: "5", mode: "mc", prompt: "Which one is a vegetable?", answer: "cabbage", options: ["cabbage", "chips", "sugar"], image: "assets/img/cabbage.webp" },
+    { id: "l5-04", lesson: "5", mode: "mc", prompt: "Milk has lots of ___. It keeps your bones strong.", passage: "Tip 4: Drink water and milk, and eat sardines. They have lots of calcium. It keeps your teeth and bones strong.", answer: "calcium", options: ["calcium", "sugar", "salt"] },
+    { id: "l5-05", lesson: "5", mode: "mc", prompt: "Which food has lots of calcium?", passage: "Tip 3: Don’t eat lots of candy and chips. They have too much sugar and salt. Tip 4: Drink water and milk, and eat sardines. They have lots of calcium. It keeps your teeth and bones strong.", answer: "sardines", options: ["sardines", "chips", "candy"], hint: "Read Tip 4." },
+    { id: "l5-06", lesson: "5", mode: "mc", prompt: "Who gives the tips in the leaflet?", passage: "We all want to be fit and healthy. Here are four tips from the school nurse.", answer: "the school nurse", options: ["the school nurse", "Max", "a cook"] },
+    { id: "l5-07", lesson: "5", mode: "mc", prompt: "I run and swim every day. I’m very ___.", answer: "fit", options: ["fit", "sick", "dizzy"], image: "assets/img/fit.webp" },
+    { id: "l5-08", lesson: "5", mode: "mc", prompt: "When should you eat vegetables?", passage: "Tip 2: Eat a healthy diet. Eat fruit and vegetables, like cabbage and carrots, every day.", answer: "every day", options: ["every day", "on Sundays", "once a week"], hint: "Read the last words." },
+    { id: "l5-09", lesson: "5", mode: "tf", prompt: "True or False: You should eat lots of candy and chips.", passage: "Tip 3: Don’t eat lots of candy and chips. They have too much sugar and salt.", answer: "False", hint: "Read the first sentence." },
+    { id: "l5-10", lesson: "5", mode: "mc", prompt: "What keeps your teeth and bones strong?", passage: "Tip 4: Drink water and milk, and eat sardines. They have lots of calcium. It keeps your teeth and bones strong.", answer: "calcium", options: ["calcium", "sugar", "salt"], hint: "Read the last two sentences." },
+    { id: "l5-11", lesson: "5", mode: "blank", prompt: "Fruit and vegetables are good for you. They are ___ food. (tốt cho sức khỏe)", answer: "healthy", image: "assets/img/healthy.webp", accept: ["healthy"] },
+    { id: "l5-12", lesson: "5", mode: "scramble", prompt: "Put the words in order.", answer: "Get lots of exercise.", words: ["Get", "lots", "of", "exercise."] },
+    { id: "l5-13", lesson: "5", mode: "scramble", prompt: "Put the words in order.", answer: "Candy has too much sugar.", words: ["Candy", "has", "too", "much", "sugar."] },
+    /* lesson 6 */
+    { id: "l6-01", lesson: "6", mode: "mc", prompt: "Milk is good ___ it has lots of calcium.", answer: "because", options: ["because", "so", "but"], image: "assets/img/tip-milk.webp" },
+    { id: "l6-02", lesson: "6", mode: "mc", prompt: "I want to be fit, ___ I go swimming.", answer: "so", options: ["so", "because", "or"], image: "assets/img/go-swimming.webp" },
+    { id: "l6-03", lesson: "6", mode: "mc", prompt: "There is a lot of sugar in candy, so you ___ eat it every day.", answer: "shouldn’t", options: ["shouldn’t", "should", "could"], image: "assets/img/tip-sugar.webp" },
+    { id: "l6-04", lesson: "6", mode: "mc", prompt: "I like to ___ for a walk on Sundays.", answer: "go", options: ["go", "goes", "went"], image: "assets/img/go-for-a-walk.webp" },
+    { id: "l6-05", lesson: "6", mode: "mc", prompt: "What exercise do you do?", answer: "I ride my bike and I go swimming.", options: ["I ride my bike and I go swimming.", "I have a cold.", "Yes, I could."], image: "assets/img/exercise.webp" },
+    { id: "l6-06", lesson: "6", mode: "mc", prompt: "Leo plays soccer ___ it’s fun.", answer: "because", options: ["because", "so", "but"], image: "assets/img/play-soccer.webp" },
+    { id: "l6-07", lesson: "6", mode: "mc", prompt: "What exercise does Amy do?", passage: "Amy: I go swimming twice a week, so I’m very fit.", answer: "She goes swimming.", options: ["She goes swimming.", "She plays soccer.", "She goes for a walk."] },
+    { id: "l6-08", lesson: "6", mode: "mc", prompt: "Who goes for a walk with Grandpa?", passage: "Max: I go for a walk with Grandpa on Sundays because he likes the park. Leo: I play soccer with my friends.", answer: "Max", options: ["Max", "Amy", "Leo"] },
+    { id: "l6-09", lesson: "6", mode: "mc", prompt: "How often does Amy go swimming?", passage: "Amy: I go swimming twice a week, so I’m very fit.", answer: "twice a week", options: ["twice a week", "every day", "on Sundays"] },
+    { id: "l6-10", lesson: "6", mode: "mc", prompt: "Why does Leo play soccer?", passage: "Leo: I play soccer with my friends because it’s fun.", answer: "It’s fun.", options: ["It’s fun.", "He feels sick.", "He likes the park."] },
+    { id: "l6-11", lesson: "6", mode: "blank", prompt: "I ride my bike every day ___ it gives me energy.", answer: "because", accept: ["because"], image: "assets/img/ride-bike.webp" },
+    { id: "l6-12", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "What exercise do you do?", words: ["What", "exercise", "do", "you", "do?"] },
+    { id: "l6-13", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "I want to be fit, so I go swimming.", words: ["I", "want", "to", "be", "fit,", "so", "I", "go", "swimming."] },
+    /* mixed */
+    { id: "lmix-01", lesson: "mix", mode: "mc", prompt: "I have a cold. You ___ take medicine.", answer: "should", options: ["should", "shouldn’t", "couldn’t"], image: "assets/img/cold.webp" },
+    { id: "lmix-02", lesson: "mix", mode: "mc", prompt: "When I was one, I ___ read.", answer: "couldn’t", options: ["couldn’t", "could", "should"], image: "assets/img/max-baby.webp" },
+    { id: "lmix-03", lesson: "mix", mode: "mc", prompt: "Teddy is in the ___.", answer: "hospital", options: ["hospital", "castle", "cereal"], image: "assets/img/hospital.webp" },
+    { id: "lmix-04", lesson: "mix", mode: "mc", prompt: "You have a toothache. You ___ eat candy.", answer: "shouldn’t", options: ["shouldn’t", "should", "could"], image: "assets/img/toothache.webp" },
+  ];
 
   window.PEA_UNIT = {
     meta: { id: "ff4-unit12-teddy-hospital", title: "Holly’s Teddy Hospital", titleWords: ["Teddy", "Hospital"], course: "Family and Friends 4, Unit 12" },
@@ -560,6 +548,6 @@
       how: "Answer to put a plaster on the next teddy.", howVi: "Trả lời để dán băng cho chú gấu tiếp theo.",
       finish: "Every teddy is well!", cheerAll: "Get well soon? No, all well now!", cheerSome: "Keep going, doctor!",
     },
-    questions: Q,
+    questions: QUESTIONS,
   };
 })();

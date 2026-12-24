@@ -368,101 +368,97 @@
 
   /* ---------- questions ---------- */
   const q = [];
-  const counts = {};
-  const add = (lesson, mode, prompt, answer, extra = {}) => {
-    counts[lesson] = (counts[lesson] || 0) + 1;
-    q.push({ id: `l${lesson}-${String(counts[lesson]).padStart(2, "0")}`, lesson, mode, prompt, answer, ...extra });
-  };
-  const mc = (l, prompt, answer, wrong, extra = {}) => add(l, "mc", prompt, answer, { options: [answer, ...wrong], ...extra });
-  const tf = (l, prompt, answer, extra = {}) => add(l, "tf", `True or False: ${prompt}`, answer, extra);
-  const blank = (l, prompt, answer, extra = {}) => add(l, "blank", prompt, answer, extra);
-  const order = (l, answer, extra = {}) => add(l, "scramble", "Put the words in order.", answer, { words: answer.split(" "), ...extra });
   const pic = (n) => ({ image: img(n) });
 
-  mc("1", "What’s the weather like?", "It’s sunny.", ["It’s raining.", "It’s snowing."], { ...pic("sunny"), hint: "Look at the sun." });
-  mc("1", "What’s the weather like?", "It’s raining.", ["It’s windy.", "It’s hot."], { ...pic("raining"), hint: "Water is falling." });
-  mc("1", "What’s the weather like?", "It’s windy.", ["It’s cold.", "It’s snowing."], { ...pic("windy"), hint: "Look at the trees." });
-  mc("1", "What’s the weather like?", "It’s snowing.", ["It’s sunny.", "It’s raining."], { ...pic("snowing"), hint: "White and cold." });
-  mc("1", "Which word goes with an ice cream and a big sun?", "hot", ["cold", "windy"], { hint: "You feel very warm." });
-  tf("1", "It’s hot when you see a snowman.", "False", { ...pic("make-a-snowman"), hint: "Snow is cold." });
-  tf("1", "In the story, Billy’s sun hat flies.", "True", { ...pic("story-2"), hint: "It’s windy in picture 2." });
-  tf("1", "In the last picture of the story, it’s sunny.", "False", { ...pic("story-4"), hint: "Look out of the window." });
-  blank("1", "It’s ___ on Tuesday. (rain)", "raining", { hint: "rain + ing" });
-  blank("1", "Is it sunny? Yes, it ___.", "is", { hint: "Is it …? Yes, it …" });
-  blank("1", "Is it windy? No, it ___.", "isn’t", { accept: ["isn’t", "isn't", "is not"], hint: "Short for is not." });
-  order("1", "It’s sunny on Monday.");
-
-  mc("2", "It’s cold. What do you say?", "Put on your coat.", ["Put on your sun hat.", "Don’t put on your coat."], { ...pic("cold"), hint: "You need to be warm." });
-  mc("2", "It’s sunny. What do you say?", "Put on your sun hat.", ["Put on your coat.", "Don’t put on your sun hat."], { ...pic("sunny"), hint: "Cover your head." });
-  mc("2", "It’s hot. What do you say?", "Don’t put on your coat.", ["Put on your coat.", "It’s snowing."], { ...pic("hot"), hint: "A coat is too warm." });
-  mc("2", "What do you ask about the weather?", "What’s the weather like?", ["What time is it?", "Do you like weather?"], { hint: "It ends with like?" });
-  mc("2", "It’s raining, so Grace has ___.", "an umbrella", ["a kite", "a sun hat"], { ...pic("umbrella"), hint: "It keeps you dry." });
-  mc("2", "It’s cold, ___ I put on my coat.", "so", ["but", "no"], { hint: "It shows the result." });
-  tf("2", "“Don’t put on your coat” means wear your coat.", "False", { hint: "Don’t = no." });
-  tf("2", "You can say: It’s sunny, so I put on my sun hat.", "True", { ...pic("sun-hat") });
-  blank("2", "___ on your coat. It’s cold.", "Put", { hint: "___ on = wear." });
-  blank("2", "___ put on your coat. It’s hot.", "Don’t", { accept: ["Don’t", "Don't", "Do not"], hint: "Say no." });
-  blank("2", "What’s the weather ___?", "like", { hint: "What’s the weather …?" });
-  order("2", "Put on your sun hat.");
-
-  mc("3", "When it’s windy, we ___.", "fly a kite", ["make a snowman", "go ice skating"], { ...pic("windy"), hint: "Wind lifts it up." });
-  mc("3", "When it’s snowing, we ___.", "make a snowman", ["fly a kite", "put on a sun hat"], { ...pic("snowing"), hint: "Use the snow." });
-  mc("3", "What are they doing?", "go ice skating", ["go outside", "fly a kite"], { ...pic("go-ice-skating"), hint: "Ice!" });
-  mc("3", "We wear coats ___ go outside.", "and", ["so", "but"], { hint: "Two actions." });
-  mc("3", "It’s snowing. ___ go outside!", "Let’s", ["Don’t", "It’s"], { hint: "Ask your friend." });
-  tf("3", "“Fly a kite” means thả diều.", "True", { ...pic("fly-a-kite") });
-  tf("3", "We wear coats when it’s very hot.", "False", { ...pic("wear-coats"), hint: "Coats are warm." });
-  blank("3", "___ it’s windy, we fly a kite.", "When", { hint: "khi = ___" });
-  blank("3", "Let’s ___ a snowman.", "make", { hint: "Not making." });
-  order("3", "We wear coats and go outside.");
-  order("3", "Let’s make a snowman.");
-
-  mc("4", "What’s this?", "kite", ["bike", "line"], { ...pic("kite"), hint: "It flies." });
-  mc("4", "What’s this?", "bike", ["nine", "white"], { ...pic("bike"), hint: "You ride it." });
-  mc("4", "What number is this?", "nine", ["line", "kite"], { ...pic("nine"), hint: "Count them." });
-  mc("4", "Which word has the long i sound?", "white", ["sit", "pig"], { hint: "Look for i … e." });
-  mc("4", "What’s this?", "line", ["slide", "nine"], { ...pic("line"), hint: "It is long and straight." });
-  tf("4", "In “kite”, we say the last e.", "False", { hint: "The e is quiet." });
-  tf("4", "“bike” and “line” have the same i sound.", "True", { hint: "i + e" });
-  tf("4", "We say: These are two kites.", "True", { ...pic("kite") });
-  blank("4", "k i t ___", "e", { hint: "The magic letter." });
-  blank("4", "n ___ n e", "i", { hint: "Long i." });
-  blank("4", "These are two ___. (bike)", "bikes", { hint: "Two → add s." });
-  order("4", "What’s this? It’s a kite.");
-
-  mc("5", "What’s the weather at six o’clock in the morning?", "very cold", ["hot", "windy"], { ...pic("report-1"), hint: "Rosy wears a coat." });
-  mc("5", "What’s the weather at nine o’clock?", "raining", ["snowing", "sunny"], { ...pic("report-2"), hint: "Put on your coat." });
-  mc("5", "What’s the weather in the afternoon?", "hot", ["cold", "raining"], { ...pic("report-3"), hint: "Put on your sun hat." });
-  mc("5", "What’s the weather in the evening?", "windy", ["hot", "snowing"], { ...pic("report-4"), hint: "Look at the trees." });
-  mc("5", "What’s the weather at night?", "snowing", ["sunny", "windy"], { ...pic("report-5"), hint: "It’s white." });
-  tf("5", "At two o’clock in the afternoon, you put on a sun hat.", "True", { ...pic("report-3") });
-  tf("5", "At night, it’s sunny.", "False", { ...pic("report-5") });
-  blank("5", "___ nine o’clock, it’s raining.", "At", { hint: "Use it with a time." });
-  blank("5", "It’s six ___ in the morning.", "o’clock", { accept: ["o’clock", "o'clock", "oclock"], hint: "giờ đúng" });
-  blank("5", "It’s very cold ___. Put on your coat.", "outside", { hint: "bên ngoài" });
-  order("5", "It’s very cold outside.");
-
-  mc("6", "It’s windy on Monday, so Tim ___.", "flies a kite", ["makes a snowman", "goes home"], { ...pic("week-mon") });
-  mc("6", "It’s snowing on Tuesday, so Ben ___.", "makes a snowman", ["flies a kite", "puts on a sun hat"], { ...pic("week-tue") });
-  mc("6", "It’s raining on Thursday, so Rosy ___.", "goes home", ["goes ice skating", "flies a kite"], { ...pic("week-thu") });
-  mc("6", "Which word is a verb?", "fly", ["windy", "cold"], { hint: "A verb is a doing word." });
-  mc("6", "Which word is an adjective?", "windy", ["make", "go"], { hint: "It describes the weather." });
-  tf("6", "It’s sunny on Wednesday, so Grace goes outside.", "True", { ...pic("week-wed") });
-  tf("6", "It’s cold on Friday, so Lily flies a kite.", "False", { ...pic("week-fri"), hint: "Look at her skates." });
-  blank("6", "It’s snowing, ___ I make a snowman.", "so", { hint: "nên" });
-  blank("6", "It’s windy, so Grace ___ a kite. (fly)", "flies", { hint: "fly → fli_s" });
-  order("6", "It’s raining, so I put on my coat.");
-
-  mc("7", "You want to play with a friend. What do you say?", "Are you free after school today?", ["What’s the weather like?", "I’ll ask my mom."], { ...pic("plan-1") });
-  mc("7", "You can’t play. What do you say?", "Sorry, I’m not free today.", ["Yes, that’s fine.", "How about Tuesday?"], { ...pic("sorry"), hint: "Say sorry." });
-  mc("7", "How ___ Tuesday?", "about", ["are", "like"], { hint: "… about" });
-  mc("7", "Yes, that’s ___.", "fine", ["free", "sorry"], { ...pic("fine") });
-  mc("7", "Who does Grace ask?", "her mom", ["her dad", "Tim"], { ...pic("ask") });
-  tf("7", "Grace is free today.", "False", { ...pic("plan-1"), hint: "She says Sorry." });
-  tf("7", "Tim and Grace play catch.", "True", { ...pic("plan-3") });
-  blank("7", "Are you ___ after school today?", "free", { hint: "rảnh" });
-  blank("7", "I’ll ___ my mom.", "ask", { hint: "hỏi" });
-  order("7", "Are you free after school today?");
+  /* ---------- questions: one per line. Any question about a reading or a story carries its text in `passage` ---------- */
+  const QUESTIONS = [
+    /* lesson 1 */
+    { id: "l1-01", lesson: "1", mode: "mc", prompt: "What’s the weather like?", answer: "It’s sunny.", options: ["It’s sunny.", "It’s raining.", "It’s snowing."], image: "assets/img/sunny.webp", hint: "Look at the sun." },
+    { id: "l1-02", lesson: "1", mode: "mc", prompt: "What’s the weather like?", answer: "It’s raining.", options: ["It’s raining.", "It’s windy.", "It’s hot."], image: "assets/img/raining.webp", hint: "Water is falling." },
+    { id: "l1-03", lesson: "1", mode: "mc", prompt: "What’s the weather like?", answer: "It’s windy.", options: ["It’s windy.", "It’s cold.", "It’s snowing."], image: "assets/img/windy.webp", hint: "Look at the trees." },
+    { id: "l1-04", lesson: "1", mode: "mc", prompt: "What’s the weather like?", answer: "It’s snowing.", options: ["It’s snowing.", "It’s sunny.", "It’s raining."], image: "assets/img/snowing.webp", hint: "White and cold." },
+    { id: "l1-05", lesson: "1", mode: "mc", prompt: "It’s very ___. Let’s have an ice cream!", answer: "hot", options: ["hot", "cold", "windy"], image: "assets/img/hot.webp" },
+    { id: "l1-06", lesson: "1", mode: "tf", prompt: "True or False: There is a snowman outside. It’s cold.", answer: "True", image: "assets/img/make-a-snowman.webp" },
+    { id: "l1-07", lesson: "1", mode: "mc", prompt: "What is flying?", passage: "Grace: Oh! It’s windy now. Billy: My sun hat is flying!", answer: "Billy’s sun hat", options: ["Billy’s sun hat", "Grace’s umbrella", "a kite"], hint: "Read what Billy says." },
+    { id: "l1-08", lesson: "1", mode: "tf", prompt: "True or False: It is sunny now.", passage: "Grace: Is it sunny now? Billy: No, it isn’t. It’s raining.", answer: "False", hint: "Read what Billy says." },
+    { id: "l1-09", lesson: "1", mode: "blank", prompt: "I have my umbrella. It’s ___! (trời đang mưa)", answer: "raining", accept: ["raining"], image: "assets/img/raining.webp" },
+    { id: "l1-10", lesson: "1", mode: "blank", prompt: "Is it sunny? Yes, it ___.", answer: "is", accept: ["is"], image: "assets/img/sunny.webp" },
+    { id: "l1-11", lesson: "1", mode: "blank", prompt: "Is it windy? No, it ___.", answer: "isn’t", accept: ["isn’t", "isn't"], image: "assets/img/sunny.webp" },
+    { id: "l1-12", lesson: "1", mode: "scramble", prompt: "Put the words in order.", answer: "It’s sunny on Monday.", words: ["It’s", "sunny", "on", "Monday."] },
+    /* lesson 2 */
+    { id: "l2-01", lesson: "2", mode: "mc", prompt: "It’s cold. What do you say?", answer: "Put on your coat.", options: ["Put on your coat.", "Put on your sun hat.", "Don’t put on your coat."], image: "assets/img/cold.webp", hint: "You need to be warm." },
+    { id: "l2-02", lesson: "2", mode: "mc", prompt: "It’s sunny. What do you say?", answer: "Put on your sun hat.", options: ["Put on your sun hat.", "Put on your coat.", "Don’t put on your sun hat."], image: "assets/img/sunny.webp", hint: "Cover your head." },
+    { id: "l2-03", lesson: "2", mode: "mc", prompt: "It’s hot. What do you say?", answer: "Don’t put on your coat.", options: ["Don’t put on your coat.", "Put on your coat.", "It’s snowing."], image: "assets/img/hot.webp", hint: "A coat is too warm." },
+    { id: "l2-04", lesson: "2", mode: "mc", prompt: "What do you ask about the weather?", answer: "What’s the weather like?", options: ["What’s the weather like?", "What time is it?", "Do you like weather?"], hint: "It ends with like?" },
+    { id: "l2-05", lesson: "2", mode: "mc", prompt: "What does Grace have?", passage: "Billy: Now it’s raining! Grace: Here’s my umbrella. Let’s go home.", answer: "an umbrella", options: ["an umbrella", "a kite", "a sun hat"], hint: "Read what Grace says." },
+    { id: "l2-06", lesson: "2", mode: "mc", prompt: "It’s cold, ___ I put on my coat.", answer: "so", options: ["so", "but", "no"], hint: "It shows the result." },
+    { id: "l2-07", lesson: "2", mode: "mc", prompt: "It’s hot. ___ put on your coat!", answer: "Don’t", options: ["Don’t", "Let’s", "So"], image: "assets/img/hot.webp" },
+    { id: "l2-08", lesson: "2", mode: "mc", prompt: "It’s sunny, ___ I put on my sun hat.", answer: "so", options: ["so", "but", "or"], image: "assets/img/sun-hat.webp" },
+    { id: "l2-09", lesson: "2", mode: "blank", prompt: "___ on your coat. It’s cold.", answer: "Put", hint: "___ on = wear." },
+    { id: "l2-10", lesson: "2", mode: "blank", prompt: "___ put on your coat. It’s hot.", answer: "Don’t", accept: ["Don’t", "Don't", "Do not"], hint: "Say no." },
+    { id: "l2-11", lesson: "2", mode: "blank", prompt: "What’s the weather ___?", answer: "like", hint: "What’s the weather …?" },
+    { id: "l2-12", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "Put on your sun hat.", words: ["Put", "on", "your", "sun", "hat."] },
+    /* lesson 3 */
+    { id: "l3-01", lesson: "3", mode: "mc", prompt: "When it’s windy, we ___.", answer: "fly a kite", options: ["fly a kite", "make a snowman", "go ice skating"], image: "assets/img/windy.webp", hint: "Wind lifts it up." },
+    { id: "l3-02", lesson: "3", mode: "mc", prompt: "When it’s snowing, we ___.", answer: "make a snowman", options: ["make a snowman", "fly a kite", "put on a sun hat"], image: "assets/img/snowing.webp", hint: "Use the snow." },
+    { id: "l3-03", lesson: "3", mode: "mc", prompt: "What are they doing?", answer: "go ice skating", options: ["go ice skating", "go outside", "fly a kite"], image: "assets/img/go-ice-skating.webp", hint: "Ice!" },
+    { id: "l3-04", lesson: "3", mode: "mc", prompt: "We wear coats ___ go outside.", answer: "and", options: ["and", "so", "but"], hint: "Two actions." },
+    { id: "l3-05", lesson: "3", mode: "mc", prompt: "It’s sunny. ___ go outside!", answer: "Let’s", options: ["Let’s", "Don’t", "It’s"], image: "assets/img/go-outside.webp" },
+    { id: "l3-06", lesson: "3", mode: "tf", prompt: "True or False: We need wind to fly a kite.", answer: "True", image: "assets/img/fly-a-kite.webp" },
+    { id: "l3-07", lesson: "3", mode: "tf", prompt: "True or False: We wear coats when it’s very hot.", answer: "False", image: "assets/img/wear-coats.webp", hint: "Coats are warm." },
+    { id: "l3-08", lesson: "3", mode: "blank", prompt: "___ it’s windy, we fly a kite.", answer: "When", hint: "khi = ___" },
+    { id: "l3-09", lesson: "3", mode: "blank", prompt: "Let’s ___ a snowman.", answer: "make", hint: "Not making." },
+    { id: "l3-10", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "We wear coats and go outside.", words: ["We", "wear", "coats", "and", "go", "outside."] },
+    { id: "l3-11", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "Let’s make a snowman.", words: ["Let’s", "make", "a", "snowman."] },
+    /* lesson 4 */
+    { id: "l4-01", lesson: "4", mode: "mc", prompt: "What’s this?", answer: "kite", options: ["kite", "bike", "line"], image: "assets/img/kite.webp", hint: "It flies." },
+    { id: "l4-02", lesson: "4", mode: "mc", prompt: "What’s this?", answer: "bike", options: ["bike", "nine", "white"], image: "assets/img/bike.webp", hint: "You ride it." },
+    { id: "l4-03", lesson: "4", mode: "mc", prompt: "What number is this?", answer: "nine", options: ["nine", "line", "kite"], image: "assets/img/nine.webp", hint: "Count them." },
+    { id: "l4-04", lesson: "4", mode: "mc", prompt: "Which word has the long i sound?", answer: "white", options: ["white", "sit", "pig"], hint: "Look for i … e." },
+    { id: "l4-05", lesson: "4", mode: "mc", prompt: "What’s this?", answer: "line", options: ["line", "slide", "nine"], image: "assets/img/line.webp", hint: "It is long and straight." },
+    { id: "l4-06", lesson: "4", mode: "mc", prompt: "Do we say the last e in “kite”?", answer: "No, it’s quiet.", options: ["No, it’s quiet.", "Yes, we do."] },
+    { id: "l4-07", lesson: "4", mode: "mc", prompt: "Which two words have the same i sound?", answer: "bike and line", options: ["bike and line", "bike and pig", "line and sit"], hint: "long i" },
+    { id: "l4-08", lesson: "4", mode: "mc", prompt: "These are two ___.", answer: "kites", options: ["kites", "kite", "a kite"], image: "assets/img/kite.webp", hint: "More than one: add -s." },
+    { id: "l4-09", lesson: "4", mode: "blank", prompt: "It’s windy. I can fly my ___. (con diều)", answer: "kite", accept: ["kite"] },
+    { id: "l4-10", lesson: "4", mode: "blank", prompt: "seven, eight, ___, ten", answer: "nine", accept: ["nine"] },
+    { id: "l4-11", lesson: "4", mode: "blank", prompt: "These are two ___. (bike)", answer: "bikes", hint: "Two → add s." },
+    { id: "l4-12", lesson: "4", mode: "scramble", prompt: "Put the words in order.", answer: "What’s this? It’s a kite.", words: ["What’s", "this?", "It’s", "a", "kite."] },
+    /* lesson 5 */
+    { id: "l5-01", lesson: "5", mode: "mc", prompt: "What’s the weather like at six o’clock in the morning?", passage: "Rosy: It’s six o’clock in the morning. It’s very cold outside. Put on your coat.", answer: "very cold", options: ["very cold", "hot", "windy"], hint: "Read the second sentence." },
+    { id: "l5-02", lesson: "5", mode: "mc", prompt: "What’s the weather at nine o’clock?", passage: "Rosy: At nine o’clock, it’s raining. Put on your coat.", answer: "raining", options: ["raining", "snowing", "sunny"], hint: "Put on your coat." },
+    { id: "l5-03", lesson: "5", mode: "mc", prompt: "What’s the weather in the afternoon?", passage: "Rosy: At two o’clock in the afternoon, it’s hot. Put on your sun hat.", answer: "hot", options: ["hot", "cold", "raining"], hint: "Put on your sun hat." },
+    { id: "l5-04", lesson: "5", mode: "mc", prompt: "What’s the weather in the evening?", passage: "Rosy: At seven o’clock in the evening, it’s windy.", answer: "windy", options: ["windy", "hot", "snowing"], hint: "Look at the trees." },
+    { id: "l5-05", lesson: "5", mode: "mc", prompt: "What’s the weather at night?", passage: "Rosy: At night, it’s snowing.", answer: "snowing", options: ["snowing", "sunny", "windy"], hint: "It’s white." },
+    { id: "l5-06", lesson: "5", mode: "mc", prompt: "What do you put on at two o’clock?", passage: "Rosy: At nine o’clock, it’s raining. Put on your coat. Rosy: At two o’clock in the afternoon, it’s hot. Put on your sun hat.", answer: "a sun hat", options: ["a sun hat", "a coat", "boots"], hint: "Find “two o’clock”." },
+    { id: "l5-07", lesson: "5", mode: "mc", prompt: "When is it windy?", passage: "Rosy: At two o’clock in the afternoon, it’s hot. Put on your sun hat. Rosy: At seven o’clock in the evening, it’s windy. Rosy: At night, it’s snowing.", answer: "in the evening", options: ["in the evening", "in the morning", "at night"], image: "assets/img/report-5.webp", hint: "Find the word windy." },
+    { id: "l5-08", lesson: "5", mode: "blank", prompt: "___ nine o’clock, it’s raining.", answer: "At", hint: "Use it with a time." },
+    { id: "l5-09", lesson: "5", mode: "blank", prompt: "It’s six ___ in the morning.", answer: "o’clock", accept: ["o’clock", "o'clock", "oclock"], hint: "giờ đúng" },
+    { id: "l5-10", lesson: "5", mode: "blank", prompt: "It’s very cold ___. Don’t go out!", answer: "outside", hint: "not inside", accept: ["outside"] },
+    { id: "l5-11", lesson: "5", mode: "scramble", prompt: "Put the words in order.", answer: "It’s very cold outside.", words: ["It’s", "very", "cold", "outside."] },
+    /* lesson 6 */
+    { id: "l6-01", lesson: "6", mode: "mc", prompt: "It’s windy, so Tim ___.", answer: "flies a kite", options: ["flies a kite", "makes a snowman", "puts on a sun hat"], image: "assets/img/week-mon.webp" },
+    { id: "l6-02", lesson: "6", mode: "mc", prompt: "It’s snowing, so Ben ___.", answer: "makes a snowman", options: ["makes a snowman", "flies a kite", "puts on a sun hat"], image: "assets/img/week-tue.webp" },
+    { id: "l6-03", lesson: "6", mode: "mc", prompt: "It’s raining, so Rosy ___.", answer: "goes home", options: ["goes home", "goes ice skating", "flies a kite"], image: "assets/img/week-thu.webp" },
+    { id: "l6-04", lesson: "6", mode: "mc", prompt: "Which word is something you do?", answer: "fly", options: ["fly", "windy", "cold"] },
+    { id: "l6-05", lesson: "6", mode: "mc", prompt: "Which word tells you about the weather?", answer: "windy", options: ["windy", "make", "go"] },
+    { id: "l6-06", lesson: "6", mode: "tf", prompt: "True or False: It’s sunny, so Grace goes outside.", answer: "True", image: "assets/img/week-wed.webp" },
+    { id: "l6-07", lesson: "6", mode: "tf", prompt: "True or False: Lily is flying a kite.", answer: "False", image: "assets/img/week-fri.webp" },
+    { id: "l6-08", lesson: "6", mode: "blank", prompt: "It’s snowing, ___ I make a snowman.", answer: "so", hint: "nên" },
+    { id: "l6-09", lesson: "6", mode: "blank", prompt: "It’s windy, so Grace ___ a kite. (fly)", answer: "flies", hint: "fly → fli_s" },
+    { id: "l6-10", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "It’s raining, so I put on my coat.", words: ["It’s", "raining,", "so", "I", "put", "on", "my", "coat."] },
+    /* lesson 7 */
+    { id: "l7-01", lesson: "7", mode: "mc", prompt: "You want to play with a friend. What do you say?", answer: "Are you free after school today?", options: ["Are you free after school today?", "What’s the weather like?", "I’ll ask my mom."], image: "assets/img/plan-1.webp" },
+    { id: "l7-02", lesson: "7", mode: "mc", prompt: "You can’t play. What do you say?", answer: "Sorry, I’m not free today.", options: ["Sorry, I’m not free today.", "Yes, that’s fine.", "How about Tuesday?"], image: "assets/img/sorry.webp", hint: "Say sorry." },
+    { id: "l7-03", lesson: "7", mode: "mc", prompt: "How ___ Tuesday?", answer: "about", options: ["about", "are", "like"] },
+    { id: "l7-04", lesson: "7", mode: "mc", prompt: "Yes, that’s ___.", answer: "fine", options: ["fine", "free", "sorry"], image: "assets/img/fine.webp" },
+    { id: "l7-05", lesson: "7", mode: "mc", prompt: "Who does Grace ask?", passage: "Tim: How about Tuesday? Grace: Yes, that’s fine. I’ll ask my mom.", answer: "her mom", options: ["her mom", "her dad", "Tim"], hint: "I’ll ask …" },
+    { id: "l7-06", lesson: "7", mode: "tf", prompt: "True or False: Grace can play after school today.", passage: "Tim: Are you free after school today? Grace: Sorry, I’m not free today.", answer: "False", hint: "Read what Grace says." },
+    { id: "l7-07", lesson: "7", mode: "mc", prompt: "When do Tim and Grace play?", passage: "Tim: Are you free after school today? Grace: Sorry, I’m not free today. Tim: How about Tuesday? Grace: Yes, that’s fine. I’ll ask my mom. Grace: My mom says yes! Let’s play catch. Tim: Great!", answer: "on Tuesday", options: ["on Tuesday", "today", "on Monday"], hint: "How about …?" },
+    { id: "l7-08", lesson: "7", mode: "blank", prompt: "Are you ___ after school today?", answer: "free", hint: "rảnh" },
+    { id: "l7-09", lesson: "7", mode: "blank", prompt: "I’ll ___ my mom.", answer: "ask", hint: "hỏi" },
+    { id: "l7-10", lesson: "7", mode: "scramble", prompt: "Put the words in order.", answer: "Are you free after school today?", words: ["Are", "you", "free", "after", "school", "today?"] },
+    { id: "l7-11", lesson: "7", mode: "mc", prompt: "What do Tim and Grace play?", passage: "Grace: My mom says yes! Let’s play catch. Tim: Great!", answer: "catch", options: ["catch", "tennis", "soccer"], hint: "Let’s play …" },
+  ];
 
   window.PEA_UNIT = {
     meta: { id: "ff2-unit10-kite-hill", title: "Kite Hill Weather", titleWords: ["Kite Hill", "Weather"], course: "Family and Friends 2, Unit 10" },
@@ -508,6 +504,6 @@
       again: "Fly it again", againVi: "Thả lại",
       how: "Each right answer ties one bow on the tail.",
     },
-    questions: q,
+    questions: QUESTIONS,
   };
 })();

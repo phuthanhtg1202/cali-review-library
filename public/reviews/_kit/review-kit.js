@@ -65,11 +65,14 @@
     }
     return out;
   }
+  /* a tapped choice must be the answer itself: "it’s big" is not "It’s big.", so questions about capitals and full stops work */
+  const choiceText = (s) => plain(s).replace(/\s+/g, " ").trim();
+  const sameChoice = (a, b) => choiceText(a) === choiceText(b);
   function judge(q, given) {
     if (given == null) return false;
     if (q.mode === "blank") return (q.accept && q.accept.length ? q.accept : [q.answer]).some((a) => norm(a) === norm(given));
     if (q.mode === "scramble") return norm(Array.isArray(given) ? given.join(" ") : given) === norm(q.answer);
-    return norm(given) === norm(q.answer);
+    return sameChoice(given, q.answer);
   }
   const spoken = (q) => q.speak || (q.mode === "tf" ? "" : q.answer);
 
@@ -335,6 +338,6 @@
     prepare, judge, spoken,
     ROLES, parse, sentence, blocks, row,
     say, quiet, wireSpeech, speech: !!synth,
-    store, still, games, slides, passage, passageRows,
+    sameChoice, store, still, games, slides, passage, passageRows,
   };
 })();

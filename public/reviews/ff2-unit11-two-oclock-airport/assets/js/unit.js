@@ -333,102 +333,98 @@
     },
   ];
 
-  /* ---------- questions (the reminder worksheets, plus more of the same kinds) ---------- */
-  const Q = [];
-  const mc = (id, lesson, prompt, options, extra = {}) => Q.push({ id, lesson, mode: "mc", prompt, answer: options[0], options, ...extra });
-  const tf = (id, lesson, prompt, yes, extra = {}) => Q.push({ id, lesson, mode: "tf", prompt: `True or False: ${prompt}`, answer: yes ? "True" : "False", ...extra });
-  const blank = (id, lesson, prompt, answer, accept = [], extra = {}) => Q.push({ id, lesson, mode: "blank", prompt, answer, accept: [...new Set([answer, answer.replace(/’/g, "'"), ...accept])], ...extra });
-  const scramble = (id, lesson, answer, extra = {}) => Q.push({ id, lesson, mode: "scramble", prompt: "Put the words in order.", answer, words: answer.split(" "), ...extra });
-
-  mc("l1-01", "1", "What is it?", ["a scarf", "a skirt", "a shirt"], { image: img("scarf"), hint: "You wear it round your neck." });
-  mc("l1-02", "1", "What are they?", ["gloves", "boots", "jeans"], { image: img("gloves"), hint: "You wear them on your hands." });
-  mc("l1-03", "1", "What are they?", ["boots", "gloves", "jeans"], { image: img("boots"), hint: "You wear them on your feet." });
-  mc("l1-04", "1", "What is it?", ["a skirt", "a shirt", "a scarf"], { image: img("skirt"), hint: "Aunt May’s is red." });
-  tf("l1-05", "1", "These are jeans.", true, { image: img("jeans"), hint: "Look at the legs." });
-  tf("l1-06", "1", "This is a skirt.", false, { image: img("shirt"), hint: "It has sleeves." });
-  blank("l1-07", "1", "Put the letters in order: a c f s r", "scarf", [], { image: img("scarf"), hint: "It starts with s." });
-  blank("l1-08", "1", "Put the letters in order: v g e s o l", "gloves", [], { image: img("gloves"), hint: "It starts with g." });
-  blank("l1-09", "1", "Put the letters in order: a n s j e", "jeans", [], { image: img("jeans"), hint: "It starts with j." });
-  blank("l1-10", "1", "Put the letters in order: o s o b t", "boots", [], { image: img("boots"), hint: "It starts with b." });
-  blank("l1-11", "1", "Put the letters in order: r t h i s", "shirt", [], { image: img("shirt"), hint: "It starts with s." });
-  blank("l1-12", "1", "Put the letters in order: t r k s i", "skirt", [], { image: img("skirt"), hint: "It starts with s." });
-  mc("l1-13", "1", "In the story, what is Aunt May wearing?", ["a red skirt and black boots", "jeans and a scarf", "a yellow shirt"], { image: img("story-3"), hint: "Read Grandma’s line in panel 1." });
-  tf("l1-14", "1", "The woman in jeans is Aunt May.", false, { image: img("story-2"), hint: "Grandma says: No, it isn’t." });
-
-  mc("l2-01", "2", "What ___ you wearing?", ["are", "is", "am"], { hint: "Use are with you." });
-  mc("l2-02", "2", "I ___ wearing jeans.", ["am", "is", "are"], { image: img("rosy-jeans"), hint: "Use am with I." });
-  mc("l2-03", "2", "What’s he wearing?", ["He’s wearing a yellow shirt.", "She’s wearing a yellow shirt.", "I’m wearing a yellow shirt."], { image: img("billy-shirt"), hint: "A boy: he." });
-  mc("l2-04", "2", "What’s she wearing?", ["She’s wearing a blue skirt.", "He’s wearing a blue skirt.", "She’s wearing blue jeans."], { image: img("rosy-skirt"), hint: "Look at the clothes." });
-  mc("l2-05", "2", "He’s ___ green boots.", ["wearing", "wear", "wears"], { image: img("billy-boots"), hint: "He’s + -ing." });
-  tf("l2-06", "2", "She’s wearing a pink sweater.", true, { image: img("rosy-jeans"), hint: "Look at the top." });
-  tf("l2-07", "2", "He’s wearing a skirt.", false, { image: img("billy-jeans"), hint: "He is wearing jeans." });
-  tf("l2-08", "2", "She’s wearing red boots.", true, { image: img("rosy-boots"), hint: "Look at the feet." });
-  blank("l2-09", "2", "It’s cold. Billy has a ___ round his neck.", "scarf", [], { image: img("billy-scarf"), hint: "You wear it round your neck." });
-  blank("l2-10", "2", "What’s ___ wearing? (a girl)", "she", ["She"], { image: img("rosy-shirt"), hint: "A girl." });
-  scramble("l2-11", "2", "What are you wearing?", { hint: "Start with What." });
-  scramble("l2-12", "2", "She’s wearing a blue skirt.", { image: img("rosy-skirt"), hint: "Start with She’s." });
-
-  mc("l3-01", "3", "What time is it?", ["It’s two o’clock.", "It’s two thirty.", "It’s two fifteen."], { image: clock(2, "00"), hint: "The long hand is on 12." });
-  mc("l3-02", "3", "What time is it?", ["It’s two fifteen.", "It’s two forty-five.", "It’s two o’clock."], { image: clock(2, "15"), hint: "The long hand is on 3." });
-  mc("l3-03", "3", "What time is it?", ["It’s two thirty.", "It’s two fifteen.", "It’s two forty-five."], { image: clock(2, "30"), hint: "The long hand is on 6." });
-  mc("l3-04", "3", "What time is it?", ["It’s two forty-five.", "It’s two thirty.", "It’s two o’clock."], { image: clock(2, "45"), hint: "The long hand is on 9." });
-  mc("l3-05", "3", "What time is it?", ["It’s four o’clock.", "It’s three o’clock.", "It’s two o’clock."], { image: clock(4, "00"), hint: "Look at the short hand." });
-  mc("l3-06", "3", "What time is it?", ["It’s one thirty.", "It’s three thirty.", "It’s one fifteen."], { image: clock(1, "30"), hint: "The short hand is just past 1." });
-  tf("l3-07", "3", "It’s two o’clock.", false, { image: clock(2, "30"), hint: "The long hand is on 6." });
-  tf("l3-08", "3", "It’s two forty-five.", true, { image: clock(2, "45"), hint: "The long hand is on 9." });
-  blank("l3-09", "3", "The minutes: 15. Put the letters in order: i e t f e n f", "fifteen", [], { hint: "It starts with f." });
-  blank("l3-10", "3", "Put the letters in order: i h r y t t", "thirty", [], { hint: "It starts with t." });
-  blank("l3-11", "3", "Put the letters in order: k l o c c", "clock", [], { hint: "It tells the time." });
-  scramble("l3-12", "3", "What time is it?", { hint: "Start with What." });
-
-  mc("l4-01", "4", "What’s this?", ["It’s a bone.", "It’s a stone.", "It’s a rope."], { image: img("bone"), hint: "A dog likes it." });
-  mc("l4-02", "4", "What’s this?", ["It’s a rope.", "It’s a nose.", "It’s a home."], { image: img("rope"), hint: "You can skip with it." });
-  mc("l4-03", "4", "What’s this?", ["It’s a stone.", "It’s a bone.", "It’s a nose."], { image: img("stone"), hint: "It is hard and grey." });
-  mc("l4-04", "4", "Which word has a long o?", ["nose", "not", "hop"], { hint: "Look for the e at the end." });
-  mc("l4-05", "4", "hop + e = ?", ["hope", "hoe", "hopp"], { hint: "Add e at the end." });
-  tf("l4-06", "4", "This is a nose.", false, { image: img("home"), hint: "It is a house." });
-  tf("l4-07", "4", "In “rope”, we do not say the e.", true, { image: img("rope"), hint: "Magic e is quiet." });
-  blank("l4-08", "4", "Put the letters in order: e o t n s", "stone", ["notes"], { image: img("stone"), hint: "It starts with s." });
-  blank("l4-09", "4", "Put the letters in order: e b n o", "bone", [], { image: img("bone"), hint: "It starts with b." });
-  blank("l4-10", "4", "Put the letters in order: e n o s", "nose", [], { image: img("nose"), hint: "It is on your face." });
-  blank("l4-11", "4", "Put the letters in order: m o e h", "home", [], { image: img("home"), hint: "You live there." });
-  blank("l4-12", "4", "Put the letters in order: o e r p", "rope", [], { image: img("rope"), hint: "It starts with r." });
-
-  const AIRPORT = "It’s two thirty. Billy and Grandma are at the airport. The plane is here! Billy’s aunt is wearing a red skirt and black boots. His cousin is wearing jeans and a yellow shirt.";
-  mc("l5-01", "5", "Where are Billy and Grandma?", ["at the airport", "at school", "at home"], { passage: AIRPORT, hint: "Read the second sentence." });
-  mc("l5-02", "5", "What is Billy’s aunt wearing?", ["a red skirt and black boots", "jeans and a yellow shirt", "a green coat"], { passage: AIRPORT, image: img("aunt"), hint: "Look for “aunt”." });
-  mc("l5-03", "5", "What is his cousin wearing?", ["jeans and a yellow shirt", "a red skirt", "black boots"], { passage: AIRPORT, image: img("cousin"), hint: "Look for “cousin”." });
-  mc("l5-04", "5", "What time is it?", ["two thirty", "two o’clock", "two fifteen"], { passage: AIRPORT, hint: "Read the first sentence." });
-  tf("l5-05", "5", "The plane is not here.", false, { passage: AIRPORT, image: img("plane"), hint: "Read the third sentence." });
-  mc("l5-06", "5", "It’s big and you put clothes in it. What is it?", ["a suitcase", "a plane", "a scarf"], { image: img("suitcase"), hint: "You take it on a trip." });
-  mc("l5-07", "5", "___ aunt is wearing a red skirt.", ["Billy’s", "Billy", "His’s"], { image: img("aunt"), hint: "Add ’s to the name." });
-  mc("l5-08", "5", "Billy is a boy. ___ cousin is wearing jeans.", ["His", "Her", "He"], { image: img("cousin"), hint: "A boy: his." });
-  mc("l5-09", "5", "In the poem, why is Billy wearing a purple scarf?", ["so they can all see him", "because it is hot", "for his cousin"], { image: img("billy-scarf"), hint: "Read the last verse." });
-  blank("l5-10", "5", "The boots are black and ___. (from the poem)", "new", [], { image: img("boots"), hint: "It rhymes with too." });
-  scramble("l5-11", "5", "I’m at the airport.", { image: img("airport"), hint: "Start with I’m." });
-
-  mc("l6-01", "6", "Who is it? He’s wearing green boots.", ["Billy", "Rosy", "Grandma"], { image: img("billy-boots"), hint: "A boy." });
-  mc("l6-02", "6", "What is she wearing?", ["an orange scarf", "a purple scarf", "red boots"], { image: img("rosy-scarf"), hint: "Look at her neck." });
-  mc("l6-03", "6", "It’s two fifteen. She’s wearing a ___.", ["skirt", "boots", "gloves"], { image: img("rosy-skirt"), hint: "a + one thing." });
-  tf("l6-04", "6", "He’s wearing a purple scarf.", true, { image: img("billy-scarf"), hint: "Look at his neck." });
-  tf("l6-05", "6", "She’s wearing a yellow coat.", true, { image: img("rosy-boots"), hint: "Look at her coat." });
-  const ROSY = "Rosy goes to school at eight o’clock. She’s wearing a white shirt and a blue skirt. At two thirty, it’s snowing. Rosy puts on her gloves on her hands and her boots for the snow. At two forty-five, she goes home.";
-  mc("l6-06", "6", "What colour is Rosy’s skirt?", ["blue", "white", "red"], { passage: ROSY, hint: "Read the second sentence." });
-  mc("l6-07", "6", "What does Rosy put on her hands?", ["gloves", "boots", "a scarf"], { passage: ROSY, hint: "Read about two thirty." });
-  mc("l6-08", "6", "When does Rosy go home?", ["at two forty-five", "at two thirty", "at eight o’clock"], { passage: ROSY, hint: "Read the last sentence." });
-  blank("l6-09", "6", "It’s snowing. Rosy wears her ___ on her feet.", "boots", [], { passage: ROSY, hint: "A pair for your feet." });
-  scramble("l6-10", "6", "I’m wearing jeans and a shirt.", { image: img("billy-shirt"), hint: "Start with I’m." });
-  scramble("l6-11", "6", "It’s two thirty.", { image: clock(2, "30"), hint: "Start with It’s." });
-
-  mc("mx-01", "mix", "Which one do you wear on your hands?", ["gloves", "boots", "jeans"], { image: img("gloves"), hint: "Lesson 1." });
-  mc("mx-02", "mix", "What ___ is it? It’s two o’clock.", ["time", "clock", "hour"], { image: clock(2, "00"), hint: "Lesson 3." });
-  tf("mx-03", "mix", "“Bone” and “home” have the same long o.", true, { hint: "Both end in e." });
-  mc("mx-04", "mix", "What’s she wearing?", ["She’s wearing red boots.", "She’s wear red boots.", "She wearing red boots."], { image: img("rosy-boots"), hint: "She’s + -ing." });
-  blank("mx-05", "mix", "___ is it? It’s Billy’s aunt.", "Who", ["who"], { image: img("aunt"), hint: "Ask about a person." });
-  scramble("mx-06", "mix", "He’s wearing a yellow shirt.", { image: img("billy-shirt"), hint: "Start with He’s." });
-
   const L = (id) => lessons.find((x) => x.id === id);
   const collectIds = [["1", 0], ["1", 1], ["1", 2], ["1", 3], ["1", 4], ["1", 5], ["3", 0], ["4", 1], ["4", 2], ["4", 3], ["5", 1], ["5", 2]];
+
+  /* ---------- questions: one per line. Any question about a reading or a story carries its text in `passage` ---------- */
+  const QUESTIONS = [
+    /* lesson 1 */
+    { id: "l1-01", lesson: "1", mode: "mc", prompt: "What is it?", answer: "a scarf", options: ["a scarf", "a skirt", "a shirt"], image: "assets/img/scarf.webp", hint: "You wear it round your neck." },
+    { id: "l1-02", lesson: "1", mode: "mc", prompt: "What are they?", answer: "gloves", options: ["gloves", "boots", "jeans"], image: "assets/img/gloves.webp", hint: "You wear them on your hands." },
+    { id: "l1-03", lesson: "1", mode: "mc", prompt: "What are they?", answer: "boots", options: ["boots", "gloves", "jeans"], image: "assets/img/boots.webp", hint: "You wear them on your feet." },
+    { id: "l1-04", lesson: "1", mode: "mc", prompt: "What is it?", answer: "a skirt", options: ["a skirt", "a shirt", "a scarf"], image: "assets/img/skirt.webp", hint: "Aunt May’s is red." },
+    { id: "l1-05", lesson: "1", mode: "tf", prompt: "True or False: These are jeans.", answer: "True", image: "assets/img/jeans.webp", hint: "Look at the legs." },
+    { id: "l1-06", lesson: "1", mode: "tf", prompt: "True or False: This is a skirt.", answer: "False", image: "assets/img/shirt.webp", hint: "It has sleeves." },
+    { id: "l1-07", lesson: "1", mode: "blank", prompt: "Put the letters in order: a c f s r", answer: "scarf", accept: ["scarf"], image: "assets/img/scarf.webp", hint: "It starts with s." },
+    { id: "l1-08", lesson: "1", mode: "blank", prompt: "Put the letters in order: v g e s o l", answer: "gloves", accept: ["gloves"], image: "assets/img/gloves.webp", hint: "It starts with g." },
+    { id: "l1-09", lesson: "1", mode: "blank", prompt: "Put the letters in order: a n s j e", answer: "jeans", accept: ["jeans"], image: "assets/img/jeans.webp", hint: "It starts with j." },
+    { id: "l1-10", lesson: "1", mode: "blank", prompt: "Put the letters in order: o s o b t", answer: "boots", accept: ["boots"], image: "assets/img/boots.webp", hint: "It starts with b." },
+    { id: "l1-11", lesson: "1", mode: "blank", prompt: "Put the letters in order: r t h i s", answer: "shirt", accept: ["shirt"], image: "assets/img/shirt.webp", hint: "It starts with s." },
+    { id: "l1-12", lesson: "1", mode: "blank", prompt: "Put the letters in order: t r k s i", answer: "skirt", accept: ["skirt"], image: "assets/img/skirt.webp", hint: "It starts with s." },
+    { id: "l1-13", lesson: "1", mode: "mc", prompt: "What is Aunt May wearing?", passage: "Grandma: It’s two o’clock. Aunt May’s plane is here. Billy: What’s she wearing, Grandma? Grandma: She’s wearing a red skirt and black boots.", answer: "a red skirt and black boots", options: ["a red skirt and black boots", "jeans and a scarf", "a yellow shirt"], hint: "Read what Grandma says." },
+    { id: "l1-14", lesson: "1", mode: "tf", prompt: "True or False: The woman in jeans is Aunt May.", passage: "Billy: Look! Is that Aunt May? Grandma: No, it isn’t. That woman is wearing jeans.", answer: "False", image: "assets/img/story-2.webp", hint: "Read what Grandma says." },
+    { id: "l1-15", lesson: "1", mode: "mc", prompt: "What does Leo have?", passage: "Billy: What are you wearing, Leo? Leo: I’m wearing my new blue gloves! Billy: Cool! Let’s go home.", answer: "new blue gloves", options: ["new blue gloves", "a new scarf", "new boots"], hint: "Read what Leo says." },
+    /* lesson 2 */
+    { id: "l2-01", lesson: "2", mode: "mc", prompt: "What ___ you wearing?", answer: "are", options: ["are", "is", "am"] },
+    { id: "l2-02", lesson: "2", mode: "mc", prompt: "I ___ wearing jeans.", answer: "am", options: ["am", "is", "are"], image: "assets/img/rosy-jeans.webp", hint: "Use am with I." },
+    { id: "l2-03", lesson: "2", mode: "mc", prompt: "What’s he wearing?", answer: "He’s wearing a yellow shirt.", options: ["He’s wearing a yellow shirt.", "She’s wearing a yellow shirt.", "I’m wearing a yellow shirt."], image: "assets/img/billy-shirt.webp", hint: "A boy: he." },
+    { id: "l2-04", lesson: "2", mode: "mc", prompt: "What’s she wearing?", answer: "She’s wearing a blue skirt.", options: ["She’s wearing a blue skirt.", "He’s wearing a blue skirt.", "She’s wearing blue jeans."], image: "assets/img/rosy-skirt.webp", hint: "Look at the clothes." },
+    { id: "l2-05", lesson: "2", mode: "mc", prompt: "He’s ___ green boots.", answer: "wearing", options: ["wearing", "wear", "wears"], image: "assets/img/billy-boots.webp", hint: "He’s + -ing." },
+    { id: "l2-06", lesson: "2", mode: "tf", prompt: "True or False: She’s wearing a pink sweater.", answer: "True", image: "assets/img/rosy-jeans.webp", hint: "Look at the top." },
+    { id: "l2-07", lesson: "2", mode: "tf", prompt: "True or False: He’s wearing a skirt.", answer: "False", image: "assets/img/billy-jeans.webp", hint: "He is wearing jeans." },
+    { id: "l2-08", lesson: "2", mode: "tf", prompt: "True or False: She’s wearing red boots.", answer: "True", image: "assets/img/rosy-boots.webp", hint: "Look at the feet." },
+    { id: "l2-09", lesson: "2", mode: "blank", prompt: "It’s cold. Billy has a ___ on.", answer: "scarf", image: "assets/img/billy-scarf.webp", hint: "It’s purple.", accept: ["scarf"] },
+    { id: "l2-10", lesson: "2", mode: "blank", prompt: "What’s ___ wearing? (a girl)", answer: "she", accept: ["she", "She"], image: "assets/img/rosy-shirt.webp", hint: "A girl." },
+    { id: "l2-11", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "What are you wearing?", words: ["What", "are", "you", "wearing?"], hint: "Start with What." },
+    { id: "l2-12", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "She’s wearing a blue skirt.", words: ["She’s", "wearing", "a", "blue", "skirt."], image: "assets/img/rosy-skirt.webp", hint: "Start with She’s." },
+    /* lesson 3 */
+    { id: "l3-01", lesson: "3", mode: "mc", prompt: "What time is it?", answer: "It’s two o’clock.", options: ["It’s two o’clock.", "It’s two thirty.", "It’s two fifteen."], image: "assets/img/clock-2-00.svg", hint: "The long hand is on 12." },
+    { id: "l3-02", lesson: "3", mode: "mc", prompt: "What time is it?", answer: "It’s two fifteen.", options: ["It’s two fifteen.", "It’s two forty-five.", "It’s two o’clock."], image: "assets/img/clock-2-15.svg", hint: "The long hand is on 3." },
+    { id: "l3-03", lesson: "3", mode: "mc", prompt: "What time is it?", answer: "It’s two thirty.", options: ["It’s two thirty.", "It’s two fifteen.", "It’s two forty-five."], image: "assets/img/clock-2-30.svg", hint: "The long hand is on 6." },
+    { id: "l3-04", lesson: "3", mode: "mc", prompt: "What time is it?", answer: "It’s two forty-five.", options: ["It’s two forty-five.", "It’s two thirty.", "It’s two o’clock."], image: "assets/img/clock-2-45.svg", hint: "The long hand is on 9." },
+    { id: "l3-05", lesson: "3", mode: "mc", prompt: "What time is it?", answer: "It’s four o’clock.", options: ["It’s four o’clock.", "It’s three o’clock.", "It’s two o’clock."], image: "assets/img/clock-4-00.svg", hint: "Look at the short hand." },
+    { id: "l3-06", lesson: "3", mode: "mc", prompt: "What time is it?", answer: "It’s one thirty.", options: ["It’s one thirty.", "It’s three thirty.", "It’s one fifteen."], image: "assets/img/clock-1-30.svg", hint: "The short hand is just past 1." },
+    { id: "l3-07", lesson: "3", mode: "tf", prompt: "True or False: It’s two o’clock.", answer: "False", image: "assets/img/clock-2-30.svg", hint: "The long hand is on 6." },
+    { id: "l3-08", lesson: "3", mode: "tf", prompt: "True or False: It’s two forty-five.", answer: "True", image: "assets/img/clock-2-45.svg", hint: "The long hand is on 9." },
+    { id: "l3-09", lesson: "3", mode: "blank", prompt: "The minutes: 15. Put the letters in order: i e t f e n f", answer: "fifteen", accept: ["fifteen"], hint: "It starts with f." },
+    { id: "l3-10", lesson: "3", mode: "blank", prompt: "Put the letters in order: i h r y t t", answer: "thirty", accept: ["thirty"], hint: "It starts with t." },
+    { id: "l3-11", lesson: "3", mode: "blank", prompt: "Put the letters in order: k l o c c", answer: "clock", accept: ["clock"], hint: "It tells the time." },
+    { id: "l3-12", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "What time is it?", words: ["What", "time", "is", "it?"], hint: "Start with What." },
+    /* lesson 4 */
+    { id: "l4-01", lesson: "4", mode: "mc", prompt: "What’s this?", answer: "It’s a bone.", options: ["It’s a bone.", "It’s a stone.", "It’s a rope."], image: "assets/img/bone.webp", hint: "A dog likes it." },
+    { id: "l4-02", lesson: "4", mode: "mc", prompt: "What’s this?", answer: "It’s a rope.", options: ["It’s a rope.", "It’s a nose.", "It’s a home."], image: "assets/img/rope.webp", hint: "You can skip with it." },
+    { id: "l4-03", lesson: "4", mode: "mc", prompt: "What’s this?", answer: "It’s a stone.", options: ["It’s a stone.", "It’s a bone.", "It’s a nose."], image: "assets/img/stone.webp", hint: "It is hard and grey." },
+    { id: "l4-04", lesson: "4", mode: "mc", prompt: "Which word has a long o?", answer: "nose", options: ["nose", "not", "hop"], hint: "Look for the e at the end." },
+    { id: "l4-05", lesson: "4", mode: "mc", prompt: "hop + e = ?", answer: "hope", options: ["hope", "hoe", "hopp"], hint: "Add e at the end." },
+    { id: "l4-06", lesson: "4", mode: "tf", prompt: "True or False: This is a home.", answer: "True", image: "assets/img/home.webp" },
+    { id: "l4-07", lesson: "4", mode: "mc", prompt: "Do we say the last e in “rope”?", answer: "No, it’s quiet.", options: ["No, it’s quiet.", "Yes, we do."], image: "assets/img/rope.webp" },
+    { id: "l4-08", lesson: "4", mode: "blank", prompt: "Put the letters in order: e o t n s", answer: "stone", accept: ["stone", "notes"], image: "assets/img/stone.webp", hint: "It starts with s." },
+    { id: "l4-09", lesson: "4", mode: "blank", prompt: "Put the letters in order: e b n o", answer: "bone", accept: ["bone"], image: "assets/img/bone.webp", hint: "It starts with b." },
+    { id: "l4-10", lesson: "4", mode: "blank", prompt: "Put the letters in order: e n o s", answer: "nose", accept: ["nose"], image: "assets/img/nose.webp", hint: "It is on your face." },
+    { id: "l4-11", lesson: "4", mode: "blank", prompt: "Put the letters in order: m o e h", answer: "home", accept: ["home"], image: "assets/img/home.webp", hint: "You live there." },
+    { id: "l4-12", lesson: "4", mode: "blank", prompt: "Put the letters in order: o e r p", answer: "rope", accept: ["rope"], image: "assets/img/rope.webp", hint: "It starts with r." },
+    /* lesson 5 */
+    { id: "l5-01", lesson: "5", mode: "mc", prompt: "Where are Billy and Grandma?", passage: "It’s two o’clock. The plane is here. I’m at the airport, too.", answer: "at the airport", options: ["at the airport", "at school", "at home"], hint: "Read the second sentence." },
+    { id: "l5-02", lesson: "5", mode: "mc", prompt: "What is Billy’s aunt wearing?", passage: "My aunt is wearing a red skirt and boots that are black and new.", answer: "a red skirt and black boots", options: ["a red skirt and black boots", "jeans and a yellow shirt", "a green coat"], hint: "Look for “aunt”." },
+    { id: "l5-03", lesson: "5", mode: "mc", prompt: "What is his cousin wearing?", passage: "My cousin’s wearing long blue jeans and a shirt as yellow as can be.", answer: "jeans and a yellow shirt", options: ["jeans and a yellow shirt", "a red skirt", "black boots"], hint: "Look for “cousin”." },
+    { id: "l5-04", lesson: "5", mode: "mc", prompt: "What time is it?", passage: "It’s two o’clock. The plane is here. I’m at the airport, too.", answer: "two thirty", options: ["two thirty", "two o’clock", "two fifteen"], hint: "Read the first sentence." },
+    { id: "l5-05", lesson: "5", mode: "tf", prompt: "True or False: The plane is here.", passage: "It’s two o’clock. The plane is here. I’m at the airport, too.", answer: "True", image: "assets/img/plane.webp", hint: "Read the second sentence." },
+    { id: "l5-06", lesson: "5", mode: "mc", prompt: "It’s big and you put clothes in it. What is it?", answer: "a suitcase", options: ["a suitcase", "a plane", "a scarf"], image: "assets/img/suitcase.webp", hint: "You take it on a trip." },
+    { id: "l5-07", lesson: "5", mode: "mc", prompt: "___ aunt is wearing a red skirt.", answer: "Billy’s", options: ["Billy’s", "Billy", "Billys"], image: "assets/img/aunt.webp" },
+    { id: "l5-08", lesson: "5", mode: "mc", prompt: "Billy is a boy. ___ cousin is wearing jeans.", answer: "His", options: ["His", "Her", "He"], image: "assets/img/cousin.webp" },
+    { id: "l5-09", lesson: "5", mode: "mc", prompt: "Why is Billy wearing a big purple scarf?", passage: "I’m wearing my big purple scarf, so they can all see me!", answer: "so they can see him", options: ["so they can see him", "because he is cold", "for his cousin"], hint: "Read the last words." },
+    { id: "l5-10", lesson: "5", mode: "mc", prompt: "What are Aunt May’s boots like?", passage: "My aunt is wearing a red skirt and boots that are black and new.", answer: "black and new", options: ["black and new", "red and old", "long and blue"], image: "assets/img/boots.webp", hint: "Read the last words." },
+    { id: "l5-11", lesson: "5", mode: "scramble", prompt: "Put the words in order.", answer: "I’m at the airport.", words: ["I’m", "at", "the", "airport."], image: "assets/img/airport.webp", hint: "Start with I’m." },
+    /* lesson 6 */
+    { id: "l6-01", lesson: "6", mode: "mc", prompt: "Who is wearing green boots?", passage: "Billy is wearing a yellow shirt and green boots. Rosy is wearing red boots and a yellow coat.", answer: "Billy", options: ["Billy", "Rosy", "Grandma"], hint: "Find the words green boots." },
+    { id: "l6-02", lesson: "6", mode: "mc", prompt: "What is she wearing?", answer: "an orange scarf", options: ["an orange scarf", "a purple scarf", "red boots"], image: "assets/img/rosy-scarf.webp", hint: "Look at her neck." },
+    { id: "l6-03", lesson: "6", mode: "mc", prompt: "She’s wearing a blue ___.", answer: "skirt", options: ["skirt", "boots", "gloves"], image: "assets/img/rosy-skirt.webp" },
+    { id: "l6-04", lesson: "6", mode: "tf", prompt: "True or False: He’s wearing a purple scarf.", answer: "True", image: "assets/img/billy-scarf.webp", hint: "Look at his neck." },
+    { id: "l6-05", lesson: "6", mode: "tf", prompt: "True or False: She’s wearing a yellow coat.", answer: "True", image: "assets/img/rosy-boots.webp", hint: "Look at her coat." },
+    { id: "l6-06", lesson: "6", mode: "mc", prompt: "What colour is Rosy’s skirt?", passage: "Rosy goes to school at eight o’clock. She’s wearing a white shirt and a blue skirt. At two thirty, it’s snowing. Rosy puts on her gloves on her hands and her boots for the snow. At two forty-five, she goes home.", answer: "blue", options: ["blue", "white", "red"], hint: "Read the second sentence." },
+    { id: "l6-07", lesson: "6", mode: "mc", prompt: "What does Rosy put on her hands?", passage: "Rosy goes to school at eight o’clock. She’s wearing a white shirt and a blue skirt. At two thirty, it’s snowing. Rosy puts on her gloves on her hands and her boots for the snow. At two forty-five, she goes home.", answer: "gloves", options: ["gloves", "boots", "a scarf"], hint: "Read about two thirty." },
+    { id: "l6-08", lesson: "6", mode: "mc", prompt: "When does Rosy go home?", passage: "Rosy goes to school at eight o’clock. She’s wearing a white shirt and a blue skirt. At two thirty, it’s snowing. Rosy puts on her gloves on her hands and her boots for the snow. At two forty-five, she goes home.", answer: "at two forty-five", options: ["at two forty-five", "at two thirty", "at eight o’clock"], hint: "Read the last sentence." },
+    { id: "l6-09", lesson: "6", mode: "blank", prompt: "It’s snowing. Rosy wears her ___ on her feet.", passage: "Rosy goes to school at eight o’clock. She’s wearing a white shirt and a blue skirt. At two thirty, it’s snowing. Rosy puts on her gloves on her hands and her boots for the snow. At two forty-five, she goes home.", answer: "boots", accept: ["boots"], hint: "A pair for your feet." },
+    { id: "l6-10", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "I’m wearing jeans and a shirt.", words: ["I’m", "wearing", "jeans", "and", "a", "shirt."], image: "assets/img/billy-shirt.webp", hint: "Start with I’m." },
+    { id: "l6-11", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "It’s two thirty.", words: ["It’s", "two", "thirty."], image: "assets/img/clock-2-30.svg", hint: "Start with It’s." },
+    /* mixed */
+    { id: "mx-01", lesson: "mix", mode: "mc", prompt: "Which one do you wear on your hands?", answer: "gloves", options: ["gloves", "boots", "jeans"], image: "assets/img/gloves.webp", hint: "Lesson 1." },
+    { id: "mx-02", lesson: "mix", mode: "mc", prompt: "What ___ is it? It’s two o’clock.", answer: "time", options: ["time", "clock", "hour"], image: "assets/img/clock-2-00.svg", hint: "Lesson 3." },
+    { id: "mx-03", lesson: "mix", mode: "mc", prompt: "Which two words have the long o sound?", answer: "bone and home", options: ["bone and home", "bone and hop", "home and not"] },
+    { id: "mx-04", lesson: "mix", mode: "mc", prompt: "What’s she wearing?", answer: "She’s wearing red boots.", options: ["She’s wearing red boots.", "She’s wear red boots.", "She wearing red boots."], image: "assets/img/rosy-boots.webp", hint: "She’s + -ing." },
+    { id: "mx-05", lesson: "mix", mode: "blank", prompt: "___ is she? She’s Billy’s aunt.", answer: "Who", image: "assets/img/aunt.webp", accept: ["Who"] },
+    { id: "mx-06", lesson: "mix", mode: "scramble", prompt: "Put the words in order.", answer: "He’s wearing a yellow shirt.", words: ["He’s", "wearing", "a", "yellow", "shirt."], image: "assets/img/billy-shirt.webp", hint: "Start with He’s." },
+  ];
 
   window.PEA_UNIT = {
     meta: { id: "ff2-unit11-two-oclock-airport", title: "Two O’Clock Airport", titleWords: ["Two O’Clock", "Airport"], course: "Family and Friends 2 · Unit 11", home: "../../Family-and-Friends.html#book-2" },
@@ -471,6 +467,6 @@
       how: "Answer the question. A right answer packs the next thing.",
       finish: "Ready to fly!", cheerAll: "Great packing!", cheerSome: "Nice work!",
     },
-    questions: Q,
+    questions: QUESTIONS,
   };
 })();

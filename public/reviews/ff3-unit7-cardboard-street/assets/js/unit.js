@@ -390,94 +390,91 @@
     },
   ];
 
-  /* questions: 10–12 per lesson plus a mixed set */
-  const Q = [];
-  const mc = (id, lesson, prompt, options, extra = {}) => Q.push({ id, lesson, mode: "mc", prompt, answer: options[0], options, ...extra });
-  const tf = (id, lesson, prompt, yes, extra = {}) => Q.push({ id, lesson, mode: "tf", prompt: `True or False: ${prompt}`, answer: yes ? "True" : "False", ...extra });
-  const blank = (id, lesson, prompt, answer, accept = [], extra = {}) => Q.push({ id, lesson, mode: "blank", prompt, answer, accept: [...new Set([answer, answer.replace(/’/g, "'"), ...accept])], ...extra });
-  const scramble = (id, lesson, answer, extra = {}) => Q.push({ id, lesson, mode: "scramble", prompt: "Put the words in order.", answer, words: answer.split(" "), ...extra });
-
-  mc("l1-01", "1", "Where can you borrow a book?", ["library", "café", "swimming pool"], { image: img("place-library"), hint: "Books live there." });
-  mc("l1-02", "1", "Where can you watch a movie?", ["movie theater", "museum", "playground"], { image: img("place-movie-theater"), hint: "A big screen and seats." });
-  mc("l1-03", "1", "Where can you swim?", ["swimming pool", "sports center", "shopping mall"], { image: img("place-pool"), hint: "Water!" });
-  mc("l1-04", "1", "Where can you see dinosaur bones?", ["museum", "café", "library"], { image: img("place-museum"), hint: "Max wants to go there." });
-  mc("l1-05", "1", "Which place does Holly want to go to first?", ["the shopping mall", "the museum", "the playground"], { image: img("story-1"), hint: "Read panel 1." });
-  mc("l1-06", "1", "What does Dad have?", ["tickets for the movie theater", "a new bike", "a book from the library"], { image: img("story-4"), hint: "Read panel 4." });
-  tf("l1-07", "1", "Holly likes museums.", false, { image: img("story-3"), hint: "“I don’t like museums!”" });
-  tf("l1-08", "1", "Max says they always go to the playground.", true, { image: img("story-2"), hint: "Read panel 2." });
-  tf("l1-09", "1", "In the end, everyone wants to go to the movie theater.", true, { image: img("story-4"), hint: "Mom says they want the same thing now." });
-  blank("l1-10", "1", "Can we go ___ the museum?", "to", [], { image: img("place-museum"), hint: "go … the museum" });
-  scramble("l1-11", "1", "What do you want to do today?", { image: img("story-1"), hint: "Start with What." });
-
-  mc("l2-01", "2", "Billy ✓✓ rides his bike to school. Billy ___ rides his bike to school.", ["always", "sometimes", "never"], { image: img("freq-always"), hint: "✓✓ = every time" });
-  mc("l2-02", "2", "They ✓ watch TV. They ___ watch TV.", ["sometimes", "always", "never"], { image: img("freq-sometimes"), hint: "✓ = some days" });
-  mc("l2-03", "2", "Mom ✗ listens to music. Mom ___ listens to music.", ["never", "always", "sometimes"], { image: img("freq-never"), hint: "✗ = not one time" });
-  mc("l2-04", "2", "She never ___ to the shopping mall.", ["goes", "go", "going"], { image: img("place-mall"), hint: "she → goes" });
-  mc("l2-05", "2", "Emma’s birthday is ___ March.", ["in", "on", "at"], { image: img("time-in-may"), hint: "Months: in." });
-  mc("l2-06", "2", "I always have lunch ___ one o’clock.", ["at", "in", "on"], { image: img("time-at-eight"), hint: "Clock times: at." });
-  mc("l2-07", "2", "Dad never works ___ Saturdays.", ["on", "in", "at"], { image: img("time-on-fridays"), hint: "Days: on." });
-  tf("l2-08", "2", "“We go always to the playground.” is right.", false, { hint: "always goes before the verb." });
-  blank("l2-09", "2", "We sometimes go to the beach ___ August.", "in", [], { hint: "August is a month." });
-  blank("l2-10", "2", "You never watch TV ___ Mondays.", "on", [], { hint: "Monday is a day." });
-  scramble("l2-11", "2", "We always go to the playground on Saturdays.", { image: img("place-playground"), hint: "Start with We." });
-  scramble("l2-12", "2", "The children always go to bed at nine o’clock.", { hint: "Start with The children." });
-
-  mc("l3-01", "3", "Katie: basketball ✓✓. She ___ plays basketball.", ["always", "never", "sometimes"], { image: img("act-basketball"), hint: "✓✓" });
-  mc("l3-02", "3", "Katie: tennis ✗. She never ___ tennis.", ["plays", "play", "playing"], { image: img("act-tennis"), hint: "she → plays" });
-  mc("l3-03", "3", "She sometimes plays soccer. She never plays tennis. … It’s ___!", ["Katie", "a ball", "soccer"], { image: img("act-soccer"), hint: "Guess the name." });
-  mc("l3-04", "3", "In the song: I always ride my ___.", ["bike", "kite", "guitar"], { image: img("act-bike"), hint: "Listen to line 2." });
-  mc("l3-05", "3", "In the song: I never ___ or cook.", ["shop", "swim", "sing"], { hint: "Line 8 of the song." });
-  mc("l3-06", "3", "In the song: I sometimes snorkel in the ___.", ["sea", "library", "house"], { image: img("act-snorkel"), hint: "Water." });
-  tf("l3-07", "3", "In the song, the child always plays a new guitar.", true, { image: img("act-guitar"), hint: "“I always play my new guitar.”" });
-  tf("l3-08", "3", "In the song, the child never watches TV.", false, { hint: "“I sometimes watch TV.”" });
-  blank("l3-09", "3", "Ben sometimes ___ his kite. (fly)", "flies", [], { image: img("act-kite"), hint: "fly → flies" });
-  scramble("l3-10", "3", "She always plays basketball.", { image: img("act-basketball"), hint: "Start with She." });
-
-  mc("l4-01", "4", "Which word has ow?", ["clown", "house", "mouse"], { image: img("ph-clown"), hint: "c-l-o-w-n" });
-  mc("l4-02", "4", "Which word has ou?", ["round", "cow", "flower"], { image: img("ph-round"), hint: "r-o-u-n-d" });
-  mc("l4-03", "4", "Odd one out: cow, house, flower", ["house", "cow", "flower"], { hint: "Two words have ow." });
-  mc("l4-04", "4", "Odd one out: clown, cow, round", ["round", "clown", "cow"], { hint: "Two words have ow." });
-  mc("l4-05", "4", "Odd one out: flower, house, mouse", ["flower", "house", "mouse"], { hint: "Two words have ou." });
-  mc("l4-06", "4", "Odd one out: house, round, clown", ["clown", "house", "round"], { hint: "Two words have ou." });
-  mc("l4-07", "4", "The clown is scared of a ___!", ["mouse", "cow", "flower"], { image: img("chant"), hint: "The last line of the chant." });
-  tf("l4-08", "4", "The clown has two shoes.", false, { image: img("chant"), hint: "“But only one shoe.”" });
-  blank("l4-09", "4", "cl___d (a white one in the sky)", "ou", [], { image: img("ph-cloud"), hint: "ow or ou?" });
-  blank("l4-10", "4", "br___n (a color)", "ow", [], { image: img("ph-brown"), hint: "ow or ou?" });
-
-  mc("l5-01", "5", "What kind of movie is Monsters University?", ["a comedy movie", "a scary movie", "a sports movie"], { image: img("review-dvd"), hint: "Read the first sentence." });
-  mc("l5-02", "5", "Where can you watch the movie now?", ["on DVD", "at the theater", "at a concert"], { image: img("review-dvd"), hint: "“now you can watch it on …”" });
-  mc("l5-03", "5", "Who plays the monsters’ voices?", ["real actors", "real monsters", "children"], { hint: "Read paragraph 2." });
-  mc("l5-04", "5", "What does Mike want to be?", ["a scary monster", "a singer", "a teacher"], { image: img("review-monsters"), hint: "“when he grows up”" });
-  mc("l5-05", "5", "Who wrote the review?", ["Carl", "Mike", "Sulley"], { hint: "Look at the end." });
-  tf("l5-06", "5", "The monsters work in a theater.", false, { hint: "They work at Monsters Inc." });
-  tf("l5-07", "5", "Sulley is very good at scaring people.", true, { image: img("review-monsters"), hint: "Read paragraph 4." });
-  tf("l5-08", "5", "The monsters are good singers.", false, { image: img("show-singer"), hint: "“The monsters are terrible singers.”" });
-  tf("l5-09", "5", "Mike and Sulley are friends at the end.", true, { hint: "“Now Mike and Sulley are friends.”" });
-  mc("l5-10", "5", "A person who sings is a ___.", ["singer", "actor", "theater"], { image: img("show-singer"), hint: "sing + er" });
-  mc("l5-11", "5", "We watch a ___ at the theater.", ["play", "singer", "concert"], { image: img("show-play"), hint: "Actors are in it." });
-
-  mc("l6-01", "6", "Do you like ___ movies?", ["watching", "watch", "watches"], { image: img("hobby-movies"), hint: "like + -ing" });
-  mc("l6-02", "6", "Do you ___ go to concerts?", ["ever", "like", "are"], { image: img("hobby-concerts"), hint: "“at any time”" });
-  mc("l6-03", "6", "Do you like reading? — Yes, I ___.", ["do", "like", "am"], { image: img("hobby-reading"), hint: "Short answer." });
-  mc("l6-04", "6", "Which word is a verb? “I live in a small apartment.”", ["live", "small", "in"], { hint: "A verb shows an action." });
-  mc("l6-05", "6", "Which word is an adjective? “Jack is riding his new bike.”", ["new", "riding", "bike"], { hint: "It describes the bike." });
-  mc("l6-06", "6", "Which word is a preposition? “School starts at nine o’clock.”", ["at", "starts", "School"], { hint: "It shows time." });
-  mc("l6-07", "6", "I like shopping. I sometimes go to the ___.", ["shopping mall", "swimming pool", "museum"], { image: img("hobby-shopping"), hint: "Where are the shops?" });
-  tf("l6-08", "6", "“Do you like watch movies?” is right.", false, { hint: "like + watching" });
-  tf("l6-09", "6", "In “The cake on the table is great,” on is a preposition.", true, { hint: "on shows a place." });
-  scramble("l6-10", "6", "Do you ever go to the movie theater?", { image: img("place-movie-theater"), hint: "Start with Do." });
-  scramble("l6-11", "6", "I sometimes go to the library.", { image: img("place-library"), hint: "Start with I." });
-
-  mc("mx-01", "mix", "I like reading, so I sometimes go to the ___.", ["library", "swimming pool", "café"], { image: img("place-library"), hint: "Books." });
-  mc("mx-02", "mix", "Holly ___ likes museums.", ["never", "always", "sometimes"], { image: img("story-3"), hint: "“I don’t like museums!”" });
-  mc("mx-03", "mix", "My birthday is ___ May.", ["in", "on", "at"], { hint: "a month" });
-  tf("mx-04", "mix", "cow and house have the same sound.", true, { hint: "ow and ou: /aʊ/" });
-  blank("mx-05", "mix", "Mike ___ to be a scary monster. (want)", "wants", [], { image: img("review-monsters"), hint: "Mike → wants" });
-  scramble("mx-06", "mix", "Can we go to the playground?", { image: img("place-playground"), hint: "Start with Can." });
-
   const L = (id) => lessons.find((x) => x.id === id);
   /* the twelve windows of Main Street at night: [lesson, word index] */
   const lightWords = [["1", 0], ["1", 1], ["1", 2], ["1", 4], ["1", 5], ["1", 7], ["3", 0], ["3", 7], ["4", 4], ["5", 2], ["5", 3], ["6", 3]];
+
+  /* ---------- questions: one per line. Any question about a reading or a story carries its text in `passage` ---------- */
+  const QUESTIONS = [
+    /* lesson 1 */
+    { id: "l1-01", lesson: "1", mode: "mc", prompt: "Where can you borrow a book?", answer: "library", options: ["library", "café", "swimming pool"], image: "assets/img/place-library.webp", hint: "Books live there." },
+    { id: "l1-02", lesson: "1", mode: "mc", prompt: "Where can you watch a movie?", answer: "movie theater", options: ["movie theater", "museum", "playground"], image: "assets/img/place-movie-theater.webp", hint: "A big screen and seats." },
+    { id: "l1-03", lesson: "1", mode: "mc", prompt: "Where can you swim?", answer: "swimming pool", options: ["swimming pool", "sports center", "shopping mall"], image: "assets/img/place-pool.webp", hint: "Water!" },
+    { id: "l1-04", lesson: "1", mode: "mc", prompt: "Where can you see dinosaur bones?", answer: "museum", options: ["museum", "café", "library"], image: "assets/img/place-museum.webp", hint: "Max wants to go there." },
+    { id: "l1-05", lesson: "1", mode: "mc", prompt: "Where does Holly want to go?", passage: "Mom: What do you want to do today? Holly: Can we go to the shopping mall? Leo: Oh, no!", answer: "to the shopping mall", options: ["to the shopping mall", "to the museum", "to the playground"], hint: "Read what Holly says." },
+    { id: "l1-06", lesson: "1", mode: "mc", prompt: "What does Dad have?", passage: "Dad: Surprise! I have tickets for the movie theater. Amy & Leo: Great! Max & Holly: Wow, thanks, Dad! Mom: So, now you want to do the same thing!", answer: "tickets for the movie theater", options: ["tickets for the movie theater", "a new bike", "a book from the library"], hint: "I have …" },
+    { id: "l1-07", lesson: "1", mode: "tf", prompt: "True or False: Holly likes museums.", passage: "Max: Can we go to the museum? Holly: I don’t like museums! Leo: We never want to do the same thing!", answer: "False", image: "assets/img/story-3.webp", hint: "“I don’t like museums!”" },
+    { id: "l1-08", lesson: "1", mode: "mc", prompt: "Where does Max’s family always go?", passage: "Amy: Can we go to the playground? Max: But we always go to the playground!", answer: "to the playground", options: ["to the playground", "to the museum", "to the library"], hint: "Find the word always." },
+    { id: "l1-09", lesson: "1", mode: "tf", prompt: "True or False: Now they all want to do the same thing.", passage: "Dad: Surprise! I have tickets for the movie theater. Amy & Leo: Great! Max & Holly: Wow, thanks, Dad! Mom: So, now you want to do the same thing!", answer: "True", hint: "Read what Mom says." },
+    { id: "l1-10", lesson: "1", mode: "blank", prompt: "Can we go ___ the museum?", answer: "to", accept: ["to"], image: "assets/img/place-museum.webp", hint: "go … the museum" },
+    { id: "l1-11", lesson: "1", mode: "scramble", prompt: "Put the words in order.", answer: "What do you want to do today?", words: ["What", "do", "you", "want", "to", "do", "today?"], image: "assets/img/story-1.webp", hint: "Start with What." },
+    /* lesson 2 */
+    { id: "l2-01", lesson: "2", mode: "mc", prompt: "Billy rides his bike to school every day. He ___ rides his bike to school.", answer: "always", options: ["always", "sometimes", "never"], image: "assets/img/freq-always.webp" },
+    { id: "l2-02", lesson: "2", mode: "mc", prompt: "They watch TV on some days, but not every day. They ___ watch TV.", answer: "sometimes", options: ["sometimes", "always", "never"], image: "assets/img/freq-sometimes.webp" },
+    { id: "l2-03", lesson: "2", mode: "mc", prompt: "Mom doesn’t like music. She ___ listens to music.", answer: "never", options: ["never", "always", "sometimes"], image: "assets/img/freq-never.webp" },
+    { id: "l2-04", lesson: "2", mode: "mc", prompt: "She never ___ to the shopping mall.", answer: "goes", options: ["goes", "go", "going"], image: "assets/img/place-mall.webp", hint: "Look at “she”." },
+    { id: "l2-05", lesson: "2", mode: "mc", prompt: "Emma’s birthday is ___ March.", answer: "in", options: ["in", "on", "at"], image: "assets/img/time-in-may.webp", hint: "Months: in." },
+    { id: "l2-06", lesson: "2", mode: "mc", prompt: "I always have lunch ___ one o’clock.", answer: "at", options: ["at", "in", "on"], image: "assets/img/time-at-eight.webp", hint: "Clock times: at." },
+    { id: "l2-07", lesson: "2", mode: "mc", prompt: "Dad never works ___ Saturdays.", answer: "on", options: ["on", "in", "at"], image: "assets/img/time-on-fridays.webp", hint: "Days: on." },
+    { id: "l2-08", lesson: "2", mode: "mc", prompt: "Which one is right?", answer: "We always go to the playground.", options: ["We always go to the playground.", "We go always to the playground.", "Always we go the playground."], hint: "always + go", image: "assets/img/place-playground.webp" },
+    { id: "l2-09", lesson: "2", mode: "blank", prompt: "We sometimes go to the beach ___ August.", answer: "in", accept: ["in"], hint: "August is a month." },
+    { id: "l2-10", lesson: "2", mode: "blank", prompt: "You never watch TV ___ Mondays.", answer: "on", accept: ["on"], hint: "Monday is a day." },
+    { id: "l2-11", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "We always go to the playground on Saturdays.", words: ["We", "always", "go", "to", "the", "playground", "on", "Saturdays."], image: "assets/img/place-playground.webp", hint: "Start with We." },
+    { id: "l2-12", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "The children always go to bed at nine o’clock.", words: ["The", "children", "always", "go", "to", "bed", "at", "nine", "o’clock."], hint: "Start with The children." },
+    /* lesson 3 */
+    { id: "l3-01", lesson: "3", mode: "mc", prompt: "Katie plays basketball every day. She ___ plays basketball.", answer: "always", options: ["always", "never", "sometimes"], image: "assets/img/act-basketball.webp" },
+    { id: "l3-02", lesson: "3", mode: "mc", prompt: "Katie doesn’t like tennis. She never ___ tennis.", answer: "plays", options: ["plays", "play", "playing"], image: "assets/img/act-tennis.webp" },
+    { id: "l3-03", lesson: "3", mode: "mc", prompt: "Which one does Katie sometimes play?", passage: "Katie always plays basketball. She sometimes plays soccer. She never plays tennis.", answer: "soccer", options: ["soccer", "tennis", "basketball"], hint: "Find the word sometimes." },
+    { id: "l3-04", lesson: "3", mode: "mc", prompt: "I always ride my ___ to school.", answer: "bike", options: ["bike", "kite", "guitar"], image: "assets/img/act-bike.webp" },
+    { id: "l3-05", lesson: "3", mode: "mc", prompt: "I don’t like the shopping mall. I never ___.", answer: "shop", options: ["shop", "swim", "sing"] },
+    { id: "l3-06", lesson: "3", mode: "mc", prompt: "I love fish. I sometimes snorkel in the ___.", answer: "sea", options: ["sea", "library", "house"], image: "assets/img/act-snorkel.webp" },
+    { id: "l3-07", lesson: "3", mode: "mc", prompt: "I have a new guitar. I ___ play it. I love it!", answer: "always", options: ["always", "never", "don’t"], image: "assets/img/act-guitar.webp" },
+    { id: "l3-08", lesson: "3", mode: "tf", prompt: "True or False: The child watches TV on some days.", passage: "I sometimes surf the Internet. I sometimes watch TV. I always have a lot of fun!", answer: "True", hint: "Find the word TV." },
+    { id: "l3-09", lesson: "3", mode: "blank", prompt: "Ben sometimes ___ his kite. (fly)", answer: "flies", accept: ["flies"], image: "assets/img/act-kite.webp", hint: "Look at “fly”." },
+    { id: "l3-10", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "She always plays basketball.", words: ["She", "always", "plays", "basketball."], image: "assets/img/act-basketball.webp", hint: "Start with She." },
+    /* lesson 4 */
+    { id: "l4-01", lesson: "4", mode: "mc", prompt: "Which word has ow?", answer: "clown", options: ["clown", "house", "mouse"], image: "assets/img/ph-clown.webp", hint: "c-l-o-w-n" },
+    { id: "l4-02", lesson: "4", mode: "mc", prompt: "Which word has ou?", answer: "round", options: ["round", "cow", "flower"], image: "assets/img/ph-round.webp", hint: "r-o-u-n-d" },
+    { id: "l4-03", lesson: "4", mode: "mc", prompt: "Odd one out: cow, house, flower", answer: "house", options: ["house", "cow", "flower"], hint: "Two words have ow." },
+    { id: "l4-04", lesson: "4", mode: "mc", prompt: "Odd one out: clown, cow, round", answer: "round", options: ["round", "clown", "cow"], hint: "Two words have ow." },
+    { id: "l4-05", lesson: "4", mode: "mc", prompt: "Odd one out: flower, house, mouse", answer: "flower", options: ["flower", "house", "mouse"], hint: "Two words have ou." },
+    { id: "l4-06", lesson: "4", mode: "mc", prompt: "Odd one out: house, round, clown", answer: "clown", options: ["clown", "house", "round"], hint: "Two words have ou." },
+    { id: "l4-07", lesson: "4", mode: "mc", prompt: "Look at the clown! What is he scared of?", answer: "a mouse", options: ["a mouse", "a cow", "a flower"], image: "assets/img/chant.webp" },
+    { id: "l4-08", lesson: "4", mode: "tf", prompt: "True or False: The clown has two shoes.", answer: "False", image: "assets/img/chant.webp", hint: "“But only one shoe.”" },
+    { id: "l4-09", lesson: "4", mode: "blank", prompt: "Look at that white ___ in the sky! (đám mây)", answer: "cloud", image: "assets/img/ph-cloud.webp", accept: ["cloud"] },
+    { id: "l4-10", lesson: "4", mode: "blank", prompt: "My dog is ___. (màu nâu)", answer: "brown", image: "assets/img/ph-brown.webp", accept: ["brown"] },
+    /* lesson 5 */
+    { id: "l5-01", lesson: "5", mode: "mc", prompt: "What kind of movie is it?", passage: "Monsters University is a comedy movie by Pixar, and now you can watch it on DVD!", answer: "a comedy movie", options: ["a comedy movie", "a scary movie", "a sports movie"], hint: "Read the first line." },
+    { id: "l5-02", lesson: "5", mode: "mc", prompt: "How can you watch the movie now?", passage: "Monsters University is a comedy movie by Pixar, and now you can watch it on DVD!", answer: "on DVD", options: ["on DVD", "at the theater", "at a concert"], hint: "Read the last words." },
+    { id: "l5-03", lesson: "5", mode: "mc", prompt: "Who plays the monsters’ voices?", passage: "The characters in Monsters University are funny monsters. They’re 3D computer animations, but real actors play their voices.", answer: "real actors", options: ["real actors", "real monsters", "children"], hint: "Read paragraph 2." },
+    { id: "l5-04", lesson: "5", mode: "mc", prompt: "What does Mike want to be?", passage: "In the movie, Mike is a six-year-old monster. He lives in the monster world. One day, he visits a company called Monsters Inc. Lots of monsters work there. The monsters visit the human world at night. They scare children and they use the children’s screams to make energy! Mike wants to be a scary monster when he grows up.", answer: "a scary monster", options: ["a scary monster", "a singer", "a teacher"], hint: "“when he grows up”" },
+    { id: "l5-05", lesson: "5", mode: "mc", prompt: "What is great in the movie?", passage: "Monsters University is very funny, and the actors’ voices are fantastic. There’s lots of cool music in the movie, too. I love the song “Monsters University.” The monsters are terrible singers, but the song is great!", answer: "the song", options: ["the song", "the food", "the weather"], hint: "Read the text again." },
+    { id: "l5-06", lesson: "5", mode: "mc", prompt: "Where do the monsters go at night?", passage: "In the movie, Mike is a six-year-old monster. He lives in the monster world. One day, he visits a company called Monsters Inc. Lots of monsters work there. The monsters visit the human world at night. They scare children and they use the children’s screams to make energy! Mike wants to be a scary monster when he grows up.", answer: "to the human world", options: ["to the human world", "to the theater", "to the museum"], hint: "Find the word night." },
+    { id: "l5-07", lesson: "5", mode: "tf", prompt: "True or False: Sulley is very good at scaring people.", passage: "When Mike is a teenager, he goes to Monsters University to learn how to be scary. He meets Sulley, but they are not friends at first. Sulley is very good at scaring people, but Mike is not very scary at all. One day, Mike and Sulley go to the human world and they can’t get back. They work together, and finally go home to the monster world. Now Mike and Sulley are friends. They get jobs at Monsters Inc., and they have fun working together.", answer: "True", hint: "Read paragraph 4." },
+    { id: "l5-08", lesson: "5", mode: "tf", prompt: "True or False: The monsters are good singers.", passage: "Monsters University is very funny, and the actors’ voices are fantastic. There’s lots of cool music in the movie, too. I love the song “Monsters University.” The monsters are terrible singers, but the song is great!", answer: "False", hint: "Read the last sentence." },
+    { id: "l5-09", lesson: "5", mode: "tf", prompt: "True or False: Mike and Sulley are friends at the end.", passage: "When Mike is a teenager, he goes to Monsters University to learn how to be scary. He meets Sulley, but they are not friends at first. Sulley is very good at scaring people, but Mike is not very scary at all. One day, Mike and Sulley go to the human world and they can’t get back. They work together, and finally go home to the monster world. Now Mike and Sulley are friends. They get jobs at Monsters Inc., and they have fun working together.", answer: "True", hint: "“Now Mike and Sulley are friends.”" },
+    { id: "l5-10", lesson: "5", mode: "mc", prompt: "A person who sings is a ___.", answer: "singer", options: ["singer", "actor", "theater"], image: "assets/img/show-singer.webp", hint: "sing + er" },
+    { id: "l5-11", lesson: "5", mode: "mc", prompt: "We watch a ___ at the theater. The actors are on the stage.", answer: "play", options: ["play", "singer", "library"], image: "assets/img/show-play.webp" },
+    /* lesson 6 */
+    { id: "l6-01", lesson: "6", mode: "mc", prompt: "Do you like ___ movies?", answer: "watching", options: ["watching", "watch", "watches"], image: "assets/img/hobby-movies.webp", hint: "like + -ing" },
+    { id: "l6-02", lesson: "6", mode: "mc", prompt: "Do you ___ go to concerts?", answer: "ever", options: ["ever", "never", "always"], image: "assets/img/hobby-concerts.webp" },
+    { id: "l6-03", lesson: "6", mode: "mc", prompt: "Do you like reading? — Yes, I ___.", answer: "do", options: ["do", "like", "am"], image: "assets/img/hobby-reading.webp", hint: "Short answer." },
+    { id: "l6-04", lesson: "6", mode: "mc", prompt: "Which word is something you do? “I live in a small apartment.”", answer: "live", options: ["live", "small", "apartment"], hint: "a verb" },
+    { id: "l6-05", lesson: "6", mode: "mc", prompt: "Which word is an adjective? “Jack is riding his new bike.”", answer: "new", options: ["new", "riding", "bike"], hint: "It describes the bike." },
+    { id: "l6-06", lesson: "6", mode: "mc", prompt: "Which word is a preposition? “School starts at nine o’clock.”", answer: "at", options: ["at", "starts", "School"], hint: "It shows time." },
+    { id: "l6-07", lesson: "6", mode: "mc", prompt: "I like shopping. I sometimes go to the ___.", answer: "shopping mall", options: ["shopping mall", "swimming pool", "museum"], image: "assets/img/hobby-shopping.webp", hint: "Where are the shops?" },
+    { id: "l6-08", lesson: "6", mode: "mc", prompt: "Which one is right?", answer: "Do you like watching movies?", options: ["Do you like watching movies?", "Do you like watch movies?", "Are you like watching movies?"], hint: "like + -ing", image: "assets/img/hobby-movies.webp" },
+    { id: "l6-09", lesson: "6", mode: "mc", prompt: "Which word tells you where? “The cake is on the table.”", answer: "on", options: ["on", "cake", "is"], hint: "a preposition" },
+    { id: "l6-10", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "Do you ever go to the movie theater?", words: ["Do", "you", "ever", "go", "to", "the", "movie", "theater?"], image: "assets/img/place-movie-theater.webp", hint: "Start with Do." },
+    { id: "l6-11", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "I sometimes go to the library.", words: ["I", "sometimes", "go", "to", "the", "library."], image: "assets/img/place-library.webp", hint: "Start with I." },
+    /* mixed */
+    { id: "mx-01", lesson: "mix", mode: "mc", prompt: "I like reading, so I sometimes go to the ___.", answer: "library", options: ["library", "swimming pool", "café"], image: "assets/img/place-library.webp", hint: "Books." },
+    { id: "mx-02", lesson: "mix", mode: "mc", prompt: "Does Holly want to go to the museum?", passage: "Max: Can we go to the museum? Holly: I don’t like museums! Leo: We never want to do the same thing!", answer: "No, she doesn’t.", options: ["No, she doesn’t.", "Yes, she does.", "No, he doesn’t."], hint: "Read what Holly says." },
+    { id: "mx-03", lesson: "mix", mode: "mc", prompt: "My birthday is ___ May.", answer: "in", options: ["in", "on", "at"], hint: "a month" },
+    { id: "mx-04", lesson: "mix", mode: "mc", prompt: "Which word has the same sound as cow?", answer: "house", options: ["house", "show", "boat"], image: "assets/img/ph-cow.webp" },
+    { id: "mx-05", lesson: "mix", mode: "blank", prompt: "My friend ___ to be a singer. (want)", answer: "wants", image: "assets/img/show-singer.webp", accept: ["wants"] },
+    { id: "mx-06", lesson: "mix", mode: "scramble", prompt: "Put the words in order.", answer: "Can we go to the playground?", words: ["Can", "we", "go", "to", "the", "playground?"], image: "assets/img/place-playground.webp", hint: "Start with Can." },
+  ];
 
   window.PEA_UNIT = {
     meta: { id: "ff3-unit7-cardboard-street", title: "Cardboard Main Street", titleWords: ["Cardboard", "Main Street"], course: "Family and Friends 3, Unit 7", home: "../../Family-and-Friends.html#book-3" },
@@ -518,6 +515,6 @@
       how: "Answer the question. A right answer lights the next window.",
       finish: "Main Street is lit up!", cheerAll: "What a bright street!", cheerSome: "Nice work!",
     },
-    questions: Q,
+    questions: QUESTIONS,
   };
 })();

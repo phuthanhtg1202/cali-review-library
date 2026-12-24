@@ -353,113 +353,6 @@
     },
   ];
 
-  /* ================= questions ================= */
-  const Q = [];
-  const mc = (lesson, prompt, answer, others, extra = {}) => Q.push({ lesson, mode: "mc", prompt, answer, options: [answer, ...others], ...extra });
-  const tf = (lesson, line, yes, extra = {}) => Q.push({ lesson, mode: "tf", prompt: `True or False: ${line}`, answer: yes ? "True" : "False", ...extra });
-  const blank = (lesson, prompt, answer, extra = {}) => Q.push({ lesson, mode: "blank", prompt, answer, ...extra });
-  const scr = (lesson, answer, extra = {}) => Q.push({ lesson, mode: "scramble", prompt: "Put the words in order.", answer, words: answer.split(" "), ...extra });
-
-  /* 1 */
-  mc("1", "Grandpa is 75. He is …", "old", ["young", "little", "new"], { image: img("old"), hint: "Ông đã 75 tuổi." });
-  mc("1", "My cousin is two. He is …", "young", ["old", "tall", "handsome"], { image: img("young") });
-  mc("1", "Leo can touch the top of the door. He is …", "tall", ["short", "shy", "young"], { image: img("tall") });
-  mc("1", "She hides behind her mum. She is …", "shy", ["friendly", "tall", "old"], { image: img("shy") });
-  mc("1", "He says hello to everyone. He is …", "friendly", ["shy", "old", "short"], { image: img("friendly") });
-  mc("1", "Who says “Who’s that tall boy?”", "Mia", ["Leo", "Grandma", "Dad"], { image: img("story-2") });
-  mc("1", "Who’s that tall boy? … your dad!", "That’s", ["Who’s", "Those are", "There"], { hint: "Một người → That’s." });
-  tf("1", "Dad was tall and very shy.", true, { image: img("story-2") });
-  tf("1", "Grandma was old in the photo with flowers.", false, { image: img("story-3"), hint: "I was young then!" });
-  tf("1", "Leo was a noisy baby.", true, { image: img("story-6") });
-  blank("1", "The opposite of old is ___.", "young", { hint: "y…" });
-  blank("1", "The opposite of tall is ___.", "short", { hint: "s…" });
-  scr("1", "He was tall and shy.");
-  scr("1", "Is that you, Grandma?");
-
-  /* 2 */
-  mc("2", "Mia ___ a clever baby.", "was", ["were", "are", "am"], { image: img("baby"), hint: "Mia is one person." });
-  mc("2", "The twins ___ small babies.", "were", ["was", "is", "am"], { image: img("twins"), hint: "Two people." });
-  mc("2", "I ___ a happy baby.", "was", ["were", "are", "be"]);
-  mc("2", "We ___ very noisy when we were little.", "were", ["was", "is", "am"]);
-  mc("2", "She ___ a box of blocks then.", "had", ["has", "have", "having"], { image: img("blocks"), hint: "then = hồi đó" });
-  mc("2", "He didn’t ___ a bike.", "have", ["had", "has", "having"], { hint: "Sau didn’t dùng have." });
-  mc("2", "Leo ___ a quiet baby. He was noisy!", "wasn’t", ["weren’t", "didn’t", "hadn’t"]);
-  tf("2", "“They was sad.” is correct.", false, { hint: "they + were" });
-  tf("2", "“She didn’t have a blanket.” is correct.", true);
-  tf("2", "“You were a baby.” is correct.", true);
-  blank("2", "They ___ sad. They were happy. (were not)", "weren’t", { accept: ["weren’t", "weren't", "were not"] });
-  blank("2", "Leo ___ a teddy bear. (have, in the past)", "had", { image: img("teddy") });
-  scr("2", "She had a yellow blanket.", { image: img("blanket") });
-  scr("2", "I didn’t have curly hair.");
-
-  /* 3 */
-  mc("3", "What ___ he like? He was noisy.", "was", ["did", "were", "had"]);
-  mc("3", "What was she like? …", "She was quiet.", ["She had a kite.", "She likes cakes.", "Yes, she was."], { image: img("quiet") });
-  mc("3", "Was he shy? No, he …", "wasn’t", ["weren’t", "didn’t", "hadn’t"]);
-  mc("3", "Was she pretty? Yes, she …", "was", ["were", "had", "did"]);
-  mc("3", "___ your grandpa noisy?", "Was", ["Were", "Did", "Had"]);
-  mc("3", "She ___ long hair then.", "had", ["was", "were", "has"], { image: img("long-hair") });
-  mc("3", "What did he have? …", "He had big eyes.", ["He was big.", "Yes, he did.", "He was eight."], { image: img("big-eyes") });
-  tf("3", "In the song, Grandpa was short.", true, { image: img("then-grandpa"), hint: "he was short, he wasn’t tall" });
-  tf("3", "In the song, Grandpa was quiet.", false, { hint: "Was he quiet? No, he wasn’t!" });
-  tf("3", "In the song, Grandpa had a red ball.", true);
-  blank("3", "He ___ tall. He was short. (was not)", "wasn’t", { accept: ["wasn’t", "wasn't", "was not"] });
-  blank("3", "The baby had little ___.", "hands", { image: img("little-hands"), hint: "h…" });
-  scr("3", "What was she like?");
-  scr("3", "He had big eyes.");
-
-  /* 4 */
-  mc("4", "Which word has igh?", "night", ["sky", "kite", "bike"], { image: img("night") });
-  mc("4", "Which word ends with y and says long i?", "fly", ["smile", "light", "kite"], { image: img("fly") });
-  mc("4", "Which word has i…e?", "smile", ["sky", "high", "cry"], { image: img("smile") });
-  mc("4", "Look at the picture. Which word is it?", "kite", ["kit", "kate", "cat"], { image: img("kite") });
-  mc("4", "Look at the picture. Which spelling is right?", "light", ["lite", "ligt", "lyt"], { image: img("light") });
-  mc("4", "Look at the picture. Which spelling is right?", "sky", ["skigh", "ski", "skie"], { image: img("sky") });
-  mc("4", "Which word does NOT have the long i?", "six", ["cry", "bike", "high"]);
-  tf("4", "In “night”, you can hear the g.", false, { hint: "igh: g và h câm." });
-  tf("4", "“high” and “sky” have the same vowel sound.", true);
-  tf("4", "The e in “bike” is silent.", true);
-  blank("4", "Turn on the l___t. (write the whole word)", "light", { image: img("light") });
-  blank("4", "I can ride a ___.", "bike", { image: img("bike") });
-  blank("4", "The baby can ___. Don’t ___! (the same word)", "cry", { image: img("cry") });
-  scr("4", "The kite is high in the sky.", { image: img("kite") });
-
-  /* 5 */
-  mc("5", "She is smiling and singing. She is …", "cheerful", ["worried", "sad", "mean"], { image: img("cheerful") });
-  mc("5", "He can’t find his mum. He is …", "worried", ["relaxed", "generous", "cheerful"], { image: img("worried") });
-  mc("5", "She shares all her sweets. She is …", "generous", ["mean", "sad", "worried"], { image: img("generous") });
-  mc("5", "He won’t share his toys. He is …", "mean", ["generous", "cheerful", "relaxed"], { image: img("mean") });
-  mc("5", "Grandpa is resting with a cup of tea. He is …", "relaxed", ["worried", "sad", "mean"], { image: img("relaxed") });
-  mc("5", "In the poem, where does Grandma keep the photo?", "by her chair", ["by her bed", "in her bag", "on the wall"]);
-  mc("5", "In the poem, what did the little girl have?", "a kite", ["a dog", "a bike", "a ball"]);
-  tf("5", "In the poem, the little girl was shy.", false, { hint: "She wasn’t tall, she wasn’t shy." });
-  tf("5", "Sometimes she was sad.", true);
-  tf("5", "Now Grandma is generous and kind.", true, { image: img("poem-4") });
-  blank("5", "The opposite of happy is ___.", "sad", { image: img("sad") });
-  blank("5", "She had ___ in her hair.", "ribbons", { image: img("poem-1"), hint: "r…" });
-  scr("5", "She had a cheerful face.");
-  scr("5", "She wasn’t mean to friends.");
-
-  /* 6 */
-  mc("6", "He was short ___ friendly.", "and", ["but", "or"], { hint: "Hai ý cùng hướng." });
-  mc("6", "He had a kite, ___ he didn’t have a bike.", "but", ["and", "or"], { image: img("kite"), hint: "Có … nhưng không …" });
-  mc("6", "Was she quiet ___ noisy?", "or", ["and", "but"], { hint: "Chọn một trong hai." });
-  mc("6", "She wasn’t tall ___ shy.", "or", ["but", "so"]);
-  mc("6", "I was small, ___ I was very clever!", "but", ["or", "wasn’t"]);
-  mc("6", "My dad’s dad is my …", "grandpa", ["grandma", "brother", "sister"], { image: img("fam-grandpa") });
-  mc("6", "My mum’s mum is my …", "grandma", ["grandpa", "sister", "mum"], { image: img("fam-grandma") });
-  tf("6", "Leo’s dad was tall when he was eight.", false, { hint: "He was short and friendly." });
-  tf("6", "Leo’s dad had a kite.", true, { image: img("listen-dad") });
-  tf("6", "Leo’s dad was shy.", false);
-  blank("6", "My mum’s son is my ___.", "brother", { image: img("fam-brother") });
-  blank("6", "He had black hair ___ big eyes. (add one more)", "and");
-  scr("6", "He was short and friendly.");
-  scr("6", "Was she shy or noisy?");
-
-  mc("mix", "When I was a baby, I ___ a teddy bear.", "had", ["was", "were", "has"], { image: img("teddy") });
-  mc("mix", "Grandma and Grandpa ___ young then.", "were", ["was", "is", "had"]);
-  scr("mix", "Was he a clever baby?");
-
   /* ================= the mystery: eight babies are ruled out, one is Mia ================= */
   const suspect = (file, word, vi, clue, clueVi) => ({ word, vi, image: img(file), clue, clueVi });
   const suspects = [
@@ -471,6 +364,104 @@
     suspect("suspect-sleeping", "the sleeping baby", "em bé đang ngủ", "Mia wasn’t sleepy. She was busy.", "Mia không buồn ngủ. Bạn ấy đang bận chơi."),
     suspect("suspect-straight", "the straight-haired baby", "em bé tóc thẳng", "Mia’s hair wasn’t straight. It was curly.", "Tóc Mia không thẳng. Tóc bạn ấy xoăn."),
     suspect("suspect-hat", "the baby with a hat", "em bé đội mũ", "Mia didn’t have a hat.", "Mia không đội mũ."),
+  ];
+
+  /* ---------- questions: one per line. Any question about a reading or a story carries its text in `passage` ---------- */
+  const QUESTIONS = [
+    /* lesson 1 */
+    { id: "q1", lesson: "1", mode: "mc", prompt: "Grandpa is 75. He is …", answer: "old", options: ["old", "young", "little", "new"], image: "assets/img/old.webp", hint: "Ông đã 75 tuổi." },
+    { id: "q2", lesson: "1", mode: "mc", prompt: "My cousin is two. He is …", answer: "young", options: ["young", "old", "tall", "handsome"], image: "assets/img/young.webp" },
+    { id: "q3", lesson: "1", mode: "mc", prompt: "Leo can touch the top of the door. He is …", answer: "tall", options: ["tall", "short", "shy", "young"], image: "assets/img/tall.webp" },
+    { id: "q4", lesson: "1", mode: "mc", prompt: "She hides behind her mum. She is …", answer: "shy", options: ["shy", "friendly", "tall", "old"], image: "assets/img/shy.webp" },
+    { id: "q5", lesson: "1", mode: "mc", prompt: "He says hello to everyone. He is …", answer: "friendly", options: ["friendly", "shy", "old", "short"], image: "assets/img/friendly.webp" },
+    { id: "q6", lesson: "1", mode: "mc", prompt: "Who is the tall boy in the photo?", passage: "Mia: Who’s that tall boy? Grandma: That’s your dad! He was tall and very shy.", answer: "Dad", options: ["Dad", "Leo", "Grandpa", "Mia"], hint: "Read what Grandma says." },
+    { id: "q7", lesson: "1", mode: "mc", prompt: "Who’s that tall boy? … your dad!", answer: "That’s", options: ["That’s", "Who’s", "Those are", "There"] },
+    { id: "q8", lesson: "1", mode: "mc", prompt: "What was Dad like when he was a boy?", passage: "Mia: Who’s that tall boy? Grandma: That’s your dad! He was tall and very shy.", answer: "tall and shy", options: ["tall and shy", "short and noisy", "old and friendly", "shy and short"], hint: "Read the last sentence." },
+    { id: "q9", lesson: "1", mode: "tf", prompt: "True or False: Grandma was young in the photo.", passage: "Leo: Is that you, Grandma? You were pretty! Grandma: Thank you, Leo. I was young then!", answer: "True", hint: "Read what Grandma says." },
+    { id: "q10", lesson: "1", mode: "tf", prompt: "True or False: Leo was a noisy baby.", passage: "Mia: And what about Leo? Grandma: Leo was a noisy baby! Leo: Oh no!", answer: "True" },
+    { id: "q11", lesson: "1", mode: "blank", prompt: "The opposite of old is ___.", answer: "young", hint: "y…" },
+    { id: "q12", lesson: "1", mode: "blank", prompt: "The opposite of tall is ___.", answer: "short", hint: "s…" },
+    { id: "q13", lesson: "1", mode: "scramble", prompt: "Put the words in order.", answer: "He was tall and shy.", words: ["He", "was", "tall", "and", "shy."] },
+    { id: "q14", lesson: "1", mode: "scramble", prompt: "Put the words in order.", answer: "Is that you, Grandma?", words: ["Is", "that", "you,", "Grandma?"] },
+    /* lesson 2 */
+    { id: "q15", lesson: "2", mode: "mc", prompt: "Mia ___ a clever baby.", answer: "was", options: ["was", "were", "are", "am"], image: "assets/img/baby.webp", hint: "Mia is one person." },
+    { id: "q16", lesson: "2", mode: "mc", prompt: "The twins ___ small babies.", answer: "were", options: ["were", "was", "is", "am"], image: "assets/img/twins.webp", hint: "Two people." },
+    { id: "q17", lesson: "2", mode: "mc", prompt: "I ___ a happy baby.", answer: "was", options: ["was", "were", "are", "be"] },
+    { id: "q18", lesson: "2", mode: "mc", prompt: "We ___ very noisy when we were little.", answer: "were", options: ["were", "was", "is", "am"] },
+    { id: "q19", lesson: "2", mode: "mc", prompt: "She ___ a box of blocks then.", answer: "had", options: ["had", "has", "have", "having"], image: "assets/img/blocks.webp", hint: "then = hồi đó" },
+    { id: "q20", lesson: "2", mode: "mc", prompt: "He didn’t ___ a bike.", answer: "have", options: ["have", "had", "has", "having"] },
+    { id: "q21", lesson: "2", mode: "mc", prompt: "Leo ___ a quiet baby. He was noisy!", answer: "wasn’t", options: ["wasn’t", "weren’t", "didn’t", "hadn’t"] },
+    { id: "q22", lesson: "2", mode: "mc", prompt: "Which one is right?", answer: "They were sad.", options: ["They were sad.", "They was sad.", "They had sad.", "They are sad yesterday."], hint: "they → were" },
+    { id: "q23", lesson: "2", mode: "mc", prompt: "Which one is right?", answer: "She didn’t have a blanket.", options: ["She didn’t have a blanket.", "She didn’t had a blanket.", "She doesn’t had a blanket.", "She not have a blanket."], hint: "didn’t + have" },
+    { id: "q24", lesson: "2", mode: "mc", prompt: "You ___ a baby in this photo. Now you are ten!", answer: "were", options: ["were", "was", "are", "is"], hint: "Look at “you”." },
+    { id: "q25", lesson: "2", mode: "blank", prompt: "They ___ sad. They were happy. (were not)", answer: "weren’t", accept: ["weren’t", "weren't", "were not"] },
+    { id: "q26", lesson: "2", mode: "blank", prompt: "Leo ___ a teddy bear. (have, in the past)", answer: "had", image: "assets/img/teddy.webp" },
+    { id: "q27", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "She had a yellow blanket.", words: ["She", "had", "a", "yellow", "blanket."], image: "assets/img/blanket.webp" },
+    { id: "q28", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "I didn’t have curly hair.", words: ["I", "didn’t", "have", "curly", "hair."] },
+    /* lesson 3 */
+    { id: "q29", lesson: "3", mode: "mc", prompt: "What ___ he like? He was noisy.", answer: "was", options: ["was", "did", "were", "had"] },
+    { id: "q30", lesson: "3", mode: "mc", prompt: "What was she like? …", answer: "She was quiet.", options: ["She was quiet.", "She had a kite.", "She likes cakes.", "Yes, she was."], image: "assets/img/quiet.webp" },
+    { id: "q31", lesson: "3", mode: "mc", prompt: "Was he shy? No, he …", answer: "wasn’t", options: ["wasn’t", "weren’t", "didn’t", "hadn’t"] },
+    { id: "q32", lesson: "3", mode: "mc", prompt: "Was she pretty? Yes, she …", answer: "was", options: ["was", "were", "had", "did"] },
+    { id: "q33", lesson: "3", mode: "mc", prompt: "___ your grandpa noisy?", answer: "Was", options: ["Was", "Were", "Did", "Had"] },
+    { id: "q34", lesson: "3", mode: "mc", prompt: "She ___ long hair then.", answer: "had", options: ["had", "was", "were", "has"], image: "assets/img/long-hair.webp" },
+    { id: "q35", lesson: "3", mode: "mc", prompt: "What did he have? …", answer: "He had big eyes.", options: ["He had big eyes.", "He was big.", "Yes, he did.", "He was eight."], image: "assets/img/big-eyes.webp" },
+    { id: "q36", lesson: "3", mode: "tf", prompt: "True or False: Grandpa was short.", passage: "When Grandpa was a little boy, he was short, he wasn’t tall. He had big eyes and curly hair, he had a big red ball.", answer: "True", hint: "Read the first line." },
+    { id: "q37", lesson: "3", mode: "tf", prompt: "True or False: Grandpa was quiet.", passage: "Was he quiet? No, he wasn’t! Was he shy? Oh no! He was noisy, he was happy, a long, long time ago.", answer: "False", hint: "Read the first two sentences." },
+    { id: "q38", lesson: "3", mode: "mc", prompt: "What color was Grandpa’s ball?", passage: "When Grandpa was a little boy, he was short, he wasn’t tall. He had big eyes and curly hair, he had a big red ball.", answer: "red", options: ["red", "blue", "yellow", "green"], hint: "Read the last words." },
+    { id: "q39", lesson: "3", mode: "blank", prompt: "He ___ tall. He was short. (was not)", answer: "wasn’t", accept: ["wasn’t", "wasn't", "was not"] },
+    { id: "q40", lesson: "3", mode: "blank", prompt: "The baby had little ___.", answer: "hands", image: "assets/img/little-hands.webp", hint: "h…" },
+    { id: "q41", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "What was she like?", words: ["What", "was", "she", "like?"] },
+    { id: "q42", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "He had big eyes.", words: ["He", "had", "big", "eyes."] },
+    /* lesson 4 */
+    { id: "q43", lesson: "4", mode: "mc", prompt: "Which word has igh?", answer: "night", options: ["night", "sky", "kite", "bike"], image: "assets/img/night.webp" },
+    { id: "q44", lesson: "4", mode: "mc", prompt: "Which word ends with y and says long i?", answer: "fly", options: ["fly", "smile", "light", "kite"], image: "assets/img/fly.webp" },
+    { id: "q45", lesson: "4", mode: "mc", prompt: "Which word has i…e?", answer: "smile", options: ["smile", "sky", "high", "cry"], image: "assets/img/smile.webp" },
+    { id: "q46", lesson: "4", mode: "mc", prompt: "Look at the picture. Which word is it?", answer: "kite", options: ["kite", "kit", "kate", "cat"], image: "assets/img/kite.webp" },
+    { id: "q47", lesson: "4", mode: "mc", prompt: "Look at the picture. Which spelling is right?", answer: "light", options: ["light", "lite", "ligt", "lyt"], image: "assets/img/light.webp" },
+    { id: "q48", lesson: "4", mode: "mc", prompt: "Look at the picture. Which spelling is right?", answer: "sky", options: ["sky", "skigh", "ski", "skie"], image: "assets/img/sky.webp" },
+    { id: "q49", lesson: "4", mode: "mc", prompt: "Which word does NOT have the long i?", answer: "six", options: ["six", "cry", "bike", "high"] },
+    { id: "q50", lesson: "4", mode: "mc", prompt: "Which letters are quiet in “night”?", answer: "gh", options: ["gh", "ni", "ht", "nt"], hint: "We don’t say them." },
+    { id: "q51", lesson: "4", mode: "mc", prompt: "Which word has the same sound as “high”?", answer: "sky", options: ["sky", "big", "day", "he"] },
+    { id: "q52", lesson: "4", mode: "mc", prompt: "Which letter is quiet in “bike”?", answer: "e", options: ["e", "b", "i", "k"], hint: "We don’t say it." },
+    { id: "q53", lesson: "4", mode: "blank", prompt: "It’s dark. Please turn on the ___. (đèn)", answer: "light", accept: ["light"], hint: "It has igh." },
+    { id: "q54", lesson: "4", mode: "blank", prompt: "I can ride a ___.", answer: "bike", image: "assets/img/bike.webp" },
+    { id: "q55", lesson: "4", mode: "blank", prompt: "When babies are hungry or sad, they ___. (khóc)", answer: "cry", accept: ["cry"], hint: "It ends with y." },
+    { id: "q56", lesson: "4", mode: "scramble", prompt: "Put the words in order.", answer: "The kite is high in the sky.", words: ["The", "kite", "is", "high", "in", "the", "sky."], image: "assets/img/kite.webp" },
+    /* lesson 5 */
+    { id: "q57", lesson: "5", mode: "mc", prompt: "She is smiling and singing. She is …", answer: "cheerful", options: ["cheerful", "worried", "sad", "mean"], image: "assets/img/cheerful.webp" },
+    { id: "q58", lesson: "5", mode: "mc", prompt: "He can’t find his mum. He is …", answer: "worried", options: ["worried", "relaxed", "generous", "cheerful"], image: "assets/img/worried.webp" },
+    { id: "q59", lesson: "5", mode: "mc", prompt: "She shares all her sweets. She is …", answer: "generous", options: ["generous", "mean", "sad", "worried"], image: "assets/img/generous.webp" },
+    { id: "q60", lesson: "5", mode: "mc", prompt: "He won’t share his toys. He is …", answer: "mean", options: ["mean", "generous", "cheerful", "relaxed"], image: "assets/img/mean.webp" },
+    { id: "q61", lesson: "5", mode: "mc", prompt: "Grandpa is resting with a cup of tea. He is …", answer: "relaxed", options: ["relaxed", "worried", "sad", "mean"], image: "assets/img/relaxed.webp" },
+    { id: "q62", lesson: "5", mode: "mc", prompt: "Where does Grandma keep the photo?", passage: "My grandma has a photo, she keeps it by her chair. She was a little girl then, with ribbons in her hair.", answer: "by her chair", options: ["by her chair", "by her bed", "in her bag", "on the wall"], hint: "Read the first line." },
+    { id: "q63", lesson: "5", mode: "mc", prompt: "What did the little girl have?", passage: "She wasn’t tall, she wasn’t shy, she had a cheerful face. She had a kite, and she ran all round the market place.", answer: "a kite", options: ["a kite", "a dog", "a bike", "a ball"], hint: "She had …" },
+    { id: "q64", lesson: "5", mode: "tf", prompt: "True or False: The little girl was shy.", passage: "She wasn’t tall, she wasn’t shy, she had a cheerful face. She had a kite, and she ran all round the market place.", answer: "False", hint: "Read the first line." },
+    { id: "q65", lesson: "5", mode: "tf", prompt: "True or False: Sometimes the little girl was sad.", passage: "Sometimes she was worried, sometimes she was sad, but she was never mean to friends: she shared the things she had.", answer: "True", hint: "Read the first line." },
+    { id: "q66", lesson: "5", mode: "mc", prompt: "What is Grandma like now?", passage: "Now Grandma sits relaxed at night, she’s generous and kind. And in her smile the little girl is easy still to find.", answer: "generous and kind", options: ["generous and kind", "worried and sad", "mean and shy", "noisy and short"], hint: "Find the word Now." },
+    { id: "q67", lesson: "5", mode: "blank", prompt: "The opposite of happy is ___.", answer: "sad", image: "assets/img/sad.webp" },
+    { id: "q68", lesson: "5", mode: "mc", prompt: "What did the little girl have in her hair?", passage: "My grandma has a photo, she keeps it by her chair. She was a little girl then, with ribbons in her hair.", answer: "ribbons", options: ["ribbons", "flowers", "a hat", "blocks"], hint: "Read the last words." },
+    { id: "q69", lesson: "5", mode: "scramble", prompt: "Put the words in order.", answer: "She had a cheerful face.", words: ["She", "had", "a", "cheerful", "face."] },
+    { id: "q70", lesson: "5", mode: "scramble", prompt: "Put the words in order.", answer: "She wasn’t mean to friends.", words: ["She", "wasn’t", "mean", "to", "friends."] },
+    /* lesson 6 */
+    { id: "q71", lesson: "6", mode: "mc", prompt: "He was short ___ friendly.", answer: "and", options: ["and", "but", "or"], hint: "Hai ý cùng hướng." },
+    { id: "q72", lesson: "6", mode: "mc", prompt: "He had a kite, ___ he didn’t have a bike.", answer: "but", options: ["but", "and", "or"], image: "assets/img/kite.webp", hint: "Có … nhưng không …" },
+    { id: "q73", lesson: "6", mode: "mc", prompt: "Was she quiet ___ noisy?", answer: "or", options: ["or", "and", "but"], hint: "Chọn một trong hai." },
+    { id: "q74", lesson: "6", mode: "mc", prompt: "She wasn’t tall ___ shy.", answer: "or", options: ["or", "but", "so"] },
+    { id: "q75", lesson: "6", mode: "mc", prompt: "I was small, ___ I was very clever!", answer: "but", options: ["but", "or", "so", "then"] },
+    { id: "q76", lesson: "6", mode: "mc", prompt: "My dad’s dad is my …", answer: "grandpa", options: ["grandpa", "grandma", "brother", "sister"], image: "assets/img/fam-grandpa.webp" },
+    { id: "q77", lesson: "6", mode: "mc", prompt: "My mum’s mum is my …", answer: "grandma", options: ["grandma", "grandpa", "sister", "mum"], image: "assets/img/fam-grandma.webp" },
+    { id: "q78", lesson: "6", mode: "tf", prompt: "True or False: Mia’s dad was tall when he was eight.", passage: "This is a photo of my dad. He was eight. He was short and friendly.", answer: "False", hint: "He was short and …" },
+    { id: "q79", lesson: "6", mode: "tf", prompt: "True or False: Leo’s dad had a kite.", passage: "He had a kite, but he didn’t have a bike.", answer: "True" },
+    { id: "q80", lesson: "6", mode: "tf", prompt: "True or False: Mia’s dad was noisy.", passage: "He wasn’t shy. He was very noisy!", answer: "True", hint: "Read the last sentence." },
+    { id: "q81", lesson: "6", mode: "blank", prompt: "My mum’s son is my ___.", answer: "brother", image: "assets/img/fam-brother.webp" },
+    { id: "q82", lesson: "6", mode: "blank", prompt: "He had black hair ___ big eyes. (add one more)", answer: "and" },
+    { id: "q83", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "He was short and friendly.", words: ["He", "was", "short", "and", "friendly."] },
+    { id: "q84", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "Was she shy or noisy?", words: ["Was", "she", "shy", "or", "noisy?"] },
+    /* mixed */
+    { id: "q85", lesson: "mix", mode: "mc", prompt: "When I was a baby, I ___ a teddy bear.", answer: "had", options: ["had", "was", "were", "has"], image: "assets/img/teddy.webp" },
+    { id: "q86", lesson: "mix", mode: "mc", prompt: "Grandma and Grandpa ___ young then.", answer: "were", options: ["were", "was", "is", "had"] },
+    { id: "q87", lesson: "mix", mode: "scramble", prompt: "Put the words in order.", answer: "Was he a clever baby?", words: ["Was", "he", "a", "clever", "baby?"] },
   ];
 
   window.PEA_UNIT = {
@@ -524,6 +515,6 @@
       how: "Answer the question. A right answer gives you a clue.",
       finish: "Case closed. She was a clever baby!", cheerAll: "Super detective!", cheerSome: "Good detective work!",
     },
-    questions: Q,
+    questions: QUESTIONS,
   };
 })();

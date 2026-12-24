@@ -337,89 +337,86 @@
     },
   ];
 
-  /* questions: about 10 per lesson plus a mixed set */
-  const Q = [];
-  const mc = (id, lesson, prompt, options, extra = {}) => Q.push({ id, lesson, mode: "mc", prompt, answer: options[0], options, ...extra });
-  const tf = (id, lesson, prompt, yes, extra = {}) => Q.push({ id, lesson, mode: "tf", prompt: `True or False: ${prompt}`, answer: yes ? "True" : "False", ...extra });
-  const blank = (id, lesson, prompt, answer, accept = [], extra = {}) => Q.push({ id, lesson, mode: "blank", prompt, answer, accept: [...new Set([answer, answer.replace(/’/g, "'"), ...accept])], ...extra });
-  const scramble = (id, lesson, answer, extra = {}) => Q.push({ id, lesson, mode: "scramble", prompt: "Put the words in order.", answer, words: answer.split(" "), ...extra });
-
-  mc("l1-01", "1", "What’s this?", ["a waterfall", "a lake", "an ocean"], { image: img("waterfall"), hint: "Water falls down the rocks." });
-  mc("l1-02", "1", "What’s this?", ["a mountain", "a waterfall", "a lake"], { image: img("mountain"), hint: "It is very high." });
-  mc("l1-03", "1", "What’s the highest mountain in the world?", ["Mount Everest", "Mount Teide", "Ben Nevis"], { image: img("story-2"), hint: "Max knows the answer." });
-  mc("l1-04", "1", "What’s the widest ocean in the world?", ["the Pacific Ocean", "the Atlantic Ocean", "Lake Baikal"], { image: img("story-3"), hint: "Read panel 3." });
-  mc("l1-05", "1", "What’s the fastest animal in the world?", ["a cheetah", "a mouse", "a horse"], { image: img("cheetah"), hint: "The teacher says it." });
-  tf("l1-06", "1", "Amy says the fastest animal is a mouse.", true, { image: img("story-4"), hint: "Read panel 4." });
-  tf("l1-07", "1", "Max answers all the questions wrong.", false, { hint: "The teacher says, “That’s right!”" });
-  mc("l1-08", "1", "Who is the fastest student in the class?", ["Amy", "Max", "the teacher"], { image: img("story-6"), hint: "She runs after the mouse." });
-  mc("l1-09", "1", "The lake is very ___. You can’t see the bottom.", ["deep", "high", "wide"], { image: img("deep"), hint: "It goes down and down." });
-  scramble("l1-10", "1", "What’s the highest mountain in the world?", { hint: "Start with What’s." });
-
-  mc("l2-01", "2", "The U.S.A. is ___ than Mexico.", ["bigger", "biger", "the biggest"], { hint: "big → double the g." });
-  mc("l2-02", "2", "Mount Everest is the ___ mountain in the world.", ["highest", "higher", "high"], { image: img("mountain"), hint: "in the world → -est." });
-  mc("l2-03", "2", "Cars are ___ than bikes.", ["faster", "fastest", "fast"], { image: img("car"), hint: "Two things → -er." });
-  mc("l2-04", "2", "Grapes are ___ than apples.", ["smaller", "smallest", "small"], { image: img("small"), hint: "Two things → -er." });
-  mc("l2-05", "2", "Lake Baikal is the ___ lake in the world.", ["deepest", "deeper", "deep"], { image: img("deep"), hint: "in the world → -est." });
-  mc("l2-06", "2", "Mice are ___ than cheetahs.", ["slower", "slowest", "slow"], { image: img("slow"), hint: "Two things → -er." });
-  tf("l2-07", "2", "Billy is the fastest boy.", true, { image: img("race"), hint: "Billy is first in the race." });
-  tf("l2-08", "2", "Colin is faster than Tom.", false, { image: img("race"), hint: "Colin is last." });
-  tf("l2-09", "2", "Tom is the tallest boy.", true, { image: img("race"), hint: "Look at their heights." });
-  blank("l2-10", "2", "My sandcastle is the ___! (big)", "biggest", [], { image: img("sandcastle-2"), hint: "big → the biggest (two g’s)." });
-  blank("l2-11", "2", "The Pacific Ocean is ___ than the Atlantic Ocean. (wide)", "wider", [], { image: img("ocean"), hint: "wide ends in e: add r." });
-
-  mc("l3-01", "3", "What’s the biggest fruit?", ["a melon", "an apple", "a grape"], { image: img("melon"), hint: "It is round and very big." });
-  mc("l3-02", "3", "What’s the fastest transportation?", ["a plane", "a car", "a train"], { image: img("plane"), hint: "It flies." });
-  mc("l3-03", "3", "What’s the tallest animal?", ["a giraffe", "a lion", "a cat"], { image: img("giraffe"), hint: "It has a very long neck." });
-  mc("l3-04", "3", "What’s the slowest animal?", ["a monkey", "a cheetah", "a horse"], { image: img("monkey"), hint: "Read the speech bubble." });
-  mc("l3-05", "3", "Which country is the smallest?", ["the U.K.", "the U.S.A.", "Australia"], { image: img("uk-map"), hint: "Look at the three maps." });
-  mc("l3-06", "3", "___ apple", ["an", "a", "the"], { image: img("apple"), hint: "apple starts with a." });
-  tf("l3-07", "3", "A lion is taller than a giraffe.", false, { image: img("lion"), hint: "The giraffe has a long neck." });
-  tf("l3-08", "3", "In the song, the singer asks about the biggest ocean.", true, { image: img("song-2"), hint: "Verse 3." });
-  mc("l3-09", "3", "In the song: Listen to my ___ …", ["quiz", "song", "map"], { image: img("song"), hint: "The song’s title." });
-  scramble("l3-10", "3", "The slowest animal is a monkey.", { image: img("monkey"), hint: "Start with The." });
-
-  mc("l4-01", "4", "hand: what’s the end?", ["nd", "nt", "mp"], { image: img("hand"), hint: "ha-nd" });
-  mc("l4-02", "4", "tent: what’s the end?", ["nt", "nd", "mp"], { image: img("tent"), hint: "te-nt" });
-  mc("l4-03", "4", "lamp: what’s the end?", ["mp", "nt", "nd"], { image: img("lamp"), hint: "la-mp" });
-  mc("l4-04", "4", "Which word ends in nd?", ["pond", "plant", "camp"], { image: img("pond"), hint: "po-nd" });
-  mc("l4-05", "4", "Which word ends in mp?", ["camp", "tent", "hand"], { image: img("camp"), hint: "ca-mp" });
-  mc("l4-06", "4", "stamp: what’s the end?", ["mp", "nd", "nt"], { image: img("stamp"), hint: "sta-mp" });
-  mc("l4-07", "4", "sand: what’s the end?", ["nd", "nt", "mp"], { image: img("sand"), hint: "sa-nd" });
-  mc("l4-08", "4", "In the chant: We light the ___.", ["lamp", "camp", "tent"], { image: img("chant-1"), hint: "It gives light." });
-  tf("l4-09", "4", "In the chant, they sit by the pond.", true, { image: img("chant-2"), hint: "Line 5." });
-  blank("l4-10", "4", "We put up the te___.", "nt", [], { image: img("tent"), hint: "nd, nt or mp?" });
-
-  mc("l5-01", "5", "What are the oldest buildings in the world?", ["the Ggantija temples", "the Lake Pontchartrain bridges", "buildings in Russia"], { image: img("ggantija"), hint: "Fact 1." });
-  mc("l5-02", "5", "How old are the Ggantija temples?", ["more than 5,500 years old", "24 years old", "4,000 years old"], { image: img("ggantija"), hint: "Fact 1." });
-  mc("l5-03", "5", "What is the biggest country in the world?", ["Russia", "Egypt", "the U.S.A."], { image: img("russia"), hint: "Fact 2." });
-  mc("l5-04", "5", "Where is Lake Pontchartrain?", ["in the U.S.A.", "in Egypt", "in Russia"], { image: img("pontchartrain"), hint: "Fact 3." });
-  mc("l5-05", "5", "How long is the Nile?", ["more than 4,000 miles", "nearly 24 miles", "5,500 miles"], { image: img("nile"), hint: "Fact 4." });
-  tf("l5-06", "5", "You can see land from the middle of the bridges.", false, { image: img("pontchartrain"), hint: "“You can’t see land …”" });
-  tf("l5-07", "5", "Russia is in Europe and Asia.", true, { image: img("russia"), hint: "Fact 2." });
-  tf("l5-08", "5", "The last country of the Nile is Egypt.", true, { image: img("nile"), hint: "Fact 4." });
-  mc("l5-09", "5", "The Nile …", ["is the longest river in the world.", "is the biggest country in the world.", "are the oldest buildings in the world."], { hint: "A river." });
-  blank("l5-10", "5", "The bridges are nearly 24 miles ___.", "long", [], { image: img("bridge"), hint: "How long?" });
-
-  mc("l6-01", "6", "What’s the biggest lake in Spain?", ["Lake Sanabria", "Lake Nasser", "Loch Neagh"], { image: img("spain"), hint: "Look at the table." });
-  mc("l6-02", "6", "What’s the longest river in Spain?", ["the Tagus", "the Nile", "the Amazon"], { image: img("spain"), hint: "Look at the table." });
-  mc("l6-03", "6", "What’s the highest mountain in Spain?", ["Mount Teide", "Ben Nevis", "Fog Peak"], { image: img("spain"), hint: "Look at the table." });
-  mc("l6-04", "6", "What’s the longest river in Brazil?", ["the Amazon", "the Severn", "the Tagus"], { image: img("brazil"), hint: "A very big river in the rainforest." });
-  mc("l6-05", "6", "What’s the highest mountain in the U.K.?", ["Ben Nevis", "Mount Catherine", "Mount Teide"], { image: img("uk"), hint: "It is in Scotland." });
-  mc("l6-06", "6", "Which sentence is right?", ["She sometimes plays chess.", "She plays sometimes chess.", "She plays chess always."], { hint: "Before the verb, or at the start or end." });
-  mc("l6-07", "6", "Which sentence is right?", ["They never eat Italian food.", "They eat never Italian food.", "Never they eat Italian food."], { hint: "never goes before the verb." });
-  tf("l6-08", "6", "“Alison cooks never.” is correct.", false, { image: img("never"), hint: "Alison never cooks." });
-  tf("l6-09", "6", "“You watch DVDs sometimes.” is correct.", true, { image: img("sometimes"), hint: "sometimes can go at the end." });
-  scramble("l6-10", "6", "I always go to Lake Sanabria on vacation.", { image: img("lake"), hint: "always goes before go." });
-
-  mc("mx-01", "mix", "What’s this?", ["a bridge", "a river", "a building"], { image: img("bridge"), hint: "Lesson 5." });
-  mc("mx-02", "mix", "A giraffe is ___ than a lion.", ["taller", "the tallest", "tall"], { image: img("giraffe"), hint: "Two animals → -er." });
-  mc("mx-03", "mix", "What’s the ___ animal in the world? A cheetah.", ["fastest", "faster", "fast"], { image: img("cheetah"), hint: "in the world → -est." });
-  tf("mx-04", "mix", "Mount Everest is the highest mountain in the world.", true, { image: img("mountain"), hint: "The quiz." });
-  mc("mx-05", "mix", "camp, lamp, stamp: what’s the end?", ["mp", "nd", "nt"], { image: img("camp"), hint: "Lesson 4." });
-  scramble("mx-06", "mix", "Russia is the biggest country in the world.", { image: img("russia"), hint: "Start with Russia." });
-
   const collectIds = [["1", 0], ["1", 1], ["1", 2], ["1", 3], ["2", 3], ["3", 2], ["3", 4], ["3", 7], ["3", 10], ["4", 3], ["5", 2], ["5", 3]];
   const L = (id) => lessons.find((x) => x.id === id);
+
+  /* ---------- questions: one per line. Any question about a reading or a story carries its text in `passage` ---------- */
+  const QUESTIONS = [
+    /* lesson 1 */
+    { id: "l1-01", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "a waterfall", options: ["a waterfall", "a lake", "an ocean"], image: "assets/img/waterfall.webp", hint: "Water falls down the rocks." },
+    { id: "l1-02", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "a mountain", options: ["a mountain", "a waterfall", "a lake"], image: "assets/img/mountain.webp", hint: "It is very high." },
+    { id: "l1-03", lesson: "1", mode: "mc", prompt: "What’s the highest mountain in the world?", passage: "Teacher: What’s the highest mountain in the world? Max: Mount Everest.", answer: "Mount Everest", options: ["Mount Everest", "Mount Teide", "Ben Nevis"], hint: "Max knows the answer." },
+    { id: "l1-04", lesson: "1", mode: "mc", prompt: "What’s the widest ocean in the world?", passage: "Teacher: That’s right! What’s the widest ocean in the world? Max: It’s the Pacific Ocean!", answer: "the Pacific Ocean", options: ["the Pacific Ocean", "the Atlantic Ocean", "Lake Baikal"], hint: "Read panel 3." },
+    { id: "l1-05", lesson: "1", mode: "mc", prompt: "What’s the fastest animal in the world?", passage: "Teacher: No! A mouse isn’t the fastest animal. The fastest animal in the world is a cheetah. Amy: No! A mouse! Look!", answer: "a cheetah", options: ["a cheetah", "a mouse", "a horse"], hint: "The teacher says it." },
+    { id: "l1-06", lesson: "1", mode: "tf", prompt: "True or False: Amy says the fastest animal is a mouse.", passage: "Teacher: That’s right! What’s the fastest animal in the world? Amy: A mouse!", answer: "True", image: "assets/img/story-4.webp", hint: "Read panel 4." },
+    { id: "l1-07", lesson: "1", mode: "tf", prompt: "True or False: Max answers the first question right.", passage: "Teacher: What’s the highest mountain in the world? Max: Mount Everest. Teacher: That’s right! What’s the widest ocean in the world? Max: It’s the Pacific Ocean!", answer: "True", hint: "The teacher says, “That’s right!”" },
+    { id: "l1-08", lesson: "1", mode: "mc", prompt: "Who is the fastest student in the class?", passage: "Max: Ha ha! Now Amy is the fastest student in the class!", answer: "Amy", options: ["Amy", "Max", "the teacher"], hint: "She runs after the mouse." },
+    { id: "l1-09", lesson: "1", mode: "mc", prompt: "The lake is very ___. You can’t see the bottom.", answer: "deep", options: ["deep", "high", "wide"], image: "assets/img/deep.webp", hint: "It goes down and down." },
+    { id: "l1-10", lesson: "1", mode: "scramble", prompt: "Put the words in order.", answer: "What’s the highest mountain in the world?", words: ["What’s", "the", "highest", "mountain", "in", "the", "world?"], hint: "Start with What’s." },
+    /* lesson 2 */
+    { id: "l2-01", lesson: "2", mode: "mc", prompt: "The U.S.A. is ___ than Mexico.", answer: "bigger", options: ["bigger", "biger", "the biggest"], hint: "big → double the g." },
+    { id: "l2-02", lesson: "2", mode: "mc", prompt: "Mount Everest is the ___ mountain in the world.", answer: "highest", options: ["highest", "higher", "high"], image: "assets/img/mountain.webp", hint: "in the world → -est." },
+    { id: "l2-03", lesson: "2", mode: "mc", prompt: "Cars are ___ than bikes.", answer: "faster", options: ["faster", "fastest", "fast"], image: "assets/img/car.webp", hint: "Two things → -er." },
+    { id: "l2-04", lesson: "2", mode: "mc", prompt: "Grapes are ___ than apples.", answer: "smaller", options: ["smaller", "smallest", "small"], image: "assets/img/small.webp", hint: "Two things → -er." },
+    { id: "l2-05", lesson: "2", mode: "mc", prompt: "Lake Baikal is the ___ lake in the world.", answer: "deepest", options: ["deepest", "deeper", "deep"], image: "assets/img/deep.webp", hint: "in the world → -est." },
+    { id: "l2-06", lesson: "2", mode: "mc", prompt: "Mice are ___ than cheetahs.", answer: "slower", options: ["slower", "slowest", "slow"], image: "assets/img/slow.webp", hint: "Two things → -er." },
+    { id: "l2-07", lesson: "2", mode: "tf", prompt: "True or False: Billy is the fastest boy.", answer: "True", image: "assets/img/race.webp", hint: "Billy is first in the race." },
+    { id: "l2-08", lesson: "2", mode: "tf", prompt: "True or False: Colin is faster than Tom.", answer: "False", image: "assets/img/race.webp", hint: "Colin is last." },
+    { id: "l2-09", lesson: "2", mode: "tf", prompt: "True or False: Tom is the tallest boy.", answer: "True", image: "assets/img/race.webp", hint: "Look at their heights." },
+    { id: "l2-10", lesson: "2", mode: "blank", prompt: "My sandcastle is the ___! (big)", answer: "biggest", accept: ["biggest"], image: "assets/img/sandcastle-2.webp", hint: "Look at “big”." },
+    { id: "l2-11", lesson: "2", mode: "blank", prompt: "The Pacific Ocean is ___ than the Atlantic Ocean. (wide)", answer: "wider", accept: ["wider"], image: "assets/img/ocean.webp", hint: "wide ends in e: add r." },
+    /* lesson 3 */
+    { id: "l3-01", lesson: "3", mode: "mc", prompt: "What’s the biggest fruit?", answer: "a melon", options: ["a melon", "an apple", "a grape"], image: "assets/img/melon.webp", hint: "It is round and very big." },
+    { id: "l3-02", lesson: "3", mode: "mc", prompt: "What’s the fastest transportation?", answer: "a plane", options: ["a plane", "a car", "a train"], image: "assets/img/plane.webp", hint: "It flies." },
+    { id: "l3-03", lesson: "3", mode: "mc", prompt: "What’s the tallest animal?", answer: "a giraffe", options: ["a giraffe", "a lion", "a cat"], image: "assets/img/giraffe.webp", hint: "It has a very long neck." },
+    { id: "l3-04", lesson: "3", mode: "mc", prompt: "What’s the slowest animal?", answer: "a monkey", options: ["a monkey", "a cheetah", "a horse"], image: "assets/img/monkey.webp", hint: "Read the speech bubble." },
+    { id: "l3-05", lesson: "3", mode: "mc", prompt: "Which country is the smallest?", answer: "the U.K.", options: ["the U.K.", "the U.S.A.", "Australia"] },
+    { id: "l3-06", lesson: "3", mode: "mc", prompt: "___ apple", answer: "an", options: ["an", "a", "the"], image: "assets/img/apple.webp", hint: "apple starts with a." },
+    { id: "l3-07", lesson: "3", mode: "tf", prompt: "True or False: A lion is taller than a giraffe.", answer: "False", image: "assets/img/lion.webp", hint: "The giraffe has a long neck." },
+    { id: "l3-08", lesson: "3", mode: "tf", prompt: "True or False: The singer asks about the smallest country.", passage: "Do you know? Do you know? Do you know what the answer is? What’s the biggest ocean? Do you know? Do you know? What’s the smallest country? Do you know? Listen to my quiz, listen to my quiz and tell me what the answer is!", answer: "True", hint: "Read the second question." },
+    { id: "l3-09", lesson: "3", mode: "mc", prompt: "What do they listen to?", passage: "What’s the biggest country? Do you know? Do you know? What’s the highest mountain? Do you know? Listen to my quiz, listen to my quiz and tell me what the answer is!", answer: "a quiz", options: ["a quiz", "a story", "a train"], image: "assets/img/song.webp", hint: "Listen to my …" },
+    { id: "l3-10", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "The slowest animal is a monkey.", words: ["The", "slowest", "animal", "is", "a", "monkey."], image: "assets/img/monkey.webp", hint: "Start with The." },
+    /* lesson 4 */
+    { id: "l4-01", lesson: "4", mode: "mc", prompt: "hand: what’s the end?", answer: "nd", options: ["nd", "nt", "mp"], image: "assets/img/hand.webp", hint: "ha-nd" },
+    { id: "l4-02", lesson: "4", mode: "mc", prompt: "tent: what’s the end?", answer: "nt", options: ["nt", "nd", "mp"], image: "assets/img/tent.webp", hint: "te-nt" },
+    { id: "l4-03", lesson: "4", mode: "mc", prompt: "lamp: what’s the end?", answer: "mp", options: ["mp", "nt", "nd"], image: "assets/img/lamp.webp", hint: "la-mp" },
+    { id: "l4-04", lesson: "4", mode: "mc", prompt: "Which word ends in nd?", answer: "pond", options: ["pond", "plant", "camp"], image: "assets/img/pond.webp", hint: "po-nd" },
+    { id: "l4-05", lesson: "4", mode: "mc", prompt: "Which word ends in mp?", answer: "camp", options: ["camp", "tent", "hand"], image: "assets/img/camp.webp", hint: "ca-mp" },
+    { id: "l4-06", lesson: "4", mode: "mc", prompt: "stamp: what’s the end?", answer: "mp", options: ["mp", "nd", "nt"], image: "assets/img/stamp.webp", hint: "sta-mp" },
+    { id: "l4-07", lesson: "4", mode: "mc", prompt: "sand: what’s the end?", answer: "nd", options: ["nd", "nt", "mp"], image: "assets/img/sand.webp", hint: "sa-nd" },
+    { id: "l4-08", lesson: "4", mode: "mc", prompt: "It’s dark. Let’s light the ___.", answer: "lamp", options: ["lamp", "camp", "tent"], image: "assets/img/lamp.webp" },
+    { id: "l4-09", lesson: "4", mode: "mc", prompt: "Where do they sit?", passage: "We sit by the pond. We look at the plants. We’re happy together, just me and my aunt.", answer: "by the pond", options: ["by the pond", "on a mountain", "in a car"], hint: "We sit by …" },
+    { id: "l4-10", lesson: "4", mode: "blank", prompt: "We put up the ___ at the camp. (cái lều)", answer: "tent", image: "assets/img/tent.webp", accept: ["tent"] },
+    /* lesson 5 */
+    { id: "l5-01", lesson: "5", mode: "mc", prompt: "What are the oldest buildings in the world?", passage: "The Ggantija temples: These buildings are called the Ggantija temples. They are more than 5,500 years old! They are the oldest buildings in the world.", answer: "the Ggantija temples", options: ["the Ggantija temples", "the Lake Pontchartrain bridges", "buildings in Russia"], hint: "Fact 1." },
+    { id: "l5-02", lesson: "5", mode: "mc", prompt: "How old are the Ggantija temples?", passage: "The Ggantija temples: These buildings are called the Ggantija temples. They are more than 5,500 years old! They are the oldest buildings in the world.", answer: "more than 5,500 years old", options: ["more than 5,500 years old", "24 years old", "4,000 years old"], hint: "Fact 1." },
+    { id: "l5-03", lesson: "5", mode: "mc", prompt: "What is the biggest country in the world?", passage: "Russia: Russia is the biggest country in the world. It is 6,601,670 square miles! That is about 11% of all the land on Earth! Russia is in Europe and Asia.", answer: "Russia", options: ["Russia", "Egypt", "the U.S.A."], hint: "Fact 2." },
+    { id: "l5-04", lesson: "5", mode: "mc", prompt: "Where is Lake Pontchartrain?", passage: "Lake Pontchartrain: The longest bridges in the world are the two bridges over Lake Pontchartrain in the U.S.A. The bridges are nearly 24 miles long. You can’t see land from the middle of the bridges!", answer: "in the U.S.A.", options: ["in the U.S.A.", "in Egypt", "in Russia"], hint: "Fact 3." },
+    { id: "l5-05", lesson: "5", mode: "mc", prompt: "How long is the Nile?", passage: "The Nile: The longest river in the world is the Nile. The Nile is more than 4,000 miles long. The Nile flows through nine countries in Africa. The last country is Egypt. From Egypt, it flows into a sea.", answer: "more than 4,000 miles", options: ["more than 4,000 miles", "nearly 24 miles", "5,500 miles"], hint: "Fact 4." },
+    { id: "l5-06", lesson: "5", mode: "tf", prompt: "True or False: You can see land from the middle of the bridges.", passage: "Lake Pontchartrain: The longest bridges in the world are the two bridges over Lake Pontchartrain in the U.S.A. The bridges are nearly 24 miles long. You can’t see land from the middle of the bridges!", answer: "False", hint: "“You can’t see land …”" },
+    { id: "l5-07", lesson: "5", mode: "tf", prompt: "True or False: Russia is in Europe and Asia.", passage: "Russia: Russia is the biggest country in the world. It is 6,601,670 square miles! That is about 11% of all the land on Earth! Russia is in Europe and Asia.", answer: "True", hint: "Fact 2." },
+    { id: "l5-08", lesson: "5", mode: "tf", prompt: "True or False: The last country of the Nile is Egypt.", passage: "The Nile: The longest river in the world is the Nile. The Nile is more than 4,000 miles long. The Nile flows through nine countries in Africa. The last country is Egypt. From Egypt, it flows into a sea.", answer: "True", hint: "Fact 4." },
+    { id: "l5-09", lesson: "5", mode: "mc", prompt: "How many countries does the Nile flow through?", passage: "The Nile: The longest river in the world is the Nile. The Nile is more than 4,000 miles long. The Nile flows through nine countries in Africa. The last country is Egypt. From Egypt, it flows into a sea.", answer: "nine", options: ["nine", "four", "eleven"], hint: "Find the word countries." },
+    { id: "l5-10", lesson: "5", mode: "blank", prompt: "The Nile is the ___ river in the world. (long)", passage: "The Nile: The longest river in the world is the Nile. The Nile is more than 4,000 miles long. The Nile flows through nine countries in Africa. The last country is Egypt. From Egypt, it flows into a sea.", answer: "longest", hint: "Read the first sentence.", accept: ["longest"] },
+    /* lesson 6 */
+    { id: "l6-01", lesson: "6", mode: "mc", prompt: "What’s the biggest lake in Spain?", passage: "Spain: The biggest lake is Lake Sanabria. The longest river is the Tagus. The highest mountain is Mount Teide.", answer: "Lake Sanabria", options: ["Lake Sanabria", "Mount Teide", "the Tagus"] },
+    { id: "l6-02", lesson: "6", mode: "mc", prompt: "What’s the longest river in Spain?", passage: "Spain: The biggest lake is Lake Sanabria. The longest river is the Tagus. The highest mountain is Mount Teide.", answer: "the Tagus", options: ["the Tagus", "Mount Teide", "Lake Sanabria"] },
+    { id: "l6-03", lesson: "6", mode: "mc", prompt: "What’s the highest mountain in Spain?", passage: "Spain: The biggest lake is Lake Sanabria. The longest river is the Tagus. The highest mountain is Mount Teide.", answer: "Mount Teide", options: ["Mount Teide", "the Tagus", "Lake Sanabria"] },
+    { id: "l6-04", lesson: "6", mode: "mc", prompt: "What’s the longest river in Brazil?", answer: "the Amazon", options: ["the Amazon", "the Severn", "the Tagus"], image: "assets/img/brazil.webp", hint: "A very big river in the rainforest." },
+    { id: "l6-05", lesson: "6", mode: "mc", prompt: "What’s the highest mountain in the U.K.?", answer: "Ben Nevis", options: ["Ben Nevis", "Mount Catherine", "Mount Teide"], image: "assets/img/uk.webp", hint: "It is in Scotland." },
+    { id: "l6-06", lesson: "6", mode: "mc", prompt: "Which sentence is right?", answer: "She sometimes plays chess.", options: ["She sometimes plays chess.", "She plays sometimes chess.", "She plays chess always."], hint: "Before the verb, or at the start or end." },
+    { id: "l6-07", lesson: "6", mode: "mc", prompt: "Which sentence is right?", answer: "They never eat Italian food.", options: ["They never eat Italian food.", "They eat never Italian food.", "Never they eat Italian food."], hint: "never goes before the verb." },
+    { id: "l6-08", lesson: "6", mode: "mc", prompt: "Which one is right?", answer: "Alison never cooks.", options: ["Alison never cooks.", "Alison cooks never.", "Never Alison cooks."], image: "assets/img/never.webp", hint: "never + cooks" },
+    { id: "l6-09", lesson: "6", mode: "mc", prompt: "I watch DVDs on some days. I ___ watch DVDs.", answer: "sometimes", options: ["sometimes", "never", "always"], image: "assets/img/sometimes.webp" },
+    { id: "l6-10", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "I always go to Lake Sanabria on vacation.", words: ["I", "always", "go", "to", "Lake", "Sanabria", "on", "vacation."], image: "assets/img/lake.webp", hint: "always goes before go." },
+    /* mixed */
+    { id: "mx-01", lesson: "mix", mode: "mc", prompt: "What’s this?", answer: "a bridge", options: ["a bridge", "a river", "a building"], image: "assets/img/bridge.webp", hint: "Lesson 5." },
+    { id: "mx-02", lesson: "mix", mode: "mc", prompt: "A giraffe is ___ than a lion.", answer: "taller", options: ["taller", "the tallest", "tall"], image: "assets/img/giraffe.webp", hint: "Two animals → -er." },
+    { id: "mx-03", lesson: "mix", mode: "mc", prompt: "What’s the ___ animal in the world? A cheetah.", answer: "fastest", options: ["fastest", "faster", "fast"], image: "assets/img/cheetah.webp", hint: "in the world → -est." },
+    { id: "mx-04", lesson: "mix", mode: "tf", prompt: "True or False: Mount Everest is the highest mountain in the world.", answer: "True", image: "assets/img/mountain.webp", hint: "The quiz." },
+    { id: "mx-05", lesson: "mix", mode: "mc", prompt: "camp, lamp, stamp: what’s the end?", answer: "mp", options: ["mp", "nd", "nt"], image: "assets/img/camp.webp", hint: "Lesson 4." },
+    { id: "mx-06", lesson: "mix", mode: "scramble", prompt: "Put the words in order.", answer: "Russia is the biggest country in the world.", words: ["Russia", "is", "the", "biggest", "country", "in", "the", "world."], image: "assets/img/russia.webp", hint: "Start with Russia." },
+  ];
 
   window.PEA_UNIT = {
     meta: { id: "ff3-unit9-record-quiz", title: "Record Quiz Show", titleWords: ["Record", "Quiz Show"], course: "Family and Friends 3 · Unit 9", home: "../../Family-and-Friends.html#book-3" },
@@ -462,6 +459,6 @@
       how: "Answer the question. A right answer lights the next bulb.",
       finish: "Quiz champion!", cheerAll: "Record breaker!", cheerSome: "Good score!",
     },
-    questions: Q,
+    questions: QUESTIONS,
   };
 })();

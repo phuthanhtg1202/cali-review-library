@@ -373,109 +373,97 @@
     },
   ];
 
-  /* ---------- questions ---------- */
-  const Q = [];
-  const add = (lesson, mode, prompt, answer, more = {}) => Q.push({ id: `l${lesson}-${String(Q.filter((q) => q.lesson === lesson).length + 1).padStart(2, "0")}`, lesson, mode, prompt, answer, ...more });
-  const mc = (l, prompt, answer, options, more) => add(l, "mc", prompt, answer, { options, ...more });
-  const tf = (l, prompt, answer, more) => add(l, "tf", `True or False: ${prompt}`, answer ? "True" : "False", more);
-  const blank = (l, prompt, answer, accept, more) => add(l, "blank", prompt, answer, { accept, ...more });
-  const scr = (l, answer, more) => add(l, "scramble", "Put the words in order.", answer, { words: answer.split(" "), ...more });
-
-  // Lesson 1
-  mc("1", "What’s this?", "rocket", ["rocket", "planets", "star"], { image: img("rocket") });
-  mc("1", "What’s this?", "satellite", ["satellite", "sun", "spaceship"], { image: img("satellite") });
-  mc("1", "Who is this?", "astronaut", ["astronaut", "satellite", "moon"], { image: img("astronaut") });
-  mc("1", "What are these?", "planets", ["planets", "stars", "rockets"], { image: img("planets") });
-  mc("1", "What’s this?", "spaceship", ["spaceship", "rocket", "satellite"], { image: img("spaceship") });
-  mc("1", "It is very hot. We see it in the day. It’s the ___.", "sun", ["sun", "moon", "star"], { image: img("sun") });
-  tf("1", "Mia and Sam look at the stars at night.", true, { image: img("story-1") });
-  tf("1", "Dr. Ana says the red dot is the moon.", false, { hint: "The red dot is Mars, a planet.", image: img("story-2") });
-  tf("1", "A satellite goes around the Earth.", true, { image: img("story-3") });
-  mc("1", "Sam says, “I want to be ___ astronaut.”", "an", ["an", "a", "the"], { hint: "astronaut starts with a: an." });
-  mc("1", "Why won’t Sam travel to the sun?", "The sun is too hot.", ["The sun is too hot.", "The sun is too small.", "The sun is at night."], { image: img("story-5") });
-  blank("1", "Look ___ the stars!", "at", ["at"]);
-  scr("1", "Will it really happen?");
-
-  // Lesson 2
-  mc("2", "People ___ travel to Mars.", "will", ["will", "wills", "are"], { image: img("mars") });
-  mc("2", "We ___ live on the sun. It’s too hot!", "won’t", ["won’t", "will", "don’t will"], { image: img("wont-sun") });
-  mc("2", "Robots will ___ us.", "help", ["help", "helps", "helping"], { image: img("robots-help") });
-  mc("2", "Will we live on the moon? Yes, we ___.", "will", ["will", "won’t", "are"], { image: img("moon-home") });
-  mc("2", "Will dogs drive cars? No, they ___.", "won’t", ["won’t", "will", "don’t"], { image: img("wont-dogs") });
-  mc("2", "will not = ___", "won’t", ["won’t", "willn’t", "don’t"]);
-  mc("2", "I will = ___", "I’ll", ["I’ll", "Il’l", "I’m"]);
-  tf("2", "“Robots will helps us.” is right.", false, { hint: "After will, the verb has no s." });
-  tf("2", "“Will people travel to Mars?” is a question.", true);
-  mc("2", "Look at the picture. Which sentence is right?", "I will be an astronaut.", ["I will be an astronaut.", "I won’t be an astronaut.", "I will be a dog."], { image: img("will-astronaut") });
-  blank("2", "Dogs ___ drive cars. (will not)", "won’t", ["won’t", "won't", "will not"], { image: img("wont-dogs") });
-  scr("2", "People will travel to Mars.");
-  scr("2", "Will we live on the moon?");
-
-  // Lesson 3
-  mc("3", "The day after today is ___.", "tomorrow", ["tomorrow", "next year", "later"], { image: img("tomorrow") });
-  mc("3", "Seven days from now is ___.", "next week", ["next week", "tomorrow", "next year"], { image: img("next-week") });
-  mc("3", "Fourteen days from now is ___.", "in two weeks", ["in two weeks", "in two week", "next year"], { image: img("in-two-weeks") });
-  mc("3", "The rocket will go up ___. Get ready!", "soon", ["soon", "yesterday", "last year"], { image: img("soon") });
-  mc("3", "We’ll land on the moon ___ two weeks.", "in", ["in", "on", "at"], { image: img("moon-landing") });
-  mc("3", "When will they come home?", "next year", ["next year", "tomorrow", "next week"], { image: img("come-home") });
-  mc("3", "What will they do tomorrow?", "pack their bags", ["pack their bags", "land on the moon", "come home"], { image: img("pack-bags") });
-  tf("3", "“Next week, we’ll fly to the space station.” is right.", true, { image: img("space-station") });
-  tf("3", "“We will land in two week.” is right.", false, { hint: "two weeks, with s." });
-  tf("3", "The song is called “A trip to the moon!”.", true);
-  blank("3", "I’ll call you ___. (not now)", "later", ["later", "soon"], { image: img("later") });
-  scr("3", "We’ll fly to the space station next week.");
-
-  // Lesson 4
-  mc("4", "Which spelling makes the sound in this word?", "au", ["au", "aw", "or"], { image: img("sauce"), speak: "sauce" });
-  mc("4", "Which spelling makes the sound in this word?", "aw", ["aw", "au", "or"], { image: img("paw"), speak: "paw" });
-  mc("4", "Which spelling makes the sound in this word?", "or", ["or", "aw", "au"], { image: img("horse"), speak: "horse" });
-  mc("4", "What’s this?", "horse", ["horse", "sauce", "paw"], { image: img("horse") });
-  mc("4", "What’s this?", "sauce", ["sauce", "sport", "saw"], { image: img("sauce") });
-  mc("4", "Which word has aw?", "draw", ["draw", "fork", "caught"], { image: img("draw") });
-  mc("4", "Which word has or?", "sport", ["sport", "saw", "sauce"], { image: img("sport") });
-  mc("4", "Sam ___ the ball.", "caught", ["caught", "cowt", "corght"], { image: img("caught") });
-  tf("4", "astronaut has au.", true, { image: img("astronaut") });
-  tf("4", "fork has aw.", false, { hint: "f + or + k." });
-  blank("4", "s___ (I ___ a star last night.)", "aw", ["aw", "saw"], { image: img("saw") });
-  blank("4", "f___k (a fork and a spoon)", "or", ["or", "fork"], { image: img("fork") });
-
-  // Lesson 5
-  mc("5", "Who thinks people will live on the moon?", "Lan", ["Lan", "Ben", "Tom"], { image: img("lan") });
-  mc("5", "Why doesn’t Ben think people will live on the moon?", "It’s very cold and there’s no air.", ["It’s very cold and there’s no air.", "It’s too small.", "There are no robots."], { image: img("ben") });
-  mc("5", "What does Ben think robots will do?", "clean our houses", ["clean our houses", "drive cars", "go to school"], { image: img("robot") });
-  mc("5", "Who thinks cars will fly?", "Kim", ["Kim", "Tom", "Ben"], { image: img("kim") });
-  mc("5", "Where does Tom think we will go on vacation?", "to space", ["to space", "to the sun", "to the beach"], { image: img("vacation") });
-  mc("5", "What’s this?", "flying car", ["flying car", "rocket", "robot"], { image: img("flying-car") });
-  tf("5", "Tom thinks cars will fly.", false, { hint: "Tom says, “I don’t think cars will fly.”", image: img("tom") });
-  tf("5", "Kim thinks we won’t need roads.", true, { image: img("kim") });
-  mc("5", "I ___ people will live on the moon.", "think", ["think", "thinks", "will think"]);
-  mc("5", "I don’t think cars ___ fly.", "will", ["will", "won’t", "are"]);
-  blank("5", "Lan: People will live on the moon. Ben: I don’t think ___.", "so", ["so"]);
-  scr("5", "I think robots will clean our houses.");
-  scr("5", "I don’t think cars will fly.");
-
-  // Lesson 6
-  mc("6", "sun + flower = ___", "sunflower", ["sunflower", "sunglasses", "moonlight"], { image: img("sunflower") });
-  mc("6", "star + fish = ___", "starfish", ["starfish", "sunfish", "starlight"], { image: img("starfish") });
-  mc("6", "What’s this?", "moonlight", ["moonlight", "sunflower", "football"], { image: img("moonlight") });
-  mc("6", "What are these?", "sunglasses", ["sunglasses", "classroom", "starfish"], { image: img("sunglasses") });
-  mc("6", "Lan says, “I think I’ll be ___.”", "an astronaut", ["an astronaut", "a robot", "a big city"], { image: img("lan") });
-  mc("6", "What does Kim think she’ll have?", "a robot", ["a robot", "a horse", "a spaceship"], { image: img("kim") });
-  mc("6", "Notes: 2050 / people / live on the moon. Which sentence is right?", "In 2050, people will live on the moon.", ["In 2050, people will live on the moon.", "in 2050 people live on the moon", "In 2050, people lives on the moon."]);
-  tf("6", "Ben thinks he’ll live in a big city.", true, { image: img("ben") });
-  tf("6", "“sun flower” is the right way to write it.", false, { hint: "A compound noun is one word: sunflower." });
-  blank("6", "foot + ball = ___", "football", ["football"], { image: img("football") });
-  blank("6", "class + room = ___", "classroom", ["classroom"], { image: img("classroom") });
-  scr("6", "In ten years, I’ll be an astronaut.");
-
-  // mixed
-  const mix = (mode, prompt, answer, more) => Q.push({ id: `mix-${String(Q.filter((q) => q.lesson === "mix").length + 1).padStart(2, "0")}`, lesson: "mix", mode, prompt, answer, ...more });
-  mix("mc", "An astronaut flies a ___.", "spaceship", { options: ["spaceship", "sunflower", "horse"], image: img("spaceship") });
-  mix("mc", "I think robots ___ help us.", "will", { options: ["will", "is", "are"], image: img("robots-help") });
-  mix("mc", "Which word has the same sound as saw?", "horse", { options: ["horse", "sun", "star"] });
-  mix("mc", "We’ll land on the moon ___.", "in two weeks", { options: ["in two weeks", "yesterday", "last week"], image: img("moon-landing") });
-  mix("mc", "moon + light = ___", "moonlight", { options: ["moonlight", "moonfish", "sunlight"], image: img("moonlight") });
-  mix("tf", "True or False: “Will dogs drive cars? Yes, they won’t.” is right.", "False", { hint: "No, they won’t." });
+  /* ---------- questions: one per line. Any question about a reading or a story carries its text in `passage` ---------- */
+  const QUESTIONS = [
+    /* lesson 1 */
+    { id: "l1-01", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "rocket", options: ["rocket", "planets", "star"], image: "assets/img/rocket.webp" },
+    { id: "l1-02", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "satellite", options: ["satellite", "sun", "spaceship"], image: "assets/img/satellite.webp" },
+    { id: "l1-03", lesson: "1", mode: "mc", prompt: "Who is this?", answer: "astronaut", options: ["astronaut", "satellite", "moon"], image: "assets/img/astronaut.webp" },
+    { id: "l1-04", lesson: "1", mode: "mc", prompt: "What are these?", answer: "planets", options: ["planets", "stars", "rockets"], image: "assets/img/planets.webp" },
+    { id: "l1-05", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "spaceship", options: ["spaceship", "rocket", "satellite"], image: "assets/img/spaceship.webp" },
+    { id: "l1-06", lesson: "1", mode: "mc", prompt: "It is very hot. We see it in the day. What is it?", answer: "the sun", options: ["the sun", "the moon", "a satellite"], image: "assets/img/sun.webp" },
+    { id: "l1-07", lesson: "1", mode: "mc", prompt: "What does Dr. Ana show them?", passage: "Dr. Ana: That red dot is Mars. It’s a planet. Sam: Will people travel to Mars in the future? Dr. Ana: Yes, I think they will! Mia: What’s that moving light? Dr. Ana: It’s a satellite. It goes around the Earth.", answer: "Mars and a satellite", options: ["Mars and a satellite", "a rocket and a horse", "a robot and a car"], hint: "That red dot is …" },
+    { id: "l1-08", lesson: "1", mode: "mc", prompt: "What is the red dot?", passage: "Dr. Ana: That red dot is Mars. It’s a planet. Sam: Will people travel to Mars in the future? Dr. Ana: Yes, I think they will!", answer: "Mars", options: ["Mars", "the moon", "the sun"], hint: "Read what Dr. Ana says." },
+    { id: "l1-09", lesson: "1", mode: "mc", prompt: "What goes around the Earth?", passage: "Mia: What’s that moving light? Dr. Ana: It’s a satellite. It goes around the Earth.", answer: "the satellite", options: ["the satellite", "the sun", "Mars"], hint: "Read the last sentence." },
+    { id: "l1-10", lesson: "1", mode: "mc", prompt: "Sam wants to be ___ astronaut.", answer: "an", options: ["an", "a", "the"], image: "assets/img/astronaut.webp" },
+    { id: "l1-11", lesson: "1", mode: "mc", prompt: "Why won’t Sam travel to the sun?", passage: "Sam: Look, the sun! One day, I’ll travel to the sun, too. Mia: No, you won’t! The sun is too hot!", answer: "The sun is too hot.", options: ["The sun is too hot.", "The sun is too small.", "The sun is at night."] },
+    { id: "l1-12", lesson: "1", mode: "blank", prompt: "It’s night. Look ___ the stars!", answer: "at", accept: ["at"], hint: "Look …", image: "assets/img/star.webp" },
+    { id: "l1-13", lesson: "1", mode: "scramble", prompt: "Put the words in order.", answer: "Will it really happen?", words: ["Will", "it", "really", "happen?"] },
+    /* lesson 2 */
+    { id: "l2-01", lesson: "2", mode: "mc", prompt: "People ___ travel to Mars.", answer: "will", options: ["will", "wills", "are"], image: "assets/img/mars.webp" },
+    { id: "l2-02", lesson: "2", mode: "mc", prompt: "We ___ live on the sun. It’s too hot!", answer: "won’t", options: ["won’t", "will", "don’t will"], image: "assets/img/wont-sun.webp" },
+    { id: "l2-03", lesson: "2", mode: "mc", prompt: "Robots will ___ us.", answer: "help", options: ["help", "helps", "helping"], image: "assets/img/robots-help.webp" },
+    { id: "l2-04", lesson: "2", mode: "mc", prompt: "Will we live on the moon? Yes, we ___.", answer: "will", options: ["will", "won’t", "are"], image: "assets/img/moon-home.webp" },
+    { id: "l2-05", lesson: "2", mode: "mc", prompt: "Will dogs drive cars? No, they ___.", answer: "won’t", options: ["won’t", "will", "don’t"], image: "assets/img/wont-dogs.webp" },
+    { id: "l2-06", lesson: "2", mode: "mc", prompt: "We ___ live on the sun. (will not)", answer: "won’t", options: ["won’t", "willn’t", "don’t"] },
+    { id: "l2-07", lesson: "2", mode: "mc", prompt: "___ be an astronaut one day. (I will)", answer: "I’ll", options: ["I’ll", "Il’l", "I’m"], image: "assets/img/will-astronaut.webp" },
+    { id: "l2-08", lesson: "2", mode: "mc", prompt: "Which one is right?", answer: "Robots will help us.", options: ["Robots will help us.", "Robots will helps us.", "Robots will helping us."], hint: "will + help", image: "assets/img/robots-help.webp" },
+    { id: "l2-09", lesson: "2", mode: "mc", prompt: "Which one is a question?", answer: "Will people travel to Mars?", options: ["Will people travel to Mars?", "People will travel to Mars.", "People won’t travel to Mars."], hint: "Will goes first.", image: "assets/img/mars.webp" },
+    { id: "l2-10", lesson: "2", mode: "mc", prompt: "Look at the picture. Which sentence is right?", answer: "I will be an astronaut.", options: ["I will be an astronaut.", "I won’t be an astronaut.", "I will be a dog."], image: "assets/img/will-astronaut.webp" },
+    { id: "l2-11", lesson: "2", mode: "blank", prompt: "Dogs ___ drive cars. (will not)", answer: "won’t", accept: ["won’t", "won't", "will not"], image: "assets/img/wont-dogs.webp" },
+    { id: "l2-12", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "People will travel to Mars.", words: ["People", "will", "travel", "to", "Mars."] },
+    { id: "l2-13", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "Will we live on the moon?", words: ["Will", "we", "live", "on", "the", "moon?"] },
+    /* lesson 3 */
+    { id: "l3-01", lesson: "3", mode: "mc", prompt: "The day after today is ___.", answer: "tomorrow", options: ["tomorrow", "next year", "later"], image: "assets/img/tomorrow.webp" },
+    { id: "l3-02", lesson: "3", mode: "mc", prompt: "Seven days from now is ___.", answer: "next week", options: ["next week", "tomorrow", "next year"], image: "assets/img/next-week.webp" },
+    { id: "l3-03", lesson: "3", mode: "mc", prompt: "Fourteen days from now is ___.", answer: "in two weeks", options: ["in two weeks", "in two week", "next year"], image: "assets/img/in-two-weeks.webp" },
+    { id: "l3-04", lesson: "3", mode: "mc", prompt: "The rocket will go up ___. Get ready!", answer: "soon", options: ["soon", "yesterday", "last year"], image: "assets/img/soon.webp" },
+    { id: "l3-05", lesson: "3", mode: "mc", prompt: "We’ll land on the moon ___ two weeks.", answer: "in", options: ["in", "on", "at"], image: "assets/img/moon-landing.webp" },
+    { id: "l3-06", lesson: "3", mode: "mc", prompt: "When will they come home?", passage: "Tomorrow, we’ll pack our bags. Next week, we’ll fly to the space station. In two weeks, we’ll land on the moon. Next year, we’ll come home.", answer: "next year", options: ["next year", "tomorrow", "next week"], hint: "Read the last sentence." },
+    { id: "l3-07", lesson: "3", mode: "mc", prompt: "What will they do tomorrow?", passage: "Tomorrow, we’ll pack our bags. Next week, we’ll fly to the space station. In two weeks, we’ll land on the moon.", answer: "pack their bags", options: ["pack their bags", "land on the moon", "come home"], hint: "Find the word Tomorrow." },
+    { id: "l3-08", lesson: "3", mode: "mc", prompt: "Where will they fly next week?", passage: "Tomorrow, we’ll pack our bags. Next week, we’ll fly to the space station. In two weeks, we’ll land on the moon.", answer: "to the space station", options: ["to the space station", "to the moon", "to the sun"], hint: "Find “Next week”." },
+    { id: "l3-09", lesson: "3", mode: "mc", prompt: "Which one is right?", answer: "We’ll land in two weeks.", options: ["We’ll land in two weeks.", "We’ll land in two week.", "We’ll landing two weeks."], image: "assets/img/moon-landing.webp" },
+    { id: "l3-10", lesson: "3", mode: "mc", prompt: "Yesterday was Monday. Today is Tuesday. ___ is Wednesday.", answer: "Tomorrow", options: ["Tomorrow", "Next week", "Later"] },
+    { id: "l3-11", lesson: "3", mode: "blank", prompt: "I’ll call you ___. (not now)", answer: "later", accept: ["later", "soon"], image: "assets/img/later.webp" },
+    { id: "l3-12", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "We’ll fly to the space station next week.", words: ["We’ll", "fly", "to", "the", "space", "station", "next", "week."] },
+    /* lesson 4 */
+    { id: "l4-01", lesson: "4", mode: "mc", prompt: "Which spelling makes the sound in this word?", answer: "au", options: ["au", "aw", "or"], image: "assets/img/sauce.webp", speak: "sauce" },
+    { id: "l4-02", lesson: "4", mode: "mc", prompt: "Which spelling makes the sound in this word?", answer: "aw", options: ["aw", "au", "or"], image: "assets/img/paw.webp", speak: "paw" },
+    { id: "l4-03", lesson: "4", mode: "mc", prompt: "Which spelling makes the sound in this word?", answer: "or", options: ["or", "aw", "au"], image: "assets/img/horse.webp", speak: "horse" },
+    { id: "l4-04", lesson: "4", mode: "mc", prompt: "What’s this?", answer: "horse", options: ["horse", "sauce", "paw"], image: "assets/img/horse.webp" },
+    { id: "l4-05", lesson: "4", mode: "mc", prompt: "What’s this?", answer: "sauce", options: ["sauce", "sport", "saw"], image: "assets/img/sauce.webp" },
+    { id: "l4-06", lesson: "4", mode: "mc", prompt: "Which word has aw?", answer: "draw", options: ["draw", "fork", "caught"], image: "assets/img/draw.webp" },
+    { id: "l4-07", lesson: "4", mode: "mc", prompt: "Which word has or?", answer: "sport", options: ["sport", "saw", "sauce"], image: "assets/img/sport.webp" },
+    { id: "l4-08", lesson: "4", mode: "mc", prompt: "Sam ___ the ball.", answer: "caught", options: ["caught", "cowt", "corght"], image: "assets/img/caught.webp" },
+    { id: "l4-09", lesson: "4", mode: "mc", prompt: "Which letters are in the word? astron _ _ t", answer: "au", options: ["au", "aw", "or"], image: "assets/img/astronaut.webp" },
+    { id: "l4-10", lesson: "4", mode: "mc", prompt: "Which letters are in the word? f _ _ k", answer: "or", options: ["or", "aw", "au"], image: "assets/img/fork.webp" },
+    { id: "l4-11", lesson: "4", mode: "blank", prompt: "Last night I ___ a star. (see)", answer: "saw", image: "assets/img/star.webp", accept: ["saw"], hint: "It ends with aw." },
+    { id: "l4-12", lesson: "4", mode: "blank", prompt: "I eat noodles with a ___. (cái nĩa)", answer: "fork", image: "assets/img/fork.webp", accept: ["fork"], hint: "It has or." },
+    /* lesson 5 */
+    { id: "l5-01", lesson: "5", mode: "mc", prompt: "Who thinks people will live on the moon?", passage: "Lan: I think people will live on the moon in 50 years. There will be big cities there! Ben: I don’t think so. The moon is very cold and there’s no air. But I think robots will clean our houses.", answer: "Lan", options: ["Lan", "Ben", "Lan and Ben"], hint: "Read what they think." },
+    { id: "l5-02", lesson: "5", mode: "mc", prompt: "Why doesn’t Ben think people will live on the moon?", passage: "Ben: I don’t think so. The moon is very cold and there’s no air. But I think robots will clean our houses.", answer: "It’s very cold and there’s no air.", options: ["It’s very cold and there’s no air.", "It’s too small.", "There are no robots."] },
+    { id: "l5-03", lesson: "5", mode: "mc", prompt: "What does Ben think robots will do?", passage: "Ben: I don’t think so. The moon is very cold and there’s no air. But I think robots will clean our houses.", answer: "clean our houses", options: ["clean our houses", "drive cars", "go to school"] },
+    { id: "l5-04", lesson: "5", mode: "mc", prompt: "Who thinks cars will fly?", passage: "Kim: I think cars will fly! We won’t need roads. Tom: I don’t think cars will fly. But we will go on vacation to space!", answer: "Kim", options: ["Kim", "Tom", "Kim and Tom"], hint: "Read what they think." },
+    { id: "l5-05", lesson: "5", mode: "mc", prompt: "Where does Tom think we will go on vacation?", passage: "Tom: I don’t think cars will fly. But we will go on vacation to space!", answer: "to space", options: ["to space", "to the sun", "to the beach"] },
+    { id: "l5-06", lesson: "5", mode: "mc", prompt: "What’s this?", answer: "flying car", options: ["flying car", "rocket", "robot"], image: "assets/img/flying-car.webp" },
+    { id: "l5-07", lesson: "5", mode: "tf", prompt: "True or False: Tom thinks cars will fly.", passage: "Tom: I don’t think cars will fly. But we will go on vacation to space!", answer: "False", hint: "Read the first sentence." },
+    { id: "l5-08", lesson: "5", mode: "mc", prompt: "Why does Kim say we won’t need roads?", passage: "Kim: I think cars will fly! We won’t need roads.", answer: "Cars will fly.", options: ["Cars will fly.", "There will be no cars.", "We will walk."], hint: "Read the first sentence." },
+    { id: "l5-09", lesson: "5", mode: "mc", prompt: "I ___ people will live on the moon.", answer: "think", options: ["think", "thinks", "will think"] },
+    { id: "l5-10", lesson: "5", mode: "mc", prompt: "I don’t think cars ___ fly.", answer: "will", options: ["will", "won’t", "are"] },
+    { id: "l5-11", lesson: "5", mode: "blank", prompt: "“I think cars will fly.” “I don’t think ___. They’re too heavy.”", answer: "so", accept: ["so"], hint: "Tớ không nghĩ vậy." },
+    { id: "l5-12", lesson: "5", mode: "scramble", prompt: "Put the words in order.", answer: "I think robots will clean our houses.", words: ["I", "think", "robots", "will", "clean", "our", "houses."] },
+    { id: "l5-13", lesson: "5", mode: "scramble", prompt: "Put the words in order.", answer: "I don’t think cars will fly.", words: ["I", "don’t", "think", "cars", "will", "fly."] },
+    /* lesson 6 */
+    { id: "l6-01", lesson: "6", mode: "mc", prompt: "sun + flower = ___", answer: "sunflower", options: ["sunflower", "sunglasses", "moonlight"], image: "assets/img/sunflower.webp" },
+    { id: "l6-02", lesson: "6", mode: "mc", prompt: "star + fish = ___", answer: "starfish", options: ["starfish", "sunfish", "starlight"], image: "assets/img/starfish.webp" },
+    { id: "l6-03", lesson: "6", mode: "mc", prompt: "What’s this?", answer: "moonlight", options: ["moonlight", "sunflower", "football"], image: "assets/img/moonlight.webp" },
+    { id: "l6-04", lesson: "6", mode: "mc", prompt: "What are these?", answer: "sunglasses", options: ["sunglasses", "classroom", "starfish"], image: "assets/img/sunglasses.webp" },
+    { id: "l6-05", lesson: "6", mode: "mc", prompt: "What does Lan think she’ll be?", passage: "Lan: I think I’ll be an astronaut.", answer: "an astronaut", options: ["an astronaut", "a teacher", "a doctor"] },
+    { id: "l6-06", lesson: "6", mode: "mc", prompt: "What does Kim think she’ll have?", passage: "Ben: I think I’ll live in a big city. Kim: I think I’ll have a robot.", answer: "a robot", options: ["a robot", "a horse", "a spaceship"] },
+    { id: "l6-07", lesson: "6", mode: "mc", prompt: "Notes: 2050 / people / live on the moon. Which sentence is right?", answer: "In 2050, people will live on the moon.", options: ["In 2050, people will live on the moon.", "in 2050 people live on the moon", "In 2050, people lives on the moon."] },
+    { id: "l6-08", lesson: "6", mode: "mc", prompt: "Where does Ben think he’ll live?", passage: "Ben: I think I’ll live in a big city. Kim: I think I’ll have a robot.", answer: "in a big city", options: ["in a big city", "on the moon", "on a farm"] },
+    { id: "l6-09", lesson: "6", mode: "mc", prompt: "Which one is right?", answer: "sunflower", options: ["sunflower", "sun flower", "flowersun"], hint: "one word", image: "assets/img/sunflower.webp" },
+    { id: "l6-10", lesson: "6", mode: "blank", prompt: "foot + ball = ___", answer: "football", accept: ["football"], image: "assets/img/football.webp" },
+    { id: "l6-11", lesson: "6", mode: "blank", prompt: "class + room = ___", answer: "classroom", accept: ["classroom"], image: "assets/img/classroom.webp" },
+    { id: "l6-12", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "In ten years, I’ll be an astronaut.", words: ["In", "ten", "years,", "I’ll", "be", "an", "astronaut."] },
+    /* mixed */
+    { id: "mix-01", lesson: "mix", mode: "mc", prompt: "An astronaut flies a ___.", answer: "spaceship", options: ["spaceship", "sunflower", "horse"], image: "assets/img/spaceship.webp" },
+    { id: "mix-02", lesson: "mix", mode: "mc", prompt: "I think robots ___ help us.", answer: "will", options: ["will", "is", "are"], image: "assets/img/robots-help.webp" },
+    { id: "mix-03", lesson: "mix", mode: "mc", prompt: "Which word has the same sound as saw?", answer: "horse", options: ["horse", "sun", "star"] },
+    { id: "mix-04", lesson: "mix", mode: "mc", prompt: "We’ll land on the moon ___.", answer: "in two weeks", options: ["in two weeks", "yesterday", "last week"], image: "assets/img/moon-landing.webp" },
+    { id: "mix-05", lesson: "mix", mode: "mc", prompt: "moon + light = ___", answer: "moonlight", options: ["moonlight", "moonfish", "sunlight"], image: "assets/img/moonlight.webp" },
+    { id: "mix-06", lesson: "mix", mode: "mc", prompt: "Will dogs drive cars?", answer: "No, they won’t.", options: ["No, they won’t.", "Yes, they won’t.", "No, they will."], image: "assets/img/wont-dogs.webp" },
+  ];
 
   window.PEA_UNIT = {
     meta: { id: "ff4-unit7-star-forecast", title: "Star Forecast", titleWords: ["Star", "Forecast"], course: "Family and Friends 4 · Unit 7", unit: "Will it really happen?",
@@ -528,6 +516,6 @@
       how: "Answer to count down the next number.",
       cheerAll: "Lift-off!", cheerSome: "Keep counting!",
     },
-    questions: Q,
+    questions: QUESTIONS,
   };
 })();

@@ -350,98 +350,88 @@
     },
   ];
 
-  /* ---------- questions ---------- */
-  const Q = [];
-  const add = (mode, id, lesson, prompt, answer, more = {}) => Q.push({ id, lesson, mode, prompt, answer, ...more });
-  const mc = (id, lesson, prompt, answer, others, more) => add("mc", id, lesson, prompt, answer, { options: [answer, ...others], ...more });
-  const tf = (id, lesson, prompt, ok, more) => add("tf", id, lesson, `True or False: ${prompt}`, ok ? "True" : "False", more);
-  const blank = (id, lesson, prompt, answer, more) => add("blank", id, lesson, prompt, answer, more);
-  const scr = (id, lesson, answer, prompt = "Put the words in order.", more = {}) => add("scramble", id, lesson, prompt, answer, { words: answer.split(" "), ...more });
-
-  /* lesson 1 */
-  mc("l1-01", "1", "What is this?", "a fountain", ["a playground", "a path"], { image: img("fountain") });
-  mc("l1-02", "1", "What is this?", "a garbage can", ["a tray", "a case"], { image: img("garbage-can") });
-  mc("l1-03", "1", "What is this?", "litter", ["grass", "flowers"], { image: img("litter") });
-  mc("l1-04", "1", "Children can play on the swings at the ___.", "playground", ["fountain", "path"], { image: img("playground") });
-  mc("l1-05", "1", "There ___ lots of flowers.", "are", ["is", "am"], { image: img("flowers") });
-  tf("l1-06", "1", "Holly wants to pick the flowers.", true, { image: img("story-2") });
-  tf("l1-07", "1", "Max falls into the fountain.", false, { image: img("story-6"), hint: "Look at who is wet." });
-  mc("l1-08", "1", "Who falls into the fountain?", "Leo", ["Holly", "Amy"], { image: img("story-6") });
-  blank("l1-09", "1", "Walk on the ___, not on the grass.", "path", { image: img("path"), hint: "p _ t h" });
-  scr("l1-10", "1", "There is a fountain in the park.");
-
-  /* lesson 2 */
-  mc("l2-01", "2", "We ___ do our homework.", "must", ["mustn’t", "are"], { image: img("homework") });
-  mc("l2-02", "2", "They ___ talk in class.", "mustn’t", ["must", "are"], { image: img("talk-in-class") });
-  mc("l2-03", "2", "You must ___ your cell phone in class.", "turn off", ["turn on", "talk on"], { image: img("phone-off") });
-  mc("l2-04", "2", "You mustn’t ___ on the grass.", "walk", ["walks", "to walk"], { image: img("walk-on-grass") });
-  mc("l2-05", "2", "Before lunch you must ___ your hands.", "wash", ["washes", "washing"], { image: img("wash-hands") });
-  mc("l2-06", "2", "Which sentence is right?", "He must be quiet.", ["He musts be quiet.", "He must to be quiet."], { image: img("be-quiet") });
-  tf("l2-07", "2", "“You mustn’t do your homework” is a good rule.", false, { hint: "Homework is a thing you have to do." });
-  blank("l2-08", "2", "In the library you must be ___.", "quiet", { image: img("be-quiet"), hint: "q _ i e t" });
-  scr("l2-09", "2", "You mustn’t talk in class.", "Put the words in order.", { image: img("talk-in-class") });
-  scr("l2-10", "2", "We must do our homework.", "Put the words in order.", { image: img("homework") });
-
-  /* lesson 3 */
-  mc("l3-01", "3", "You ___ pick the flowers.", "mustn’t", ["must", "do"], { image: img("pick-flowers") });
-  mc("l3-02", "3", "You ___ put litter in the can.", "must", ["mustn’t", "are"], { image: img("litter-in-can") });
-  mc("l3-03", "3", "Is it good or bad to climb the trees?", "bad", ["good"], { image: img("climb-tree") });
-  mc("l3-04", "3", "Which rule is right?", "You must keep the park clean.", ["You mustn’t keep the park clean.", "You must drop litter."], { image: img("keep-clean") });
-  mc("l3-05", "3", "What are the children doing?", "playing games", ["climbing trees", "picking flowers"], { image: img("play-ball") });
-  mc("l3-06", "3", "You must walk on the ___.", "path", ["grass", "flowers"], { image: img("walk-on-path") });
-  tf("l3-07", "3", "You must pick the flowers in the park.", false, { image: img("pick-flowers") });
-  blank("l3-08", "3", "Put your litter in the garbage ___.", "can", { image: img("litter-in-can"), hint: "c _ n" });
-  scr("l3-09", "3", "You mustn’t climb the trees.", "Put the words in order.", { image: img("climb-tree") });
-  scr("l3-10", "3", "We must keep the park clean.", "Put the words in order.", { image: img("keep-clean") });
-
-  /* lesson 4 */
-  mc("l4-01", "4", "r _ _ n", "ai", ["ay", "a_e"], { image: img("rain") });
-  mc("l4-02", "4", "tr _ _", "ay", ["ai", "a_e"], { image: img("tray") });
-  mc("l4-03", "4", "What is this?", "case", ["race", "tray"], { image: img("case") });
-  mc("l4-04", "4", "What is this?", "train", ["rain", "tray"], { image: img("train") });
-  mc("l4-05", "4", "Which word has a_e?", "race", ["rain", "Monday"], { image: img("race") });
-  mc("l4-06", "4", "Which day is it in the chant?", "Monday", ["Friday", "Sunday"], { image: img("monday") });
-  tf("l4-07", "4", "“Tray” ends in ay.", true, { image: img("tray") });
-  blank("l4-08", "4", "It’s raining, so I can’t play in the ___.", "rain", { image: img("rain"), hint: "r _ _ n" });
-  blank("l4-09", "4", "Today is Mond___.", "ay", { image: img("monday"), hint: "Two letters at the end." });
-  scr("l4-10", "4", "Rain, go away!", "Put the words in order.", { image: img("rain") });
-
-  /* lesson 5 */
-  mc("l5-01", "5", "Who makes the gingerbread man?", "an old woman", ["a fox", "a cat"], { image: img("gb-1") });
-  mc("l5-02", "5", "What does the gingerbread man do?", "He runs away.", ["He goes to bed.", "He swims."], { image: img("gb-2") });
-  mc("l5-03", "5", "Who does he meet?", "a cat", ["a dog", "a horse"], { image: img("gb-4") });
-  mc("l5-04", "5", "Why can’t he cross the river?", "He can’t swim.", ["He can’t run.", "It’s too hot."], { image: img("gb-5") });
-  mc("l5-05", "5", "Who eats him in the end?", "the fox", ["the old woman", "the cat"], { image: img("gb-6") });
-  mc("l5-06", "5", "Which one is this?", "chase", ["cross", "shout"], { image: img("chase") });
-  tf("l5-07", "5", "“You can’t catch me!” says the gingerbread man.", true, { image: img("gb-3") });
-  blank("l5-08", "5", "Run, run, as fast as you ___.", "can", { image: img("chase") });
-  scr("l5-09", "5", "You can’t catch me!", "Put the words in order.", { image: img("catch") });
-  scr("l5-10", "5", "The cat starts to chase him.", "Put the words in order.", { image: img("gb-4") });
-
-  /* lesson 6 */
-  mc("l6-01", "6", "What mustn’t you do here?", "make a noise", ["read a book", "be quiet"], { image: img("make-noise") });
-  mc("l6-02", "6", "What is he doing?", "eating a sandwich", ["running", "turning off a phone"], { image: img("eat-sandwich") });
-  mc("l6-03", "6", "Put the books back on the ___.", "shelf", ["grass", "train"], { image: img("books-back") });
-  mc("l6-04", "6", "Lisa likes apples ___ bananas.", "and", ["or", "but"]);
-  mc("l6-05", "6", "Tim doesn’t play soccer ___ basketball.", "or", ["and", "so"]);
-  mc("l6-06", "6", "You mustn’t eat ___ drink in the library.", "or", ["and", "but"], { image: img("eat-sandwich") });
-  mc("l6-07", "6", "Where are Ben and his dad?", "in a library", ["in a playground", "on a train"], { image: img("shelf") });
-  tf("l6-08", "6", "You must run in the library.", false, { image: img("run-library") });
-  blank("l6-09", "6", "You must turn ___ your cell phone.", "off", { image: img("phone-off"), hint: "o _ _" });
-  scr("l6-10", "6", "You must put the books back.", "Put the words in order.", { image: img("books-back") });
-
-  /* mixed */
-  mc("mx-01", "mix", "Which one is a rule for the park?", "You mustn’t walk on the grass.", ["You must walk on the grass.", "You mustn’t be quiet."], { image: img("walk-on-grass") });
-  mc("mx-02", "mix", "Which word has the same sound as rain?", "race", ["grass", "path"], { image: img("race") });
-  mc("mx-03", "mix", "There is a ___ in the park. Water comes out of it.", "fountain", ["garbage can", "path"], { image: img("fountain") });
-  tf("mx-04", "mix", "You must put litter in the garbage can.", true, { image: img("litter-in-can") });
-  tf("mx-05", "mix", "The gingerbread man can swim.", false, { image: img("gb-5") });
-  blank("mx-06", "mix", "Let’s go to the play___.", "ground", { image: img("playground") });
-  scr("mx-07", "mix", "There are lots of trees.", "Put the words in order.", { image: img("trees") });
-  mc("mx-08", "mix", "You mustn’t ___ a noise in the library.", "make", ["makes", "to make"], { image: img("make-noise") });
-
   const L = (id) => lessons.find((x) => x.id === id);
   const collectIds = [["1", 0], ["1", 2], ["1", 5], ["1", 6], ["2", 4], ["2", 5], ["3", 2], ["4", 1], ["4", 3], ["5", 2], ["6", 2], ["6", 5]];
+
+  /* ---------- questions: one per line. Any question about a reading or a story carries its text in `passage` ---------- */
+  const QUESTIONS = [
+    /* lesson 1 */
+    { id: "l1-01", lesson: "1", mode: "mc", prompt: "What is this?", answer: "a fountain", options: ["a fountain", "a playground", "a path"], image: "assets/img/fountain.webp" },
+    { id: "l1-02", lesson: "1", mode: "mc", prompt: "What is this?", answer: "a garbage can", options: ["a garbage can", "a tray", "a case"], image: "assets/img/garbage-can.webp" },
+    { id: "l1-03", lesson: "1", mode: "mc", prompt: "What is this?", answer: "litter", options: ["litter", "grass", "flowers"], image: "assets/img/litter.webp" },
+    { id: "l1-04", lesson: "1", mode: "mc", prompt: "Children can play on the swings at the ___.", answer: "playground", options: ["playground", "fountain", "path"], image: "assets/img/playground.webp" },
+    { id: "l1-05", lesson: "1", mode: "mc", prompt: "There ___ lots of flowers.", answer: "are", options: ["are", "is", "am"], image: "assets/img/flowers.webp" },
+    { id: "l1-06", lesson: "1", mode: "tf", prompt: "True or False: Holly wants to pick the flowers.", passage: "Holly: Look at the flowers! I want to pick them. Amy: No, Holly! You mustn’t pick the flowers.", answer: "True", image: "assets/img/story-2.webp" },
+    { id: "l1-07", lesson: "1", mode: "tf", prompt: "True or False: Leo falls into the fountain.", passage: "Amy: Be careful, Leo! Look out for the fountain! Leo: Oh no! Holly: Leo is in the fountain! Leo: I’m all wet! Amy: Next time, walk!", answer: "True", hint: "Read what Holly says." },
+    { id: "l1-08", lesson: "1", mode: "mc", prompt: "Why must Leo walk next time?", passage: "Amy: Be careful, Leo! Look out for the fountain! Leo: Oh no! Holly: Leo is in the fountain! Leo: I’m all wet! Amy: Next time, walk!", answer: "Because he fell in the fountain.", options: ["Because he fell in the fountain.", "Because he is tired.", "Because he has a ball."], hint: "Read what Leo says: I’m all wet!" },
+    { id: "l1-09", lesson: "1", mode: "blank", prompt: "Walk on the ___, not on the grass.", answer: "path", image: "assets/img/path.webp", hint: "p _ t h" },
+    { id: "l1-10", lesson: "1", mode: "scramble", prompt: "Put the words in order.", answer: "There is a fountain in the park.", words: ["There", "is", "a", "fountain", "in", "the", "park."] },
+    /* lesson 2 */
+    { id: "l2-01", lesson: "2", mode: "mc", prompt: "We ___ do our homework.", answer: "must", options: ["must", "mustn’t", "are"], image: "assets/img/homework.webp" },
+    { id: "l2-02", lesson: "2", mode: "mc", prompt: "They ___ talk in class.", answer: "mustn’t", options: ["mustn’t", "must", "are"], image: "assets/img/talk-in-class.webp" },
+    { id: "l2-03", lesson: "2", mode: "mc", prompt: "You must ___ your cell phone in class.", answer: "turn off", options: ["turn off", "turn on", "talk on"], image: "assets/img/phone-off.webp" },
+    { id: "l2-04", lesson: "2", mode: "mc", prompt: "You mustn’t ___ on the grass.", answer: "walk", options: ["walk", "walks", "to walk"], image: "assets/img/walk-on-grass.webp" },
+    { id: "l2-05", lesson: "2", mode: "mc", prompt: "Before lunch you must ___ your hands.", answer: "wash", options: ["wash", "washes", "washing"], image: "assets/img/wash-hands.webp" },
+    { id: "l2-06", lesson: "2", mode: "mc", prompt: "Which sentence is right?", answer: "He must be quiet.", options: ["He must be quiet.", "He musts be quiet.", "He must to be quiet."], image: "assets/img/be-quiet.webp" },
+    { id: "l2-07", lesson: "2", mode: "mc", prompt: "“You must do your homework.” Which one means the same?", answer: "Do your homework!", options: ["Do your homework!", "Don’t do your homework!", "You can’t do your homework."], image: "assets/img/homework.webp" },
+    { id: "l2-08", lesson: "2", mode: "blank", prompt: "In the library you must be ___.", answer: "quiet", image: "assets/img/be-quiet.webp", hint: "q _ i e t" },
+    { id: "l2-09", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "You mustn’t talk in class.", words: ["You", "mustn’t", "talk", "in", "class."], image: "assets/img/talk-in-class.webp" },
+    { id: "l2-10", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "We must do our homework.", words: ["We", "must", "do", "our", "homework."], image: "assets/img/homework.webp" },
+    /* lesson 3 */
+    { id: "l3-01", lesson: "3", mode: "mc", prompt: "You ___ pick the flowers.", answer: "mustn’t", options: ["mustn’t", "must", "do"], image: "assets/img/pick-flowers.webp" },
+    { id: "l3-02", lesson: "3", mode: "mc", prompt: "You ___ put litter in the can.", answer: "must", options: ["must", "mustn’t", "are"], image: "assets/img/litter-in-can.webp" },
+    { id: "l3-03", lesson: "3", mode: "mc", prompt: "Is it good or bad to climb the trees?", answer: "bad", options: ["bad", "good"], image: "assets/img/climb-tree.webp" },
+    { id: "l3-04", lesson: "3", mode: "mc", prompt: "Which rule is right?", answer: "You must keep the park clean.", options: ["You must keep the park clean.", "You mustn’t keep the park clean.", "You must drop litter."], image: "assets/img/keep-clean.webp" },
+    { id: "l3-05", lesson: "3", mode: "mc", prompt: "What are the children doing?", answer: "playing games", options: ["playing games", "climbing trees", "picking flowers"], image: "assets/img/play-ball.webp" },
+    { id: "l3-06", lesson: "3", mode: "mc", prompt: "You must walk on the ___.", answer: "path", options: ["path", "grass", "flowers"], image: "assets/img/walk-on-path.webp" },
+    { id: "l3-07", lesson: "3", mode: "tf", prompt: "True or False: You mustn’t pick the flowers in the park.", answer: "True", image: "assets/img/pick-flowers.webp" },
+    { id: "l3-08", lesson: "3", mode: "blank", prompt: "Put your litter in the garbage ___.", answer: "can", image: "assets/img/litter-in-can.webp", hint: "c _ n" },
+    { id: "l3-09", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "You mustn’t climb the trees.", words: ["You", "mustn’t", "climb", "the", "trees."], image: "assets/img/climb-tree.webp" },
+    { id: "l3-10", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "We must keep the park clean.", words: ["We", "must", "keep", "the", "park", "clean."], image: "assets/img/keep-clean.webp" },
+    /* lesson 4 */
+    { id: "l4-01", lesson: "4", mode: "mc", prompt: "r _ _ n", answer: "ai", options: ["ai", "ay", "a_e"], image: "assets/img/rain.webp" },
+    { id: "l4-02", lesson: "4", mode: "mc", prompt: "tr _ _", answer: "ay", options: ["ay", "ai", "a_e"], image: "assets/img/tray.webp" },
+    { id: "l4-03", lesson: "4", mode: "mc", prompt: "What is this?", answer: "case", options: ["case", "race", "tray"], image: "assets/img/case.webp" },
+    { id: "l4-04", lesson: "4", mode: "mc", prompt: "What is this?", answer: "train", options: ["train", "rain", "tray"], image: "assets/img/train.webp" },
+    { id: "l4-05", lesson: "4", mode: "mc", prompt: "Which word has a_e?", answer: "race", options: ["race", "rain", "Monday"], image: "assets/img/race.webp" },
+    { id: "l4-06", lesson: "4", mode: "mc", prompt: "Which word ends in ay?", answer: "Monday", options: ["Monday", "rain", "race"], image: "assets/img/monday.webp" },
+    { id: "l4-07", lesson: "4", mode: "tf", prompt: "True or False: “Tray” ends in ay.", answer: "True", image: "assets/img/tray.webp" },
+    { id: "l4-08", lesson: "4", mode: "blank", prompt: "It’s raining, so I can’t play in the ___.", answer: "rain", image: "assets/img/rain.webp", hint: "r _ _ n" },
+    { id: "l4-09", lesson: "4", mode: "blank", prompt: "Sunday, ___, Tuesday", answer: "Monday", image: "assets/img/monday.webp", accept: ["Monday", "monday"] },
+    { id: "l4-10", lesson: "4", mode: "scramble", prompt: "Put the words in order.", answer: "Rain, go away!", words: ["Rain,", "go", "away!"], image: "assets/img/rain.webp" },
+    /* lesson 5 */
+    { id: "l5-01", lesson: "5", mode: "mc", prompt: "Who makes the gingerbread man?", passage: "An old woman makes a gingerbread man. She puts him in the oven.", answer: "an old woman", options: ["an old woman", "a fox", "a cat"] },
+    { id: "l5-02", lesson: "5", mode: "mc", prompt: "What does the gingerbread man do?", passage: "She opens the oven door. Out he jumps, and he runs away!", answer: "He runs away.", options: ["He runs away.", "He goes to bed.", "He swims."] },
+    { id: "l5-03", lesson: "5", mode: "mc", prompt: "Who does he meet?", passage: "He meets a cat. The cat wants to eat him, so it chases him.", answer: "a cat", options: ["a cat", "a dog", "a horse"] },
+    { id: "l5-04", lesson: "5", mode: "mc", prompt: "Why can’t he cross the river?", passage: "He comes to a river. Oh no! He can’t swim.", answer: "He can’t swim.", options: ["He can’t swim.", "He can’t run.", "It’s too hot."] },
+    { id: "l5-05", lesson: "5", mode: "mc", prompt: "Who eats him in the end?", passage: "A fox says, “Sit on my nose.” Snap! The fox eats him.", answer: "the fox", options: ["the fox", "the old woman", "the cat"] },
+    { id: "l5-06", lesson: "5", mode: "mc", prompt: "Which one is this?", answer: "chase", options: ["chase", "cross", "shout"], image: "assets/img/chase.webp" },
+    { id: "l5-07", lesson: "5", mode: "mc", prompt: "Who says “You can’t catch me”?", passage: "“Stop!” she shouts. “You can’t catch me!” he laughs.", answer: "the gingerbread man", options: ["the gingerbread man", "the old woman", "the cat"], hint: "Read who laughs." },
+    { id: "l5-08", lesson: "5", mode: "blank", prompt: "You are very fast! I can’t ___ you! (bắt được)", answer: "catch", image: "assets/img/catch.webp", accept: ["catch"] },
+    { id: "l5-09", lesson: "5", mode: "scramble", prompt: "Put the words in order.", answer: "You can’t catch me!", words: ["You", "can’t", "catch", "me!"], image: "assets/img/catch.webp" },
+    { id: "l5-10", lesson: "5", mode: "scramble", prompt: "Put the words in order.", answer: "The cat starts to chase him.", words: ["The", "cat", "starts", "to", "chase", "him."], image: "assets/img/gb-4.webp" },
+    /* lesson 6 */
+    { id: "l6-01", lesson: "6", mode: "mc", prompt: "What mustn’t you do here?", answer: "make a noise", options: ["make a noise", "read a book", "be quiet"], image: "assets/img/make-noise.webp" },
+    { id: "l6-02", lesson: "6", mode: "mc", prompt: "What is he doing?", answer: "eating a sandwich", options: ["eating a sandwich", "running", "turning off a phone"], image: "assets/img/eat-sandwich.webp" },
+    { id: "l6-03", lesson: "6", mode: "mc", prompt: "Put the books back on the ___.", answer: "shelf", options: ["shelf", "grass", "train"], image: "assets/img/books-back.webp" },
+    { id: "l6-04", lesson: "6", mode: "mc", prompt: "Lisa likes apples ___ bananas.", answer: "and", options: ["and", "or", "but"] },
+    { id: "l6-05", lesson: "6", mode: "mc", prompt: "Tim doesn’t play soccer ___ basketball.", answer: "or", options: ["or", "and", "so"] },
+    { id: "l6-06", lesson: "6", mode: "mc", prompt: "You mustn’t eat ___ drink in the library.", answer: "or", options: ["or", "and", "but"], image: "assets/img/eat-sandwich.webp" },
+    { id: "l6-07", lesson: "6", mode: "mc", prompt: "Where are Ben and his dad?", passage: "Listen, Ben. This is the library. You mustn’t make a noise here.", answer: "in a library", options: ["in a library", "in a playground", "on a train"], hint: "This is the …" },
+    { id: "l6-08", lesson: "6", mode: "tf", prompt: "True or False: Ben must run in the library.", passage: "You mustn’t make a noise here. And you mustn’t run.", answer: "False", hint: "Find the word run." },
+    { id: "l6-09", lesson: "6", mode: "blank", prompt: "You must turn ___ your cell phone.", answer: "off", image: "assets/img/phone-off.webp", hint: "o _ _" },
+    { id: "l6-10", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "You must put the books back.", words: ["You", "must", "put", "the", "books", "back."], image: "assets/img/books-back.webp" },
+    { id: "l6-11", lesson: "6", mode: "mc", prompt: "What must Ben do with the books?", passage: "Please turn off your cell phone. And you must put the books back on the shelf.", answer: "put them back on the shelf", options: ["put them back on the shelf", "eat them", "run with them"], hint: "Read the last sentence." },
+    /* mixed */
+    { id: "mx-01", lesson: "mix", mode: "mc", prompt: "Which one is a rule for the park?", answer: "You mustn’t walk on the grass.", options: ["You mustn’t walk on the grass.", "You must walk on the grass.", "You mustn’t be quiet."], image: "assets/img/walk-on-grass.webp" },
+    { id: "mx-02", lesson: "mix", mode: "mc", prompt: "Which word has the same sound as rain?", answer: "race", options: ["race", "grass", "path"], image: "assets/img/race.webp" },
+    { id: "mx-03", lesson: "mix", mode: "mc", prompt: "There is a ___ in the park. Water comes out of it.", answer: "fountain", options: ["fountain", "garbage can", "path"], image: "assets/img/fountain.webp" },
+    { id: "mx-04", lesson: "mix", mode: "tf", prompt: "True or False: You must put litter in the garbage can.", answer: "True", image: "assets/img/litter-in-can.webp" },
+    { id: "mx-05", lesson: "mix", mode: "tf", prompt: "True or False: The gingerbread man can swim.", passage: "He comes to a river. Oh no! He can’t swim.", answer: "False" },
+    { id: "mx-06", lesson: "mix", mode: "blank", prompt: "Let’s go to the play___.", answer: "ground", image: "assets/img/playground.webp" },
+    { id: "mx-07", lesson: "mix", mode: "scramble", prompt: "Put the words in order.", answer: "There are lots of trees.", words: ["There", "are", "lots", "of", "trees."], image: "assets/img/trees.webp" },
+    { id: "mx-08", lesson: "mix", mode: "mc", prompt: "You mustn’t ___ a noise in the library.", answer: "make", options: ["make", "makes", "to make"], image: "assets/img/make-noise.webp" },
+  ];
 
   window.PEA_UNIT = {
     meta: { id: "ff3-unit10-park-rangers", title: "Park Rangers", titleWords: ["Park", "Rangers"], course: "Family and Friends 3, Unit 10", home: "../../Family-and-Friends.html#book-3" },
@@ -482,6 +472,6 @@
       again: "Clean up again", againVi: "Dọn lại",
       how: "Answer the question to pick up one piece of litter.", finish: "Finish the day", cheerAll: "Great work, Ranger!", cheerSome: "Nice work!",
     },
-    questions: Q,
+    questions: QUESTIONS,
   };
 })();

@@ -326,3 +326,6 @@ details>summary{min-height:48px;display:flex;align-items:center;gap:8px;cursor:p
 
 /* the shared games draw a rod, rope loops, trail dots and shadows in CSS; this unit shows only its own pictures */
 .frg .frg-choices::before, .frg .frg-banner::before, .frg .frg-banner::after, .frg .frg-trail li::before, .frg .frg-lane-knight::before, .frg .frg-lane-castle::before { display: none; }
+
+/* the text a question needs, shown above it */
+.q blockquote{margin:0 0 10px;padding:10px 14px;border-left:4px solid currentColor;border-radius:8px;font-size:18px;line-height:1.5}

@@ -398,99 +398,89 @@
     },
   ];
 
-  /* ---------- questions: about 10 for each lesson, plus a mixed round ---------- */
-  const Q = [];
-  const add = (mode, id, lesson, prompt, answer, more = {}) => Q.push({ id, lesson, mode, prompt, answer, ...more });
-  const mc = (id, lesson, prompt, answer, others, more) => add("mc", id, lesson, prompt, answer, { options: [answer, ...others], ...more });
-  const tf = (id, lesson, prompt, ok, more) => add("tf", id, lesson, `True or False: ${prompt}`, ok ? "True" : "False", more);
-  const blank = (id, lesson, prompt, answer, more) => add("blank", id, lesson, prompt, answer, more);
-  const scr = (id, lesson, answer, prompt = "Put the words in order.", more = {}) => add("scramble", id, lesson, prompt, answer, { words: answer.split(" "), ...more });
-
-  /* lesson 1 */
-  mc("l1-01", "1", "What is she doing?", "She is getting up.", ["She is catching the bus.", "She is brushing her hair."], { image: img("get-up") });
-  mc("l1-02", "1", "Which one is this?", "brush my teeth", ["brush my hair", "get dressed"], { image: img("brush-my-teeth") });
-  mc("l1-03", "1", "Which one is this?", "walk to school", ["catch the bus", "have a shower"], { image: img("walk-to-school") });
-  mc("l1-04", "1", "I ___ breakfast with my family.", "have", ["brush", "catch"], { image: img("have-breakfast") });
-  mc("l1-05", "1", "I ___ my hair.", "brush", ["have", "walk"], { image: img("brush-my-hair") });
-  tf("l1-06", "1", "Amy’s cousin Jim is a jackaroo.", true, { image: img("story-2") });
-  tf("l1-07", "1", "Jim gets up very late.", false, { image: img("story-3"), hint: "He gets up at five o’clock." });
-  mc("l1-08", "1", "Who is the email from?", "Jim", ["Holly", "Max"], { image: img("story-1") });
-  blank("l1-09", "1", "I catch the ___ to school.", "bus", { image: img("catch-the-bus"), hint: "b _ s" });
-  scr("l1-10", "1", "I have a shower every morning.");
-
-  /* lesson 2 */
-  mc("l2-01", "2", "He ___ up early.", "gets", ["get", "getting"], { image: img("get-up") });
-  mc("l2-02", "2", "I ___ breakfast at eight o’clock.", "have", ["has", "having"], { image: img("have-breakfast") });
-  mc("l2-03", "2", "She ___ breakfast at seven o’clock.", "has", ["have", "haves"], { image: img("have-breakfast") });
-  mc("l2-04", "2", "___ he live in a big house?", "Does", ["Do", "Is"], { image: img("big-house") });
-  mc("l2-05", "2", "Do you walk to school? Yes, I ___.", "do", ["does", "am"], { image: img("walk-to-school") });
-  mc("l2-06", "2", "They ___ catch the train.", "don’t", ["doesn’t", "isn’t"], { image: img("catch-the-train") });
-  tf("l2-07", "2", "“He doesn’t gets up late” is correct.", false, { hint: "After doesn’t, the verb has no s." });
-  blank("l2-08", "2", "Does she brush her hair? Yes, she ___.", "does", { image: img("brush-my-hair") });
-  scr("l2-09", "2", "What time does he start work?", "Put the question in order.", { image: img("start-work") });
-  scr("l2-10", "2", "We catch the bus to school.", "Put the words in order.", { image: img("catch-the-bus") });
-
-  /* lesson 3 */
-  mc("l3-01", "3", "What time is it?", "half past seven", ["quarter past seven", "seven o’clock"], { image: img("clock-0730") });
-  mc("l3-02", "3", "What time is it?", "quarter to eight", ["quarter past eight", "half past eight"], { image: img("clock-0745") });
-  mc("l3-03", "3", "What time is it?", "quarter past eight", ["quarter to eight", "eight o’clock"], { image: img("clock-0815") });
-  mc("l3-04", "3", "What time is it?", "quarter to nine", ["quarter past nine", "half past nine"], { image: img("clock-0845") });
-  mc("l3-05", "3", "___ time does Tom get up?", "What", ["Where", "Who"]);
-  mc("l3-06", "3", "Tom gets up ___ half past seven.", "at", ["on", "in"]);
-  tf("l3-07", "3", "Tom catches the bus at a quarter to nine.", true, { image: img("catch-the-bus") });
-  tf("l3-08", "3", "Tom has breakfast at eight o’clock.", false, { image: img("have-breakfast"), hint: "He has breakfast at a quarter past eight." });
-  blank("l3-09", "3", "He gets dressed at eight ___.", "o’clock", { accept: ["o’clock", "o'clock", "oclock"], image: img("clock-0800") });
-  scr("l3-10", "3", "What time does he have a shower?", "Put the question in order.");
-
-  /* lesson 4 */
-  mc("l4-01", "4", "Which word is this?", "boy", ["coin", "soil"], { image: img("boy") });
-  mc("l4-02", "4", "Which word is this?", "oyster", ["oil", "toy"], { image: img("oyster") });
-  mc("l4-03", "4", "c ___ n", "oi", ["oy", "ay"], { image: img("coin") });
-  mc("l4-04", "4", "t ___", "oy", ["oi", "or"], { image: img("toy") });
-  mc("l4-05", "4", "Which word has oi?", "soil", ["boy", "toy"]);
-  mc("l4-06", "4", "Which word has oy?", "oyster", ["coin", "oil"]);
-  tf("l4-07", "4", "“oy” and “oi” make the same sound.", true);
-  tf("l4-08", "4", "“boi” is the right spelling.", false, { image: img("boy") });
-  blank("l4-09", "4", "s ___ l (in the garden)", "oi", { image: img("soil") });
-  scr("l4-10", "4", "The boy has a new toy.", "Put the words in order.", { image: img("toy") });
-
-  /* lesson 5 */
-  mc("l5-01", "5", "Ellie lives on a ___ farm.", "sheep", ["fish", "horse"], { image: img("farm-australia"), passage: "I live on a sheep farm in Australia." });
-  mc("l5-02", "5", "Where are Ellie’s lessons?", "at home", ["in town", "on the bus"], { image: img("at-home"), passage: "My school is a long way from my home. I go to cyber school." });
-  mc("l5-03", "5", "___, I feed the chickens.", "First", ["Finally", "Every"], { image: img("feed-chickens") });
-  mc("l5-04", "5", "I play with my friends ___ the weekend.", "on", ["at", "in"], { image: img("play-outside") });
-  tf("l5-05", "5", "Ellie catches a bus to school.", false, { passage: "My school is a long way from my home, so I don’t catch a bus." });
-  tf("l5-06", "5", "Ellie talks to her teacher on the Internet.", true, { image: img("cyber-school") });
-  mc("l5-07", "5", "Which word comes last?", "Finally", ["First", "Then"]);
-  blank("l5-08", "5", "I get up early every ___.", "day", { image: img("get-up") });
-  scr("l5-09", "5", "Then I have a shower and get dressed.", "Put the words in order.");
-  scr("l5-10", "5", "On the weekend, I help my dad.", "Put the words in order.", { image: img("weekend-sheep") });
-
-  /* lesson 6 */
-  mc("l6-01", "6", "What does Ellie do first?", "She feeds the chickens.", ["She watches a film.", "She finishes school."], { image: img("feed-chickens"), passage: "I get up at six o’clock. First, I feed the chickens." });
-  mc("l6-02", "6", "What time does Ellie finish school?", "three o’clock", ["half past eight", "seven o’clock"], { image: img("finish-school"), passage: "School starts at half past eight. I finish school at three o’clock." });
-  mc("l6-03", "6", "What time do you get up? ___ get up at seven.", "I", ["He", "Does"]);
-  mc("l6-04", "6", "Which word needs a capital letter?", "australia", ["sheep", "farm"]);
-  mc("l6-05", "6", "Which sentence is right?", "Ellie lives in Australia.", ["ellie lives in Australia.", "Ellie lives in australia."]);
-  tf("l6-06", "6", "“sheep” is a proper noun.", false);
-  tf("l6-07", "6", "Ellie watches a film with her family in the evening.", true, { passage: "In the evening, I watch a film with my family." });
-  blank("l6-08", "6", "I do my ___ every day.", "homework", { image: img("homework") });
-  scr("l6-09", "6", "What time do you get up?", "Put the question in order.");
-  scr("l6-10", "6", "I watch a film with my family.", "Put the words in order.", { image: img("watch-film") });
-
-  /* mixed */
-  mc("mx-01", "mix", "He ___ his teeth after breakfast.", "brushes", ["brush", "brushing"], { image: img("brush-my-teeth") });
-  mc("mx-02", "mix", "He ___ the bus at eight.", "catches", ["catch", "catching"], { image: img("catch-the-bus") });
-  mc("mx-03", "mix", "Which one do you do first?", "get up", ["catch the bus", "finish school"]);
-  mc("mx-04", "mix", "___ she walk to school?", "Does", ["Do", "Are"]);
-  tf("mx-05", "mix", "Jim looks after sheep.", true, { image: img("look-after-sheep") });
-  tf("mx-06", "mix", "“oyster” has the oy sound.", true, { image: img("oyster") });
-  scr("mx-07", "mix", "Does Jim ride a horse?", "Put the question in order.", { image: img("ride-a-horse") });
-  blank("mx-08", "mix", "She gets up at half ___ six.", "past");
-
   /* the twelve pictures of the big review: each right answer brings one sheep home */
   const L = (id) => lessons.find((x) => x.id === id);
   const collectIds = [["1", 0], ["1", 1], ["1", 3], ["1", 6], ["2", 1], ["2", 2], ["3", 1], ["3", 5], ["4", 3], ["5", 0], ["6", 0], ["6", 3]];
+
+  /* ---------- questions: one per line. Any question about a reading or a story carries its text in `passage` ---------- */
+  const QUESTIONS = [
+    /* lesson 1 */
+    { id: "l1-01", lesson: "1", mode: "mc", prompt: "What is she doing?", answer: "She is getting up.", options: ["She is getting up.", "She is catching the bus.", "She is brushing her hair."], image: "assets/img/get-up.webp" },
+    { id: "l1-02", lesson: "1", mode: "mc", prompt: "Which one is this?", answer: "brush my teeth", options: ["brush my teeth", "brush my hair", "get dressed"], image: "assets/img/brush-my-teeth.webp" },
+    { id: "l1-03", lesson: "1", mode: "mc", prompt: "Which one is this?", answer: "walk to school", options: ["walk to school", "catch the bus", "have a shower"], image: "assets/img/walk-to-school.webp" },
+    { id: "l1-04", lesson: "1", mode: "mc", prompt: "I ___ breakfast with my family.", answer: "have", options: ["have", "brush", "catch"], image: "assets/img/have-breakfast.webp" },
+    { id: "l1-05", lesson: "1", mode: "mc", prompt: "I ___ my hair.", answer: "brush", options: ["brush", "have", "walk"], image: "assets/img/brush-my-hair.webp" },
+    { id: "l1-06", lesson: "1", mode: "tf", prompt: "True or False: Amy’s cousin Jim is a jackaroo.", passage: "Amy: Look! I’ve got an email from my cousin Jim. Max: Where does he live? Amy: He lives in Australia. He’s a jackaroo!", answer: "True", image: "assets/img/story-2.webp" },
+    { id: "l1-07", lesson: "1", mode: "tf", prompt: "True or False: Jim gets up very early.", passage: "Jim: I get up early. I get up at five o’clock! Leo: Five o’clock? That’s very early!", answer: "True", image: "assets/img/story-3.webp", hint: "Read what Jim says." },
+    { id: "l1-08", lesson: "1", mode: "mc", prompt: "Who is the email from?", passage: "Amy: Look! I’ve got an email from my cousin Jim. Max: Where does he live? Amy: He lives in Australia. He’s a jackaroo!", answer: "Jim", options: ["Jim", "Holly", "Max"], hint: "I’ve got an email from …" },
+    { id: "l1-09", lesson: "1", mode: "blank", prompt: "I catch the ___ to school.", answer: "bus", image: "assets/img/catch-the-bus.webp", hint: "b _ s" },
+    { id: "l1-10", lesson: "1", mode: "scramble", prompt: "Put the words in order.", answer: "I have a shower every morning.", words: ["I", "have", "a", "shower", "every", "morning."] },
+    /* lesson 2 */
+    { id: "l2-01", lesson: "2", mode: "mc", prompt: "He ___ up early.", answer: "gets", options: ["gets", "get", "getting"], image: "assets/img/get-up.webp" },
+    { id: "l2-02", lesson: "2", mode: "mc", prompt: "I ___ breakfast at eight o’clock.", answer: "have", options: ["have", "has", "having"], image: "assets/img/have-breakfast.webp" },
+    { id: "l2-03", lesson: "2", mode: "mc", prompt: "She ___ breakfast at seven o’clock.", answer: "has", options: ["has", "have", "haves"], image: "assets/img/have-breakfast.webp" },
+    { id: "l2-04", lesson: "2", mode: "mc", prompt: "___ Jim live on a sheep farm?", answer: "Does", options: ["Does", "Do", "Is"], hint: "Jim → he" },
+    { id: "l2-05", lesson: "2", mode: "mc", prompt: "Do you walk to school? Yes, I ___.", answer: "do", options: ["do", "does", "am"], image: "assets/img/walk-to-school.webp" },
+    { id: "l2-06", lesson: "2", mode: "mc", prompt: "They ___ catch the train.", answer: "don’t", options: ["don’t", "doesn’t", "isn’t"], image: "assets/img/catch-the-train.webp" },
+    { id: "l2-07", lesson: "2", mode: "mc", prompt: "Which one is right?", answer: "He doesn’t get up late.", options: ["He doesn’t get up late.", "He doesn’t gets up late.", "He don’t get up late."], hint: "doesn’t + get" },
+    { id: "l2-08", lesson: "2", mode: "blank", prompt: "Does she brush her hair? Yes, she ___.", answer: "does", image: "assets/img/brush-my-hair.webp" },
+    { id: "l2-09", lesson: "2", mode: "scramble", prompt: "Put the question in order.", answer: "What time does he start work?", words: ["What", "time", "does", "he", "start", "work?"], image: "assets/img/start-work.webp" },
+    { id: "l2-10", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "We catch the bus to school.", words: ["We", "catch", "the", "bus", "to", "school."], image: "assets/img/catch-the-bus.webp" },
+    /* lesson 3 */
+    { id: "l3-01", lesson: "3", mode: "mc", prompt: "What time is it?", answer: "half past seven", options: ["half past seven", "quarter past seven", "seven o’clock"], image: "assets/img/clock-0730.webp" },
+    { id: "l3-02", lesson: "3", mode: "mc", prompt: "What time is it?", answer: "quarter to eight", options: ["quarter to eight", "quarter past eight", "half past eight"], image: "assets/img/clock-0745.webp" },
+    { id: "l3-03", lesson: "3", mode: "mc", prompt: "What time is it?", answer: "quarter past eight", options: ["quarter past eight", "quarter to eight", "eight o’clock"], image: "assets/img/clock-0815.webp" },
+    { id: "l3-04", lesson: "3", mode: "mc", prompt: "What time is it?", answer: "quarter to nine", options: ["quarter to nine", "quarter past nine", "half past nine"], image: "assets/img/clock-0845.webp" },
+    { id: "l3-05", lesson: "3", mode: "mc", prompt: "What time does Tom get up?", passage: "Tom gets up at half past seven. He has a shower at a quarter to eight. He gets dressed at eight o’clock.", answer: "at half past seven", options: ["at half past seven", "at a quarter to eight", "at eight o’clock"], hint: "Find “gets up”." },
+    { id: "l3-06", lesson: "3", mode: "mc", prompt: "Tom gets up ___ half past seven.", answer: "at", options: ["at", "on", "in"] },
+    { id: "l3-07", lesson: "3", mode: "tf", prompt: "True or False: Tom catches the bus at a quarter to nine.", passage: "Tom has breakfast at a quarter past eight. He brushes his teeth at half past eight. He catches the bus at a quarter to nine.", answer: "True", hint: "Find the word bus." },
+    { id: "l3-08", lesson: "3", mode: "tf", prompt: "True or False: Tom has breakfast at eight o’clock.", passage: "Tom gets dressed at eight o’clock. He has breakfast at a quarter past eight. He catches the bus at a quarter to nine.", answer: "False", hint: "Find the word breakfast." },
+    { id: "l3-09", lesson: "3", mode: "blank", prompt: "He gets dressed at eight ___.", answer: "o’clock", accept: ["o’clock", "o'clock", "oclock"], image: "assets/img/clock-0800.webp" },
+    { id: "l3-10", lesson: "3", mode: "scramble", prompt: "Put the question in order.", answer: "What time does he have a shower?", words: ["What", "time", "does", "he", "have", "a", "shower?"] },
+    /* lesson 4 */
+    { id: "l4-01", lesson: "4", mode: "mc", prompt: "Which word is this?", answer: "boy", options: ["boy", "coin", "soil"], image: "assets/img/boy.webp" },
+    { id: "l4-02", lesson: "4", mode: "mc", prompt: "Which word is this?", answer: "oyster", options: ["oyster", "oil", "toy"], image: "assets/img/oyster.webp" },
+    { id: "l4-03", lesson: "4", mode: "mc", prompt: "c ___ n", answer: "oi", options: ["oi", "oy", "ay"], image: "assets/img/coin.webp" },
+    { id: "l4-04", lesson: "4", mode: "mc", prompt: "t ___", answer: "oy", options: ["oy", "oi", "or"], image: "assets/img/toy.webp" },
+    { id: "l4-05", lesson: "4", mode: "mc", prompt: "Which word has oi?", answer: "soil", options: ["soil", "boy", "toy"] },
+    { id: "l4-06", lesson: "4", mode: "mc", prompt: "Which word has oy?", answer: "oyster", options: ["oyster", "coin", "oil"] },
+    { id: "l4-07", lesson: "4", mode: "mc", prompt: "Which two words have the same sound?", answer: "boy and coin", options: ["boy and coin", "boy and train", "coin and corn"], hint: "oy = oi" },
+    { id: "l4-08", lesson: "4", mode: "mc", prompt: "Which spelling is right?", answer: "boy", options: ["boy", "boi", "boiy"], image: "assets/img/boy.webp", hint: "At the end of a word: oy." },
+    { id: "l4-09", lesson: "4", mode: "blank", prompt: "Plants grow in the ___. (đất)", answer: "soil", image: "assets/img/soil.webp", accept: ["soil"] },
+    { id: "l4-10", lesson: "4", mode: "scramble", prompt: "Put the words in order.", answer: "The boy has a new toy.", words: ["The", "boy", "has", "a", "new", "toy."], image: "assets/img/toy.webp" },
+    /* lesson 5 */
+    { id: "l5-01", lesson: "5", mode: "mc", prompt: "Ellie lives on a ___ farm.", passage: "Hi! I’m Ellie. I live on a sheep farm in Australia.", answer: "sheep", options: ["sheep", "fish", "horse"] },
+    { id: "l5-02", lesson: "5", mode: "mc", prompt: "Where does Ellie have her lessons?", passage: "My school is a long way from my home, so I don’t catch a bus. I go to cyber school! Next, I have breakfast. Finally, I turn on my computer and school starts. I talk to my teacher on the Internet.", answer: "at home", options: ["at home", "at a school in town", "on the bus"], hint: "She talks to her teacher on the Internet." },
+    { id: "l5-03", lesson: "5", mode: "mc", prompt: "What does Ellie do first?", passage: "Every day, I get up early. First, I feed the chickens. Then I have a shower and get dressed.", answer: "She feeds the chickens.", options: ["She feeds the chickens.", "She has a shower.", "She gets dressed."], hint: "Find the word First." },
+    { id: "l5-04", lesson: "5", mode: "mc", prompt: "I play with my friends ___ the weekend.", answer: "on", options: ["on", "at", "in"] },
+    { id: "l5-05", lesson: "5", mode: "tf", prompt: "True or False: Ellie catches a bus to school.", passage: "My school is a long way from my home, so I don’t catch a bus. I go to cyber school!", answer: "False" },
+    { id: "l5-06", lesson: "5", mode: "tf", prompt: "True or False: Ellie talks to her teacher on the Internet.", passage: "Next, I have breakfast. Finally, I turn on my computer and school starts. I talk to my teacher on the Internet.", answer: "True", image: "assets/img/cyber-school.webp" },
+    { id: "l5-07", lesson: "5", mode: "mc", prompt: "First, …. Then, …. Next, …. ___, …. Which word goes last?", answer: "Finally", options: ["Finally", "First", "Every"] },
+    { id: "l5-08", lesson: "5", mode: "blank", prompt: "I get up early every ___.", answer: "day", image: "assets/img/get-up.webp" },
+    { id: "l5-09", lesson: "5", mode: "scramble", prompt: "Put the words in order.", answer: "Then I have a shower and get dressed.", words: ["Then", "I", "have", "a", "shower", "and", "get", "dressed."] },
+    { id: "l5-10", lesson: "5", mode: "scramble", prompt: "Put the words in order.", answer: "On the weekend, I help my dad.", words: ["On", "the", "weekend,", "I", "help", "my", "dad."], image: "assets/img/weekend-sheep.webp" },
+    { id: "l5-11", lesson: "5", mode: "mc", prompt: "What does Ellie do on the weekend?", passage: "On the weekend, I help my dad with the sheep. Sometimes we have a sports day and all the students play together.", answer: "She helps her dad with the sheep.", options: ["She helps her dad with the sheep.", "She goes to cyber school.", "She catches the bus."], hint: "Find “On the weekend”." },
+    /* lesson 6 */
+    { id: "l6-01", lesson: "6", mode: "mc", prompt: "What does Ellie do first?", passage: "I get up at six o’clock. First, I feed the chickens.", answer: "She feeds the chickens.", options: ["She feeds the chickens.", "She watches a film.", "She finishes school."] },
+    { id: "l6-02", lesson: "6", mode: "mc", prompt: "What time does Ellie finish school?", passage: "School starts at half past eight. I finish school at three o’clock.", answer: "three o’clock", options: ["three o’clock", "half past eight", "seven o’clock"] },
+    { id: "l6-03", lesson: "6", mode: "mc", prompt: "What time do you get up? ___ get up at seven.", answer: "I", options: ["I", "He", "Does"] },
+    { id: "l6-04", lesson: "6", mode: "mc", prompt: "Which word needs a capital letter? “She lives in australia.”", answer: "australia", options: ["australia", "lives", "in"], hint: "It is a country." },
+    { id: "l6-05", lesson: "6", mode: "mc", prompt: "Which sentence is right?", answer: "Ellie lives in Australia.", options: ["Ellie lives in Australia.", "ellie lives in Australia.", "Ellie lives in australia."] },
+    { id: "l6-06", lesson: "6", mode: "mc", prompt: "Which word needs a big letter? “This is my cousin, jim.”", answer: "jim", options: ["jim", "cousin", "my"], hint: "It is a name." },
+    { id: "l6-07", lesson: "6", mode: "tf", prompt: "True or False: Ellie watches a film with her family in the evening.", passage: "In the evening, I watch a film with my family.", answer: "True" },
+    { id: "l6-08", lesson: "6", mode: "blank", prompt: "I do my ___ every day.", answer: "homework", image: "assets/img/homework.webp" },
+    { id: "l6-09", lesson: "6", mode: "scramble", prompt: "Put the question in order.", answer: "What time do you get up?", words: ["What", "time", "do", "you", "get", "up?"] },
+    { id: "l6-10", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "I watch a film with my family.", words: ["I", "watch", "a", "film", "with", "my", "family."], image: "assets/img/watch-film.webp" },
+    /* mixed */
+    { id: "mx-01", lesson: "mix", mode: "mc", prompt: "He ___ his teeth after breakfast.", answer: "brushes", options: ["brushes", "brush", "brushing"], image: "assets/img/brush-my-teeth.webp" },
+    { id: "mx-02", lesson: "mix", mode: "mc", prompt: "He ___ the bus at eight.", answer: "catches", options: ["catches", "catch", "catching"], image: "assets/img/catch-the-bus.webp" },
+    { id: "mx-03", lesson: "mix", mode: "mc", prompt: "What do you do first in the morning?", answer: "get up", options: ["get up", "catch the bus", "finish school"] },
+    { id: "mx-04", lesson: "mix", mode: "mc", prompt: "___ she walk to school?", answer: "Does", options: ["Does", "Do", "Are"] },
+    { id: "mx-05", lesson: "mix", mode: "tf", prompt: "True or False: Jim looks after sheep.", passage: "Jim: Then I ride my horse and look after the sheep. Max: Lucky Jim!", answer: "True", image: "assets/img/look-after-sheep.webp" },
+    { id: "mx-06", lesson: "mix", mode: "mc", prompt: "Which word has the same sound as oyster?", answer: "toy", options: ["toy", "train", "boat"], image: "assets/img/oyster.webp" },
+    { id: "mx-07", lesson: "mix", mode: "scramble", prompt: "Put the question in order.", answer: "Does Jim ride a horse?", words: ["Does", "Jim", "ride", "a", "horse?"], image: "assets/img/ride-a-horse.webp" },
+    { id: "mx-08", lesson: "mix", mode: "blank", prompt: "She gets up at half ___ six.", answer: "past" },
+  ];
 
   window.PEA_UNIT = {
     meta: { id: "ff3-unit6-sunrise-station", title: "Sunrise Station", titleWords: ["Sunrise", "Station"], course: "Family and Friends 3, Unit 6", home: "../../Family-and-Friends.html#book-3" },
@@ -531,6 +521,6 @@
       again: "Muster again", againVi: "Lùa cừu lại",
       how: "Answer the question to call a sheep home.", finish: "Finish the day", cheerAll: "What a day!", cheerSome: "Nice work!",
     },
-    questions: Q,
+    questions: QUESTIONS,
   };
 })();

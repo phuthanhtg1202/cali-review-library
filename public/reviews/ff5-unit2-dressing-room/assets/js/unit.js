@@ -494,105 +494,102 @@
     },
   ];
 
-  /* questions: 9 or 10 per lesson plus a mixed set */
-  const Q = [];
-  const mc = (id, lesson, prompt, options, extra = {}) => Q.push({ id, lesson, mode: "mc", prompt, answer: options[0], options, ...extra });
-  const tf = (id, lesson, prompt, yes, extra = {}) => Q.push({ id, lesson, mode: "tf", prompt: `True or False: ${prompt}`, answer: yes ? "True" : "False", ...extra });
-  const blank = (id, lesson, prompt, answer, accept = [], extra = {}) => Q.push({ id, lesson, mode: "blank", prompt, answer, accept: [...new Set([answer, answer.replace(/’/g, "'"), ...accept])], ...extra });
-  const scramble = (id, lesson, answer, extra = {}) => Q.push({ id, lesson, mode: "scramble", prompt: "Put the words in order.", answer, words: answer.split(" "), ...extra });
-
-  mc("l1-01", "1", "When is the club’s play?", ["tonight", "last week", "next year"], { image: img("story-1"), hint: "Read what Fin says first." });
-  mc("l1-02", "1", "Who hasn’t learned his lines yet?", ["Ed", "Fin", "Libby"], { image: img("story-1"), hint: "Look at panel 1." });
-  mc("l1-03", "1", "What has Libby just finished?", ["the costumes", "the set", "the script"], { image: img("story-2"), hint: "Look at panel 2." });
-  tf("l1-04", "1", "Kate helps Ed with his lines.", true, { image: img("story-3"), hint: "They read the lines together." });
-  tf("l1-05", "1", "The audience isn’t there yet when Fin says “It’s show time!”", false, { image: img("story-4"), hint: "“The audience is here.”" });
-  tf("l1-06", "1", "Ed has been in a play before.", false, { image: img("story-6"), hint: "He says, “I’ve never been in a play before.”" });
-  mc("l1-07", "1", "How does Ed feel before the show?", ["nervous and excited", "bored and tired", "angry"], { image: img("story-4"), hint: "Read panel 4." });
-  mc("l1-08", "1", "Who whispers Ed’s line to him?", ["Kate", "Fin", "the audience"], { image: img("story-5"), hint: "Look at panel 5." });
-  scramble("l1-09", "1", "I haven’t learned my lines yet!", { hint: "yet goes at the end." });
-
-  mc("l2-01", "2", "The people who watch a play are the ___.", ["audience", "stage", "script"], { image: img("audience"), hint: "They sit and watch." });
-  mc("l2-02", "2", "The actors stand on the ___.", ["stage", "audience", "lines"], { image: img("stage"), hint: "The place for the play." });
-  mc("l2-03", "2", "Libby has made a ___ for the play.", ["costume", "stage", "audience"], { image: img("costume"), hint: "Clothes for the actors." });
-  mc("l2-04", "2", "You have to learn the ___ before the show.", ["script", "set", "stage lights"], { image: img("script"), hint: "The words of the play." });
-  tf("l2-05", "2", "The set is the house, the trees and the things on the stage.", true, { image: img("set"), hint: "Ed built it." });
-  mc("l2-06", "2", "Which letter is silent in knew?", ["k", "n", "w"], { hint: "Say it: new." });
-  mc("l2-07", "2", "Which letters are silent in straight?", ["gh", "st", "ai"], { image: img("audience"), hint: "Say it: strait." });
-  mc("l2-08", "2", "Which letter is silent in write?", ["w", "r", "t"], { hint: "Say it: rite." });
-  blank("l2-09", "2", "Kate knows all her ___. (the words she says in the play)", "lines", [], { image: img("lines"), hint: "l _ _ _ s" });
-  blank("l2-10", "2", "The stage ___ are so bright! (they light the stage)", "lights", [], { image: img("stage-lights"), hint: "l _ _ _ _ s" });
-
-  mc("l3-01", "3", "I ___ the museum three days ago.", ["visited", "have visited", "visit"], { image: img("museum"), hint: "three days ago is a finished time." });
-  mc("l3-02", "3", "I ___ in this house for four years.", ["’ve lived", "lived", "live"], { image: img("house"), hint: "It is still true now." });
-  mc("l3-03", "3", "We ___ the set yesterday.", ["painted", "have painted", "paint"], { image: img("paint-set"), hint: "yesterday is a finished time." });
-  mc("l3-04", "3", "Have you ever been in a play?", ["Yes, I have.", "Yes, I did.", "Yes, I was."], { image: img("be-in-play"), hint: "Answer with have." });
-  mc("l3-05", "3", "When ___ you make the costume?", ["did", "have", "are"], { image: img("make-costume"), hint: "A question about when: simple past." });
-  tf("l3-06", "3", "“I’ve been in a play last year.” is right.", false, { hint: "last year needs the simple past." });
-  tf("l3-07", "3", "We use the present perfect when there is no time word.", true, { hint: "I’ve been in a play." });
-  blank("l3-08", "3", "I ___ a costume last weekend. (make)", "made", [], { image: img("make-costume"), hint: "make → made" });
-  blank("l3-09", "3", "I’ve ___ this show twice. (watch)", "watched", [], { image: img("watch-show"), hint: "watch → watched" });
-  scramble("l3-10", "3", "Have you ever been in a play?", { image: img("be-in-play"), hint: "Start with Have." });
-
-  mc("l4-01", "4", "I’ve ___ built the set.", ["already", "yet", "before"], { image: img("build-set"), hint: "It goes between have and the verb." });
-  mc("l4-02", "4", "I haven’t learned the script ___.", ["yet", "already", "just"], { image: img("learn-script"), hint: "A negative sentence." });
-  mc("l4-03", "4", "Karen has ___ finished the costumes. She did it a moment ago.", ["just", "yet", "before"], { image: img("finish-costumes"), hint: "A moment ago." });
-  mc("l4-04", "4", "I haven’t been in a play ___.", ["before", "already", "just"], { image: img("be-in-play"), hint: "It goes at the end." });
-  mc("l4-05", "4", "Have you eaten your breakfast ___?", ["yet", "before", "just"], { hint: "A question." });
-  tf("l4-06", "4", "Amy has met a famous person before.", true, { image: img("famous-person"), hint: "Read the sentence again." });
-  mc("l4-07", "4", "How does the writer feel about the play?", ["a bit nervous, but excited", "bored", "angry"], { image: img("nervous"), hint: "“I’m a bit nervous, but I’m excited, too.”" });
-  blank("l4-08", "4", "Cat hasn’t traveled by plane ___.", "yet", [], { hint: "A negative sentence." });
-  blank("l4-09", "4", "Billy and I have ___ watched the movie. (we did it early)", "already", [], { hint: "a l _ _ _ _ y" });
-  scramble("l4-10", "4", "Karen has just finished the costumes.", { image: img("finish-costumes"), hint: "just goes before finished." });
-
-  mc("l5-01", "5", "Who is Sherlock Holmes?", ["a detective", "a criminal", "a police officer"], { image: img("holmes"), hint: "Read the list of characters." });
-  mc("l5-02", "5", "What is Holmes looking for?", ["a diamond", "a notebook", "a model"], { image: img("diamond"), hint: "The Crown …" });
-  mc("l5-03", "5", "When was the diamond stolen?", ["last week", "yesterday", "last year"], { image: img("robbery"), hint: "Read Watson’s second line." });
-  tf("l5-04", "5", "There is a model of Watson by the window.", false, { image: img("model"), hint: "It is a model of Holmes." });
-  tf("l5-05", "5", "Holmes wants Watson to take a note to the police.", true, { image: img("notebook"), hint: "Read Holmes’s last line." });
-  mc("l5-06", "5", "Who is trying to attack Holmes?", ["Sebastian Moran", "Billy", "Dr. Watson"], { image: img("moran"), hint: "Holmes says the name." });
-  mc("l5-07", "5", "Why doesn’t Holmes tell the police?", ["He hasn’t found the diamond yet.", "He is busy.", "He doesn’t like the police."], { passage: "Holmes: Because I haven’t found out where the diamond is yet.", hint: "Read Holmes’s answer." });
-  tf("l5-08", "5", "Watson thinks it is dangerous.", true, { hint: "“This is dangerous.”" });
-  mc("l5-09", "5", "Who is Sam Merton?", ["Moran’s friend", "Holmes’s friend", "a police officer"], { image: img("merton"), hint: "Read the list of characters." });
-  scramble("l5-10", "5", "The diamond was stolen last week.", { image: img("robbery"), hint: "Start with The diamond." });
-
-  mc("l6-01", "6", "Who comes to arrest Moran?", ["the police", "Billy", "Watson’s friend"], { image: img("police"), hint: "Holmes sends a note to them." });
-  mc("l6-02", "6", "Holmes goes into the ___.", ["bedroom", "kitchen", "garden"], { image: img("bedroom"), hint: "Look at the picture." });
-  mc("l6-03", "6", "Have you ever read a detective story?", ["Yes, I have.", "Yes, I do.", "Yes, I am."], { image: img("detective-story"), hint: "Answer with have." });
-  mc("l6-04", "6", "Start a guess with ___.", ["I think", "I has", "I am think"], { hint: "I think they run away." });
-  tf("l6-05", "6", "“Run away” means to stay in the room.", false, { image: img("run-away"), hint: "They leave fast." });
-  tf("l6-06", "6", "In the end, Holmes takes the diamond.", true, { image: img("take-diamond"), hint: "Check with the recording in class." });
-  mc("l6-07", "6", "What happens to Moran and Merton in the end?", ["The police arrest them.", "They find the diamond.", "They become detectives."], { image: img("arrest"), hint: "Holmes sent the note to the police." });
-  blank("l6-08", "6", "Bad people sometimes go to ___. (a place with locked doors)", "prison", [], { image: img("prison"), hint: "p _ _ _ _ n" });
-  scramble("l6-09", "6", "I think the police arrest them.", { image: img("arrest"), hint: "Start with I think." });
-
-  mc("l7-01", "7", "At the top of a play script, we give a list of ___.", ["characters", "presents", "secrets"], { image: img("characters"), hint: "The people in the play." });
-  mc("l7-02", "7", "Where is Scene 1?", ["Katie’s living room", "the street", "the kitchen"], { image: img("living-room"), hint: "Read the scene line." });
-  mc("l7-03", "7", "Which is a stage direction?", ["(Dad comes in quickly.)", "Katie: Where is everyone?", "The Surprise Party"], { image: img("stage-directions"), hint: "It is in brackets." });
-  tf("l7-04", "7", "In a play script, we use speech marks (“ ”).", false, { hint: "Name, colon, then the words." });
-  tf("l7-05", "7", "Robbie hides a present.", true, { image: img("present"), hint: "Read the stage direction." });
-  mc("l7-06", "7", "What is the family’s secret?", ["a surprise party for Katie", "a new house", "a lost dog"], { image: img("surprise"), hint: "Read the last line." });
-  mc("l7-07", "7", "Who wrote “The Surprise Party”?", ["Emily Collins", "Katie", "Arthur Conan Doyle"], { hint: "Read the title line." });
-  mc("l7-08", "7", "Which line is written the play-script way?", ["Katie: Where is everyone?", "Katie said, “Where is everyone?”", "“Where is everyone?” Katie"], { hint: "Name, colon, then the words." });
-  scramble("l7-09", "7", "My family is keeping a secret.", { image: img("secret"), hint: "Start with My family." });
-
-  mc("l8-01", "8", "Have you put on your costume?", ["Yes, I have.", "Yes, I did.", "Yes, I put."], { image: img("put-on-costume"), hint: "Answer with have." });
-  mc("l8-02", "8", "At the end of the show, the actors take a ___.", ["bow", "costume", "script"], { image: img("bow"), hint: "They bend forward to say thank you." });
-  mc("l8-03", "8", "The audience ___ at the end.", ["claps", "sleeps", "cries"], { image: img("clap"), hint: "Hands together." });
-  tf("l8-04", "8", "“The curtain goes up” means the show starts.", true, { image: img("curtain-up"), hint: "Then we can see the stage." });
-  mc("l8-05", "8", "I ___ the museum yesterday.", ["visited", "’ve visited", "visit"], { image: img("museum"), hint: "yesterday is a finished time." });
-  mc("l8-06", "8", "I haven’t learned the script ___.", ["yet", "already", "just"], { image: img("learn-script"), hint: "A negative sentence." });
-  mc("l8-07", "8", "Which letter is silent in climb?", ["b", "m", "c"], { hint: "Say it: clime." });
-  blank("l8-08", "8", "We’re ___ for our play! (we can start now)", "ready", [], { image: img("ready"), hint: "r _ _ _ y" });
-  scramble("l8-09", "8", "Have you finished the costumes yet?", { image: img("finish-costumes"), hint: "yet goes at the end." });
-
-  mc("mx-01", "mix", "The detective in the play is ___.", ["Sherlock Holmes", "Sam Merton", "Billy"], { image: img("holmes") });
-  mc("mx-02", "mix", "We ___ the play last Friday.", ["performed", "have performed", "perform"], { image: img("perform"), hint: "last Friday is a finished time." });
-  tf("mx-03", "mix", "Stage directions go in brackets.", true, { image: img("stage-directions") });
-  mc("mx-04", "mix", "Which word has a silent letter?", ["listen", "stage", "play"], { hint: "Which letter can’t you hear?" });
-  mc("mx-05", "mix", "Ed has ___ been in a play before.", ["never", "yet", "just"], { image: img("story-6"), hint: "It means not at any time." });
-
   const collectIds = [["2", 0], ["2", 1], ["2", 2], ["2", 3], ["2", 4], ["2", 7], ["4", 2], ["5", 0], ["5", 1], ["6", 0], ["8", 5], ["8", 6]];
   const L = (id) => lessons.find((x) => x.id === id);
+
+  /* ---------- questions: one per line. Any question about a reading or a story carries its text in `passage` ---------- */
+  const QUESTIONS = [
+    /* lesson 1 */
+    { id: "l1-01", lesson: "1", mode: "mc", prompt: "When is the club’s play?", passage: "Fin: Our play is tonight! Have you all learned your lines? Ed: I haven’t learned my lines yet!", answer: "tonight", options: ["tonight", "last week", "next year"], hint: "Read what Fin says first." },
+    { id: "l1-02", lesson: "1", mode: "mc", prompt: "Who hasn’t learned his lines yet?", passage: "Fin: Our play is tonight! Have you all learned your lines? Ed: I haven’t learned my lines yet!", answer: "Ed", options: ["Ed", "Fin", "Libby"], hint: "Look at panel 1." },
+    { id: "l1-03", lesson: "1", mode: "mc", prompt: "What has Libby just finished?", passage: "Kate: Have you finished the costumes, Libby? Libby: Yes! I’ve just finished them.", answer: "the costumes", options: ["the costumes", "the set", "the script"], hint: "Look at panel 2." },
+    { id: "l1-04", lesson: "1", mode: "mc", prompt: "Who helps Ed with his lines?", passage: "Ed: Where’s my script? Kate: It’s here. Let’s read your lines together.", answer: "Kate", options: ["Kate", "Libby", "Fin"], hint: "Let’s read your lines together." },
+    { id: "l1-05", lesson: "1", mode: "tf", prompt: "True or False: The audience is there when the show starts.", passage: "Fin: The audience is here. It’s show time! Ed: I’m nervous, but I’m excited, too.", answer: "True", hint: "Read what Fin says." },
+    { id: "l1-06", lesson: "1", mode: "tf", prompt: "True or False: Ed has been in a play before.", passage: "Ed: That was amazing! I’ve never been in a play before. Libby: Well done, Ed! You were great!", answer: "False", hint: "He says, “I’ve never been in a play before.”" },
+    { id: "l1-07", lesson: "1", mode: "mc", prompt: "How does Ed feel before the show?", passage: "Fin: The audience is here. It’s show time! Ed: I’m nervous, but I’m excited, too.", answer: "nervous and excited", options: ["nervous and excited", "bored and tired", "angry"], hint: "Read panel 4." },
+    { id: "l1-08", lesson: "1", mode: "mc", prompt: "Who helps Ed on the stage?", passage: "Kate: Psst, Ed! Your line is “Where is the diamond?” Ed: Where is the diamond?", answer: "Kate", options: ["Kate", "Fin", "Libby"], hint: "Who says “Psst, Ed!”?" },
+    { id: "l1-09", lesson: "1", mode: "scramble", prompt: "Put the words in order.", answer: "I haven’t learned my lines yet!", words: ["I", "haven’t", "learned", "my", "lines", "yet!"], hint: "yet goes at the end." },
+    /* lesson 2 */
+    { id: "l2-01", lesson: "2", mode: "mc", prompt: "The people who watch a play are the ___.", answer: "audience", options: ["audience", "stage", "script"], image: "assets/img/audience.webp", hint: "They sit and watch." },
+    { id: "l2-02", lesson: "2", mode: "mc", prompt: "The actors stand on the ___.", answer: "stage", options: ["stage", "audience", "lines"], image: "assets/img/stage.webp", hint: "The place for the play." },
+    { id: "l2-03", lesson: "2", mode: "mc", prompt: "Libby has made a ___ for the play.", answer: "costume", options: ["costume", "stage", "audience"], image: "assets/img/costume.webp", hint: "Clothes for the actors." },
+    { id: "l2-04", lesson: "2", mode: "mc", prompt: "You have to learn the ___ before the show.", answer: "script", options: ["script", "set", "stage lights"], image: "assets/img/script.webp", hint: "The words of the play." },
+    { id: "l2-05", lesson: "2", mode: "mc", prompt: "The house and the trees on the stage are the ___.", answer: "set", options: ["set", "script", "audience"], image: "assets/img/set.webp" },
+    { id: "l2-06", lesson: "2", mode: "mc", prompt: "Which letter is silent in knew?", answer: "k", options: ["k", "n", "w"], hint: "Say it: new." },
+    { id: "l2-07", lesson: "2", mode: "mc", prompt: "Which letters are silent in straight?", answer: "gh", options: ["gh", "st", "ai"], image: "assets/img/audience.webp", hint: "Say it: strait." },
+    { id: "l2-08", lesson: "2", mode: "mc", prompt: "Which letter is silent in write?", answer: "w", options: ["w", "r", "t"], hint: "Say it: rite." },
+    { id: "l2-09", lesson: "2", mode: "blank", prompt: "Kate knows all the words she says in the play. She knows all her ___. (lời thoại)", answer: "lines", image: "assets/img/lines.webp", accept: ["lines"] },
+    { id: "l2-10", lesson: "2", mode: "blank", prompt: "The stage ___ are so bright! (đèn)", answer: "lights", image: "assets/img/stage-lights.webp", accept: ["lights"] },
+    /* lesson 3 */
+    { id: "l3-01", lesson: "3", mode: "mc", prompt: "I ___ the museum three days ago.", answer: "visited", options: ["visited", "have visited", "visit"], image: "assets/img/museum.webp", hint: "three days ago is a finished time." },
+    { id: "l3-02", lesson: "3", mode: "mc", prompt: "I ___ in this house for four years.", answer: "’ve lived", options: ["’ve lived", "lived", "live"], image: "assets/img/house.webp", hint: "It is still true now." },
+    { id: "l3-03", lesson: "3", mode: "mc", prompt: "We ___ the set yesterday.", answer: "painted", options: ["painted", "have painted", "paint"], image: "assets/img/paint-set.webp", hint: "yesterday is a finished time." },
+    { id: "l3-04", lesson: "3", mode: "mc", prompt: "“Have you ever been in a play?” “___”", answer: "Yes, I have.", options: ["Yes, I have.", "Yes, I did.", "Yes, I was."], image: "assets/img/be-in-play.webp" },
+    { id: "l3-05", lesson: "3", mode: "mc", prompt: "When ___ you make the costume?", answer: "did", options: ["did", "have", "are"], image: "assets/img/make-costume.webp", hint: "A question about when: simple past." },
+    { id: "l3-06", lesson: "3", mode: "mc", prompt: "Which one is right?", answer: "I was in a play last year.", options: ["I was in a play last year.", "I’ve been in a play last year.", "I’ve was in a play last year."], hint: "last year → past", image: "assets/img/be-in-play.webp" },
+    { id: "l3-07", lesson: "3", mode: "mc", prompt: "Which one tells you when?", answer: "I visited the museum on Sunday.", options: ["I visited the museum on Sunday.", "I’ve visited the museum.", "I’ve been to the museum twice."], image: "assets/img/museum.webp" },
+    { id: "l3-08", lesson: "3", mode: "blank", prompt: "I ___ a costume last weekend. (make)", answer: "made", accept: ["made"], image: "assets/img/make-costume.webp", hint: "Look at “make”." },
+    { id: "l3-09", lesson: "3", mode: "blank", prompt: "I’ve ___ this show twice. (watch)", answer: "watched", accept: ["watched"], image: "assets/img/watch-show.webp", hint: "Look at “watch”." },
+    { id: "l3-10", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "Have you ever been in a play?", words: ["Have", "you", "ever", "been", "in", "a", "play?"], image: "assets/img/be-in-play.webp", hint: "Start with Have." },
+    /* lesson 4 */
+    { id: "l4-01", lesson: "4", mode: "mc", prompt: "I’ve ___ built the set.", answer: "already", options: ["already", "yet", "before"], image: "assets/img/build-set.webp", hint: "It goes between have and the verb." },
+    { id: "l4-02", lesson: "4", mode: "mc", prompt: "I haven’t learned the script ___.", answer: "yet", options: ["yet", "already", "just"], image: "assets/img/learn-script.webp", hint: "A negative sentence." },
+    { id: "l4-03", lesson: "4", mode: "mc", prompt: "Karen has ___ finished the costumes. She did it a moment ago.", answer: "just", options: ["just", "yet", "before"], image: "assets/img/finish-costumes.webp", hint: "A moment ago." },
+    { id: "l4-04", lesson: "4", mode: "mc", prompt: "I haven’t been in a play ___.", answer: "before", options: ["before", "already", "just"], image: "assets/img/be-in-play.webp", hint: "It goes at the end." },
+    { id: "l4-05", lesson: "4", mode: "mc", prompt: "Have you eaten your breakfast ___?", answer: "yet", options: ["yet", "before", "just"], hint: "A question." },
+    { id: "l4-06", lesson: "4", mode: "mc", prompt: "What has Amy done before?", answer: "met a famous person", options: ["met a famous person", "been in a play", "built the set"], image: "assets/img/famous-person.webp" },
+    { id: "l4-07", lesson: "4", mode: "mc", prompt: "How does this person feel about the play?", passage: "I’m a bit nervous, but I’m excited, too.", answer: "nervous, but excited", options: ["nervous, but excited", "bored and tired", "angry"] },
+    { id: "l4-08", lesson: "4", mode: "blank", prompt: "Cat hasn’t traveled by plane ___.", answer: "yet", accept: ["yet"], hint: "A negative sentence." },
+    { id: "l4-09", lesson: "4", mode: "blank", prompt: "Let’s watch another movie. We have ___ watched this one. (rồi)", answer: "already", accept: ["already"] },
+    { id: "l4-10", lesson: "4", mode: "scramble", prompt: "Put the words in order.", answer: "Karen has just finished the costumes.", words: ["Karen", "has", "just", "finished", "the", "costumes."], image: "assets/img/finish-costumes.webp", hint: "just goes before finished." },
+    /* lesson 5 */
+    { id: "l5-01", lesson: "5", mode: "mc", prompt: "Who is Sherlock Holmes?", passage: "Sherlock Holmes: a detective. Dr. Watson: Holmes’s friend. Billy: Holmes’s helper. Sebastian Moran: a criminal. Sam Merton: Moran’s friend.", answer: "a detective", options: ["a detective", "a criminal", "Moran’s friend"] },
+    { id: "l5-02", lesson: "5", mode: "mc", prompt: "What is Holmes looking for?", passage: "Scene 1: A room with a large window. Holmes is looking for a diamond. Watson: When will Holmes be back, Billy? Billy: I don’t know, sir. He’s very busy. He’s trying to find the Crown Diamond.", answer: "a diamond", options: ["a diamond", "a notebook", "a model"], hint: "Read what Billy says." },
+    { id: "l5-03", lesson: "5", mode: "mc", prompt: "When was the diamond stolen?", passage: "Billy: I don’t know, sir. He’s very busy. He’s trying to find the Crown Diamond. Watson: Oh, yes. It was stolen in the robbery last week.", answer: "last week", options: ["last week", "yesterday", "last year"], hint: "Read Watson’s second line." },
+    { id: "l5-04", lesson: "5", mode: "mc", prompt: "Who is the model in the chair?", passage: "(Watson pulls back the curtain. A model of Holmes is in the chair.) Billy: Holmes wants people to think he’s at home.", answer: "a model of Holmes", options: ["a model of Holmes", "a model of Watson", "a model of Moran"], hint: "Read the words in ( )." },
+    { id: "l5-05", lesson: "5", mode: "mc", prompt: "Where does Watson have to take the note?", passage: "Watson: This is dangerous. I’ll stay with you, Holmes. Holmes: No, Watson. Take this note to the police. They will come and arrest Moran.", answer: "to the police", options: ["to the police", "to Moran", "to Billy"], hint: "Read what Holmes says." },
+    { id: "l5-06", lesson: "5", mode: "mc", prompt: "Who is trying to attack Holmes?", passage: "Holmes: A man is trying to attack me, Watson. Sebastian Moran. Write it down!", answer: "Sebastian Moran", options: ["Sebastian Moran", "Billy", "Dr. Watson"], hint: "Holmes says the name." },
+    { id: "l5-07", lesson: "5", mode: "mc", prompt: "Why doesn’t Holmes tell the police?", passage: "Watson: Why don’t you tell the police? Holmes: Because I haven’t found out where the diamond is yet.", answer: "He hasn’t found the diamond yet.", options: ["He hasn’t found the diamond yet.", "He is busy.", "He doesn’t like the police."], hint: "Read Holmes’s answer." },
+    { id: "l5-08", lesson: "5", mode: "mc", prompt: "Why does Watson want to stay?", passage: "(A doorbell rings.) Watson: This is dangerous. I’ll stay with you, Holmes.", answer: "He thinks it is dangerous.", options: ["He thinks it is dangerous.", "He is tired.", "He wants the diamond."], hint: "Read what Watson says." },
+    { id: "l5-09", lesson: "5", mode: "mc", prompt: "Who is Sam Merton?", passage: "Sherlock Holmes: a detective. Dr. Watson: Holmes’s friend. Billy: Holmes’s helper. Sebastian Moran: a criminal. Sam Merton: Moran’s friend.", answer: "Moran’s friend", options: ["Moran’s friend", "Holmes’s friend", "Holmes’s helper"] },
+    { id: "l5-10", lesson: "5", mode: "scramble", prompt: "Put the words in order.", answer: "The diamond was stolen last week.", words: ["The", "diamond", "was", "stolen", "last", "week."], image: "assets/img/robbery.webp", hint: "Start with The diamond." },
+    /* lesson 6 */
+    { id: "l6-01", lesson: "6", mode: "mc", prompt: "Who arrests Moran?", passage: "Holmes goes into the bedroom. Moran and Merton talk about the diamond. Holmes takes the diamond. The police arrest Moran and Merton.", answer: "the police", options: ["the police", "Billy", "Watson"] },
+    { id: "l6-02", lesson: "6", mode: "mc", prompt: "Where does Holmes go?", passage: "Holmes goes into the bedroom. Moran and Merton talk about the diamond. Holmes takes the diamond.", answer: "into the bedroom", options: ["into the bedroom", "into the kitchen", "into the garden"] },
+    { id: "l6-03", lesson: "6", mode: "mc", prompt: "“Have you ever read a detective story?” “___”", answer: "Yes, I have.", options: ["Yes, I have.", "Yes, I do.", "Yes, I am."], image: "assets/img/detective-story.webp" },
+    { id: "l6-04", lesson: "6", mode: "mc", prompt: "You guess the end of a story. What do you say?", answer: "I think the police come.", options: ["I think the police come.", "The police come yesterday.", "I have the police come."] },
+    { id: "l6-05", lesson: "6", mode: "mc", prompt: "The police are here! The bad men ___.", answer: "run away", options: ["run away", "take a bow", "learn their lines"], image: "assets/img/run-away.webp" },
+    { id: "l6-06", lesson: "6", mode: "mc", prompt: "Who takes the diamond in the end?", passage: "Holmes goes into the bedroom. Moran and Merton talk about the diamond. Holmes takes the diamond. The police arrest Moran and Merton.", answer: "Holmes", options: ["Holmes", "Moran", "Merton"] },
+    { id: "l6-07", lesson: "6", mode: "mc", prompt: "What happens to Moran and Merton?", passage: "Holmes takes the diamond. The police arrest Moran and Merton.", answer: "The police arrest them.", options: ["The police arrest them.", "They run away.", "They take the diamond."] },
+    { id: "l6-08", lesson: "6", mode: "blank", prompt: "The bad men can’t go home. They go to ___. (nhà tù)", answer: "prison", image: "assets/img/prison.webp", accept: ["prison"] },
+    { id: "l6-09", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "I think the police arrest them.", words: ["I", "think", "the", "police", "arrest", "them."], image: "assets/img/arrest.webp", hint: "Start with I think." },
+    /* lesson 7 */
+    { id: "l7-01", lesson: "7", mode: "mc", prompt: "Katie, Mom, Dad and Robbie are the ___ of the play.", passage: "The Surprise Party, by Emily Collins. Characters: Katie, Mom, Dad, Robbie", answer: "characters", options: ["characters", "presents", "secrets"], image: "assets/img/characters.webp" },
+    { id: "l7-02", lesson: "7", mode: "mc", prompt: "Where is Scene 1?", passage: "Scene 1: Katie’s living room. Katie: Where is everyone?", answer: "Katie’s living room", options: ["Katie’s living room", "the street", "the kitchen"], hint: "Read the scene line." },
+    { id: "l7-03", lesson: "7", mode: "mc", prompt: "Which is a stage direction?", answer: "(Dad comes in quickly.)", options: ["(Dad comes in quickly.)", "Katie: Where is everyone?", "The Surprise Party"], image: "assets/img/stage-directions.webp", hint: "It is in brackets." },
+    { id: "l7-04", lesson: "7", mode: "mc", prompt: "Which one goes in brackets ( )?", answer: "Dad comes in quickly.", options: ["Dad comes in quickly.", "Hello, Dad.", "Where is everyone?"], hint: "It tells the actors what to do.", image: "assets/img/stage-directions.webp" },
+    { id: "l7-05", lesson: "7", mode: "mc", prompt: "What does Robbie hide behind his back?", passage: "Katie: No, it isn’t. I’ve just seen Robbie. (Robbie sees Katie and hides a present behind his back.) Robbie: Nothing! There’s nothing here!", answer: "a present", options: ["a present", "a cake", "a script"], hint: "Read the words in ( )." },
+    { id: "l7-06", lesson: "7", mode: "mc", prompt: "What is the family’s secret?", passage: "Katie: My family is keeping a secret. All: SURPRISE! HAPPY BIRTHDAY, KATIE!", answer: "a surprise party for Katie", options: ["a surprise party for Katie", "a new house", "a trip to the beach"], hint: "Read the last line." },
+    { id: "l7-07", lesson: "7", mode: "mc", prompt: "Who wrote the play?", passage: "The Surprise Party, by Emily Collins. Characters: Katie, Mom, Dad, Robbie", answer: "Emily Collins", options: ["Emily Collins", "Katie", "Robbie"], hint: "Find the word by." },
+    { id: "l7-08", lesson: "7", mode: "mc", prompt: "Which line is written the play-script way?", answer: "Katie: Where is everyone?", options: ["Katie: Where is everyone?", "Katie said, “Where is everyone?”", "“Where is everyone?” Katie"], hint: "Name, colon, then the words." },
+    { id: "l7-09", lesson: "7", mode: "scramble", prompt: "Put the words in order.", answer: "My family is keeping a secret.", words: ["My", "family", "is", "keeping", "a", "secret."], image: "assets/img/secret.webp", hint: "Start with My family." },
+    /* lesson 8 */
+    { id: "l8-01", lesson: "8", mode: "mc", prompt: "“Have you put on your costume?” “___”", answer: "Yes, I have.", options: ["Yes, I have.", "Yes, I did.", "Yes, I put."], image: "assets/img/put-on-costume.webp" },
+    { id: "l8-02", lesson: "8", mode: "mc", prompt: "At the end of the show, the actors take a ___.", answer: "bow", options: ["bow", "costume", "script"], image: "assets/img/bow.webp", hint: "They bend forward to say thank you." },
+    { id: "l8-03", lesson: "8", mode: "mc", prompt: "The show was great! The audience ___.", answer: "claps", options: ["claps", "sleeps", "leaves"], image: "assets/img/clap.webp" },
+    { id: "l8-04", lesson: "8", mode: "mc", prompt: "The curtain goes up. What happens now?", answer: "The show starts.", options: ["The show starts.", "The show ends.", "The audience goes home."], image: "assets/img/curtain-up.webp" },
+    { id: "l8-05", lesson: "8", mode: "mc", prompt: "I ___ the museum yesterday.", answer: "visited", options: ["visited", "’ve visited", "visit"], image: "assets/img/museum.webp", hint: "yesterday is a finished time." },
+    { id: "l8-06", lesson: "8", mode: "mc", prompt: "The show starts in an hour. Ed has ___ put on his costume.", answer: "already", options: ["already", "yet", "before"], image: "assets/img/put-on-costume.webp" },
+    { id: "l8-07", lesson: "8", mode: "mc", prompt: "Which letter is silent in climb?", answer: "b", options: ["b", "m", "c"], hint: "Say it: clime." },
+    { id: "l8-08", lesson: "8", mode: "blank", prompt: "I know my lines and I have my costume on. I’m ___! (sẵn sàng)", answer: "ready", image: "assets/img/ready.webp", accept: ["ready"] },
+    { id: "l8-09", lesson: "8", mode: "scramble", prompt: "Put the words in order.", answer: "Have you finished the costumes yet?", words: ["Have", "you", "finished", "the", "costumes", "yet?"], image: "assets/img/finish-costumes.webp", hint: "yet goes at the end." },
+    /* mixed */
+    { id: "mx-01", lesson: "mix", mode: "mc", prompt: "Who is the detective in the play?", answer: "Sherlock Holmes", options: ["Sherlock Holmes", "Sam Merton", "Billy"], image: "assets/img/holmes.webp" },
+    { id: "mx-02", lesson: "mix", mode: "mc", prompt: "We ___ the play last Friday.", answer: "performed", options: ["performed", "have performed", "perform"], image: "assets/img/perform.webp", hint: "last Friday is a finished time." },
+    { id: "mx-03", lesson: "mix", mode: "mc", prompt: "Which one tells the actor what to do?", answer: "(She opens the door.)", options: ["(She opens the door.)", "Hello, Mom!", "by Emily Collins"], image: "assets/img/stage-directions.webp" },
+    { id: "mx-04", lesson: "mix", mode: "mc", prompt: "Which word has a silent letter?", answer: "listen", options: ["listen", "stage", "play"], hint: "Which letter can’t you hear?" },
+    { id: "mx-05", lesson: "mix", mode: "mc", prompt: "Ed has ___ been in a play before. This is his first play.", answer: "never", options: ["never", "yet", "just"] },
+  ];
 
   window.PEA_UNIT = {
     meta: { id: "ff5-unit2-dressing-room", title: "The Dressing Room", titleWords: ["The", "Dressing", "Room"], course: "Family and Friends 5 · Unit 2", home: "../../Family-and-Friends.html#book-5" },
@@ -637,6 +634,6 @@
       how: "Answer the question. A right answer turns on the next light.",
       finish: "The show is ready!", cheerAll: "Star of the show!", cheerSome: "Nearly ready!",
     },
-    questions: Q,
+    questions: QUESTIONS,
   };
 })();

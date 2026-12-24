@@ -467,116 +467,104 @@
     },
   ];
 
-  /* ---------- questions: 9 or 10 per lesson plus a mixed set ---------- */
-  const Q = [];
-  const mc = (id, lesson, prompt, answer, options, extra = {}) => Q.push({ id, lesson, mode: "mc", prompt, answer, options, ...extra });
-  const tf = (id, lesson, prompt, yes, extra = {}) => Q.push({ id, lesson, mode: "tf", prompt: `True or False: ${prompt}`, answer: yes ? "True" : "False", ...extra });
-  const blank = (id, lesson, prompt, answer, accept, extra = {}) => Q.push({ id, lesson, mode: "blank", prompt, answer, accept: accept || [answer], ...extra });
-  const scr = (id, lesson, answer, extra = {}) => Q.push({ id, lesson, mode: "scramble", prompt: "Put the words in order.", answer, words: answer.split(" "), ...extra });
-
-  /* 1 · story */
-  mc("l1-01", "1", "Where does the DSD Club go?", "to the wildlife park", ["to the wildlife park", "to the beach", "to the museum"], { image: img("story-1"), hint: "Fin says: our local … park." });
-  mc("l1-02", "1", "What did the ranger find this morning?", "a lot of litter", ["a lot of litter", "a lost dog", "a new bird"], { image: img("story-2"), hint: "bags and bottles on the grass" });
-  mc("l1-03", "1", "Where did someone dump garbage?", "in the river", ["in the river", "in the school", "on the bus"], { image: img("story-3") });
-  tf("l1-04", "1", "The park looks pretty today.", false, { image: img("story-3"), hint: "There is garbage everywhere." });
-  tf("l1-05", "1", "The river is full of pollution.", true, { image: img("story-3") });
-  tf("l1-06", "1", "The children don’t want to help.", false, { image: img("story-4"), hint: "Libby asks: Can we help?" });
-  tf("l1-07", "1", "A TV crew is making a program about the park.", true, { image: img("story-5") });
-  mc("l1-08", "1", "Kate sees the river and says: “That’s ___!”", "awful", ["awful", "delicious", "easy"], { image: img("story-3"), hint: "Something very bad." });
-  mc("l1-09", "1", "Fin says: “___ come back next weekend and clean up the park!”", "Let’s", ["Let’s", "Let’s to", "Lets’"], { image: img("story-6") });
-  scr("l1-10", "1", "Can we help?", { image: img("story-4") });
-
-  /* 2 · words */
-  mc("l2-01", "2", "Paper and other garbage on the ground is ___.", "litter", ["litter", "wildlife", "planet"], { image: img("litter") });
-  mc("l2-02", "2", "Earth and Mars are ___.", "planets", ["planets", "garbage dumps", "pollutions"], { image: img("planet") });
-  mc("l2-03", "2", "The animals and birds living in a place are the ___.", "wildlife", ["wildlife", "environment", "litter"], { image: img("wildlife") });
-  mc("l2-04", "2", "A place for people to leave garbage is a ___.", "garbage dump", ["garbage dump", "planet", "wildlife park"], { image: img("garbage-dump") });
-  mc("l2-05", "2", "Something that makes water, air or land dirty is ___.", "pollution", ["pollution", "environment", "damage"], { image: img("pollution") });
-  tf("l2-06", "2", "The environment is the world around us.", true, { image: img("environment") });
-  mc("l2-07", "2", "Pollution can ___ the environment.", "damage", ["damage", "damages", "damaging"], { image: img("damage"), hint: "After can, the verb stays the same." });
-  mc("l2-08", "2", "There ___ a lot of litter in the park.", "is", ["is", "are", "am"], { image: img("litter"), hint: "litter has no s." });
-  blank("l2-09", "2", "Don’t drop ___ in the park. Put it in the garbage can.", "litter", ["litter"], { image: img("litter") });
-  blank("l2-10", "2", "We saw some amazing ___ at the wildlife park.", "wildlife", ["wildlife"], { image: img("wildlife") });
-
-  /* 3 · past progressive and simple past */
-  mc("l3-01", "3", "We ___ TV when Dad came home.", "were watching", ["were watching", "was watching", "watched"], { image: img("watch-tv"), hint: "we → were + -ing" });
-  mc("l3-02", "3", "I was sleeping when the doorbell ___.", "rang", ["rang", "was ringing", "ring"], { image: img("sleep-doorbell"), hint: "The short action: simple past." });
-  mc("l3-03", "3", "Steve ___ a fence when his friend came.", "was painting", ["was painting", "were painting", "painting"], { image: img("paint-fence") });
-  mc("l3-04", "3", "The children were playing baseball when it ___ to rain.", "started", ["started", "starts", "was starting"], { image: img("baseball-rain") });
-  mc("l3-05", "3", "What ___ you doing when it started to rain?", "were", ["were", "was", "did"], { image: img("take-photo") });
-  tf("l3-06", "3", "“She was taking a photo when a duck swam past.” The duck came while she was taking the photo.", true, { image: img("take-photo") });
-  mc("l3-07", "3", "Emma was walking in the park when she ___ some boys drop some litter.", "saw", ["saw", "see", "was seeing"], { image: img("pick-up-litter") });
-  tf("l3-08", "3", "“We was picking up litter” is right.", false, { image: img("pick-up-litter"), hint: "we → were" });
-  blank("l3-09", "3", "He was ___ (climb) a tree when he saw a bird’s nest.", "climbing", ["climbing"], { image: img("climb-tree") });
-  scr("l3-10", "3", "They were buying ice cream when it started to rain.", { image: img("buy-ice-cream") });
-
-  /* 4 · used to */
-  mc("l4-01", "4", "There ___ lots of litter here, but it’s all gone now.", "used to be", ["used to be", "use to be", "used to is"], { image: img("park-then") });
-  mc("l4-02", "4", "The park used to ___ horrible.", "look", ["look", "looked", "looks"], { image: img("park-then"), hint: "used to + verb" });
-  mc("l4-03", "4", "She used to like apples. Now she ___ bananas.", "likes", ["likes", "used to like", "like"], { image: img("bananas") });
-  tf("l4-04", "4", "“She used to watch cartoons” means she watched cartoons before, but not now.", true, { image: img("cartoons") });
-  mc("l4-05", "4", "Who made the park clean and beautiful?", "the local people", ["the local people", "a TV crew", "the wildlife"], { image: img("local-people") });
-  tf("l4-06", "4", "The park has always looked great.", false, { image: img("park-then"), hint: "It used to look horrible." });
-  mc("l4-07", "4", "Now the local children have a nice place to ___.", "play", ["play", "plays", "played"], { image: img("nice-place") });
-  blank("l4-08", "4", "She ___ to read books with lots of pictures.", "used", ["used"], { image: img("books") });
-  blank("l4-09", "4", "There used to be a lot of litter here. Now it’s ___ and beautiful.", "clean", ["clean"], { image: img("park-now") });
-  scr("l4-10", "4", "The park used to look horrible.", { image: img("park-then") });
-
-  /* 5 · eco home */
-  mc("l5-01", "5", "Where is Glenn and Kathy’s eco home?", "in California, USA", ["in California, USA", "in London, UK", "in Hanoi"], { image: img("eco-home") });
-  tf("l5-02", "5", "Eco homes don’t harm the environment.", true, { image: img("harm") });
-  tf("l5-03", "5", "Glenn and Kathy use coal and oil.", false, { image: img("coal-oil"), hint: "They use alternative energy." });
-  tf("l5-04", "5", "The house was expensive to build.", false, { image: img("underground"), hint: "It was very cheap." });
-  mc("l5-05", "5", "Most of the house is ___.", "underground", ["underground", "on a boat", "in a tree"], { image: img("underground") });
-  mc("l5-06", "5", "They get water from a ___.", "well", ["well", "garbage dump", "skylight"], { image: img("well") });
-  mc("l5-07", "5", "What do they grow on top of the house?", "vegetables", ["vegetables", "flowers", "trees"], { image: img("vegetables-roof") });
-  mc("l5-08", "5", "Glenn was reading a book when he ___ to build his own home.", "decided", ["decided", "was deciding", "decides"], { image: img("recycled") });
-  tf("l5-09", "5", "Glenn used recycled materials to build the house.", true, { image: img("recycled") });
-
-  /* 6 · energy words and speaking */
-  mc("l6-01", "6", "Coal and oil are ___.", "fossil fuels", ["fossil fuels", "alternative energy", "beams"], { image: img("fossil-fuels") });
-  mc("l6-02", "6", "Making electricity from the wind or the sun is ___.", "alternative energy", ["alternative energy", "fossil fuels", "pollution"], { image: img("alternative-energy") });
-  mc("l6-03", "6", "A window in the roof is a ___.", "skylight", ["skylight", "beam", "well"], { image: img("skylight") });
-  mc("l6-04", "6", "Soft, wet earth is ___.", "mud", ["mud", "litter", "coal"], { image: img("mud") });
-  mc("l6-05", "6", "A long, thick piece of wood that holds up a roof is a ___.", "beam", ["beam", "skylight", "cabin"], { image: img("beam") });
-  mc("l6-06", "6", "Do you save water? Yes, I ___.", "do", ["do", "save", "am"], { image: img("save-water") });
-  tf("l6-07", "6", "Turning off the lights saves electricity.", true, { image: img("save-electricity") });
-  blank("l6-08", "6", "A ___ is a hole in the ground where you can get fresh water.", "well", ["well"], { image: img("well") });
-  scr("l6-09", "6", "Do you travel by bus?", { image: img("travel-bus") });
-
-  /* 7 · compound sentences */
-  mc("l7-01", "7", "There are skylights in the roof, ___ we save electricity.", "so", ["so", "because", "or"], { image: img("skylight"), hint: "The second part is the result." });
-  mc("l7-02", "7", "We don’t use chemicals ___ we don’t want to pollute the lake.", "because", ["because", "so", "or"], { image: img("chemicals"), hint: "The second part is the reason." });
-  mc("l7-03", "7", "Enjoy a boat trip on the lake ___ visit the beautiful caves.", "or", ["or", "so", "because"], { image: img("boat-trip"), hint: "a choice" });
-  mc("l7-04", "7", "You can walk in the mountains ___ see lots of wildlife.", "and", ["and", "because", "so"], { image: img("mountains") });
-  mc("l7-05", "7", "He rides his bike to work ___ it doesn’t damage the environment.", "because", ["because", "so", "or"], { image: img("cars-pollute") });
-  tf("l7-06", "7", "Years ago, people used to live in the caves.", true, { image: img("cave") });
-  mc("l7-07", "7", "Cars ___ the environment.", "pollute", ["pollute", "pollution", "polluting"], { image: img("cars-pollute") });
-  blank("l7-08", "7", "There was a lot of litter in the park, ___ we picked it up.", "so", ["so"], { image: img("litter") });
-  blank("l7-09", "7", "We grow our own vegetables ___ it’s healthy and cheap.", "because", ["because"], { image: img("vegetables-roof") });
-
-  /* 8 · song and review */
-  mc("l8-01", "8", "The sun gives us heat and ___.", "light", ["light", "litter", "mud"], { image: img("heat-light") });
-  mc("l8-02", "8", "A place where fresh water comes out of the ground is a ___.", "spring", ["spring", "garbage dump", "cave"], { image: img("spring") });
-  mc("l8-03", "8", "We can ___ our planet!", "save", ["save", "saves", "saving"], { image: img("save-planet") });
-  mc("l8-04", "8", "Turn off the ___ to save electricity.", "lights", ["lights", "water", "trees"], { image: img("lights-off") });
-  tf("l8-05", "8", "Walking to school is good for the planet.", true, { image: img("walk-school") });
-  mc("l8-06", "8", "I was walking to school when it ___ to rain.", "started", ["started", "starts", "starting"], { image: img("walk-school") });
-  mc("l8-07", "8", "We ___ go to school by car. Now we walk.", "used to", ["used to", "use", "using"], { image: img("cars-pollute") });
-  blank("l8-08", "8", "We ___ bottles and cans.", "recycle", ["recycle"], { image: img("recycle") });
-  scr("l8-09", "8", "Let’s plant a tree in the park.", { image: img("plant-tree") });
-
-  /* mixed */
-  mc("mx-01", "mix", "Litter can hurt the ___.", "wildlife", ["wildlife", "beams", "skylights"], { image: img("wildlife") });
-  mc("mx-02", "mix", "We were picking up litter when the TV crew ___.", "arrived", ["arrived", "arrives", "was arriving"], { image: img("pick-up-litter") });
-  mc("mx-03", "mix", "There used to be a garbage dump here. Now there ___ a park.", "is", ["is", "used to be", "was"], { image: img("park-now") });
-  tf("mx-04", "mix", "Eco homes use a lot of fossil fuels.", false, { image: img("eco-home") });
-  mc("mx-05", "mix", "I walk to school ___ cars pollute the environment.", "because", ["because", "so", "or"], { image: img("walk-school") });
-  blank("mx-06", "mix", "The river is full of ___.", "pollution", ["pollution"], { image: img("pollution") });
-
   const L = (id) => lessons.find((x) => x.id === id);
   /* the twelve pieces of river litter: each one cleared shows one of these words on the bank */
   const collectIds = [["2", 6], ["2", 4], ["2", 1], ["3", 5], ["4", 1], ["5", 0], ["6", 1], ["6", 5], ["7", 3], ["7", 2], ["8", 6], ["8", 7]];
+
+  /* ---------- questions: one per line. Any question about a reading or a story carries its text in `passage` ---------- */
+  const QUESTIONS = [
+    /* lesson 1 */
+    { id: "l1-01", lesson: "1", mode: "mc", prompt: "Where does the DSD Club go?", passage: "Fin: Today we’re going to our local wildlife park. Libby: Great! We can see the birds and the fish!", answer: "to the wildlife park", options: ["to the wildlife park", "to the beach", "to the museum"], hint: "Fin says: our local … park." },
+    { id: "l1-02", lesson: "1", mode: "mc", prompt: "What did the ranger find this morning?", passage: "Ranger: We were checking the park this morning when we found all this litter.", answer: "a lot of litter", options: ["a lot of litter", "a lost dog", "a new bird"], hint: "bags and bottles on the grass" },
+    { id: "l1-03", lesson: "1", mode: "mc", prompt: "Where did someone dump garbage?", passage: "Ranger: We don’t know who did it, but they’ve dumped lots of garbage in the river. Kate: That’s awful! The poor fish and birds!", answer: "in the river", options: ["in the river", "in the school", "on the bus"] },
+    { id: "l1-04", lesson: "1", mode: "mc", prompt: "What is bad for the fish and birds?", passage: "Ranger: We don’t know who did it, but they’ve dumped lots of garbage in the river. Kate: That’s awful! The poor fish and birds!", answer: "the garbage in the river", options: ["the garbage in the river", "the TV crew", "the children"], hint: "Read what the ranger says." },
+    { id: "l1-05", lesson: "1", mode: "mc", prompt: "What can damage the wildlife?", passage: "Ed: Pollution can damage the wildlife. Libby: Can we help? Ranger: Yes, please!", answer: "pollution", options: ["pollution", "the TV program", "the ranger"], hint: "Read what Ed says." },
+    { id: "l1-06", lesson: "1", mode: "tf", prompt: "True or False: The children want to help.", passage: "Ed: Pollution can damage the wildlife. Libby: Can we help? Ranger: Yes, please!", answer: "True", hint: "Read what Libby says." },
+    { id: "l1-07", lesson: "1", mode: "mc", prompt: "What is the reporter making?", passage: "Reporter: We’re making a TV program about the park. Can we film you? Ed: On TV? Cool!", answer: "a TV program about the park", options: ["a TV program about the park", "a new wildlife park", "a photo album"], hint: "Read what the reporter says." },
+    { id: "l1-08", lesson: "1", mode: "mc", prompt: "Kate sees the garbage in the river. She says: “That’s ___!”", answer: "awful", options: ["awful", "great", "funny"] },
+    { id: "l1-09", lesson: "1", mode: "mc", prompt: "What are they going to do next weekend?", passage: "Fin: Let’s come back next weekend and clean up the park! Kate: Yes! Let’s do it!", answer: "clean up the park", options: ["clean up the park", "watch TV", "visit the museum"], hint: "Read what Fin says." },
+    { id: "l1-10", lesson: "1", mode: "scramble", prompt: "Put the words in order.", answer: "Can we help?", words: ["Can", "we", "help?"], image: "assets/img/story-4.webp" },
+    /* lesson 2 */
+    { id: "l2-01", lesson: "2", mode: "mc", prompt: "Paper and other garbage on the ground is ___.", answer: "litter", options: ["litter", "wildlife", "planet"], image: "assets/img/litter.webp" },
+    { id: "l2-02", lesson: "2", mode: "mc", prompt: "Earth and Mars are ___.", answer: "planets", options: ["planets", "rivers", "parks"], image: "assets/img/planet.webp" },
+    { id: "l2-03", lesson: "2", mode: "mc", prompt: "The animals and birds living in a place are the ___.", answer: "wildlife", options: ["wildlife", "environment", "litter"], image: "assets/img/wildlife.webp" },
+    { id: "l2-04", lesson: "2", mode: "mc", prompt: "A place for people to leave garbage is a ___.", answer: "garbage dump", options: ["garbage dump", "planet", "wildlife park"], image: "assets/img/garbage-dump.webp" },
+    { id: "l2-05", lesson: "2", mode: "mc", prompt: "Something that makes water, air or land dirty is ___.", answer: "pollution", options: ["pollution", "environment", "damage"], image: "assets/img/pollution.webp" },
+    { id: "l2-06", lesson: "2", mode: "mc", prompt: "The world around us is the ___.", answer: "environment", options: ["environment", "litter", "damage"], image: "assets/img/environment.webp" },
+    { id: "l2-07", lesson: "2", mode: "mc", prompt: "Pollution can ___ the environment.", answer: "damage", options: ["damage", "damages", "damaging"], image: "assets/img/damage.webp", hint: "After can, the verb stays the same." },
+    { id: "l2-08", lesson: "2", mode: "mc", prompt: "There ___ a lot of litter in the park.", answer: "is", options: ["is", "are", "am"], image: "assets/img/litter.webp", hint: "litter has no s." },
+    { id: "l2-09", lesson: "2", mode: "blank", prompt: "Don’t drop ___ in the park. Put it in the garbage can. (rác)", answer: "litter", image: "assets/img/litter.webp", accept: ["litter"] },
+    { id: "l2-10", lesson: "2", mode: "blank", prompt: "We saw amazing birds and animals. The ___ in the park is beautiful. (động vật hoang dã)", answer: "wildlife", image: "assets/img/wildlife.webp", accept: ["wildlife"] },
+    /* lesson 3 */
+    { id: "l3-01", lesson: "3", mode: "mc", prompt: "We ___ TV when Dad came home.", answer: "were watching", options: ["were watching", "was watching", "watched"], image: "assets/img/watch-tv.webp", hint: "we → were + -ing" },
+    { id: "l3-02", lesson: "3", mode: "mc", prompt: "I was sleeping when the doorbell ___.", answer: "rang", options: ["rang", "was ringing", "ring"], image: "assets/img/sleep-doorbell.webp", hint: "The short action: simple past." },
+    { id: "l3-03", lesson: "3", mode: "mc", prompt: "Steve ___ a fence when his friend came.", answer: "was painting", options: ["was painting", "were painting", "painting"], image: "assets/img/paint-fence.webp" },
+    { id: "l3-04", lesson: "3", mode: "mc", prompt: "The children were playing baseball when it ___ to rain.", answer: "started", options: ["started", "starts", "was starting"], image: "assets/img/baseball-rain.webp" },
+    { id: "l3-05", lesson: "3", mode: "mc", prompt: "What ___ you doing when it started to rain?", answer: "were", options: ["were", "was", "did"], image: "assets/img/take-photo.webp" },
+    { id: "l3-06", lesson: "3", mode: "mc", prompt: "She was taking a photo when a duck swam past. What happened first?", answer: "She started to take a photo.", options: ["She started to take a photo.", "The duck swam past."], image: "assets/img/take-photo.webp" },
+    { id: "l3-07", lesson: "3", mode: "mc", prompt: "Emma was walking in the park when she ___ some boys drop some litter.", answer: "saw", options: ["saw", "see", "was seeing"], image: "assets/img/pick-up-litter.webp" },
+    { id: "l3-08", lesson: "3", mode: "mc", prompt: "Which one is right?", answer: "We were picking up litter.", options: ["We were picking up litter.", "We was picking up litter.", "We were pick up litter."], image: "assets/img/pick-up-litter.webp" },
+    { id: "l3-09", lesson: "3", mode: "blank", prompt: "He was ___ (climb) a tree when he saw a bird’s nest.", answer: "climbing", accept: ["climbing"], image: "assets/img/climb-tree.webp" },
+    { id: "l3-10", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "They were buying ice cream when it started to rain.", words: ["They", "were", "buying", "ice", "cream", "when", "it", "started", "to", "rain."], image: "assets/img/buy-ice-cream.webp" },
+    /* lesson 4 */
+    { id: "l4-01", lesson: "4", mode: "mc", prompt: "There ___ lots of litter here, but it’s all gone now.", answer: "used to be", options: ["used to be", "use to be", "used to is"], image: "assets/img/park-then.webp" },
+    { id: "l4-02", lesson: "4", mode: "mc", prompt: "The park used to ___ horrible.", answer: "look", options: ["look", "looked", "looks"], image: "assets/img/park-then.webp", hint: "used to + verb" },
+    { id: "l4-03", lesson: "4", mode: "mc", prompt: "She used to like apples. Now she ___ bananas.", answer: "likes", options: ["likes", "used to like", "like"], image: "assets/img/bananas.webp" },
+    { id: "l4-04", lesson: "4", mode: "mc", prompt: "She used to watch cartoons. What does it mean?", answer: "She watched cartoons before, but not now.", options: ["She watched cartoons before, but not now.", "She watches cartoons now.", "She never watched cartoons."], image: "assets/img/cartoons.webp" },
+    { id: "l4-05", lesson: "4", mode: "mc", prompt: "Who cleaned the park?", answer: "the local people", options: ["the local people", "a pop star", "the wildlife"], image: "assets/img/local-people.webp" },
+    { id: "l4-06", lesson: "4", mode: "tf", prompt: "True or False: The park looked horrible before.", passage: "The park used to look horrible. Now it’s clean and beautiful.", answer: "True", hint: "used to = before, not now" },
+    { id: "l4-07", lesson: "4", mode: "mc", prompt: "Now the local children have a nice place to ___.", answer: "play", options: ["play", "plays", "played"], image: "assets/img/nice-place.webp" },
+    { id: "l4-08", lesson: "4", mode: "blank", prompt: "She ___ to read books with lots of pictures. Now she reads long books.", answer: "used", image: "assets/img/books.webp", accept: ["used"] },
+    { id: "l4-09", lesson: "4", mode: "blank", prompt: "There used to be a lot of litter here. Now the park is ___ and beautiful. (sạch)", answer: "clean", image: "assets/img/park-now.webp", accept: ["clean"] },
+    { id: "l4-10", lesson: "4", mode: "scramble", prompt: "Put the words in order.", answer: "The park used to look horrible.", words: ["The", "park", "used", "to", "look", "horrible."], image: "assets/img/park-then.webp" },
+    /* lesson 5 */
+    { id: "l5-01", lesson: "5", mode: "mc", prompt: "Where is Glenn and Kathy’s eco home?", passage: "Glenn and his wife, Kathy, live in an eco home in California, USA. Eco homes don’t harm the environment.", answer: "in California, USA", options: ["in California, USA", "in London, UK", "in Hanoi"] },
+    { id: "l5-02", lesson: "5", mode: "mc", prompt: "What is good about eco homes?", passage: "Glenn and his wife, Kathy, live in an eco home in California, USA. Eco homes don’t harm the environment.", answer: "They don’t harm the environment.", options: ["They don’t harm the environment.", "They are very big.", "They have a cinema."], hint: "Read the last sentence." },
+    { id: "l5-03", lesson: "5", mode: "tf", prompt: "True or False: Glenn and Kathy use coal and oil.", passage: "They use alternative energy. They don’t use fossil fuels like coal or oil, so they don’t make dangerous gases.", answer: "False", hint: "They don’t use …" },
+    { id: "l5-04", lesson: "5", mode: "mc", prompt: "Was the house expensive to build?", passage: "The house looks like a house from a movie. Most of it is underground, and it was very cheap to build.", answer: "No, it was cheap.", options: ["No, it was cheap.", "Yes, it was.", "No, it was free."], hint: "Read the last sentence." },
+    { id: "l5-05", lesson: "5", mode: "mc", prompt: "Most of the house is ___.", passage: "The house looks like a house from a movie. Most of it is underground, and it was very cheap to build.", answer: "underground", options: ["underground", "on a boat", "in a tree"] },
+    { id: "l5-06", lesson: "5", mode: "mc", prompt: "They get water from a ___.", passage: "They get water from a well, and they grow vegetables in the soil on top of the house.", answer: "well", options: ["well", "garbage dump", "skylight"] },
+    { id: "l5-07", lesson: "5", mode: "mc", prompt: "What do they grow on top of the house?", passage: "They get water from a well, and they grow vegetables in the soil on top of the house.", answer: "vegetables", options: ["vegetables", "flowers", "trees"] },
+    { id: "l5-08", lesson: "5", mode: "mc", prompt: "What was Glenn reading about?", passage: "Glenn was reading a book about underground homes when he decided to build his own. He used recycled materials.", answer: "underground homes", options: ["underground homes", "wild animals", "old movies"], hint: "Read the first sentence." },
+    { id: "l5-09", lesson: "5", mode: "mc", prompt: "What did Glenn use to build the house?", passage: "Glenn was reading a book about underground homes when he decided to build his own. He used recycled materials.", answer: "recycled materials", options: ["recycled materials", "new materials", "coal and oil"], hint: "Read the last sentence." },
+    /* lesson 6 */
+    { id: "l6-01", lesson: "6", mode: "mc", prompt: "Coal and oil are ___.", answer: "fossil fuels", options: ["fossil fuels", "alternative energy", "beams"], image: "assets/img/fossil-fuels.webp" },
+    { id: "l6-02", lesson: "6", mode: "mc", prompt: "Making electricity from the wind or the sun is ___.", answer: "alternative energy", options: ["alternative energy", "fossil fuels", "pollution"], image: "assets/img/alternative-energy.webp" },
+    { id: "l6-03", lesson: "6", mode: "mc", prompt: "A window in the roof is a ___.", answer: "skylight", options: ["skylight", "beam", "well"], image: "assets/img/skylight.webp" },
+    { id: "l6-04", lesson: "6", mode: "mc", prompt: "Soft, wet earth is ___.", answer: "mud", options: ["mud", "litter", "coal"], image: "assets/img/mud.webp" },
+    { id: "l6-05", lesson: "6", mode: "mc", prompt: "A long, thick piece of wood that holds up a roof is a ___.", answer: "beam", options: ["beam", "skylight", "cabin"], image: "assets/img/beam.webp" },
+    { id: "l6-06", lesson: "6", mode: "mc", prompt: "Do you save water? Yes, I ___.", answer: "do", options: ["do", "save", "am"], image: "assets/img/save-water.webp" },
+    { id: "l6-07", lesson: "6", mode: "mc", prompt: "How can you save electricity?", answer: "Turn off the lights.", options: ["Turn off the lights.", "Leave the TV on.", "Open the fridge."], image: "assets/img/save-electricity.webp" },
+    { id: "l6-08", lesson: "6", mode: "blank", prompt: "They get fresh water from a deep ___ in the garden. (giếng)", answer: "well", image: "assets/img/well.webp", accept: ["well"] },
+    { id: "l6-09", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "Do you travel by bus?", words: ["Do", "you", "travel", "by", "bus?"], image: "assets/img/travel-bus.webp" },
+    /* lesson 7 */
+    { id: "l7-01", lesson: "7", mode: "mc", prompt: "There are skylights in the roof, ___ we save electricity.", answer: "so", options: ["so", "because", "or"], image: "assets/img/skylight.webp", hint: "The second part is the result." },
+    { id: "l7-02", lesson: "7", mode: "mc", prompt: "We don’t use chemicals ___ we don’t want to pollute the lake.", answer: "because", options: ["because", "so", "or"], image: "assets/img/chemicals.webp", hint: "The second part is the reason." },
+    { id: "l7-03", lesson: "7", mode: "mc", prompt: "Enjoy a boat trip on the lake ___ visit the beautiful caves.", answer: "or", options: ["or", "so", "because"], image: "assets/img/boat-trip.webp", hint: "a choice" },
+    { id: "l7-04", lesson: "7", mode: "mc", prompt: "You can walk in the mountains ___ see lots of wildlife.", answer: "and", options: ["and", "because", "so"], image: "assets/img/mountains.webp" },
+    { id: "l7-05", lesson: "7", mode: "mc", prompt: "He rides his bike to work ___ it doesn’t damage the environment.", answer: "because", options: ["because", "so", "or"], image: "assets/img/cars-pollute.webp" },
+    { id: "l7-06", lesson: "7", mode: "mc", prompt: "Years ago, people ___ to live in caves. Now they live in houses.", answer: "used", options: ["used", "use", "using"], image: "assets/img/cave.webp" },
+    { id: "l7-07", lesson: "7", mode: "mc", prompt: "Cars ___ the environment.", answer: "pollute", options: ["pollute", "pollution", "polluting"], image: "assets/img/cars-pollute.webp" },
+    { id: "l7-08", lesson: "7", mode: "blank", prompt: "There was a lot of litter in the park, ___ we picked it up.", answer: "so", accept: ["so"], image: "assets/img/litter.webp" },
+    { id: "l7-09", lesson: "7", mode: "blank", prompt: "We grow our own vegetables ___ it’s healthy and cheap.", answer: "because", accept: ["because"], image: "assets/img/vegetables-roof.webp" },
+    /* lesson 8 */
+    { id: "l8-01", lesson: "8", mode: "mc", prompt: "The sun gives us heat and ___.", answer: "light", options: ["light", "litter", "mud"], image: "assets/img/heat-light.webp" },
+    { id: "l8-02", lesson: "8", mode: "mc", prompt: "A place where fresh water comes out of the ground is a ___.", answer: "spring", options: ["spring", "garbage dump", "cave"], image: "assets/img/spring.webp" },
+    { id: "l8-03", lesson: "8", mode: "mc", prompt: "We can ___ our planet!", answer: "save", options: ["save", "saves", "saving"], image: "assets/img/save-planet.webp" },
+    { id: "l8-04", lesson: "8", mode: "mc", prompt: "Turn off the ___ to save electricity.", answer: "lights", options: ["lights", "water", "trees"], image: "assets/img/lights-off.webp" },
+    { id: "l8-05", lesson: "8", mode: "mc", prompt: "Which one is good for the planet?", answer: "walking to school", options: ["walking to school", "dropping litter", "leaving the lights on"], image: "assets/img/walk-school.webp" },
+    { id: "l8-06", lesson: "8", mode: "mc", prompt: "I was walking to school when it ___ to rain.", answer: "started", options: ["started", "starts", "starting"], image: "assets/img/walk-school.webp" },
+    { id: "l8-07", lesson: "8", mode: "mc", prompt: "We ___ go to school by car. Now we walk.", answer: "used to", options: ["used to", "use", "using"], image: "assets/img/cars-pollute.webp" },
+    { id: "l8-08", lesson: "8", mode: "blank", prompt: "Don’t throw away bottles and cans. We can ___ them. (tái chế)", answer: "recycle", image: "assets/img/recycle.webp", accept: ["recycle"] },
+    { id: "l8-09", lesson: "8", mode: "scramble", prompt: "Put the words in order.", answer: "Let’s plant a tree in the park.", words: ["Let’s", "plant", "a", "tree", "in", "the", "park."], image: "assets/img/plant-tree.webp" },
+    /* mixed */
+    { id: "mx-01", lesson: "mix", mode: "mc", prompt: "Litter can hurt the ___.", answer: "wildlife", options: ["wildlife", "beams", "skylights"], image: "assets/img/wildlife.webp" },
+    { id: "mx-02", lesson: "mix", mode: "mc", prompt: "We were picking up litter when the TV crew ___.", answer: "arrived", options: ["arrived", "arrives", "was arriving"], image: "assets/img/pick-up-litter.webp" },
+    { id: "mx-03", lesson: "mix", mode: "mc", prompt: "There used to be a garbage dump here. Now there ___ a park.", answer: "is", options: ["is", "used to be", "was"], image: "assets/img/park-now.webp" },
+    { id: "mx-04", lesson: "mix", mode: "mc", prompt: "What do eco homes use?", passage: "They use alternative energy. They don’t use fossil fuels like coal or oil, so they don’t make dangerous gases.", answer: "alternative energy", options: ["alternative energy", "coal", "oil"], hint: "Read the first sentence." },
+    { id: "mx-05", lesson: "mix", mode: "mc", prompt: "I walk to school ___ cars pollute the environment.", answer: "because", options: ["because", "so", "or"], image: "assets/img/walk-school.webp" },
+    { id: "mx-06", lesson: "mix", mode: "blank", prompt: "There is lots of garbage in the river. It is full of ___. (ô nhiễm)", answer: "pollution", image: "assets/img/pollution.webp", accept: ["pollution"] },
+  ];
 
   window.PEA_UNIT = {
     meta: { id: "ff5-unit4-river-rangers", title: "River Rangers", titleWords: ["River", "Rangers"], course: "Family and Friends 5 · Unit 4", home: "../../Family-and-Friends.html#book-5" },
@@ -621,6 +609,6 @@
       how: "Answer the question. A right answer picks up the next piece of litter.",
       finish: "Clean water, happy wildlife!", cheerAll: "Super ranger!", cheerSome: "Good work, ranger!",
     },
-    questions: Q,
+    questions: QUESTIONS,
   };
 })();

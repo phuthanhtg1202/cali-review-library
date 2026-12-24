@@ -273,89 +273,85 @@
     },
   ];
 
-  /* ---------- questions ---------- */
-  const Q = [];
-  const mc = (id, lesson, prompt, options, extra = {}) => Q.push({ id, lesson, mode: "mc", prompt, answer: options[0], options, ...extra });
-  const tf = (id, lesson, prompt, yes, extra = {}) => Q.push({ id, lesson, mode: "tf", prompt: `True or False: ${prompt}`, answer: yes ? "True" : "False", ...extra });
-  const blank = (id, lesson, prompt, answer, accept = [], extra = {}) => Q.push({ id, lesson, mode: "blank", prompt, answer, accept: [...new Set([answer, answer.replace(/’/g, "'"), ...accept])], ...extra });
-  const scramble = (id, lesson, answer, extra = {}) => Q.push({ id, lesson, mode: "scramble", prompt: "Put the words in order.", answer, words: answer.split(" "), ...extra });
-
-  mc("l1-01", "1", "Who is Holly’s brother?", ["Max", "Leo", "Amy"], { image: img("holly"), hint: "Holly says, “… is my brother.”" });
-  mc("l1-02", "1", "How old is Leo?", ["eleven", "nine", "seven"], { image: img("leo"), hint: "Leo says, “I’m 11.”" });
-  mc("l1-03", "1", "Amy is Leo’s ___.", ["sister", "brother", "cousin"], { image: img("amy"), hint: "Amy is a girl. They are in one family." });
-  mc("l1-04", "1", "Max and Holly’s cousins are ___.", ["Amy and Leo", "Mom and Dad", "Grandma and Grandpa"], { image: img("cousins"), hint: "Read what Max says." });
-  mc("l1-05", "1", "Your mom’s mom is your ___.", ["grandma", "aunt", "sister"], { image: img("grandma"), hint: "She is older than your mom." });
-  mc("l1-06", "1", "Your dad’s brother is your ___.", ["uncle", "cousin", "grandpa"], { image: img("uncle"), hint: "Uncle Tom." });
-  mc("l1-07", "1", "Who is this?", ["aunt", "grandma", "sister"], { image: img("aunt"), hint: "Aunt Sue is Leo and Amy’s mom." });
-  mc("l1-08", "1", "How old is Holly?", ["seven", "nine", "eleven"], { image: img("holly"), hint: "Holly says, “I’m seven.”" });
-  tf("l1-09", "1", "Max is eleven.", false, { image: img("max"), hint: "Holly says, “He’s nine.”" });
-  tf("l1-10", "1", "Amy has two cousins.", true, { image: img("amy"), hint: "“I have two cousins.”" });
-  tf("l1-11", "1", "Leo has a brother.", false, { image: img("leo"), hint: "Amy is his sister." });
-  tf("l1-12", "1", "Max has a sister. Her name is Holly.", true, { image: img("max"), hint: "Read what Max says." });
-  blank("l1-13", "1", "I have ___ aunt and an uncle.", "an", [], { image: img("aunt"), hint: "aunt starts with a." });
-  blank("l1-14", "1", "Her ___ is Holly.", "name", [], { image: img("holly"), hint: "Her … is Holly." });
-  scramble("l1-15", "1", "Amy is my sister.", { image: img("leo"), hint: "Start with Amy." });
-  scramble("l1-16", "1", "We have two cousins.", { image: img("cousins"), hint: "Start with We." });
-
-  mc("l2-01", "2", "The elephant is ___ than the monkey.", ["bigger", "big", "more big"], { image: img("elephant-monkey"), hint: "big → bigger" });
-  mc("l2-02", "2", "The giraffe is ___ than the zebra.", ["taller", "tall", "more tall"], { image: img("giraffe-zebra"), hint: "tall + er" });
-  mc("l2-03", "2", "The donkey is ___ than the cow.", ["faster", "fast", "more fast"], { image: img("donkey-cow"), hint: "fast + er" });
-  mc("l2-04", "2", "The goat is ___ than the horse.", ["smaller", "small", "more small"], { image: img("goat-horse"), hint: "small + er" });
-  mc("l2-05", "2", "Last weekend, it ___ sunny.", ["was", "were", "is"], { image: img("beach"), hint: "It + was" });
-  mc("l2-06", "2", "The children ___ happy.", ["were", "was", "is"], { image: img("beach"), hint: "Two children: were." });
-  tf("l2-07", "2", "The red car is bigger than the blue car.", true, { image: img("cars"), hint: "The blue car is the small one." });
-  tf("l2-08", "2", "The green car is faster than the red car.", false, { image: img("cars"), hint: "The red car is in front." });
-  tf("l2-09", "2", "The blue car is slower than the red car.", true, { image: img("cars"), hint: "The red car is the fastest." });
-  tf("l2-10", "2", "The children were sad.", false, { image: img("beach"), hint: "Look at their faces." });
-  tf("l2-11", "2", "The boy was thirsty.", true, { image: img("beach"), hint: "He has a big bottle of water." });
-  tf("l2-12", "2", "Mom and Dad were cold.", false, { image: img("beach"), hint: "It was a hot day." });
-  blank("l2-13", "2", "The monkey is ___ than the elephant. (small)", "smaller", [], { image: img("elephant-monkey"), hint: "small + er" });
-  blank("l2-14", "2", "The girl ___ hungry.", "was", [], { image: img("beach"), hint: "One girl: was." });
-  scramble("l2-15", "2", "The giraffe is taller than the zebra.", { image: img("giraffe-zebra"), hint: "Start with The giraffe." });
-  scramble("l2-16", "2", "It was sunny.", { image: img("beach"), hint: "Start with It." });
-
-  mc("l3-01", "3", "Which month comes after January?", ["February", "March", "December"], { image: img("january"), hint: "Sing the song." });
-  mc("l3-02", "3", "Which month comes after May?", ["June", "July", "April"], { image: img("may"), hint: "May, June, July …" });
-  mc("l3-03", "3", "Which month comes before December?", ["November", "October", "January"], { image: img("december"), hint: "October, November, and December." });
-  mc("l3-04", "3", "How many months are in a year?", ["twelve", "ten", "eleven"], { image: img("birthday"), hint: "Twelve months in a year!" });
-  mc("l3-05", "3", "When’s your birthday?", ["My birthday is in June.", "I’m nine.", "It’s my birthday."], { image: img("birthday"), hint: "Answer with a month." });
-  mc("l3-06", "3", "How old are you?", ["I’m nine.", "My birthday is in June.", "I have nine."], { image: img("max"), hint: "Answer with I’m." });
-  mc("l3-07", "3", "Which month comes after August?", ["September", "July", "October"], { image: img("august"), hint: "… then August and September." });
-  tf("l3-08", "3", "April comes before March.", false, { image: img("april"), hint: "March, and April." });
-  tf("l3-09", "3", "There are twelve months in a year.", true, { image: img("birthday"), hint: "The song says it." });
-  tf("l3-10", "3", "October comes after September.", true, { image: img("october"), hint: "September, October …" });
-  blank("l3-11", "3", "My birthday is ___ June.", "in", [], { image: img("june"), hint: "Before a month: in." });
-  blank("l3-12", "3", "October, November, and ___.", "December", [], { image: img("december"), hint: "The last month." });
-  scramble("l3-13", "3", "When’s your birthday?", { image: img("birthday"), hint: "Start with When’s." });
-  scramble("l3-14", "3", "My birthday is in May.", { image: img("may"), hint: "Start with My." });
-
-  const sum = (id, a, b, ans, wrong) => mc(id, "4", `${a} + ${b} = ?`, [ans, ...wrong], { image: img("num-10"), hint: "Count in tens." });
-  sum("l4-01", "ten", "ten", "twenty", ["thirty", "eleven"]);
-  sum("l4-02", "twenty", "forty", "sixty", ["fifty", "seventy"]);
-  sum("l4-03", "thirty", "fifty", "eighty", ["seventy", "ninety"]);
-  sum("l4-04", "ten", "thirty", "forty", ["fourty", "fourteen"]);
-  sum("l4-05", "ninety", "four", "ninety-four", ["forty-nine", "ninety"]);
-  sum("l4-06", "fifty", "nine", "fifty-nine", ["ninety-five", "fifty"]);
-  sum("l4-07", "seventy", "thirty", "one hundred", ["ninety", "eighty"]);
-  sum("l4-08", "sixty", "twenty", "eighty", ["seventy", "ninety"]);
-  sum("l4-09", "thirty", "eight", "thirty-eight", ["eighty-three", "thirty"]);
-  mc("l4-10", "4", "Which is 50?", ["fifty", "fifteen", "five"], { image: img("num-50"), hint: "five tens" });
-  tf("l4-11", "4", "Forty is 40.", true, { image: img("num-40"), hint: "four tens" });
-  tf("l4-12", "4", "Sixty is 16.", false, { image: img("num-60"), hint: "sixty = six tens" });
-  blank("l4-13", "4", "21 = twenty-___", "one", [], { image: img("num-20"), hint: "twenty and one" });
-  blank("l4-14", "4", "40 = ___", "forty", [], { image: img("num-40"), hint: "No u!" });
-  scramble("l4-15", "4", "Ten plus ten is twenty.", { image: img("num-20"), hint: "Start with Ten." });
-
-  mc("mx-01", "mix", "Holly is seven. Leo is eleven. Leo is ___ than Holly.", ["older", "younger", "smaller"], { image: img("leo"), hint: "old + er" });
-  mc("mx-02", "mix", "How many cousins do Max and Holly have?", ["two", "one", "three"], { image: img("cousins"), hint: "Amy and Leo." });
-  mc("mx-03", "mix", "ninety + ten = ?", ["one hundred", "eighty", "ninety-ten"], { image: img("num-100"), hint: "ten tens" });
-  tf("mx-04", "mix", "December is the last month of the year.", true, { image: img("december"), hint: "October, November, and December." });
-  tf("mx-05", "mix", "The horse is smaller than the goat.", false, { image: img("goat-horse"), hint: "The goat is the small one." });
-  scramble("mx-06", "mix", "Their names are Amy and Leo.", { image: img("cousins"), hint: "Start with Their." });
-
   /* the big review: twelve quilt squares, each one a word from the unit */
   const collectWords = [["1", 0], ["1", 1], ["1", 8], ["1", 7], ["2", 0], ["2", 2], ["2", 7], ["3", 0], ["3", 5], ["3", 11], ["4", 4], ["4", 9]];
   const L = (id) => lessons.find((x) => x.id === id);
+
+  /* ---------- questions: one per line. Any question about a reading or a story carries its text in `passage` ---------- */
+  const QUESTIONS = [
+    /* lesson 1 */
+    { id: "l1-01", lesson: "1", mode: "mc", prompt: "Who is Holly’s brother?", passage: "Holly: Hi. I’m Holly. I’m seven. Max is my brother. He’s nine.", answer: "Max", options: ["Max", "Leo", "Amy"], hint: "Holly says, “… is my brother.”" },
+    { id: "l1-02", lesson: "1", mode: "mc", prompt: "How old is Leo?", passage: "Leo: Hello. I’m Leo and I’m 11. Amy is my sister. We have a big family.", answer: "eleven", options: ["eleven", "nine", "seven"], hint: "Leo says, “I’m 11.”" },
+    { id: "l1-03", lesson: "1", mode: "mc", prompt: "Amy is Leo’s ___.", passage: "Leo: Hello. I’m Leo and I’m 11. Amy is my sister. We have a big family.", answer: "sister", options: ["sister", "brother", "cousin"], hint: "Amy is a girl. They are in one family." },
+    { id: "l1-04", lesson: "1", mode: "mc", prompt: "Who are Max and Holly’s cousins?", passage: "Max: Hello. I’m Max. I have a sister. Her name is Holly. She’s seven. We have two cousins. Their names are Amy and Leo.", answer: "Amy and Leo", options: ["Amy and Leo", "Mom and Dad", "Grandma and Grandpa"], hint: "Read the last sentence." },
+    { id: "l1-05", lesson: "1", mode: "mc", prompt: "Your mom’s mom is your ___.", answer: "grandma", options: ["grandma", "aunt", "sister"], image: "assets/img/grandma.webp", hint: "She is older than your mom." },
+    { id: "l1-06", lesson: "1", mode: "mc", prompt: "Your dad’s brother is your ___.", answer: "uncle", options: ["uncle", "cousin", "grandpa"], image: "assets/img/uncle.webp" },
+    { id: "l1-07", lesson: "1", mode: "mc", prompt: "Who is this?", answer: "aunt", options: ["aunt", "grandma", "sister"], image: "assets/img/aunt.webp" },
+    { id: "l1-08", lesson: "1", mode: "mc", prompt: "How old is Holly?", passage: "Holly: Hi. I’m Holly. I’m seven. Max is my brother. He’s nine.", answer: "seven", options: ["seven", "nine", "eleven"], hint: "Read the last sentence." },
+    { id: "l1-09", lesson: "1", mode: "tf", prompt: "True or False: Max is nine.", passage: "Holly: Hi. I’m Holly. I’m seven. Max is my brother. He’s nine.", answer: "True", image: "assets/img/max.webp", hint: "“He” is Max." },
+    { id: "l1-10", lesson: "1", mode: "tf", prompt: "True or False: Amy has two cousins.", passage: "Amy: Hi. I’m Amy. I’m Leo’s sister. I have an aunt and an uncle and I have two cousins.", answer: "True", image: "assets/img/amy.webp", hint: "“I have two cousins.”" },
+    { id: "l1-11", lesson: "1", mode: "mc", prompt: "How many cousins does Amy have?", passage: "Amy: Hi. I’m Amy. I’m Leo’s sister. I have an aunt and an uncle and I have two cousins.", answer: "two", options: ["two", "one", "three"], hint: "Read to the end." },
+    { id: "l1-12", lesson: "1", mode: "tf", prompt: "True or False: Max has a sister. Her name is Holly.", passage: "Max: Hello. I’m Max. I have a sister. Her name is Holly. She’s seven. We have two cousins. Their names are Amy and Leo.", answer: "True", image: "assets/img/max.webp", hint: "Read what Max says." },
+    { id: "l1-13", lesson: "1", mode: "blank", prompt: "I have ___ aunt and an uncle.", answer: "an", accept: ["an"], image: "assets/img/aunt.webp", hint: "aunt starts with a." },
+    { id: "l1-14", lesson: "1", mode: "blank", prompt: "This is my sister. Her ___ is Holly.", answer: "name", image: "assets/img/holly.webp", hint: "What’s your …?", accept: ["name"] },
+    { id: "l1-15", lesson: "1", mode: "scramble", prompt: "Put the words in order.", answer: "Amy is my sister.", words: ["Amy", "is", "my", "sister."], image: "assets/img/leo.webp", hint: "Start with Amy." },
+    { id: "l1-16", lesson: "1", mode: "scramble", prompt: "Put the words in order.", answer: "We have two cousins.", words: ["We", "have", "two", "cousins."], image: "assets/img/cousins.webp", hint: "Start with We." },
+    /* lesson 2 */
+    { id: "l2-01", lesson: "2", mode: "mc", prompt: "The elephant is ___ than the monkey.", answer: "bigger", options: ["bigger", "big", "more big"], image: "assets/img/elephant-monkey.webp" },
+    { id: "l2-02", lesson: "2", mode: "mc", prompt: "The giraffe is ___ than the zebra.", answer: "taller", options: ["taller", "tall", "more tall"], image: "assets/img/giraffe-zebra.webp", hint: "tall + er" },
+    { id: "l2-03", lesson: "2", mode: "mc", prompt: "The donkey is ___ than the cow.", answer: "faster", options: ["faster", "fast", "more fast"], image: "assets/img/donkey-cow.webp", hint: "fast + er" },
+    { id: "l2-04", lesson: "2", mode: "mc", prompt: "The goat is ___ than the horse.", answer: "smaller", options: ["smaller", "small", "more small"], image: "assets/img/goat-horse.webp", hint: "small + er" },
+    { id: "l2-05", lesson: "2", mode: "mc", prompt: "Last weekend, it ___ sunny.", answer: "was", options: ["was", "were", "is"], image: "assets/img/beach.webp" },
+    { id: "l2-06", lesson: "2", mode: "mc", prompt: "The children ___ happy.", answer: "were", options: ["were", "was", "is"], image: "assets/img/beach.webp" },
+    { id: "l2-07", lesson: "2", mode: "tf", prompt: "True or False: The red car is bigger than the blue car.", answer: "True", image: "assets/img/cars.webp", hint: "The blue car is the small one." },
+    { id: "l2-08", lesson: "2", mode: "tf", prompt: "True or False: The green car is faster than the red car.", answer: "False", image: "assets/img/cars.webp", hint: "The red car is in front." },
+    { id: "l2-09", lesson: "2", mode: "tf", prompt: "True or False: The blue car is slower than the red car.", answer: "True", image: "assets/img/cars.webp", hint: "The red car is the fastest." },
+    { id: "l2-10", lesson: "2", mode: "tf", prompt: "True or False: The children were happy.", answer: "True", image: "assets/img/beach.webp" },
+    { id: "l2-11", lesson: "2", mode: "tf", prompt: "True or False: The boy was thirsty.", answer: "True", image: "assets/img/beach.webp", hint: "He has a big bottle of water." },
+    { id: "l2-12", lesson: "2", mode: "tf", prompt: "True or False: Mom and Dad were hot.", answer: "True", image: "assets/img/beach.webp" },
+    { id: "l2-13", lesson: "2", mode: "blank", prompt: "The monkey is ___ than the elephant. (small)", answer: "smaller", accept: ["smaller"], image: "assets/img/elephant-monkey.webp", hint: "small + er" },
+    { id: "l2-14", lesson: "2", mode: "blank", prompt: "The girl ___ hungry.", answer: "was", accept: ["was"], image: "assets/img/beach.webp" },
+    { id: "l2-15", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "The giraffe is taller than the zebra.", words: ["The", "giraffe", "is", "taller", "than", "the", "zebra."], image: "assets/img/giraffe-zebra.webp", hint: "Start with The giraffe." },
+    { id: "l2-16", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "It was sunny.", words: ["It", "was", "sunny."], image: "assets/img/beach.webp", hint: "Start with It." },
+    /* lesson 3 */
+    { id: "l3-01", lesson: "3", mode: "mc", prompt: "Which month comes after January?", answer: "February", options: ["February", "March", "December"], image: "assets/img/january.webp", hint: "Sing the song." },
+    { id: "l3-02", lesson: "3", mode: "mc", prompt: "Which month comes after May?", answer: "June", options: ["June", "July", "April"], image: "assets/img/may.webp" },
+    { id: "l3-03", lesson: "3", mode: "mc", prompt: "Which month comes before December?", answer: "November", options: ["November", "October", "January"], image: "assets/img/december.webp" },
+    { id: "l3-04", lesson: "3", mode: "mc", prompt: "How many months are in a year?", answer: "twelve", options: ["twelve", "ten", "eleven"], image: "assets/img/birthday.webp" },
+    { id: "l3-05", lesson: "3", mode: "mc", prompt: "When’s your birthday?", answer: "My birthday is in June.", options: ["My birthday is in June.", "I’m nine.", "It’s my birthday."], image: "assets/img/birthday.webp", hint: "Answer with a month." },
+    { id: "l3-06", lesson: "3", mode: "mc", prompt: "How old are you?", answer: "I’m nine.", options: ["I’m nine.", "My birthday is in June.", "I have nine."], image: "assets/img/max.webp", hint: "Answer with I’m." },
+    { id: "l3-07", lesson: "3", mode: "mc", prompt: "Which month comes after August?", answer: "September", options: ["September", "July", "October"], image: "assets/img/august.webp" },
+    { id: "l3-08", lesson: "3", mode: "tf", prompt: "True or False: March comes before April.", answer: "True", image: "assets/img/april.webp" },
+    { id: "l3-09", lesson: "3", mode: "tf", prompt: "True or False: There are twelve months in a year.", answer: "True", image: "assets/img/birthday.webp", hint: "The song says it." },
+    { id: "l3-10", lesson: "3", mode: "tf", prompt: "True or False: October comes after September.", answer: "True", image: "assets/img/october.webp", hint: "September, October …" },
+    { id: "l3-11", lesson: "3", mode: "blank", prompt: "My birthday is ___ June.", answer: "in", accept: ["in"], image: "assets/img/june.webp", hint: "Before a month: in." },
+    { id: "l3-12", lesson: "3", mode: "blank", prompt: "October, November, and ___.", answer: "December", accept: ["December"], image: "assets/img/december.webp", hint: "The last month." },
+    { id: "l3-13", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "When’s your birthday?", words: ["When’s", "your", "birthday?"], image: "assets/img/birthday.webp", hint: "Start with When’s." },
+    { id: "l3-14", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "My birthday is in May.", words: ["My", "birthday", "is", "in", "May."], image: "assets/img/may.webp", hint: "Start with My." },
+    /* lesson 4 */
+    { id: "l4-01", lesson: "4", mode: "mc", prompt: "ten + ten = ?", answer: "twenty", options: ["twenty", "thirty", "eleven"], image: "assets/img/num-10.webp", hint: "Count in tens." },
+    { id: "l4-02", lesson: "4", mode: "mc", prompt: "twenty + forty = ?", answer: "sixty", options: ["sixty", "fifty", "seventy"], image: "assets/img/num-10.webp", hint: "Count in tens." },
+    { id: "l4-03", lesson: "4", mode: "mc", prompt: "thirty + fifty = ?", answer: "eighty", options: ["eighty", "seventy", "ninety"], image: "assets/img/num-10.webp", hint: "Count in tens." },
+    { id: "l4-04", lesson: "4", mode: "mc", prompt: "ten + thirty = ?", answer: "forty", options: ["forty", "fourty", "fourteen"], image: "assets/img/num-10.webp", hint: "Count in tens." },
+    { id: "l4-05", lesson: "4", mode: "mc", prompt: "ninety + four = ?", answer: "ninety-four", options: ["ninety-four", "forty-nine", "ninety"], image: "assets/img/num-10.webp", hint: "Count in tens." },
+    { id: "l4-06", lesson: "4", mode: "mc", prompt: "fifty + nine = ?", answer: "fifty-nine", options: ["fifty-nine", "ninety-five", "fifty"], image: "assets/img/num-10.webp", hint: "Count in tens." },
+    { id: "l4-07", lesson: "4", mode: "mc", prompt: "seventy + thirty = ?", answer: "one hundred", options: ["one hundred", "ninety", "eighty"], image: "assets/img/num-10.webp", hint: "Count in tens." },
+    { id: "l4-08", lesson: "4", mode: "mc", prompt: "sixty + twenty = ?", answer: "eighty", options: ["eighty", "seventy", "ninety"], image: "assets/img/num-10.webp", hint: "Count in tens." },
+    { id: "l4-09", lesson: "4", mode: "mc", prompt: "thirty + eight = ?", answer: "thirty-eight", options: ["thirty-eight", "eighty-three", "thirty"], image: "assets/img/num-10.webp", hint: "Count in tens." },
+    { id: "l4-10", lesson: "4", mode: "mc", prompt: "Which is 50?", answer: "fifty", options: ["fifty", "fifteen", "five"] },
+    { id: "l4-11", lesson: "4", mode: "mc", prompt: "Which is 40?", answer: "forty", options: ["forty", "fourty", "fourteen"] },
+    { id: "l4-12", lesson: "4", mode: "mc", prompt: "Which is 60?", answer: "sixty", options: ["sixty", "sixteen", "six"] },
+    { id: "l4-13", lesson: "4", mode: "blank", prompt: "21 = twenty-___", answer: "one", accept: ["one"], image: "assets/img/num-20.webp" },
+    { id: "l4-14", lesson: "4", mode: "blank", prompt: "10, 20, 30, ___ (write the word)", answer: "forty", accept: ["forty"] },
+    { id: "l4-15", lesson: "4", mode: "scramble", prompt: "Put the words in order.", answer: "Ten plus ten is twenty.", image: "assets/img/num-20.webp", words: ["Ten", "plus", "ten", "is", "twenty."] },
+    /* mixed */
+    { id: "mx-01", lesson: "mix", mode: "mc", prompt: "Holly is seven. Leo is eleven. Leo is ___ than Holly.", answer: "older", options: ["older", "younger", "slower"], image: "assets/img/leo.webp" },
+    { id: "mx-02", lesson: "mix", mode: "mc", prompt: "How many cousins do Max and Holly have?", passage: "Max: Hello. I’m Max. I have a sister. Her name is Holly. She’s seven. We have two cousins. Their names are Amy and Leo.", answer: "two", options: ["two", "one", "three"], hint: "Amy and Leo." },
+    { id: "mx-03", lesson: "mix", mode: "mc", prompt: "ninety + ten = ?", answer: "one hundred", options: ["one hundred", "eighty", "ninety-ten"], image: "assets/img/num-100.webp", hint: "ten tens" },
+    { id: "mx-04", lesson: "mix", mode: "tf", prompt: "True or False: December is the last month of the year.", answer: "True", image: "assets/img/december.webp", hint: "October, November, and December." },
+    { id: "mx-05", lesson: "mix", mode: "tf", prompt: "True or False: The horse is bigger than the goat.", answer: "True", image: "assets/img/goat-horse.webp" },
+    { id: "mx-06", lesson: "mix", mode: "scramble", prompt: "Put the words in order.", answer: "Their names are Amy and Leo.", words: ["Their", "names", "are", "Amy", "and", "Leo."], image: "assets/img/cousins.webp", hint: "Start with Their." },
+  ];
 
   window.PEA_UNIT = {
     meta: { id: "ff3-starter-family-quilt", title: "The Family Quilt", titleWords: ["The Family", "Quilt"], course: "Family and Friends 3 · Starter", home: "../../Family-and-Friends.html#book-3" },
@@ -397,6 +393,6 @@
       how: "Answer the question. A right answer sews the next square on.",
       finish: "The quilt is finished!", cheerAll: "What a quilter!", cheerSome: "Nice sewing!",
     },
-    questions: Q,
+    questions: QUESTIONS,
   };
 })();

@@ -335,97 +335,6 @@
     },
   ];
 
-  /* ---------- questions ---------- */
-  const Q = [];
-  const mc = (id, lesson, prompt, options, extra = {}) => Q.push({ id, lesson, mode: "mc", prompt, answer: options[0], options, ...extra });
-  const tf = (id, lesson, prompt, ok, extra = {}) => Q.push({ id, lesson, mode: "tf", prompt: `True or False: ${prompt}`, answer: ok ? "True" : "False", ...extra });
-  const bl = (id, lesson, prompt, answer, extra = {}) => Q.push({ id, lesson, mode: "blank", prompt, answer, accept: [answer, ...(extra.alt || [])], ...extra });
-  const sc = (id, lesson, answer, extra = {}) => Q.push({ id, lesson, mode: "scramble", prompt: "Put the words in order.", answer, words: answer.split(" "), ...extra });
-
-  /* lesson 1 */
-  mc("l1-01", "1", "What is it?", ["read comics", "play chess", "skateboard"], { image: img("read-comics"), hint: "It’s a comic book." });
-  mc("l1-02", "1", "What is it?", ["do gymnastics", "take photos", "fish"], { image: img("gymnastics"), hint: "Look at the body." });
-  mc("l1-03", "1", "What is it?", ["play volleyball", "play basketball", "play chess"], { image: img("volleyball"), hint: "There is a net." });
-  mc("l1-04", "1", "What is it?", ["take photos", "skateboard", "read comics"], { image: img("take-photos"), hint: "Look at the camera." });
-  mc("l1-05", "1", "“Let’s go ___!” says Dad at the lake.", ["fishing", "fish", "to fish"], { image: img("story-1"), hint: "Let’s go + verb + ing." });
-  mc("l1-06", "1", "Who says “I don’t like fishing”?", ["Max", "Leo", "Amy"], { image: img("story-1"), hint: "Look at the start of the story." });
-  mc("l1-07", "1", "What does Amy like?", ["taking photos", "playing chess", "skateboarding"], { image: img("story-2"), hint: "Look at her camera." });
-  tf("l1-08", "1", "Max catches a fish.", true, { image: img("story-4"), hint: "Look at picture 4." });
-  tf("l1-09", "1", "At the end, Max wants to go home.", false, { image: img("story-6"), hint: "Max says: Can we stay?" });
-  mc("l1-10", "1", "“It’s time ___ lunch.”", ["for", "to", "at"], { image: img("story-5"), hint: "time for + noun." });
-  bl("l1-11", "1", "Write the word: Max says, “Can we ___?” (not go)", "stay", { image: img("story-6"), hint: "s _ _ y" });
-  sc("l1-12", "1", "Let’s go fishing!", { image: img("story-1"), hint: "Start with Let’s." });
-
-  /* lesson 2 */
-  mc("l2-01", "2", "I like ___ comics.", ["reading", "read", "reads"], { image: img("read-comics"), hint: "After like, add -ing." });
-  mc("l2-02", "2", "I don’t like ___.", ["fishing", "fish", "fishes"], { image: img("fish"), hint: "verb + ing" });
-  mc("l2-03", "2", "___ you like playing chess?", ["Do", "Does", "Is"], { image: img("chess"), hint: "you: Do" });
-  mc("l2-04", "2", "Do you like skateboarding? Yes, ___.", ["I do", "I does", "I am"], { image: img("skateboard"), hint: "Do …: Yes, I do." });
-  mc("l2-05", "2", "He ___ taking photos.", ["likes", "like", "liking"], { image: img("take-photos"), hint: "He: likes" });
-  mc("l2-06", "2", "She ___ playing chess.", ["doesn’t like", "don’t like", "doesn’t likes"], { image: img("chess"), hint: "She: doesn’t like" });
-  mc("l2-07", "2", "They ___ playing volleyball.", ["like", "likes", "doesn’t like"], { image: img("volleyball"), hint: "They: like" });
-  tf("l2-08", "2", "“I like fishing.” is correct.", true, { image: img("fish") });
-  tf("l2-09", "2", "“He like skateboarding.” is correct.", false, { image: img("skateboard"), hint: "He: likes" });
-  bl("l2-10", "2", "Write the -ing word: take becomes ___", "taking", { image: img("take-photos"), hint: "Drop the e." });
-  sc("l2-11", "2", "Do you like playing chess?", { image: img("chess") });
-  sc("l2-12", "2", "She doesn’t like fishing.", { image: img("fish") });
-
-  /* lesson 3 (the chart: Alex yes yes no, Max yes no yes, Jack yes yes yes, Lee no yes no; fishing, skateboarding, basketball) */
-  mc("l3-01", "3", "Does Alex like fishing?", ["Yes, he does.", "No, he doesn’t.", "Yes, he do."], { image: img("alex"), hint: "Look at the chart." });
-  mc("l3-02", "3", "Does Max like skateboarding?", ["No, he doesn’t.", "Yes, he does.", "No, he don’t."], { image: img("max"), hint: "Look at the chart." });
-  mc("l3-03", "3", "Does Lee like playing basketball?", ["No, he doesn’t.", "Yes, he does.", "Yes, he is."], { image: img("lee"), hint: "Look at the chart." });
-  mc("l3-04", "3", "Who does not like fishing?", ["Lee", "Alex", "Jack"], { image: img("lee"), hint: "Look at the chart." });
-  mc("l3-05", "3", "___ he like playing basketball?", ["Does", "Do", "Is"], { image: img("basketball") });
-  mc("l3-06", "3", "Does she like ___ pictures?", ["drawing", "draw", "draws"], { image: img("draw"), hint: "like + verb + ing" });
-  tf("l3-07", "3", "Jack likes skateboarding.", true, { image: img("jack") });
-  tf("l3-08", "3", "Max likes playing basketball.", true, { image: img("max") });
-  mc("l3-09", "3", "In the song: “I’m happy it’s the ___!”", ["weekend", "morning", "lesson"], { image: img("song") });
-  tf("l3-10", "3", "In the song, Dad likes fishing.", true, { image: img("song") });
-  bl("l3-11", "3", "Write: No, he does not = No, he ___.", "doesn’t", { image: img("max"), alt: ["doesn't"] });
-  sc("l3-12", "3", "Does he like playing tennis?", { image: img("tennis") });
-
-  /* lesson 4 */
-  mc("l4-01", "4", "What is it?", ["kite", "kit", "kit e"], { image: img("kite"), hint: "Magic e." });
-  mc("l4-02", "4", "What is it?", ["cube", "cub", "cute"], { image: img("cube") });
-  mc("l4-03", "4", "What is it?", ["rope", "ripe", "rop"], { image: img("rope") });
-  mc("l4-04", "4", "Which word has a_e?", ["face", "kite", "rope"], { image: img("face") });
-  mc("l4-05", "4", "Which word has i_e?", ["bike", "space", "stone"], { image: img("bike") });
-  mc("l4-06", "4", "Which word has u_e?", ["June", "kite", "face"], { image: img("june") });
-  tf("l4-07", "4", "The e in “stone” is silent.", true, { image: img("stone") });
-  tf("l4-08", "4", "“space” has o_e.", false, { image: img("space"), hint: "Look: sp-a-c-e." });
-  bl("l4-09", "4", "Complete: k_t_ (i_e) = ___", "kite", { image: img("kite") });
-  bl("l4-10", "4", "Complete: f_c_ (a_e) = ___", "face", { image: img("face") });
-  bl("l4-11", "4", "Complete: st_n_ (o_e) = ___", "stone", { image: img("stone") });
-  sc("l4-12", "4", "Fly a kite in June!", { image: img("kite") });
-
-  /* lesson 5 */
-  mc("l5-01", "5", "What does Kelly like?", ["playing the guitar and shopping", "cooking and painting", "playing chess"], { image: img("kelly") });
-  mc("l5-02", "5", "Where is Nuria from?", ["Spain", "Mexico", "the U.S.A."], { image: img("nuria") });
-  mc("l5-03", "5", "What does Carlos play?", ["the piano", "the guitar", "volleyball"], { image: img("carlos") });
-  mc("l5-04", "5", "Who likes visiting family?", ["Carlos", "Kelly", "Nuria"], { image: img("visit-family") });
-  mc("l5-05", "5", "She likes ___ and ___. (cook, paint)", ["cooking, painting", "cook, paint", "cooks, paints"], { image: img("paint") });
-  mc("l5-06", "5", "What is it?", ["play the piano", "play the guitar", "play volleyball"], { image: img("piano") });
-  tf("l5-07", "5", "Nuria likes shopping.", false, { image: img("nuria"), hint: "Read: I don’t like shopping." });
-  tf("l5-08", "5", "Kelly doesn’t like cooking.", true, { image: img("kelly") });
-  tf("l5-09", "5", "Carlos is from Mexico.", true, { image: img("carlos") });
-  mc("l5-10", "5", "Does Kelly like playing the guitar?", ["Yes, she does.", "No, she doesn’t.", "Yes, she do."], { image: img("guitar") });
-  bl("l5-11", "5", "Write: I like ___ (shop).", "shopping", { image: img("shop"), hint: "shop: double p" });
-  sc("l5-12", "5", "I like visiting family.", { image: img("visit-family") });
-
-  /* lesson 6 */
-  mc("l6-01", "6", "What does Ivan like?", ["playing soccer", "cooking", "playing chess"], { image: img("ivan") });
-  mc("l6-02", "6", "What does Mai like?", ["cooking", "fishing", "playing soccer"], { image: img("mai") });
-  mc("l6-03", "6", "What does Mike like?", ["fishing", "playing chess", "cooking"], { image: img("mike") });
-  mc("l6-04", "6", "Who likes playing chess?", ["Tina", "Ivan", "Mai"], { image: img("tina") });
-  mc("l6-05", "6", "Short form: He is", ["He’s", "He’re", "Hes"], { image: img("pen-pal") });
-  mc("l6-06", "6", "Short form: They are", ["They’re", "They’s", "Theyre"], { image: img("pen-pal") });
-  mc("l6-07", "6", "Short form: does not", ["doesn’t", "don’t", "doesnt"], { image: img("email") });
-  tf("l6-08", "6", "isn’t = is not", true, { image: img("email") });
-  tf("l6-09", "6", "Mike likes cooking.", false, { image: img("mike"), hint: "Mike likes fishing." });
-  bl("l6-10", "6", "Write the short form: are not = ___", "aren’t", { image: img("pen-pal"), alt: ["aren't"] });
-  bl("l6-11", "6", "Write the short form: do not = ___", "don’t", { image: img("email"), alt: ["don't"] });
-  sc("l6-12", "6", "I write to my pen pal.", { image: img("email") });
-
   /* ---------- big review ---------- */
   const collectItems = [
     ["read comics", "đọc truyện tranh", "read-comics"], ["skateboard", "trượt ván", "skateboard"], ["play chess", "chơi cờ vua", "chess"],
@@ -433,6 +342,88 @@
     ["draw pictures", "vẽ tranh", "draw"], ["play the guitar", "chơi ghi-ta", "guitar"], ["cook", "nấu ăn", "cook"],
     ["paint", "vẽ màu", "paint"], ["play soccer", "đá bóng", "soccer"], ["kite", "con diều", "kite"],
   ].map(([word, vi, image]) => ({ word, vi, image: img(image) }));
+
+  /* ---------- questions: one per line. Any question about a reading or a story carries its text in `passage` ---------- */
+  const QUESTIONS = [
+    /* lesson 1 */
+    { id: "l1-01", lesson: "1", mode: "mc", prompt: "What is it?", answer: "read comics", options: ["read comics", "play chess", "skateboard"], image: "assets/img/read-comics.webp", hint: "It’s a comic book." },
+    { id: "l1-02", lesson: "1", mode: "mc", prompt: "What is it?", answer: "do gymnastics", options: ["do gymnastics", "take photos", "fish"], image: "assets/img/gymnastics.webp", hint: "Look at the body." },
+    { id: "l1-03", lesson: "1", mode: "mc", prompt: "What is it?", answer: "play volleyball", options: ["play volleyball", "play basketball", "play chess"], image: "assets/img/volleyball.webp", hint: "There is a net." },
+    { id: "l1-04", lesson: "1", mode: "mc", prompt: "What is it?", answer: "take photos", options: ["take photos", "skateboard", "read comics"], image: "assets/img/take-photos.webp", hint: "Look at the camera." },
+    { id: "l1-05", lesson: "1", mode: "mc", prompt: "What does Dad want to do?", passage: "Dad: Let’s go fishing! Leo: Great! I like fishing. Max: I don’t like fishing.", answer: "go fishing", options: ["go fishing", "go home", "take photos"], hint: "Let’s …" },
+    { id: "l1-06", lesson: "1", mode: "mc", prompt: "Who doesn’t like fishing?", passage: "Dad: Let’s go fishing! Leo: Great! I like fishing. Max: I don’t like fishing.", answer: "Max", options: ["Max", "Leo", "Dad"], hint: "Read all the names." },
+    { id: "l1-07", lesson: "1", mode: "mc", prompt: "What does Amy like?", passage: "Amy: Look, Max! I like taking photos. Max: You can take my photo.", answer: "taking photos", options: ["taking photos", "playing chess", "skateboarding"], hint: "Look at her camera." },
+    { id: "l1-08", lesson: "1", mode: "mc", prompt: "What does Max get?", passage: "Max: Oh! Help! Help! Dad: You can do it, Max! Max: Wow! Look at my fish! Amy: Great! Smile for a photo!", answer: "a fish", options: ["a fish", "a photo", "a comic"], hint: "Look at my …!" },
+    { id: "l1-09", lesson: "1", mode: "tf", prompt: "True or False: At the end, Max wants to stay.", passage: "Dad: Time to go home. Max: Can we stay? I like fishing now!", answer: "True", hint: "Read what Max says." },
+    { id: "l1-10", lesson: "1", mode: "mc", prompt: "It’s time ___ lunch.", answer: "for", options: ["for", "to", "at"] },
+    { id: "l1-11", lesson: "1", mode: "blank", prompt: "I don’t want to go home. Can we ___? (ở lại)", answer: "stay", hint: "It starts with st.", accept: ["stay"] },
+    { id: "l1-12", lesson: "1", mode: "scramble", prompt: "Put the words in order.", answer: "Let’s go fishing!", words: ["Let’s", "go", "fishing!"], image: "assets/img/story-1.webp", hint: "Start with Let’s." },
+    /* lesson 2 */
+    { id: "l2-01", lesson: "2", mode: "mc", prompt: "I like ___ comics.", answer: "reading", options: ["reading", "read", "reads"], image: "assets/img/read-comics.webp", hint: "After like, add -ing." },
+    { id: "l2-02", lesson: "2", mode: "mc", prompt: "I don’t like ___.", answer: "fishing", options: ["fishing", "fish", "fishes"], image: "assets/img/fish.webp", hint: "verb + ing" },
+    { id: "l2-03", lesson: "2", mode: "mc", prompt: "___ you like playing chess?", answer: "Do", options: ["Do", "Does", "Is"], image: "assets/img/chess.webp", hint: "you: Do" },
+    { id: "l2-04", lesson: "2", mode: "mc", prompt: "Do you like skateboarding? Yes, ___.", answer: "I do", options: ["I do", "I does", "I am"], image: "assets/img/skateboard.webp" },
+    { id: "l2-05", lesson: "2", mode: "mc", prompt: "He ___ taking photos.", answer: "likes", options: ["likes", "like", "liking"], image: "assets/img/take-photos.webp" },
+    { id: "l2-06", lesson: "2", mode: "mc", prompt: "She ___ playing chess.", answer: "doesn’t like", options: ["doesn’t like", "don’t like", "doesn’t likes"], image: "assets/img/chess.webp" },
+    { id: "l2-07", lesson: "2", mode: "mc", prompt: "They ___ playing volleyball.", answer: "like", options: ["like", "likes", "doesn’t like"], image: "assets/img/volleyball.webp" },
+    { id: "l2-08", lesson: "2", mode: "mc", prompt: "Which one is right?", answer: "I like fishing.", options: ["I like fishing.", "I liking fish.", "I likes fishing."], image: "assets/img/fish.webp" },
+    { id: "l2-09", lesson: "2", mode: "mc", prompt: "Which one is right?", answer: "He likes skateboarding.", options: ["He likes skateboarding.", "He like skateboarding.", "He likes skateboard."], image: "assets/img/skateboard.webp", hint: "he → likes + -ing" },
+    { id: "l2-10", lesson: "2", mode: "blank", prompt: "Write the -ing word: take becomes ___", answer: "taking", accept: ["taking"], image: "assets/img/take-photos.webp", hint: "Drop the e." },
+    { id: "l2-11", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "Do you like playing chess?", words: ["Do", "you", "like", "playing", "chess?"], image: "assets/img/chess.webp" },
+    { id: "l2-12", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "She doesn’t like fishing.", words: ["She", "doesn’t", "like", "fishing."], image: "assets/img/fish.webp" },
+    /* lesson 3 */
+    { id: "l3-01", lesson: "3", mode: "mc", prompt: "Does Alex like fishing?", passage: "Alex likes fishing and playing chess. He doesn’t like skateboarding.", answer: "Yes, he does.", options: ["Yes, he does.", "No, he doesn’t.", "Yes, he do."], hint: "Find the word fishing." },
+    { id: "l3-02", lesson: "3", mode: "mc", prompt: "Does Max like skateboarding?", passage: "Max likes playing basketball. He doesn’t like skateboarding.", answer: "No, he doesn’t.", options: ["No, he doesn’t.", "Yes, he does.", "No, he don’t."], hint: "Find the word skateboarding." },
+    { id: "l3-03", lesson: "3", mode: "mc", prompt: "Does Lee like playing basketball?", passage: "Lee likes skateboarding. He doesn’t like fishing or playing basketball.", answer: "No, he doesn’t.", options: ["No, he doesn’t.", "Yes, he does.", "Yes, he is."], hint: "Find the word basketball." },
+    { id: "l3-04", lesson: "3", mode: "mc", prompt: "Who doesn’t like fishing?", passage: "Alex and Jack like fishing. Lee doesn’t like fishing. He likes skateboarding.", answer: "Lee", options: ["Lee", "Alex", "Jack"] },
+    { id: "l3-05", lesson: "3", mode: "mc", prompt: "___ he like playing basketball?", answer: "Does", options: ["Does", "Do", "Is"], image: "assets/img/basketball.webp" },
+    { id: "l3-06", lesson: "3", mode: "mc", prompt: "Does she like ___ pictures?", answer: "drawing", options: ["drawing", "draw", "draws"], image: "assets/img/draw.webp", hint: "like + verb + ing" },
+    { id: "l3-07", lesson: "3", mode: "tf", prompt: "True or False: Jack likes skateboarding.", passage: "Jack likes skateboarding and fishing. He doesn’t like playing basketball.", answer: "True" },
+    { id: "l3-08", lesson: "3", mode: "tf", prompt: "True or False: Max likes playing basketball.", passage: "Max likes playing basketball. He doesn’t like skateboarding.", answer: "True" },
+    { id: "l3-09", lesson: "3", mode: "mc", prompt: "I don’t go to school on Saturday and Sunday. It’s the ___!", answer: "weekend", options: ["weekend", "morning", "picnic"] },
+    { id: "l3-10", lesson: "3", mode: "mc", prompt: "What does Dad like?", passage: "I like playing chess. I like taking photos. My dad likes fishing, yes!", answer: "fishing", options: ["fishing", "playing tennis", "taking photos"], hint: "Find the word dad." },
+    { id: "l3-11", lesson: "3", mode: "blank", prompt: "Write: No, he does not = No, he ___.", answer: "doesn’t", accept: ["doesn’t", "doesn't"], image: "assets/img/max.webp", alt: ["doesn't"] },
+    { id: "l3-12", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "Does he like playing tennis?", words: ["Does", "he", "like", "playing", "tennis?"], image: "assets/img/tennis.webp" },
+    /* lesson 4 */
+    { id: "l4-01", lesson: "4", mode: "mc", prompt: "What is it?", answer: "kite", options: ["kite", "kit", "kit e"], image: "assets/img/kite.webp", hint: "Magic e." },
+    { id: "l4-02", lesson: "4", mode: "mc", prompt: "What is it?", answer: "cube", options: ["cube", "cub", "cute"], image: "assets/img/cube.webp" },
+    { id: "l4-03", lesson: "4", mode: "mc", prompt: "What is it?", answer: "rope", options: ["rope", "ripe", "rop"], image: "assets/img/rope.webp" },
+    { id: "l4-04", lesson: "4", mode: "mc", prompt: "Which word has a_e?", answer: "face", options: ["face", "kite", "rope"], image: "assets/img/face.webp" },
+    { id: "l4-05", lesson: "4", mode: "mc", prompt: "Which word has i_e?", answer: "bike", options: ["bike", "space", "stone"], image: "assets/img/bike.webp" },
+    { id: "l4-06", lesson: "4", mode: "mc", prompt: "Which word has u_e?", answer: "June", options: ["June", "kite", "face"], image: "assets/img/june.webp" },
+    { id: "l4-07", lesson: "4", mode: "mc", prompt: "Which letter is quiet in “stone”?", answer: "e", options: ["e", "o", "t"], image: "assets/img/stone.webp", hint: "We don’t say it." },
+    { id: "l4-08", lesson: "4", mode: "mc", prompt: "Which word has o_e?", answer: "rope", options: ["rope", "space", "cube"], hint: "r-o-p-e" },
+    { id: "l4-09", lesson: "4", mode: "blank", prompt: "Complete: k_t_ (i_e) = ___", answer: "kite", accept: ["kite"], image: "assets/img/kite.webp" },
+    { id: "l4-10", lesson: "4", mode: "blank", prompt: "Complete: f_c_ (a_e) = ___", answer: "face", accept: ["face"], image: "assets/img/face.webp" },
+    { id: "l4-11", lesson: "4", mode: "blank", prompt: "Complete: st_n_ (o_e) = ___", answer: "stone", accept: ["stone"], image: "assets/img/stone.webp" },
+    { id: "l4-12", lesson: "4", mode: "scramble", prompt: "Put the words in order.", answer: "Fly a kite in June!", words: ["Fly", "a", "kite", "in", "June!"], image: "assets/img/kite.webp" },
+    /* lesson 5 */
+    { id: "l5-01", lesson: "5", mode: "mc", prompt: "What does Kelly like?", passage: "Kelly: Hi! I’m Kelly. I’m from the U.S.A. I like playing the guitar and shopping. I don’t like cooking.", answer: "playing the guitar and shopping", options: ["playing the guitar and shopping", "cooking and painting", "playing chess"] },
+    { id: "l5-02", lesson: "5", mode: "mc", prompt: "Where is Nuria from?", passage: "Nuria: Hello! I’m Nuria. I’m from Spain. I like cooking and painting. I don’t like shopping.", answer: "Spain", options: ["Spain", "Mexico", "the U.S.A."] },
+    { id: "l5-03", lesson: "5", mode: "mc", prompt: "What does Carlos play?", passage: "Carlos: Hi! My name’s Carlos. I’m from Mexico. I like playing the piano. At the weekend, I like visiting family.", answer: "the piano", options: ["the piano", "the guitar", "volleyball"] },
+    { id: "l5-04", lesson: "5", mode: "mc", prompt: "Who likes visiting family?", passage: "Kelly: Hi! I’m Kelly. I’m from the U.S.A. I like playing the guitar and shopping. I don’t like cooking. Nuria: Hello! I’m Nuria. I’m from Spain. I like cooking and painting. I don’t like shopping. Carlos: Hi! My name’s Carlos. I’m from Mexico. I like playing the piano. At the weekend, I like visiting family.", answer: "Carlos", options: ["Carlos", "Kelly", "Nuria"] },
+    { id: "l5-05", lesson: "5", mode: "mc", prompt: "She likes ___ and ___. (cook, paint)", answer: "cooking, painting", options: ["cooking, painting", "cook, paint", "cooks, paints"], image: "assets/img/paint.webp" },
+    { id: "l5-06", lesson: "5", mode: "mc", prompt: "What is it?", answer: "play the piano", options: ["play the piano", "play the guitar", "play volleyball"], image: "assets/img/piano.webp" },
+    { id: "l5-07", lesson: "5", mode: "tf", prompt: "True or False: Nuria likes shopping.", passage: "Nuria: Hello! I’m Nuria. I’m from Spain. I like cooking and painting. I don’t like shopping.", answer: "False", image: "assets/img/nuria.webp", hint: "Read: I don’t like shopping." },
+    { id: "l5-08", lesson: "5", mode: "tf", prompt: "True or False: Kelly doesn’t like cooking.", passage: "Kelly: Hi! I’m Kelly. I’m from the U.S.A. I like playing the guitar and shopping. I don’t like cooking.", answer: "True", image: "assets/img/kelly.webp" },
+    { id: "l5-09", lesson: "5", mode: "tf", prompt: "True or False: Carlos is from Mexico.", passage: "Carlos: Hi! My name’s Carlos. I’m from Mexico. I like playing the piano. At the weekend, I like visiting family.", answer: "True", image: "assets/img/carlos.webp" },
+    { id: "l5-10", lesson: "5", mode: "mc", prompt: "Does Kelly like playing the guitar?", passage: "Kelly: Hi! I’m Kelly. I’m from the U.S.A. I like playing the guitar and shopping. I don’t like cooking.", answer: "Yes, she does.", options: ["Yes, she does.", "No, she doesn’t.", "Yes, she do."], image: "assets/img/guitar.webp" },
+    { id: "l5-11", lesson: "5", mode: "blank", prompt: "Write: I like ___ (shop).", answer: "shopping", accept: ["shopping"], image: "assets/img/shop.webp", hint: "shop: double p" },
+    { id: "l5-12", lesson: "5", mode: "scramble", prompt: "Put the words in order.", answer: "I like visiting family.", words: ["I", "like", "visiting", "family."], image: "assets/img/visit-family.webp" },
+    /* lesson 6 */
+    { id: "l6-01", lesson: "6", mode: "mc", prompt: "What does Ivan like?", passage: "Hi Ivan! What do you like doing? — I like playing soccer. It’s great!", answer: "playing soccer", options: ["playing soccer", "cooking", "playing chess"] },
+    { id: "l6-02", lesson: "6", mode: "mc", prompt: "What does Mai like?", passage: "Mai, what do you like doing? — I like cooking with my mum.", answer: "cooking", options: ["cooking", "fishing", "playing soccer"] },
+    { id: "l6-03", lesson: "6", mode: "mc", prompt: "Who does Mike go fishing with?", passage: "And you, Mike? — I like fishing with my dad at the weekend.", answer: "his dad", options: ["his dad", "his mum", "his friend"] },
+    { id: "l6-04", lesson: "6", mode: "mc", prompt: "Does Tina like playing chess?", passage: "Tina, do you like playing chess? — Yes, I do. I love it!", answer: "Yes, she does.", options: ["Yes, she does.", "No, she doesn’t.", "Yes, he does."] },
+    { id: "l6-05", lesson: "6", mode: "mc", prompt: "Short form: He is", answer: "He’s", options: ["He’s", "He’re", "Hes"], image: "assets/img/pen-pal.webp" },
+    { id: "l6-06", lesson: "6", mode: "mc", prompt: "Short form: They are", answer: "They’re", options: ["They’re", "They’s", "Theyre"], image: "assets/img/pen-pal.webp" },
+    { id: "l6-07", lesson: "6", mode: "mc", prompt: "Short form: does not", answer: "doesn’t", options: ["doesn’t", "don’t", "doesnt"], image: "assets/img/email.webp" },
+    { id: "l6-08", lesson: "6", mode: "mc", prompt: "It is not my email. It ___ my email.", answer: "isn’t", options: ["isn’t", "aren’t", "don’t"], image: "assets/img/email.webp", hint: "is + not" },
+    { id: "l6-09", lesson: "6", mode: "mc", prompt: "When does Mike go fishing?", passage: "Mike: I like fishing with my dad at the weekend.", answer: "at the weekend", options: ["at the weekend", "every morning", "in winter"] },
+    { id: "l6-10", lesson: "6", mode: "blank", prompt: "Write the short form: are not = ___", answer: "aren’t", accept: ["aren’t", "aren't"], image: "assets/img/pen-pal.webp", alt: ["aren't"] },
+    { id: "l6-11", lesson: "6", mode: "blank", prompt: "Write the short form: do not = ___", answer: "don’t", accept: ["don’t", "don't"], image: "assets/img/email.webp", alt: ["don't"] },
+    { id: "l6-12", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "I write to my pen pal.", words: ["I", "write", "to", "my", "pen", "pal."], image: "assets/img/email.webp" },
+  ];
 
   window.PEA_UNIT = {
     meta: { id: "ff3-unit2-picnic-trail", title: "Picnic Trail", titleWords: ["Picnic", "Trail"], course: "Family and Friends 3, Unit 2", home: "https://pea-review-library.phuthanhtg1202.workers.dev/" },
@@ -470,6 +461,6 @@
       again: "Walk again", againVi: "Đi lại", how: "Answer a question to put a sticker on the blanket.", finish: "See my blanket",
       cheerAll: "Amazing walker!", cheerSome: "Nice walking!",
     },
-    questions: Q,
+    questions: QUESTIONS,
   };
 })();

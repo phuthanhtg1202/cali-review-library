@@ -430,119 +430,107 @@
     },
   ];
 
-  /* ---------- questions ---------- */
-  const Q = [];
-  const add = (lesson, mode, prompt, answer, more = {}) => Q.push({ id: `l${lesson}-${String(Q.filter((q) => q.lesson === lesson).length + 1).padStart(2, "0")}`, lesson, mode, prompt, answer, ...more });
-  const mc = (l, prompt, answer, options, more) => add(l, "mc", prompt, answer, { options, ...more });
-  const tf = (l, prompt, answer, more) => add(l, "tf", `True or False: ${prompt}`, answer ? "True" : "False", more);
-  const blank = (l, prompt, answer, accept, more) => add(l, "blank", prompt, answer, { accept, ...more });
-  const scr = (l, answer, more) => add(l, "scramble", "Put the words in order.", answer, { words: answer.split(" "), ...more });
-
-  // Lesson 1
-  mc("1", "What’s this?", "violin", ["violin", "guitar", "trumpet"], { image: img("violin") });
-  mc("1", "What’s this?", "drums", ["drums", "recorder", "stage"], { image: img("drums") });
-  mc("1", "What’s this?", "trumpet", ["trumpet", "violin", "program"], { image: img("trumpet") });
-  mc("1", "What’s this?", "recorder", ["recorder", "drums", "audience"], { image: img("recorder") });
-  mc("1", "The people who watch a concert are the ___.", "audience", ["audience", "stage", "program"], { image: img("audience") });
-  mc("1", "The players stand on the ___.", "stage", ["stage", "audience", "concert"], { image: img("stage") });
-  mc("1", "A paper that tells you the music at a concert is a ___.", "program", ["program", "recorder", "cheer"], { image: img("program") });
-  mc("1", "Violins, drums and trumpets are ___.", "instruments", ["instruments", "audiences", "concerts"], { image: img("instruments") });
-  tf("1", "Amy and Leo had a concert at their house in Australia.", true, { image: img("story-1") });
-  tf("1", "Amy played the guitar.", false, { hint: "It isn’t a guitar. It’s a violin!", image: img("story-3") });
-  tf("1", "Leo played the drums.", true, { image: img("story-2") });
-  mc("1", "A violin is much ___ than a guitar.", "smaller", ["smaller", "bigger", "small"], { image: img("story-4") });
-  mc("1", "What’s Max’s idea?", "Let’s have a concert here!", ["Let’s have a concert here!", "Let’s go to Australia!", "Let’s play the guitar!"], { image: img("story-5") });
-  blank("1", "Let’s ___ a concert! (have)", "have", ["have"]);
-  scr("1", "Two years ago, we had a concert.");
-
-  // Lesson 2
-  mc("2", "We ___ a concert at our house.", "had", ["had", "have", "has"], { image: img("had-concert") });
-  mc("2", "All our friends ___ there.", "were", ["were", "was", "is"], { image: img("friends-there") });
-  mc("2", "Everyone ___ great.", "was", ["was", "were", "are"], { image: img("everyone-great") });
-  mc("2", "Mom ___ the piano.", "played", ["played", "plaied", "play"], { image: img("mom-piano") });
-  mc("2", "The audience ___ and cheered.", "clapped", ["clapped", "claped", "clap"], { image: img("audience-clapped") });
-  mc("2", "Tom ___ the trumpet.", "tried", ["tried", "tryed", "try"], { image: img("tom-trumpet") });
-  mc("2", "The concert ___ at home.", "was", ["was", "were", "had"]);
-  mc("2", "Kate and James ___ on stage first.", "were", ["were", "was", "had"], { image: img("stage") });
-  tf("2", "“They was on stage.” is right.", false, { hint: "They → were." });
-  tf("2", "The past of have is had.", true);
-  tf("2", "clap → clapped", true);
-  blank("2", "The audience ___ the concert. (enjoy)", "enjoyed", ["enjoyed"]);
-  blank("2", "Leo ___ the drums. (play)", "played", ["played"], { image: img("drums") });
-  scr("2", "All our friends were there.");
-  scr("2", "The audience clapped and cheered.");
-
-  // Lesson 3
-  mc("3", "The day before today is ___.", "yesterday", ["yesterday", "last night", "two weeks ago"], { image: img("time-yesterday") });
-  mc("3", "We had a concert last ___.", "week", ["week", "day", "ago"], { image: img("time-last-week") });
-  mc("3", "Five days ___, Jane had a party.", "ago", ["ago", "last", "yesterday"], { image: img("time-five-days") });
-  mc("3", "___ night, I played my drums.", "Last", ["Last", "Ago", "Yesterday"], { image: img("time-last-night") });
-  mc("3", "Look at Lucy’s calendar. When was her birthday?", "yesterday", ["yesterday", "last week", "four weeks ago"], { image: img("lucy-birthday") });
-  mc("3", "Look at Lucy’s calendar. When was the family concert?", "last week", ["last week", "yesterday", "four weeks ago"], { image: img("lucy-concert") });
-  mc("3", "When did Lucy have dinner at Grandma’s house?", "four weeks ago", ["four weeks ago", "five days ago", "last night"], { image: img("lucy-dinner") });
-  mc("3", "Which sentence is right?", "We had a party two weeks ago.", ["We had a party two weeks ago.", "We had a party ago two weeks.", "We had a party two ago weeks."]);
-  tf("3", "Time words can go at the start or the end of a sentence.", true);
-  tf("3", "Lucy was nine on her birthday.", false, { hint: "She was ten.", image: img("lucy-birthday") });
-  tf("3", "Lucy played her recorder at the concert.", true, { image: img("lucy-concert") });
-  blank("3", "My birthday was ___. (the day before today)", "yesterday", ["yesterday"]);
-  scr("3", "Last night, I played my drums.");
-  scr("3", "We had a concert last week.");
-
-  // Lesson 4
-  mc("4", "Which word has long i?", "light", ["light", "boat", "room"], { image: img("light"), speak: "light" });
-  mc("4", "Which word has long o?", "boat", ["boat", "bike", "blue"], { image: img("boat"), speak: "boat" });
-  mc("4", "Which word has long u?", "flute", ["flute", "coat", "cry"], { image: img("flute"), speak: "flute" });
-  mc("4", "Which is different? moon, room, blue, sky", "sky", ["sky", "moon", "room", "blue"], { hint: "sky has long i." });
-  mc("4", "Which is different? light, smile, soap, cry", "soap", ["soap", "light", "smile", "cry"], { hint: "soap has long o." });
-  mc("4", "Which is different? bone, elbow, snow, moon", "moon", ["moon", "bone", "elbow", "snow"], { hint: "moon has long u." });
-  mc("4", "Which is different? dry, boat, like, night", "boat", ["boat", "dry", "like", "night"], { hint: "boat has long o." });
-  mc("4", "What’s this?", "coat", ["coat", "boat", "room"], { image: img("coat") });
-  mc("4", "What’s this?", "moon", ["moon", "light", "flute"], { image: img("moon") });
-  tf("4", "In cry, the y says long i.", true, { image: img("cry") });
-  tf("4", "blow and blue have the same vowel sound.", false, { hint: "blow has long o; blue has long u." });
-  blank("4", "b___t (you can sail in it)", "oa", ["oa", "boat"], { image: img("boat") });
-  blank("4", "l___t (it shines)", "igh", ["igh", "light"], { image: img("light") });
-
-  // Lesson 5
-  mc("5", "Where is the concert?", "In the park.", ["In the park.", "At school.", "At home."], { image: img("park-concert") });
-  mc("5", "What is making a clanging sound?", "The cymbals.", ["The cymbals.", "The drums.", "The flutes."], { image: img("cymbals") });
-  mc("5", "What is making a banging sound?", "The drums.", ["The drums.", "The violins.", "The cymbals."], { image: img("drums") });
-  mc("5", "When do people clap and cheer?", "At the end of each piece of music.", ["At the end of each piece of music.", "Before the concert.", "When they eat."], { image: img("crowd") });
-  mc("5", "What happens near the end of the concert?", "Fireworks shoot into the sky.", ["Fireworks shoot into the sky.", "The orchestra goes home.", "It starts to rain."], { image: img("fireworks") });
-  mc("5", "What do they eat on the picnic blanket?", "cookies, cakes and sandwiches", ["cookies, cakes and sandwiches", "pizza and fries", "rice and fish"], { image: img("picnic") });
-  mc("5", "What’s this?", "orchestra", ["orchestra", "crowd", "picnic"], { image: img("orchestra") });
-  mc("5", "What’s this?", "flashlight", ["flashlight", "fireworks", "cymbals"], { image: img("flashlight") });
-  tf("5", "The concert is in the morning.", false, { hint: "It goes on into the evening, when the sky is dark." });
-  tf("5", "Little flashlights shine in the park.", true, { image: img("flashlight") });
-  tf("5", "The child wants to go home early.", false, { hint: "“I want to stay.”" });
-  blank("5", "Many people together are a ___.", "crowd", ["crowd"], { image: img("crowd") });
-  scr("5", "We hear the cymbals clang.");
-
-  // Lesson 6
-  mc("6", "Can she play the piano? Yes, she ___.", "can", ["can", "does", "is"], { image: img("piano") });
-  mc("6", "Does she like pop music? No, she ___.", "doesn’t", ["doesn’t", "can’t", "isn’t"], { image: img("pop-music") });
-  mc("6", "___ she like classical music?", "Does", ["Does", "Can", "Is"], { image: img("classical-music") });
-  mc("6", "Look at the table. Who can play the drums?", "Liz", ["Liz", "Mary", "Susan"], { image: img("drums") });
-  mc("6", "She can’t play the piano. She likes classical music. Who is it?", "Susan", ["Susan", "Pam", "Mary"], { image: img("susan") });
-  mc("6", "Which -ing word is spelled right?", "clapping", ["clapping", "claping", "clappping"]);
-  mc("6", "Which -ing word is spelled right?", "playing", ["playing", "playying", "plaing"]);
-  mc("6", "When are Sandy’s piano lessons?", "on Fridays", ["on Fridays", "on Mondays", "last week"], { image: img("listen-piano") });
-  tf("6", "The music festival was last month.", true, { image: img("listen-festival") });
-  tf("6", "drink → drinkking", false, { hint: "Two last consonants: drinking." });
-  tf("6", "tap → tapping", true, { image: img("tapping") });
-  blank("6", "stop + ing = ___", "stopping", ["stopping"], { image: img("stopping") });
-  blank("6", "watch + ing = ___", "watching", ["watching"]);
-  scr("6", "Can she play the piano?");
-  scr("6", "Does she like classical music?");
-
-  // mixed
-  const mix = (mode, prompt, answer, more) => Q.push({ id: `mix-${String(Q.filter((q) => q.lesson === "mix").length + 1).padStart(2, "0")}`, lesson: "mix", mode, prompt, answer, ...more });
-  mix("mc", "Yesterday, the audience ___ and cheered.", "clapped", { options: ["clapped", "claps", "clap"], image: img("audience-clapped") });
-  mix("mc", "Two years ago, we ___ a concert.", "had", { options: ["had", "have", "has"], image: img("concert") });
-  mix("mc", "Which word has long o?", "coat", { options: ["coat", "cry", "room"] });
-  mix("mc", "What makes a banging sound?", "the drums", { options: ["the drums", "the cymbals", "the violin"], image: img("drums") });
-  mix("mc", "Can Mary play the piano?", "Yes, she can.", { options: ["Yes, she can.", "Yes, she does.", "No, she can’t."], image: img("mary") });
-  mix("tf", "True or False: “The concert were great.” is right.", "False", { hint: "One concert → was." });
+  /* ---------- questions: one per line. Any question about a reading or a story carries its text in `passage` ---------- */
+  const QUESTIONS = [
+    /* lesson 1 */
+    { id: "l1-01", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "violin", options: ["violin", "guitar", "trumpet"], image: "assets/img/violin.webp" },
+    { id: "l1-02", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "drums", options: ["drums", "recorder", "stage"], image: "assets/img/drums.webp" },
+    { id: "l1-03", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "trumpet", options: ["trumpet", "violin", "program"], image: "assets/img/trumpet.webp" },
+    { id: "l1-04", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "recorder", options: ["recorder", "drums", "audience"], image: "assets/img/recorder.webp" },
+    { id: "l1-05", lesson: "1", mode: "mc", prompt: "The people who watch a concert are the ___.", answer: "audience", options: ["audience", "stage", "program"], image: "assets/img/audience.webp" },
+    { id: "l1-06", lesson: "1", mode: "mc", prompt: "The players stand on the ___.", answer: "stage", options: ["stage", "audience", "concert"], image: "assets/img/stage.webp" },
+    { id: "l1-07", lesson: "1", mode: "mc", prompt: "A paper that tells you the music at a concert is a ___.", answer: "program", options: ["program", "recorder", "cheer"], image: "assets/img/program.webp" },
+    { id: "l1-08", lesson: "1", mode: "mc", prompt: "Violins, drums and trumpets are ___.", answer: "instruments", options: ["instruments", "audiences", "concerts"], image: "assets/img/instruments.webp" },
+    { id: "l1-09", lesson: "1", mode: "mc", prompt: "Where did Amy’s family have the concert?", passage: "Amy: Look! Two years ago, we had a concert at our house in Australia. Amy: All our family and friends were there.", answer: "at their house", options: ["at their house", "at school", "in the park"], hint: "Read what Amy says." },
+    { id: "l1-10", lesson: "1", mode: "tf", prompt: "True or False: Amy played the guitar.", passage: "Leo: That’s me! I played the drums. Holly: Amy, you played the guitar! Amy: No, I don’t play the guitar. That isn’t a guitar! Holly: So, what instrument is it? It looks like a little guitar. Amy: It’s a violin! Look, it’s on my shoulder. Amy: It’s much smaller than a guitar!", answer: "False", hint: "Read what Amy says." },
+    { id: "l1-11", lesson: "1", mode: "tf", prompt: "True or False: Leo played the drums.", passage: "Leo: That’s me! I played the drums. Holly: Amy, you played the guitar!", answer: "True" },
+    { id: "l1-12", lesson: "1", mode: "mc", prompt: "A violin is much ___ than a guitar.", passage: "Amy: It’s a violin! Look, it’s on my shoulder. Amy: It’s much smaller than a guitar!", answer: "smaller", options: ["smaller", "bigger", "small"] },
+    { id: "l1-13", lesson: "1", mode: "mc", prompt: "What’s Max’s idea?", passage: "Leo: Everyone was great. The audience clapped and cheered. Max: I have an idea. Let’s have a concert here, for our family and friends! Amy: Great idea!", answer: "Let’s have a concert here!", options: ["Let’s have a concert here!", "Let’s go to Australia!", "Let’s play the guitar!"] },
+    { id: "l1-14", lesson: "1", mode: "blank", prompt: "The audience ___ and clapped. (cheer)", answer: "cheered", accept: ["cheered"], hint: "Add -ed.", image: "assets/img/cheer.webp" },
+    { id: "l1-15", lesson: "1", mode: "scramble", prompt: "Put the words in order.", answer: "Two years ago, we had a concert.", words: ["Two", "years", "ago,", "we", "had", "a", "concert."] },
+    /* lesson 2 */
+    { id: "l2-01", lesson: "2", mode: "mc", prompt: "We ___ a concert at our house.", answer: "had", options: ["had", "have", "has"], image: "assets/img/had-concert.webp" },
+    { id: "l2-02", lesson: "2", mode: "mc", prompt: "All our friends ___ there.", answer: "were", options: ["were", "was", "is"], image: "assets/img/friends-there.webp" },
+    { id: "l2-03", lesson: "2", mode: "mc", prompt: "Everyone ___ great.", answer: "was", options: ["was", "were", "are"], image: "assets/img/everyone-great.webp" },
+    { id: "l2-04", lesson: "2", mode: "mc", prompt: "Mom ___ the piano.", answer: "played", options: ["played", "plaied", "play"], image: "assets/img/mom-piano.webp" },
+    { id: "l2-05", lesson: "2", mode: "mc", prompt: "The audience ___ and cheered.", answer: "clapped", options: ["clapped", "claped", "clap"], image: "assets/img/audience-clapped.webp" },
+    { id: "l2-06", lesson: "2", mode: "mc", prompt: "Tom ___ the trumpet.", answer: "tried", options: ["tried", "tryed", "try"], image: "assets/img/tom-trumpet.webp" },
+    { id: "l2-07", lesson: "2", mode: "mc", prompt: "The concert ___ at home.", answer: "was", options: ["was", "were", "had"] },
+    { id: "l2-08", lesson: "2", mode: "mc", prompt: "Kate and James ___ on stage first.", answer: "were", options: ["were", "was", "had"], image: "assets/img/stage.webp" },
+    { id: "l2-09", lesson: "2", mode: "mc", prompt: "Which one is right?", answer: "They were on stage.", options: ["They were on stage.", "They was on stage.", "They had on stage."], hint: "they → were" },
+    { id: "l2-10", lesson: "2", mode: "mc", prompt: "We ___ dinner at home last night.", answer: "had", options: ["had", "haved", "has"] },
+    { id: "l2-11", lesson: "2", mode: "mc", prompt: "Which spelling is right?", answer: "clapped", options: ["clapped", "claped", "clappped"], hint: "clap: one more p" },
+    { id: "l2-12", lesson: "2", mode: "blank", prompt: "The audience ___ the concert. (enjoy)", answer: "enjoyed", accept: ["enjoyed"] },
+    { id: "l2-13", lesson: "2", mode: "blank", prompt: "Leo ___ the drums. (play)", answer: "played", accept: ["played"], image: "assets/img/drums.webp" },
+    { id: "l2-14", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "All our friends were there.", words: ["All", "our", "friends", "were", "there."] },
+    { id: "l2-15", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "The audience clapped and cheered.", words: ["The", "audience", "clapped", "and", "cheered."] },
+    /* lesson 3 */
+    { id: "l3-01", lesson: "3", mode: "mc", prompt: "The day before today is ___.", answer: "yesterday", options: ["yesterday", "last night", "two weeks ago"], image: "assets/img/time-yesterday.webp" },
+    { id: "l3-02", lesson: "3", mode: "mc", prompt: "We had a concert last ___.", answer: "week", options: ["week", "day", "ago"], image: "assets/img/time-last-week.webp" },
+    { id: "l3-03", lesson: "3", mode: "mc", prompt: "Five days ___, Jane had a party.", answer: "ago", options: ["ago", "last", "yesterday"], image: "assets/img/time-five-days.webp" },
+    { id: "l3-04", lesson: "3", mode: "mc", prompt: "___ night, I played my drums.", answer: "Last", options: ["Last", "Ago", "Yesterday"], image: "assets/img/time-last-night.webp" },
+    { id: "l3-05", lesson: "3", mode: "mc", prompt: "When was Lucy’s birthday?", passage: "Yesterday, it was Lucy’s birthday. She was ten.", answer: "yesterday", options: ["yesterday", "last week", "four weeks ago"], image: "assets/img/lucy-birthday.webp" },
+    { id: "l3-06", lesson: "3", mode: "mc", prompt: "When was the family concert?", passage: "Lucy had a family concert last week. She played her recorder.", answer: "last week", options: ["last week", "yesterday", "four weeks ago"], image: "assets/img/lucy-concert.webp" },
+    { id: "l3-07", lesson: "3", mode: "mc", prompt: "When did Lucy have dinner at Grandma’s house?", passage: "Five days ago, Lucy’s friend Jane had a party. Four weeks ago, they had dinner at Grandma’s house.", answer: "four weeks ago", options: ["four weeks ago", "five days ago", "last night"], image: "assets/img/lucy-dinner.webp" },
+    { id: "l3-08", lesson: "3", mode: "mc", prompt: "Which sentence is right?", answer: "We had a party two weeks ago.", options: ["We had a party two weeks ago.", "We had a party ago two weeks.", "We had a party two ago weeks."] },
+    { id: "l3-09", lesson: "3", mode: "mc", prompt: "Which one is right?", answer: "Last night, I played my drums.", options: ["Last night, I played my drums.", "I last night played my drums.", "I played last my drums night."], hint: "“Last night” goes at the start or the end." },
+    { id: "l3-10", lesson: "3", mode: "mc", prompt: "How old is Lucy now?", passage: "Yesterday, it was Lucy’s birthday. She was ten.", answer: "ten", options: ["ten", "nine", "eleven"], image: "assets/img/lucy-birthday.webp" },
+    { id: "l3-11", lesson: "3", mode: "mc", prompt: "What did Lucy play at the concert?", passage: "Lucy had a family concert last week. She played her recorder.", answer: "her recorder", options: ["her recorder", "her drums", "her violin"] },
+    { id: "l3-12", lesson: "3", mode: "blank", prompt: "My birthday was ___. (the day before today)", answer: "yesterday", accept: ["yesterday"] },
+    { id: "l3-13", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "Last night, I played my drums.", words: ["Last", "night,", "I", "played", "my", "drums."] },
+    { id: "l3-14", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "We had a concert last week.", words: ["We", "had", "a", "concert", "last", "week."] },
+    /* lesson 4 */
+    { id: "l4-01", lesson: "4", mode: "mc", prompt: "Which word has long i?", answer: "light", options: ["light", "boat", "room"], image: "assets/img/light.webp", speak: "light" },
+    { id: "l4-02", lesson: "4", mode: "mc", prompt: "Which word has long o?", answer: "boat", options: ["boat", "bike", "blue"], image: "assets/img/boat.webp", speak: "boat" },
+    { id: "l4-03", lesson: "4", mode: "mc", prompt: "Which word has long u?", answer: "flute", options: ["flute", "coat", "cry"], image: "assets/img/flute.webp", speak: "flute" },
+    { id: "l4-04", lesson: "4", mode: "mc", prompt: "Which is different? moon, room, blue, sky", answer: "sky", options: ["sky", "moon", "room", "blue"] },
+    { id: "l4-05", lesson: "4", mode: "mc", prompt: "Which is different? light, smile, soap, cry", answer: "soap", options: ["soap", "light", "smile", "cry"] },
+    { id: "l4-06", lesson: "4", mode: "mc", prompt: "Which is different? bone, elbow, snow, moon", answer: "moon", options: ["moon", "bone", "elbow", "snow"] },
+    { id: "l4-07", lesson: "4", mode: "mc", prompt: "Which is different? dry, boat, like, night", answer: "boat", options: ["boat", "dry", "like", "night"] },
+    { id: "l4-08", lesson: "4", mode: "mc", prompt: "What’s this?", answer: "coat", options: ["coat", "boat", "room"], image: "assets/img/coat.webp" },
+    { id: "l4-09", lesson: "4", mode: "mc", prompt: "What’s this?", answer: "moon", options: ["moon", "light", "flute"], image: "assets/img/moon.webp" },
+    { id: "l4-10", lesson: "4", mode: "mc", prompt: "Which word has the same sound as “cry”?", answer: "light", options: ["light", "boat", "moon"], image: "assets/img/cry.webp", hint: "long i" },
+    { id: "l4-11", lesson: "4", mode: "mc", prompt: "Which two words have the same sound?", answer: "blow and boat", options: ["blow and boat", "blow and blue", "boat and boot"], hint: "long o" },
+    { id: "l4-12", lesson: "4", mode: "blank", prompt: "You can sail in it on the sea. It’s a ___. (thuyền)", answer: "boat", image: "assets/img/boat.webp", accept: ["boat"] },
+    { id: "l4-13", lesson: "4", mode: "blank", prompt: "It’s dark. Turn on the ___. (đèn)", answer: "light", image: "assets/img/light.webp", accept: ["light"] },
+    /* lesson 5 */
+    { id: "l5-01", lesson: "5", mode: "mc", prompt: "Where is the concert?", passage: "Verse 1: The park is full of people today. A famous orchestra is here to play.", answer: "In the park.", options: ["In the park.", "At school.", "At home."] },
+    { id: "l5-02", lesson: "5", mode: "mc", prompt: "Which instruments clang?", passage: "Verse 3: Trumpets call and cymbals clang. Flutes and violins sing, and the big drums bang.", answer: "the cymbals", options: ["the cymbals", "the drums", "the flutes"], hint: "Find the word clang." },
+    { id: "l5-03", lesson: "5", mode: "mc", prompt: "Which instruments bang?", passage: "Verse 3: Trumpets call and cymbals clang. Flutes and violins sing, and the big drums bang.", answer: "the drums", options: ["the drums", "the violins", "the cymbals"], hint: "Find the word bang." },
+    { id: "l5-04", lesson: "5", mode: "mc", prompt: "When do people clap and cheer?", passage: "Verse 4: When each piece ends, people clap and cheer. The music is amazing. We’re happy to be here.", answer: "when each piece ends", options: ["when each piece ends", "before the concert", "when they eat"], hint: "Read the first line." },
+    { id: "l5-05", lesson: "5", mode: "mc", prompt: "What happens near the end of the concert?", passage: "Verse 6: The concert’s nearly over. Fireworks shoot into the sky. I want to stay, but it’s time to say goodbye.", answer: "Fireworks shoot into the sky.", options: ["Fireworks shoot into the sky.", "The orchestra goes home.", "It starts to rain."] },
+    { id: "l5-06", lesson: "5", mode: "mc", prompt: "What do they eat on the picnic blanket?", passage: "Verse 2: We sit on a picnic blanket and eat. Cookies, cakes and sandwiches: what a yummy treat!", answer: "cookies, cakes and sandwiches", options: ["cookies, cakes and sandwiches", "pizza and fries", "rice and fish"] },
+    { id: "l5-07", lesson: "5", mode: "mc", prompt: "What’s this?", answer: "orchestra", options: ["orchestra", "crowd", "picnic"], image: "assets/img/orchestra.webp" },
+    { id: "l5-08", lesson: "5", mode: "mc", prompt: "What’s this?", answer: "flashlight", options: ["flashlight", "fireworks", "cymbals"], image: "assets/img/flashlight.webp" },
+    { id: "l5-09", lesson: "5", mode: "mc", prompt: "What is the sky like in the evening?", passage: "Verse 5: Now it’s evening and the sky is dark. Little flashlights are shining in the park.", answer: "dark", options: ["dark", "blue", "full of stars"], hint: "Read the first line." },
+    { id: "l5-10", lesson: "5", mode: "tf", prompt: "True or False: Little flashlights shine in the park.", passage: "Verse 5: Now it’s evening and the sky is dark. Little flashlights are shining in the park.", answer: "True" },
+    { id: "l5-11", lesson: "5", mode: "tf", prompt: "True or False: The child wants to stay.", passage: "Verse 6: The concert’s nearly over. Fireworks shoot into the sky. I want to stay, but it’s time to say goodbye.", answer: "True", hint: "Read the last line." },
+    { id: "l5-12", lesson: "5", mode: "blank", prompt: "Many people together are a ___.", answer: "crowd", accept: ["crowd"], image: "assets/img/crowd.webp" },
+    { id: "l5-13", lesson: "5", mode: "scramble", prompt: "Put the words in order.", answer: "We hear the cymbals clang.", words: ["We", "hear", "the", "cymbals", "clang."] },
+    /* lesson 6 */
+    { id: "l6-01", lesson: "6", mode: "mc", prompt: "Can she play the piano? Yes, she ___.", answer: "can", options: ["can", "does", "is"], image: "assets/img/piano.webp" },
+    { id: "l6-02", lesson: "6", mode: "mc", prompt: "Does she like pop music? No, she ___.", answer: "doesn’t", options: ["doesn’t", "can’t", "isn’t"], image: "assets/img/pop-music.webp" },
+    { id: "l6-03", lesson: "6", mode: "mc", prompt: "___ she like classical music?", answer: "Does", options: ["Does", "Can", "Is"], image: "assets/img/classical-music.webp" },
+    { id: "l6-04", lesson: "6", mode: "mc", prompt: "Who can play the drums?", answer: "Liz", options: ["Liz", "Mary", "Susan"], image: "assets/img/drums.webp" },
+    { id: "l6-05", lesson: "6", mode: "mc", prompt: "She can’t play the piano. She likes classical music. Who is it?", answer: "Susan", options: ["Susan", "Pam", "Mary"], image: "assets/img/susan.webp" },
+    { id: "l6-06", lesson: "6", mode: "mc", prompt: "Which -ing word is spelled right?", answer: "clapping", options: ["clapping", "claping", "clappping"] },
+    { id: "l6-07", lesson: "6", mode: "mc", prompt: "Which -ing word is spelled right?", answer: "playing", options: ["playing", "playying", "plaing"] },
+    { id: "l6-08", lesson: "6", mode: "mc", prompt: "When are the piano lessons?", passage: "I have piano lessons on Fridays. My teacher is very nice.", answer: "on Fridays", options: ["on Fridays", "on Mondays", "on Sundays"] },
+    { id: "l6-09", lesson: "6", mode: "mc", prompt: "When was the music festival?", passage: "Last month, there was a big music festival in our town. It was fun!", answer: "last month", options: ["last month", "last week", "yesterday"], hint: "Read the first two words." },
+    { id: "l6-10", lesson: "6", mode: "mc", prompt: "Which one is right?", answer: "drinking", options: ["drinking", "drinkking", "drinkeing"], hint: "drink + ing" },
+    { id: "l6-11", lesson: "6", mode: "mc", prompt: "Which one is right?", answer: "tapping", options: ["tapping", "taping", "tappeing"], image: "assets/img/tapping.webp", hint: "tap: one more p" },
+    { id: "l6-12", lesson: "6", mode: "blank", prompt: "stop + ing = ___", answer: "stopping", accept: ["stopping"], image: "assets/img/stopping.webp" },
+    { id: "l6-13", lesson: "6", mode: "blank", prompt: "watch + ing = ___", answer: "watching", accept: ["watching"] },
+    { id: "l6-14", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "Can she play the piano?", words: ["Can", "she", "play", "the", "piano?"] },
+    { id: "l6-15", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "Does she like classical music?", words: ["Does", "she", "like", "classical", "music?"] },
+    /* mixed */
+    { id: "mix-01", lesson: "mix", mode: "mc", prompt: "Yesterday, the audience ___ and cheered.", answer: "clapped", options: ["clapped", "claps", "clap"], image: "assets/img/audience-clapped.webp" },
+    { id: "mix-02", lesson: "mix", mode: "mc", prompt: "Two years ago, we ___ a concert.", answer: "had", options: ["had", "have", "has"], image: "assets/img/concert.webp" },
+    { id: "mix-03", lesson: "mix", mode: "mc", prompt: "Which word has long o?", answer: "coat", options: ["coat", "cry", "room"] },
+    { id: "mix-04", lesson: "mix", mode: "mc", prompt: "What makes a banging sound?", answer: "the drums", options: ["the drums", "the cymbals", "the violin"], image: "assets/img/drums.webp" },
+    { id: "mix-05", lesson: "mix", mode: "mc", prompt: "Can Mary play the piano?", answer: "Yes, she can.", options: ["Yes, she can.", "Yes, she does.", "No, she can’t."], image: "assets/img/mary.webp" },
+    { id: "mix-06", lesson: "mix", mode: "mc", prompt: "Which one is right?", answer: "The concert was great.", options: ["The concert was great.", "The concert were great.", "The concert had great."], hint: "one concert → was" },
+  ];
 
   window.PEA_UNIT = {
     meta: { id: "ff4-unit2-concert-lights", title: "Concert Lights", titleWords: ["Concert", "Lights"], course: "Family and Friends 4 · Unit 2", unit: "We had a concert",
@@ -595,6 +583,6 @@
       how: "Answer to switch on the next spotlight.",
       cheerAll: "The stage is lit!", cheerSome: "Keep going!",
     },
-    questions: Q,
+    questions: QUESTIONS,
   };
 })();

@@ -336,110 +336,98 @@
     },
   ];
 
-  /* ---------- questions ---------- */
-  const Q = [];
-  const add = (lesson, mode, prompt, answer, more = {}) => Q.push({ id: `l${lesson}-${String(Q.filter((q) => q.lesson === lesson).length + 1).padStart(2, "0")}`, lesson, mode, prompt, answer, ...more });
-  const mc = (l, prompt, answer, options, more) => add(l, "mc", prompt, answer, { options, ...more });
-  const tf = (l, prompt, answer, more) => add(l, "tf", `True or False: ${prompt}`, answer ? "True" : "False", more);
-  const blank = (l, prompt, answer, accept, more) => add(l, "blank", prompt, answer, { accept, ...more });
-  const scr = (l, answer, more) => add(l, "scramble", "Put the words in order.", answer, { words: answer.split(" "), ...more });
-
-  // Lesson 1
-  mc("1", "What’s this?", "chocolate", ["chocolate", "candy", "cake"], { image: img("chocolate") });
-  mc("1", "What’s this?", "balloon", ["balloon", "card", "present"], { image: img("balloon") });
-  mc("1", "What’s this?", "present", ["present", "cake", "balloon"], { image: img("present") });
-  mc("1", "What’s this?", "card", ["card", "candy", "chocolate"], { image: img("card") });
-  mc("1", "What’s this?", "cake", ["cake", "card", "candy"], { image: img("cake") });
-  mc("1", "What’s this?", "candy", ["candy", "present", "balloon"], { image: img("candy") });
-  tf("1", "It’s Grandma’s birthday tomorrow.", true, { image: img("story-1") });
-  tf("1", "Rosy says, “Grandma likes candy.”", false, { hint: "Rosy talks about chocolate.", image: img("story-2") });
-  tf("1", "Tim wants a balloon.", true, { image: img("story-3") });
-  mc("1", "Let’s ___ presents!", "buy", ["buy", "to buy", "buys"], { hint: "After Let’s, use the verb with no to." });
-  mc("1", "Rosy gives Grandma a present. What does Grandma say?", "Thank you!", ["Thank you!", "Let’s buy presents!", "Look!"], { image: img("story-5") });
-  blank("1", "This present is ___ you.", "for", ["for"]);
-  scr("1", "Let’s buy a card, too.");
-
-  // Lesson 2
-  mc("2", "What does he like? He ___ cake.", "likes", ["likes", "like", "doesn’t"], { image: img("likes-cake") });
-  mc("2", "She ___ like candy.", "doesn’t", ["doesn’t", "don’t", "not"], { image: img("not-cake") });
-  mc("2", "What ___ she like?", "does", ["does", "do", "is"]);
-  mc("2", "He doesn’t ___ chocolate.", "like", ["like", "likes", "liking"]);
-  tf("2", "“He likes cake.” is right.", true);
-  tf("2", "“She doesn’t likes candy.” is right.", false, { hint: "After doesn’t, like has no s." });
-  mc("2", "Look at the picture. What does she like?", "She likes balloons.", ["She likes balloons.", "She likes cake.", "She doesn’t like balloons."], { image: img("likes-balloons") });
-  mc("2", "Look at the picture. Which sentence is right?", "He doesn’t like candy.", ["He doesn’t like candy.", "He likes candy.", "She likes candy."], { image: img("not-candy") });
-  mc("2", "Look at the picture. Which sentence is right?", "She doesn’t like cake.", ["She doesn’t like cake.", "She likes cake.", "He doesn’t like cake."], { image: img("not-cake") });
-  blank("2", "Grandpa ___ chocolate. (like)", "likes", ["likes"]);
-  blank("2", "Grandma ___ like cake. (does not)", "doesn’t", ["doesn't", "doesn’t", "does not"]);
-  scr("2", "What does he like?");
-  scr("2", "She doesn’t like cake.");
-
-  // Lesson 3
-  mc("3", "What’s this?", "pastries", ["pastries", "nuts", "tie"], { image: img("pastries") });
-  mc("3", "What’s this?", "nuts", ["nuts", "pastries", "neighbor"], { image: img("nuts") });
-  mc("3", "What’s this?", "tie", ["tie", "nuts", "card"], { image: img("tie") });
-  mc("3", "The person in the house next to you is your ___.", "neighbor", ["neighbor", "tie", "present"], { image: img("neighbor") });
-  mc("3", "Let’s ___ a tie for Dad.", "buy", ["buy", "buys", "likes"]);
-  mc("3", "What does Mrs. Green like?", "She likes pastries.", ["She likes pastries.", "She likes nuts.", "She likes ties."], { image: img("mrs-green") });
-  mc("3", "What does Mr. Hill like?", "He likes nuts.", ["He likes nuts.", "He likes pastries.", "He doesn’t like nuts."], { image: img("mr-hill") });
-  tf("3", "Dad likes ties.", true, { image: img("dad") });
-  tf("3", "One pastry, two pastrys.", false, { hint: "y changes to ies." });
-  mc("3", "Let’s buy pastries for ___.", "her", ["her", "she", "he"]);
-  blank("3", "He likes ___. (nut)", "nuts", ["nuts"]);
-  scr("3", "Let’s buy a tie for Dad.");
-
-  // Lesson 4
-  mc("4", "Which sound does this word start with?", "cl", ["cl", "gl", "sl"], { image: img("clock"), speak: "clock" });
-  mc("4", "Which sound does this word start with?", "gl", ["gl", "cl", "sl"], { image: img("gloves"), speak: "gloves" });
-  mc("4", "Which sound does this word start with?", "sl", ["sl", "gl", "cl"], { image: img("slippers"), speak: "slippers" });
-  mc("4", "What’s this?", "clock", ["clock", "gloves", "slippers"], { image: img("clock") });
-  mc("4", "What’s this?", "gloves", ["gloves", "glass", "clock"], { image: img("gloves") });
-  mc("4", "What’s this?", "slippers", ["slippers", "slide", "gloves"], { image: img("slippers") });
-  mc("4", "Which word starts with sl?", "slide", ["slide", "clap", "glass"], { image: img("slide") });
-  mc("4", "Which word starts with cl?", "clap", ["clap", "glass", "slide"], { image: img("clap") });
-  tf("4", "glass starts with gl.", true, { image: img("glass") });
-  tf("4", "clock starts with sl.", false, { hint: "c and l: cl." });
-  blank("4", "___ock (a present for Grandpa)", "cl", ["cl", "clock"], { image: img("clock") });
-  blank("4", "___oves (they keep your hands warm)", "gl", ["gl", "gloves"], { image: img("gloves") });
-
-  // Lesson 5
-  mc("5", "What’s the first step?", "Fold the paper.", ["Fold the paper.", "Give the card to Mom.", "Color the flower."]);
-  mc("5", "What’s the last step?", "Give the card to Mom.", ["Give the card to Mom.", "Fold the paper.", "Draw a flower."]);
-  mc("5", "What do you draw on the card?", "a big flower", ["a big flower", "a cake", "a balloon"], { image: img("draw") });
-  mc("5", "What do you write inside?", "Happy Birthday, Mom!", ["Happy Birthday, Mom!", "Thank you, Dad!", "Look! Candy!"], { image: img("write") });
-  mc("5", "What’s this?", "paper", ["paper", "card", "present"], { image: img("paper") });
-  mc("5", "Look at the picture. Which step is it?", "Fold the paper.", ["Fold the paper.", "Color the flower.", "Give the card to Mom."], { image: img("fold") });
-  tf("5", "You color the flower before you draw it.", false, { hint: "Draw first, then color." });
-  tf("5", "The card is for Mom.", true, { image: img("card-done") });
-  mc("5", "___ a flower.", "Draw", ["Draw", "Draws", "You draws"]);
-  mc("5", "First, fold the paper. ___, draw a flower.", "Then", ["Then", "Last", "First"]);
-  blank("5", "___ the card to Mom. (give)", "Give", ["Give", "give"]);
-  scr("5", "Color the flower.");
-  scr("5", "Last, give the card to Mom.");
-
-  // Lesson 6
-  mc("6", "What’s this?", "flowers", ["flowers", "a book", "a scarf"], { image: img("flowers") });
-  mc("6", "What’s this?", "a scarf", ["a scarf", "a teddy bear", "flowers"], { image: img("scarf") });
-  mc("6", "What’s this?", "a teddy bear", ["a teddy bear", "a book", "a scarf"], { image: img("teddy-bear") });
-  mc("6", "Dad likes books. He doesn’t like flowers. Which present is for Dad?", "a book", ["a book", "flowers", "a teddy bear"], { image: img("dad") });
-  mc("6", "Grandma likes scarves. Which present is for Grandma?", "a scarf", ["a scarf", "a book", "candy"], { image: img("grandma") });
-  mc("6", "Billy likes teddy bears. He doesn’t like books. Which present is for Billy?", "a teddy bear", ["a teddy bear", "a book", "a tie"], { image: img("billy") });
-  mc("6", "Does Mom like flowers? Yes, she ___.", "does", ["does", "likes", "is"]);
-  mc("6", "Does Dad like flowers? No, he ___.", "doesn’t", ["doesn’t", "don’t", "isn’t"]);
-  mc("6", "does not = ___", "doesn’t", ["doesn’t", "don’t", "does’nt"]);
-  tf("6", "let us = let’s", true);
-  tf("6", "it is = its", false, { hint: "The short form has ’: it’s." });
-  blank("6", "Let us buy flowers. ___ buy flowers.", "Let’s", ["Let’s", "Let's", "let's", "let’s"]);
-  scr("6", "Does Mom like flowers?");
-
-  // mixed
-  const mix = (mode, prompt, answer, more) => Q.push({ id: `mix-${String(Q.filter((q) => q.lesson === "mix").length + 1).padStart(2, "0")}`, lesson: "mix", mode, prompt, answer, ...more });
-  mix("mc", "Which present is for Grandpa’s feet?", "slippers", { options: ["slippers", "gloves", "a tie"], image: img("slippers") });
-  mix("mc", "Grandma likes chocolate. Which present is for her?", "chocolate", { options: ["chocolate", "nuts", "a tie"], image: img("grandma") });
-  mix("mc", "What does he like? He ___ nuts.", "likes", { options: ["likes", "like", "doesn’t"], image: img("mr-hill") });
-  mix("mc", "Let’s buy a ___ for Grandma’s birthday.", "cake", { options: ["cake", "clap", "fold"], image: img("cake") });
-  mix("mc", "Which word starts like gloves?", "glass", { options: ["glass", "clock", "slide"] });
-  mix("tf", "True or False: “What does she likes?” is right.", "False", { hint: "With does, like has no s." });
+  /* ---------- questions: one per line. Any question about a reading or a story carries its text in `passage` ---------- */
+  const QUESTIONS = [
+    /* lesson 1 */
+    { id: "l1-01", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "chocolate", options: ["chocolate", "candy", "cake"], image: "assets/img/chocolate.webp" },
+    { id: "l1-02", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "balloon", options: ["balloon", "card", "present"], image: "assets/img/balloon.webp" },
+    { id: "l1-03", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "present", options: ["present", "cake", "balloon"], image: "assets/img/present.webp" },
+    { id: "l1-04", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "card", options: ["card", "candy", "chocolate"], image: "assets/img/card.webp" },
+    { id: "l1-05", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "cake", options: ["cake", "card", "candy"], image: "assets/img/cake.webp" },
+    { id: "l1-06", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "candy", options: ["candy", "present", "balloon"], image: "assets/img/candy.webp" },
+    { id: "l1-07", lesson: "1", mode: "tf", prompt: "True or False: It’s Grandma’s birthday tomorrow.", passage: "Rosy: It’s Grandma’s birthday tomorrow! Tim: Let’s buy presents!", answer: "True", image: "assets/img/story-1.webp" },
+    { id: "l1-08", lesson: "1", mode: "tf", prompt: "True or False: Grandma likes chocolate.", passage: "Tim: Look! Chocolate and candy! Rosy: Grandma likes chocolate.", answer: "True", hint: "Read what Rosy says.", image: "assets/img/story-2.webp" },
+    { id: "l1-09", lesson: "1", mode: "tf", prompt: "True or False: Tim wants a balloon.", passage: "Rosy: Let’s buy a card, too. Tim: And a balloon!", answer: "True", image: "assets/img/story-3.webp" },
+    { id: "l1-10", lesson: "1", mode: "mc", prompt: "Let’s ___ presents!", answer: "buy", options: ["buy", "to buy", "buys"], hint: "After Let’s, use the verb with no to." },
+    { id: "l1-11", lesson: "1", mode: "mc", prompt: "Does Grandma like the present?", passage: "Rosy: Happy birthday, Grandma! This present is for you. Grandma: Thank you! I love it!", answer: "Yes. She loves it.", options: ["Yes. She loves it.", "No. She likes cake.", "No. She wants a card."], hint: "Read what Grandma says." },
+    { id: "l1-12", lesson: "1", mode: "blank", prompt: "Happy birthday! This present is ___ you.", answer: "for", accept: ["for"], image: "assets/img/present.webp" },
+    { id: "l1-13", lesson: "1", mode: "scramble", prompt: "Put the words in order.", answer: "Let’s buy a card, too.", words: ["Let’s", "buy", "a", "card,", "too."] },
+    /* lesson 2 */
+    { id: "l2-01", lesson: "2", mode: "mc", prompt: "What does he like? He ___ cake.", answer: "likes", options: ["likes", "like", "doesn’t"], image: "assets/img/likes-cake.webp" },
+    { id: "l2-02", lesson: "2", mode: "mc", prompt: "She ___ like cake.", answer: "doesn’t", options: ["doesn’t", "don’t", "not"], image: "assets/img/not-cake.webp" },
+    { id: "l2-03", lesson: "2", mode: "mc", prompt: "What ___ she like?", answer: "does", options: ["does", "do", "is"] },
+    { id: "l2-04", lesson: "2", mode: "mc", prompt: "He doesn’t ___ chocolate.", answer: "like", options: ["like", "likes", "liking"] },
+    { id: "l2-05", lesson: "2", mode: "mc", prompt: "Which one is right?", answer: "He likes cake.", options: ["He likes cake.", "He like cake.", "He liking cake."], hint: "he → likes", image: "assets/img/likes-cake.webp" },
+    { id: "l2-06", lesson: "2", mode: "mc", prompt: "Which one is right?", answer: "She doesn’t like cake.", options: ["She doesn’t like cake.", "She doesn’t likes cake.", "She don’t like cake."], hint: "doesn’t + like", image: "assets/img/not-cake.webp" },
+    { id: "l2-07", lesson: "2", mode: "mc", prompt: "What does she like?", answer: "She likes balloons.", options: ["She likes balloons.", "She likes cake.", "She likes books."], image: "assets/img/likes-balloons.webp" },
+    { id: "l2-08", lesson: "2", mode: "mc", prompt: "Which sentence is right?", answer: "He doesn’t like candy.", options: ["He doesn’t like candy.", "He likes candy.", "She likes candy."], image: "assets/img/not-candy.webp" },
+    { id: "l2-09", lesson: "2", mode: "mc", prompt: "Which sentence is right?", answer: "She doesn’t like cake.", options: ["She doesn’t like cake.", "She likes cake.", "He doesn’t like cake."], image: "assets/img/not-cake.webp" },
+    { id: "l2-10", lesson: "2", mode: "blank", prompt: "He ___ cake. (like)", answer: "likes", accept: ["likes"], hint: "he → + s", image: "assets/img/likes-cake.webp" },
+    { id: "l2-11", lesson: "2", mode: "blank", prompt: "She doesn’t ___ cake. (thích)", answer: "like", accept: ["like"], hint: "After doesn’t: no s.", image: "assets/img/not-cake.webp" },
+    { id: "l2-12", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "What does he like?", words: ["What", "does", "he", "like?"] },
+    { id: "l2-13", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "She doesn’t like cake.", words: ["She", "doesn’t", "like", "cake."] },
+    /* lesson 3 */
+    { id: "l3-01", lesson: "3", mode: "mc", prompt: "What’s this?", answer: "pastries", options: ["pastries", "nuts", "tie"], image: "assets/img/pastries.webp" },
+    { id: "l3-02", lesson: "3", mode: "mc", prompt: "What’s this?", answer: "nuts", options: ["nuts", "pastries", "neighbor"], image: "assets/img/nuts.webp" },
+    { id: "l3-03", lesson: "3", mode: "mc", prompt: "What’s this?", answer: "tie", options: ["tie", "nuts", "card"], image: "assets/img/tie.webp" },
+    { id: "l3-04", lesson: "3", mode: "mc", prompt: "The person in the house next to you is your ___.", answer: "neighbor", options: ["neighbor", "tie", "present"], image: "assets/img/neighbor.webp" },
+    { id: "l3-05", lesson: "3", mode: "mc", prompt: "Let’s ___ a tie for Dad.", answer: "buy", options: ["buy", "buys", "likes"] },
+    { id: "l3-06", lesson: "3", mode: "mc", prompt: "What does Mrs. Green like?", passage: "Mrs. Green is our neighbor. She likes pastries. Let’s buy pastries for her!", answer: "pastries", options: ["pastries", "nuts", "ties"] },
+    { id: "l3-07", lesson: "3", mode: "mc", prompt: "What does Mr. Hill like?", passage: "Mr. Hill is our neighbor, too. He likes nuts. Let’s buy nuts for him!", answer: "nuts", options: ["nuts", "pastries", "ties"] },
+    { id: "l3-08", lesson: "3", mode: "tf", prompt: "True or False: Dad likes ties.", passage: "Dad likes ties. He has a blue tie and a red tie.", answer: "True" },
+    { id: "l3-09", lesson: "3", mode: "mc", prompt: "One pastry, two ___", answer: "pastries", options: ["pastries", "pastry", "pastrys"], hint: "y → ies", image: "assets/img/pastries.webp" },
+    { id: "l3-10", lesson: "3", mode: "mc", prompt: "Mrs. Green likes pastries. Let’s buy pastries for ___.", answer: "her", options: ["her", "she", "he"], hint: "Mrs. = a woman" },
+    { id: "l3-11", lesson: "3", mode: "blank", prompt: "Mr. Hill likes to eat ___. (các loại hạt)", answer: "nuts", accept: ["nuts"], hint: "More than one.", image: "assets/img/nuts.webp" },
+    { id: "l3-12", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "Let’s buy a tie for Dad.", words: ["Let’s", "buy", "a", "tie", "for", "Dad."] },
+    /* lesson 4 */
+    { id: "l4-01", lesson: "4", mode: "mc", prompt: "Which sound does this word start with?", answer: "cl", options: ["cl", "gl", "sl"], image: "assets/img/clock.webp", speak: "clock" },
+    { id: "l4-02", lesson: "4", mode: "mc", prompt: "Which sound does this word start with?", answer: "gl", options: ["gl", "cl", "sl"], image: "assets/img/gloves.webp", speak: "gloves" },
+    { id: "l4-03", lesson: "4", mode: "mc", prompt: "Which sound does this word start with?", answer: "sl", options: ["sl", "gl", "cl"], image: "assets/img/slippers.webp", speak: "slippers" },
+    { id: "l4-04", lesson: "4", mode: "mc", prompt: "What’s this?", answer: "clock", options: ["clock", "gloves", "slippers"], image: "assets/img/clock.webp" },
+    { id: "l4-05", lesson: "4", mode: "mc", prompt: "What’s this?", answer: "gloves", options: ["gloves", "glass", "clock"], image: "assets/img/gloves.webp" },
+    { id: "l4-06", lesson: "4", mode: "mc", prompt: "What’s this?", answer: "slippers", options: ["slippers", "slide", "gloves"], image: "assets/img/slippers.webp" },
+    { id: "l4-07", lesson: "4", mode: "mc", prompt: "Which word starts with sl?", answer: "slide", options: ["slide", "clap", "glass"], image: "assets/img/slide.webp" },
+    { id: "l4-08", lesson: "4", mode: "mc", prompt: "Which word starts with cl?", answer: "clap", options: ["clap", "glass", "slide"], image: "assets/img/clap.webp" },
+    { id: "l4-09", lesson: "4", mode: "tf", prompt: "True or False: glass starts with gl.", answer: "True", image: "assets/img/glass.webp" },
+    { id: "l4-10", lesson: "4", mode: "mc", prompt: "Which word starts like clock?", answer: "clap", options: ["clap", "glass", "slide"], hint: "cl, cl", image: "assets/img/clock.webp" },
+    { id: "l4-11", lesson: "4", mode: "blank", prompt: "Write the word.", answer: "clock", image: "assets/img/clock.webp", accept: ["clock"] },
+    { id: "l4-12", lesson: "4", mode: "blank", prompt: "Write the word.", answer: "gloves", image: "assets/img/gloves.webp", accept: ["gloves"] },
+    /* lesson 5 */
+    { id: "l5-01", lesson: "5", mode: "mc", prompt: "What do you do first?", passage: "First, take some paper and fold it. Then, draw a big flower on the front. Next, color the flower.", answer: "Fold the paper.", options: ["Fold the paper.", "Give the card to Mom.", "Color the flower."], hint: "Find the word First." },
+    { id: "l5-02", lesson: "5", mode: "mc", prompt: "What do you do last?", passage: "Next, color the flower. Then, write “Happy Birthday, Mom!” inside. Last, give the card to Mom.", answer: "Give the card to Mom.", options: ["Give the card to Mom.", "Fold the paper.", "Draw a flower."], hint: "Find the word Last." },
+    { id: "l5-03", lesson: "5", mode: "mc", prompt: "What do you draw on the card?", passage: "Then, draw a big flower on the front.", answer: "a big flower", options: ["a big flower", "a cake", "a balloon"] },
+    { id: "l5-04", lesson: "5", mode: "mc", prompt: "What do you write in the card?", passage: "Then, write “Happy Birthday, Mom!” inside.", answer: "Happy Birthday, Mom!", options: ["Happy Birthday, Mom!", "Thank you, Dad!", "I like flowers!"], hint: "Look for “ ”." },
+    { id: "l5-05", lesson: "5", mode: "mc", prompt: "What’s this?", answer: "paper", options: ["paper", "card", "present"], image: "assets/img/paper.webp" },
+    { id: "l5-06", lesson: "5", mode: "mc", prompt: "Which step is it?", answer: "Fold the paper.", options: ["Fold the paper.", "Color the flower.", "Give the card to Mom."], image: "assets/img/fold.webp" },
+    { id: "l5-07", lesson: "5", mode: "mc", prompt: "What do you do after you draw the flower?", passage: "Then, draw a big flower on the front. Next, color the flower.", answer: "color it", options: ["color it", "fold it", "give it to Mom"], hint: "Find the word Next." },
+    { id: "l5-08", lesson: "5", mode: "tf", prompt: "True or False: The card is for Mom.", passage: "Last, give the card to Mom.", answer: "True", image: "assets/img/card-done.webp" },
+    { id: "l5-09", lesson: "5", mode: "mc", prompt: "___ a flower.", answer: "Draw", options: ["Draw", "Draws", "Drawing"], image: "assets/img/draw.webp" },
+    { id: "l5-10", lesson: "5", mode: "mc", prompt: "First, fold the paper. ___, draw a flower.", answer: "Then", options: ["Then", "Last", "First"] },
+    { id: "l5-11", lesson: "5", mode: "blank", prompt: "___ the card to Mom. (give)", answer: "Give", accept: ["Give", "give"] },
+    { id: "l5-12", lesson: "5", mode: "scramble", prompt: "Put the words in order.", answer: "Color the flower.", words: ["Color", "the", "flower."] },
+    { id: "l5-13", lesson: "5", mode: "scramble", prompt: "Put the words in order.", answer: "Last, give the card to Mom.", words: ["Last,", "give", "the", "card", "to", "Mom."] },
+    /* lesson 6 */
+    { id: "l6-01", lesson: "6", mode: "mc", prompt: "What’s this?", answer: "flowers", options: ["flowers", "a book", "a scarf"], image: "assets/img/flowers.webp" },
+    { id: "l6-02", lesson: "6", mode: "mc", prompt: "What’s this?", answer: "a scarf", options: ["a scarf", "a teddy bear", "flowers"], image: "assets/img/scarf.webp" },
+    { id: "l6-03", lesson: "6", mode: "mc", prompt: "What’s this?", answer: "a teddy bear", options: ["a teddy bear", "a book", "a scarf"], image: "assets/img/teddy-bear.webp" },
+    { id: "l6-04", lesson: "6", mode: "mc", prompt: "Dad likes books. He doesn’t like flowers. Which present is for Dad?", answer: "a book", options: ["a book", "flowers", "a teddy bear"], image: "assets/img/dad.webp" },
+    { id: "l6-05", lesson: "6", mode: "mc", prompt: "Grandma likes scarves. Which present is for Grandma?", answer: "a scarf", options: ["a scarf", "a book", "candy"], image: "assets/img/grandma.webp" },
+    { id: "l6-06", lesson: "6", mode: "mc", prompt: "Billy likes teddy bears. He doesn’t like books. Which present is for Billy?", answer: "a teddy bear", options: ["a teddy bear", "a book", "a tie"], image: "assets/img/billy.webp" },
+    { id: "l6-07", lesson: "6", mode: "mc", prompt: "Does Mom like flowers? Yes, she ___.", answer: "does", options: ["does", "likes", "is"], image: "assets/img/flowers.webp" },
+    { id: "l6-08", lesson: "6", mode: "mc", prompt: "Does Dad like flowers? No, he ___.", answer: "doesn’t", options: ["doesn’t", "don’t", "isn’t"] },
+    { id: "l6-09", lesson: "6", mode: "mc", prompt: "She does not like cake. She ___ like cake.", answer: "doesn’t", options: ["doesn’t", "don’t", "does’nt"] },
+    { id: "l6-10", lesson: "6", mode: "mc", prompt: "Let us buy a card. ___ buy a card.", answer: "Let’s", options: ["Let’s", "Lets", "Lets’"], image: "assets/img/card.webp" },
+    { id: "l6-11", lesson: "6", mode: "mc", prompt: "Which one is right?", answer: "It’s a present.", options: ["It’s a present.", "Its a present.", "Its’ a present."], hint: "It is → It’s", image: "assets/img/present.webp" },
+    { id: "l6-12", lesson: "6", mode: "blank", prompt: "Write the short form. Let us buy flowers. ___ buy flowers.", answer: "Let’s", accept: ["Let’s", "Let's"], image: "assets/img/flowers.webp" },
+    { id: "l6-13", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "Does Mom like flowers?", words: ["Does", "Mom", "like", "flowers?"] },
+    /* mixed */
+    { id: "mix-01", lesson: "mix", mode: "mc", prompt: "Which present is for Grandpa’s feet?", answer: "slippers", options: ["slippers", "gloves", "a tie"], image: "assets/img/slippers.webp" },
+    { id: "mix-02", lesson: "mix", mode: "mc", prompt: "Grandma likes chocolate. Which present is for her?", answer: "chocolate", options: ["chocolate", "nuts", "a tie"], image: "assets/img/grandma.webp" },
+    { id: "mix-03", lesson: "mix", mode: "mc", prompt: "What does he like? He ___ nuts.", answer: "likes", options: ["likes", "like", "doesn’t"], image: "assets/img/mr-hill.webp" },
+    { id: "mix-04", lesson: "mix", mode: "mc", prompt: "Let’s buy a ___ for Grandma’s birthday.", answer: "cake", options: ["cake", "clap", "fold"], image: "assets/img/cake.webp" },
+    { id: "mix-05", lesson: "mix", mode: "mc", prompt: "Which word starts like gloves?", answer: "glass", options: ["glass", "clock", "slide"] },
+    { id: "mix-06", lesson: "mix", mode: "mc", prompt: "Which one is right?", answer: "What does she like?", options: ["What does she like?", "What does she likes?", "What do she like?"], hint: "does + like" },
+  ];
 
   window.PEA_UNIT = {
     meta: { id: "ff2-unit7-present-shop", title: "Present Shop", titleWords: ["Present", "Shop"], course: "Family and Friends 2 · Unit 7", unit: "Let’s buy presents!",
@@ -492,6 +480,6 @@
       how: "Answer to put the next present in the basket.",
       cheerAll: "Happy birthday, Grandma!", cheerSome: "Keep going!",
     },
-    questions: Q,
+    questions: QUESTIONS,
   };
 })();

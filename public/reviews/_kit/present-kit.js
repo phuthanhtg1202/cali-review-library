@@ -429,14 +429,14 @@
       const built = q.words || String(q.answer).split(" ");
       if (mixed && mixed.join(" ") === built.join(" ")) mixed = [...built].reverse();
       const hasGap = q.mode === "blank" && GAP.test(prompt);
-      const missed = new Set(), answer = tiles && tap((arg) => { if (K.norm(tiles[arg]) === K.norm(q.answer)) { missed.clear(); next(); } else { missed.add(Number(arg)); redraw(); } });
+      const missed = new Set(), answer = tiles && tap((arg) => { if (K.sameChoice(tiles[arg], q.answer)) { missed.clear(); next(); } else { missed.add(Number(arg)); redraw(); } });
       const words = mixed && wordTiles();
       add(ch, "check", "Quick check", 2, (ctx) => {
         const open = ctx.f >= 1, fresh = open && ctx.fresh ? " is-new" : "";
         let body = "";
         if (tiles) {
           body = `<ol class="pv-options${tiles.length > 3 ? " is-four" : ""}"${open ? "" : " data-hold"}>${tiles.map((t, k) => {
-            const right = K.norm(t) === K.norm(q.answer);
+            const right = K.sameChoice(t, q.answer);
             return `<li class="${open ? (right ? `is-right${fresh}` : "is-dim") : missed.has(k) ? "is-miss" : ""}"${open || missed.has(k) ? "" : answer(k)}><span class="pv-letter">${"ABCD"[k] || ""}</span><span>${esc(nice(t))}</span>${open && right ? `<span class="pv-tick">${ICON.check}</span>` : ""}</li>`;
           }).join("")}</ol>`;
         } else if (mixed) {

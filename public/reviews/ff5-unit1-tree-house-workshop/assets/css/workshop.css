@@ -369,3 +369,6 @@ span[lang="vi"]{display:block;font-size:.84em;line-height:1.35}
 #gamesHost{--fr-display:"Paytone One";--fr-read:"Signika"}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.tag{transform:none}}
+
+/* the text a question needs, shown above it */
+.q blockquote{margin:0 0 10px;padding:10px 14px;border-left:4px solid currentColor;border-radius:8px;font-size:18px;line-height:1.5}

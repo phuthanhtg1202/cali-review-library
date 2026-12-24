@@ -180,7 +180,7 @@
       : p.tiles ? `<div class="built" data-built aria-live="polite"></div><div class="tiles">${p.tiles.map((t) => `<button type="button" class="choice" data-tile="${esc(t)}">${esc(nice(t))}</button>`).join("")}</div>
          <button type="button" class="step-btn" data-check>Check${vi("Kiểm tra")}</button> <button type="button" class="link" data-reset>Clear${vi("Xoá")}</button>`
       : `<p class="typed"><input type="text" aria-label="Your answer" data-type autocomplete="off"><button type="button" class="step-btn" data-check>Check${vi("Kiểm tra")}</button></p>`;
-    return `<div class="q" data-q="${n}">${q.image ? `<img src="${q.image}" alt="" loading="lazy">` : ""}<p class="q-en">${esc(nice(q.prompt))}</p><div class="answers">${body}</div><p class="feedback" aria-live="polite"></p></div>`;
+    return `<div class="q" data-q="${n}">${q.image ? `<img src="${q.image}" alt="" loading="lazy">` : ""}${q.passage ? `<blockquote>${esc(nice(q.passage))}</blockquote>` : ""}<p class="q-en">${esc(nice(q.prompt))}</p><div class="answers">${body}</div><p class="feedback" aria-live="polite"></p></div>`;
   }
   const practiceSets = {};
   const practice = (L) => {

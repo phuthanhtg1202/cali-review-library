@@ -339,108 +339,96 @@
     },
   ];
 
-  /* ---------- questions ---------- */
-  const Q = [];
-  let n = 0;
-  const qid = (l) => `l${l}-${String(++n).padStart(2, "0")}`;
-  const mc = (l, prompt, answer, options, x = {}) => Q.push({ id: qid(l), lesson: String(l), mode: "mc", prompt, answer, options, ...x });
-  const tf = (l, prompt, answer, x = {}) => Q.push({ id: qid(l), lesson: String(l), mode: "tf", prompt: `True or False: ${prompt}`, answer, options: ["True", "False"], ...x });
-  const bl = (l, prompt, answer, accept, x = {}) => Q.push({ id: qid(l), lesson: String(l), mode: "blank", prompt, answer, accept: accept || [answer], ...x });
-  const sc = (l, prompt, answer, x = {}) => Q.push({ id: qid(l), lesson: String(l), mode: "scramble", prompt, answer, words: answer.split(" "), ...x });
-
-  /* Lesson 1 */
-  mc(1, "What can he do?", "run", ["run", "swim", "talk"], { image: img("run"), hint: "His legs move fast." });
-  mc(1, "What can it do?", "fly", ["fly", "walk", "climb"], { image: img("fly"), hint: "It is in the sky." });
-  mc(1, "What can she do?", "walk", ["walk", "fly", "swim"], { image: img("walk"), hint: "Slow steps on the ground." });
-  mc(1, "What are they doing?", "talk", ["talk", "run", "climb"], { image: img("talk"), hint: "They use words." });
-  mc(1, "What can he do?", "swim", ["swim", "fly", "walk"], { image: img("swim"), hint: "He is in the water." });
-  mc(1, "What can he do?", "climb", ["climb", "run", "talk"], { image: img("climb"), hint: "He goes up the net." });
-  mc(1, "What is the toy’s name?", "Action Boy", ["Action Boy", "Billy", "Tim"], { image: img("story-1"), hint: "Read panel 1." });
-  mc(1, "Who says, “You are smart, Action Boy!”?", "Rosy", ["Rosy", "Tim", "Dad"], { image: img("story-3"), hint: "Read panel 3." });
-  tf(1, "Action Boy can fly.", "True", { image: img("story-2"), hint: "Billy says, “Action Boy can fly.”" });
-  tf(1, "Action Boy can talk.", "False", { image: img("story-4"), hint: "He can’t talk. He’s a toy." });
-  tf(1, "Tim asks, “Can he play soccer?”", "True", { image: img("story-2") });
-  sc(1, "Put the words in order.", "Look! He can run.");
-  bl(1, "He can’t ___. He’s a toy.", "talk", ["talk"], { image: img("story-4"), hint: "Rosy asks him a question." });
-
-  /* Lesson 2 */
-  mc(2, "This doll ___ talk.", "can’t", ["can’t", "can", "is"], { image: img("doll-talk"), hint: "Look: ✗." });
-  mc(2, "She ___ run.", "can", ["can", "can’t", "has"], { image: img("doll-run"), hint: "Look: ✓." });
-  mc(2, "She ___ climb.", "can’t", ["can’t", "can", "is"], { image: img("doll-climb"), hint: "Look: ✗." });
-  mc(2, "She ___ walk.", "can", ["can", "can’t", "does"], { image: img("doll-walk"), hint: "Look: ✓." });
-  mc(2, "She ___ swim.", "can", ["can", "can’t", "is"], { image: img("doll-swim"), hint: "Look: ✓." });
-  mc(2, "She ___ fly.", "can’t", ["can’t", "can", "has"], { image: img("doll-fly"), hint: "Look: ✗." });
-  mc(2, "Can he play soccer? — Yes, he ___.", "can", ["can", "can’t", "is"], { image: img("learn-soccer") });
-  mc(2, "Can he talk? — No, he ___.", "can’t", ["can’t", "can", "isn’t"], { image: img("learn-talk") });
-  mc(2, "Which is right?", "He can fly.", ["He can fly.", "He can flies.", "He can to fly."], { hint: "After can, the action stays the same." });
-  tf(2, "can’t = cannot", "True");
-  tf(2, "“Can she swim?” is a question.", "True", { hint: "It starts with Can." });
-  sc(2, "Put the words in order.", "Can he play soccer?");
-  bl(2, "Can she talk? — No, she ___.", "can’t", ["can’t", "can't", "cannot"], { image: img("doll-talk") });
-
-  /* Lesson 3 */
-  mc(3, "What can she do?", "draw", ["draw", "cook", "write"], { image: img("draw") });
-  mc(3, "What can he do?", "write", ["write", "sing", "draw"], { image: img("write") });
-  mc(3, "What can he do?", "sing", ["sing", "cook", "write"], { image: img("sing") });
-  mc(3, "What can she do?", "cook", ["cook", "draw", "sing"], { image: img("cook") });
-  mc(3, "I can write my ___.", "alphabet", ["alphabet", "elephant", "song"], { hint: "From A to Z." });
-  mc(3, "I can draw an ___, with two big ears.", "elephant", ["elephant", "alphabet", "apple"], { image: img("draw") });
-  mc(3, "I can do anything, if I ___.", "try", ["try", "cry", "fly"], { image: img("song") });
-  tf(3, "The song says: I can sing this song to you.", "True", { image: img("sing") });
-  tf(3, "The elephant in the song has two small ears.", "False", { hint: "Two big ears." });
-  bl(3, "I can ___ an elephant.", "draw", ["draw"], { image: img("draw") });
-  sc(3, "Put the words in order.", "I can write my alphabet.");
-  sc(3, "Put the words in order.", "I can do anything.");
-
-  /* Lesson 4 */
-  mc(4, "Which word is it?", "pot", ["pot", "pet", "pit"], { image: img("pot") });
-  mc(4, "Which word is it?", "fox", ["fox", "fix", "fax"], { image: img("fox") });
-  mc(4, "Which word is it?", "hop", ["hop", "hip", "hat"], { image: img("hop") });
-  mc(4, "Which word is it?", "box", ["box", "bag", "bus"], { image: img("box") });
-  mc(4, "Which word has o in the middle?", "fox", ["fox", "van", "bed"]);
-  mc(4, "bed rhymes with …", "red", ["red", "van", "big"], { image: img("bed") });
-  mc(4, "van rhymes with …", "man", ["man", "box", "fig"], { image: img("van") });
-  mc(4, "fig rhymes with …", "big", ["big", "fox", "red"], { image: img("fig") });
-  mc(4, "box rhymes with …", "fox", ["fox", "bed", "man"], { image: img("box") });
-  tf(4, "pot and fox both have o in the middle.", "True");
-  tf(4, "bed and big rhyme.", "False", { hint: "bed rhymes with red." });
-  bl(4, "Look at the fox. Hop over the ___.", "pot", ["pot"], { image: img("chant") });
-  bl(4, "Look at the fox. Hop into the ___.", "box", ["box"], { image: img("box") });
-
-  /* Lesson 5 */
-  const TIGER = "This is a very big cat. It has orange and black stripes. It can swim. It can jump. And it can run very fast. This animal likes meat. You can see it at the zoo.";
-  const PARROT = "This is a bird. It is blue, green, red, and yellow. It can fly and it can sing. It can’t read or write. But it can talk! This animal likes fruit and nuts. It can be a pet in a house.";
-  mc(5, "What is it?", "a tiger", ["a tiger", "a parrot", "a lion"], { passage: TIGER, image: img("tiger") });
-  mc(5, "What is it?", "a parrot", ["a parrot", "a tiger", "a duck"], { passage: PARROT, image: img("parrot") });
-  mc(5, "The tiger has orange and black ___.", "stripes", ["stripes", "ears", "nuts"], { image: img("stripes") });
-  mc(5, "What does the tiger like?", "meat", ["meat", "fruit and nuts", "fish"], { passage: TIGER });
-  mc(5, "What does the parrot like?", "fruit and nuts", ["fruit and nuts", "meat", "cake"], { passage: PARROT });
-  mc(5, "Where can you see the tiger?", "at the zoo", ["at the zoo", "in a house", "at school"], { passage: TIGER });
-  mc(5, "The parrot can be a ___ in a house.", "pet", ["pet", "toy", "tiger"], { image: img("pet") });
-  tf(5, "The tiger can fly.", "False", { image: img("tiger"), hint: "The parrot can fly." });
-  tf(5, "The parrot can talk.", "True", { image: img("parrot") });
-  tf(5, "The tiger can swim.", "True", { passage: TIGER });
-  tf(5, "The parrot can read and write.", "False", { hint: "It can’t read or write." });
-  bl(5, "It ___ orange and black stripes.", "has", ["has"], { hint: "It + has." });
-  sc(5, "Put the words in order.", "It is a parrot.");
-
-  /* Lesson 6 */
-  mc(6, "Which animal is it?", "giraffe", ["giraffe", "lion", "monkey"], { image: img("giraffe") });
-  mc(6, "Which animal is it?", "monkey", ["monkey", "snake", "duck"], { image: img("monkey") });
-  mc(6, "Which animal is it?", "snake", ["snake", "giraffe", "lion"], { image: img("snake") });
-  mc(6, "Which animal is it?", "duck", ["duck", "parrot", "monkey"], { image: img("duck") });
-  mc(6, "It has four legs. It can run. It’s brown and big. Is it a lion?", "Yes, it is.", ["Yes, it is.", "No, it isn’t.", "Yes, it can."], { image: img("lion") });
-  mc(6, "A seal can’t fly. = A seal ___ fly.", "cannot", ["cannot", "can", "can not"], { image: img("seal") });
-  mc(6, "What letter is missing? n’t = n _ t", "o", ["o", "a", "u"], { hint: "not" });
-  mc(6, "It can’t read. = …", "It cannot read.", ["It cannot read.", "It can read.", "It can not read."]);
-  tf(6, "“I can’t swim.” and “I cannot swim.” mean the same.", "True");
-  tf(6, "A snake can walk.", "False", { image: img("snake"), hint: "It has no legs." });
-  bl(6, "Action Boy ___ talk. (= cannot)", "can’t", ["can’t", "can't", "cannot"]);
-  sc(6, "Put the words in order.", "Is it a lion?");
-
   const L = (id) => lessons.find((x) => x.id === id);
   /* the twelve hero badges for the big review: [lesson, word index] */
   const collectIds = [["1", 0], ["1", 1], ["1", 2], ["1", 3], ["1", 4], ["1", 5], ["3", 0], ["3", 1], ["3", 2], ["3", 3], ["5", 3], ["6", 1]];
+
+  /* ---------- questions: one per line. Any question about a reading or a story carries its text in `passage` ---------- */
+  const QUESTIONS = [
+    /* lesson 1 */
+    { id: "l1-01", lesson: "1", mode: "mc", prompt: "What can he do?", answer: "run", options: ["run", "swim", "talk"], image: "assets/img/run.webp", hint: "His legs move fast." },
+    { id: "l1-02", lesson: "1", mode: "mc", prompt: "What can it do?", answer: "fly", options: ["fly", "walk", "climb"], image: "assets/img/fly.webp", hint: "It is in the sky." },
+    { id: "l1-03", lesson: "1", mode: "mc", prompt: "What can she do?", answer: "walk", options: ["walk", "fly", "swim"], image: "assets/img/walk.webp", hint: "Slow steps on the ground." },
+    { id: "l1-04", lesson: "1", mode: "mc", prompt: "They can ___.", answer: "talk", options: ["talk", "fly", "climb"], image: "assets/img/talk.webp" },
+    { id: "l1-05", lesson: "1", mode: "mc", prompt: "What can he do?", answer: "swim", options: ["swim", "fly", "walk"], image: "assets/img/swim.webp", hint: "He is in the water." },
+    { id: "l1-06", lesson: "1", mode: "mc", prompt: "What can he do?", answer: "climb", options: ["climb", "run", "talk"], image: "assets/img/climb.webp", hint: "He goes up the net." },
+    { id: "l1-07", lesson: "1", mode: "mc", prompt: "What is the toy’s name?", passage: "Billy: Look at my toy. His name’s Action Boy. Dad: Hello. Nice to meet you. Billy: Look! He can run.", answer: "Action Boy", options: ["Action Boy", "Billy", "Tim"], hint: "Read panel 1." },
+    { id: "l1-08", lesson: "1", mode: "mc", prompt: "Who thinks Action Boy is smart?", passage: "Billy: Look, Rosy. Action Boy can walk. He can run and he can fly. Rosy: You are smart, Action Boy!", answer: "Rosy", options: ["Rosy", "Tim", "Dad"], hint: "Read the last sentence." },
+    { id: "l1-09", lesson: "1", mode: "tf", prompt: "True or False: Action Boy can fly.", passage: "Billy: Look, Tim. Action Boy can fly. Tim: Great! Can he play soccer? Billy: Yes, he can.", answer: "True", options: ["True", "False"], image: "assets/img/story-2.webp", hint: "Billy says, “Action Boy can fly.”" },
+    { id: "l1-10", lesson: "1", mode: "tf", prompt: "True or False: Action Boy can talk.", passage: "Rosy: How old are you, Action Boy? Billy: He can’t talk, Rosy! He’s a toy.", answer: "False", options: ["True", "False"], image: "assets/img/story-4.webp", hint: "He can’t talk. He’s a toy." },
+    { id: "l1-11", lesson: "1", mode: "tf", prompt: "True or False: Action Boy can play soccer.", passage: "Billy: Look, Tim. Action Boy can fly. Tim: Great! Can he play soccer? Billy: Yes, he can.", answer: "True", image: "assets/img/story-2.webp", hint: "Yes, he …" },
+    { id: "l1-12", lesson: "1", mode: "scramble", prompt: "Put the words in order.", answer: "Look! He can run.", words: ["Look!", "He", "can", "run."] },
+    { id: "l1-13", lesson: "1", mode: "blank", prompt: "He’s a toy. He can’t ___.", passage: "Rosy asks Action Boy, “How old are you?” But he can’t speak!", answer: "talk", hint: "to speak with a friend", accept: ["talk"] },
+    /* lesson 2 */
+    { id: "l2-14", lesson: "2", mode: "mc", prompt: "This doll ___ talk.", answer: "can’t", options: ["can’t", "can", "is"], image: "assets/img/doll-talk.webp", hint: "Look: ✗." },
+    { id: "l2-15", lesson: "2", mode: "mc", prompt: "She ___ run.", answer: "can", options: ["can", "can’t", "has"], image: "assets/img/doll-run.webp", hint: "Look: ✓." },
+    { id: "l2-16", lesson: "2", mode: "mc", prompt: "She ___ climb.", answer: "can’t", options: ["can’t", "can", "is"], image: "assets/img/doll-climb.webp", hint: "Look: ✗." },
+    { id: "l2-17", lesson: "2", mode: "mc", prompt: "She ___ walk.", answer: "can", options: ["can", "can’t", "does"], image: "assets/img/doll-walk.webp", hint: "Look: ✓." },
+    { id: "l2-18", lesson: "2", mode: "mc", prompt: "She ___ swim.", answer: "can", options: ["can", "can’t", "is"], image: "assets/img/doll-swim.webp", hint: "Look: ✓." },
+    { id: "l2-19", lesson: "2", mode: "mc", prompt: "She ___ fly.", answer: "can’t", options: ["can’t", "can", "has"], image: "assets/img/doll-fly.webp", hint: "Look: ✗." },
+    { id: "l2-20", lesson: "2", mode: "mc", prompt: "Can he play soccer? — Yes, he ___.", answer: "can", options: ["can", "can’t", "is"], image: "assets/img/learn-soccer.webp" },
+    { id: "l2-21", lesson: "2", mode: "mc", prompt: "Can he talk? — No, he ___.", answer: "can’t", options: ["can’t", "can", "isn’t"], image: "assets/img/learn-talk.webp" },
+    { id: "l2-22", lesson: "2", mode: "mc", prompt: "Which is right?", answer: "He can fly.", options: ["He can fly.", "He can flies.", "He can to fly."] },
+    { id: "l2-23", lesson: "2", mode: "mc", prompt: "A toy can’t eat. It’s the same as: A toy ___ eat.", answer: "cannot", options: ["cannot", "can", "is not"] },
+    { id: "l2-24", lesson: "2", mode: "mc", prompt: "Which is a question?", answer: "Can she swim?", options: ["Can she swim?", "She can swim.", "She can’t swim."], image: "assets/img/doll-swim.webp" },
+    { id: "l2-25", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "Can he play soccer?", words: ["Can", "he", "play", "soccer?"] },
+    { id: "l2-26", lesson: "2", mode: "blank", prompt: "Can she talk? — No, she ___.", answer: "can’t", accept: ["can’t", "can't", "cannot"], image: "assets/img/doll-talk.webp" },
+    /* lesson 3 */
+    { id: "l3-27", lesson: "3", mode: "mc", prompt: "What can she do?", answer: "draw", options: ["draw", "cook", "write"], image: "assets/img/draw.webp" },
+    { id: "l3-28", lesson: "3", mode: "mc", prompt: "What can he do?", answer: "write", options: ["write", "sing", "draw"], image: "assets/img/write.webp" },
+    { id: "l3-29", lesson: "3", mode: "mc", prompt: "What can he do?", answer: "sing", options: ["sing", "cook", "write"], image: "assets/img/sing.webp" },
+    { id: "l3-30", lesson: "3", mode: "mc", prompt: "What can she do?", answer: "cook", options: ["cook", "draw", "sing"], image: "assets/img/cook.webp" },
+    { id: "l3-31", lesson: "3", mode: "mc", prompt: "A, B, C, D … This is the ___.", passage: "I can write my alphabet, from A to Z.", answer: "alphabet", options: ["alphabet", "elephant", "song"], hint: "26 letters" },
+    { id: "l3-32", lesson: "3", mode: "mc", prompt: "I can draw an ___ with two big ears.", passage: "I can draw an elephant, with two big ears.", answer: "elephant", options: ["elephant", "alphabet", "apple"] },
+    { id: "l3-33", lesson: "3", mode: "mc", prompt: "You can do anything, if you ___.", passage: "I can do anything, if I try.", answer: "try", options: ["try", "can’t", "talk"], image: "assets/img/song.webp", hint: "Read the last word." },
+    { id: "l3-34", lesson: "3", mode: "tf", prompt: "True or False: “I can sing.” The boy can sing.", answer: "True", image: "assets/img/sing.webp" },
+    { id: "l3-35", lesson: "3", mode: "tf", prompt: "True or False: The elephant in the song has small ears.", passage: "I can draw an elephant, with two big ears.", answer: "False", hint: "with two … ears" },
+    { id: "l3-36", lesson: "3", mode: "blank", prompt: "I can ___ an elephant.", answer: "draw", accept: ["draw"], image: "assets/img/draw.webp" },
+    { id: "l3-37", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "I can write my alphabet.", words: ["I", "can", "write", "my", "alphabet."] },
+    { id: "l3-38", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "I can do anything.", words: ["I", "can", "do", "anything."] },
+    /* lesson 4 */
+    { id: "l4-39", lesson: "4", mode: "mc", prompt: "Which word is it?", answer: "pot", options: ["pot", "pet", "pit"], image: "assets/img/pot.webp" },
+    { id: "l4-40", lesson: "4", mode: "mc", prompt: "Which word is it?", answer: "fox", options: ["fox", "fix", "fax"], image: "assets/img/fox.webp" },
+    { id: "l4-41", lesson: "4", mode: "mc", prompt: "Which word is it?", answer: "hop", options: ["hop", "hip", "hat"], image: "assets/img/hop.webp" },
+    { id: "l4-42", lesson: "4", mode: "mc", prompt: "Which word is it?", answer: "box", options: ["box", "bag", "bus"], image: "assets/img/box.webp" },
+    { id: "l4-43", lesson: "4", mode: "mc", prompt: "Which word has o in the middle?", answer: "fox", options: ["fox", "van", "bed"] },
+    { id: "l4-44", lesson: "4", mode: "mc", prompt: "bed rhymes with …", answer: "red", options: ["red", "van", "big"], image: "assets/img/bed.webp" },
+    { id: "l4-45", lesson: "4", mode: "mc", prompt: "van rhymes with …", answer: "man", options: ["man", "box", "fig"], image: "assets/img/van.webp" },
+    { id: "l4-46", lesson: "4", mode: "mc", prompt: "fig rhymes with …", answer: "big", options: ["big", "fox", "red"], image: "assets/img/fig.webp" },
+    { id: "l4-47", lesson: "4", mode: "mc", prompt: "box rhymes with …", answer: "fox", options: ["fox", "bed", "man"], image: "assets/img/box.webp" },
+    { id: "l4-48", lesson: "4", mode: "mc", prompt: "Which two words have o in the middle?", answer: "pot and fox", options: ["pot and fox", "pot and van", "fox and bed"], hint: "p-o-t" },
+    { id: "l4-49", lesson: "4", mode: "mc", prompt: "Which word does NOT rhyme with bed?", answer: "big", options: ["big", "red", "Ted"], image: "assets/img/bed.webp" },
+    { id: "l4-50", lesson: "4", mode: "blank", prompt: "You cook soup in a ___.", answer: "pot", accept: ["pot"], hint: "It has o in the middle." },
+    { id: "l4-51", lesson: "4", mode: "mc", prompt: "Where does the fox go?", passage: "Look at the fox. Hop into the box.", answer: "into the box", options: ["into the box", "into the pot", "into the bed"], hint: "Hop into …" },
+    /* lesson 5 */
+    { id: "l5-52", lesson: "5", mode: "mc", prompt: "It is a very big cat. It has orange and black stripes. What is it?", passage: "This is a very big cat. It has orange and black stripes. It can swim. It can jump. And it can run very fast. This animal likes meat. You can see it at the zoo.", answer: "a tiger", options: ["a tiger", "a parrot", "a lion"] },
+    { id: "l5-53", lesson: "5", mode: "mc", prompt: "It is a bird. It can fly and it can talk! What is it?", passage: "This is a bird. It is blue, green, red, and yellow. It can fly and it can sing. It can’t read or write. But it can talk! This animal likes fruit and nuts. It can be a pet in a house.", answer: "a parrot", options: ["a parrot", "a tiger", "a duck"] },
+    { id: "l5-54", lesson: "5", mode: "mc", prompt: "What does the tiger eat?", passage: "This is a very big cat. It has orange and black stripes. It can swim. It can jump. And it can run very fast. This animal likes meat. You can see it at the zoo. What is it? It is a tiger.", answer: "meat", options: ["meat", "fruit", "nuts"], image: "assets/img/stripes.webp", hint: "Find the word likes." },
+    { id: "l5-55", lesson: "5", mode: "mc", prompt: "What does the tiger like?", passage: "This is a very big cat. It has orange and black stripes. It can swim. It can jump. And it can run very fast. This animal likes meat. You can see it at the zoo. What is it? It is a tiger.", answer: "meat", options: ["meat", "fruit and nuts", "fish"] },
+    { id: "l5-56", lesson: "5", mode: "mc", prompt: "What does the parrot like?", passage: "This is a bird. It is blue, green, red, and yellow. It can fly and it can sing. It can’t read or write. But it can talk! This animal likes fruit and nuts. It can be a pet in a house. What is it? It is a parrot.", answer: "fruit and nuts", options: ["fruit and nuts", "meat", "cake"] },
+    { id: "l5-57", lesson: "5", mode: "mc", prompt: "Where can you see the tiger?", passage: "This is a very big cat. It has orange and black stripes. It can swim. It can jump. And it can run very fast. This animal likes meat. You can see it at the zoo. What is it? It is a tiger.", answer: "at the zoo", options: ["at the zoo", "in a house", "at school"] },
+    { id: "l5-58", lesson: "5", mode: "mc", prompt: "Where can the parrot live?", passage: "This is a bird. It is blue, green, red, and yellow. It can fly and it can sing. It can’t read or write. But it can talk! This animal likes fruit and nuts. It can be a pet in a house. What is it? It is a parrot.", answer: "in a house", options: ["in a house", "in the ocean", "in a pot"], hint: "It can be a pet …" },
+    { id: "l5-59", lesson: "5", mode: "tf", prompt: "True or False: The tiger can run very fast.", passage: "This is a very big cat. It has orange and black stripes. It can swim. It can jump. And it can run very fast. This animal likes meat. You can see it at the zoo. What is it? It is a tiger.", answer: "True", image: "assets/img/tiger.webp", hint: "Read what it can do." },
+    { id: "l5-60", lesson: "5", mode: "tf", prompt: "True or False: The parrot can talk.", passage: "This is a bird. It is blue, green, red, and yellow. It can fly and it can sing. It can’t read or write. But it can talk! This animal likes fruit and nuts. It can be a pet in a house. What is it? It is a parrot.", answer: "True", options: ["True", "False"], image: "assets/img/parrot.webp" },
+    { id: "l5-61", lesson: "5", mode: "tf", prompt: "True or False: The tiger can swim.", passage: "This is a very big cat. It has orange and black stripes. It can swim. It can jump. And it can run very fast. This animal likes meat. You can see it at the zoo. What is it? It is a tiger.", answer: "True", options: ["True", "False"] },
+    { id: "l5-62", lesson: "5", mode: "tf", prompt: "True or False: The parrot can read and write.", passage: "This is a bird. It is blue, green, red, and yellow. It can fly and it can sing. It can’t read or write. But it can talk! This animal likes fruit and nuts. It can be a pet in a house. What is it? It is a parrot.", answer: "False", options: ["True", "False"], hint: "It can’t read or write." },
+    { id: "l5-63", lesson: "5", mode: "blank", prompt: "A tiger ___ orange and black stripes.", answer: "has", hint: "a tiger → it", accept: ["has"], image: "assets/img/tiger.webp" },
+    { id: "l5-64", lesson: "5", mode: "scramble", prompt: "Put the words in order.", answer: "It is a parrot.", words: ["It", "is", "a", "parrot."] },
+    /* lesson 6 */
+    { id: "l6-65", lesson: "6", mode: "mc", prompt: "Which animal is it?", answer: "giraffe", options: ["giraffe", "lion", "monkey"], image: "assets/img/giraffe.webp" },
+    { id: "l6-66", lesson: "6", mode: "mc", prompt: "Which animal is it?", answer: "monkey", options: ["monkey", "snake", "duck"], image: "assets/img/monkey.webp" },
+    { id: "l6-67", lesson: "6", mode: "mc", prompt: "Which animal is it?", answer: "snake", options: ["snake", "giraffe", "lion"], image: "assets/img/snake.webp" },
+    { id: "l6-68", lesson: "6", mode: "mc", prompt: "Which animal is it?", answer: "duck", options: ["duck", "parrot", "monkey"], image: "assets/img/duck.webp" },
+    { id: "l6-69", lesson: "6", mode: "mc", prompt: "I have four legs. I can run. I’m brown and big. Who am I?", answer: "a lion", options: ["a lion", "a snake", "a duck"] },
+    { id: "l6-70", lesson: "6", mode: "mc", prompt: "A seal can’t fly. It’s the same as: A seal ___ fly.", answer: "cannot", options: ["cannot", "can", "is not"], image: "assets/img/seal.webp" },
+    { id: "l6-71", lesson: "6", mode: "mc", prompt: "What letter is missing? n’t = n _ t", answer: "o", options: ["o", "a", "u"], hint: "not" },
+    { id: "l6-72", lesson: "6", mode: "mc", prompt: "Which one is the same as “It can’t read”?", answer: "It cannot read.", options: ["It cannot read.", "It can read.", "It is not read."] },
+    { id: "l6-73", lesson: "6", mode: "mc", prompt: "I can’t swim. It’s the same as: I ___ swim.", answer: "cannot", options: ["cannot", "can", "am not"] },
+    { id: "l6-74", lesson: "6", mode: "tf", prompt: "True or False: A snake can walk.", answer: "False", options: ["True", "False"], image: "assets/img/snake.webp", hint: "It has no legs." },
+    { id: "l6-75", lesson: "6", mode: "blank", prompt: "A snake can swim, but it ___ walk.", answer: "can’t", accept: ["can’t", "can't", "cannot"], hint: "It has no legs.", image: "assets/img/snake.webp" },
+    { id: "l6-76", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "Is it a lion?", words: ["Is", "it", "a", "lion?"] },
+    { id: "l6-77", lesson: "6", mode: "mc", prompt: "I am small and yellow. I can swim. Who am I?", answer: "a duck", options: ["a duck", "a lion", "a monkey"], hint: "Quack!" },
+  ];
 
   window.PEA_UNIT = {
     meta: { id: "ff1-unit14-snowlight-heroes", title: "Snowlight Heroes", titleWords: ["Snowlight", "Heroes"], course: "Family and Friends 1, Unit 14" },
@@ -481,6 +469,6 @@
       how: "Answer the question. A right answer lights the next badge.",
       finish: "Hero training done!", cheerAll: "Super hero!", cheerSome: "Good work!",
     },
-    questions: Q,
+    questions: QUESTIONS,
   };
 })();
