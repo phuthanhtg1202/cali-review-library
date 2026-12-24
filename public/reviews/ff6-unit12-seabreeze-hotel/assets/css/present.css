@@ -1,0 +1,150 @@
+/* Seabreeze Hotel, Family and Friends 6 Unit 12 presentation mode: the hotel on a class screen.
+   Layout comes from ../_kit/present-base.css; this file sets its variables, then dresses the slides like the review page:
+   warm sand, deep sea teal, brass room-number plates, luggage tags, the felt letter board, and an open red suitcase. */
+:root {
+  --display: "Chonburi", Georgia, serif;
+  --read: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --script: "Pacifico", "Montserrat", cursive;
+
+  --bg: #fdf6e9; --ink: #13262b; --ink-2: #4b5d61; --card: #fffdf8; --edge: #e2cfa9;
+  --bar: #003b46; --bar-ink: #fff;
+  --main: #f7c948; --main-edge: #b8860b; --main-ink: var(--ink);
+  --good: #1d7a4f; --good-edge: #145a3a; --good-pale: #ddf2e6; --bad: #b3261e;
+  --focus: #00798c;
+  /* sentence colours: the same values as the review page (--c-* in seabreeze.css) */
+  --c-ask: #00798c; --c-ask-ink: #fff; --c-be: #d1495b; --c-be-ink: #fff; --c-who: #f7c948; --c-who-ink: var(--ink); --c-key: #9ad1d4; --c-key-ink: var(--ink);
+
+  --tint: #003b46; --tint-mid: #cfe8ea; --tint-pale: #eef7f7; --tint-edge: #00262e; --tint-ink: #fff;
+}
+[data-tint="sea"]   { --tint: #003b46; --tint-mid: #cfe8ea; --tint-pale: #eef7f7; --tint-edge: #00262e; --tint-ink: #fff; }
+[data-tint="sun"]   { --tint: #f7c948; --tint-mid: #fbe7a6; --tint-pale: #fff8dc; --tint-edge: #b8860b; --tint-ink: #13262b; }
+[data-tint="melon"] { --tint: #b8343f; --tint-mid: #f6c6cc; --tint-pale: #fdecee; --tint-edge: #8a222c; --tint-ink: #fff; }
+[data-tint="glass"] { --tint: #9ad1d4; --tint-mid: #d3ecee; --tint-pale: #eef8f8; --tint-edge: #4f9ca1; --tint-ink: #13262b; }
+[data-tint="teal"]  { --tint: #00798c; --tint-mid: #c3e6eb; --tint-pale: #e8f6f8; --tint-edge: #005866; --tint-ink: #fff; }
+[data-tint="sand"]  { --tint: #9c6b3c; --tint-mid: #f2dfbf; --tint-pale: #fbf2e2; --tint-edge: #6e4724; --tint-ink: #fff; }
+[data-tint="plum"]  { --tint: #5c3a6e; --tint-mid: #e3d4ec; --tint-pale: #f4edf8; --tint-edge: #3f2650; --tint-ink: #fff; }
+[data-tint="night"] { --tint: #00262e; --tint-mid: #cfe8ea; --tint-pale: #eef7f7; --tint-edge: #000; --tint-ink: #fff; }
+
+/* ---------- the hotel's own surfaces ---------- */
+.pv-body { font-family: var(--read); background-color: var(--bg);
+  background-image: radial-gradient(rgba(156, 107, 60, .10) 1px, transparent 1.6px); background-size: 22px 22px; }
+.pv-start-shade { background: linear-gradient(100deg, rgba(0, 38, 46, .9) 0%, rgba(0, 38, 46, .5) 50%, rgba(0, 38, 46, .05) 100%); }
+.pv-start-card { border-radius: 22px; background: var(--card); color: var(--ink); box-shadow: 0 0 0 3px #003b46, 0 20px 40px -18px rgba(0, 0, 0, .6); }
+.pv-start-title { font-family: var(--display); font-weight: 400; color: #003b46; }
+.pv-start-title span { font-family: var(--script); font-weight: 400; color: #d1495b; }
+.pv-top { background: #003b46; background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, .05) 0 26px, transparent 26px 52px); }
+.pv-mission { border-radius: 14px 14px 26px 26px; background: #f5ead4; box-shadow: 0 0 0 2px #e2cfa9, 0 6px 0 #c9a227; }
+.pv-mission-pic { border-radius: 10px; }
+.pv-pic.is-photo { padding: 10px 10px 30px; border-radius: 4px; background: #fff; box-shadow: 0 16px 28px -18px rgba(0, 0, 0, .55); }
+.pv-pic.is-photo img { border-radius: 2px; }
+.pv-example { border-radius: 14px; background: #fff; box-shadow: 0 0 0 2px var(--tint-mid); }
+.pv-slide h2, .pv-word, .pv-cover-title, .pv-ask { font-family: var(--display); font-weight: 400; }
+.pv-kicker { border-radius: 8px; background: #c9a227; color: #13262b; }
+.pv-cover-num { border-radius: 50%; background: #c9a227; color: #13262b; }
+.pv-tile { border-radius: 14px 14px 22px 22px; }
+.pv-chip { border-radius: 8px; }
+.pv-bubble { border-radius: 18px; }
+.pv-trail { font-family: var(--read); }
+.pv-where-chapter { font-family: var(--display); font-weight: 400; }
+.pv-scrub-tip { background: #003b46; color: #f7c948; }
+.pv-bar-show { background: #003b46; color: #fff; }
+.pv-mini span { background: #f7c948; }
+.pv-end { font-family: var(--display); font-weight: 400; }
+[lang="vi"] { font-family: var(--read); }
+
+/* lesson openings, today's plan and the reviews: brass plates and luggage tags */
+.pv-quad { border-radius: 18px; }
+.pv-quad .pv-plan-num { border-radius: 50%; background: #c9a227; color: #13262b; font-family: var(--display); font-weight: 400; }
+.pv-quad.is-here { box-shadow: inset 0 0 0 6px #f7c948; }
+.pv-intro-badge { border-radius: 22px; background: #fffdf8; box-shadow: 0 0 0 6px #9c6b3c, 0 24px 46px -14px rgba(0, 0, 0, .7); }
+.pv-intro-num { border-radius: 50%; background: #c9a227; color: #13262b; font-family: var(--display); font-weight: 400; }
+.pv-intro-badge .pv-intro-title { color: #003b46; font-family: var(--display); font-weight: 400; }
+.pv-cover-full .pv-cover-count { background: #d1495b; color: #fff; }
+.pv-review-grid li, .pv-rmap li, .pv-cando-list > li { border-radius: 14px 14px 22px 22px; }
+.pv-review-grid img, .pv-rmap img { border-radius: 10px; }
+.pv-goal-list.is-done .pv-goal-check { border-color: #1d7a4f; background: #f7c948; }
+.pv-goal-list.is-done .pv-goal-check svg { stroke: #13262b; }
+.pv-cando-list > li.is-ticked { background: #fff8dc; }
+.pv-cando-done img { border-radius: 16px; box-shadow: 0 0 0 8px #fff, 0 0 0 12px #d1495b; }
+.pv-cando-done .pv-big { color: #003b46; font-family: var(--display); font-weight: 400; }
+
+/* ---------- the unit's own slides ---------- */
+.sb-hear { display: inline-flex; align-items: center; gap: 10px; justify-self: start; min-height: 56px; padding: 8px 22px; border: 0; border-radius: 999px;
+  background: #f7c948; color: #13262b; font: 700 clamp(18px, 2vw, 24px) var(--read); cursor: pointer; box-shadow: 0 0 0 2px #003b46, 0 4px 0 #003b46; text-shadow: none; }
+.sb-hear svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.sb-hear [lang="vi"] { color: #13262b; font-size: .8em; }
+.sb-book-h { margin: 0 0 .2em; font: 400 clamp(24px, 2.8vw, 36px) var(--script); color: #d1495b; }
+[data-immersive] .sb-book-h { color: #f7c948; }
+.sb-book-h [lang="vi"] { font: 400 .6em var(--read); }
+.sb-hint { margin: .3em 0 0; font-weight: 700; font-size: clamp(20px, 2.4vw, 30px); color: var(--ink-2); }
+[data-immersive] .sb-hint { color: rgba(255, 255, 255, .92); }
+.sb-note { margin: .4em 0 0; font: 600 clamp(24px, 3vw, 38px)/1.3 var(--read); color: var(--ink); }
+[data-immersive] .sb-note { color: #fff; }
+
+/* choices to tap: luggage tags */
+.sb-choices { display: flex; flex-wrap: wrap; gap: 14px; margin: .4em 0 0; }
+.sb-choice { display: inline-flex; align-items: center; min-height: 60px; padding: 8px 26px; border-radius: 12px 12px 22px 22px; background: #f5ead4; color: #13262b;
+  font: 400 clamp(22px, 2.8vw, 36px) var(--display); text-shadow: none; cursor: pointer; box-shadow: 0 0 0 3px #c9a227; }
+.sb-choice.is-miss, .sb-opt.is-miss, .sb-letter.is-miss { opacity: .4; text-decoration: line-through; }
+.sb-choice.is-right { background: #f7c948; box-shadow: 0 0 0 4px #1d7a4f; }
+
+/* silent letters: wooden letter tiles */
+.sb-letters { display: flex; flex-wrap: wrap; gap: 10px; margin: .4em 0 0; }
+.sb-letter { display: grid; place-items: center; width: clamp(56px, 7vw, 96px); aspect-ratio: 1; border-radius: 10px; background: #f5ead4; color: #13262b;
+  font: 400 clamp(34px, 5vw, 64px) var(--display); text-shadow: none; cursor: pointer; box-shadow: 0 4px 0 #9c6b3c; }
+.sb-letter.is-silent { background: #fff; color: #b9c7c9; box-shadow: 0 0 0 4px #d1495b; }
+
+/* the wishing fountain */
+.sb-now { margin: .2em 0 0; font: 600 clamp(24px, 3vw, 40px)/1.25 var(--read); color: var(--ink); }
+.sb-now b { display: inline-block; margin-right: .4em; padding: 2px 14px; border-radius: 999px; background: #4b5d61; color: #fff; font-size: .6em; vertical-align: middle; }
+[data-immersive] .sb-now { color: #fff; }
+.sb-coin { width: 60px; height: 60px; margin: .3em 0; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ffe9a3, #c9a227 60%, #8a6d12); }
+.sb-wish { margin: 0; font: 400 clamp(30px, 4.4vw, 58px)/1.15 var(--display); color: #003b46; }
+[data-immersive] .sb-wish { color: #f7c948; }
+
+/* the blog */
+.sb-ideas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; width: 100%; margin: .4em 0 0; padding: 0; list-style: none; }
+.sb-idea { display: grid; gap: 6px; padding: 8px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 3px #e2cfa9; cursor: pointer; text-align: center; font-weight: 700; font-size: clamp(16px, 1.7vw, 22px); color: #13262b; text-shadow: none; }
+.sb-idea img { width: 100%; aspect-ratio: 4 / 3; max-height: 24vh; object-fit: cover; border-radius: 10px; }
+.sb-idea.is-lit { background: #fff8dc; box-shadow: 0 0 0 5px #f7c948; }
+@media (max-width: 760px) { .sb-ideas { grid-template-columns: 1fr 1fr; } }
+.sb-post-h { display: inline-block; justify-self: start; margin: 0 0 .2em; padding: 4px 16px; border-radius: 999px; background: #d1495b; color: #fff; font: 700 clamp(20px, 2.2vw, 28px) var(--read); text-shadow: none; }
+.sb-post { margin: .2em 0; font: 600 clamp(24px, 2.9vw, 38px)/1.35 var(--read); color: var(--ink); }
+[data-immersive] .sb-post { color: #fff; }
+.sb-post mark { padding: 0 .15em; border-radius: 4px; background: #f7c948; color: #13262b; }
+.sb-browser { width: min(1200px, 92vw); padding: 18px 24px; border-radius: 16px; background: #fff; color: #13262b; box-shadow: 0 0 0 4px #003b46; text-shadow: none;
+  font-size: clamp(18px, 2vw, 26px); line-height: 1.45; }
+.sb-browser p { margin: 0 0 .4em; }
+.sb-url { display: inline-block; padding: 4px 16px; border-radius: 999px; background: #003b46; color: #fff; font-size: .8em; }
+
+/* the radio interview */
+.sb-onair { justify-self: start; margin: 0 0 .3em; padding: 4px 18px; border-radius: 999px; background: #d1495b; color: #fff; font: 700 clamp(18px, 2vw, 24px) var(--read); letter-spacing: .08em; text-transform: uppercase; }
+.sb-onair [lang="vi"] { color: #ffe4e7; text-transform: none; letter-spacing: 0; }
+.sb-opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; width: 100%; margin: .5em 0 0; padding: 0; list-style: none; }
+.sb-opt { display: grid; gap: 6px; padding: 8px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 3px #e2cfa9; cursor: pointer; text-align: center; font-weight: 700; font-size: clamp(18px, 2vw, 26px); color: #13262b; }
+.sb-opt img { width: 100%; aspect-ratio: 4 / 3; max-height: 26vh; object-fit: cover; border-radius: 10px; }
+.sb-opt.is-right { box-shadow: 0 0 0 6px #1d7a4f; }
+@media (max-width: 760px) { .sb-opts { grid-template-columns: 1fr 1fr; } }
+
+/* the essay and the plan */
+.sb-para-tag { justify-self: start; margin: 0 0 .2em; padding: 4px 18px; border-radius: 999px; background: #9ad1d4; color: #13262b; font: 700 clamp(20px, 2.2vw, 28px) var(--read); text-shadow: none; }
+.sb-para-tag [lang="vi"] { color: #13262b; }
+.sb-paper { width: min(1200px, 92vw); margin: 0; padding: 18px 26px; list-style: none; border-radius: 8px; background: #fff; color: #13262b; text-shadow: none;
+  background-image: repeating-linear-gradient(0deg, transparent 0 1.55em, #dbe9f0 1.55em calc(1.55em + 1px)); font-size: clamp(18px, 2vw, 26px); line-height: 1.55; }
+.sb-paper b { color: #d1495b; }
+.sb-plan-row { display: grid; gap: 4px; margin: 0 0 .4em; }
+.sb-plan-lab { margin: 0; font: 700 clamp(18px, 2vw, 24px) var(--read); color: var(--ink-2); }
+.sb-plan-lab [lang="vi"] { font-weight: 400; }
+.sb-plan-row .sb-choice { min-height: 52px; font: 700 clamp(18px, 2vw, 26px) var(--read); }
+
+/* check-out: the suitcase fills */
+.sb-case { display: flex; flex-wrap: wrap; gap: 8px; width: min(560px, 100%); margin: .5em 0 0; padding: 14px; border-radius: 18px 18px 26px 26px; background: #b8343f; }
+.sb-case span { width: 36px; height: 36px; border-radius: 8px; border: 2px dashed rgba(255, 255, 255, .6); }
+.sb-case span.is-in { border: 0; background: #f7c948; }
+
+/* the guestbook header and the letter board look for the kit's grammar slides */
+.pv-guestbook .pv-ask, .pv-silent .pv-ask { font-size: clamp(30px, 4vw, 54px); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
