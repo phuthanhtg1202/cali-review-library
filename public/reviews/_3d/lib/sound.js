@@ -51,6 +51,16 @@ export function createSound() {
       if (!bed) { const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(); bed = ctx.createGain(); s.buffer = hiss; s.loop = true; f.type = "lowpass"; f.frequency.value = 95; bed.gain.value = 0; s.connect(f).connect(bed).connect(out); s.start(); }
       bed.gain.setTargetAtTime(level * 0.55, ctx.currentTime, 0.5);
     },
+    /* the sea */
+    bubbles(n = 6) { for (let i = 0; i < n; i++) { const f = 260 + Math.random() * 520; note(f, { at: i * 0.055 + Math.random() * 0.04, len: 0.09, slide: f * 2.1, type: "sine", gain: 0.13 }); } },
+    swim() { air(300, 900, { len: 0.5, gain: 0.12, type: "lowpass", attack: 0.12 }); this.bubbles(3); },
+    creak() { note(120, { len: 0.35, via: 170, slide: 230, type: "triangle", gain: 0.14 }); this.bubbles(4); },
+    clack() { air(1800, 300, { len: 0.12, gain: 0.5, q: 1.2 }); note(150, { len: 0.25, slide: 55, type: "sine", gain: 0.5 }); this.bubbles(9); },
+    coins(n = 6) { for (let i = 0; i < Math.min(n, 16); i++) { const f = [1568, 1760, 2093, 2349][i % 4]; note(f, { at: 0.3 + i * 0.06, len: 0.16, type: "sine", gain: 0.13 }); note(f * 1.5, { at: 0.3 + i * 0.06, len: 0.1, type: "sine", gain: 0.05 }); } },
+    roar() { note(70, { len: 1.5, via: 125, slide: 45, type: "sawtooth", gain: 0.16 }); air(160, 420, { len: 1.5, gain: 0.5, type: "lowpass", attack: 0.4 }); },
+    chomp() { note(110, { len: 0.3, slide: 36, type: "sine", gain: 0.6 }); air(900, 120, { len: 0.25, gain: 0.5, type: "lowpass" }); },
+    gulp() { note(220, { len: 0.28, via: 300, slide: 70, type: "sine", gain: 0.45 }); },
+    burp() { for (let i = 0; i < 9; i++) note(88 - i * 2 + Math.random() * 12, { at: i * 0.06, len: 0.09, type: "sawtooth", gain: 0.13 }); this.bubbles(12); },
     tick() { note(880, { len: 0.05, type: "sine", gain: 0.12 }); },
     win() { [392, 523, 659, 784].forEach((f, i) => { note(f, { at: i * 0.14, len: 0.4 }); note(f * 1.5, { at: i * 0.14, len: 0.4, gain: 0.1 }); }); [523, 659, 784, 1047].forEach((f) => note(f, { at: 0.6, len: 1.3, gain: 0.16 })); },
   };

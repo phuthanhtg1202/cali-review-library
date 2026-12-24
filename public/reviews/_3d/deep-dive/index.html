@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Deep Dive</title>
+<meta name="claude:search" content="Deep Dive is a 3D English review game for a classroom. One child plays alone, or two to four teams dive for treasure: right answers open giant clams, and every team decides when to swim home before the air runs out and the sea monster comes. It shows a coral reef with cartoon divers beside a large question card, in English and Vietnamese. Also called a quiz race or a push-your-luck treasure game.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b2c4a">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "../vendor/three.js" } }</script>
+</head>
+<body class="menu">
+<canvas id="stage" aria-hidden="true"></canvas>
+<h1 id="title">Deep Dive <span lang="vi">Lặn tìm kho báu</span></h1>
+<ol id="teams" class="teams" aria-label="Teams"></ol>
+<p id="shout" class="shout" role="status"></p>
+<main id="card" class="card">
+  <p class="prompt">Deep Dive is loading… <span lang="vi">Đang tải trò chơi…</span></p>
+</main>
+<noscript>This game needs JavaScript.</noscript>
+<script type="module" src="game.js"></script>
+</body>
+</html>

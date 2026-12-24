@@ -1,7 +1,7 @@
 /* Deep Dive: the rules only. No 3D and no page in here, so they can be tested alone.
    phase: ready -> (choose) -> question -> (hold) -> reveal -> ... -> over
    Treasure counts only when it is home on the boat. Air is the clock: it runs while the question is open, faster when deeper,
-   and a wrong answer spills a lot of it. No air: the sea monster swallows the diver, and that diver is out. */
+   and a wrong answer spills a lot of it. Beside the boat there is always a new breath: only divers who go down are in danger. No air: the sea monster swallows the diver, and that diver is out. */
 export const SPEEDS = { slow: 1.6, normal: 1, fast: 0.7 };
 export const TUNE = {
   base: 6, perWord: 0.55, min: 9, max: 40,      // seconds: time to start, per word, shortest, longest
@@ -92,7 +92,7 @@ export function createDive({ deck, players = 1, length = "normal", speed = "norm
     ask();
   }
   function ask() {
-    s.teams.forEach((t, i) => { if (t.home) surface(i); t.result = null; t.boost = false; t.keep = null; });
+    s.teams.forEach((t, i) => { if (t.home) surface(i); if (!t.depth && !t.out) t.air = 1; t.result = null; t.boost = false; t.keep = null; });
     s.round++; s.picked = null; s.gone = []; s.q = deck.draw(); s.total = s.left = secondsFor(s.q, speed); s.paused = false; s.phase = "question"; say("question");
   }
   function reveal() {

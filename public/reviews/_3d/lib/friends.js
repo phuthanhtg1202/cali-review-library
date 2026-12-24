@@ -16,7 +16,7 @@ export const hash3 = `float hash3(vec3 p){ p = fract(p * vec3(.1031,.1030,.0973)
 
 const G = 17;                                                     // gravity of this world, in units per second squared
 const V3 = THREE.Vector3, clamp = THREE.MathUtils.clamp;
-class Spring {
+export class Spring {
   constructor(x = 0, f = 4, z = 0.45) { Object.assign(this, { x, v: 0, goal: x, f, z }); }   // f: swings per second; z: 1 = no overshoot
   tick(dt) { const w = this.f * 6.2832; this.v += ((this.goal - this.x) * w * w - 2 * this.z * w * this.v) * dt; this.x += this.v * dt; }
   set(x) { this.x = this.goal = x; this.v = 0; }
@@ -189,8 +189,8 @@ export function createFriend(gltf, { shells = 18, seed = 1, paint = plain, scene
     look(x, y) { watch = x === null ? null : [x, y]; },
     set danger(d) { danger = d; }, get danger() { return danger; },
     /* act out a scene: `scene` is a generator that yields the seconds to wait; a new scene cuts the old one short */
-    play(scene, home) { m.sinking = false; m.sink = null; m.wobble = 0; model.rotation.z = 0; group.visible = true; if (still() && home) { api.place(home); return; } script = scene; wait = 0; m.flight = m.path = m.steer = null; m.roll = 0; m.held = m.carry = false; m.idle = false; if (!water) model.rotation.set(0, 0, 0); },
-    place(to) { script = m.flight = m.sink = m.path = m.steer = null; m.roll = 0; m.held = m.carry = false; lean.identity(); roll.set(0); m.sinking = false; m.wobble = 0; group.visible = true; m.idle = true; model.rotation.set(0, 0, 0); group.position.copy(to); was.copy(to); vel.set(0, 0, 0); wasVel.set(0, 0, 0); goTo("stand"); },
+    play(scene, home) { m.dry = false; m.sinking = false; m.sink = null; m.wobble = 0; model.rotation.z = 0; group.visible = true; if (still() && home) { api.place(home); return; } script = scene; wait = 0; m.flight = m.path = m.steer = null; m.roll = 0; m.held = m.carry = false; m.idle = false; if (!water) model.rotation.set(0, 0, 0); },
+    place(to) { m.dry = false; script = m.flight = m.sink = m.path = m.steer = null; m.roll = 0; m.held = m.carry = false; lean.identity(); roll.set(0); m.sinking = false; m.wobble = 0; group.visible = true; m.idle = true; model.rotation.set(0, 0, 0); group.position.copy(to); was.copy(to); vel.set(0, 0, 0); wasVel.set(0, 0, 0); goTo("stand"); },
     /* fewer layers of fur for a slower computer */
     setShells(n) { if (!fur || fur.geometry.instanceCount === n) return; const a = fur.geometry.attributes.shell; n = Math.min(n, a.count); for (let i = 0; i < n; i++) a.array[i] = (i + 1) / n; a.needsUpdate = true; fur.geometry.instanceCount = n; },
     kick(joint, v) { S[joint].v += v; },
@@ -257,12 +257,12 @@ export function createFriend(gltf, { shells = 18, seed = 1, paint = plain, scene
   const lean = new THREE.Quaternion(), want = new THREE.Quaternion(), dir = new V3(), UP = new V3(0, 1, 0), spinQ = new THREE.Quaternion(), roll = new Spring(0, 1.7, 0.6);
   function float(dt) {
     const speed = vel.length(), fast = clamp(speed / 2.2, 0, 1), t = m.time * 1.0 + seed * 2, calm = still() ? 0 : 1; if (m.idle) stroke += dt * 3.1 * calm;
-    if (m.steer) want.setFromUnitVectors(UP, m.steer); else if (speed > 0.25) { dir.copy(vel).normalize().lerp(UP, 0.12 + 0.5 * (1 - fast)); dir.z = Math.max(dir.z, 0) * 0.6 + 0.12; want.setFromUnitVectors(UP, dir.normalize()); } else want.identity();
+    if (m.steer) want.setFromUnitVectors(UP, m.steer); else if (speed > 0.25 && !m.dry) { dir.copy(vel).normalize().lerp(UP, 0.12 + 0.5 * (1 - fast)); dir.z = Math.max(dir.z, 0) * 0.6 + 0.12; want.setFromUnitVectors(UP, dir.normalize()); } else want.identity();
     lean.slerp(want, 1 - Math.exp(-dt * (m.path ? 5.5 : 3.2))); roll.goal = m.roll ?? 0; roll.tick(dt);
     model.quaternion.copy(lean).multiply(spinQ.setFromAxisAngle(UP, roll.x)); if (m.idle) model.rotation.z += Math.sin(t * 0.9) * 0.05 * calm;
-    model.position.set(0, 0.7, 0).sub(dir.set(0, 0.7, 0).applyQuaternion(model.quaternion)); model.position.y += (m.held ? 0 : Math.sin(t * 1.5) * 0.045 * calm) * (1 - fast); model.position.z += Math.sin(t * 0.7) * 0.03 * calm * (1 - fast);
+    model.position.set(0, 0.7, 0).sub(dir.set(0, 0.7, 0).applyQuaternion(model.quaternion)); model.position.y += (m.held || m.dry ? 0 : Math.sin(t * 1.5) * 0.045 * calm) * (1 - fast); model.position.z += Math.sin(t * 0.7) * 0.03 * calm * (1 - fast);
     const kick = Math.sin(stroke * (m.path ? 2 : 1)), a = m.path ? 1 : 0.42;
-    if ((m.path || m.idle) && !m.wobble) {
+    if ((m.path || m.idle) && !m.wobble && !m.dry) {
       S.footLz.goal = kick * 0.13 * a; S.footRz.goal = -kick * 0.13 * a; S.footLp.goal = 0.75 + kick * 0.5 * a; S.footRp.goal = 0.75 - kick * 0.5 * a; S.footLy.goal = -0.05 + kick * 0.05 * a; S.footRy.goal = -0.05 - kick * 0.05 * a;
       const pull = Math.sin(stroke);
       if (m.path && !m.carry) { S.armL.goal = S.armR.goal = 0.35 + pull * 1.0; S.swingL.goal = S.swingR.goal = 0.55 * Math.cos(stroke); S.elbowL.goal = S.elbowR.goal = 0.35 - pull * 0.3; S.squash.goal = pull * 0.09; }

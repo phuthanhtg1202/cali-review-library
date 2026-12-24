@@ -1,10 +1,10 @@
-/* Photographs the power-ups of Lava Climb for the buttons, so the icon and the thing on the ledge are the same.
-   node build-icons.cjs <repo-root>   writes public/reviews/_3d/lava-climb/art/power-*.webp */
+/* Photographs the power-ups of a game for its buttons, so the icon and the thing in the world are the same.
+   node build-icons.cjs <repo-root> <game>   reads POWERS from <game>/powers.js and the shapes from lib/powers.js; writes <game>/art/power-*.webp */
 const http = require("http"), fs = require("fs"), path = require("path"), { chromium } = require("playwright");
-const pub = path.join(path.resolve(process.argv[2]), "public"), out = path.join(pub, "reviews/_3d/lava-climb/art"), T = { ".js": "text/javascript", ".html": "text/html" };
+const pub = path.join(path.resolve(process.argv[2]), "public"), game = process.argv[3] || "lava-climb", out = path.join(pub, "reviews/_3d", game, "art"), T = { ".js": "text/javascript", ".html": "text/html" };
 const page = `<!doctype html><script type="importmap">{"imports":{"three":"/reviews/_3d/vendor/three.js"}}</script><script type="module">
-import * as THREE from "three"; import { POWERS, powerShape, powerMaterial } from "/reviews/_3d/lava-climb/powers.js"; import { air } from "/reviews/_3d/lava-climb/shading.js";
-const r = new THREE.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true }), S = 256; r.setSize(S, S); r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 0.62; air.lavaY.value = -40; air.fogNear.value = 900; air.fogFar.value = 1000;
+import * as THREE from "three"; import { powerShape, powerMaterial } from "/reviews/_3d/lib/powers.js"; import { POWERS } from "/reviews/_3d/${game}/powers.js";
+const r = new THREE.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true }), S = 256; r.setSize(S, S); r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 0.62;
 const s = new THREE.Scene(), room = new THREE.Scene(); s.fog = new THREE.Fog("#fff", 900, 1000); room.background = new THREE.Color("#55688c"); const lamp = new THREE.Mesh(new THREE.BoxGeometry(6, 0.2, 3), new THREE.MeshBasicMaterial({ color: new THREE.Color(12, 12, 12) })); lamp.position.set(-2, 5, 3); room.add(lamp);
 const env = new THREE.PMREMGenerator(r).fromScene(room, 0.04).texture, sun = new THREE.DirectionalLight("#fff4de", 2.6), rim = new THREE.DirectionalLight("#9cc4ff", 2); sun.position.set(-3, 5, 6); rim.position.set(4, 3, -4); s.add(sun, rim, new THREE.HemisphereLight("#ffffff", "#8a6f80", 0.7));
 const c = new THREE.PerspectiveCamera(20, 1, 0.1, 50), mat = powerMaterial(env), shots = {}; window.shots = shots;

@@ -158,12 +158,12 @@ export function createShell(cfg) {
       }).join("")}</div></div>`;
   }
   /* one button for each team; a team that is out keeps its place, so no button ever moves */
-  const teamRow = (cmd, on, lit, small = () => "") => `<div class="row">${game.state.teams.map((t, i) => button(`${cmd}-${i}`, on(t) ? lit(t, i) : name(i), t.out ? "Out · Bị loại" : on(t) ? name(i) : TEAMS[i][1] + small(t, i), "team", `style="${tint(i)}" aria-pressed="${!!on(t)}" ${t.out ? "disabled" : ""}`)).join("")}</div>`;
+  const teamRow = (cmd, on, lit, small = () => "", off = () => false) => `<div class="row">${game.state.teams.map((t, i) => button(`${cmd}-${i}`, on(t) ? lit(t, i) : name(i), t.out ? "Out · Bị loại" : on(t) ? name(i) : TEAMS[i][1] + small(t, i), "team", `style="${tint(i)}" aria-pressed="${!!on(t)}" ${t.out || off(t, i) ? "disabled" : ""}`)).join("")}</div>`;
   function draw() {
     const s = game.state, own = hooks.phase?.(s) ?? {}, next = own.next ?? button("next", "Next", "Tiếp theo", "go");
     document.body.classList.remove("menu"); card.classList.remove("wait");
     let body = own.body ?? "", foot = own.foot ?? "";
-    if (!own.body && ["question", "hold", "reveal"].includes(s.phase)) {
+    if (!own.body && s.q && ["question", "hold", "reveal"].includes(s.phase)) {
       body = questionHtml(s);
       if (!s.solo && s.phase === "question") foot = button("hold", s.speed === "off" ? "Answers up!" : words.hold?.[0] ?? "Answers up!", words.hold?.[1] ?? "Giơ đáp án!", "go");
       if (s.phase === "hold") foot = `<p class="note">Hold up your letter. No changing now!${vi("Giơ chữ cái lên. Không đổi nữa nhé!")}</p>${button("reveal", "Show the answer", "Xem đáp án", "go")}`;

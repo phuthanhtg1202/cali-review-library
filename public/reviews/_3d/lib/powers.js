@@ -40,6 +40,21 @@ export const SHAPES = {
     for (let k = -2; k <= 2; k++) parts.push([new THREE.CapsuleGeometry(0.016, 0.06, 4, 8).translate(0, 0.31, 0).rotateZ(k * 0.85).translate(0, 0.10, 0), "#fff0a0", 1]);
     return join(parts).translate(0, 0.0, 0);
   },
+  tank: () => {                                                     // an air bottle
+    const parts = [[lathe([[0, -0.31], [0.10, -0.31], [0.145, -0.27], [0.15, -0.2], [0.15, 0.08], [0.125, 0.17], [0.06, 0.21], [0, 0.21]]), "#ffb81f", 0.2], [new THREE.CylinderGeometry(0.152, 0.152, 0.05, 28).translate(0, -0.03, 0), "#1f62e6", 0.2], [new THREE.CylinderGeometry(0.152, 0.152, 0.05, 28).translate(0, -0.18, 0), "#1f62e6", 0.2],
+      [new THREE.CylinderGeometry(0.035, 0.045, 0.1, 16).translate(0, 0.25, 0), "#aeb6c6", 0], [new THREE.CylinderGeometry(0.03, 0.03, 0.17, 12).rotateZ(Math.PI / 2).translate(0.07, 0.27, 0), "#aeb6c6", 0], [new THREE.SphereGeometry(0.05, 16, 12).translate(0.165, 0.27, 0), "#ef2f2a", 0.2]];
+    for (const [x, y, s] of [[-0.23, 0.12, 0.05], [-0.27, 0.27, 0.035], [0.26, 0.05, 0.04]]) parts.push([new THREE.SphereGeometry(s, 14, 10).translate(x, y, 0.05), "#bdf4ff", 0.8]);
+    return join(parts).rotateZ(-0.22);
+  },
+  fins: () => {                                                     // a pair of flippers
+    const blade = () => solid(curve([-0.05, 0.02], [-0.09, 0.14, -0.13, 0.26, -0.11, 0.33], [-0.04, 0.30, 0.04, 0.30, 0.11, 0.33], [0.13, 0.26, 0.09, 0.14, 0.05, 0.02]), 0.025, 0.018, 3), one = (x, a) => [[blade(), "#ff8a1e", 0.3], [solid(curve([-0.02, 0.05], [-0.03, 0.27], [0.03, 0.27], [0.02, 0.05]), 0.07, 0.006, 2), "#ffd36a", 0.3], [new THREE.SphereGeometry(0.085, 20, 14).scale(0.95, 1.25, 0.8).translate(0, -0.04, 0.02), "#20407f", 0.1]].map(([g, c, k]) => [g.rotateZ(a).translate(x, -0.1, 0), c, k]);
+    return join([...one(-0.13, 0.28), ...one(0.13, -0.28)]);
+  },
+  lamp: () => {                                                     // a hand lamp with a strong beam
+    const parts = [[lathe([[0, -0.30], [0.06, -0.30], [0.07, -0.26], [0.07, -0.03], [0.14, 0.09], [0.15, 0.13], [0.13, 0.15]]), "#ef2f2a", 0.15], [new THREE.CylinderGeometry(0.125, 0.125, 0.04, 28).translate(0, 0.135, 0), "#fff6b0", 1], [new THREE.CylinderGeometry(0.076, 0.076, 0.03, 24).translate(0, -0.22, 0), "#ffd36a", 0.2], [new THREE.CylinderGeometry(0.076, 0.076, 0.03, 24).translate(0, -0.08, 0), "#ffd36a", 0.2], [new THREE.SphereGeometry(0.022, 10, 8).translate(0, -0.14, 0.07), "#3b3f4c", 0]];
+    for (const k of [-1, 0, 1]) parts.push([new THREE.CapsuleGeometry(0.02, 0.10, 4, 8).translate(0, 0.28, 0).rotateZ(k * 0.42), "#fff0a0", 1]);
+    return join(parts).translate(0, -0.02, 0).rotateZ(-0.6);
+  },
 };
 /* `paint` gives a material the light of the game's own place */
 export const powerMaterial = (env, paint = plain) => paint(new THREE.MeshPhysicalMaterial({ roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.08, envMap: env, envMapIntensity: 0.9 }), (s) => {
