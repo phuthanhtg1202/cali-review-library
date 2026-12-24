@@ -15,6 +15,8 @@ Examples on the kit: Monster Lab (`eu2-unit1-monster-lab`, a lab monitor where e
 order and layout, with an "opposites" slide of its own: **the model for running order**), Dino Discovery
 (`eu1-unit5-dino-discovery`, Niko's field journal: ruled paper, taped-in photos, handwriting for Vietnamese) and
 Pip's Food Festival (`eu1-unit4-pips-food-festival`, a festival menu). Dino and Pip still use the plain order.
+Star Forecast (`ff4-unit7-star-forecast`) is **the model for the book's own parts**: a forum reading taught post by post,
+a song, a mission plan, a listening, notes to write from, all as its own `kinds`.
 Zoo Rescue's presentation was built before the shared slideshow and runs its own code; take the feel from it only.
 
 ## Contents
@@ -77,7 +79,15 @@ window.PeaPresent.start({
   flow: { 1: [...], 2: [...], big: [...] },   // the running order per lesson (section 3)
   layouts: { 2: { word: "stack" } },          // a slide layout per lesson and slide kind (section 3)
   kinds: { opposites(P, ch) { … } },          // the unit's own slides (section 3)
+  calm: true,                                 // fades only (always)
+  immersive: true,                            // big pictures: full height beside the words (always; see Big pictures)
+  covers: { 1: { image, title: "Oh no! Where’s Billy’s sandwich?", titleVi, at: "50% 55%" }, big: { … } }, // full-screen openings
+  goals: { 1: [["I can name six picnic foods.", "Em gọi tên được sáu món ăn."]] }, // can-do lines, ticked in the reviews
+  review: { title: [en, vi], prompt: ["Name them!", "Gọi tên nào!"], cando: [en, vi], done: [en, vi], doneImage }, // the end-of-unit review
   teams: [["Red", "Đội Đỏ"], ["Blue", "Đội Xanh"]], // the two teams of the teams game
+  intro: { title: ["Tonight’s star chart", "Hôm nay mình học gì"],   // today's plan ("intro" in a flow)
+    names: { scope: ["Question telescope", "Kính đặt câu hỏi"] },    // what the plan calls the unit's own games
+    book: { forum: "reading", song: "song", notes: "writing", radio: "listen", chant: "chant" } }, // kinds that are the book's parts
 });
 ```
 
@@ -94,7 +104,7 @@ children do to practise and which game they play all change with the lesson's co
 
 ### How to plan it (before writing present.js)
 
-For each lesson, decide four things and write them in the comment at the top of `present.js` (Monster Lab's shows
+For each lesson, decide five things and write them in the comment at the top of `present.js` (Monster Lab's shows
 the form):
 
 1. **How the words come in.** What suits these words? Feelings and actions want acting out (`words:act`), sounds and
@@ -117,8 +127,69 @@ layouts (`layouts`). Before calling it done, read every unit's `present.js` comm
 another lesson's plan, in this unit or another (`check-page` warns on the same order, on too few ways to show
 words, on fewer than two games and on a missing `kinds`).
 
+5. **Which of the book's parts it has.** Give each one its slides (next section).
+
+**Keep the lesson whole.** The class goes over the same sentences several times on purpose: as words, as a structure,
+block by block, in a game. Don't trim a lesson for length or because two slides teach the same thing; the teacher had
+a shortened one put back. If a lesson really seems too long, say which slides you would drop and what still covers
+them, and change nothing until the teacher agrees. The slide counts are in `check-show.cjs`.
+
 Every lesson still needs words, a check, grammar with its questions and a game somewhere, because the review's
 principles need them; only the way and the order change.
+
+### Big pictures
+
+The teacher wants the pictures as large as the screen allows. Three things do it, and every new unit has all three:
+
+1. **`immersive: true`.** On every slide led by a picture (words, story, grammar, questions, games, the unit's own
+   kinds) the picture stands at the full height of the slide on the left, uncropped, and the words fill the rest over
+   the same picture blurred and dark. The kit does it for any slide whose `<article>` has the picture as a direct
+   child: `P.pic(image)` first, then `<div class="pv-text">…</div>`. A kind that wraps its picture in another box gets a
+   small picture.
+2. **`covers`.** One full-screen picture per lesson and for the big review, with a short exciting title from the
+   lesson (a question or a surprise: "Bananas on a pizza?!"), not the lesson's name. `at` is the part of the picture to
+   keep in view ("50% 40%"); keep faces clear of the title at the bottom left.
+3. **Pictures large enough.** On a 1920 px screen a word picture is drawn about 900 px high and a cover 1920 px wide.
+   Word, story and grammar pictures: 1200 × 900 or more. Covers and the hero: 1600 × 900 or more. Saved as WebP, usually
+   under 250 KB each. Never enlarge a small file; it only gets blurry. If the unit's pictures are smaller (800 × 600 in
+   an old unit), tell the user which ones, and ask for larger originals. `check-page` lists them.
+
+What stands on the dark side is white; whatever stands on a white card inside it needs `color: var(--ink);
+text-shadow: none`. Games with several pictures (story in order, guesses, pictures to tap) use the whole width instead:
+no `P.pic`, and pictures as large as fit, about 20–26vh high in two rows of three. A long paragraph needs a narrower
+picture (`.pv-slide.is-imm.pv-read > .pv-pic img { max-width: 44vw }`). Look at every kind with `check-show.cjs --shots`:
+is the picture big, is every face in view, is the text clear of it?
+
+### The book's own parts
+
+A reading, song, chant, listening or writing in `unit.js` needs slides in that lesson's `flow`. The Show passage button
+(P) only lets the class look back at a text; it does not teach it. The kit has no pieces for these, so write them as
+`kinds` and name them in `intro.book`, so today's plan promises exactly what the slides hold. How Star Forecast
+does it (read its `present.js` before writing yours):
+
+- **Reading:** before (the topic question and the ideas as pictures: which will really happen?); one post or paragraph
+  a slide, large, with its picture, a Hear button and the Vietnamese on the next step; then the whole text on one slide;
+  then "Who thinks so?": the same ideas **in other words**, the class picks who, and the words that prove it are shown;
+  then the class votes with their hands and writes a line of their own.
+- **Listening:** the class hears it and picks a picture **before** any question about it. Never ask about something
+  that has not been played.
+- **Song:** the book has the words and the audio. Show the title, the page and a few words to tap when they are heard.
+- **Writing:** notes first, then the notes become a sentence.
+- **Sounds:** hear a word, pick its spelling.
+
+More ways that worked, in Book 2 (`ff2-unit4-milkshake-diner`, `ff2-unit5-school-gates`; use another shape in the next unit):
+
+- **Story, afterwards:** its pictures out of order, tapped back into order and then retold; a line and four names
+  (who says it?); yes or no about the story, with the line that proves it.
+- **Song:** tap each number or word when it is sung; the missing word of each line, two choices that rhyme; verses
+  sung with one line from memory; the whole song with its action words marked.
+- **Chant:** tap every word with the sound; tap the picture that ends the line; two teams say it in turns.
+- **Reading for young ones:** tap what you guess the text will say, read one part at a time with one thing to find, see
+  the whole text, then check each guess against the sentence that says so.
+- **Writing:** tap the words that need a capital letter; `?` or `.`; choices that build the child's own sentences, then
+  the same sentences with blanks to write. A picture that changes with the choices (a self-portrait) makes them want to.
+
+Then check that later questions match: no question before its text, and not the same questions twice in a lesson.
 
 ### Calm motion
 
@@ -130,6 +201,23 @@ being called; no blinking, bouncing, glowing or looping. The teacher asked for t
 
 `flow` is `{ "1": [...], "2": [...], big: [...], default: [...] }` (by lesson id) or `(lesson, chapter) => [...]`.
 Each item is a piece name, optionally with a variant after a colon.
+
+**Opening and closing a lesson** (every lesson starts with `cover`, `intro` and ends with `lesson-review`)
+
+| piece | |
+|---|---|
+| `cover` | the lesson's opening; with `covers` a full-screen picture and an exciting title |
+| `intro` | today's plan: four picture quarters (words, story, grammar, the book's part, games), opened one by one |
+| `goals` | "Today I can …": the lesson's can-do lines |
+| `lesson-review` | the lesson's pictures to name, then its key lines |
+
+**Closing the unit** (`big: ["cover", "review-map", "review", …games, "checks", "cando", "end"]`)
+
+| piece | |
+|---|---|
+| `review-map` | every lesson on one slide, a picture each |
+| `review` | one slide per lesson: name the pictures, the key lines, the can-do lines ticked |
+| `cando` | the whole unit's can-do list, ticked lesson by lesson, then the badge (`review.done`, `review.doneImage`) |
 
 **Words**
 
@@ -179,6 +267,16 @@ Each item is a piece name, optionally with a variant after a colon.
 | `teams` | two teams take turns naming pictures; the teacher taps +1 (`teams: [["Red", "Đội Đỏ"], ["Blue", "Đội Xanh"]]` names them) |
 | `missing` | what's missing? (look, say the names, one goes) |
 
+**The teacher chooses.** On every game and exercise a tap picks what happens, and Next still plays the slide in its
+own order. A tapped mystery box is the box that opens (it can be tapped again for its name); a tap on the wheel spins
+it, and where it stops is chance; in `missing` the teacher taps the picture to hide; `board`, `recall` and `story-all`
+open whichever item is tapped; `match` joins a tapped word and picture; `order` and word-order questions build the
+sentence word by word; `yesno`, `odd`, `find` and choice questions take the class's answer, and a wrong one goes grey so
+they can try again. A unit's own slide gets the same with `P.tap(fn)`: `const t = P.tap((arg) => …)`, then
+`<li${t(k)}>` in the markup; `P.redraw()` draws the step again, `P.bring(order, k, n)` moves an item to the next place,
+and `data-hold` on a wrapper makes the gaps between tappable things do nothing. Every new game follows this: a tap on
+something must never just mean Next.
+
 **Story and the big review:** `story`, `story-a` (first panel), `story-b` (the rest), `cover`, `recap`, `end`.
 In the big review the word games and exercises use every lesson's words, and `order` and `chat` every lesson's
 grammar.
@@ -227,7 +325,7 @@ flow: {
 layouts: { 2: { gram: "flip", quiz: "flip" }, 3: { word: "stack", story: "flip", gram: "flip" }, 4: { word: "flip", quiz: "stack" } },
 ```
 
-The questions are fixed per unit (a seeded shuffle), so a class sees the same show each time.
+The questions are fixed per unit (a seeded shuffle), so a class sees the same show each time; only the wheel is left to chance.
 
 ## 4. Controls
 
@@ -274,6 +372,20 @@ Keep it readable from the back of the room: leave the type scale (`--t-*`) alone
 contrast on `--tint` and the chips, keep motion to the kit's own and respect reduced motion. Don't hide or reorder
 the kit's elements with CSS; if the show needs something the kit can't do, change the kit (below).
 
+**Mistakes that got through before.** Look for these in any new look:
+
+- Text in the ink colour on a dark picture or panel (`.pv-mark`, `.pv-means`, `.pv-how`, the Vietnamese line), or white
+  text on a pale tint. A rule that fixes this in one unit can break another: chat bubbles are white in some units and
+  dark in others, so bubble colours belong in the unit's `present.css`, not in the kit.
+- An `=` between two things that are not equal ("People travel." and "People will travel."): `mark: "→"` (`content.md`).
+- Long phrases as picture labels touching each other, the last row of a review grid under the slide bar, the third
+  grammar rule missing from today's plan. The kit now handles these; a unit's own sizes can bring them back.
+- Two rules in one step (`formula: "do + not → don’t\ndoes + not → doesn’t"`): put a line break between them, and the kit
+  draws one line for each rule. Without it the end of one rule and the start of the next share a block.
+- A small word lost in a made-up question ("Where can you find field?"): read every sentence a kind builds from the word
+  list, with every word.
+- `[style*="--n:3"]` as a selector: browsers rewrite inline styles, so it stops matching. Use a `data-` attribute.
+
 ## 6. Checks
 
 Before calling a presentation done, read its running order slide by slide (the smoke output or a quick dump) and
@@ -283,11 +395,13 @@ in another unit? Does any slide layout repeat in every lesson? Fix that.
 `check-page.mjs` checks present.html's load order, ids, start button, local files, `PeaPresent.start(`, the
 variables, a `[data-tint]` palette for every tint named, and leftover starter placeholders; it warns while
 `present.css` still has the starter's plain surfaces. `smoke-page.cjs` draws every slide at every step with what it
-reads aloud and fails on `undefined`, `NaN` and missing pictures. `stage-preview.py` stages present.html beside
+reads aloud and fails on `undefined`, `NaN` and missing pictures. `check-show.cjs` opens the show in a real browser
+at two screen sizes: text cut off, labels touching, low contrast, book parts with no slide, and taps through every
+game (`verification.md` section 5). `stage-preview.py` stages present.html beside
 index.html. Look at it on a big screen before calling it done, and on a short one (1366×768, or a laptop
 window): nothing may run under the slide bar, and a slide the kit had to shrink a lot should be made smaller in
 its own CSS.
 
 Changing the shared slideshow (`_kit/present-kit.js`, `_kit/present-base.css`) changes every unit's presentation:
-keep `start()` options and the ids backward compatible, then run `check-page` and `smoke-page` on every page that
-loads it: `grep -l "_kit/present-kit.js" public/reviews/*/present.html`.
+keep `start()` options and the ids backward compatible, then run `check-page`, `smoke-page` and
+`check-show` on every page that loads it, and compare with the results from before the change: `grep -l "_kit/present-kit.js" public/reviews/*/present.html`.

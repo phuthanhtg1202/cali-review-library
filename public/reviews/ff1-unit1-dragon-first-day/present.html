@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#2a1745">
+  <title>Dragon First Day | Family and Friends 1 Unit 1 | Presentation</title>
+  <!-- Presentation mode for a class screen. The slideshow logic is shared (../_kit/present-kit.js, ../_kit/present-base.css);
+       the look is this unit's own (assets/css/present.css). Content comes from assets/js/unit.js, the same as the review page.
+       Keep every id below: the kit draws into them. -->
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../_kit/present-base.css">
+  <link rel="stylesheet" href="assets/css/present.css">
+</head>
+<body class="pv-body">
+  <!-- start screen: pick where the class begins -->
+  <section class="pv-start" id="pvStart" aria-labelledby="pvStartTitle">
+    <img class="pv-start-bg" src="assets/img/hero.webp" alt="">
+    <div class="pv-start-shade" aria-hidden="true"></div>
+    <div class="pv-start-in">
+      <a class="pv-back-link" href="index.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Back to Dragon First Day</span>
+      </a>
+      <div class="pv-start-card">
+        <h1 class="pv-start-title" id="pvStartTitle">Dragon First Day<span>Family and Friends 1 · Unit 1</span></h1>
+        <p class="pv-start-vi" lang="vi">Trình chiếu cho cả lớp. Chọn một chương để bắt đầu.</p>
+        <div class="pv-start-go">
+          <button class="pv-btn pv-btn-main" type="button" data-start="0">Start from Chapter I</button>
+          <button class="pv-btn pv-btn-plain" type="button" id="pvResume" hidden></button>
+        </div>
+      </div>
+      <ol class="pv-missions" id="pvMissions" aria-label="Start from a chapter"></ol>
+      <details class="pv-keys-box">
+        <summary>Keyboard shortcuts <span lang="vi">Phím tắt</span></summary>
+        <div class="pv-keys" aria-label="Controls">
+          <p><kbd>→</kbd><kbd>Space</kbd> next <span lang="vi">bước tiếp</span></p>
+          <p><kbd>←</kbd> back <span lang="vi">lùi lại</span></p>
+          <p><kbd>F</kbd> full screen <span lang="vi">toàn màn hình</span></p>
+          <p><kbd>V</kbd> Vietnamese <span lang="vi">tiếng Việt</span></p>
+          <p><kbd>S</kbd> say it again <span lang="vi">đọc lại</span></p>
+          <p><kbd>M</kbd> slide map <span lang="vi">sơ đồ slide</span></p>
+          <p><kbd>H</kbd> hide or show the slide bar <span lang="vi">ẩn/hiện thanh slide</span></p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- the show -->
+  <div class="pv-show" id="pvShow" hidden>
+    <header class="pv-top">
+      <p class="pv-where" id="pvWhere"></p>
+      <div class="pv-tools">
+        <button class="pv-tool" type="button" id="pvVi" aria-pressed="true" title="Vietnamese (V)"><span class="pv-dot" aria-hidden="true"></span>Tiếng Việt</button>
+        <button class="pv-tool" type="button" id="pvAuto" aria-pressed="true" title="Read aloud (A)"><span class="pv-dot" aria-hidden="true"></span>Read aloud</button>
+        <button class="pv-tool pv-icon" type="button" id="pvBarBtn" aria-pressed="true" aria-label="Slide bar (H)" title="Hide or show the slide bar (H)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="15" width="18" height="5" rx="1.6"/><path d="M8 10l4-4 4 4"/></svg></button>
+        <button class="pv-tool pv-icon" type="button" id="pvMapBtn" aria-label="Slide map (M)" title="Slide map (M)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/></svg></button>
+        <button class="pv-tool pv-icon" type="button" id="pvFull" aria-label="Full screen (F)" title="Full screen (F)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+        <button class="pv-tool pv-icon" type="button" id="pvExit" aria-label="Close presentation" title="Close presentation">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+      </div>
+    </header>
+
+    <main class="pv-stage" id="pvStage" aria-live="polite" aria-atomic="true"></main>
+
+    <button class="pv-bar-show" type="button" id="pvBarShow" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 14l5-5 5 5"/></svg>Show slide bar <span lang="vi">Hiện thanh slide</span></button>
+    <div class="pv-mini" aria-hidden="true"><span id="pvMini"></span></div>
+    <footer class="pv-foot">
+      <button class="pv-round" type="button" id="pvPrev" aria-label="Back (left arrow)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <ol class="pv-trail" id="pvTrail" aria-label="Where we are"></ol>
+      <p class="pv-count" id="pvCount"></p>
+      <button class="pv-round pv-next" type="button" id="pvNext" aria-label="Next (right arrow)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </footer>
+
+    <div class="pv-map" id="pvMap" hidden role="dialog" aria-modal="true" aria-labelledby="pvMapTitle">
+      <div class="pv-map-in">
+        <div class="pv-map-head"><h2 id="pvMapTitle">Slide map <span lang="vi">Sơ đồ slide</span></h2>
+          <button class="pv-tool pv-icon" type="button" data-map-close aria-label="Close the slide map">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>
+        <div class="pv-map-body" id="pvMapBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/unit.js"></script>
+  <script src="../_kit/review-kit.js"></script>
+  <script src="../_kit/present-kit.js"></script>
+  <script src="assets/js/present.js"></script>
+</body>
+</html>

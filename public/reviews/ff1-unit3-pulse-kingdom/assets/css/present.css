@@ -1,0 +1,213 @@
+/* Pulse Kingdom, Family and Friends 1 Unit 3: presentation mode on a class screen.
+   Layout comes from ../_kit/present-base.css; this file sets its variables, then dresses the slides like the review page:
+   warm stone with coloured light around a cream slide, pictures set in arched glass windows with dark lead, covers with a small
+   rose window for the number, mystery boxes as dark glass panes, the glass child in a lit window. Arima carries the names and
+   the big word; Lexend the reading. */
+:root {
+  --display: "Arima", "Lexend", Georgia, serif;
+  --read: "Lexend", system-ui, sans-serif;
+  --hand: "Arima", "Lexend", serif;
+
+  --bg: #fdf7ef; --ink: #1f1410; --ink-2: #5a4a40; --card: #ffffff; --edge: #e2d5c1;
+  --bar: #331210; --bar-ink: #fdf7ef;
+  --main: #f6c445; --main-edge: #c99712; --main-ink: #1f1410;
+  --good: #2e7d32; --good-edge: #1f5c23; --good-pale: #e3f2e1; --bad: #a8372a;
+  --focus: #27449b;
+  --c-ask: #27449b; --c-ask-ink: #ffffff;
+  --c-be: #b3a0ee; --c-be-ink: #1f1410;
+  --c-who: #f6c445; --c-who-ink: #1f1410;
+  --c-key: #d34f3f; --c-key-ink: #ffffff;
+
+  --tint: #d34f3f; --tint-mid: #f4c4bc; --tint-pale: #fbe8e4; --tint-edge: #a8372a; --tint-ink: #ffffff;
+  --lead: #0e170e;
+}
+/* one glass colour per window; --tint-ink is the text on --tint */
+[data-tint="ruby"]   { --tint: #d34f3f; --tint-mid: #f4c4bc; --tint-pale: #fbe8e4; --tint-edge: #a8372a; --tint-ink: #ffffff; }
+[data-tint="amber"]  { --tint: #f6c445; --tint-mid: #fbe3a0; --tint-pale: #fef5da; --tint-edge: #c99712; --tint-ink: #1f1410; }
+[data-tint="cobalt"] { --tint: #27449b; --tint-mid: #c3cdec; --tint-pale: #e8ecf8; --tint-edge: #1b3170; --tint-ink: #ffffff; }
+[data-tint="mint"]   { --tint: #8fd4c1; --tint-mid: #c9ece2; --tint-pale: #ebf8f4; --tint-edge: #3f8f78; --tint-ink: #1f1410; }
+[data-tint="violet"] { --tint: #b3a0ee; --tint-mid: #dcd2f8; --tint-pale: #f1edfc; --tint-edge: #6d55c0; --tint-ink: #1f1410; }
+[data-tint="rose"]   { --tint: #f2a7b8; --tint-mid: #f9d3dc; --tint-pale: #fdeef2; --tint-edge: #c05a74; --tint-ink: #1f1410; }
+[data-tint="lead"]   { --tint: #4a1d18; --tint-mid: #e2d5c1; --tint-pale: #f6efe4; --tint-edge: #0e170e; --tint-ink: #fdf7ef; }
+
+/* ---------- warm stone with coloured light around a cream slide ---------- */
+.pv-show { background-color: #f1e8da;
+  background-image: radial-gradient(ellipse 40% 30% at 10% 18%, rgba(211, 79, 63, .14), transparent 70%), radial-gradient(ellipse 35% 28% at 90% 30%, rgba(39, 68, 155, .13), transparent 70%),
+    radial-gradient(ellipse 40% 30% at 25% 88%, rgba(246, 196, 69, .18), transparent 70%), radial-gradient(ellipse 30% 25% at 82% 92%, rgba(179, 160, 238, .2), transparent 70%); }
+.pv-top, .pv-foot { background: var(--bar); color: var(--bar-ink); }
+.pv-where-chapter { font-family: var(--display); font-weight: 700; }
+.pv-where-part { color: #f1dfd2; }
+.pv-tool { color: var(--ink); }
+.pv-kicker, .pv-cover-kicker { display: none !important; }
+
+/* ---------- start screen ---------- */
+.pv-start { background: #331210; }
+.pv-start-shade { background: linear-gradient(0deg, rgba(14, 23, 14, .94) 0%, rgba(14, 23, 14, .5) 45%, rgba(14, 23, 14, .05) 100%); }
+.pv-start-card { background: #fdf7ef; color: var(--ink); border-radius: 120px 120px 24px 24px / 60px 60px 24px 24px; box-shadow: 0 0 0 8px #0e170e, 0 0 0 13px #f6c445, 0 16px 34px rgba(0, 0, 0, .35); }
+.pv-start-card .pv-start-title { font-family: var(--display); font-weight: 700; line-height: 1; color: #4a1d18; }
+.pv-start-card .pv-start-title span { display: block; margin-top: .5em; font: 600 .3em/1.2 var(--read); color: #5a4a40; }
+.pv-start-card .pv-start-vi { color: #5a4a40; }
+.pv-start .pv-btn-main { background: var(--main); color: var(--main-ink); border-radius: 16px; font-family: var(--display); font-weight: 700; box-shadow: 0 0 0 3px #0e170e; }
+.pv-start .pv-btn-plain { border-radius: 16px; }
+.pv-back-link { border-radius: 14px; }
+.pv-mission { border-radius: 40px 40px 16px 16px / 26px 26px 16px 16px; box-shadow: 0 0 0 3px #0e170e, 0 0 0 7px var(--tint); }
+.pv-mission-pic { border-radius: 34px 34px 10px 10px / 22px 22px 10px 10px; }
+.pv-keys-box { border-radius: 16px; }
+
+/* ---------- pictures set in arched glass windows ---------- */
+.pv-pic.is-photo { padding: clamp(8px, 1.3vmin, 14px); border-radius: 50% 50% 22px 22px / 18% 18% 22px 22px; background: #0e170e; box-shadow: 0 0 0 clamp(4px, .6vmin, 7px) var(--tint), 0 14px 26px -14px rgba(0, 0, 0, .5); }
+.pv-pic.is-photo img { border-radius: 50% 50% 12px 12px / 16% 16% 12px 12px; }
+.pv-pic-small.is-photo { padding: clamp(5px, .8vmin, 9px); border-radius: 40% 40% 14px 14px / 16% 16% 14px 14px; }
+.pv-tile { border-radius: 36px 36px 14px 14px / 24px 24px 14px 14px; box-shadow: 0 0 0 clamp(4px, .6vmin, 7px) #0e170e; }
+.pv-tile img { border-radius: 30px 30px 8px 8px / 20px 20px 8px 8px; }
+.pv-tile-name { font-family: var(--display); font-weight: 700; border-radius: 10px; }
+.pv-thumbs img, .pv-thumbs .pv-pic { border-radius: 14px; }
+
+/* ---------- words and text ---------- */
+.pv-big { font-family: var(--display); font-weight: 700; color: #4a1d18; }
+.pv-example { border-radius: 16px; box-shadow: 0 0 0 3px #0e170e; }
+.pv-chip { border-radius: 10px; box-shadow: 0 0 0 3px #0e170e; }
+.pv-bubble { border-radius: 22px 22px 22px 6px; border: 3px solid #0e170e; }
+.pv-act-vi, .pv-vi-big { font-family: var(--hand); font-weight: 500; }
+
+/* ---------- covers: the number in a small rose window ---------- */
+.pv-cover-num { font-family: var(--display); font-weight: 700; border-radius: 50%;
+  background: radial-gradient(circle, #fdf7ef 0 40%, transparent 41%), conic-gradient(#d34f3f 0 25%, #f6c445 0 50%, #27449b 0 75%, #b3a0ee 0) !important; color: #1f1410 !important; box-shadow: 0 0 0 6px #0e170e; }
+.pv-cover-title { font-family: var(--display); font-weight: 700; }
+
+/* ---------- games: dark glass panes, a wheel in a lead ring, two teams ---------- */
+.pv-box-lid { position: relative; border-radius: 40px 40px 12px 12px / 26px 26px 12px 12px; background: #3b3a33; color: #fdf7ef; box-shadow: inset 0 0 0 5px #0e170e, inset 0 0 0 9px var(--tint); overflow: hidden; }
+.pv-box-lid svg { display: none; }
+.pv-box-lid b { position: relative; font-family: var(--display); font-weight: 700; color: var(--tint-mid); }
+.pv-wheel { box-shadow: 0 0 0 clamp(6px, 1vmin, 12px) #0e170e, 0 0 0 clamp(10px, 1.6vmin, 18px) #f6c445; }
+.pv-team { border-radius: 40px 40px 18px 18px / 26px 26px 18px 18px; }
+.pv-score { font-family: var(--display); font-weight: 700; }
+.pv-letter, .pv-letterbox { border-radius: 12px; }
+.pv-end .pv-big { font-family: var(--display); }
+.pv-scrub-tip { border-radius: 14px; }
+.pv-bar-show { border-radius: 14px; }
+.pv-mini span { background: #f6c445; }
+
+/* ---------- today's window (four quarters), full-screen slides and the review ---------- */
+.pv-intro, .pv-quad, .pv-storyall-grid > li { background: #1d1a16; }
+.pv-quad .pv-plan-num { border-radius: 50%; background: #f6c445; color: #1f1410; font-family: var(--display); font-weight: 700; box-shadow: 0 0 0 3px #fdf7ef, 0 0 0 6px #0e170e; }
+.pv-quad .pv-plan-icon svg { stroke: #f6c445; }
+.pv-quad-label, .pv-quad-main, .pv-intro-badge .pv-intro-title, .pv-cover-hero, .pv-cover-chip, .pv-review-name, .pv-rmap-name, .pv-cando-name, .pv-cover-full .pv-cover-count { font-family: var(--display); font-weight: 700; }
+.pv-quad.is-here { box-shadow: inset 0 0 0 6px #f6c445; }
+.pv-intro-badge { border-radius: 50%; background: #fdf7ef; box-shadow: 0 0 0 10px #0e170e, 0 0 0 16px #d34f3f, 0 24px 46px -14px rgba(0, 0, 0, .7); }
+.pv-intro-num { background: #f6c445; color: #1f1410; font-family: var(--display); font-weight: 700; }
+.pv-intro-badge .pv-intro-title { color: #4a1d18; }
+.pv-cover-full .pv-cover-count { background: #f6c445; color: #1f1410; }
+[data-immersive] .pv-slide.is-imm > .pv-pic, [data-immersive] .pv-slide.is-imm > .pv-pics .pv-pic { background: transparent; box-shadow: none; padding: 0; }
+[data-immersive] .pv-slide.is-imm > .pv-pic img, [data-immersive] .pv-slide.is-imm > .pv-pics .pv-pic img { aspect-ratio: auto; border-radius: 0; }
+[data-immersive] .pv-slide.is-imm > .pv-text .pv-big { color: #fff; }
+.pv-review-grid li, .pv-rmap li, .pv-cando-list > li { border-radius: 36px 36px 16px 16px / 24px 24px 16px 16px; }
+.pv-review-grid img, .pv-rmap img { border-radius: 30px 30px 10px 10px / 20px 20px 10px 10px; aspect-ratio: 4 / 3; object-fit: cover; box-shadow: 0 0 0 4px #0e170e, 0 0 0 7px var(--tint); }
+.pv-goal-list.is-done .pv-goal-check { border-radius: 50%; border-color: #1f5c23; background: #2e7d32; }
+.pv-goal-list.is-done .pv-goal-check svg { stroke: #fdf7ef; }
+.pv-cando-list > li.is-ticked { background: #fef5da; }
+.pv-cando-done img { border-radius: 50%; border: 12px solid #0e170e; box-shadow: 0 0 0 6px #f6c445; aspect-ratio: 1; object-fit: cover; }
+.pv-cando-done .pv-big { color: #4a1d18; }
+
+/* ---------- the unit's own slides ---------- */
+/* small labels and lines on the dark side of a picture-led slide (white) or on the cream slide (ink) */
+.pk-label, .pk-count { font: 700 var(--t-small)/1.2 var(--display); color: var(--tint-edge); }
+.pk-label [lang="vi"], .pk-count [lang="vi"] { font: 400 .85em/1.2 var(--read); }
+.pk-say { font: 600 var(--t-read)/1.3 var(--read); color: var(--ink); }
+.pk-source { font: 400 var(--t-small)/1.3 var(--read); color: var(--ink-2); }
+[data-immersive] .is-imm .pk-label, [data-immersive] .is-imm .pk-count { color: var(--tint-mid); }
+[data-immersive] .is-imm .pk-say { color: #fff; }
+[data-immersive] .is-imm .pk-source { color: rgba(255, 255, 255, .75); }
+[data-immersive] .is-imm .pv-ask { color: #fff; }
+.pk-hear { display: inline-flex; align-items: center; gap: .4em; min-height: 56px; padding: .3em .9em; border: 0; border-radius: 16px; background: #f6c445; color: #1f1410; font: 700 var(--t-small)/1.1 var(--read); box-shadow: 0 0 0 3px #0e170e; cursor: pointer; }
+.pk-hear svg { width: 1.3em; height: 1.3em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pk-hear [lang="vi"] { font-weight: 400; }
+
+/* choices: cream glass panes the teacher taps; a wrong one goes grey */
+.pk-pick { display: flex; flex-wrap: wrap; gap: clamp(10px, 1.6vmin, 18px); }
+.pk-choice { display: grid; gap: .1em; min-width: 6em; padding: .35em .8em; border-radius: 20px; background: #fdf7ef; color: #1f1410; box-shadow: 0 0 0 4px #0e170e, 0 0 0 7px var(--tint); font: 700 var(--t-head)/1.1 var(--display); cursor: pointer; }
+.pk-pick.is-small .pk-choice { font-size: var(--t-read); }
+.pk-choice [lang="vi"] { font: 400 var(--t-small)/1.2 var(--read); color: #5a4a40; }
+.pk-choice.is-on { background: #f6c445; }
+.pk-choice.is-miss, .pk-word.is-miss, .pk-win.is-miss, .pk-cards li.is-miss, .pk-sentences li.is-miss, .pk-stepgrid li.is-miss { opacity: .35; filter: grayscale(1); cursor: default; }
+.pk-words { display: flex; flex-wrap: wrap; gap: 10px; }
+.pk-word { padding: .2em .7em; border-radius: 999px; background: #fdf7ef; color: #1f1410; box-shadow: 0 0 0 3px #0e170e; font: 700 var(--t-read)/1.2 var(--display); cursor: pointer; }
+.pk-word.is-on { background: #f6c445; box-shadow: 0 0 0 3px #0e170e, 0 0 0 6px #fdf7ef; }
+
+/* follow the signal: the glass child stands in a lit arched window */
+.pk-window { display: grid; place-items: center; aspect-ratio: 3 / 4; padding: 6% 8% 4%; border-radius: 50% 50% 24px 24px / 26% 26% 24px 24px; background: radial-gradient(circle at 50% 30%, #3b3a33, #0e170e 72%); box-shadow: 0 0 0 8px #0e170e, 0 0 0 14px #f6c445; }
+[data-immersive] .pv-slide.is-imm > .pv-lens.pk-window { width: min(58vh, 36vw); }
+.pv-glass-child { width: 100%; height: auto; }
+.pv-glass-child * { stroke: #0e170e; stroke-width: 3; stroke-linejoin: round; }
+.pv-glass-child .gc-body { fill: #5a574c; }
+.pv-glass-child .gc-foot { fill: #3b3a33; }
+.pv-glass-child .gc-mouth { fill: none; stroke: #3b3a33; stroke-linecap: round; }
+.pv-glass-child .gc-pane { fill: #e4dccd; transition: fill .5s ease; }
+.pv-glass-child .gc-face { fill: #f4ead8; }
+.pv-glass-child .is-lit.gc-ear, .pv-glass-child .is-lit.gc-nose { fill: #d34f3f; }
+.pv-glass-child .is-lit.gc-eye { fill: #27449b; }
+.pv-glass-child .is-lit.gc-eyebrow, .pv-glass-child .is-lit.gc-leg { fill: #b3a0ee; }
+.pv-glass-child .is-lit.gc-arm { fill: #8fd4c1; }
+.pv-glass-child .is-lit.gc-hand, .pv-glass-child .is-lit.gc-face { fill: #f6c445; }
+.pv-glass-child .is-lit.gc-shoulder { fill: #f2a7b8; }
+.pv-signal .pv-line, .pv-mybody .pv-line { margin: .2em 0; }
+
+/* the song and the rhyme */
+.pk-rhyme { display: grid; gap: .25em; margin: 0; padding: 0; list-style: none; font: 600 var(--t-read)/1.3 var(--read); }
+.pk-rhyme li { padding: .1em .5em; border-radius: 12px; color: rgba(255, 255, 255, .85); }
+.pk-rhyme li.is-now { background: #fdf7ef; color: #1f1410; font-weight: 700; box-shadow: 0 0 0 3px var(--tint); }
+.pk-rhyme li.is-later { opacity: .35; }
+.pk-rhyme mark, .pk-read mark, .pk-gapline mark, .pk-firstword mark { padding: 0 .15em; border-radius: 6px; background: #f6c445; color: #1f1410; }
+.pk-gap { color: var(--tint-edge); }
+[data-immersive] .is-imm .pk-gap { color: #f6c445; }
+.pk-gapline, .pk-read { color: #1f1410; }
+
+/* letter windows */
+.pk-firstword { color: #fff; }
+.pk-wins { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(8px, 1.4vmin, 16px); width: 100%; }
+.pk-win { display: grid; place-items: center; min-height: clamp(90px, 16vh, 170px); padding-top: .3em; font: 700 var(--t-head)/1 var(--display); cursor: pointer;
+  clip-path: polygon(0 100%, 0 34%, 3% 24%, 9% 14%, 18% 7%, 30% 2.6%, 42% .6%, 50% 0, 58% .6%, 70% 2.6%, 82% 7%, 91% 14%, 97% 24%, 100% 34%, 100% 100%); box-shadow: inset 0 0 0 6px #0e170e; }
+.pk-win.w-0 { background: #27449b; color: #fff; } .pk-win.w-1 { background: #d34f3f; color: #fff; } .pk-win.w-2 { background: #f6c445; color: #1f1410; } .pk-win.w-3 { background: #8fd4c1; color: #1f1410; }
+.pk-win.is-off { opacity: .3; }
+.pk-win.is-right { box-shadow: inset 0 0 0 6px #0e170e, inset 0 0 0 12px #fdf7ef; }
+
+/* the reading */
+.pk-need { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(8px, 1.4vmin, 16px); margin: 0; padding: 0; list-style: none; }
+.pk-need li { display: grid; justify-items: center; gap: 4px; padding: 8px; border-radius: 30px 30px 12px 12px / 20px 20px 12px 12px; background: #fdf7ef; color: #1f1410; box-shadow: 0 0 0 3px #0e170e; text-align: center; font: 700 var(--t-small)/1.2 var(--read); }
+.pk-need img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 24px 24px 6px 6px / 16px 16px 6px 6px; }
+.pk-need [lang="vi"] { font-weight: 400; color: #5a4a40; }
+.pk-stepno { display: flex; align-items: center; gap: .5em; font: 700 var(--t-small)/1.2 var(--display); color: var(--tint-mid); }
+.pk-stepno b { display: grid; place-items: center; width: 2em; height: 2em; border-radius: 50%; background: #f6c445; color: #1f1410; box-shadow: 0 0 0 3px #0e170e; }
+.pk-stepno [lang="vi"] { font: 400 .85em/1.2 var(--read); color: rgba(255, 255, 255, .8); }
+.pv-steps { display: grid; gap: clamp(10px, 2vh, 22px); justify-items: center; }
+.pv-steps .pv-call { color: #4a1d18; }
+.pk-allsteps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(10px, 1.6vmin, 20px); width: min(96vw, 1700px); margin: 0; padding: 0; list-style: none; }
+.pk-allsteps li { position: relative; display: grid; gap: 8px; align-content: start; padding: 8px; border-radius: 40px 40px 14px 14px / 26px 26px 14px 14px; background: #fff; box-shadow: 0 0 0 3px #0e170e; }
+.pk-allsteps img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 34px 34px 8px 8px / 22px 22px 8px 8px; }
+.pk-allsteps b { position: absolute; left: 50%; top: 2px; display: grid; place-items: center; width: 1.6em; height: 1.6em; margin-left: -.8em; border-radius: 50%; background: #f6c445; box-shadow: 0 0 0 3px #0e170e; font: 700 var(--t-small)/1 var(--display); }
+.pk-allsteps p { font: 600 var(--t-small)/1.3 var(--read); }
+.pv-order-steps { display: grid; gap: clamp(10px, 2vh, 22px); justify-items: center; }
+.pv-order-steps .pv-call, .pv-whole .pv-call { color: #4a1d18; }
+.pk-stepgrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(10px, 1.6vmin, 20px); width: min(96vw, 1700px); margin: 0; padding: 0; list-style: none; }
+.pk-stepgrid li { position: relative; display: grid; gap: 6px; align-content: start; padding: 8px; border-radius: 40px 40px 14px 14px / 26px 26px 14px 14px; background: #fff; box-shadow: 0 0 0 3px #0e170e; cursor: pointer; }
+.pk-stepgrid li.is-placed { background: #fef5da; box-shadow: 0 0 0 3px #0e170e, 0 0 0 7px #f6c445; cursor: default; }
+.pk-stepgrid img { width: 100%; height: clamp(110px, 24vh, 300px); object-fit: cover; border-radius: 34px 34px 8px 8px / 22px 22px 8px 8px; }
+.pk-stepgrid b { position: absolute; left: 50%; top: 2px; display: grid; place-items: center; width: 1.7em; height: 1.7em; margin-left: -.85em; border-radius: 50%; background: #f6c445; box-shadow: 0 0 0 3px #0e170e; font: 700 var(--t-read)/1 var(--display); }
+.pk-stepgrid span { font: 600 var(--t-small)/1.3 var(--read); }
+
+/* listening: animal cards to pick */
+.pk-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1.4vmin, 16px); width: 100%; margin: 0; padding: 0; list-style: none; }
+.pk-cards li { display: grid; justify-items: center; gap: 4px; padding: 8px; border-radius: 50% 50% 14px 14px / 30% 30% 14px 14px; background: #fdf7ef; color: #1f1410; box-shadow: 0 0 0 4px #0e170e, 0 0 0 7px var(--tint); cursor: pointer; font: 700 var(--t-read)/1.1 var(--display); }
+.pk-cards img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
+
+/* writing: whole sentences */
+.pv-whole { display: grid; gap: clamp(14px, 3vh, 30px); justify-items: center; }
+.pk-sentences { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2vmin, 26px); width: min(92vw, 1500px); margin: 0; padding: 0; list-style: none; }
+.pk-sentences li { display: grid; place-items: center; min-height: 26vh; padding: .5em; border-radius: 60px 60px 18px 18px / 40px 40px 18px 18px; background: #fff; color: #1f1410; box-shadow: 0 0 0 4px #0e170e; font: 700 var(--t-head)/1.15 var(--read); text-align: center; cursor: pointer; }
+.pk-sentences li.is-right { background: #e3f2e1; box-shadow: 0 0 0 4px #0e170e, 0 0 0 9px #2e7d32; cursor: default; }
+.pk-sentences li.is-off { opacity: .35; text-decoration: line-through; cursor: default; }
+.pv-whole .pk-say { color: #1f1410; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

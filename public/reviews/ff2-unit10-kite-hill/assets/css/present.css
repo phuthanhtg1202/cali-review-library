@@ -1,0 +1,105 @@
+/* Kite Hill Weather, Family and Friends 2 Unit 10: presentation mode on a class screen.
+   Layout comes from ../_kit/present-base.css; this file sets its variables, then dresses the slides like the review page:
+   a sky for each day of the forecast, pictures framed as windows, a deep blue station bar.
+   Paytone One for days and weather words; Quicksand for reading. Nothing loops or flashes. */
+:root {
+  --display: "Paytone One", Impact, system-ui, sans-serif;
+  --read: "Quicksand", system-ui, sans-serif;
+
+  --bg: #e8f3ff; --ink: #14223c; --ink-2: #43546f; --card: #ffffff; --edge: #b9cdea;
+  --bar: #353a86; --bar-ink: #ffffff;
+  --main: #ffc531; --main-edge: #a97a00; --main-ink: #14223c;
+  --good: #1b744d; --good-edge: #125237; --good-pale: #ddf2e7; --bad: #b9331f;
+  --focus: #d9442f;
+  --c-ask: #9a3d0a; --c-ask-ink: #ffffff;
+  --c-be: #12603d; --c-be-ink: #ffffff;
+  --c-who: #17558f; --c-who-ink: #ffffff;
+  --c-key: #ad2a18; --c-key-ink: #ffffff;
+
+  --tint: #ffc531; --tint-mid: #ffe39a; --tint-pale: #fff6da; --tint-edge: #a97a00; --tint-ink: #14223c;
+}
+/* one colour per day; --tint-ink is the text on --tint */
+[data-tint="sun"]    { --tint: #ffc531; --tint-mid: #ffe39a; --tint-pale: #fff6da; --tint-edge: #a97a00; --tint-ink: #14223c; }
+[data-tint="rain"]   { --tint: #1c69b0; --tint-mid: #bcd8f2; --tint-pale: #e6f1fb; --tint-edge: #11487c; --tint-ink: #ffffff; }
+[data-tint="snow"]   { --tint: #a9d8ef; --tint-mid: #d3ecf8; --tint-pale: #eef8fd; --tint-edge: #5c9cba; --tint-ink: #14223c; }
+[data-tint="wind"]   { --tint: #1b744d; --tint-mid: #bfe4d3; --tint-pale: #e6f5ee; --tint-edge: #125237; --tint-ink: #ffffff; }
+[data-tint="night"]  { --tint: #27457c; --tint-mid: #c6d3ee; --tint-pale: #e9eefa; --tint-edge: #162c55; --tint-ink: #ffffff; }
+[data-tint="cloud"]  { --tint: #9bb4d8; --tint-mid: #d5e0f1; --tint-pale: #eef3fb; --tint-edge: #5f7aa6; --tint-ink: #14223c; }
+[data-tint="sunset"] { --tint: #ff8a5c; --tint-mid: #ffcfbb; --tint-pale: #ffede5; --tint-edge: #c05228; --tint-ink: #14223c; }
+[data-tint="kite"]   { --tint: #b9331f; --tint-mid: #f6c6be; --tint-pale: #fdeae7; --tint-edge: #82200f; --tint-ink: #ffffff; }
+
+/* ---------- the sky behind each day (still pictures) ---------- */
+.pv-show { background-color: var(--bg); background-image: linear-gradient(var(--tint-mid), var(--tint-pale) 70%, #ffffff); }
+.pv-show[data-tint="sun"] { background-image: radial-gradient(50vmin 50vmin at 94% 8%, rgba(255, 197, 49, .8) 0 24%, rgba(255, 224, 140, .45) 25% 40%, transparent 65%), linear-gradient(#cbe6ff, #fdf6dd); }
+.pv-show[data-tint="rain"] { background-image: repeating-linear-gradient(105deg, transparent 0 56px, rgba(28, 105, 176, .12) 56px 59px), linear-gradient(#bfd4ee, #eaf2fb); }
+.pv-show[data-tint="snow"] { background-image: radial-gradient(circle, #fff 0 6px, transparent 7px), linear-gradient(#c3d8f2, #eef5fd); background-size: 130px 150px, 100% 100%; }
+.pv-show[data-tint="night"] { background-image: linear-gradient(#b9c8ea, #e9eefa); }
+.pv-show[data-tint="sunset"] { background-image: linear-gradient(#d3def8, #ffdcc4 60%, #ffeed0); }
+.pv-top, .pv-foot { background: var(--bar); color: var(--bar-ink); }
+.pv-where-chapter { font-family: var(--display); font-weight: 400; }
+.pv-where-part { color: #cfe0fb; }
+.pv-where-part [lang="vi"] { color: #cfe0fb; }
+.pv-tool { color: var(--ink); }
+
+/* ---------- start screen ---------- */
+.pv-start { background: var(--bar); }
+.pv-start-shade { background: linear-gradient(0deg, rgba(30, 28, 78, .9) 0%, rgba(30, 28, 78, .45) 60%, rgba(30, 28, 78, .1) 100%); }
+.pv-start-card { background: #ffffff; color: var(--ink); border-radius: 24px; box-shadow: 0 18px 40px -16px rgba(0, 0, 0, .5); }
+.pv-start-card .pv-start-title { font-family: var(--display); font-weight: 400; line-height: 1.05; color: var(--bar); }
+.pv-start-card .pv-start-title span { display: block; margin-top: .5em; font: 700 .3em/1.2 var(--read); color: var(--ink-2); }
+.pv-start-card .pv-start-vi { color: var(--ink-2); }
+.pv-mission { border-radius: 16px; box-shadow: 0 0 0 4px var(--tint); }
+.pv-mission-pic { border-radius: 10px; }
+.pv-mission-text b { font-weight: 400; }
+.pv-keys-box { border-radius: 16px; }
+
+/* ---------- pictures as windows with a wooden sill ---------- */
+.pv-pic.is-photo { position: relative; padding: clamp(7px, 1.1vmin, 13px) clamp(7px, 1.1vmin, 13px) clamp(16px, 2.6vmin, 30px); border-radius: 22px 22px 10px 10px; background: #e7c79a; box-shadow: inset 0 0 0 2px #a57b48, 0 16px 28px -14px rgba(53, 58, 134, .55); }
+.pv-pic.is-photo img { border-radius: 14px 14px 4px 4px; }
+.pv-pic-small.is-photo { padding: clamp(4px, .7vmin, 8px) clamp(4px, .7vmin, 8px) clamp(9px, 1.4vmin, 16px); }
+.pv-tile { border-radius: 14px; box-shadow: 0 0 0 clamp(4px, .6vmin, 8px) var(--tint); }
+.pv-tile img { border-radius: 10px; }
+.pv-tile-name { font-family: var(--read); font-weight: 700; border-radius: 10px; }
+.pv-thumbs img, .pv-thumbs .pv-pic { border-radius: 10px; }
+
+/* ---------- words and text ---------- */
+.pv-big, .pv-ask, .pv-call { font-weight: 400; }
+.pv-kicker { border-radius: 999px; font-weight: 700; }
+.pv-example { border-radius: 16px; box-shadow: 0 0 0 3px var(--tint); }
+.pv-chip { border-radius: 10px; }
+.pv-bubble { border-radius: 24px 24px 24px 6px; border: 3px solid var(--bar); }
+
+/* ---------- covers: the day's number in a round sign ---------- */
+.pv-cover-num { font-family: var(--display); font-weight: 400; border-radius: 50%; box-shadow: 0 0 0 clamp(6px, 1vmin, 12px) #fff; }
+.pv-cover-title { font-family: var(--display); font-weight: 400; }
+
+/* ---------- games at the weather station ---------- */
+.pv-box-lid { border-radius: 24px; background: var(--tint); color: var(--tint-ink); box-shadow: inset 0 0 0 5px rgba(255, 255, 255, .6); }
+.pv-box-lid b { font-family: var(--display); font-weight: 400; }
+.pv-wheel { box-shadow: 0 0 0 clamp(6px, 1vmin, 12px) var(--tint), 0 0 0 clamp(10px, 1.6vmin, 18px) var(--bar); }
+.pv-team { border-radius: 20px; }
+.pv-score { font-family: var(--display); font-weight: 400; }
+.pv-letter, .pv-letterbox { border-radius: 10px; }
+.pv-end .pv-big { font-family: var(--display); }
+.pv-scrub-tip { border-radius: 10px; }
+.pv-bar-show { border-radius: 999px; }
+.pv-mini span { background: var(--main); }
+
+/* ---------- the unit's own slide: what do you put on? ---------- */
+.pv-dress { grid-template-columns: auto minmax(0, 1fr); }
+.pv-dress-sky { display: grid; gap: clamp(8px, 1.2vmin, 14px); justify-self: end; justify-items: center; }
+.pv-dress-sky .pv-pic img { height: min(42vh, 480px); max-width: min(38vw, 640px); }
+.pv-dress-word { font: 400 clamp(28px, 5vmin, 66px)/1.1 var(--display); color: var(--bar); }
+.pv-pegs { display: flex; flex-wrap: wrap; gap: clamp(12px, 2vmin, 24px); margin: 0; padding: 0; list-style: none; }
+.pv-pegs li { display: grid; justify-items: center; gap: 6px; width: clamp(180px, 27vmin, 340px); padding: clamp(10px, 1.6vmin, 18px); border-radius: 20px; background: var(--card); box-shadow: 0 0 0 3px var(--edge); text-align: center; transition: opacity .3s ease, box-shadow .3s ease; }
+.pv-pegs .pv-pic img { width: 100%; height: min(17vh, 190px); object-fit: cover; border-radius: 12px; }
+.pv-pegs b { font: 700 var(--t-read)/1.2 var(--read); }
+.pv-pegs span { font-size: var(--t-small); color: var(--ink-2); }
+.pv-pegs li.is-right { box-shadow: 0 0 0 6px var(--good); background: var(--good-pale); }
+.pv-pegs li.is-out { opacity: .35; }
+.pv-dress .pv-verdict { font-size: var(--t-head); }
+@media (max-width: 760px) { .pv-dress { grid-template-columns: 1fr; } .pv-dress-sky { justify-self: center; } .pv-dress-sky .pv-pic img { height: 28vh; max-width: 80vw; } }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

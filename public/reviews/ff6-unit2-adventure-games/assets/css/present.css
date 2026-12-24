@@ -29,6 +29,33 @@
 .pv-example { border-radius: 16px; background: var(--tint-pale); }
 .pv-kicker { border-radius: 999px; }
 
+/* ---------- today's race plan, full-screen slides and the race log (lesson opening, immersive, unit review) ----------
+   The rally's start line, as on the review page: quarters on deep navy, numbers on skewed yellow race bibs, the badge a race
+   bib with a chequered band, titles in Barlow Condensed italic 900 (assets/fonts/fonts.css), the finish ticked like a flag. */
+.pv-intro, .pv-quad, .pv-storyall-grid > li { background: #071f44; }
+.pv-quad .pv-plan-num { border-radius: 4px; background: #ffca31; color: #071f44; transform: skew(-8deg); box-shadow: 3px 3px 0 #071f44; }
+.pv-quad .pv-plan-icon svg { stroke: #ffca31; }
+.pv-quad.is-here { box-shadow: inset 0 0 0 6px #ffca31; }
+.pv-quad-main, .pv-intro-badge .pv-intro-title, .pv-cover-hero, .pv-review-name, .pv-rmap-name, .pv-cando-name, .pv-special h2 { font-family: "Barlow Condensed", var(--display); font-style: italic; font-weight: 900; letter-spacing: .01em; }
+.pv-intro-badge { border-radius: 14px; background: repeating-conic-gradient(#071f44 0 25%, #fff 0 50%) top / 22px 22px repeat-x, #fff9eb; padding-top: 2.2em;
+  box-shadow: 0 0 0 6px #071f44, 0 0 0 11px #ffca31, 0 24px 46px -14px rgba(0, 0, 0, .7); }
+.pv-intro-num { border-radius: 6px; background: #103cc3; color: #fff; transform: skew(-8deg); font-style: italic; }
+.pv-intro-badge .pv-intro-title { color: #103cc3; }
+.pv-cover-chip .pv-cover-num { border-radius: 6px; transform: skew(-8deg); }
+.pv-cover-full .pv-cover-count { border-radius: 6px; background: #ffca31; color: #071f44; }
+/* the unit's own slides (forecast, profile, interview, chant): picture first, words beside it */
+.pv-special { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+.pv-special .pv-text { justify-items: start; text-align: left; }
+.pv-special h2 { font-size: var(--t-head); line-height: 1; color: #103cc3; }
+.pv-special .pv-text > p { font-size: var(--t-read); font-weight: 700; }
+[data-immersive] .pv-special.is-imm h2 { color: #ffca31; }
+.pv-review-grid li, .pv-rmap li, .pv-cando-list > li { border-radius: 8px; box-shadow: 4px 5px 0 #071f44; }
+.pv-goal-list.is-done .pv-goal-check { border-radius: 4px; border-color: #071f44; background: #ffca31; transform: skew(-8deg); }
+.pv-goal-list.is-done .pv-goal-check svg { stroke: #071f44; }
+.pv-cando-list > li.is-ticked { background: #fff4d8; }
+.pv-cando-done img { border-radius: 10px; border: 8px solid #071f44; box-shadow: 0 0 0 6px #ffca31; }
+.pv-cando-done .pv-big { color: #103cc3; font-family: "Barlow Condensed", var(--display); font-style: italic; font-weight: 900; }
+
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }

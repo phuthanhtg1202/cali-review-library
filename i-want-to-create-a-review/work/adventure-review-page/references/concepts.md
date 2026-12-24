@@ -18,6 +18,7 @@ the unit's own story, pictures and characters.
 | --- | --- | --- | --- | --- | --- |
 | Zoo Rescue (EU1 U6) | dive into a sunny zoo, missions to rescue animals | one-row mission map with picture stops | colour-block sentence builder; grammar slides as full-screen cards with coloured blocks and dots; cages that open in the final mission | Grandstander + Andika | forest green, sunflower, leaf, flamingo, lagoon |
 | Dino Discovery (EU1 U5) | Niko's field journal over the valley photo | notebook index tabs (days, field review, practice trail, camp games) | polaroid specimens stamped SPOTTED; binocular sentence lab; film-strip story; field guide that fills in; grammar slides as a pocket notebook spread, new piece swept with highlighter, footprint trail | Baloo 2 + Patrick Hand + Lexend | olive, fossil amber, fern, volcano orange, lake blue |
+| Kite Hill Weather (FF2 U10) | a weather station on a windy hill: seven days of weather, then fly the big kite | seven-day forecast strip, each day turns the page into its own sky | word windows with a wooden sill; weather-machine sentence builder; kite that climbs one bow higher per right answer; grammar slides as a station screen with sun dots | Paytone One + Quicksand | twilight indigo, sun yellow, rain blue, coral, leaf green |
 
 ## 2. How to find a concept
 

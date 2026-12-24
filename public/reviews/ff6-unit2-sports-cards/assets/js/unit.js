@@ -1,9 +1,10 @@
 /* Kate’s Sports Cards, Family and Friends 6 Unit 2 “Sports adventures!” (Student Book pages 18–25).
    The unit's content (window.PEA_UNIT), read by ../_kit/review-kit.js and drawn by assets/js/cards.js.
-   Every picture under assets/img/ is a blank placeholder for now: ART-PROMPTS.md has the prompt for each one. */
+   The pictures under assets/img/ are the finished artwork: ART-PROMPTS.md has the prompt behind each one. */
 (() => {
   const img = (name) => `assets/img/${name}.webp`;
   /* one word card: word, Vietnamese, picture, model sentence, its Vietnamese, then extras (type = the card's element badge) */
+  /* extras may hold zoom: [x %, y %, scale], where the presentation's close-up aims (the part the class can guess from) */
   const w = (word, vi, image, model, modelVi, extra = {}) => ({ word, vi, image: img(image), model, modelVi, ...extra });
 
   const colors = { deep: "#2a1842", accent1: "#d7f75b", accent2: "#0e7c66", accent3: "#ff9b54", accent4: "#c2185b", paper: "#f6f1e7", ink: "#1f1630" };
@@ -79,14 +80,14 @@
       id: "2", title: "Sports cards", titleVi: "Thẻ các môn thể thao", sub: "Eight adventure sports, and dis- / in-", subVi: "Tám môn thể thao mạo hiểm, và tiền tố dis- / in-",
       stop: img("paragliding"), page: 19, cols: 4,
       words: [
-        w("ice skating", "trượt băng", "ice-skating", "Tom and Libby have an ice skating lesson.", "Tom và Libby có buổi học trượt băng.", { type: "ice" }),
-        w("skiing", "trượt tuyết", "skiing", "Skiing is a sport you do on snow in the mountains.", "Trượt tuyết là môn thể thao trên tuyết ở vùng núi.", { type: "snow" }),
-        w("baseball", "bóng chày", "baseball", "In baseball, you hit a ball with a bat.", "Trong bóng chày, em đánh bóng bằng gậy.", { type: "ball" }),
-        w("ice hockey", "khúc côn cầu trên băng", "ice-hockey", "Ice hockey players use an L-shaped stick.", "Cầu thủ khúc côn cầu dùng gậy hình chữ L.", { type: "ice" }),
-        w("mountain biking", "đạp xe địa hình", "mountain-biking", "In mountain biking, you ride fast down hills.", "Đạp xe địa hình là phóng nhanh xuống đồi bằng xe đạp.", { type: "rock" }),
-        w("caving", "thám hiểm hang động", "caving", "In caving, you go down under the ground to explore.", "Thám hiểm hang động là đi xuống lòng đất để khám phá.", { type: "cave" }),
-        w("paragliding", "bay dù lượn", "paragliding", "In paragliding, you jump off a hill and fly high in the air.", "Bay dù lượn là nhảy từ đồi xuống và bay lên cao.", { type: "air" }),
-        w("rock climbing", "leo núi đá", "rock-climbing", "In rock climbing, you climb mountains using ropes.", "Leo núi đá là leo lên núi bằng dây thừng.", { type: "rock" }),
+        w("ice skating", "trượt băng", "ice-skating", "Tom and Libby have an ice skating lesson.", "Tom và Libby có buổi học trượt băng.", { type: "ice", zoom: [48, 74, 2.2] }),
+        w("skiing", "trượt tuyết", "skiing", "Skiing is a sport you do on snow in the mountains.", "Trượt tuyết là môn thể thao trên tuyết ở vùng núi.", { type: "snow", zoom: [50, 52, 2] }),
+        w("baseball", "bóng chày", "baseball", "In baseball, you hit a ball with a bat.", "Trong bóng chày, em đánh bóng bằng gậy.", { type: "ball", zoom: [55, 40, 2.2] }),
+        w("ice hockey", "khúc côn cầu trên băng", "ice-hockey", "Ice hockey players use an L-shaped stick.", "Cầu thủ khúc côn cầu dùng gậy hình chữ L.", { type: "ice", zoom: [50, 74, 2.2] }),
+        w("mountain biking", "đạp xe địa hình", "mountain-biking", "In mountain biking, you ride fast down hills.", "Đạp xe địa hình là phóng nhanh xuống đồi bằng xe đạp.", { type: "rock", zoom: [50, 55, 1.8] }),
+        w("caving", "thám hiểm hang động", "caving", "In caving, you go down under the ground to explore.", "Thám hiểm hang động là đi xuống lòng đất để khám phá.", { type: "cave", zoom: [50, 40, 2] }),
+        w("paragliding", "bay dù lượn", "paragliding", "In paragliding, you jump off a hill and fly high in the air.", "Bay dù lượn là nhảy từ đồi xuống và bay lên cao.", { type: "air", zoom: [50, 25, 2] }),
+        w("rock climbing", "leo núi đá", "rock-climbing", "In rock climbing, you climb mountains using ropes.", "Leo núi đá là leo lên núi bằng dây thừng.", { type: "rock", zoom: [50, 45, 2] }),
       ],
       grammar: { title: "Sports words", titleVi: "Từ về thể thao", steps: [
         { step: "Step 1 · go · go + môn -ing", title: "go + sport-ing", titleVi: "go + môn có -ing", formula: "go + skiing / caving / paragliding",

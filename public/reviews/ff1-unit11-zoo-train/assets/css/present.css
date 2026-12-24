@@ -1,0 +1,91 @@
+/* Zoo Train Day, Family and Friends 1 Unit 11 presentation mode: the zoo line on a class screen.
+   Layout comes from ../_kit/present-base.css; this file sets its variables, then dresses the slides like the review page:
+   a cream sky with a faint grass dot pattern, a navy station bar, wooden signboards, enclosure-sign pictures and the Like-o-meter. */
+:root {
+  --display: "Kanit", system-ui, sans-serif;
+  --read: "Andika", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --hand: "Itim", "Andika", cursive;
+
+  --bg: #fff8e8; --ink: #1d2333; --ink-2: #4a4f61; --card: #fffdf7; --edge: #e6d7b8;
+  --bar: #2d3a2a; --bar-ink: #fff;
+  --main: #ffd23f; --main-edge: #d9a90f; --main-ink: var(--ink);
+  --good: #2f7d4a; --good-edge: #215c36; --good-pale: #dcefdc; --bad: #d9412b;
+  --focus: #1f74b8;
+  --c-ask: #cfe3ff; --c-be: #ffe3a3; --c-who: #cdeccf; --c-key: #ffd0c2;
+
+  --tint: #2d3a2a; --tint-mid: #d9dcea; --tint-pale: #eef0f6; --tint-edge: #1f281d; --tint-ink: #fff;
+}
+[data-tint="red"]   { --tint: #d9412b; --tint-mid: #f8c9bf; --tint-pale: #fde3dd; --tint-edge: #9c2b1a; --tint-ink: #fff; }
+[data-tint="sun"]   { --tint: #ffd23f; --tint-mid: #ffe3a3; --tint-pale: #fff1c9; --tint-edge: #d9a90f; --tint-ink: #1d2333; }
+[data-tint="leaf"]  { --tint: #2f7d4a; --tint-mid: #bfe0c3; --tint-pale: #dcefdc; --tint-edge: #215c36; --tint-ink: #fff; }
+[data-tint="sky"]   { --tint: #1f74b8; --tint-mid: #bcd8f0; --tint-pale: #dcebf8; --tint-edge: #155487; --tint-ink: #fff; }
+[data-tint="coral"] { --tint: #ff8f6b; --tint-mid: #ffd0c2; --tint-pale: #ffe4da; --tint-edge: #d0603e; --tint-ink: #1d2333; }
+[data-tint="plum"]  { --tint: #7a3f8f; --tint-mid: #dcc4e6; --tint-pale: #efe0f4; --tint-edge: #57296a; --tint-ink: #fff; }
+[data-tint="teal"]  { --tint: #16857e; --tint-mid: #b9e3df; --tint-pale: #d6efec; --tint-edge: #0e605b; --tint-ink: #fff; }
+[data-tint="moss"]  { --tint: #2d3a2a; --tint-mid: #d9dcea; --tint-pale: #eef0f6; --tint-edge: #1f281d; --tint-ink: #fff; }
+
+/* ---------- the zoo line's own surfaces ---------- */
+.pv-body { font-family: var(--read); background-color: var(--bg);
+  background-image: radial-gradient(circle at 12px 12px, rgba(47, 125, 74, .1) 2px, transparent 3px), linear-gradient(180deg, #fff8e8 0%, #fff3d6 70%, #eef6df 100%);
+  background-size: 44px 44px, 100% 100%; }
+.pv-start-shade { background: linear-gradient(90deg, rgba(31, 40, 29, .88) 0%, rgba(31, 40, 29, .55) 45%, rgba(31, 40, 29, .05) 80%); }
+.pv-start-card { border-radius: 22px; background: #8a5a2b; color: #fff7e6; box-shadow: 0 6px 0 #6b4320, 0 20px 40px -18px rgba(0, 0, 0, .7); }
+.pv-start-card [lang="vi"] { color: #ffe7c2; }
+.pv-start-title { font-family: var(--display); font-weight: 700; color: #fff; text-transform: uppercase; }
+.pv-start-title span { font-family: var(--read); font-weight: 700; color: #ffd23f; text-transform: none; }
+.pv-top { background: #2d3a2a; border-bottom: 4px solid #2f7d4a; }
+.pv-mission { border-radius: 18px; background: var(--card); box-shadow: inset 0 0 0 3px var(--tint-mid), 0 6px 0 -1px #8a5a2b; }
+.pv-mission-pic { border-radius: 14px; }
+.pv-pic.is-photo { padding: 10px; border-radius: 20px; background: #f6e6c6; box-shadow: 0 8px 0 -2px #8a5a2b, 0 16px 28px -18px rgba(0, 0, 0, .5); }
+.pv-example { border-radius: 16px; background: var(--tint-pale); box-shadow: 0 0 0 2px var(--tint-mid); }
+.pv-chip { border-radius: 12px; }
+.pv-bubble { border-radius: 18px; }
+.pv-tile { border-radius: 14px; }
+.pv-cover-num { border-radius: 14px 14px 8px 8px; }
+.pv-slide h2, .pv-word, .pv-cover-title { font-family: var(--display); font-weight: 700; }
+[lang="vi"] { font-family: var(--hand); }
+.pv-scrub-tip { background: #2d3a2a; color: #fff; }
+.pv-mini span { background: #ffd23f; }
+/* no eyebrow labels above titles (the teacher asked): the slide says what it is by itself */
+.pv-kicker, .pv-cover-kicker { display: none; }
+
+/* the Like-o-meter: the animal full height, then the words with the height post beside them, the thumb and the sentence */
+.pv-meter { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(16px, 3vw, 44px); align-items: center; }
+.pv-meter > .pv-pic { max-height: 52vh; }
+.pv-meter .pv-text { display: grid; grid-template-columns: minmax(0, 1fr) clamp(48px, 6vw, 80px); gap: clamp(14px, 2vw, 28px); align-items: end; }
+.pv-post { position: relative; display: block; height: min(46vh, 360px); border-radius: 12px; background: repeating-linear-gradient(0deg, #f6e6c6 0 30px, #ead3a6 30px 33px); }
+.pv-post i { position: absolute; left: 8px; right: 8px; bottom: 8px; height: calc(var(--h, 0) * 22%); border-radius: 8px; background: #ffd23f; transition: height .4s; }
+.pv-meter-line { margin: .3em 0 0; font:700 clamp(28px, 4vw, 50px)/1.15 var(--display); color: #2d3a2a; }
+.pv-meter-line.is-why { color: #2f7d4a; }
+.pv-meter.is-not .pv-meter-line:first-of-type { color: #d9412b; }
+/* on the dark blurred backdrop the sentence stays light */
+[data-immersive] .pv-meter .pv-meter-line { color: #fff; }
+[data-immersive] .pv-meter .pv-meter-line.is-why { color: #ffd23f; }
+[data-immersive] .pv-meter.is-not .pv-meter-line:first-of-type { color: #ffc2b5; }
+@media (max-width: 760px) { .pv-meter { grid-template-columns: 1fr; } }
+
+/* ---------- today's train ride, full-screen slides and the zoo diary (lesson opening, immersive, unit review) ----------
+   Zoo line: quarters behind a moss-green frame, the badge in the middle like a round station sign on a wooden post,
+   numbers on sunflower ticket stubs, wooden signboards for the review cards. */
+.pv-intro, .pv-quad, .pv-storyall-grid > li { background: #1f281d; }
+.pv-quad .pv-plan-num { border-radius: 8px 8px 4px 4px; background: #ffd23f; color: #1d2333; font-family: var(--display); box-shadow: inset 0 -3px 0 #d9a90f; }
+.pv-quad .pv-plan-icon svg { stroke: #ffd23f; }
+.pv-quad.is-here { box-shadow: inset 0 0 0 6px #ffd23f; }
+.pv-intro-badge { background: #fff8e8; box-shadow: 0 0 0 8px #2d3a2a, 0 0 0 12px #8a5a2b, 0 24px 46px -14px rgba(0, 0, 0, .7); }
+.pv-intro-num { border-radius: 12px 12px 6px 6px; background: #2f7d4a; color: #fff; }
+.pv-intro-badge .pv-intro-title { color: #2d3a2a; }
+.pv-cover-chip .pv-cover-num { border-radius: 14px 14px 8px 8px; }
+.pv-cover-full .pv-cover-count { background: #ffd23f; color: #1d2333; }
+.pv-review-grid li, .pv-rmap li, .pv-cando-list > li { border-radius: 16px; box-shadow: inset 0 0 0 3px #e6d7b8, 0 5px 0 -1px #8a5a2b; }
+.pv-goal-list.is-done .pv-goal-check { border-radius: 8px; border-color: #215c36; background: #2f7d4a; }
+.pv-goal-list.is-done .pv-goal-check svg { stroke: #fff; }
+.pv-cando-done img { border-radius: 20px; border: 8px solid #f6e6c6; box-shadow: 0 0 0 4px #8a5a2b; }
+.pv-cando-done .pv-big { color: #2f7d4a; }
+
+/* games in the zoo's look */
+.pv-wheel, .pv-box, .pv-letter { font-family: var(--display); font-weight: 700; }
+.pv-box { border-radius: 16px 16px 8px 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

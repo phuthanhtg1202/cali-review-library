@@ -1,0 +1,134 @@
+/* Snowlight Heroes, Family and Friends 1 Unit 14: presentation mode on a class screen.
+   Layout comes from ../_kit/present-base.css; this file sets its variables, then dresses the slides as the review page does:
+   a navy comic frame with halftone dots, pictures as comic panels with thick ink borders and a drop shadow,
+   covers as comic issue numbers, mystery boxes as comic panels, and the can / can't slide of this unit's own.
+   Bangers carries titles, numbers and the big word; Lexend the reading. */
+:root {
+  --display: "Bangers", "Lexend", system-ui, sans-serif;
+  --read: "Lexend", system-ui, sans-serif;
+
+  --bg: #f4f9ff; --ink: #0e1a2e; --ink-2: #3d4a63; --card: #ffffff; --edge: #0e1a2e;
+  --bar: #3c1642; --bar-ink: #ffffff;
+  --main: #ffd23f; --main-edge: #b38a00; --main-ink: #0e1a2e;
+  --good: #1f8a4c; --good-edge: #13623a; --good-pale: #dcf3e5; --bad: #d6335a;
+  --focus: #0f7db0;
+  --c-ask: #ffc7cd; --c-ask-ink: #0e1a2e;
+  --c-be: #ffd23f; --c-be-ink: #0e1a2e;
+  --c-who: #bfe3ff; --c-who-ink: #0e1a2e;
+  --c-key: #ffd1a1; --c-key-ink: #0e1a2e;
+
+  --tint: #c62b3c; --tint-mid: #f4b8bf; --tint-pale: #fde7e9; --tint-edge: #8e1b29; --tint-ink: #ffffff;
+}
+/* one comic colour per issue; --tint-ink is the text on --tint */
+[data-tint="red"]    { --tint: #c62b3c; --tint-mid: #f4b8bf; --tint-pale: #fde7e9; --tint-edge: #8e1b29; --tint-ink: #ffffff; }
+[data-tint="blue"]   { --tint: #1f6fb2; --tint-mid: #bcd8ef; --tint-pale: #e5f0fa; --tint-edge: #134c7c; --tint-ink: #ffffff; }
+[data-tint="gold"]   { --tint: #ffd23f; --tint-mid: #ffe9a0; --tint-pale: #fff7da; --tint-edge: #b38a00; --tint-ink: #0e1a2e; }
+[data-tint="fox"]    { --tint: #e8702a; --tint-mid: #f8c9a8; --tint-pale: #fdeee3; --tint-edge: #a54a14; --tint-ink: #0e1a2e; }
+[data-tint="jungle"] { --tint: #1f8a4c; --tint-mid: #b8e2c9; --tint-pale: #e3f5ea; --tint-edge: #13623a; --tint-ink: #ffffff; }
+[data-tint="ice"]    { --tint: #8fd3ff; --tint-mid: #cdeaff; --tint-pale: #ecf7ff; --tint-edge: #3c8fc4; --tint-ink: #0e1a2e; }
+[data-tint="night"]  { --tint: #3c1642; --tint-mid: #dcc8e0; --tint-pale: #f5edf6; --tint-edge: #2a0f2f; --tint-ink: #ffffff; }
+
+/* ---------- the comic frame ---------- */
+.pv-show { background-color: var(--bg); background-image: radial-gradient(rgba(15, 125, 176, .10) 1.4px, transparent 1.6px); background-size: 14px 14px; }
+.pv-top, .pv-foot { background: var(--bar); color: var(--bar-ink); border-color: #0e1a2e; }
+.pv-top { border-bottom: 4px solid #0e1a2e; }
+.pv-foot { border-top: 4px solid #0e1a2e; }
+.pv-where-chapter { font-family: var(--display); letter-spacing: .04em; color: #ffd23f; }
+.pv-tool { color: var(--ink); }
+.pv-kicker, .pv-cover-kicker { display: none !important; }
+
+/* ---------- start screen: the comic cover ---------- */
+.pv-start { background: #2a0f2f; }
+.pv-start-shade { background: linear-gradient(90deg, rgba(42, 15, 47, .92) 0%, rgba(42, 15, 47, .55) 50%, rgba(42, 15, 47, .05) 100%); }
+.pv-start-card { background: #ffffff; color: #0e1a2e; border: 4px solid #0e1a2e; border-radius: 4px; box-shadow: 8px 8px 0 #0e1a2e; }
+.pv-start-card .pv-start-title { font-family: var(--display); letter-spacing: .03em; line-height: .95; color: #c62b3c; }
+.pv-start-card .pv-start-title span { display: block; margin-top: .4em; font: 700 .3em/1.2 var(--read); letter-spacing: 0; color: #3c1642; }
+.pv-start .pv-btn-main { background: var(--main); color: var(--main-ink); border: 3px solid #0e1a2e; border-radius: 4px; font-family: var(--display); letter-spacing: .04em; box-shadow: 4px 4px 0 #0e1a2e; }
+.pv-start .pv-btn-plain { border-radius: 4px; }
+.pv-back-link { border-radius: 4px; }
+.pv-mission { border: 3px solid #0e1a2e; border-radius: 4px; box-shadow: 4px 4px 0 #0e1a2e, inset 0 6px 0 var(--tint); }
+.pv-mission-pic { border-radius: 2px; border: 2px solid #0e1a2e; }
+.pv-keys-box { border-radius: 4px; }
+
+/* ---------- pictures as comic panels ---------- */
+.pv-pic.is-photo { padding: 0; border: clamp(3px, .5vmin, 6px) solid #0e1a2e; border-radius: 2px; background: #ffffff; box-shadow: clamp(5px, .8vmin, 10px) clamp(5px, .8vmin, 10px) 0 #0e1a2e; }
+.pv-pic.is-photo img { border-radius: 0; }
+.pv-pic-small.is-photo { border-width: 3px; box-shadow: 4px 4px 0 #0e1a2e; }
+.pv-tile { border: 4px solid #0e1a2e; border-radius: 2px; box-shadow: 5px 5px 0 var(--tint); }
+.pv-tile-name { font-family: var(--display); letter-spacing: .04em; border-radius: 2px; }
+.pv-thumbs img, .pv-thumbs .pv-pic { border-radius: 2px; }
+
+/* ---------- words and text: comic lettering ---------- */
+.pv-big { font-family: var(--display); letter-spacing: .04em; }
+.pv-example { border: 3px solid #0e1a2e; border-radius: 4px; box-shadow: 4px 4px 0 var(--tint); }
+.pv-chip { border: 2px solid #0e1a2e; border-radius: 4px; }
+.pv-bubble { border-radius: 24px 24px 24px 6px; border: 3px solid #0e1a2e; }
+
+/* ---------- covers: the issue number in a burst ---------- */
+.pv-cover-num { font-family: var(--display); border: 4px solid #0e1a2e; border-radius: 4px; transform: rotate(-4deg); box-shadow: 5px 5px 0 #0e1a2e; }
+.pv-cover-title { font-family: var(--display); letter-spacing: .04em; }
+
+/* ---------- games ---------- */
+.pv-box-lid { border: 4px solid #0e1a2e; border-radius: 2px; background: var(--tint); color: var(--tint-ink); background-image: radial-gradient(rgba(255, 255, 255, .25) 1.5px, transparent 1.8px); background-size: 10px 10px; }
+.pv-box-lid svg { display: none; }
+.pv-box-lid b { font-family: var(--display); letter-spacing: .04em; }
+.pv-wheel { box-shadow: 0 0 0 clamp(6px, 1vmin, 12px) #0e1a2e, 0 0 0 clamp(10px, 1.6vmin, 18px) var(--tint); }
+.pv-team { border: 3px solid #0e1a2e; border-radius: 4px; }
+.pv-score { font-family: var(--display); letter-spacing: .04em; }
+.pv-letter, .pv-letterbox { border-radius: 2px; }
+.pv-end .pv-big { font-family: var(--display); }
+.pv-scrub-tip { border-radius: 4px; }
+.pv-bar-show { border-radius: 4px; }
+.pv-mini span { background: #ffd23f; }
+
+/* ---------- the unit's own slide: can or can't? ---------- */
+.pv-power { grid-template-columns: auto minmax(0, 1fr); }
+.pv-power > .pv-pic { position: relative; justify-self: end; }
+.pv-power > .pv-pic img { height: min(46vh, 520px); max-width: min(40vw, 680px); }
+.pv-power-badge { position: absolute; top: clamp(10px, 2vmin, 24px); right: clamp(10px, 2vmin, 24px); display: grid; place-items: center; width: clamp(64px, 10vmin, 120px); height: clamp(64px, 10vmin, 120px);
+  border: 5px solid #0e1a2e; border-radius: 50%; color: #ffffff; font: 700 clamp(38px, 6vmin, 72px)/1 var(--read); }
+.pv-power-badge.is-yes { background: var(--good); } .pv-power-badge.is-no { background: var(--bad); }
+.pv-power .pv-ask { font: 400 var(--t-head)/1.15 var(--display); letter-spacing: .04em; }
+.pv-power-opts { display: flex; flex-wrap: wrap; gap: clamp(12px, 2vmin, 24px); margin: clamp(10px, 2vmin, 24px) 0 0; padding: 0; list-style: none; }
+.pv-power-opts li { min-width: clamp(140px, 20vmin, 260px); padding: clamp(10px, 1.6vmin, 18px) clamp(16px, 2.4vmin, 28px); border: 4px solid #0e1a2e; border-radius: 4px; background: #ffffff;
+  font: 400 clamp(32px, 5.4vmin, 64px)/1 var(--display); letter-spacing: .05em; text-align: center; box-shadow: 5px 5px 0 #0e1a2e; }
+.pv-power-opts li.is-can { color: var(--good); } .pv-power-opts li.is-cant { color: var(--bad); }
+.pv-power-opts li.is-right { background: #ffd23f; }
+.pv-power-opts li.is-out { opacity: .3; }
+.pv-power .pv-verdict { font-size: var(--t-head); }
+@media (max-width: 760px) { .pv-power { grid-template-columns: 1fr; } .pv-power > .pv-pic { justify-self: center; } .pv-power > .pv-pic img { height: 30vh; max-width: 80vw; } }
+
+/* ---------- today's hero plan, full-screen slides and the hero file (lesson opening, immersive, unit review) ----------
+   A comic page at night: quarters in plum panels with thick ink gutters, the badge in the middle like a comic issue stamp
+   with a yellow ring, numbers on yellow panel tags with an ink drop shadow; Bangers has one weight, so its titles stay at 400. */
+.pv-intro, .pv-quad, .pv-storyall-grid > li { background: #2a0f2f; }
+.pv-quad .pv-plan-num { border: 3px solid #0e1a2e; border-radius: 4px; background: #ffd23f; color: #0e1a2e; font-family: var(--display); font-weight: 400; box-shadow: 3px 3px 0 #0e1a2e; transform: rotate(-3deg); }
+.pv-quad .pv-plan-icon svg { stroke: #ffd23f; }
+.pv-quad-label, .pv-quad-main, .pv-quad-count b, .pv-intro-badge .pv-intro-title, .pv-cover-hero, .pv-cover-chip, .pv-review-name, .pv-rmap-name, .pv-cando-name { font-weight: 400; letter-spacing: .03em; }
+.pv-quad.is-here { box-shadow: inset 0 0 0 6px #ffd23f; }
+.pv-quad-chips li { border: 2px solid #0e1a2e; border-radius: 4px; background: #ffffff; color: #0e1a2e; }
+.pv-intro-badge { background: #ffffff; background-image: radial-gradient(rgba(15, 125, 176, .14) 1.4px, transparent 1.6px); background-size: 12px 12px;
+  box-shadow: 0 0 0 6px #0e1a2e, 0 0 0 12px #ffd23f, 0 0 0 16px #0e1a2e, 0 24px 46px -14px rgba(0, 0, 0, .7); }
+.pv-intro-num { border: 3px solid #0e1a2e; border-radius: 4px; background: #c62b3c; color: #ffffff; font-weight: 400; transform: rotate(-4deg); }
+.pv-intro-badge .pv-intro-title { color: #3c1642; }
+.pv-cover-chip .pv-cover-num { border-radius: 4px; }
+.pv-cover-full .pv-cover-count { border: 3px solid #0e1a2e; border-radius: 4px; background: #ffd23f; color: #0e1a2e; }
+.pv-review-head .pv-cover-num { box-shadow: 5px 5px 0 #0e1a2e; }
+.pv-rmap li, .pv-review-grid li, .pv-cando-list > li { border: 3px solid #0e1a2e; border-radius: 4px; box-shadow: inset 0 6px 0 var(--tint), 5px 5px 0 #0e1a2e; }
+.pv-rmap img, .pv-review-grid img { border: 3px solid #0e1a2e; border-radius: 2px; }
+.pv-review-talk .pv-bubble { border: 3px solid #0e1a2e; }
+.pv-goal-check { border-radius: 4px; border-color: #0e1a2e; }
+.pv-goal-list.is-done .pv-goal-check { border-color: #0e1a2e; background: #ffd23f; }
+.pv-goal-list.is-done .pv-goal-check svg { stroke: #0e1a2e; }
+.pv-cando-list > li.is-ticked { background: #fff7da; }
+.pv-cando-done img { border: 8px solid #0e1a2e; border-radius: 4px; box-shadow: 10px 10px 0 #ffd23f; }
+.pv-cando-done .pv-big { color: #c62b3c; }
+/* can or can't on the blurred backdrop: the question white, the CAN / CAN'T cards keep dark ink */
+[data-immersive] .pv-power .pv-text { gap: clamp(12px, 2vh, 22px); }
+[data-immersive] .pv-power-opts li { text-shadow: none; }
+[data-immersive] .pv-power-opts li.is-out { opacity: .45; }
+[data-immersive] .pv-power .pv-verdict { color: #ffd23f; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

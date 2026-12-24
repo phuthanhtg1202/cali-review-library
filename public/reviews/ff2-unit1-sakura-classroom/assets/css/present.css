@@ -1,0 +1,238 @@
+/* Sakura Classroom, Family and Friends 2 Unit 1: presentation mode on a class screen.
+   Layout comes from ../_kit/present-base.css; this file sets its variables, then dresses the slides as the review page does:
+   washi paper with soft washes, a indigo ink bar, pictures on paper, the classroom floor, hanging scrolls and blossom seals. */
+:root {
+  --display: "Mali", "Andika", system-ui, sans-serif;
+  --read: "Andika", system-ui, sans-serif;
+  --brush: "Charm", "Mali", cursive;
+
+  --bg: #fbf7f3; --ink: #2b2230; --ink-2: #5e5263; --card: #fffdfa; --edge: #e8d8cc;
+  --bar: #4144a8; --bar-ink: #fff5f8;
+  --main: #f4a9c0; --main-edge: #c4557b; --main-ink: #2b2230;
+  --good: #44703a; --good-edge: #2f5127; --good-pale: #e4f1de; --bad: #b4283c;
+  --focus: #3a5690;
+  --c-ask: #3a5690; --c-ask-ink: #ffffff;
+  --c-be: #44703a; --c-be-ink: #ffffff;
+  --c-who: #f3c04c; --c-who-ink: #2b2230;
+  --c-key: #b4283c; --c-key-ink: #ffffff;
+
+  --tint: #c4557b; --tint-mid: #f6c6d6; --tint-pale: #fdeaf0; --tint-edge: #8e2f54; --tint-ink: #ffffff;
+}
+/* one colour per locker; --tint-ink is the text on --tint */
+[data-tint="sakura"] { --tint: #c4557b; --tint-mid: #f6c6d6; --tint-pale: #fdeaf0; --tint-edge: #8e2f54; --tint-ink: #ffffff; }
+[data-tint="leaf"]   { --tint: #44703a; --tint-mid: #c6dfbc; --tint-pale: #ecf5e8; --tint-edge: #2f5127; --tint-ink: #ffffff; }
+[data-tint="indigo"] { --tint: #3a5690; --tint-mid: #c3d1ee; --tint-pale: #ebf0fb; --tint-edge: #27406f; --tint-ink: #ffffff; }
+[data-tint="pencil"] { --tint: #f3c04c; --tint-mid: #fbe2a6; --tint-pale: #fff5dc; --tint-edge: #b9861c; --tint-ink: #2b2230; }
+[data-tint="plum"]   { --tint: #7b4f97; --tint-mid: #dcc9e8; --tint-pale: #f4edf8; --tint-edge: #573470; --tint-ink: #ffffff; }
+[data-tint="wood"]   { --tint: #a2662f; --tint-mid: #efd2b1; --tint-pale: #fbefe1; --tint-edge: #74461d; --tint-ink: #ffffff; }
+[data-tint="sky"]    { --tint: #2f7a86; --tint-mid: #bfe2e6; --tint-pale: #e8f6f7; --tint-edge: #1f565f; --tint-ink: #ffffff; }
+[data-tint="ume"]    { --tint: #4144a8; --tint-mid: #e3c3d6; --tint-pale: #f8ebf3; --tint-edge: #2b2e78; --tint-ink: #ffffff; }
+
+/* ---------- paper, washes and the plum bar ---------- */
+.pv-show { background-color: var(--bg); background-image: radial-gradient(45% 45% at 6% 12%, rgba(244, 169, 192, .34), transparent 70%), radial-gradient(40% 40% at 96% 80%, rgba(150, 176, 228, .24), transparent 70%); }
+.pv-top { background: transparent; }
+.pv-foot { background: var(--bar); color: var(--bar-ink); }
+.pv-where-chapter { font-family: var(--display); border-radius: 999px; }
+.pv-tool { border-radius: 12px; }
+
+/* ---------- start screen: the classroom under blossom ---------- */
+.pv-start { background: #fbf7f3; }
+.pv-start-bg { object-position: 50% 100%; }
+.pv-start-shade { background: linear-gradient(90deg, rgba(251, 247, 243, .96) 0%, rgba(251, 247, 243, .82) 36%, rgba(251, 247, 243, 0) 62%); }
+.pv-start-card { background: var(--card); color: var(--ink); border: 3px solid var(--ink); border-radius: 20px; box-shadow: 0 18px 40px -20px rgba(65, 68, 168, .5); }
+.pv-start-card .pv-start-title { font-family: var(--brush); font-weight: 700; line-height: 1.05; color: #4144a8; }
+.pv-start-card .pv-start-title span { display: block; margin-top: .3em; font: 600 .34em/1.3 var(--display); color: var(--ink); }
+.pv-start-card .pv-start-vi { color: var(--ink-2); }
+.pv-start .pv-btn-main { background: #4144a8; color: #fff; box-shadow: 0 6px 0 #2b2e78; font-family: var(--display); }
+.pv-back-link { border-radius: 999px; }
+.pv-mission { border-radius: 14px 14px 6px 6px; border: 3px solid #6d4423; background: #fbebd0; }
+.pv-mission-pic { border-radius: 8px; background: var(--card); object-fit: contain; }
+.pv-keys-box { border-radius: 14px; }
+
+/* ---------- pictures ---------- */
+.pv-pic.is-photo { border-radius: 18px; border: 3px solid var(--ink); box-shadow: 0 16px 30px -16px rgba(65, 68, 168, .45); }
+.pv-pic.is-photo img { object-fit: contain; border-radius: 12px; }
+.pv-pic.is-fit img, .pv-pic img[src$=".webp"] { object-fit: contain; }
+.pv-thumbs img, .pv-tile img { object-fit: contain; }
+.pv-tile { border-radius: 12px; box-shadow: 0 0 0 3px var(--tint-mid); }
+.pv-tile-name { font-family: var(--display); font-weight: 700; border-radius: 8px; }
+.pv-thumbs img { border-radius: 10px; background: var(--card); }
+
+/* ---------- words and text ---------- */
+.pv-big { font-family: var(--display); font-weight: 700; }
+.pv-ask, .pv-call, .pv-cover-title { font-family: var(--display); font-weight: 700; }
+.pv-cover-title { color: #4144a8; }
+.pv-chip { border-radius: 10px; font-family: var(--display); }
+.pv-example { border-radius: 14px; box-shadow: 0 0 0 3px var(--tint-mid); }
+.pv-bubble { border-radius: 20px; border: 3px solid var(--ink); }
+.pv-kicker { border-radius: 999px; }
+
+/* ---------- covers: a red flower seal with the locker number ---------- */
+.pv-cover-num { border-radius: 50%; box-shadow: inset 0 0 0 6px var(--tint), inset 0 0 0 10px #fff; font-family: var(--display); }
+
+/* ---------- games ---------- */
+.pv-box-lid { border-radius: 14px 14px 6px 6px; background: #fbebd0; color: #6d4423; border: 4px solid #6d4423; }
+.pv-box-lid svg { display: none; }
+.pv-wheel { box-shadow: 0 0 0 clamp(6px, 1vmin, 12px) var(--tint-mid), 0 0 0 clamp(9px, 1.4vmin, 16px) #6d4423; }
+.pv-wheel li img { object-fit: contain; }
+.pv-team, .pv-letter, .pv-letterbox { border-radius: 10px; }
+.pv-mini span { background: var(--main); }
+
+/* ---------- the unit's own slides ---------- */
+.pv-floor-slide { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+.pv-floor { position: relative; width: 100%; height: min(64vh, 660px); border: 4px solid var(--ink); border-radius: 22px; overflow: hidden;
+  background: linear-gradient(#fbeedd 0 46%, #8a5a33 46% 47%, #e3bd8c 47% 100%); }
+.pv-floor::before { content: ""; position: absolute; inset: 47% 0 0; background: repeating-linear-gradient(to bottom, transparent 0 26px, rgba(109, 68, 35, .18) 26px 29px); }
+.pv-zone { position: absolute; right: 14px; font: 700 var(--t-small)/1 var(--display); background: var(--card); padding: 8px 18px; border-radius: 10px; }
+.z-far { top: 14px; } .z-near { bottom: 14px; }
+.is-far .z-far, .is-near .z-near { background: #4144a8; color: #fff; }
+.pv-things { position: absolute; display: flex; justify-content: center; align-items: flex-end; gap: 2%; }
+.pv-things img { height: 100%; min-width: 0; object-fit: contain; }
+.pv-floor.is-near .pv-things { left: 6%; right: 10%; bottom: 6%; height: 54%; }
+.pv-floor.is-far .pv-things { left: 33%; right: 33%; top: 25%; height: 22%; }
+.pv-floor.is-near.is-many img, .pv-floor.is-far.is-many img { max-width: 31%; }
+
+/* choices the teacher taps: right turns green, wrong goes grey */
+.sk-pick { display: flex; flex-wrap: wrap; gap: clamp(8px, 1.2vmin, 16px); margin: 0; padding: 0; list-style: none; }
+.sk-pick li { display: grid; place-items: center; gap: 6px; min-width: 2.6em; padding: .25em .7em; border: 3px solid var(--ink); border-radius: 16px; background: var(--card); color: var(--ink); text-shadow: none; font: 700 var(--t-read)/1.2 var(--display); cursor: pointer; }
+.sk-pick li.is-right { background: var(--good-pale); border-color: var(--good); box-shadow: 0 0 0 4px var(--good); cursor: default; }
+.sk-pick li.is-on { background: #fdeaf0; border-color: #4144a8; box-shadow: 0 0 0 4px #4144a8; }
+.sk-pick li.is-dim, .sk-pick li.is-miss { opacity: .4; cursor: default; }
+.sk-pick li.is-miss { background: #e9e3e6; text-decoration: line-through; }
+.sk-pick.is-letters li { min-width: 1.9em; font-size: var(--t-head); }
+.sk-pick.is-lines { display: grid; width: min(1000px, 100%); }
+.sk-pick.is-lines li { font-size: var(--t-head); padding: .3em .7em; }
+.sk-pick.is-small li { font-size: var(--t-small); border-width: 2px; padding: .2em .7em; }
+.sk-again { font: 700 var(--t-read)/1.3 var(--display); }
+.sk-head { display: grid; justify-items: center; gap: 6px; text-align: center; }
+.sk-why { font: 600 var(--t-read)/1.3 var(--display); text-align: center; }
+
+.pv-chant .pv-text { width: 100%; }
+.pv-scroll { width: 100%; display: grid; gap: clamp(8px, 1.6vh, 18px); margin: 0; padding: clamp(16px, 3vh, 34px) clamp(14px, 2vw, 34px); background: var(--card); color: var(--ink); text-shadow: none; border: 4px solid #6d4423; border-block-width: 14px; border-radius: 16px; list-style: none; }
+.pv-scroll li { font: 600 var(--t-read)/1.35 var(--display); opacity: .5; }
+.pv-scroll li.is-now, .pv-chant.is-quiet .pv-scroll li, .pv-scroll li:last-child { opacity: 1; }
+.pv-slide.is-imm > .pv-text .pv-scroll .pv-vi { font: 400 var(--t-small)/1.3 var(--read); color: var(--ink-2); text-shadow: none; }
+.pv-hide-word { border-bottom: 4px solid transparent; }
+.is-quiet .pv-hide-word { color: transparent; border-color: var(--ink); cursor: pointer; }
+.is-quiet .pv-hide-word.is-back { color: #b4283c; border-color: transparent; }
+
+.pv-para { font: 600 var(--t-head)/1.35 var(--display); }
+.pv-readall { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+.sk-text { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; width: min(1400px, 100%); margin: 0; padding: 0; list-style: none; }
+.sk-text li { display: grid; grid-template-columns: minmax(90px, 30%) minmax(0, 1fr); gap: 14px; align-items: center; padding: 12px 16px; border-radius: 16px; background: var(--card); border: 2px solid var(--edge); }
+.sk-text img { width: 100%; height: min(18vh, 190px); object-fit: contain; }
+.sk-text p { font: 600 var(--t-read)/1.35 var(--display); }
+
+.pv-hana { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+.sk-things { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(8px, 1.4vmin, 18px); width: min(1400px, 100%); margin: 0; padding: 0; list-style: none; }
+.sk-things li { display: grid; justify-items: center; gap: 4px; padding: 10px; border: 3px solid var(--edge); border-radius: 16px; background: var(--card); cursor: pointer; }
+.sk-things img { width: 100%; height: min(17vh, 190px); object-fit: contain; }
+.sk-things span { font: 700 var(--t-small)/1.2 var(--display); }
+.sk-things li.is-in { border-color: var(--good); box-shadow: 0 0 0 4px var(--good); background: var(--good-pale); cursor: default; }
+.sk-things li.is-out { opacity: .3; filter: grayscale(1); cursor: default; }
+
+.pv-written { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+.pv-writing { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+.sk-note { display: grid; gap: clamp(6px, 1.2vh, 14px); width: min(1300px, 100%); margin: 0; padding: clamp(12px, 2vh, 24px) clamp(16px, 2.4vw, 36px); list-style: none; background: var(--card); border: 3px solid var(--ink); border-radius: 18px; }
+.sk-note li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 18px; border-bottom: 2px solid #dbe4f3; padding-bottom: 6px; }
+.sk-note p { font: 600 var(--t-read)/1.4 var(--display); }
+.sk-note p b { color: #b4283c; }
+.sk-blank { display: inline-block; width: 6em; border-bottom: 4px solid var(--ink); margin: 0 .2em; }
+
+.pv-count-slide .sk-pick { justify-content: flex-start; }
+.pv-number { font: 700 var(--t-big)/.9 var(--display); color: #b4283c; }
+
+.pv-find { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: clamp(8px, 1.6vh, 20px); }
+.sk-lost { height: min(12vh, 130px); object-fit: contain; }
+.sk-pick.is-places { width: min(1200px, 100%); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sk-pick.is-places li { font-size: var(--t-small); }
+.sk-place { position: relative; display: block; width: 100%; height: min(24vh, 260px); }
+.sk-place img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.sk-place .sk-found { left: auto; top: auto; right: 4%; bottom: 0; width: 34%; height: 40%; filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 4px #fff); }
+
+.pv-bag { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+.pv-bag-pic { display: grid; place-items: center; width: 100%; height: min(58vh, 600px); border: 8px solid #c4557b; border-radius: 48px; background: var(--card); padding: 20px; overflow: hidden; }
+.pv-bag-pic img { width: 100%; height: 100%; object-fit: contain; transform: scale(3.2); transform-origin: var(--x) var(--y); transition: transform .5s ease; }
+.pv-bag-pic.is-open img { transform: none; }
+.pv-packed { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; width: 100%; max-width: 620px; }
+.pv-packed li { display: grid; place-items: center; aspect-ratio: 1; border-radius: 12px; border: 3px dashed var(--edge); }
+.pv-packed li.is-in { border-style: solid; border-color: var(--good); background: var(--card); }
+.pv-packed img { width: 86%; height: 86%; object-fit: contain; }
+.pv-bud { width: 55%; height: 55%; } .pv-bud path { fill: #f6c6d6; } .pv-bud circle { fill: #e8d8cc; }
+
+/* ---------- big pictures: the drawing on a paper wall at full height, the words on indigo beside it ---------- */
+[data-immersive] .pv-slide.is-imm { background: #232660; }
+[data-immersive] .pv-slide.is-imm > .pv-backdrop { display: none; }
+[data-immersive] .pv-slide.is-imm > .pv-pic:not(.pv-listen):not(.pv-act), [data-immersive] .pv-slide.is-imm > .pv-pics, [data-immersive] .pv-slide.is-imm > .pv-peek-pic {
+  background: radial-gradient(70% 60% at 25% 20%, #fde6ee, transparent 70%), linear-gradient(#fbf7f3 0 86%, #e3bd8c 86%); }
+[data-immersive] .pv-slide.is-imm > .pv-pic:not(.pv-listen):not(.pv-act) { width: min(56vw, 1150px); border: 0; border-radius: 0; margin: 0; padding: clamp(12px, 3vmin, 40px); }
+[data-immersive] .pv-slide.is-imm > .pv-pic:not(.pv-listen):not(.pv-act) img { width: 100%; height: 100%; max-width: 100%; object-fit: contain; filter: none; }
+[data-immersive] .pv-slide.is-imm > .pv-pics .pv-pic img { object-fit: contain; max-width: min(40vw, 760px); padding: 12px; filter: none; }
+@media (orientation: portrait) {
+  [data-immersive] .pv-slide.is-imm > .pv-pic:not(.pv-listen):not(.pv-act) { width: 100vw; }
+}
+
+@media (orientation: portrait) {
+  .pv-floor-slide, .pv-bag { grid-template-columns: minmax(0, 1fr); }
+  .pv-floor, .pv-bag-pic { height: 32vh; }
+  .pv-start-shade { background: linear-gradient(rgba(251, 247, 243, .96) 0 55%, rgba(251, 247, 243, .2)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+/* wide drawings stay inside their column */
+.pv-slide > .pv-pic { min-width: 0; max-width: 100%; }
+.pv-slide > .pv-pic img { max-width: 100%; }
+/* on a narrow screen the show must not grow wider than the screen */
+.pv-show { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 620px) {
+  .pv-top { flex-wrap: wrap; }
+  .pv-floor-slide .pv-chip, .pv-find .pv-chip, .pv-count-slide .pv-chip { font-size: clamp(22px, 7vw, 40px); }
+  .pv-line { flex-wrap: wrap; justify-content: center; }
+  .sk-things { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sk-things img { height: 9vh; }
+  .sk-text { grid-template-columns: minmax(0, 1fr); }
+  .sk-pick.is-places { gap: 6px; }
+}
+/* eight stops do not fit a phone's bar: the contents button still jumps between lockers */
+@media (max-width: 480px) {
+  .pv-foot .pv-trail { visibility: hidden; }
+}
+
+/* seven lockers: the review map and the blossom chart are set tighter so they keep their full size */
+.pv-rmap img { aspect-ratio: 16 / 9; object-fit: contain; }
+.pv-rmap li { gap: .2em; padding: 8px; }
+.pv-rmap-what { display: none; }
+.pv-slide.pv-cando { gap: 10px; }
+.pv-cando-list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.pv-cando-list > li { gap: .3em; padding: 10px 12px; }
+.pv-cando .pv-cando-name { font-size: var(--t-small); }
+.pv-cando .pv-goal-text { font-size: clamp(13px, 1.9vmin, 20px); }
+@media (max-width: 900px) { .pv-cando-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .pv-cando-list { grid-template-columns: minmax(0, 1fr); } }
+
+/* reading-lesson slides leave room for the kit's Show passage button */
+.pv-slide.pv-hana, .pv-slide.pv-written, .pv-slide.pv-readall { padding-top: clamp(48px, 8vh, 90px); gap: clamp(8px, 1.6vh, 20px); }
+.pv-hana .pv-call, .pv-written .pv-call, .pv-readall .pv-call { font-size: var(--t-head); line-height: 1.2; max-width: 40ch; }
+.pv-review-grid img { object-fit: contain; }
+.sk-note p { font-size: var(--t-head); }
+.sk-pick.is-small li { font-size: var(--t-read); }
+
+/* today's plan: the drawings are cut out, so each quarter gets washi paper behind its picture */
+.pv-quad { background: #232660; }
+.pv-quad-pic { object-fit: contain; background: #fbf7f3; }
+.pv-quad:not(.is-shut) .pv-quad-pic { filter: brightness(.6) saturate(1.2); }
+.pv-quad.is-shut .pv-quad-pic { filter: brightness(.34) saturate(.6); }
+.pv-quad-shade { background: linear-gradient(var(--shade-dir, to top), rgba(24, 20, 64, .82) 0%, rgba(24, 20, 64, .5) 45%, rgba(24, 20, 64, .06) 80%); }
+.pv-quad.is-shut .pv-quad-shade { background: rgba(24, 20, 64, .3); }
+
+/* covers: the drawing stands on the right, the title on indigo on the left */
+.pv-cover-full::after { background: linear-gradient(80deg, rgba(24, 20, 64, .94) 0%, rgba(24, 20, 64, .82) 34%, rgba(24, 20, 64, .3) 46%, rgba(24, 20, 64, 0) 54%); }
+.pv-cover-hero { max-width: 11ch; font-size: clamp(44px, 9vmin, 120px); overflow-wrap: normal; }
+.pv-cover-over { right: auto; max-width: 48%; }
+@media (orientation: portrait) {
+  .pv-cover-full::after { background: linear-gradient(to top, rgba(24, 20, 64, .94) 0%, rgba(24, 20, 64, .9) 38%, rgba(24, 20, 64, 0) 58%); }
+  .pv-cover-over { right: 0; max-width: none; }
+  .pv-slide.pv-cover-full { background: #24214f; }
+  .pv-cover-bg { height: 58%; object-position: 100% 50% !important; }
+}

@@ -1,0 +1,135 @@
+/* Hooray Sports Day, Family and Friends 2 Unit 15 presentation mode: this unit's own look on a class screen.
+   Layout comes from ../_kit/present-base.css; this file sets its variables, then dresses the slides as the review page does:
+   maroon stadium frame, red running track, race-bib cards, medals and a podium. Paytone One for signs, Nunito for reading. */
+:root {
+  --display: "Paytone One", "Nunito", system-ui, sans-serif;
+  --read: "Nunito", system-ui, sans-serif;
+
+  --bg: #fbf7ec; --ink: #14213a; --ink-2: #47536b; --card: #ffffff; --edge: #e4dccb;
+  --bar: #6e2113; --bar-ink: #ffffff;
+  --main: #ffd23f; --main-edge: #c99a00; --main-ink: #14213a;
+  --good: #2f7d12; --good-edge: #1f5a0a; --good-pale: #e1f4ea; --bad: #c2462a;
+  --focus: #1d5fd6;
+  --c-ask: #ffd9cc; --c-be: #cfe0ff; --c-who: #fff0a8; --c-key: #c6ecd6;
+
+  --tint: #c6482a; --tint-mid: #ffcfbf; --tint-pale: #ffe9e1; --tint-edge: #8f2e15; --tint-ink: #ffffff;
+}
+/* one lane colour per event; --tint-ink is the text on --tint */
+[data-tint="coral"] { --tint: #c6482a; --tint-mid: #ffcfbf; --tint-pale: #ffe9e1; --tint-edge: #8f2e15; --tint-ink: #ffffff; }
+[data-tint="blue"]  { --tint: #1d5fd6; --tint-mid: #c5d8fb; --tint-pale: #e4eeff; --tint-edge: #17468f; --tint-ink: #ffffff; }
+[data-tint="gold"]  { --tint: #ffd23f; --tint-mid: #ffe99c; --tint-pale: #fff5cc; --tint-edge: #c99a00; --tint-ink: #14213a; }
+[data-tint="green"] { --tint: #2f7d12; --tint-mid: #bfe6d0; --tint-pale: #e1f4ea; --tint-edge: #145436; --tint-ink: #ffffff; }
+[data-tint="plum"]  { --tint: #6d3f8f; --tint-mid: #dccbe9; --tint-pale: #f3ecf8; --tint-edge: #4a2863; --tint-ink: #ffffff; }
+[data-tint="sky"]   { --tint: #0f7490; --tint-mid: #bfe4ee; --tint-pale: #e2f4f8; --tint-edge: #0a5468; --tint-ink: #ffffff; }
+[data-tint="maroon"] { --tint: #6e2113; --tint-mid: #ecc7bd; --tint-pale: #f8e9e4; --tint-edge: #45130a; --tint-ink: #ffffff; }
+
+/* ---------- the stadium around the slide ---------- */
+.pv-show { background-color: var(--bg); }
+.pv-top, .pv-foot { background: var(--bar); color: var(--bar-ink); }
+.pv-where-chapter, .pv-where-part, .pv-count { color: var(--bar-ink); }
+.pv-where-chapter { font-family: var(--display); font-weight: 400; }
+.pv-tool { color: var(--ink); }
+
+/* ---------- start screen ---------- */
+.pv-start { background: #3a1008; }
+.pv-start-shade { background: linear-gradient(90deg, rgba(56, 17, 9, .92) 0%, rgba(56, 17, 9, .55) 50%, rgba(56, 17, 9, .1) 100%); }
+.pv-start-card { border: 4px solid var(--bar); border-radius: 16px; background: #fff; }
+.pv-start-card .pv-start-title { font-family: var(--display); font-weight: 400; line-height: 1.05; color: var(--bar); }
+.pv-start-card .pv-start-title span { display: block; margin-top: .5em; font: 800 .3em/1.2 var(--read); color: #a93a20; }
+.pv-start .pv-btn-main { border-radius: 999px; background: #c6482a; color: #fff; font-family: var(--display); font-weight: 400; }
+.pv-start .pv-btn-plain, .pv-back-link, .pv-bar-show { border-radius: 999px; }
+.pv-mission { border-radius: 14px; border: 3px solid var(--tint); }
+.pv-mission-pic { border-radius: 10px; }
+.pv-mission-text b { font-weight: 400; }
+.pv-keys-box { border-radius: 14px; }
+
+/* ---------- pictures, cards, words ---------- */
+.pv-pic.is-photo { padding: clamp(7px, 1vmin, 12px); border: 3px solid var(--tint); border-radius: 18px; background: #fff; }
+.pv-pic.is-photo img { border-radius: 10px; }
+.pv-pic-small.is-photo { padding: clamp(4px, .6vmin, 8px); border-radius: 14px; }
+.pv-big, .pv-cover-title, .pv-cover-num, .pv-score, .pv-pattern-title { font-family: var(--display); font-weight: 400; }
+.pv-cover-num { border-radius: 50%; box-shadow: 0 0 0 clamp(5px, .9vmin, 10px) #ffd23f; }
+.pv-kicker { border-radius: 999px; }
+.pv-example { border: 3px solid var(--tint); border-radius: 14px; }
+.pv-chip { border-radius: 10px; }
+.pv-bubble { border: 3px solid var(--ink); border-radius: 20px; }
+.pv-tile { border: 3px solid var(--tint); border-radius: 14px; }
+.pv-thumbs img, .pv-thumbs .pv-pic, .pv-letter, .pv-letterbox, .pv-team { border-radius: 12px; }
+.pv-box-lid { border-radius: 14px; box-shadow: inset 0 0 0 4px rgba(255, 255, 255, .55); }
+.pv-box-lid svg { display: none; }
+.pv-box-lid b { font-family: var(--display); font-weight: 400; }
+.pv-wheel { box-shadow: 0 0 0 clamp(6px, 1vmin, 12px) var(--tint), 0 0 0 clamp(10px, 1.6vmin, 18px) #ffd23f; }
+.pv-mini span { background: #ffd23f; }
+
+/* general structure: the pattern on the left, its arrows on the right, so it stays large on a short class screen */
+@media (min-width: 900px) {
+  .pv-struct .pv-text { display: grid; width: min(1200px, 100%); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(20px, 4vw, 64px); align-content: center; }
+  .pv-struct .pv-pattern-title, .pv-struct .pv-text > .pv-vi, .pv-struct .ps-example { grid-column: 1 / -1; }
+  .pv-struct .pv-formula, .pv-struct .ps-then { grid-column: 1; }
+  .pv-struct .ps-rows { grid-column: 2; grid-row: 3 / span 5; align-self: start; }
+}
+
+/* stacked word slides and the pattern tables: smaller pictures, so a 1366 x 768 screen shows them without shrinking */
+@media (min-width: 761px) {
+  .pv-word[data-layout="stack"] .pv-pic img { height: min(30vh, 380px); }
+  .pv-word[data-layout="stack"] { gap: clamp(6px, 1.2vh, 16px); }
+  .pv-pattern .pv-pic img { height: min(36vh, 420px); }
+}
+
+/* ---------- own slide: who was first? the podium ---------- */
+.pv-finish { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+.pv-finish-answer { margin: 0; padding: .3em .8em; border: 3px dashed var(--edge); border-radius: 14px; background: var(--card); font: 400 var(--t-head)/1.3 var(--display); }
+.pv-finish-answer.is-said { border: 3px solid var(--good); background: var(--good-pale); }
+.pv-podium { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(6px, 1vmin, 14px); align-items: end; margin: 0; padding: 0; list-style: none; }
+.pv-podium li { display: grid; gap: clamp(6px, 1vmin, 12px); justify-items: center; }
+.pv-runner { display: grid; justify-items: center; align-content: end; gap: 4px; width: 100%; font: 400 var(--t-read)/1.2 var(--display); }
+.pv-runner img { width: 100%; max-height: 24vh; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; border: 4px solid #fff; }
+.pv-runner.is-empty b { display: grid; place-items: center; width: clamp(48px, 8vmin, 96px); aspect-ratio: 1; border: 3px dashed var(--ink-2); border-radius: 50%; }
+.pv-runner.is-new { animation: pvIn .5s ease-out both; }
+.pv-step { display: grid; justify-items: center; align-content: start; width: 100%; padding-top: 8px; border-radius: 12px 12px 0 0; background: #ffd23f; font: 800 var(--t-read)/1.3 var(--read); }
+.pv-step i { font: 400 var(--t-head)/1.1 var(--display); font-style: normal; }
+.p-gold .pv-step { height: 22vh; }
+.p-silver .pv-step { height: 17vh; background: #c9d2dc; }
+.p-bronze .pv-step { height: 13vh; background: #e19a5b; }
+.p-blue .pv-step { height: 10vh; background: #c5d8fb; }
+.pv-podium li.is-called .pv-step { outline: 4px solid var(--bar); outline-offset: 2px; }
+
+/* ---------- own slide: ng or nk? two relay lanes ---------- */
+.pv-lanes { grid-template-columns: minmax(0, 1fr); gap: clamp(8px, 1.4vmin, 18px); align-content: center; }
+.pv-lanes-head { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: center; }
+.pv-now { display: flex; gap: 16px; align-items: center; min-height: 20vh; }
+.pv-now .pv-pic img { height: 20vh; width: auto; }
+.pv-now-word { margin: 0; font: 400 var(--t-big)/1 var(--display); }
+.pv-lane { justify-self: stretch; display: flex; gap: clamp(10px, 2vmin, 24px); align-items: center; min-height: 18vh; padding: 8px 18px; border-radius: 16px; background: #c6482a; box-shadow: inset 0 0 0 4px rgba(255, 255, 255, .7); color: #fff; }
+.pv-lane > b { flex: none; width: 2.2em; font: 400 var(--t-head)/1 var(--display); }
+.pv-lane ul { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.pv-lane li { display: grid; justify-items: center; padding: 6px 10px; border-radius: 12px; background: #fff; color: var(--ink); font: 400 var(--t-read)/1.3 var(--display); }
+.pv-lane li img { height: 10vh; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; }
+.pv-lane li em { font-style: normal; color: #a93a20; }
+.pv-lane li.is-new { animation: pvIn .5s ease-out both; }
+
+/* ---------- own slides: the chant and writing, the news ---------- */
+.pv-gaps, .pv-news { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+.pv-gaps-pic .pv-pic img, .pv-news-pic .pv-pic img { width: 100%; max-height: 52vh; object-fit: cover; }
+.pv-gap-line { margin: 0; font: 400 var(--t-head)/1.5 var(--display); }
+.pv-gap-line em { padding: 0 .3em; border-radius: 10px; background: #ffd23f; font-style: normal; }
+.pv-blank { display: inline-block; width: 4em; border-bottom: 5px solid var(--tint); }
+.pv-gap-opts { display: flex; flex-wrap: wrap; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.pv-gap-opts li { padding: .35em 1em; border: 3px solid var(--bar); border-radius: 14px; background: var(--card); font: 800 var(--t-read)/1.3 var(--read); }
+.pv-gap-opts li.is-right { border-color: var(--good); background: var(--good-pale); }
+.pv-gap-opts li.is-out { opacity: .4; text-decoration: line-through; }
+.pv-news-lines { display: grid; gap: clamp(4px, .8vmin, 10px); margin: 0; padding: 0; list-style: none; font: 800 var(--t-read)/1.4 var(--read); }
+.pv-news-lines li { color: var(--ink-2); }
+.pv-news-lines li.is-now { padding: 8px 14px; border-radius: 14px; background: #fff0a8; color: var(--ink); }
+.pv-news-lines li p { margin: 0; font-weight: 400; }
+.pv-news-lines li.is-new, .pv-news-answer.is-new { animation: pvIn .4s ease-out both; }
+.pv-news-answer { margin: 0; padding: .4em .8em; border: 3px solid var(--good); border-radius: 14px; background: var(--good-pale); font: 400 var(--t-head)/1.3 var(--display); }
+@keyframes pvIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 760px) {
+  .pv-finish, .pv-gaps, .pv-news { grid-template-columns: minmax(0, 1fr); }
+  .pv-gaps-pic .pv-pic img, .pv-news-pic .pv-pic img { max-height: 28vh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

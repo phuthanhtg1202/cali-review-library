@@ -1,0 +1,211 @@
+/* The Pizza Place: presentation mode on a class screen.
+   Layout comes from ../_kit/present-base.css; this file sets its variables, then dresses the slides as the review page:
+   cream menu paper with red-and-cream floor tiles, a chalkboard frame, paper order tickets, sentence blocks in the
+   page's own colours, round rubber stamps. Bungee for signs and big words, Archivo for reading, Sriracha for handwriting. */
+:root {
+  --display: "Bungee", "Archivo", system-ui, sans-serif;
+  --read: "Archivo", system-ui, sans-serif;
+  --hand: "Sriracha", "Archivo", cursive;
+
+  --bg: #fdf4e3; --ink: #1d1410; --ink-2: #5a4a3e; --card: #fffdf6; --edge: #e2d3b8;
+  --bar: #0e1604; --bar-ink: #fff;
+  --main: #ffd84a; --main-edge: #c99a12; --main-ink: #1d1410;
+  --good: #3f8a3a; --good-edge: #2a6527; --good-pale: #e3f1dc; --bad: #b5302a;
+  --focus: #1f6fd1;
+  --c-ask: #8a4b1c; --c-ask-ink: #ffffff;
+  --c-be: #b5302a;  --c-be-ink: #ffffff;
+  --c-who: #2a6527; --c-who-ink: #ffffff;
+  --c-key: #ffd84a; --c-key-ink: #1d1410;
+
+  --tint: #b5302a; --tint-mid: #f2c2bd; --tint-pale: #fbe6e3; --tint-edge: #7f1f1a; --tint-ink: #ffffff;
+}
+[data-tint="tomato"] { --tint: #b5302a; --tint-mid: #f2c2bd; --tint-pale: #fbe6e3; --tint-edge: #7f1f1a; --tint-ink: #ffffff; }
+[data-tint="basil"]  { --tint: #2a6527; --tint-mid: #c6e0bf; --tint-pale: #e7f2e3; --tint-edge: #1b4519; --tint-ink: #ffffff; }
+[data-tint="cheese"] { --tint: #ffd84a; --tint-mid: #ffe998; --tint-pale: #fff6d3; --tint-edge: #c99a12; --tint-ink: #1d1410; }
+[data-tint="oven"]   { --tint: #3b3a35; --tint-mid: #d3d1c8; --tint-pale: #eeede8; --tint-edge: #1f1e1b; --tint-ink: #ffffff; }
+[data-tint="crust"]  { --tint: #f5a05a; --tint-mid: #fad1ad; --tint-pale: #fdeadb; --tint-edge: #b8682a; --tint-ink: #1d1410; }
+[data-tint="olive"]  { --tint: #8a4b1c; --tint-mid: #e3c7b0; --tint-pale: #f4e8de; --tint-edge: #5e3010; --tint-ink: #ffffff; }
+[data-tint="chalk"]  { --tint: #0e1604; --tint-mid: #cfd5c6; --tint-pale: #edf0e8; --tint-edge: #000000; --tint-ink: #ffffff; }
+
+/* ---------- frame and start screen ---------- */
+.pv-show {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(45deg, rgba(181, 48, 42, .07) 25%, transparent 25%, transparent 75%, rgba(181, 48, 42, .07) 75%),
+    linear-gradient(45deg, rgba(181, 48, 42, .07) 25%, transparent 25%, transparent 75%, rgba(181, 48, 42, .07) 75%);
+  background-size: 64px 64px; background-position: 0 0, 32px 32px;
+}
+.pv-top { background: var(--bar); color: var(--bar-ink); }
+.pv-top .pv-tool { color: var(--bar-ink); border-color: rgba(255, 255, 255, .5); }
+.pv-foot { background: var(--bar); color: var(--bar-ink); }
+.pv-where-chapter { font-family: var(--display); font-weight: 400; border-radius: 4px; }
+.pv-tool { border-radius: 999px; }
+.pv-round { border-radius: 50%; }
+.pv-start { background: var(--bar); }
+.pv-start-shade { background: linear-gradient(180deg, rgba(14, 22, 4, .1) 30%, rgba(14, 22, 4, .78) 80%); }
+.pv-start-card { background: var(--bar); color: #fff; border-radius: 6px; box-shadow: 0 0 0 6px #8a4b1c; }
+.pv-start-card .pv-start-title { font-family: var(--display); font-weight: 400; color: var(--main); }
+.pv-start-card .pv-start-title span { display: block; font-family: var(--read); font-weight: 600; color: #f3e8d0; }
+.pv-start-card .pv-start-vi { color: #f3e8d0; }
+.pv-start .pv-btn, .pv-back-link { border-radius: 999px; }
+/* the chapter cards are paper order tickets */
+.pv-mission { border-radius: 4px 4px 0 0; background: var(--card); box-shadow: 0 6px 0 var(--tint), 0 10px 18px rgba(0, 0, 0, .25); }
+.pv-mission-pic { border-radius: 4px; }
+.pv-keys-box { background: var(--card); color: var(--ink); border-radius: 12px; padding: 4px 14px; width: fit-content; max-width: 100%; }
+.pv-keys-box summary { list-style: none; }
+.pv-keys-box summary::-webkit-details-marker { display: none; }
+.pv-scrub-tip { background: var(--bar); color: #fff; border-radius: 8px; }
+.pv-bar-show { background: var(--bar); color: #fff; border-radius: 999px; }
+.pv-mini span { background: var(--main); }
+
+/* ---------- pictures, words, chips ---------- */
+.pv-pic.is-photo { padding: 10px; border-radius: 6px; background: #fff; box-shadow: 0 0 0 6px var(--tint), 0 18px 30px -16px rgba(0, 0, 0, .5); }
+.pv-pic img { border-radius: 4px; }
+.pv-big, .pv-ask, .pv-counter { font-family: var(--display); font-weight: 400; }
+.pv-kicker { border-radius: 999px; font-family: var(--hand); }
+.pv-example, .pv-bubble, .pv-match-words li { border-radius: 14px; }
+.pv-chip { font-family: var(--read); font-weight: 800; border-radius: 12px; box-shadow: 0 5px 0 rgba(29, 20, 16, .3); }
+.pv-tile { border-radius: 8px; background: var(--card); box-shadow: 0 6px 0 var(--edge); }
+.pv-thumbs li { border-radius: 8px; }
+.pv-listen, .pv-act, .pv-guess-q { border-radius: 50%; animation: none; }
+.pv-cover-num { font-family: var(--display); }
+.pv-guide { filter: drop-shadow(0 4px 0 rgba(0, 0, 0, .2)); }
+.pv-trail { font-family: var(--read); }
+.pv-wheel li::before { background: var(--tint-edge); }
+.pv-end { font-family: var(--display); }
+.pv-bubble-a .pv-mark, .pv-bubble-a .pv-vi { color: var(--tint-ink); }
+
+/* ---------- this unit's own slides ---------- */
+.pv-head { font-family: var(--display); font-weight: 400; font-size: var(--t-head); line-height: 1.15; text-align: center; }
+.pv-head [lang="vi"] { display: block; font: 400 var(--t-read)/1.3 var(--read); color: var(--ink-2); }
+.pv-orders, .pv-song, .pv-girls, .pv-verse, .pv-before, .pv-whole, .pv-hear, .pv-write, .pv-rush { grid-template-columns: minmax(0, 1fr); text-align: center; justify-items: center; }
+[lang="vi"].pv-inline { color: var(--ink-2); }
+
+/* take the order: a paper ticket over a tray of dishes */
+.pv-ticket { width: min(900px, 92vw); padding: 2vmin 3vmin; background: var(--card); border-radius: 4px; box-shadow: 0 8px 18px rgba(0, 0, 0, .18); }
+.pv-ticket-top { margin: 0; font-family: var(--display); color: var(--bad); font-size: var(--t-read); }
+.pv-ticket-top [lang="vi"] { font-family: var(--read); color: var(--ink-2); }
+.pv-ticket-order { margin: .3em 0; font-family: var(--hand); font-size: calc(var(--t-head) * .95); line-height: 1.2; }
+.pv-tray { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.8vmin; padding: 2vmin; background: #8a4b1c; border-radius: 18px; width: min(1500px, 96vw); }
+.pv-tray li { width: clamp(140px, 24vmin, 300px); display: grid; gap: 4px; justify-items: center; padding: 8px; border-radius: 50%; background: #fff; aspect-ratio: 1; align-content: center; box-shadow: inset 0 0 0 8px #efe0c2; cursor: pointer; }
+.pv-tray li img { width: 78%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
+.pv-tray li b { font-family: var(--read); font-size: var(--t-small); }
+.pv-tray li.is-right { box-shadow: inset 0 0 0 10px var(--good); }
+.pv-tray li.is-miss { opacity: .35; }
+
+/* not like usual: a round stamp */
+.pv-stamp { display: inline-block; margin: 0; padding: .1em .6em; border: .14em solid currentColor; border-radius: 50% / 40%; font-family: var(--display); font-size: calc(var(--t-head) * .8); color: var(--main); transform: rotate(-6deg); }
+.pv-usual.is-today .pv-stamp { color: #ff8a7f; }
+.pv-was { font-size: var(--t-small); text-decoration: line-through; opacity: .75; }
+
+/* the song: word cards to tap */
+.pv-song-page { margin: 0; font-family: var(--hand); font-size: var(--t-read); color: var(--ink-2); }
+.pv-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 2vmin; }
+.pv-cards li { min-width: clamp(160px, 22vmin, 300px); padding: 2vmin 2.4vmin; border-radius: 6px; background: var(--card); box-shadow: 0 6px 0 var(--tint); display: grid; gap: .3em; justify-items: center; cursor: pointer; }
+.pv-cards b { font-family: var(--display); font-weight: 400; font-size: calc(var(--t-head) * .8); }
+.pv-cards span { display: grid; place-items: center; width: 1.8em; height: 1.8em; border-radius: 50%; background: var(--tint); color: var(--tint-ink); font-family: var(--display); font-size: var(--t-read); }
+.pv-songpair .pv-big { max-width: 22em; }
+.pv-songpair .pv-big.is-now { color: var(--bad); }
+
+/* think of a girl */
+.pv-said { margin: 0; max-width: 26em; font-family: var(--hand); font-size: calc(var(--t-head) * .75); line-height: 1.25; }
+.pv-girl-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 2vmin; }
+.pv-girl-row li { width: clamp(170px, 24vmin, 320px); display: grid; gap: 4px; padding: 8px; border-radius: 6px; background: var(--card); box-shadow: 0 6px 0 var(--edge); cursor: pointer; }
+.pv-girl-row img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; }
+.pv-girl-row b { font-family: var(--display); font-weight: 400; font-size: var(--t-read); color: var(--bad); }
+.pv-girl-row span { font-size: var(--t-small); color: var(--ink-2); }
+.pv-girl-row li.is-right { box-shadow: 0 0 0 6px var(--good); }
+.pv-girl-row li.is-miss { opacity: .35; }
+
+/* our rhyme */
+.pv-verse ol { display: grid; gap: 1.2vh; width: min(1200px, 100%); padding: 0; list-style: none; }
+.pv-verse li { padding: .2em .6em; border-radius: 10px; font-size: calc(var(--t-head) * .66); }
+.pv-verse li.is-now { background: var(--card); box-shadow: 0 0 0 5px var(--tint); font-family: var(--hand); font-size: calc(var(--t-head) * .85); line-height: 1.3; }
+
+/* choices */
+.pv-choices { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.6vmin; padding: 0; list-style: none; }
+.pv-choice { display: inline-flex; align-items: center; min-height: 64px; padding: .25em 1em; border-radius: 12px; background: var(--card); color: var(--ink); box-shadow: 0 6px 0 var(--edge); font-family: var(--hand); font-size: calc(var(--t-head) * .75); cursor: pointer; text-shadow: none; }
+.pv-choice.is-right { background: var(--good); color: #fff; box-shadow: 0 6px 0 var(--good-edge); }
+.pv-choice.is-miss { opacity: .35; text-decoration: line-through; }
+.pv-prompt { font-family: var(--hand); font-size: calc(var(--t-head) * .85); line-height: 1.25; margin: 0; }
+.pv-key-row { display: flex; flex-wrap: wrap; gap: 1vmin 2vmin; font-size: var(--t-small); margin: 0; }
+.pv-key-row b { font-family: var(--display); font-weight: 400; }
+.pv-proof { font-style: italic; font-size: var(--t-read); margin: 0; }
+
+/* reading */
+.pv-kids { display: flex; flex-wrap: wrap; justify-content: center; gap: 2vmin; list-style: none; padding: 0; }
+.pv-kids li { width: clamp(180px, 26vmin, 340px); display: grid; gap: 4px; padding: 8px; background: var(--card); border-radius: 6px; box-shadow: 0 6px 0 var(--tint); }
+.pv-kids img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; }
+.pv-kids b { font-family: var(--display); font-weight: 400; font-size: var(--t-read); }
+.pv-kids span { font-size: var(--t-small); color: var(--ink-2); }
+.pv-read .pv-text { justify-items: start; }
+.pv-read .pv-head { text-align: left; }
+.pv-para { margin: 0; max-width: 30em; font-size: calc(var(--t-head) * .62); line-height: 1.45; }
+.pv-slide.pv-read.is-imm > .pv-pic img { max-width: 40vw; }
+.pv-whole > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2vmin; text-align: left; width: min(1500px, 96vw); }
+.pv-whole section { padding: 1.6vmin 2vmin; border-radius: 6px; background: var(--card); font-size: var(--t-small); line-height: 1.45; }
+.pv-whole h3 { margin: 0 0 .3em; font-family: var(--display); font-weight: 400; color: var(--bad); font-size: var(--t-read); }
+.pv-whole small { font-family: var(--read); color: var(--ink-2); }
+
+/* listening */
+.pv-hear ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 2vmin; list-style: none; padding: 0; }
+.pv-hear ul li { position: relative; padding: 8px; border-radius: 6px; background: var(--card); box-shadow: 0 6px 0 var(--edge); cursor: pointer; }
+.pv-hear ul img { width: clamp(220px, 34vmin, 480px); aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; }
+.pv-hear ul b { position: absolute; top: 14px; left: 14px; width: 1.6em; height: 1.6em; display: grid; place-items: center; border-radius: 50%; background: var(--bar); color: #fff; font-family: var(--display); font-weight: 400; }
+.pv-hear ul li.is-right { box-shadow: 0 0 0 6px var(--good); }
+.pv-ordnum { display: block; min-height: 1.3em; font-family: var(--display); font-size: var(--t-read); color: var(--good); }
+.pv-heard ol { display: grid; gap: 1.6vmin; width: min(1400px, 96vw); list-style: none; padding: 0; text-align: left; }
+.pv-heard li { display: grid; grid-template-columns: clamp(120px, 16vmin, 220px) 1fr; gap: 2vmin; align-items: center; padding: 1vmin; border-radius: 6px; background: var(--card); }
+.pv-heard li.is-now { box-shadow: 0 0 0 5px var(--tint); }
+.pv-heard img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; }
+.pv-heard b { font-family: var(--display); font-weight: 400; color: var(--bad); }
+.pv-heard p { margin: .2em 0 0; font-size: var(--t-read); }
+
+/* clap and count */
+.pv-hands { display: flex; gap: 1.6vmin; list-style: none; padding: 0; margin: 0; }
+.pv-hands li { width: clamp(40px, 7vmin, 80px); aspect-ratio: 1; border-radius: 50%; border: .25em dashed rgba(255, 255, 255, .6); }
+.pv-hands li.is-on { background: var(--main); border: .25em solid var(--main-edge); }
+
+/* writing */
+.pv-write ol { display: grid; gap: 1.4vmin; width: min(1300px, 96vw); text-align: left; list-style: none; padding: 0; }
+.pv-write li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1vmin; padding: 1vmin 1.6vmin; border-radius: 6px; background: var(--card); font-size: var(--t-read); }
+.pv-write li b { color: var(--bad); font-family: var(--hand); font-weight: 400; }
+.pv-opts { display: flex; flex-wrap: wrap; gap: 1vmin; }
+.pv-opt { display: inline-flex; align-items: center; min-height: 52px; padding: .2em .8em; border-radius: 10px; background: var(--tint-pale); font-size: var(--t-small); cursor: pointer; }
+.pv-opt.is-on { background: var(--main); }
+
+/* the dinner rush: plates on the big table */
+.pv-rush ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.6vmin; width: min(1400px, 96vw); padding: 2.4vmin; border-radius: 22px; background: #8a4b1c; list-style: none; }
+.pv-rush li { aspect-ratio: 1; max-height: 24vh; justify-self: center; height: 100%; display: grid; place-items: center; align-content: center; gap: 4px; border-radius: 50%; background: #fff8e8; box-shadow: inset 0 0 0 8px #efe0c2; }
+.pv-rush li img { width: 62%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
+.pv-rush li b, .pv-rush li span { font-size: var(--t-small); font-weight: 800; line-height: 1.1; }
+.pv-rush li.is-served { background: #fff; box-shadow: inset 0 0 0 8px var(--main); }
+.pv-rush li.is-next { box-shadow: inset 0 0 0 8px var(--bad); }
+.pv-plate { font-family: var(--display); color: #c9b48e; font-size: var(--t-read); }
+
+/* six tables side by side on the unit map */
+.pv-review-map .pv-rmap { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.pv-review-map .pv-rmap img { aspect-ratio: 4 / 5; }
+@media (max-width: 900px) {
+  .pv-review-map .pv-rmap { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pv-rush ol { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pv-whole > div { grid-template-columns: minmax(0, 1fr); }
+}
+/* a wide screen shows the pattern on the left and its numbered arrows on the right */
+@media (min-width: 1000px) {
+  .pv-struct .pv-text { display: grid; grid-template-columns: minmax(0, auto) minmax(0, auto); grid-auto-rows: max-content; align-content: center; justify-content: center; align-items: center; column-gap: 5vw; }
+  .pv-struct .pv-text > * { grid-column: 1; }
+  .pv-struct .pv-text > .ps-rows { grid-column: 2; grid-row: 1 / span 7; }
+}
+.pv-cando-done { background: var(--bg); }
+
+/* on the dark, blurred picture of an immersive slide the text is light and the cards keep dark text */
+[data-immersive] .pv-slide.is-imm .pv-head [lang="vi"] { color: rgba(255, 255, 255, .88); }
+[data-immersive] .pv-slide.is-imm .pv-para, [data-immersive] .pv-slide.is-imm .pv-prompt, [data-immersive] .pv-slide.is-imm .pv-proof { color: #fff; }
+[data-immersive] .pv-slide.is-imm .pv-key-row { color: #fff; }
+[data-immersive] .pv-slide.is-imm .pv-choice:not(.is-right) { color: var(--ink); text-shadow: none; }
+[data-immersive] .pv-slide.is-imm .pv-chip.b-plain { color: var(--ink); text-shadow: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

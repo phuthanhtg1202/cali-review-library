@@ -1,0 +1,132 @@
+/* Lunchbox Festival, Family and Friends 1 Unit 9: presentation mode on a class screen.
+   Layout comes from ../_kit/present-base.css; this file sets its variables, then dresses the slides like the review page:
+   a polka-dot picnic cloth around a cream slide, pictures set in rounded bento compartments with a purple rim, covers with a
+   flag pick for the number, mystery boxes as closed lunchboxes with a yellow band. Montserrat Alternates carries the names
+   and the big word; Nunito the reading. */
+:root {
+  --display: "Montserrat Alternates", "Nunito", system-ui, sans-serif;
+  --read: "Nunito", system-ui, sans-serif;
+  --hand: "Montserrat Alternates", "Nunito", sans-serif;
+
+  --bg: #fff8ec; --ink: #2a1640; --ink-2: #5b4b6b; --card: #ffffff; --edge: #dcc8ee;
+  --bar: #5b2a8a; --bar-ink: #fff8ec;
+  --main: #ffe066; --main-edge: #d9a600; --main-ink: #2a1640;
+  --good: #4f8a1c; --good-edge: #36620f; --good-pale: #eef8e3; --bad: #c0392b;
+  --focus: #00838f;
+  --c-ask: #00838f; --c-ask-ink: #ffffff;
+  --c-be: #5b2a8a; --c-be-ink: #ffffff;
+  --c-who: #ffe066; --c-who-ink: #2a1640;
+  --c-key: #c0392b; --c-key-ink: #ffffff;
+
+  --tint: #6e37a3; --tint-mid: #dcc8ee; --tint-pale: #f4ecfa; --tint-edge: #41195f; --tint-ink: #ffffff;
+}
+/* one compartment colour per lesson; --tint-ink is the text on --tint */
+[data-tint="grape"]   { --tint: #6e37a3; --tint-mid: #dcc8ee; --tint-pale: #f4ecfa; --tint-edge: #41195f; --tint-ink: #ffffff; }
+[data-tint="banana"]  { --tint: #ffe066; --tint-mid: #ffeaa0; --tint-pale: #fff7dc; --tint-edge: #d9a600; --tint-ink: #2a1640; }
+[data-tint="lettuce"] { --tint: #a5d86e; --tint-mid: #d7efbd; --tint-pale: #f1f9e7; --tint-edge: #4f8a1c; --tint-ink: #2a1640; }
+[data-tint="sky"]     { --tint: #00838f; --tint-mid: #b2e3e7; --tint-pale: #e6f6f7; --tint-edge: #005b63; --tint-ink: #ffffff; }
+[data-tint="tomato"]  { --tint: #c0392b; --tint-mid: #f3c1bb; --tint-pale: #fcebe8; --tint-edge: #8e2a20; --tint-ink: #ffffff; }
+[data-tint="peach"]   { --tint: #ffb08f; --tint-mid: #ffd9c9; --tint-pale: #fff1ea; --tint-edge: #d86f45; --tint-ink: #2a1640; }
+[data-tint="bento"]   { --tint: #5b2a8a; --tint-mid: #dcc8ee; --tint-pale: #f4ecfa; --tint-edge: #41195f; --tint-ink: #fff8ec; }
+
+/* ---------- the picnic cloth around a cream slide ---------- */
+.pv-show { background-color: #efe4f8; background-image: radial-gradient(circle at 14px 14px, rgba(91, 42, 138, .12) 5px, transparent 6px); background-size: 28px 28px; }
+.pv-top, .pv-foot { background: var(--bar); color: var(--bar-ink); }
+.pv-where-chapter { font-family: var(--display); font-weight: 800; }
+.pv-where-part { color: #dcc8ee; }
+.pv-tool { color: var(--ink); }
+.pv-kicker, .pv-cover-kicker { display: none !important; }
+
+/* ---------- start screen ---------- */
+.pv-start { background: #41195f; }
+.pv-start-shade { background: linear-gradient(0deg, rgba(65, 25, 95, .94) 0%, rgba(65, 25, 95, .5) 45%, rgba(65, 25, 95, .05) 100%); }
+.pv-start-card { background: #fff8ec; color: var(--ink); border-radius: 26px; box-shadow: 0 0 0 10px #5b2a8a, 0 0 0 14px #ffe066, 0 16px 34px rgba(0, 0, 0, .35); }
+.pv-start-card .pv-start-title { font-family: var(--display); font-weight: 800; line-height: 1; color: #5b2a8a; }
+.pv-start-card .pv-start-title span { display: block; margin-top: .5em; font: 700 .3em/1.2 var(--read); color: #5b4b6b; }
+.pv-start-card .pv-start-vi { color: #5b4b6b; }
+.pv-start .pv-btn-main { background: var(--main); color: var(--main-ink); border-radius: 16px; font-family: var(--display); font-weight: 800; box-shadow: 0 5px 0 var(--main-edge); }
+.pv-start .pv-btn-plain { border-radius: 16px; }
+.pv-back-link { border-radius: 14px; }
+.pv-mission { border-radius: 20px; box-shadow: 0 0 0 4px var(--tint); }
+.pv-mission-pic { border-radius: 14px; }
+.pv-keys-box { border-radius: 16px; }
+
+/* ---------- pictures set in bento compartments ---------- */
+.pv-pic.is-photo { padding: clamp(10px, 1.6vmin, 18px); border-radius: 28px; background: #5b2a8a; box-shadow: inset 0 0 0 4px #6e37a3, 0 10px 0 #41195f; }
+.pv-pic.is-photo img { border-radius: 18px; }
+.pv-pic-small.is-photo { padding: clamp(6px, .9vmin, 10px); border-radius: 18px; }
+.pv-tile { border-radius: 20px; box-shadow: 0 0 0 clamp(4px, .6vmin, 8px) var(--tint); }
+.pv-tile img { border-radius: 14px; }
+.pv-tile-name { font-family: var(--display); font-weight: 800; border-radius: 10px; }
+.pv-thumbs img, .pv-thumbs .pv-pic { border-radius: 14px; }
+
+/* ---------- words and text ---------- */
+.pv-big { font-family: var(--display); font-weight: 800; color: #5b2a8a; }
+.pv-example { border-radius: 16px; box-shadow: 0 0 0 3px var(--tint); }
+.pv-chip { border-radius: 10px; }
+.pv-bubble { border-radius: 20px 20px 20px 6px; border: 3px solid var(--ink); }
+.pv-act-vi, .pv-vi-big { font-family: var(--hand); font-weight: 600; }
+
+/* ---------- covers: the number on a flag pick ---------- */
+.pv-cover-num { font-family: var(--display); font-weight: 800; border-radius: 6px 22px 22px 6px; box-shadow: inset 0 0 0 6px rgba(255, 255, 255, .8); }
+.pv-cover-title { font-family: var(--display); font-weight: 800; }
+
+/* ---------- games: closed lunchboxes, a wheel, two teams ---------- */
+.pv-box-lid { position: relative; border-radius: 18px; background: var(--tint); color: var(--tint-ink); box-shadow: inset 0 -8px 0 rgba(0, 0, 0, .14); overflow: hidden; }
+.pv-box-lid::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 12%; margin-left: -6%; background: rgba(255, 224, 102, .85); }
+.pv-box-lid svg { display: none; }
+.pv-box-lid b { position: relative; font-family: var(--display); font-weight: 800; }
+.pv-wheel { box-shadow: 0 0 0 clamp(6px, 1vmin, 12px) #ffffff, 0 0 0 clamp(10px, 1.6vmin, 18px) var(--bar); }
+.pv-team { border-radius: 20px; }
+.pv-score { font-family: var(--display); font-weight: 800; }
+.pv-letter, .pv-letterbox { border-radius: 12px; }
+.pv-end .pv-big { font-family: var(--display); }
+.pv-scrub-tip { border-radius: 14px; }
+.pv-bar-show { border-radius: 14px; }
+.pv-mini span { background: #ffe066; }
+
+/* ---------- the unit's own slide: in the lunchbox? ---------- */
+.pv-lunch { grid-template-columns: auto minmax(0, 1fr); }
+.pv-lunch > .pv-pic { justify-self: end; }
+.pv-lunch > .pv-pic img { height: min(44vh, 500px); width: auto; max-width: 40vw; }
+.pv-lunch .pv-ask { font: 800 var(--t-head)/1.15 var(--display); color: #5b2a8a; }
+.pv-lunch-box { display: grid; grid-template-columns: 1.4fr 1fr; grid-template-rows: 1fr 1fr; gap: clamp(6px, 1vmin, 10px); width: clamp(220px, 30vmin, 340px); aspect-ratio: 4 / 3; margin: clamp(10px, 1.6vmin, 18px) 0; padding: clamp(8px, 1.2vmin, 14px); border-radius: 24px; background: #5b2a8a; box-shadow: inset 0 0 0 4px #6e37a3, 0 8px 0 #41195f; }
+.pv-lunch-box > span { border-radius: 12px; background: #f4ecfa; box-shadow: inset 0 4px 0 rgba(65, 25, 95, .18); }
+.pv-lunch-box .pv-lunch-mark { grid-row: span 2; display: grid; place-items: center; font: 800 clamp(40px, 7vmin, 80px)/1 var(--display); color: #5b2a8a; }
+.pv-lunch-mark svg { width: 60%; height: auto; fill: none; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+.pv-lunch-mark.is-tick { background: #a5d86e; } .pv-lunch-mark.is-tick svg { stroke: #2a1640; }
+.pv-lunch-mark.is-cross { background: #c0392b; } .pv-lunch-mark.is-cross svg { stroke: #ffffff; }
+.pv-lunch-line { font: 800 var(--t-read)/1.25 var(--display); color: var(--ink); }
+.pv-lunch-line .pv-art { padding: 0 .3em; border-radius: 8px; background: #c0392b; color: #fff; }
+.pv-lunch-tip { font: 600 var(--t-read)/1.3 var(--read); color: var(--good-edge); }
+.pv-lunch.is-out > .pv-pic img { filter: grayscale(.8); opacity: .7; }
+@media (max-width: 760px) { .pv-lunch { grid-template-columns: 1fr; } .pv-lunch > .pv-pic { justify-self: center; } .pv-lunch > .pv-pic img { height: 30vh; max-width: 70vw; } }
+
+/* ---------- in the lunchbox today, full-screen slides and the festival table (lesson opening, immersive, unit review) ----------
+   The quarters sit behind a deep grape frame like the compartments of a lunchbox, the badge in the middle is the lid with its
+   yellow band, the numbers are yellow food picks. */
+.pv-intro, .pv-quad, .pv-storyall-grid > li { background: #2f1247; }
+.pv-quad .pv-plan-num { border-radius: 10px; background: #ffe066; color: #2a1640; font-family: var(--display); font-weight: 800; box-shadow: 0 0 0 3px #fff8ec, 0 0 0 6px #5b2a8a; }
+.pv-quad .pv-plan-icon svg { stroke: #ffe066; }
+.pv-quad-label, .pv-quad-main, .pv-intro-badge .pv-intro-title, .pv-cover-hero, .pv-cover-chip, .pv-review-name, .pv-rmap-name, .pv-cando-name, .pv-cover-full .pv-cover-count { font-family: var(--display); font-weight: 800; }
+.pv-quad.is-here { box-shadow: inset 0 0 0 6px #ffe066; }
+.pv-intro-badge { border-radius: 30px; background: #fff8ec; box-shadow: 0 0 0 10px #6e37a3, 0 0 0 16px #5b2a8a, 0 24px 46px -14px rgba(0, 0, 0, .7); }
+.pv-intro-num { background: #ffe066; color: #2a1640; font-family: var(--display); font-weight: 800; }
+.pv-intro-badge .pv-intro-title { color: #5b2a8a; }
+.pv-cover-full .pv-cover-count { background: #ffe066; color: #2a1640; }
+/* immersive: the food stands uncropped (no compartment); text beside it is white, the cards stay dark on white */
+[data-immersive] .pv-slide.is-imm > .pv-pic, [data-immersive] .pv-slide.is-imm > .pv-pics .pv-pic { background: transparent; box-shadow: none; padding: 0; }
+[data-immersive] .pv-slide.is-imm > .pv-pic img, [data-immersive] .pv-slide.is-imm > .pv-pics .pv-pic img { aspect-ratio: auto; }
+[data-immersive] .pv-slide.is-imm > .pv-text .pv-big, [data-immersive] .pv-lunch .pv-ask, [data-immersive] .pv-lunch .pv-lunch-line { color: #fff; }
+[data-immersive] .pv-lunch .pv-lunch-tip { color: #ffeaa0; }
+.pv-review-grid li, .pv-rmap li, .pv-cando-list > li { border-radius: 20px; }
+.pv-review-grid img, .pv-rmap img { border-radius: 14px; aspect-ratio: 4 / 3; object-fit: cover; box-shadow: 0 0 0 4px #ffffff, 0 0 0 7px var(--tint); }
+.pv-goal-list.is-done .pv-goal-check { border-radius: 8px; border-color: #36620f; background: #4f8a1c; }
+.pv-goal-list.is-done .pv-goal-check svg { stroke: #fff8ec; }
+.pv-cando-list > li.is-ticked { background: #f4ecfa; }
+.pv-cando-done img { border-radius: 24px; border: 12px solid #5b2a8a; box-shadow: 0 0 0 5px #ffe066; }
+.pv-cando-done .pv-big { color: #5b2a8a; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
