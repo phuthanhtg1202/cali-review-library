@@ -7,9 +7,15 @@ export const shuffle = (list) => {
   return a;
 };
 
-/* "What sport is this?" cannot be answered without its picture, and some units still have blank placeholders. */
-const PICTURE = /^(true or false: )?(this|these|what( \w+)? (is|are) (this|these))\b/i;
-export const needsPicture = (q) => !!q.image && !/_{2,}/.test(q.prompt) && !q.passage && PICTURE.test(q.prompt);
+/* "What’s this?" cannot be answered without its picture, and some units still have blank placeholders. It is better to hold
+   back one question too many (only while its picture is blank) than to ask one that nobody can answer. */
+const PICTURE = [
+  /\b(what|who|which)\b[^?.!_]*\b(this|these|that|those|it|they|he|she)\b[^?.!_]{0,30}\?/i,          // What’s this? Which word is this? What does this child do?
+  /^(true or false: )?(this|these) (is|are)\b[^?]*$/i,                                             // true or false: This is a kite.
+  /\b(picture|photo)s? [A-D1-9]\b|\b(look at|in) (the|this|these|\S+[’']s) (picture|photo|chart|calendar|map|sign|poster|graph)s?\b/i,
+  /^(\w+: )?look\b[^?]*_{2,}/i, /\b(this is|these are|it[’']s|they[’']re) ((a|an|the|my|your|two)\s)?_{2,}\s*[.!]?$/i,
+];
+export const needsPicture = (q) => !!q.image && !q.passage && !/^\s*[“"]/.test(q.prompt) && PICTURE.some((r) => r.test(q.prompt));
 
 export function readQuestions(data, { lessons = null, kinds = ["mc", "tf", "fill"] } = {}) {
   const out = [];

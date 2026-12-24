@@ -30,4 +30,3 @@ export function volcanic(material, more, key = "") {
   material.customProgramCacheKey = () => key || String(more);
   return material;
 }
-export const hash3 = `float hash3(vec3 p){ p = fract(p * vec3(.1031,.1030,.0973)); p += dot(p, p.yxz + 33.33); return fract((p.x + p.y) * p.z); }`;

@@ -1,9 +1,18 @@
-/* One climber: a sculpted body with fur, living eyes and a face, on a skeleton where every joint is a spring.
+/* The four friends: sculpted bodies with fur, living eyes and a face, on a skeleton where every joint is a spring.
    Nobody draws the in-between pictures: a pose only says where each joint WANTS to be, and the springs overshoot, wobble and
-   settle. That is where the bounce comes from. Where the climber stands is never left to a spring: jumps are exact arcs. */
+   settle. That is where the bounce comes from. Where a friend stands is never left to a spring: jumps are exact arcs and
+   swims are exact curves.
+     createFriend(gltf, { paint, scenes, water })   paint: gives a material the light of the game's place
+                                                    scenes: (tools) => ({ *name() {...} }), the game's own acted scenes
+                                                    water: hangs in the water and kicks softly instead of standing */
 import * as THREE from "three";
-import { still } from "../lib/motion.js";
-import { volcanic, hash3 } from "./shading.js";
+import { still } from "./motion.js";
+import { plain } from "./powers.js";
+const TAU = Math.PI * 2;
+
+export const FRIENDS = ["blue", "red", "yellow", "green"];
+export const friendFile = (name) => new URL(`../art/${name}.glb`, import.meta.url).href;
+export const hash3 = `float hash3(vec3 p){ p = fract(p * vec3(.1031,.1030,.0973)); p += dot(p, p.yxz + 33.33); return fract((p.x + p.y) * p.z); }`;
 
 const G = 17;                                                     // gravity of this world, in units per second squared
 const V3 = THREE.Vector3, clamp = THREE.MathUtils.clamp;
@@ -13,7 +22,7 @@ class Spring {
   set(x) { this.x = this.goal = x; this.v = 0; }
 }
 /* every joint that can move, with its own spring: [resting value, swings per second, damping] */
-const JOINTS = {
+export const JOINTS = {
   squash: [0, 3.1, 0.26], lean: [0, 2.6, 0.4], tilt: [0, 2.4, 0.38], twist: [0, 2.6, 0.5], hop: [0, 3.4, 0.5],
   nod: [0, 3, 0.42], turn: [0, 3, 0.55], roll: [0, 2.8, 0.4],
   armL: [-0.25, 3, 0.36], armR: [-0.25, 3, 0.36], swingL: [0, 3, 0.4], swingR: [0, 3, 0.4], elbowL: [0.35, 3.4, 0.4], elbowR: [0.35, 3.4, 0.4], handL: [0, 4, 0.4], handR: [0, 4, 0.4],
@@ -21,7 +30,7 @@ const JOINTS = {
   lid: [0, 7, 0.7], under: [0, 6, 0.8], brow: [0, 5, 0.6], browTilt: [0, 5, 0.6], smile: [0.55, 5, 0.6], open: [0.05, 5, 0.6], wide: [1, 5, 0.6], pupil: [1, 4, 0.8], lookX: [0, 7, 0.8], lookY: [0, 7, 0.8], eye: [1, 5, 0.4],
 };
 /* arms: 0 = straight out, negative = down, positive = up. lid: 0 open, 1 shut. */
-const POSES = {
+export const POSES = {
   stand: {},
   crouch: { squash: -0.4, lean: 0.34, nod: -0.55, armL: -0.55, armR: -0.55, swingL: 1.15, swingR: 1.15, elbowL: 0.1, elbowR: 0.1, lid: 0.12, brow: -0.25, browTilt: -0.55, smile: 0.15, open: 0.05, lookY: 0.55, wide: 0.85 },
   fly: { squash: 0.3, lean: -0.12, nod: -0.25, armL: 1.25, armR: 1.25, swingL: -0.35, swingR: -0.35, elbowL: 0.05, elbowR: 0.05, footLy: -0.1, footRy: -0.05, footLz: -0.12, footRz: -0.02, footLp: 0.9, footRp: 0.7, brow: 0.5, smile: 0.9, open: 0.75, lookY: 0.4, eye: 1.08 },
@@ -49,8 +58,8 @@ vec2 mouthP(){ return vec2(vRest.x / (uMouthAt.y * uMouth.z), (vRest.y - uMouthA
 float mouthD(){ vec2 p = mouthP(); if (vRest.z < .1) return 1.; float x = clamp(abs(p.x), 0., 1.), t = mouthTop(x), b = t - (.055 + uMouth.y * .78) * sqrt(max(0., 1. - x * x));
   return max(max(p.y - t, b - p.y), (abs(p.x) - 1.)); }`;
 
-function body(mesh, meta, shells, u) {
-  const base = volcanic(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.72, envMapIntensity: 0.55 }), (s) => {
+function body(mesh, meta, shells, u, paint) {
+  const base = paint(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.72, envMapIntensity: 0.55 }), (s) => {
     Object.assign(s.uniforms, u);
     s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vRest; varying vec2 vAo; varying float vFur;")
       .replace("#include <begin_vertex>", "#include <begin_vertex>\nvRest = position; vAo = uv; vFur = color.a * 1.5;");
@@ -67,7 +76,7 @@ function body(mesh, meta, shells, u) {
         diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.035,.028,.026), uSoot * (.55 + .45 * smoothstep(1.1, .1, vRest.y)));`)
       .replace("#include <roughnessmap_fragment>", "float roughnessFactor = mix(roughness, .28, max(vAo.y, inside * .8));")
       .replace("#include <opaque_fragment>", `{ float rim = pow(1. - max(dot(normal, normalize(vViewPosition)), 0.), 3.); outgoingLight += diffuseColor.rgb * rim * vec3(.5,.62,.9) * .8 * max(0., normal.y * .6 + .5); }\n#include <opaque_fragment>`);
-  }, "climber-skin");
+  }, "friend-skin");
   const geo = mesh.geometry; geo.setAttribute("uv_", geo.attributes.uv);
   mesh.material = base; mesh.castShadow = mesh.receiveShadow = true; mesh.frustumCulled = false;
   if (!meta.furry || !shells) return null;
@@ -77,7 +86,7 @@ function body(mesh, meta, shells, u) {
   for (const [k, a] of Object.entries(geo.attributes)) layers.setAttribute(k, a);
   layers.setIndex(geo.index); layers.instanceCount = shells;
   layers.setAttribute("shell", new THREE.InstancedBufferAttribute(new Float32Array(Array.from({ length: shells }, (_, i) => (i + 1) / shells)), 1));
-  const mat = volcanic(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.FrontSide }), (s) => {
+  const mat = paint(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.FrontSide }), (s) => {
     Object.assign(s.uniforms, u);
     s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nattribute float shell; attribute vec2 uv_; uniform vec3 uWind; varying vec3 vRest; varying float vShell, vFur, vAo;")
       .replace("#include <begin_vertex>", "#include <begin_vertex>\nvRest = position; vShell = shell; vAo = uv_.x; vFur = color.a * 1.5; transformed += objectNormal * shell * vFur * .076;")
@@ -95,15 +104,15 @@ function body(mesh, meta, shells, u) {
         diffuseColor.rgb *= vColor.rgb * mix(.32, 1., vAo) * (.44 + .82 * vShell) * (.84 + .3 * hb) * (.9 + .2 * clump);
         diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.04,.032,.03) * (.6 + vShell), uSoot * (.6 + .4 * smoothstep(1.2, .1, vRest.y)));`)
       .replace("#include <opaque_fragment>", `{ float rim = pow(1. - max(dot(normal, normalize(vViewPosition)), 0.), 2.2); outgoingLight += (diffuseColor.rgb * .9 + .03) * rim * vShell * vec3(.75,.85,1.1) * 1.35 * max(0., dot(normal, (viewMatrix * vec4(0.,1.,0.,0.)).xyz) * .6 + .5); }\n#include <opaque_fragment>`);
-  }, "climber-fur");
+  }, "friend-fur");
   const fur = new THREE.SkinnedMesh(layers, mat);
   fur.bind(mesh.skeleton, mesh.bindMatrix); fur.frustumCulled = false; fur.receiveShadow = true;
   mesh.parent.add(fur);
   return fur;
 }
 
-function eyeball(iris) {
-  return volcanic(new THREE.MeshPhysicalMaterial({ roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.04, envMapIntensity: 0.7 }), (s) => {
+export function eyeball(iris, paint = plain) {
+  return paint(new THREE.MeshPhysicalMaterial({ roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.04, envMapIntensity: 0.7 }), (s) => {
     s.uniforms.uIris = { value: new THREE.Color(iris) }; s.uniforms.uPupil = iris.pupil ?? { value: 1 };
     s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vEye;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvEye = position;");
     s.fragmentShader = s.fragmentShader.replace("#include <common>", `#include <common>\nvarying vec3 vEye; uniform vec3 uIris; uniform float uPupil;\n${hash3}`)
@@ -115,22 +124,22 @@ function eyeball(iris) {
         vec3 c = mix(ir, white, smoothstep(R - .025, R + .035, a)); c = mix(vec3(.006), c, smoothstep(P - .03, P + .03, a));
         diffuseColor.rgb = c;`)
       .replace("#include <opaque_fragment>", `{ vec3 n = normal; float h1 = smoothstep(.955, .972, dot(n, normalize(vec3(-.42,.52,.74)))), h2 = smoothstep(.978, .990, dot(n, normalize(vec3(.40,-.34,.85)))); outgoingLight += vec3(1.25) * h1 + vec3(1.,.72,.5) * .28 * h2; }\n#include <opaque_fragment>`);
-  }, "climber-eye");
+  }, "friend-eye");
 }
 
-export function createClimber(gltf, { shells = 18, seed = 1 } = {}) {
+export function createFriend(gltf, { shells = 18, seed = 1, paint = plain, scenes = () => ({}), water = false } = {}) {
   const group = new THREE.Group(), model = gltf.scene.clone ? gltf.model : gltf.scene, meta = model.userData;
   group.add(model);
   let skin = null; const bone = {};
   model.traverse((o) => { if (o.isSkinnedMesh) skin = o; if (o.isBone) bone[o.name] = o; });
   meta.furry = meta.mouth && meta.nose.r > 0;                       // the green one is smooth like a lizard
   const u = { uMouth: { value: new THREE.Vector4(0.5, 0.1, 1, 0) }, uMouthAt: { value: new V3(meta.mouth.y, meta.mouth.w, 1) }, uWind: { value: new V3() }, uSoot: { value: 0 } };
-  const fur = body(skin, meta, shells, u);
+  const fur = body(skin, meta, shells, u, paint);
 
   /* face */
-  const lidMat = volcanic(new THREE.MeshStandardMaterial({ color: new THREE.Color(meta.skin).multiplyScalar(0.72), roughness: 0.7, side: THREE.DoubleSide, envMapIntensity: 0.4 }), null, "plain");
-  const browMat = volcanic(new THREE.MeshStandardMaterial({ color: new THREE.Color(meta.dark).multiplyScalar(0.55), roughness: 0.85, envMapIntensity: 0.3 }), null, "plain");
-  const pupil = { value: 1 }, eyeMat = eyeball(Object.assign(new THREE.Color(meta.eye.iris), { pupil }));
+  const lidMat = paint(new THREE.MeshStandardMaterial({ color: new THREE.Color(meta.skin).multiplyScalar(0.72), roughness: 0.7, side: THREE.DoubleSide, envMapIntensity: 0.4 }), null, "plain");
+  const browMat = paint(new THREE.MeshStandardMaterial({ color: new THREE.Color(meta.dark).multiplyScalar(0.55), roughness: 0.85, envMapIntensity: 0.3 }), null, "plain");
+  const pupil = { value: 1 }, eyeMat = eyeball(Object.assign(new THREE.Color(meta.eye.iris), { pupil }), paint);
   const head = bone.head, at = head.getWorldPosition(new V3()), eyes = [-1, 1].map((side) => {
     const socket = new THREE.Group(), { x, y, z, r } = meta.eye; socket.position.set(side * x - at.x, y - at.y, z - at.z); socket.scale.setScalar(r); socket.rotation.set(-0.06, side * 0.20, 0);
     const ball = new THREE.Mesh(eyeGeo, eyeMat), upper = new THREE.Mesh(lidGeo, lidMat), lower = new THREE.Mesh(lidGeo, lidMat), brow = new THREE.Mesh(browGeo, browMat);
@@ -139,7 +148,7 @@ export function createClimber(gltf, { shells = 18, seed = 1 } = {}) {
     return { side, socket, ball, upper, lower, brow, r };
   });
   if (meta.nose.r > 0) {
-    const nose = new THREE.Mesh(noseGeo, volcanic(new THREE.MeshPhysicalMaterial({ color: meta.nose.c, roughness: 0.3, clearcoat: 0.8, envMapIntensity: 0.8 }), null, "plain"));
+    const nose = new THREE.Mesh(noseGeo, paint(new THREE.MeshPhysicalMaterial({ color: meta.nose.c, roughness: 0.3, clearcoat: 0.8, envMapIntensity: 0.8 }), null, "plain"));
     const ray = new THREE.Raycaster(new V3(0, meta.nose.y, 2), new V3(0, 0, -1)); skin.updateMatrixWorld(true); skin.skeleton.update();
     const hit = ray.intersectObject(skin)[0]; nose.position.set(0, meta.nose.y - at.y, (hit ? 2 - hit.distance : 0.4) + meta.nose.r * 0.35 - at.z); nose.scale.set(meta.nose.r * 1.35, meta.nose.r, meta.nose.r); head.add(nose);
   }
@@ -150,7 +159,9 @@ export function createClimber(gltf, { shells = 18, seed = 1 } = {}) {
   for (const [name, f, z, gain] of [["earL", 3.2, 0.16, 1], ["earR", 3.2, 0.16, 1], ["hornL", 9, 0.5, 0.1], ["hornR", 9, 0.5, 0.1], ["tuft", 2.6, 0.13, 1.5], ["tail1", 2.1, 0.2, 0.8], ["tail2", 2.6, 0.16, 1.2]])
     if (bone[name] && !name.startsWith("horn")) soft[name] = { x: new Spring(0, f, z), z: new Spring(0, f, z), gain };
   const rest = Object.fromEntries(Object.entries(bone).map(([k, b]) => [k, b.position.clone()]));
-  let pose = "stand", script = null, wait = 0, flight = null, time = seed * 7.3, blink = 1 + seed, glance = 2, idle = true, danger = 0, spin = new Spring(0, 2, 1), flip = 0, soot = 0, wobble = 0, sink = null, sinking = false, watch = null, impact = 8;
+  /* what a scene may read and change */
+  const m = { wobble: 0, soot: 0, sink: null, sinking: false, idle: true, flight: null, path: null, impact: 8, time: seed * 7.3, bank: new Spring(0, 1.5, 0.75), pitch: new Spring(0, 1.5, 0.75), steer: null };
+  let pose = "stand", script = null, wait = 0, blink = 1 + seed, glance = 2, danger = 0, watch = null, stroke = 0;
   const was = new V3(), vel = new V3(), wasVel = new V3(), acc = new V3(), wind = new V3(), tmp = new V3(), listeners = {};
   const say = (what, more) => listeners[what]?.(more);
 
@@ -161,130 +172,102 @@ export function createClimber(gltf, { shells = 18, seed = 1 } = {}) {
   /* an exact arc: leaves now, arrives at `to` and nowhere else; `out` swings it towards the camera, past the ledges in the way */
   function leap(to, { over = 0.95, out = 1.5, turn = 0, slow = 1 } = {}) {
     const from = group.position.clone(), top = Math.max(from.y, to.y) + over, up = Math.sqrt(2 * (top - from.y) / G), down = Math.sqrt(2 * (top - to.y) / G);
-    flight = { from, to: to.clone(), up, down, T: up + down, t: 0, v0: up * G, out, turn, slow };
+    m.flight = { from, to: to.clone(), up, down, T: up + down, t: 0, v0: up * G, out, turn, slow };
     return up + down;
   }
   const api = {
     group, bone, S, fur, meta, u,
     on(what, f) { listeners[what] = f; return api; },
-    get busy() { return !!script || !!flight; },
-    get flying() { return !!flight; }, get scorched() { return !!flight && wobble > 0 && soot > 0.3; },
+    get busy() { return !!script || !!m.flight; },
+    get flying() { return !!m.flight || !!m.path; }, get scorched() { return !!m.flight && m.wobble > 0 && m.soot > 0.3; },
     /* true from the moment the lava has them until they are gone */
-    get sinking() { return sinking; }, taken(scene) { api.play(scene); sinking = true; }, get gone() { return !group.visible; }, vanish() { sinking = false; sink = null; group.visible = false; },
-    get landing() { return flight ? flight.to : null; },
-    get apex() { return flight ? Math.min(1, flight.t / flight.up) : 0; },
+    get sinking() { return m.sinking; }, taken(scene) { api.play(scene); m.sinking = true; }, get gone() { return !group.visible; }, vanish() { m.sinking = false; m.sink = null; group.visible = false; },
+    get landing() { return m.flight ? m.flight.to : null; },
+    get apex() { return m.flight ? Math.min(1, m.flight.t / m.flight.up) : 0; },
     velocity: vel,
     pose: goTo,
     look(x, y) { watch = x === null ? null : [x, y]; },
     set danger(d) { danger = d; }, get danger() { return danger; },
     /* act out a scene: `scene` is a generator that yields the seconds to wait; a new scene cuts the old one short */
-    play(scene, home) { sinking = false; sink = null; wobble = 0; model.rotation.z = 0; group.visible = true; if (still() && home) { api.place(home); return; } script = scene; wait = 0; flight = null; idle = false; flip = 0; model.rotation.set(0, 0, 0); },
-    place(to) { script = flight = sink = null; sinking = false; wobble = 0; group.visible = true; idle = true; flip = 0; model.rotation.set(0, 0, 0); group.position.copy(to); was.copy(to); vel.set(0, 0, 0); wasVel.set(0, 0, 0); goTo("stand"); },
+    play(scene, home) { m.sinking = false; m.sink = null; m.wobble = 0; model.rotation.z = 0; group.visible = true; if (still() && home) { api.place(home); return; } script = scene; wait = 0; m.flight = m.path = m.steer = null; m.roll = 0; m.held = m.carry = false; m.idle = false; if (!water) model.rotation.set(0, 0, 0); },
+    place(to) { script = m.flight = m.sink = m.path = m.steer = null; m.roll = 0; m.held = m.carry = false; lean.identity(); roll.set(0); m.sinking = false; m.wobble = 0; group.visible = true; m.idle = true; model.rotation.set(0, 0, 0); group.position.copy(to); was.copy(to); vel.set(0, 0, 0); wasVel.set(0, 0, 0); goTo("stand"); },
     /* fewer layers of fur for a slower computer */
     setShells(n) { if (!fur || fur.geometry.instanceCount === n) return; const a = fur.geometry.attributes.shell; n = Math.min(n, a.count); for (let i = 0; i < n; i++) a.array[i] = (i + 1) / n; a.needsUpdate = true; fur.geometry.instanceCount = n; },
     kick(joint, v) { S[joint].v += v; },
-    soot(x = 1) { soot = x; },
-    /* ---------- scenes ---------- */
-    *jump(to, { big = false, quick = false, rocket = false } = {}) {
-      goTo("crouch", 1.3); if (big) { S.squash.goal = -0.5; } say("gather", { big });
-      if (big) for (let i = 0; i < 7; i++) { S.tilt.v += (i % 2 ? 1 : -1) * 1.5; yield 0.07; } else yield quick ? 0.16 : 0.27;
-      goTo("fly", 2.2); S.squash.v += big ? 9 : 7; const T = leap(to, { over: big ? 1.35 : 0.95, out: big ? 2.6 : 1.55, turn: big && !rocket ? 1 : 0, slow: rocket ? 1.25 : 1 });
-      say("takeoff", { big });
-      yield flightTime(0.62); goTo("float", 1.1); yield flightTime(1.06, true); goTo("fall", 1.3); yield () => !flight;
-      const hit = clamp(impact, 5, 14); goTo("land", 1.6); S.squash.v -= hit * 0.78; S.nod.v += hit * 0.55; S.armL.v -= hit; S.armR.v -= hit; say("land", { power: hit, big });
-      yield 0.15; goTo(big ? "tada" : "cheer", 1); S.squash.v += 2.4; yield big ? 1.3 : 0.75; goTo("stand"); idle = true;
-    },
-    /* the ledge cracks: arms like windmills, then a long breath out */
-    *stumble() {
-      goTo("shock", 1.5); S.squash.v += 4; say("crack"); yield 0.22; wobble = 1;
-      for (let i = 0; i < 6; i++) { S.tilt.v += (i % 2 ? 1 : -1) * (3.4 - i * 0.35); S.lean.v += (i % 2 ? -1 : 1) * 1.8; yield 0.17; }
-      wobble = 0; goTo("scared", 1.2); yield 0.45; goTo("phew"); yield 1.0; goTo("sad"); yield 0.7; goTo("stand"); idle = true;
-    },
-    /* the rock bursts and there is no lower one: legs run in the air until a new rock slides in underneath */
-    *scramble(to) {
-      goTo("shock", 1.6); say("crack"); wobble = 1; S.squash.v += 4; yield 0.45; say("break", { quick: true }); goTo("shock", 1.4); leap(to, { over: 1.0, out: 0.25 });
-      for (let i = 0; flight && i < 9; i++) { S.armL.v += i % 2 ? 9 : -9; S.armR.v += i % 2 ? -9 : 9; S.footLz.v += i % 2 ? 3 : -3; S.footRz.v += i % 2 ? -3 : 3; S.tilt.v += i % 2 ? 1.6 : -1.6; yield 0.1; } yield () => !flight;
-      wobble = 0; goTo("land", 1.6); S.squash.v -= 9; say("land", { power: 11, hard: true }); yield 0.3; goTo("scared", 1.3); yield 0.6; goTo("phew"); yield 1; goTo("stand"); idle = true;
-    },
-    /* the shield holds: a flinch, one eye open, then very proud */
-    *saved() { goTo("shock", 1.6); S.squash.v -= 6; say("crack"); yield 0.5; goTo("scared", 1.4); yield 0.4; goTo("tada", 1.2); S.squash.v += 4; yield 1.0; goTo("stand"); idle = true; },
-    /* the ledge gives way */
-    *drop(to, turn = -1) {
-      goTo("shock", 1.6); say("crack"); wobble = 1; S.squash.v += 3; yield 0.5; say("break", {});
-      if (to.distanceTo(group.position) > 0.1) { leap(to, { over: 0.28, out: 1.5, turn }); yield () => !flight; }
-      wobble = 0; goTo("dizzy", 1.4); S.squash.v -= 11; S.nod.v += 5; S.roll.v += 4; say("land", { power: 12, hard: true });
-      yield 1.15; S.turn.v += 7; S.roll.v -= 5; yield 0.25; S.turn.v -= 9; yield 0.3; goTo("brave"); yield 0.8; goTo("stand"); idle = true;
-    },
-    /* the lava takes them. `surface()` is the height of the lava here. rising: it climbs over the rock, first the feet, then up to
-       the chest. broken: the rock bursts and there is only lava below. falling: already in the air. Then up once more, one last wave, and gone. */
-    *swallow(surface, how, spot) {
-      const deep = (d, T, bob = 0) => { sink = { surface, from: sink ? sink.d : surface() - group.position.y, d: 0, to: d, T, t: 0, bob }; return () => !sink || sink.t >= sink.T; };
-      if (how === "rising") {
-        goTo("shock", 1.8); S.squash.v += 6; S.nod.goal = 0.35; S.lookY.goal = -1; say("caught", { rise: 0.3 });
-        for (let i = 0; i < 5; i++) { S.hop.v += 2.6; S[i % 2 ? "footLy" : "footRy"].v += 5; S.tilt.v += i % 2 ? 3 : -3; S.squash.v += 2.5; yield 0.15; }     // hot! hot! hot!
-        say("caught", { rise: 0.85 }); wobble = 1; const feet = group.position.y; let waited = 0; yield () => surface() > feet + 0.62 || (waited += 1 / 90) > 1.2;
-      } else {
-        goTo("shock", 1.7); if (how === "broken") { say("crack"); wobble = 1; S.squash.v += 4; yield 0.5; say("break", {}); }
-        const p = group.position; say("caught", { rise: 0.15 }); leap(tmp.set(spot.x, Math.min(p.y - 0.4, surface() - 0.5), spot.z + 0.35).clone(), { over: 0.6, out: 0.9, turn: -1 }); wobble = 1; yield () => !flight;
-        say("splash", { power: 1.9 }); S.squash.v -= 7; yield deep(1.75, 0.3); yield 0.25; say("splash", { power: 0.8 }); S.squash.v += 9; yield deep(0.5, 0.35);
-      }
-      goTo("shock", 1.6); wobble = 1; say("glub"); yield deep(0.78, 0.5, 1); yield deep(0.5, 0.45, 1);                                       // nearly free...
-      say("glub"); goTo("scared", 1.3); wobble = 1; yield deep(1.02, 0.6, 1); wobble = 0; for (const [k, v] of [["armR", 1.6], ["swingR", 0], ["elbowR", 0.05], ["armL", 0.2], ["elbowL", 0.3], ["nod", -0.45], ["lookY", 0.7], ["browTilt", 0.9], ["squash", 0.36], ["open", 0.7]]) S[k].goal = v;
-      say("glub"); const down = deep(1.56, 0.9); for (let i = 0; i < 6; i++) { S.handR.v += i % 2 ? 11 : -11; S.armR.v += i % 2 ? 4 : -4; yield 0.16; } yield down;          // only the hand
-      say("glub"); yield deep(2.6, 0.55); api.vanish(); say("gone");
-    },
-    /* hot feet: straight up like a firework, smoke behind */
-    *scorch(to) {
-      goTo("shock", 2); soot = 1; S.squash.v += 9; say("scorch"); leap(to, { over: 1.7, out: 2.1, turn: 2 }); wobble = 1; yield () => !flight;
-      wobble = 0; goTo("land", 1.6); S.squash.v -= 12; say("land", { power: 12, hard: true }); yield 0.25; goTo("scared", 1.3);
-      for (let i = 0; i < 6; i++) { S.hop.v += 1.2; S.tilt.v += (i % 2 ? 2 : -2); yield 0.15; } goTo("phew"); yield 1; goTo("stand"); idle = true;
-    },
-    *party(low = false) {                                                    // low: there is a rock overhead, so to the front of this one, and small hops
+    soot(x = 1) { m.soot = x; },
+    /* a dance that does not end, a gulp before a brave try, sadness, looking up at the others */
+    *party(low = false) {                                                    // low: something is overhead, so to the front and with small hops
       const at = group.position.clone(); if (low) at.z += 0.6;
-      for (let i = 0; ; i++) { goTo("crouch", 1.5); yield 0.2; goTo("fly", 2); S.squash.v += 4.4; leap(at.clone(), { over: low ? 0.3 : 0.85 + (i % 3) * 0.2, out: 0, turn: i % 3 === 2 && !low ? 1 : 0 }); say("takeoff", {}); yield () => !flight; goTo("land", 1.6); S.squash.v -= 8; say("land", { power: 7 }); yield 0.14; goTo(i % 2 ? "tada" : "cheer", 1.1); S.tilt.v += i % 2 ? 3 : -3; yield 0.55; }
+      for (let i = 0; ; i++) { goTo("crouch", 1.5); yield 0.2; goTo("fly", 2); S.squash.v += 4.4; leap(at.clone(), { over: low ? 0.3 : 0.85 + (i % 3) * 0.2, out: 0, turn: i % 3 === 2 && !low ? 1 : 0 }); say("takeoff", {}); yield () => !m.flight; goTo("land", 1.6); S.squash.v -= 8; say("land", { power: 7 }); yield 0.14; goTo(i % 2 ? "tada" : "cheer", 1.1); S.tilt.v += i % 2 ? 3 : -3; yield 0.55; }
     },
-    *gulp() { goTo("scared", 1.2); yield 1.4; goTo("brave", 1); yield 1.6; goTo("stand"); idle = true; },
+    *gulp() { goTo("scared", 1.2); yield 1.4; goTo("brave", 1); yield 1.6; goTo("stand"); m.idle = true; },
     *droop() { goTo("sad"); yield 1e9; },
-    *watchUp() { goTo("brave"); S.nod.goal = -0.55; S.brow.goal = 0.5; S.browTilt.goal = 0; S.open.goal = 0.4; yield 2.2; goTo("stand"); idle = true; },
+    *watchUp() { goTo("brave"); S.nod.goal = -0.55; S.brow.goal = 0.5; S.browTilt.goal = 0; S.open.goal = 0.4; yield 2.2; goTo("stand"); m.idle = true; },
     tick(real) {
-      time += real;
+      m.time += real;
       for (let left = Math.min(real, 0.1); left > 1e-5;) { const dt = Math.min(left, 1 / 90); left -= dt; step(dt); }
       draw();
     },
     dispose() { fur?.geometry.dispose(); fur?.material.dispose(); },
   };
-  const flightTime = (part, more) => () => !flight || flight.t >= flight.up * (more ? part + 0.12 : part);
+  /* an exact swim along a smooth line through `points`, in T seconds: slow, fast, slow, with a push at every stroke */
+  function swim(points, T, { strokes = Math.max(1, Math.round(T / 0.6)), roll = 0, ease = 1 } = {}) {
+    m.path = { line: new THREE.CatmullRomCurve3([group.position.clone(), ...points.map((q) => q.clone())], false, "centripetal"), end: points.at(-1).clone(), T, t: 0, strokes, roll, ease }; m.idle = false;
+    return () => !m.path || m.path.t >= m.path.T;
+  }
+  const flightTime = (part, more) => () => !m.flight || m.flight.t >= m.flight.up * (more ? part + 0.12 : part);
 
   function step(dt) {
     if (script) {
       if (typeof wait === "function" ? wait() : (wait -= dt) <= 0) { const n = script.next(); if (n.done) script = null; else wait = n.value; }
     }
     const p = group.position;
-    if (flight) {
-      const f = flight, near = 1 - Math.min(1, Math.abs(f.t - f.up) / 0.35);  // time stretches a little at the top of the arc
+    if (m.flight) {
+      const f = m.flight, near = 1 - Math.min(1, Math.abs(f.t - f.up) / 0.35);  // time stretches a little at the top of the arc
       f.t = Math.min(f.T, f.t + dt * (1 - 0.35 * near * (f.turn ? 1.3 : 0.7)));
       const k = f.t / f.T; p.lerpVectors(f.from, f.to, k); p.y = f.from.y + f.v0 * f.t - G * f.t * f.t / 2; p.z += Math.sin(Math.PI * k) * f.out;
       if (f.turn) { const e = clamp((k - 0.12) / 0.74, 0, 1); model.rotation.x = -f.turn * Math.PI * 2 * (e * e * (3 - 2 * e)); model.position.set(0, 0.68 - 0.68 * Math.cos(model.rotation.x), -0.68 * Math.sin(model.rotation.x)); }
-      if (f.t >= f.T) { impact = Math.abs(f.v0 - G * f.T); p.copy(f.to); flight = null; model.rotation.x = 0; model.position.set(0, 0, 0); }
+      if (f.t >= f.T) { m.impact = Math.abs(f.v0 - G * f.T); p.copy(f.to); m.flight = null; model.rotation.x = 0; model.position.set(0, 0, 0); }
     }
-    if (sink) { const k = sink; k.t = Math.min(k.T, k.t + dt); const e = k.t / k.T; k.d = k.from + (k.to - k.from) * e * e * (3 - 2 * e); p.y = k.surface() - k.d + (k.bob ? Math.sin(time * 7) * 0.035 : 0); if (k.d > 0) model.rotation.z = Math.sin(time * 3.1) * 0.1 * Math.min(1, k.d); }
+    if (m.sink) { const k = m.sink; k.t = Math.min(k.T, k.t + dt); const e = k.t / k.T; k.d = k.from + (k.to - k.from) * e * e * (3 - 2 * e); p.y = k.surface() - k.d + (k.bob ? Math.sin(m.time * 7) * 0.035 : 0); if (k.d > 0) model.rotation.z = Math.sin(m.time * 3.1) * 0.1 * Math.min(1, k.d); }
+    if (m.path) {
+      const f = m.path; f.t = Math.min(f.T, f.t + dt); const x = f.t / f.T, e = f.ease ? x * x * (3 - 2 * x) : x, k = clamp(e - Math.sin(e * f.strokes * TAU) / (f.strokes * TAU) * 0.55 * Math.min(1, x * 5, (1 - x) * 5), 0, 1);
+      f.line.getPointAt(k, p); stroke += (f.strokes / f.T) * dt * TAU; if (f.t >= f.T) { p.copy(f.end); m.path = null; }
+    }
     vel.copy(p).sub(was).divideScalar(dt); was.copy(p); acc.copy(vel).sub(wasVel).divideScalar(dt).clampLength(0, 120); wasVel.copy(vel);
-    if (wobble) { const s = time * 15; S.armL.goal = 0.35 + Math.sin(s) * 1.1; S.armR.goal = 0.35 + Math.sin(s + 2.2) * 1.1; S.swingL.goal = Math.cos(s) * 0.9; S.swingR.goal = Math.cos(s + 2.2) * 0.9; }
-    if (idle && !still()) {
+    if (m.wobble) { const s = m.time * 15; S.armL.goal = 0.35 + Math.sin(s) * 1.1; S.armR.goal = 0.35 + Math.sin(s + 2.2) * 1.1; S.swingL.goal = Math.cos(s) * 0.9; S.swingR.goal = Math.cos(s + 2.2) * 0.9; }
+    if (m.idle && !still()) {
       const calm = 1 - danger;
-      S.squash.goal = Math.sin(time * 2.1) * 0.022 - 0.1 * danger; S.armL.goal = -0.78 + Math.sin(time * 2.1 + 0.6) * 0.05; S.armR.goal = -0.78 + Math.sin(time * 2.1 + 0.9) * 0.05;
-      S.tilt.goal = Math.sin(time * 0.62 + seed) * 0.05 * calm; S.lean.goal = Math.sin(time * 0.47 + seed * 2) * 0.03;
-      if (danger > 0.35) { const p2 = POSES.scared; for (const k of ["swingL", "swingR", "elbowL", "elbowR", "armL", "armR", "brow", "browTilt", "smile", "open", "wide", "pupil", "eye"]) S[k].goal = THREE.MathUtils.lerp(POSES.stand[k] ?? JOINTS[k][0], p2[k], danger); S.tilt.v += Math.sin(time * 58) * danger * 26 * dt * 6; }
+      S.squash.goal = Math.sin(m.time * 2.1) * 0.022 - 0.1 * danger; S.armL.goal = -0.78 + Math.sin(m.time * 2.1 + 0.6) * 0.05; S.armR.goal = -0.78 + Math.sin(m.time * 2.1 + 0.9) * 0.05;
+      S.tilt.goal = Math.sin(m.time * 0.62 + seed) * 0.05 * calm; S.lean.goal = Math.sin(m.time * 0.47 + seed * 2) * 0.03;
+      if (danger > 0.35) { const p2 = POSES.scared; for (const k of ["swingL", "swingR", "elbowL", "elbowR", "armL", "armR", "brow", "browTilt", "smile", "open", "wide", "pupil", "eye"]) S[k].goal = THREE.MathUtils.lerp(POSES.stand[k] ?? JOINTS[k][0], p2[k], danger); S.tilt.v += Math.sin(m.time * 58) * danger * 26 * dt * 6; }
       else for (const k of ["swingL", "swingR", "elbowL", "elbowR", "brow", "browTilt", "smile", "open", "wide", "pupil", "eye"]) S[k].goal = JOINTS[k][0];
       if ((glance -= dt) <= 0) { glance = 1.4 + Math.random() * 2.6; const r = Math.random(), t = watch && r < 0.5 ? watch : r < 0.3 + danger ? [0, -0.9] : r < 0.55 ? [0, 0.9] : [Math.random() * 1.6 - 0.8, Math.random() * 0.5]; S.lookX.goal = t[0]; S.lookY.goal = t[1]; S.turn.goal = t[0] * 0.5; S.nod.goal = -t[1] * 0.35; }
     }
+    if (water && group.visible) float(dt);
     if ((blink -= dt) <= 0) { blink = 1.6 + Math.random() * 3.4; S.lid.x = Math.max(S.lid.x, 1.05); S.lid.v = 0; }
     /* what is loose lags behind the body, then swings past it */
     const push = acc.y * 0.0105 + S.squash.v * 0.10, side = acc.x * 0.012 + S.tilt.v * 0.14, fwd = acc.z * 0.008 + S.lean.v * 0.12;
     for (const k in soft) { const e = soft[k], ear = k.startsWith("ear"), s = k === "earR" ? -1 : 1; e.z.goal = clamp((ear ? -s * push * 1.2 : 0) + side, -1, 1) * e.gain; e.x.goal = clamp((k.startsWith("tail") ? push * 1.3 : 0) - fwd - (ear ? 0 : push * 0.4 * (k === "tuft" ? 1 : 0)), -1.1, 1.1) * e.gain; e.x.tick(dt); e.z.tick(dt); }
     for (const k in S) S[k].tick?.(dt);
-    wind.lerp(tmp.copy(vel).multiplyScalar(-0.13).add({ x: Math.sin(time * 1.7 + p.y) * 0.08, y: 0.05 + danger * 0.2, z: 0 }), 1 - Math.exp(-9 * dt));
-    soot = Math.max(0, soot - dt * 0.16);
+    wind.lerp(tmp.copy(vel).multiplyScalar(-0.13).add({ x: Math.sin(m.time * 1.7 + p.y) * 0.08, y: 0.05 + danger * 0.2, z: 0 }), 1 - Math.exp(-9 * dt));
+    m.soot = Math.max(0, m.soot - dt * 0.16);
+  }
+  /* in the water: the head leads where the swim goes, feet kick, arms pull; at rest everything drifts */
+  const lean = new THREE.Quaternion(), want = new THREE.Quaternion(), dir = new V3(), UP = new V3(0, 1, 0), spinQ = new THREE.Quaternion(), roll = new Spring(0, 1.7, 0.6);
+  function float(dt) {
+    const speed = vel.length(), fast = clamp(speed / 2.2, 0, 1), t = m.time * 1.0 + seed * 2, calm = still() ? 0 : 1; if (m.idle) stroke += dt * 3.1 * calm;
+    if (m.steer) want.setFromUnitVectors(UP, m.steer); else if (speed > 0.25) { dir.copy(vel).normalize().lerp(UP, 0.12 + 0.5 * (1 - fast)); dir.z = Math.max(dir.z, 0) * 0.6 + 0.12; want.setFromUnitVectors(UP, dir.normalize()); } else want.identity();
+    lean.slerp(want, 1 - Math.exp(-dt * (m.path ? 5.5 : 3.2))); roll.goal = m.roll ?? 0; roll.tick(dt);
+    model.quaternion.copy(lean).multiply(spinQ.setFromAxisAngle(UP, roll.x)); if (m.idle) model.rotation.z += Math.sin(t * 0.9) * 0.05 * calm;
+    model.position.set(0, 0.7, 0).sub(dir.set(0, 0.7, 0).applyQuaternion(model.quaternion)); model.position.y += (m.held ? 0 : Math.sin(t * 1.5) * 0.045 * calm) * (1 - fast); model.position.z += Math.sin(t * 0.7) * 0.03 * calm * (1 - fast);
+    const kick = Math.sin(stroke * (m.path ? 2 : 1)), a = m.path ? 1 : 0.42;
+    if ((m.path || m.idle) && !m.wobble) {
+      S.footLz.goal = kick * 0.13 * a; S.footRz.goal = -kick * 0.13 * a; S.footLp.goal = 0.75 + kick * 0.5 * a; S.footRp.goal = 0.75 - kick * 0.5 * a; S.footLy.goal = -0.05 + kick * 0.05 * a; S.footRy.goal = -0.05 - kick * 0.05 * a;
+      const pull = Math.sin(stroke);
+      if (m.path && !m.carry) { S.armL.goal = S.armR.goal = 0.35 + pull * 1.0; S.swingL.goal = S.swingR.goal = 0.55 * Math.cos(stroke); S.elbowL.goal = S.elbowR.goal = 0.35 - pull * 0.3; S.squash.goal = pull * 0.09; }
+      else if (!m.carry) { S.armL.goal = -0.32 + Math.sin(stroke * 0.5) * 0.2; S.armR.goal = -0.32 + Math.sin(stroke * 0.5 + 0.5) * 0.2; S.swingL.goal = 0.25 + Math.cos(stroke * 0.5) * 0.35; S.swingR.goal = 0.25 + Math.cos(stroke * 0.5 + 0.5) * 0.35; }
+    }
   }
   function draw() {
     const s = (k) => S[k].x, q = clamp(s("squash"), -0.52, 0.36), y = 1 + q, w = 1 / Math.sqrt(y);
@@ -302,8 +285,9 @@ export function createClimber(gltf, { shells = 18, seed = 1 } = {}) {
       e.upper.rotation.set(-0.84 + lid * 2.15, 0, e.side * s("browTilt") * -0.22); e.lower.rotation.set(Math.PI + 0.72 - under * 0.62 - lid * 0.25, 0, 0);
       e.brow.position.set(e.side * 0.06, 1.13 + s("brow") * 0.34 - lid * 0.1, 0.62); e.brow.rotation.set(0, e.side * 0.35, e.side * -(0.12 + s("browTilt") * 0.5));
     }
-    pupil.value = s("pupil"); u.uMouth.value.set(s("smile"), clamp(s("open"), 0, 1.1), s("wide"), 0); u.uWind.value.copy(wind); u.uSoot.value = Math.min(1, soot * 1.4) * 0.55;
+    pupil.value = s("pupil"); u.uMouth.value.set(s("smile"), clamp(s("open"), 0, 1.1), s("wide"), 0); u.uWind.value.copy(wind); u.uSoot.value = Math.min(1, m.soot * 1.4) * 0.55;
   }
+  Object.assign(api, scenes({ m, S, api, group, model, bone, goTo, say, leap, swim, flightTime }));
   goTo("stand"); draw();
   return api;
 }

@@ -5,32 +5,33 @@ import * as THREE from "three";
 import { clear } from "../lib/stage.js";
 import { still } from "../lib/motion.js";
 import { createParticles } from "../lib/particles.js";
-import { createClimber } from "./climber.js";
-import { createPowers, bubbleMaterial } from "./powers.js";
+import { createFriend, friendFile, FRIENDS } from "../lib/friends.js";
+import { scenes } from "./scenes.js";
+import { createPowers, bubbleMaterial } from "../lib/powers.js";
+import { POWERS } from "./powers.js";
+import { COLORS } from "../lib/shell.js";
 import { itemAt } from "./rules.js";
-import { air, volcanic, hash3, HEAD } from "./shading.js";
+import { air, volcanic, HEAD } from "./shading.js";
 
 export const STEP = 2.2, LANE = 2.55;
-export const COLORS = ["#2f7df0", "#e8413c", "#f7b500", "#33a457"];
 const R = 11.5, V3 = THREE.Vector3, TAU = Math.PI * 2;
 const wallZ = (x) => R - Math.sqrt(R * R - x * x);
 const noise = (a, b = 0) => { const n = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return n - Math.floor(n); };
 const smooth = (a, b, x) => { const t = THREE.MathUtils.clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 const lump = (x, y) => { const i = Math.floor(x), j = Math.floor(y), f = smooth(0, 1, x - i), g = smooth(0, 1, y - j); return THREE.MathUtils.lerp(THREE.MathUtils.lerp(noise(i, j), noise(i + 1, j), f), THREE.MathUtils.lerp(noise(i, j + 1), noise(i + 1, j + 1), f), g); };
-const art = (f) => new URL(`./art/${f}`, import.meta.url).href;
 
 /* the pictures and the four friends are loaded once and used in every game */
 let kit = null;
 export async function loadKit(renderer) {
   if (kit) return kit;
   const T = new THREE.TextureLoader(), G = new THREE.GLTFLoader();
-  const [rock, bumps, flow, ...friends] = await Promise.all([T.loadAsync(art("rock.webp")), T.loadAsync(art("bumps.webp")), T.loadAsync(art("flow.webp")), ...["blue", "red", "yellow", "green"].map((n) => G.loadAsync(art(`${n}.glb`)))]);
+  const [rock, bumps, flow, ...friends] = await Promise.all([...["rock", "bumps", "flow"].map((n) => T.loadAsync(new URL(`../art/${n}.webp`, import.meta.url).href)), ...FRIENDS.map((n) => G.loadAsync(friendFile(n)))]);
   rock.colorSpace = THREE.SRGBColorSpace;
   for (const t of [rock, bumps, flow]) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.keep = true; t.anisotropy = 4; }
   /* what shiny things reflect: blue light from the opening above, fire below */
   const room = new THREE.Scene(); room.add(new THREE.Mesh(new THREE.SphereGeometry(10, 24, 16), new THREE.ShaderMaterial({ side: THREE.BackSide, vertexShader: "varying vec3 d; void main(){ d = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }", fragmentShader: "varying vec3 d; void main(){ float y = normalize(d).y; vec3 c = mix(vec3(.10,.07,.10), vec3(1.7,2.1,2.9), smoothstep(.55,.95,y)); c = mix(c, vec3(2.6,.62,.10), smoothstep(-.15,-.8,y)); gl_FragColor = vec4(c, 1.); }" })));
   const p = new THREE.PMREMGenerator(renderer), env = p.fromScene(room, 0.03).texture; env.keep = true; p.dispose(); clear(room);
-  const climbers = friends.map((g, i) => { g.model = g.scene; const c = createClimber(g, { seed: i + 1 }); c.group.traverse((o) => { if (o.geometry) o.geometry.keep = true; if (o.material) o.material.keep = true; }); return c; });
+  const climbers = friends.map((g, i) => { g.model = g.scene; const c = createFriend(g, { seed: i + 1, paint: volcanic, scenes }); c.group.traverse((o) => { if (o.geometry) o.geometry.keep = true; if (o.material) o.material.keep = true; }); return c; });
   return (kit = { rock, bumps, flow, env, climbers });
 }
 
@@ -216,7 +217,7 @@ export function createWorld(stage, { height, players, who = 0 }) {
   const friends = players === 1 ? [kit.climbers[who]] : kit.climbers.slice(0, players); friends.forEach((k, i) => { k.place(spot(i, 0)); k.danger = 0; root.add(k.group); });
   let level = -1.8 * STEP, seen = null, time = 0, heatGoal = 1, calm = 0, ember = 0, fume = 0, tremor = 0;
   const powerList = []; for (let i = 0; i < players; i++) for (let k = 1; k < height; k++) { const kind = itemAt(k, players === 1); if (kind) powerList.push({ team: i, ledge: k, kind, at: spot(i, k), side: Math.sign(spot(i, k).x - lane(i)) || 1 }); }
-  const powers = createPowers(root, kit.env, powerList, bits);
+  const powers = createPowers(root, { env: kit.env, list: powerList, bits, kinds: POWERS, paint: volcanic });
   const guardGeo = new THREE.SphereGeometry(1.02, 32, 22), guards = friends.map(() => { const m = new THREE.Mesh(guardGeo, bubbleMaterial(0)); m.visible = false; m.renderOrder = 4; root.add(m); return { m, on: false, glow: 0, size: 0 }; });
   /* a wave of lava that climbs over one ledge: a thick mound, flat on top, one for each climber */
   const moundGeo = (() => { const pts = []; for (let k = 0; k <= 26; k++) { const r = k / 26 * 1.95; pts.push(new THREE.Vector2(Math.max(0.0001, r), 1 - smooth(0.95, 1.95, r) + Math.cos(Math.min(1, r / 1.1) * Math.PI) * 0.03)); } return new THREE.LatheGeometry(pts.reverse(), 44); })();
@@ -280,7 +281,7 @@ export function createWorld(stage, { height, players, who = 0 }) {
         bubbles.forEach((b) => { const u = b.userData; if ((u.t += dt * air.heat.value * (1 - air.cold.value)) < 0) return; if (!b.visible) { b.visible = true; u.life = 1.1 + Math.random() * 1.3; u.r = 0.25 + Math.random() * 0.55; b.position.set((Math.random() - 0.5) * 17, seen, 3.4 + Math.random() * 7); } const k = u.t / u.life; if (k >= 1) { b.visible = false; u.t = -0.4 - Math.random() * 3; rings[ringAt = (ringAt + 1) % 5].set(b.position.x, b.position.z, 0, 0.12); drops(b.position.x, b.position.z, u.r * 0.7); return; } b.position.y = seen - 0.05; b.scale.set(u.r * (0.4 + 0.6 * k), u.r * Math.pow(k, 0.7) * 0.85, u.r * (0.4 + 0.6 * k)); });
       }
       trees.visible = trunks.visible = petal.visible = stage.camera.position.y > top - 9;             // deep in the crater nobody can see the forest
-      bits.tick(dt); friends.forEach((k) => k.tick(dt)); powers.tick(dt, seen);
+      bits.tick(dt); friends.forEach((k) => k.tick(dt)); powers.tick(dt, (p) => p.at.y <= seen - 0.2);
       guards.forEach((b, i) => { b.size += ((b.on ? 1 : 0) - b.size) * Math.min(1, dt * (b.on ? 7 : 5)); b.glow += (1 - b.glow) * Math.min(1, dt * 3); b.m.visible = b.size > 0.02; if (!b.m.visible) return; const g = friends[i].group.position, w = Math.sin(time * 2.6 + i) * 0.02; b.m.position.set(g.x, g.y + 0.72, g.z); b.m.scale.set(1 + w, 1 - w, 1).multiplyScalar(b.on ? b.size : 1.25 - b.size * 0.25); b.m.material.uniforms.k.value = 0.62 * b.size * b.glow; });
       const y = stage.focus?.y ?? 0; sun.target.position.set(0, y, 1.5); sun.position.set(-5.5, y + 19, 12); back.target.position.set(0, y, 0); back.position.set(6, y + 9, -7);
     },
