@@ -375,112 +375,100 @@
     },
   ];
 
-  /* ---------- questions ---------- */
-  const Q = [];
-  const add = (lesson, mode, prompt, answer, more = {}) => Q.push({ id: `l${lesson}-${String(Q.filter((q) => q.lesson === lesson).length + 1).padStart(2, "0")}`, lesson, mode, prompt, answer, ...more });
-  const mc = (l, prompt, answer, options, more) => add(l, "mc", prompt, answer, { options, ...more });
-  const tf = (l, prompt, answer, more) => add(l, "tf", `True or False: ${prompt}`, answer ? "True" : "False", more);
-  const blank = (l, prompt, answer, accept, more) => add(l, "blank", prompt, answer, { accept, ...more });
-  const scr = (l, answer, more) => add(l, "scramble", "Put the words in order.", answer, { words: answer.split(" "), ...more });
-
-  // Lesson 1
-  mc("1", "What’s this?", "passport", ["passport", "magazine", "newspaper"], { image: img("passport") });
-  mc("1", "What’s this?", "suitcase", ["suitcase", "coin", "passport"], { image: img("suitcase") });
-  mc("1", "What’s this?", "coin", ["coin", "money", "luggage"], { image: img("coin") });
-  mc("1", "What’s this?", "newspaper", ["newspaper", "magazine", "passport"], { image: img("newspaper") });
-  mc("1", "What’s this?", "luggage", ["luggage", "passenger", "arrivals"], { image: img("luggage") });
-  mc("1", "A person on a plane is a ___.", "passenger", ["passenger", "suitcase", "magazine"], { image: img("passenger") });
-  mc("1", "The board shows the planes that are leaving. It’s the ___ board.", "departures", ["departures", "arrivals", "newspaper"], { image: img("departures") });
-  mc("1", "Grandpa waits for the family in the ___ hall.", "arrivals", ["arrivals", "departures", "luggage"], { image: img("arrivals") });
-  tf("1", "The family has one hour.", true, { image: img("story-1") });
-  tf("1", "Max’s passport is in his pocket.", false, { hint: "Holly finds it in his suitcase.", image: img("story-2") });
-  mc("1", "Max buys a ___ for Grandpa.", "newspaper", ["newspaper", "magazine", "suitcase"], { image: img("story-4") });
-  mc("1", "How much time ___ we have?", "do", ["do", "does", "are"], { hint: "How much time do we have?" });
-  blank("1", "Where’s your passport? It’s ___ your suitcase.", "in", ["in"]);
-  scr("1", "How much time do we have?");
-
-  // Lesson 2
-  mc("2", "How ___ coins do we have?", "many", ["many", "much", "lot"], { image: img("a-lot-coins") });
-  mc("2", "How ___ money do we have?", "much", ["much", "many", "few"], { image: img("a-lot-money") });
-  mc("2", "How ___ time do we have?", "much", ["much", "many", "few"], { image: img("clock") });
-  mc("2", "How ___ suitcases do you have?", "many", ["many", "much", "little"], { image: img("suitcase") });
-  mc("2", "Look at the picture. We have ___ coins.", "a few", ["a few", "a little", "much"], { image: img("a-few-coins") });
-  mc("2", "Look at the picture. We have ___ money.", "a little", ["a little", "a few", "many"], { image: img("a-little-money") });
-  mc("2", "Look at the picture. Which sentence is right?", "We have a lot of luggage.", ["We have a lot of luggage.", "We have a few luggage.", "We have many luggages."], { image: img("a-lot-luggage") });
-  tf("2", "You can count coins.", true, { image: img("coin") });
-  tf("2", "“How many money do you have?” is right.", false, { hint: "Money: How much." });
-  tf("2", "We say “a lot of” for money and for coins.", true);
-  blank("2", "We don’t have ___ time! (much / many)", "much", ["much"]);
-  blank("2", "I have a ___ magazines. (few / little)", "few", ["few"]);
-  scr("2", "How many coins do we have?");
-
-  // Lesson 3
-  mc("3", "What’s this?", "toothpaste", ["toothpaste", "shampoo", "soap"], { image: img("toothpaste") });
-  mc("3", "What’s this?", "sunscreen", ["sunscreen", "soap", "snacks"], { image: img("sunscreen") });
-  mc("3", "What’s this?", "tissues", ["tissues", "snacks", "shampoo"], { image: img("tissues") });
-  mc("3", "What’s this?", "soap", ["soap", "toothpaste", "tissues"], { image: img("soap") });
-  mc("3", "I have ___ snacks.", "some", ["some", "any", "much"], { image: img("snacks") });
-  mc("3", "I don’t have ___ shampoo.", "any", ["any", "some", "a"], { image: img("shampoo") });
-  mc("3", "Do you have ___ toothpaste?", "any", ["any", "some", "many"], { image: img("toothpaste") });
-  mc("3", "Do you have any soap? Yes, I ___.", "do", ["do", "have", "am"]);
-  mc("3", "Do you have any sunscreen? No, I ___.", "don’t", ["don’t", "haven’t", "doesn’t"]);
-  tf("3", "We use some in questions: “Do you have some tissues?”", false, { hint: "Questions use any." });
-  tf("3", "“We have some snacks for the plane.” is right.", true);
-  blank("3", "We don’t have ___ tissues. (some / any)", "any", ["any"]);
-  scr("3", "Do you have any toothpaste?");
-
-  // Lesson 4
-  mc("4", "How does -ed sound in this word?", "/t/", ["/t/", "/ɪd/", "/d/"], { image: img("walked"), speak: "walked" });
-  mc("4", "How does -ed sound in this word?", "/ɪd/", ["/ɪd/", "/t/", "/d/"], { image: img("waited"), speak: "waited" });
-  mc("4", "How does -ed sound in this word?", "/d/", ["/d/", "/ɪd/", "/t/"], { image: img("showed"), speak: "showed" });
-  mc("4", "Which word has an extra beat (-id)?", "wanted", ["wanted", "jumped", "played"], { image: img("wanted") });
-  mc("4", "Which word sounds like /t/ at the end?", "jumped", ["jumped", "waited", "played"], { image: img("jumped") });
-  mc("4", "Which word sounds like /d/ at the end?", "played", ["played", "walked", "wanted"], { image: img("played") });
-  mc("4", "Look at the picture. They ___ for the plane.", "waited", ["waited", "walked", "showed"], { image: img("waited") });
-  mc("4", "Look at the picture. Max ___ his passport.", "showed", ["showed", "jumped", "waited"], { image: img("showed") });
-  tf("4", "walked sounds like walk-id.", false, { hint: "After k: /t/, walkt." });
-  tf("4", "waited has two beats: wait-id.", true, { image: img("waited") });
-  blank("4", "We ___ to the gate. (walk)", "walked", ["walked"], { image: img("walked") });
-  blank("4", "We ___ a game on the plane. (play)", "played", ["played"], { image: img("played") });
-
-  // Lesson 5
-  mc("5", "Who is the letter to?", "Amy", ["Amy", "Holly", "Grandpa"], { image: img("letter") });
-  mc("5", "How did the family start the trip?", "in the car", ["in the car", "by boat", "by train"], { image: img("letter-1") });
-  mc("5", "What happened first?", "The car stopped on the road.", ["The car stopped on the road.", "They arrived at the hotel.", "They played on the beach."], { image: img("letter-2") });
-  mc("5", "Who fixed the car?", "a mechanic", ["a mechanic", "Dad", "Amy"], { image: img("letter-3") });
-  mc("5", "How long did they wait?", "an hour", ["an hour", "a day", "a week"], { image: img("letter-3") });
-  mc("5", "When did they arrive at the hotel?", "late in the evening", ["late in the evening", "in the morning", "at lunchtime"], { image: img("letter-4") });
-  tf("5", "Now it’s rainy at the beach.", false, { hint: "Now it’s sunny." });
-  tf("5", "Holly ends the letter with “Love, Holly”.", true, { image: img("letter-5") });
-  mc("5", "The car ___ on the road.", "stopped", ["stopped", "stoped", "stop"]);
-  mc("5", "We waited for an hour. ___, a mechanic arrived.", "After that", ["After that", "First", "Dear"]);
-  blank("5", "Dad ___ at the engine. (look)", "looked", ["looked"], { image: img("letter-2") });
-  scr("5", "Finally, we arrived at the hotel.");
-  scr("5", "We started our trip on Saturday.");
-
-  // Lesson 6
-  mc("6", "How did Leo travel?", "by train", ["by train", "by boat", "by plane"], { image: img("leo") });
-  mc("6", "How did Amy travel?", "by boat", ["by boat", "by car", "by train"], { image: img("amy") });
-  mc("6", "Where did Leo go?", "the mountains", ["the mountains", "an island", "the beach"], { image: img("leo") });
-  mc("6", "How long did Max stay?", "two weeks", ["two weeks", "five days", "one week"], { image: img("max") });
-  mc("6", "What’s this?", "by plane", ["by plane", "by boat", "by train"], { image: img("plane") });
-  mc("6", "What’s this?", "envelope", ["envelope", "stamp", "newspaper"], { image: img("envelope") });
-  mc("6", "Where ___ you go?", "did", ["did", "do", "are"]);
-  mc("6", "Where did you go? I ___ to the mountains.", "went", ["went", "go", "goed"]);
-  mc("6", "What goes on the first line of an address?", "the name", ["the name", "the country", "the town"], { image: img("envelope") });
-  tf("6", "We say “by the boat”.", false, { hint: "by + transport, no the: by boat." });
-  tf("6", "The country goes on the last line of the address.", true, { image: img("envelope") });
-  blank("6", "How did you travel? ___ car.", "By", ["By", "by"]);
-  scr("6", "How did you travel?");
-
-  // mixed
-  const mix = (mode, prompt, answer, more) => Q.push({ id: `mix-${String(Q.filter((q) => q.lesson === "mix").length + 1).padStart(2, "0")}`, lesson: "mix", mode, prompt, answer, ...more });
-  mix("mc", "Which one do you show at the airport?", "passport", { options: ["passport", "toothpaste", "envelope"], image: img("passport") });
-  mix("mc", "How much ___ do you have? I have a little.", "money", { options: ["money", "coins", "suitcases"], image: img("money") });
-  mix("mc", "Do you have any sunscreen? Yes, I have ___ sunscreen.", "some", { options: ["some", "any", "many"], image: img("sunscreen") });
-  mix("mc", "Which word ends with /ɪd/?", "waited", { options: ["waited", "walked", "showed"] });
-  mix("mc", "First, we walked to the gate. ___, we got on the plane.", "Then", { options: ["Then", "Dear", "Love"] });
-  mix("tf", "True or False: “How many luggage do you have?” is right.", "False", { hint: "Luggage: How much." });
+  /* ---------- questions: one per line. Any question about a reading or a story carries its text in `passage` ---------- */
+  const QUESTIONS = [
+    /* lesson 1 */
+    { id: "l1-01", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "passport", options: ["passport", "magazine", "newspaper"], image: "assets/img/passport.webp" },
+    { id: "l1-02", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "suitcase", options: ["suitcase", "coin", "passport"], image: "assets/img/suitcase.webp" },
+    { id: "l1-03", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "coin", options: ["coin", "money", "luggage"], image: "assets/img/coin.webp" },
+    { id: "l1-04", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "newspaper", options: ["newspaper", "magazine", "passport"], image: "assets/img/newspaper.webp" },
+    { id: "l1-05", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "luggage", options: ["luggage", "passenger", "arrivals"], image: "assets/img/luggage.webp" },
+    { id: "l1-06", lesson: "1", mode: "mc", prompt: "A person on a plane is a ___.", answer: "passenger", options: ["passenger", "suitcase", "magazine"], image: "assets/img/passenger.webp" },
+    { id: "l1-07", lesson: "1", mode: "mc", prompt: "The board shows the planes that are leaving. It’s the ___ board.", answer: "departures", options: ["departures", "arrivals", "newspaper"], image: "assets/img/departures.webp" },
+    { id: "l1-08", lesson: "1", mode: "mc", prompt: "Grandpa’s plane is here! We wait for him in the ___ hall.", answer: "arrivals", options: ["arrivals", "departures", "luggage"], image: "assets/img/arrivals.webp" },
+    { id: "l1-09", lesson: "1", mode: "mc", prompt: "How much time does the family have?", passage: "Dad: Look at the departures board. Our plane leaves at ten o’clock. Max: How much time do we have? Dad: We have one hour.", answer: "one hour", options: ["one hour", "ten hours", "one day"], hint: "Read Dad’s last words." },
+    { id: "l1-10", lesson: "1", mode: "mc", prompt: "Where is Max’s passport?", passage: "Mom: Where’s your passport, Max? Max: Oh no! It isn’t in my pocket! Holly: Here it is! It’s in your suitcase, next to the magazines. Mom: Phew! Now put the luggage here, please.", answer: "in his suitcase", options: ["in his suitcase", "in his pocket", "on the plane"], hint: "Read what Holly says." },
+    { id: "l1-11", lesson: "1", mode: "mc", prompt: "Max buys a ___ for Grandpa.", passage: "Max: Can I buy a newspaper for Grandpa? Dad: How much money do you have? Max: I have some coins. Look! Holly: Look! Grandpa is in the arrivals hall! Max: Here’s your newspaper, Grandpa! Grandpa: Thank you! Welcome, passengers!", answer: "newspaper", options: ["newspaper", "magazine", "suitcase"] },
+    { id: "l1-12", lesson: "1", mode: "mc", prompt: "How much time ___ we have?", answer: "do", options: ["do", "does", "are"], hint: "How much time do we have?" },
+    { id: "l1-13", lesson: "1", mode: "blank", prompt: "Where’s your passport? It’s ___ your suitcase, next to the magazines.", answer: "in", accept: ["in"] },
+    { id: "l1-14", lesson: "1", mode: "scramble", prompt: "Put the words in order.", answer: "How much time do we have?", words: ["How", "much", "time", "do", "we", "have?"] },
+    /* lesson 2 */
+    { id: "l2-01", lesson: "2", mode: "mc", prompt: "How ___ coins do we have?", answer: "many", options: ["many", "much", "lot"], image: "assets/img/a-lot-coins.webp" },
+    { id: "l2-02", lesson: "2", mode: "mc", prompt: "How ___ money do we have?", answer: "much", options: ["much", "many", "few"], image: "assets/img/a-lot-money.webp" },
+    { id: "l2-03", lesson: "2", mode: "mc", prompt: "How ___ time do we have?", answer: "much", options: ["much", "many", "few"], image: "assets/img/clock.webp" },
+    { id: "l2-04", lesson: "2", mode: "mc", prompt: "How ___ suitcases do you have?", answer: "many", options: ["many", "much", "little"], image: "assets/img/suitcase.webp" },
+    { id: "l2-05", lesson: "2", mode: "mc", prompt: "Look at the picture. We have ___ coins.", answer: "a few", options: ["a few", "a little", "much"], image: "assets/img/a-few-coins.webp" },
+    { id: "l2-06", lesson: "2", mode: "mc", prompt: "Look at the picture. We have ___ money.", answer: "a little", options: ["a little", "a few", "many"], image: "assets/img/a-little-money.webp" },
+    { id: "l2-07", lesson: "2", mode: "mc", prompt: "Look at the picture. Which sentence is right?", answer: "We have a lot of luggage.", options: ["We have a lot of luggage.", "We have a few luggage.", "We have many luggages."], image: "assets/img/a-lot-luggage.webp" },
+    { id: "l2-08", lesson: "2", mode: "mc", prompt: "Which one can you count?", answer: "coins", options: ["coins", "money", "luggage"], image: "assets/img/coin.webp" },
+    { id: "l2-09", lesson: "2", mode: "mc", prompt: "Which one is right?", answer: "How much money do you have?", options: ["How much money do you have?", "How many money do you have?", "How many moneys do you have?"], image: "assets/img/money.webp" },
+    { id: "l2-10", lesson: "2", mode: "mc", prompt: "We have a lot ___ coins and a lot ___ money.", answer: "of", options: ["of", "for", "in"], image: "assets/img/a-lot-coins.webp" },
+    { id: "l2-11", lesson: "2", mode: "blank", prompt: "Hurry! We don’t have ___ time! (much / many)", answer: "much", accept: ["much"] },
+    { id: "l2-12", lesson: "2", mode: "blank", prompt: "I have a ___ magazines. (few / little)", answer: "few", accept: ["few"] },
+    { id: "l2-13", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "How many coins do we have?", words: ["How", "many", "coins", "do", "we", "have?"] },
+    /* lesson 3 */
+    { id: "l3-01", lesson: "3", mode: "mc", prompt: "What’s this?", answer: "toothpaste", options: ["toothpaste", "shampoo", "soap"], image: "assets/img/toothpaste.webp" },
+    { id: "l3-02", lesson: "3", mode: "mc", prompt: "What’s this?", answer: "sunscreen", options: ["sunscreen", "soap", "snacks"], image: "assets/img/sunscreen.webp" },
+    { id: "l3-03", lesson: "3", mode: "mc", prompt: "What’s this?", answer: "tissues", options: ["tissues", "snacks", "shampoo"], image: "assets/img/tissues.webp" },
+    { id: "l3-04", lesson: "3", mode: "mc", prompt: "What’s this?", answer: "soap", options: ["soap", "toothpaste", "tissues"], image: "assets/img/soap.webp" },
+    { id: "l3-05", lesson: "3", mode: "mc", prompt: "I have ___ snacks.", answer: "some", options: ["some", "any", "much"], image: "assets/img/snacks.webp" },
+    { id: "l3-06", lesson: "3", mode: "mc", prompt: "I don’t have ___ shampoo.", answer: "any", options: ["any", "some", "a"], image: "assets/img/shampoo.webp" },
+    { id: "l3-07", lesson: "3", mode: "mc", prompt: "Do you have ___ toothpaste?", answer: "any", options: ["any", "some", "many"], image: "assets/img/toothpaste.webp" },
+    { id: "l3-08", lesson: "3", mode: "mc", prompt: "Do you have any soap? Yes, I ___.", answer: "do", options: ["do", "have", "am"] },
+    { id: "l3-09", lesson: "3", mode: "mc", prompt: "Do you have any sunscreen? No, I ___.", answer: "don’t", options: ["don’t", "haven’t", "doesn’t"] },
+    { id: "l3-10", lesson: "3", mode: "mc", prompt: "Which one is right?", answer: "Do you have any tissues?", options: ["Do you have any tissues?", "Do you have some any tissues?", "Do you any tissues have?"], image: "assets/img/tissues.webp" },
+    { id: "l3-11", lesson: "3", mode: "mc", prompt: "We have ___ snacks for the plane. We don’t have ___ water.", answer: "some, any", options: ["some, any", "any, some", "a, some"], image: "assets/img/snacks.webp" },
+    { id: "l3-12", lesson: "3", mode: "blank", prompt: "We don’t have ___ tissues. (some / any)", answer: "any", accept: ["any"] },
+    { id: "l3-13", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "Do you have any toothpaste?", words: ["Do", "you", "have", "any", "toothpaste?"] },
+    /* lesson 4 */
+    { id: "l4-01", lesson: "4", mode: "mc", prompt: "How does -ed sound in this word?", answer: "/t/", options: ["/t/", "/ɪd/", "/d/"], image: "assets/img/walked.webp", speak: "walked" },
+    { id: "l4-02", lesson: "4", mode: "mc", prompt: "How does -ed sound in this word?", answer: "/ɪd/", options: ["/ɪd/", "/t/", "/d/"], image: "assets/img/waited.webp", speak: "waited" },
+    { id: "l4-03", lesson: "4", mode: "mc", prompt: "How does -ed sound in this word?", answer: "/d/", options: ["/d/", "/ɪd/", "/t/"], image: "assets/img/showed.webp", speak: "showed" },
+    { id: "l4-04", lesson: "4", mode: "mc", prompt: "Which word has an extra beat (-id)?", answer: "wanted", options: ["wanted", "jumped", "played"], image: "assets/img/wanted.webp" },
+    { id: "l4-05", lesson: "4", mode: "mc", prompt: "Which word sounds like /t/ at the end?", answer: "jumped", options: ["jumped", "waited", "played"], image: "assets/img/jumped.webp" },
+    { id: "l4-06", lesson: "4", mode: "mc", prompt: "Which word sounds like /d/ at the end?", answer: "played", options: ["played", "walked", "wanted"], image: "assets/img/played.webp" },
+    { id: "l4-07", lesson: "4", mode: "mc", prompt: "Look at the picture. They ___ for the plane.", answer: "waited", options: ["waited", "walked", "showed"], image: "assets/img/waited.webp" },
+    { id: "l4-08", lesson: "4", mode: "mc", prompt: "Look at the picture. Max ___ his passport.", answer: "showed", options: ["showed", "jumped", "waited"], image: "assets/img/showed.webp" },
+    { id: "l4-09", lesson: "4", mode: "mc", prompt: "Which word has only one beat?", answer: "walked", options: ["walked", "waited", "wanted"], hint: "Clap it." },
+    { id: "l4-10", lesson: "4", mode: "mc", prompt: "Which word has two beats?", answer: "waited", options: ["waited", "walked", "played"], image: "assets/img/waited.webp", hint: "Clap: wait-ed" },
+    { id: "l4-11", lesson: "4", mode: "blank", prompt: "We ___ to the gate. (walk)", answer: "walked", accept: ["walked"], image: "assets/img/walked.webp" },
+    { id: "l4-12", lesson: "4", mode: "blank", prompt: "We ___ a game on the plane. (play)", answer: "played", accept: ["played"], image: "assets/img/played.webp" },
+    /* lesson 5 */
+    { id: "l5-01", lesson: "5", mode: "mc", prompt: "Who is the letter from?", passage: "We’re on vacation! On Saturday morning, we started our trip in the car. Now it’s sunny and we play on the beach every day. See you soon! Love, Holly", answer: "Holly", options: ["Holly", "Amy", "Dad"], hint: "Read the last word." },
+    { id: "l5-02", lesson: "5", mode: "mc", prompt: "How did the family start the trip?", passage: "We’re on vacation! On Saturday morning, we started our trip in the car.", answer: "in the car", options: ["in the car", "by boat", "by train"] },
+    { id: "l5-03", lesson: "5", mode: "mc", prompt: "What happened on the road?", passage: "But then the car stopped on the road. Dad looked at the engine. Oh no!", answer: "The car stopped.", options: ["The car stopped.", "They saw a boat.", "They found a hotel."], hint: "Read the first sentence." },
+    { id: "l5-04", lesson: "5", mode: "mc", prompt: "Who fixed the car?", passage: "We waited for an hour. After that, a mechanic arrived and fixed the car.", answer: "a mechanic", options: ["a mechanic", "Dad", "Amy"] },
+    { id: "l5-05", lesson: "5", mode: "mc", prompt: "How long did they wait?", passage: "We waited for an hour. After that, a mechanic arrived and fixed the car.", answer: "an hour", options: ["an hour", "a day", "a week"] },
+    { id: "l5-06", lesson: "5", mode: "mc", prompt: "When did they arrive at the hotel?", passage: "Finally, we arrived at the hotel late in the evening. We were very tired!", answer: "late in the evening", options: ["late in the evening", "in the morning", "at lunchtime"] },
+    { id: "l5-07", lesson: "5", mode: "mc", prompt: "What is the weather like now?", passage: "Now it’s sunny and we play on the beach every day. See you soon! Love, Holly", answer: "sunny", options: ["sunny", "rainy", "snowy"], hint: "Read the first sentence." },
+    { id: "l5-08", lesson: "5", mode: "tf", prompt: "True or False: They play on the beach every day.", passage: "Now it’s sunny and we play on the beach every day. See you soon! Love, Holly", answer: "True", hint: "Read the first sentence." },
+    { id: "l5-09", lesson: "5", mode: "mc", prompt: "The car ___ on the road.", answer: "stopped", options: ["stopped", "stoped", "stop"] },
+    { id: "l5-10", lesson: "5", mode: "mc", prompt: "We waited for an hour. ___, a mechanic arrived.", answer: "After that", options: ["After that", "First", "Dear"] },
+    { id: "l5-11", lesson: "5", mode: "blank", prompt: "Dad ___ at the engine. (look)", answer: "looked", accept: ["looked"], image: "assets/img/letter-2.webp" },
+    { id: "l5-12", lesson: "5", mode: "scramble", prompt: "Put the words in order.", answer: "Finally, we arrived at the hotel.", words: ["Finally,", "we", "arrived", "at", "the", "hotel."] },
+    { id: "l5-13", lesson: "5", mode: "scramble", prompt: "Put the words in order.", answer: "We started our trip on Saturday.", words: ["We", "started", "our", "trip", "on", "Saturday."] },
+    /* lesson 6 */
+    { id: "l6-01", lesson: "6", mode: "mc", prompt: "How did Leo travel?", passage: "Leo went to the mountains by train. He stayed for one week.", answer: "by train", options: ["by train", "by boat", "by plane"] },
+    { id: "l6-02", lesson: "6", mode: "mc", prompt: "How did Amy travel?", passage: "Amy went to an island by boat. She stayed for five days.", answer: "by boat", options: ["by boat", "by car", "by train"] },
+    { id: "l6-03", lesson: "6", mode: "mc", prompt: "Where did Leo go?", passage: "Leo went to the mountains by train. He stayed for one week.", answer: "to the mountains", options: ["to the mountains", "to an island", "to the beach"] },
+    { id: "l6-04", lesson: "6", mode: "mc", prompt: "How long did Max stay?", passage: "Max went to Grandpa’s city by plane. He stayed for two weeks.", answer: "two weeks", options: ["two weeks", "five days", "one week"] },
+    { id: "l6-05", lesson: "6", mode: "mc", prompt: "What’s this?", answer: "by plane", options: ["by plane", "by boat", "by train"], image: "assets/img/plane.webp" },
+    { id: "l6-06", lesson: "6", mode: "mc", prompt: "What’s this?", answer: "envelope", options: ["envelope", "stamp", "newspaper"], image: "assets/img/envelope.webp" },
+    { id: "l6-07", lesson: "6", mode: "mc", prompt: "Where ___ you go?", answer: "did", options: ["did", "do", "are"] },
+    { id: "l6-08", lesson: "6", mode: "mc", prompt: "Where did you go? I ___ to the mountains.", answer: "went", options: ["went", "go", "goed"] },
+    { id: "l6-09", lesson: "6", mode: "mc", prompt: "What goes on the first line?", passage: "Amy Brown, 12 Sunny Street, Seaside Town, England", answer: "the name", options: ["the name", "the country", "the town"], image: "assets/img/envelope.webp", hint: "Look at the address." },
+    { id: "l6-10", lesson: "6", mode: "mc", prompt: "Which one is right?", answer: "We went by boat.", options: ["We went by boat.", "We went by the boat.", "We went on by boat."], image: "assets/img/boat.webp" },
+    { id: "l6-11", lesson: "6", mode: "mc", prompt: "What goes on the last line?", passage: "Amy Brown, 12 Sunny Street, Seaside Town, England", answer: "the country", options: ["the country", "the name", "the street"], image: "assets/img/envelope.webp", hint: "Look at the address." },
+    { id: "l6-12", lesson: "6", mode: "blank", prompt: "How did you travel? ___ car.", answer: "By", accept: ["By", "by"] },
+    { id: "l6-13", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "How did you travel?", words: ["How", "did", "you", "travel?"] },
+    /* mixed */
+    { id: "mix-01", lesson: "mix", mode: "mc", prompt: "Which one do you show at the airport?", answer: "passport", options: ["passport", "toothpaste", "envelope"], image: "assets/img/passport.webp" },
+    { id: "mix-02", lesson: "mix", mode: "mc", prompt: "How much ___ do you have? I have a little.", answer: "money", options: ["money", "coins", "suitcases"], image: "assets/img/money.webp" },
+    { id: "mix-03", lesson: "mix", mode: "mc", prompt: "Do you have any sunscreen? Yes, I have ___ sunscreen.", answer: "some", options: ["some", "any", "many"], image: "assets/img/sunscreen.webp" },
+    { id: "mix-04", lesson: "mix", mode: "mc", prompt: "Which word ends with /ɪd/?", answer: "waited", options: ["waited", "walked", "showed"] },
+    { id: "mix-05", lesson: "mix", mode: "mc", prompt: "First, we walked to the gate. ___, we got on the plane.", answer: "Then", options: ["Then", "Dear", "Love"] },
+    { id: "mix-06", lesson: "mix", mode: "mc", prompt: "Which one is right?", answer: "How much luggage do you have?", options: ["How much luggage do you have?", "How many luggage do you have?", "How much luggages do you have?"], image: "assets/img/luggage.webp" },
+  ];
 
   window.PEA_UNIT = {
     meta: { id: "ff4-unit8-gate-8", title: "Gate 8", titleWords: ["Gate", "8"], course: "Family and Friends 4 · Unit 8", unit: "How much time do we have?",
@@ -533,6 +521,6 @@
       how: "Answer to get the next stamp.",
       cheerAll: "Have a good flight!", cheerSome: "Keep going!",
     },
-    questions: Q,
+    questions: QUESTIONS,
   };
 })();

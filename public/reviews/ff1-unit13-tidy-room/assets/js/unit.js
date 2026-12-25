@@ -1,7 +1,7 @@
 /* Rosy’s Tidy Room, Family and Friends 1 Unit 13 “Clean up!” (Cali Book 1, Student Book pages 104–109).
    The unit's content (window.PEA_UNIT), read by ../_kit/review-kit.js and drawn by assets/js/tidy.js.
-   Most pictures under assets/img/ are the finished Cali Book 1 Unit 13 artwork; the number cards are drawn for this page;
-   a few are still placeholders. ART-PROMPTS.md lists every picture and the prompt behind it. */
+   Most pictures under assets/img/ are the finished Cali Book 1 Unit 13 artwork; the number cards are drawn for this page.
+   ART-PROMPTS.md lists every picture and the prompt behind it. */
 (() => {
   const img = (name) => `assets/img/${name}.webp`;
   /* one word: word, Vietnamese, picture, model sentence, its Vietnamese, then extras */
@@ -313,128 +313,116 @@
     },
   ];
 
-  /* ---------- questions ---------- */
-  const Q = [];
-  let n = 0;
-  const qid = (l) => `l${l}-${String(++n).padStart(2, "0")}`;
-  const mc = (l, prompt, answer, options, x = {}) => Q.push({ id: qid(l), lesson: String(l), mode: "mc", prompt, answer, options, ...x });
-  const tf = (l, prompt, answer, x = {}) => Q.push({ id: qid(l), lesson: String(l), mode: "tf", prompt: `True or False: ${prompt}`, answer, options: ["True", "False"], ...x });
-  const bl = (l, prompt, answer, accept, x = {}) => Q.push({ id: qid(l), lesson: String(l), mode: "blank", prompt, answer, accept: accept || [answer], ...x });
-  const sc = (l, prompt, answer, x = {}) => Q.push({ id: qid(l), lesson: String(l), mode: "scramble", prompt, answer, words: answer.split(" "), ...x });
-
-  /* Lesson 1: words and the story */
-  mc(1, "What is it?", "rug", ["rug", "bed", "shelf"], { image: img("rug"), hint: "It is on the floor." });
-  mc(1, "What is it?", "bed", ["bed", "cabinet", "pillow"], { image: img("bed"), hint: "You sleep in it." });
-  mc(1, "What is it?", "cabinet", ["cabinet", "shelf", "rug"], { image: img("cabinet"), hint: "It has two doors." });
-  mc(1, "What is it?", "shelf", ["shelf", "bed", "blanket"], { image: img("shelf"), hint: "You put books on it." });
-  mc(1, "What is it?", "pillow", ["pillow", "blanket", "rug"], { image: img("pillow"), hint: "Your head is on it in bed." });
-  mc(1, "What is it?", "blanket", ["blanket", "pillow", "cabinet"], { image: img("blanket"), hint: "It keeps you warm in bed." });
-  mc(1, "Where’s the doll?", "on the rug", ["on the rug", "on the bed", "in the kitchen"], { image: img("story-1"), hint: "Read Grandma’s line in picture 1." });
-  mc(1, "Where are the books?", "under the bed", ["under the bed", "on the shelf", "on the rug"], { image: img("story-1"), hint: "Read picture 1 again." });
-  mc(1, "What does Rosy say?", "Sorry. I can clean up.", ["Sorry. I can clean up.", "Do you like my hat?", "Good job."], { image: img("story-1") });
-  mc(1, "Who makes a mess in the kitchen?", "Billy", ["Billy", "Rosy", "Grandma"], { image: img("story-4"), hint: "Look at picture 4." });
-  tf(1, "Grandma says, “Good girl, Rosy.”", "True", { image: img("story-2") });
-  tf(1, "The kitchen is clean.", "False", { image: img("story-4"), hint: "Look at the pots on the floor." });
-  tf(1, "Billy has a saucepan on his head.", "True", { image: img("story-4") });
-  bl(1, "Sorry. I can clean ___.", "up", ["up"], { image: img("story-inset") });
-  sc(1, "Put the words in order.", "There are books under the bed.", { image: img("books-bed") });
-
-  /* Lesson 2: There’s / There are */
-  mc(2, "___ a blanket.", "There’s", ["There’s", "There are"], { image: img("a-blanket"), hint: "One blanket." });
-  mc(2, "___ three pillows.", "There are", ["There are", "There’s"], { image: img("three-pillows"), hint: "Three pillows: more than one." });
-  mc(2, "___ a cabinet.", "There’s", ["There’s", "There are"], { image: img("a-cabinet") });
-  mc(2, "___ two beds.", "There are", ["There are", "There’s"], { image: img("two-beds") });
-  mc(2, "___ two rugs.", "There are", ["There are", "There’s"], { image: img("two-rugs") });
-  mc(2, "___ a shelf.", "There’s", ["There’s", "There are"], { image: img("a-shelf") });
-  mc(2, "How many pillows?", "There are three pillows.", ["There are three pillows.", "There’s one pillow.", "There are two pillows."], { image: img("three-pillows") });
-  mc(2, "How many blankets?", "There’s one blanket.", ["There’s one blanket.", "There are two blankets.", "There are three blankets."], { image: img("a-blanket") });
-  mc(2, "There are three ___ under the bed.", "books", ["books", "book"], { image: img("books-bed"), hint: "Three: add s." });
-  tf(2, "There’s a doll on the rug.", "True", { image: img("doll-rug") });
-  tf(2, "There are four books under the bed.", "False", { image: img("books-bed"), hint: "Count the books." });
-  tf(2, "There are two rugs.", "True", { image: img("two-rugs") });
-  bl(2, "There ___ two beds.", "are", ["are"], { image: img("two-beds") });
-  bl(2, "How ___ rugs? There are two rugs.", "many", ["many"], { image: img("two-rugs") });
-  sc(2, "Put the words in order.", "There’s a doll on the rug.", { image: img("doll-rug") });
-
-  /* Lesson 3: numbers 11–20 and the song */
-  mc(3, "What number is it?", "eleven", ["eleven", "seven", "twelve"], { image: img("n11") });
-  mc(3, "What number is it?", "thirteen", ["thirteen", "thirty", "three"], { image: img("n13") });
-  mc(3, "What number is it?", "fifteen", ["fifteen", "fifty", "five"], { image: img("n15") });
-  mc(3, "What number is it?", "eighteen", ["eighteen", "eighty", "eight"], { image: img("n18") });
-  mc(3, "What number is it?", "twenty", ["twenty", "twelve", "two"], { image: img("n20") });
-  mc(3, "Eleven, twelve, ___", "thirteen", ["thirteen", "fourteen", "twenty"], { hint: "Count on one." });
-  mc(3, "Sixteen, ___, eighteen", "seventeen", ["seventeen", "fifteen", "nineteen"]);
-  mc(3, "There are ten in the bed. Two more get in. How many now?", "twelve", ["twelve", "eleven", "twenty"], { image: img("teddies"), hint: "Ten and two." });
-  mc(3, "What does the little one say?", "Two more, two more.", ["Two more, two more.", "Good job.", "Clean up!"], { image: img("teddies") });
-  tf(3, "Nineteen comes after twenty.", "False", { hint: "Nineteen, twenty." });
-  tf(3, "Fourteen is 14.", "True", { image: img("n14") });
-  tf(3, "At the end of the song there are twenty in the bed.", "True", { image: img("teddies") });
-  bl(3, "Nineteen, ___! Help!", "twenty", ["twenty", "20"], { image: img("n20") });
-  bl(3, "There are ten in the ___.", "bed", ["bed"], { image: img("teddies") });
-  sc(3, "Put the words in order.", "There are twelve in the bed.", { image: img("teddies") });
-
-  /* Lesson 4: short i */
-  mc(4, "What is it?", "pig", ["pig", "pin", "fig"], { image: img("pig") });
-  mc(4, "What is it?", "fig", ["fig", "pig", "big"], { image: img("fig") });
-  mc(4, "What is it?", "pin", ["pin", "pen", "pig"], { image: img("pin"), hint: "i in the middle." });
-  mc(4, "What is it?", "pen", ["pen", "pin", "pig"], { image: img("pen"), hint: "e in the middle." });
-  mc(4, "Which word has i in the middle?", "big", ["big", "bed", "pen"]);
-  mc(4, "Which word has i in the middle?", "fig", ["fig", "red", "ten"]);
-  mc(4, "Keep the big ___.", "pin", ["pin", "pen", "pig"], { image: img("big") });
-  mc(4, "Give the fig to a ___.", "pig", ["pig", "pin", "big"], { image: img("chant") });
-  mc(4, "What does the pig have?", "a pin", ["a pin", "a pen", "a fig"], { image: img("pig"), hint: "Follow the i sounds." });
-  tf(4, "Pig and pin have the same middle sound.", "True");
-  tf(4, "Pen has i in the middle.", "False", { image: img("pen"), hint: "p-e-n." });
-  bl(4, "A big, big ___ and a big, big fig.", "pin", ["pin"], { image: img("big") });
-  bl(4, "p _ g: which letter is missing?", "i", ["i"], { image: img("pig") });
-  sc(4, "Put the words in order.", "Give the fig to a pig.", { image: img("chant") });
-
-  /* Lesson 5: Jamie’s Star Letter (reading) */
-  const letterText = "There is a bed in my bedroom. There are lots of soccer balls on my blanket and pillow. There is a bookshelf. I have twelve books on my shelf. Four books are about soccer. My clothes are in my cabinet. I have lots of toys and a big toy box. There is a blue rug next to my bed.";
-  mc(5, "What is it?", "toy box", ["toy box", "bookshelf", "cabinet"], { image: img("toy-box") });
-  mc(5, "What is it?", "bookshelf", ["bookshelf", "toy box", "rug"], { image: img("bookshelf") });
-  mc(5, "What is it?", "soccer ball", ["soccer ball", "doll", "pillow"], { image: img("soccer-ball") });
-  mc(5, "How many books does Jamie have?", "twelve", ["twelve", "twenty", "four"], { passage: letterText, hint: "I have twelve books on my shelf." });
-  mc(5, "How many books are about soccer?", "four", ["four", "twelve", "two"], { passage: letterText });
-  mc(5, "Where are Jamie’s clothes?", "in his cabinet", ["in his cabinet", "on his bed", "in his toy box"], { passage: letterText });
-  mc(5, "What color is Jamie’s rug?", "blue", ["blue", "red", "green"], { passage: letterText });
-  mc(5, "How old is Jamie?", "seven", ["seven", "eleven", "twelve"], { image: img("jamie"), hint: "From Jamie (age 7)." });
-  tf(5, "There are photos on his blanket.", "False", { image: img("jamie-room"), hint: "There are soccer balls on his blanket." });
-  tf(5, "Jamie has twenty books.", "False", { passage: letterText });
-  tf(5, "He has lots of toys.", "True", { passage: letterText });
-  tf(5, "Jamie has two cabinets.", "False", { image: img("jamie-room") });
-  tf(5, "There are soccer balls on the rug.", "True", { image: img("jamie-room") });
-  tf(5, "He likes his bedroom.", "True", { hint: "I like my bedroom and I like soccer!" });
-  bl(5, "There ___ lots of toys.", "are", ["are"], { image: img("toys") });
-  sc(5, "Put the words in order.", "I have twelve books on my shelf.", { image: img("bookshelf") });
-
-  /* Lesson 6: where is it? (listening, speaking, writing) */
-  mc(6, "What is it?", "teddy bear", ["teddy bear", "doll", "bag"], { image: img("teddy-bear") });
-  mc(6, "What are they?", "shoes", ["shoes", "socks", "books"], { image: img("shoes") });
-  mc(6, "What is it?", "T-shirt", ["T-shirt", "bag", "blanket"], { image: img("t-shirt"), speak: "T shirt" });
-  mc(6, "What is it?", "bag", ["bag", "ball", "book"], { image: img("bag") });
-  mc(6, "Where’s the teddy bear?", "It’s on the bed.", ["It’s on the bed.", "It’s under the bed.", "They’re on the rug."], { image: img("bedroom-a"), hint: "Look at picture A." });
-  mc(6, "Where are the shoes?", "They’re on the rug.", ["They’re on the rug.", "It’s on the rug.", "They’re on the bed."], { image: img("bedroom-b"), hint: "Many things: They’re." });
-  mc(6, "___ the shoes?", "Where are", ["Where are", "Where’s"], { image: img("shoes") });
-  mc(6, "___ the bag?", "Where’s", ["Where’s", "Where are"], { image: img("bag") });
-  mc(6, "Where’s my pillow ___", "?", ["?", "."], { hint: "It is a question." });
-  mc(6, "It’s on your cabinet ___", ".", [".", "?"], { hint: "It is an answer." });
-  mc(6, "Is it in the kitchen ___", "?", ["?", "."]);
-  mc(6, "There are lots of toys ___", ".", [".", "?"]);
-  tf(6, "In picture B, the ball is under the bed.", "True", { image: img("bedroom-b") });
-  tf(6, "In picture A, the bag is on the bed.", "False", { image: img("bedroom-a"), hint: "Look under the table." });
-  bl(6, "Where are the shoes? ___ on the rug.", "They’re", ["They’re", "They're", "They are"], { image: img("shoes") });
-  sc(6, "Put the words in order.", "Where’s the teddy bear?", { image: img("teddy-bear") });
-
-  /* mixed */
-  mc("mix", "___ a pillow on the bed.", "There’s", ["There’s", "There are"], { image: img("pillow") });
-  mc("mix", "How many are in the bed at the end of the song?", "twenty", ["twenty", "twelve", "ten"], { image: img("teddies") });
-  tf("mix", "Rosy cleans up her bedroom.", "True", { image: img("story-2") });
-  mc("mix", "Which word has i in the middle?", "pin", ["pin", "pen", "bed"]);
-
   const L = (id) => lessons.find((x) => x.id === id);
   /* the twelve things to put away in the big review: [lesson, word index] */
   const tidyIds = [["1", 0], ["1", 1], ["1", 2], ["1", 3], ["1", 4], ["1", 5], ["2", 0], ["2", 1], ["4", 0], ["4", 1], ["4", 2], ["3", 9]];
+
+  /* ---------- questions: one per line. Any question about a reading or a story carries its text in `passage` ---------- */
+  const QUESTIONS = [
+    /* lesson 1 */
+    { id: "l1-01", lesson: "1", mode: "mc", prompt: "What is it?", answer: "rug", options: ["rug", "bed", "shelf"], image: "assets/img/rug.webp", hint: "It is on the floor." },
+    { id: "l1-02", lesson: "1", mode: "mc", prompt: "What is it?", answer: "bed", options: ["bed", "cabinet", "pillow"], image: "assets/img/bed.webp", hint: "You sleep in it." },
+    { id: "l1-03", lesson: "1", mode: "mc", prompt: "What is it?", answer: "cabinet", options: ["cabinet", "shelf", "rug"], image: "assets/img/cabinet.webp", hint: "It has two doors." },
+    { id: "l1-04", lesson: "1", mode: "mc", prompt: "What is it?", answer: "shelf", options: ["shelf", "bed", "blanket"], image: "assets/img/shelf.webp", hint: "You put books on it." },
+    { id: "l1-05", lesson: "1", mode: "mc", prompt: "What is it?", answer: "pillow", options: ["pillow", "blanket", "rug"], image: "assets/img/pillow.webp", hint: "Your head is on it in bed." },
+    { id: "l1-06", lesson: "1", mode: "mc", prompt: "What is it?", answer: "blanket", options: ["blanket", "pillow", "cabinet"], image: "assets/img/blanket.webp", hint: "It keeps you warm in bed." },
+    { id: "l1-07", lesson: "1", mode: "mc", prompt: "Where’s the doll?", passage: "Grandma: Look, there’s a doll on the rug. There are books under the bed. Rosy: Sorry. I can clean up.", answer: "on the rug", options: ["on the rug", "on the bed", "in the kitchen"], hint: "Read Grandma’s line in picture 1." },
+    { id: "l1-08", lesson: "1", mode: "mc", prompt: "Where are the books?", passage: "Grandma: Look, there’s a doll on the rug. There are books under the bed. Rosy: Sorry. I can clean up.", answer: "under the bed", options: ["under the bed", "on the shelf", "on the rug"], hint: "Read picture 1 again." },
+    { id: "l1-09", lesson: "1", mode: "mc", prompt: "What does Rosy say she can do?", passage: "Grandma: Look, there’s a doll on the rug. There are books under the bed. Rosy: Sorry. I can clean up.", answer: "clean up", options: ["clean up", "make a hat", "cook"], image: "assets/img/story-1.webp", hint: "I can …" },
+    { id: "l1-10", lesson: "1", mode: "mc", prompt: "Where is Billy?", passage: "Grandma: Now the apartment is clean. Rosy: No, it isn’t, Grandma. Look in the kitchen. Billy: Do you like my hat? Grandma: Oh, Billy!", answer: "in the kitchen", options: ["in the kitchen", "on the bed", "under the rug"], image: "assets/img/story-4.webp", hint: "Read what Rosy says." },
+    { id: "l1-11", lesson: "1", mode: "tf", prompt: "True or False: Grandma says, “Good girl, Rosy.”", passage: "Rosy: Look, Grandma. Grandma: Good girl, Rosy. Good job.", answer: "True", options: ["True", "False"], image: "assets/img/story-2.webp" },
+    { id: "l1-12", lesson: "1", mode: "tf", prompt: "True or False: Grandma thinks the apartment is clean.", passage: "Grandma: Now the apartment is clean. Rosy: No, it isn’t, Grandma. Look in the kitchen.", answer: "True", image: "assets/img/story-4.webp", hint: "Read what Grandma says." },
+    { id: "l1-13", lesson: "1", mode: "tf", prompt: "True or False: Billy has a hat.", passage: "Billy: Do you like my hat? Grandma: Oh, Billy!", answer: "True", image: "assets/img/story-4.webp", hint: "Do you like my …?" },
+    { id: "l1-14", lesson: "1", mode: "blank", prompt: "Sorry. I can clean ___.", answer: "up", accept: ["up"], image: "assets/img/story-inset.webp" },
+    { id: "l1-15", lesson: "1", mode: "scramble", prompt: "Put the words in order.", answer: "There are books under the bed.", words: ["There", "are", "books", "under", "the", "bed."], image: "assets/img/books-bed.webp" },
+    /* lesson 2 */
+    { id: "l2-16", lesson: "2", mode: "mc", prompt: "___ a blanket.", answer: "There’s", options: ["There’s", "There are"], image: "assets/img/a-blanket.webp", hint: "One blanket." },
+    { id: "l2-17", lesson: "2", mode: "mc", prompt: "___ three pillows.", answer: "There are", options: ["There are", "There’s"], image: "assets/img/three-pillows.webp", hint: "Three pillows: more than one." },
+    { id: "l2-18", lesson: "2", mode: "mc", prompt: "___ a cabinet.", answer: "There’s", options: ["There’s", "There are"], image: "assets/img/a-cabinet.webp" },
+    { id: "l2-19", lesson: "2", mode: "mc", prompt: "___ two beds.", answer: "There are", options: ["There are", "There’s"], image: "assets/img/two-beds.webp" },
+    { id: "l2-20", lesson: "2", mode: "mc", prompt: "___ two rugs.", answer: "There are", options: ["There are", "There’s"], image: "assets/img/two-rugs.webp" },
+    { id: "l2-21", lesson: "2", mode: "mc", prompt: "___ a shelf.", answer: "There’s", options: ["There’s", "There are"], image: "assets/img/a-shelf.webp" },
+    { id: "l2-22", lesson: "2", mode: "mc", prompt: "How many pillows?", answer: "There are three pillows.", options: ["There are three pillows.", "There’s one pillow.", "There are two pillows."], image: "assets/img/three-pillows.webp" },
+    { id: "l2-23", lesson: "2", mode: "mc", prompt: "How many blankets?", answer: "There’s one blanket.", options: ["There’s one blanket.", "There are two blankets.", "There are three blankets."], image: "assets/img/a-blanket.webp" },
+    { id: "l2-24", lesson: "2", mode: "mc", prompt: "There are three ___ under the bed.", answer: "books", options: ["books", "book"], image: "assets/img/books-bed.webp", hint: "Three: add s." },
+    { id: "l2-25", lesson: "2", mode: "tf", prompt: "True or False: There’s a doll on the rug.", answer: "True", options: ["True", "False"], image: "assets/img/doll-rug.webp" },
+    { id: "l2-26", lesson: "2", mode: "tf", prompt: "True or False: There are four books under the bed.", answer: "False", options: ["True", "False"], image: "assets/img/books-bed.webp", hint: "Count the books." },
+    { id: "l2-27", lesson: "2", mode: "tf", prompt: "True or False: There are two rugs.", answer: "True", options: ["True", "False"], image: "assets/img/two-rugs.webp" },
+    { id: "l2-28", lesson: "2", mode: "blank", prompt: "There ___ two beds.", answer: "are", accept: ["are"], image: "assets/img/two-beds.webp" },
+    { id: "l2-29", lesson: "2", mode: "blank", prompt: "How ___ rugs? There are two rugs.", answer: "many", accept: ["many"], image: "assets/img/two-rugs.webp" },
+    { id: "l2-30", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "There’s a doll on the rug.", words: ["There’s", "a", "doll", "on", "the", "rug."], image: "assets/img/doll-rug.webp" },
+    /* lesson 3 */
+    { id: "l3-31", lesson: "3", mode: "mc", prompt: "What number is it?", answer: "eleven", options: ["eleven", "seven", "twelve"], image: "assets/img/n11.webp" },
+    { id: "l3-32", lesson: "3", mode: "mc", prompt: "What number is it?", answer: "thirteen", options: ["thirteen", "thirty", "three"], image: "assets/img/n13.webp" },
+    { id: "l3-33", lesson: "3", mode: "mc", prompt: "What number is it?", answer: "fifteen", options: ["fifteen", "fifty", "five"], image: "assets/img/n15.webp" },
+    { id: "l3-34", lesson: "3", mode: "mc", prompt: "What number is it?", answer: "eighteen", options: ["eighteen", "eighty", "eight"], image: "assets/img/n18.webp" },
+    { id: "l3-35", lesson: "3", mode: "mc", prompt: "What number is it?", answer: "twenty", options: ["twenty", "twelve", "two"], image: "assets/img/n20.webp" },
+    { id: "l3-36", lesson: "3", mode: "mc", prompt: "Eleven, twelve, ___", answer: "thirteen", options: ["thirteen", "fourteen", "twenty"], hint: "Count on one." },
+    { id: "l3-37", lesson: "3", mode: "mc", prompt: "Sixteen, ___, eighteen", answer: "seventeen", options: ["seventeen", "fifteen", "nineteen"] },
+    { id: "l3-38", lesson: "3", mode: "mc", prompt: "There are ten in the bed. Two more get in. How many now?", passage: "There are ten in the bed, and the little one says, “Two more, two more.” Two more get in.", answer: "twelve", options: ["twelve", "eleven", "twenty"], hint: "Ten and two." },
+    { id: "l3-39", lesson: "3", mode: "mc", prompt: "What does the little one say?", passage: "And the little one says, “Two more, two more.”", answer: "Two more, two more.", options: ["Two more, two more.", "Good job.", "Clean up!"], image: "assets/img/teddies.webp", hint: "Read the last words." },
+    { id: "l3-40", lesson: "3", mode: "tf", prompt: "True or False: Twenty comes after nineteen.", answer: "True", hint: "18, 19, 20" },
+    { id: "l3-41", lesson: "3", mode: "tf", prompt: "True or False: Fourteen is 14.", answer: "True", options: ["True", "False"], image: "assets/img/n14.webp" },
+    { id: "l3-42", lesson: "3", mode: "mc", prompt: "There are eighteen in the bed. Two more get in. How many now?", answer: "twenty", options: ["twenty", "nineteen", "twelve"], image: "assets/img/teddies.webp", hint: "18 + 2" },
+    { id: "l3-43", lesson: "3", mode: "blank", prompt: "Eighteen, nineteen, ___", answer: "twenty", accept: ["twenty"], hint: "18, 19, 20" },
+    { id: "l3-44", lesson: "3", mode: "blank", prompt: "You sleep in a ___.", answer: "bed", accept: ["bed"] },
+    { id: "l3-45", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "There are twelve in the bed.", words: ["There", "are", "twelve", "in", "the", "bed."], image: "assets/img/teddies.webp" },
+    /* lesson 4 */
+    { id: "l4-46", lesson: "4", mode: "mc", prompt: "What is it?", answer: "pig", options: ["pig", "pin", "fig"], image: "assets/img/pig.webp" },
+    { id: "l4-47", lesson: "4", mode: "mc", prompt: "What is it?", answer: "fig", options: ["fig", "pig", "big"], image: "assets/img/fig.webp" },
+    { id: "l4-48", lesson: "4", mode: "mc", prompt: "What is it?", answer: "pin", options: ["pin", "pen", "pig"], image: "assets/img/pin.webp", hint: "i in the middle." },
+    { id: "l4-49", lesson: "4", mode: "mc", prompt: "What is it?", answer: "pen", options: ["pen", "pin", "pig"], image: "assets/img/pen.webp", hint: "e in the middle." },
+    { id: "l4-50", lesson: "4", mode: "mc", prompt: "Which word has i in the middle?", answer: "big", options: ["big", "bed", "pen"] },
+    { id: "l4-51", lesson: "4", mode: "mc", prompt: "Which word has i in the middle?", answer: "fig", options: ["fig", "red", "ten"] },
+    { id: "l4-52", lesson: "4", mode: "mc", prompt: "This ball is not little. It’s ___.", answer: "big", options: ["big", "pig", "pin"], image: "assets/img/big.webp" },
+    { id: "l4-53", lesson: "4", mode: "mc", prompt: "Who gets the fig?", passage: "Keep the big pin. Give the fig to a pig.", answer: "a pig", options: ["a pig", "a pin", "a doll"], image: "assets/img/chant.webp", hint: "Give the fig to …" },
+    { id: "l4-54", lesson: "4", mode: "mc", prompt: "A pig has a pin. Which two words have i in the middle?", answer: "pig and pin", options: ["pig and pin", "pig and pen", "pin and pan"], image: "assets/img/pig.webp", hint: "p-i-g" },
+    { id: "l4-55", lesson: "4", mode: "mc", prompt: "Which word sounds like pig?", answer: "big", options: ["big", "pen", "pot"], hint: "p-ig, b-ig", image: "assets/img/pig.webp" },
+    { id: "l4-56", lesson: "4", mode: "tf", prompt: "True or False: Pen has i in the middle.", answer: "False", options: ["True", "False"], image: "assets/img/pen.webp", hint: "p-e-n." },
+    { id: "l4-57", lesson: "4", mode: "blank", prompt: "Pink and round, it says oink! It’s a ___.", answer: "pig", accept: ["pig"], hint: "It lives on a farm." },
+    { id: "l4-58", lesson: "4", mode: "blank", prompt: "p _ g: which letter is missing?", answer: "i", accept: ["i"], image: "assets/img/pig.webp" },
+    { id: "l4-59", lesson: "4", mode: "scramble", prompt: "Put the words in order.", answer: "Give the fig to a pig.", words: ["Give", "the", "fig", "to", "a", "pig."], image: "assets/img/chant.webp" },
+    /* lesson 5 */
+    { id: "l5-60", lesson: "5", mode: "mc", prompt: "What is it?", answer: "toy box", options: ["toy box", "bookshelf", "cabinet"], image: "assets/img/toy-box.webp" },
+    { id: "l5-61", lesson: "5", mode: "mc", prompt: "What is it?", answer: "bookshelf", options: ["bookshelf", "toy box", "rug"], image: "assets/img/bookshelf.webp" },
+    { id: "l5-62", lesson: "5", mode: "mc", prompt: "What is it?", answer: "soccer ball", options: ["soccer ball", "doll", "pillow"], image: "assets/img/soccer-ball.webp" },
+    { id: "l5-63", lesson: "5", mode: "mc", prompt: "How many books does Jamie have?", passage: "There is a bookshelf. I have twelve books on my shelf. Four books are about soccer. My clothes are in my cabinet.", answer: "twelve", options: ["twelve", "twenty", "four"], hint: "Find the word books." },
+    { id: "l5-64", lesson: "5", mode: "mc", prompt: "How many books are about soccer?", passage: "There is a bookshelf. I have twelve books on my shelf. Four books are about soccer. My clothes are in my cabinet.", answer: "four", options: ["four", "twelve", "two"] },
+    { id: "l5-65", lesson: "5", mode: "mc", prompt: "Where are Jamie’s clothes?", passage: "There is a bookshelf. I have twelve books on my shelf. Four books are about soccer. My clothes are in my cabinet.", answer: "in his cabinet", options: ["in his cabinet", "on his bed", "in his toy box"] },
+    { id: "l5-66", lesson: "5", mode: "mc", prompt: "What color is Jamie’s rug?", passage: "There is a blue rug next to my bed. There are soccer balls on my rug, too! I like my bedroom and I like soccer! Bye! From Jamie (age 7)", answer: "blue", options: ["blue", "red", "green"] },
+    { id: "l5-67", lesson: "5", mode: "mc", prompt: "How old is Jamie?", passage: "There is a blue rug next to my bed. There are soccer balls on my rug, too! I like my bedroom and I like soccer! Bye! From Jamie (age 7)", answer: "seven", options: ["seven", "eleven", "twelve"], image: "assets/img/jamie.webp", hint: "From Jamie (age 7)." },
+    { id: "l5-68", lesson: "5", mode: "tf", prompt: "True or False: There are soccer balls on his blanket.", passage: "Dear Junior Magazine, This is a picture of my bedroom. There is a bed in my bedroom. There are lots of soccer balls on my blanket and pillow.", answer: "True", image: "assets/img/jamie-room.webp", hint: "Read the last sentence." },
+    { id: "l5-69", lesson: "5", mode: "tf", prompt: "True or False: Jamie has twenty books.", passage: "There is a bookshelf. I have twelve books on my shelf. Four books are about soccer. My clothes are in my cabinet.", answer: "False", options: ["True", "False"] },
+    { id: "l5-70", lesson: "5", mode: "tf", prompt: "True or False: He has lots of toys.", passage: "My favorite clothes are my red shorts and red T-shirt for soccer. I have lots of toys and a big toy box.", answer: "True", options: ["True", "False"] },
+    { id: "l5-71", lesson: "5", mode: "tf", prompt: "True or False: Jamie’s favorite clothes are blue.", passage: "My favorite clothes are my red shorts and red T-shirt for soccer. I have lots of toys and a big toy box.", answer: "False", image: "assets/img/jamie-room.webp", hint: "Read the first sentence." },
+    { id: "l5-72", lesson: "5", mode: "tf", prompt: "True or False: There are soccer balls on the rug.", passage: "There is a blue rug next to my bed. There are soccer balls on my rug, too! I like my bedroom and I like soccer! Bye! From Jamie (age 7)", answer: "True", options: ["True", "False"], image: "assets/img/jamie-room.webp" },
+    { id: "l5-73", lesson: "5", mode: "tf", prompt: "True or False: He likes his bedroom.", passage: "There is a blue rug next to my bed. There are soccer balls on my rug, too! I like my bedroom and I like soccer! Bye! From Jamie (age 7)", answer: "True", options: ["True", "False"], hint: "I like my bedroom and I like soccer!" },
+    { id: "l5-74", lesson: "5", mode: "blank", prompt: "There ___ lots of toys.", answer: "are", accept: ["are"], image: "assets/img/toys.webp" },
+    { id: "l5-75", lesson: "5", mode: "scramble", prompt: "Put the words in order.", answer: "I have twelve books on my shelf.", words: ["I", "have", "twelve", "books", "on", "my", "shelf."], image: "assets/img/bookshelf.webp" },
+    { id: "l5-76", lesson: "5", mode: "mc", prompt: "What does Jamie like very much?", passage: "There is a bookshelf. I have twelve books on my shelf. Four books are about soccer. My clothes are in my cabinet. My favorite clothes are my red shorts and red T-shirt for soccer. I have lots of toys and a big toy box. There is a blue rug next to my bed. There are soccer balls on my rug, too! I like my bedroom and I like soccer! Bye! From Jamie (age 7)", answer: "soccer", options: ["soccer", "dolls", "fish"], hint: "Look for a word you see many times." },
+    /* lesson 6 */
+    { id: "l6-76", lesson: "6", mode: "mc", prompt: "What is it?", answer: "teddy bear", options: ["teddy bear", "doll", "bag"], image: "assets/img/teddy-bear.webp" },
+    { id: "l6-77", lesson: "6", mode: "mc", prompt: "What are they?", answer: "shoes", options: ["shoes", "socks", "books"], image: "assets/img/shoes.webp" },
+    { id: "l6-78", lesson: "6", mode: "mc", prompt: "What is it?", answer: "T-shirt", options: ["T-shirt", "bag", "blanket"], image: "assets/img/t-shirt.webp", speak: "T shirt" },
+    { id: "l6-79", lesson: "6", mode: "mc", prompt: "What is it?", answer: "bag", options: ["bag", "ball", "book"], image: "assets/img/bag.webp" },
+    { id: "l6-80", lesson: "6", mode: "mc", prompt: "Where’s the teddy bear?", answer: "It’s on the bed.", options: ["It’s on the bed.", "It’s under the bed.", "They’re on the bed."], image: "assets/img/bedroom-a.webp" },
+    { id: "l6-81", lesson: "6", mode: "mc", prompt: "Where are the shoes?", answer: "They’re on the rug.", options: ["They’re on the rug.", "It’s on the rug.", "They’re on the bed."], image: "assets/img/bedroom-b.webp", hint: "Many things: They’re." },
+    { id: "l6-82", lesson: "6", mode: "mc", prompt: "___ the shoes?", answer: "Where are", options: ["Where are", "Where’s"], image: "assets/img/shoes.webp" },
+    { id: "l6-83", lesson: "6", mode: "mc", prompt: "___ the bag?", answer: "Where’s", options: ["Where’s", "Where are"], image: "assets/img/bag.webp" },
+    { id: "l6-84", lesson: "6", mode: "mc", prompt: "Where’s my pillow ___", answer: "?", options: ["?", "."], hint: "It is a question." },
+    { id: "l6-85", lesson: "6", mode: "mc", prompt: "It’s on your cabinet ___", answer: ".", options: [".", "?"], hint: "It is an answer." },
+    { id: "l6-86", lesson: "6", mode: "mc", prompt: "Is it in the kitchen ___", answer: "?", options: ["?", "."] },
+    { id: "l6-87", lesson: "6", mode: "mc", prompt: "There are lots of toys ___", answer: ".", options: [".", "?"] },
+    { id: "l6-88", lesson: "6", mode: "tf", prompt: "True or False: The ball is under the bed.", answer: "True", image: "assets/img/bedroom-b.webp" },
+    { id: "l6-89", lesson: "6", mode: "tf", prompt: "True or False: The bag is on the bed.", answer: "False", image: "assets/img/bedroom-a.webp" },
+    { id: "l6-90", lesson: "6", mode: "blank", prompt: "Where are the shoes? ___ on the rug.", answer: "They’re", accept: ["They’re", "They're", "They are"], image: "assets/img/shoes.webp" },
+    { id: "l6-91", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "Where’s the teddy bear?", words: ["Where’s", "the", "teddy", "bear?"], image: "assets/img/teddy-bear.webp" },
+    /* mixed */
+    { id: "lmix-92", lesson: "mix", mode: "mc", prompt: "___ a pillow on the bed.", answer: "There’s", options: ["There’s", "There are"], image: "assets/img/pillow.webp" },
+    { id: "lmix-93", lesson: "mix", mode: "mc", prompt: "There are nineteen in the bed. One more gets in. How many now?", answer: "twenty", options: ["twenty", "twelve", "eighteen"], image: "assets/img/teddies.webp", hint: "19 + 1" },
+    { id: "lmix-94", lesson: "mix", mode: "tf", prompt: "True or False: Rosy does a good job.", passage: "Grandma: Look, there’s a doll on the rug. There are books under the bed. Rosy: Sorry. I can clean up. Rosy: Look, Grandma. Grandma: Good girl, Rosy. Good job.", answer: "True", image: "assets/img/story-2.webp", hint: "Read what Grandma says." },
+    { id: "lmix-95", lesson: "mix", mode: "mc", prompt: "Which word has i in the middle?", answer: "pin", options: ["pin", "pen", "bed"] },
+  ];
 
   window.PEA_UNIT = {
     meta: { id: "ff1-unit13-tidy-room", title: "Rosy’s Tidy Room", titleWords: ["Rosy’s", "Tidy Room"], course: "Family and Friends 1, Unit 13" },
@@ -475,6 +463,6 @@
       how: "Answer the question. A right answer puts the next thing away.",
       finish: "Rosy’s room is tidy!", cheerAll: "Tidy-up star!", cheerSome: "Good work!",
     },
-    questions: Q,
+    questions: QUESTIONS,
   };
 })();

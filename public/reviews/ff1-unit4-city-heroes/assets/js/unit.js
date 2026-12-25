@@ -1,6 +1,6 @@
 /* City Heroes, Family and Friends 1 (Cali Book 1) Unit 4 “He’s a hero!” (Student Book pages 32–37).
    The unit's content (window.PEA_UNIT), read by ../_kit/review-kit.js and drawn by assets/js/citymap.js.
-   Every picture under assets/img/ is a blank placeholder for now: ART-PROMPTS.md has the prompt for each one.
+   The pictures under assets/img/ are the finished artwork: ART-PROMPTS.md has the prompt for each one.
    Source: the PEA lesson guide (public/Lesson-Guide.csv, Book 1 Unit 4): people and jobs (teacher, student, cook, firefighter,
    pilot); He’s / She’s + a job, Is he / she …? Yes or no; the song “Two kind doctors” (doctor, police officer, farmer, mailman,
    zookeeper); initial m, n, o, p (mom, nurse, orange, pen); Milly’s family and what her parents do; listening for people and
@@ -13,11 +13,6 @@
   /* one word card: word, Vietnamese, picture, model sentence, its Vietnamese, then extras */
   /* extras may hold zoom: [x %, y %, scale], where the presentation's close-up aims (the part the class can guess from) */
   const w = (word, vi, image, model, modelVi, extra = {}) => ({ word, vi, image: img(image), model, modelVi, ...extra });
-  /* questions: multiple choice, true/false, typed, scramble */
-  const mc = (id, lesson, prompt, answer, options, image, extra = {}) => ({ id, lesson, mode: "mc", prompt, answer, options, ...(image ? { image: img(image) } : {}), ...extra });
-  const tf = (id, lesson, prompt, answer, image, extra = {}) => ({ id, lesson, mode: "tf", prompt: `True or False: ${prompt}`, answer, ...(image ? { image: img(image) } : {}), ...extra });
-  const bl = (id, lesson, prompt, answer, accept, image, extra = {}) => ({ id, lesson, mode: "blank", prompt, answer, accept, ...(image ? { image: img(image) } : {}), ...extra });
-  const sc = (id, lesson, answer, extra = {}) => ({ id, lesson, mode: "scramble", prompt: "Put the words in order.", answer, words: answer.split(" "), ...extra });
 
   const colors = { deep: "#101841", accent1: "#f5b82e", accent2: "#3f62d9", accent3: "#f4a582", accent4: "#c7402d", mint: "#8fd0c1", paper: "#f7f0e1", ink: "#101841" };
 
@@ -359,115 +354,6 @@
     },
   ];
 
-  const questions = [
-    /* Lesson 1 */
-    mc("l1-01", "1", "Who is she?", "teacher", ["teacher", "cook", "pilot"], "teacher"),
-    mc("l1-02", "1", "Who is he?", "student", ["student", "firefighter", "pilot"], "student"),
-    mc("l1-03", "1", "Who is she?", "cook", ["teacher", "cook", "student"], "cook"),
-    mc("l1-04", "1", "Who is he?", "firefighter", ["pilot", "cook", "firefighter"], "firefighter"),
-    mc("l1-05", "1", "Who is he?", "pilot", ["pilot", "teacher", "student"], "pilot"),
-    tf("l1-06", "1", "Miss Lee is a teacher.", "True", "story-1"),
-    tf("l1-07", "1", "The man with the suitcase is a teacher.", "False", "story-2", { hint: "Tim says: He’s a pilot." }),
-    tf("l1-08", "1", "The woman in the café is a cook.", "True", "story-3"),
-    tf("l1-09", "1", "Billy’s ball is in the tree.", "True", "story-4"),
-    mc("l1-10", "1", "Who gets Billy’s ball?", "a firefighter", ["a firefighter", "a pilot", "a cook"], "story-4"),
-    mc("l1-11", "1", "Billy: Thank you! He’s a ___!", "hero", ["hero", "cook", "student"], "story-5"),
-    mc("l1-12", "1", "Tim: No, he isn’t. He’s a ___.", "pilot", ["pilot", "teacher", "cook"], "story-2"),
-    mc("l1-13", "1", "Tim: Rosy and I are ___!", "students", ["students", "teachers", "pilots"], "story-1"),
-    sc("l1-14", "1", "She’s a teacher."),
-    bl("l1-15", "1", "Oh no! My ___! (quả bóng)", "ball", ["ball"], "story-4"),
-
-    /* Lesson 2 */
-    mc("l2-01", "2", "___ a firefighter. (a man)", "He’s", ["He’s", "She’s", "Is"], "firefighter"),
-    mc("l2-02", "2", "___ a cook. (a woman)", "She’s", ["She’s", "He’s", "Is"], "cook"),
-    mc("l2-03", "2", "He’s ___ pilot.", "a", ["a", "is", "he"], "pilot"),
-    mc("l2-04", "2", "___ she a teacher?", "Is", ["Is", "She’s", "He’s"], "teacher"),
-    mc("l2-05", "2", "Is he a student? (✓)", "Yes, he is.", ["Yes, he is.", "No, he isn’t.", "Yes, he’s."], "student"),
-    mc("l2-06", "2", "Is she a pilot? (✗)", "No, she isn’t.", ["No, she isn’t.", "Yes, she is.", "No, she is."], "cook"),
-    mc("l2-07", "2", "Is she a cook? (✓)", "Yes, she is.", ["Yes, she is.", "Yes, he is.", "No, he isn’t."], "cook"),
-    mc("l2-08", "2", "Is he a teacher? No, he isn’t. He’s a ___.", "firefighter", ["firefighter", "teacher", "cook"], "firefighter"),
-    mc("l2-09", "2", "Which one is right?", "She’s a teacher.", ["She’s a teacher.", "She’s teacher.", "She a teacher."], "teacher"),
-    mc("l2-10", "2", "Which one is right?", "Is he a pilot?", ["Is he a pilot?", "He is a pilot?", "Is a pilot he?"], "pilot"),
-    tf("l2-11", "2", "We say he for a woman.", "False", "she", { hint: "A woman is she." }),
-    tf("l2-12", "2", "isn’t = is not", "True"),
-    bl("l2-13", "2", "Is he a pilot? Yes, he ___.", "is", ["is"], "pilot"),
-    sc("l2-14", "2", "Is she a cook?"),
-    sc("l2-15", "2", "No, he isn’t."),
-
-    /* Lesson 3 */
-    mc("l3-01", "3", "Who is she?", "doctor", ["doctor", "farmer", "mailman"], "doctor"),
-    mc("l3-02", "3", "Who is she?", "police officer", ["police officer", "zookeeper", "doctor"], "police-officer"),
-    mc("l3-03", "3", "Who is he?", "farmer", ["mailman", "farmer", "pilot"], "farmer"),
-    mc("l3-04", "3", "Who is he?", "mailman", ["mailman", "police officer", "farmer"], "mailman"),
-    mc("l3-05", "3", "Who is she?", "zookeeper", ["doctor", "zookeeper", "cook"], "zookeeper"),
-    mc("l3-06", "3", "The song is “Two kind ___”.", "doctors", ["doctors", "farmers", "mailmen"], "song"),
-    mc("l3-07", "3", "She’s a police ___.", "officer", ["officer", "man", "keeper"], "police-officer"),
-    mc("l3-08", "3", "Who works with animals at the zoo?", "a zookeeper", ["a zookeeper", "a mailman", "a pilot"], "zookeeper"),
-    mc("l3-09", "3", "Who brings letters?", "a mailman", ["a mailman", "a doctor", "a cook"], "mailman"),
-    tf("l3-10", "3", "A farmer works on a farm.", "True", "farmer"),
-    tf("l3-11", "3", "A doctor flies a plane.", "False", "doctor", { hint: "A pilot flies a plane." }),
-    mc("l3-12", "3", "Is he a farmer? (✓)", "Yes, he is.", ["Yes, he is.", "No, he isn’t.", "Yes, she is."], "farmer"),
-    bl("l3-13", "3", "She’s a ___. (bác sĩ)", "doctor", ["doctor"], "doctor"),
-    sc("l3-14", "3", "He’s a mailman."),
-
-    /* Lesson 4 */
-    mc("l4-01", "4", "Which word starts with m?", "mom", ["mom", "pen", "nurse"], "mom"),
-    mc("l4-02", "4", "Which word starts with n?", "nurse", ["orange", "nurse", "mom"], "nurse"),
-    mc("l4-03", "4", "Which word starts with o?", "orange", ["pen", "mom", "orange"], "orange"),
-    mc("l4-04", "4", "Which word starts with p?", "pen", ["pen", "nurse", "orange"], "pen"),
-    mc("l4-05", "4", "_ urse", "n", ["n", "m", "p"], "nurse"),
-    mc("l4-06", "4", "_ en", "p", ["p", "o", "m"], "pen"),
-    mc("l4-07", "4", "_ om", "m", ["m", "n", "o"], "mom"),
-    mc("l4-08", "4", "_ range", "o", ["o", "p", "n"], "orange"),
-    tf("l4-09", "4", "pilot starts with p.", "True", "pilot"),
-    tf("l4-10", "4", "mailman starts with n.", "False", "mailman", { hint: "mailman starts with m." }),
-    mc("l4-11", "4", "Chant: Mom is a ___ with an orange pen!", "nurse", ["nurse", "doctor", "cook"], "chant"),
-    bl("l4-12", "4", "Type the first letter: _ en (cây bút)", "p", ["p"], "pen"),
-    sc("l4-13", "4", "She’s a nurse."),
-
-    /* Lesson 5 */
-    mc("l5-01", "5", "How old is Milly?", "seven", ["seven", "six", "eight"], "milly"),
-    mc("l5-02", "5", "What’s Milly’s mom’s job?", "doctor", ["doctor", "cook", "teacher"], "milly-mom", { passage: "This is my mom. She’s a doctor. She’s very kind." }),
-    mc("l5-03", "5", "What’s Milly’s dad’s job?", "police officer", ["police officer", "doctor", "pilot"], "milly-dad", { passage: "This is my dad. He isn’t a doctor. He’s a police officer." }),
-    mc("l5-04", "5", "Who is Sam?", "Milly’s brother", ["Milly’s brother", "Milly’s dad", "Milly’s grandpa"], "brother"),
-    mc("l5-05", "5", "Who is a farmer?", "Grandpa", ["Grandpa", "Dad", "Sam"], "grandpa"),
-    tf("l5-06", "5", "Milly’s dad is a doctor.", "False", "milly-dad", { hint: "He isn’t a doctor. He’s a police officer." }),
-    tf("l5-07", "5", "Sam is a student.", "True", "brother"),
-    tf("l5-08", "5", "Milly’s mom is very kind.", "True", "milly-mom"),
-    mc("l5-09", "5", "This is my mom. ___ a doctor.", "She’s", ["She’s", "He’s", "Is"], "milly-mom"),
-    mc("l5-10", "5", "This is my grandpa. ___ a farmer.", "He’s", ["He’s", "She’s", "Is"], "grandpa"),
-    mc("l5-11", "5", "He ___ a doctor. He’s a police officer.", "isn’t", ["isn’t", "is", "’s"], "milly-dad"),
-    bl("l5-12", "5", "I love my ___! (gia đình)", "family", ["family"], "family"),
-    sc("l5-13", "5", "This is my brother."),
-
-    /* Lesson 6 */
-    mc("l6-01", "6", "Who is this?", "a man", ["a man", "a woman", "a girl"], "man"),
-    mc("l6-02", "6", "Who is this?", "a girl", ["a girl", "a boy", "a man"], "girl"),
-    mc("l6-03", "6", "Listen: This is Mr. Fox. ___", "He’s a mailman.", ["He’s a mailman.", "He’s a pilot.", "She’s a doctor."], "mr-fox", { speak: "This is Mr. Fox. Is he a pilot? No, he isn’t. He’s a mailman." }),
-    mc("l6-04", "6", "Listen: Mrs. Bell is a ___.", "doctor", ["doctor", "cook", "zookeeper"], "mrs-bell", { speak: "This is Mrs. Bell. She’s a doctor." }),
-    mc("l6-05", "6", "Listen: Is Mr. Wood a cook?", "Yes, he is.", ["Yes, he is.", "No, he isn’t.", "Yes, she is."], "mr-wood", { speak: "This is Mr. Wood. Is he a cook? Yes, he is." }),
-    mc("l6-06", "6", "Listen: Miss Day is a ___.", "zookeeper", ["zookeeper", "doctor", "pilot"], "miss-day", { speak: "This is Miss Day. She isn’t a doctor. She’s a zookeeper." }),
-    mc("l6-07", "6", "Which one is right?", "He’s a farmer.", ["He’s a farmer.", "he’s a farmer.", "He’s a farmer"], "grandpa"),
-    mc("l6-08", "6", "Which one is right?", "My mom is a nurse.", ["My mom is a nurse.", "my mom is a nurse.", "My mom is a nurse"], "nurse"),
-    mc("l6-09", "6", "A sentence ends with ___.", "a period", ["a period", "a capital letter", "a picture"]),
-    tf("l6-10", "6", "A sentence starts with a capital letter.", "True"),
-    bl("l6-11", "6", "Is she a doctor? Yes, she ___.", "is", ["is"], "mrs-bell"),
-    sc("l6-12", "6", "Is he a pilot?"),
-    sc("l6-13", "6", "My dad is a police officer."),
-
-    /* mixed */
-    mc("mx-01", "mix", "Who flies a plane?", "a pilot", ["a pilot", "a farmer", "a cook"], "pilot"),
-    mc("mx-02", "mix", "Who helps sick people?", "a doctor", ["a doctor", "a mailman", "a student"], "doctor"),
-    mc("mx-03", "mix", "Who cooks food?", "a cook", ["a cook", "a zookeeper", "a firefighter"], "cook"),
-    mc("mx-04", "mix", "Which word starts with p?", "police officer", ["police officer", "mailman", "nurse"], "police-officer"),
-    tf("mx-05", "mix", "A firefighter is a hero.", "True", "firefighter"),
-    sc("mx-06", "mix", "Is she a zookeeper?"),
-    bl("mx-07", "mix", "He’s a ___. (nông dân)", "farmer", ["farmer"], "farmer"),
-    mc("mx-08", "mix", "Is he a mailman? (✗)", "No, he isn’t.", ["No, he isn’t.", "Yes, he is.", "No, she isn’t."], "farmer"),
-    mc("mx-09", "mix", "This is my dad. ___ a teacher.", "He’s", ["He’s", "She’s", "I’m"], "milly-dad"),
-    mc("mx-10", "mix", "Thank you! He’s a ___!", "hero", ["hero", "orange", "pen"], "story-5"),
-  ];
-
   /* the presentation's “Who’s behind the shapes?”: a helper hidden behind the poster's shapes, and the job the class guesses first */
   const guesses = [
     ["pilot", "pilot", "he", "teacher", "phi công"], ["cook", "cook", "she", "cook", "đầu bếp"], ["firefighter", "firefighter", "he", "pilot", "lính cứu hỏa"],
@@ -479,6 +365,110 @@
     a: job === guess ? `Yes, ${p} is. ${He(p)}’s ${art(job)} ${job}!` : `No, ${p} isn’t. ${He(p)}’s ${art(job)} ${job}.`,
     aVi: job === guess ? `Đúng vậy. ${anh(p, job)} là ${jv}!` : `Không phải. ${anh(p, job)} là ${jv}.`,
   }));
+
+  /* ---------- questions: one per line. Any question about a reading or a story carries its text in `passage` ---------- */
+  const QUESTIONS = [
+    /* lesson 1 */
+    { id: "l1-01", lesson: "1", mode: "mc", prompt: "Who is she?", answer: "teacher", options: ["teacher", "cook", "pilot"], image: "assets/img/teacher.webp" },
+    { id: "l1-02", lesson: "1", mode: "mc", prompt: "Who is he?", answer: "student", options: ["student", "firefighter", "pilot"], image: "assets/img/student.webp" },
+    { id: "l1-03", lesson: "1", mode: "mc", prompt: "Who is she?", answer: "cook", options: ["teacher", "cook", "student"], image: "assets/img/cook.webp" },
+    { id: "l1-04", lesson: "1", mode: "mc", prompt: "Who is he?", answer: "firefighter", options: ["pilot", "cook", "firefighter"], image: "assets/img/firefighter.webp" },
+    { id: "l1-05", lesson: "1", mode: "mc", prompt: "Who is he?", answer: "pilot", options: ["pilot", "teacher", "student"], image: "assets/img/pilot.webp" },
+    { id: "l1-06", lesson: "1", mode: "tf", prompt: "True or False: Miss Lee is a teacher.", passage: "Rosy: Look, Billy! This is Miss Lee. She’s a teacher. Tim: And Rosy and I are students!", answer: "True", image: "assets/img/story-1.webp" },
+    { id: "l1-07", lesson: "1", mode: "tf", prompt: "True or False: The man is a teacher.", passage: "Billy: Is he a teacher? Tim: No, he isn’t. He’s a pilot.", answer: "False", image: "assets/img/story-2.webp", hint: "Read what Tim says." },
+    { id: "l1-08", lesson: "1", mode: "tf", prompt: "True or False: The woman is a pilot.", passage: "Rosy: Look! She’s a cook. Billy: Hello! Is she a pilot, too? Rosy: No, she isn’t. Silly Billy!", answer: "False", image: "assets/img/story-3.webp", hint: "Read what Rosy says." },
+    { id: "l1-09", lesson: "1", mode: "mc", prompt: "What does Billy lose?", passage: "Billy: Oh no! My ball! Dad: Look, Billy. He’s a firefighter.", answer: "his ball", options: ["his ball", "his hat", "his kite"], image: "assets/img/story-4.webp", hint: "Oh no! My …!" },
+    { id: "l1-10", lesson: "1", mode: "mc", prompt: "Who helps Billy?", passage: "Billy: Oh no! My ball! Dad: Look, Billy. He’s a firefighter. Billy: Thank you! He’s a hero!", answer: "a firefighter", options: ["a firefighter", "a pilot", "a cook"], image: "assets/img/story-4.webp", hint: "Read what Dad says." },
+    { id: "l1-11", lesson: "1", mode: "mc", prompt: "Billy says, “He’s a hero!” Who is the hero?", passage: "Billy: Oh no! My ball! Dad: Look, Billy. He’s a firefighter. Billy: Thank you! He’s a hero!", answer: "the firefighter", options: ["the firefighter", "the teacher", "Tim"], image: "assets/img/story-5.webp", hint: "Who gets the ball?" },
+    { id: "l1-12", lesson: "1", mode: "mc", prompt: "What is the man’s job?", passage: "Billy: Is he a teacher? Tim: No, he isn’t. He’s a pilot.", answer: "He’s a pilot.", options: ["He’s a pilot.", "He’s a teacher.", "He’s a cook."], image: "assets/img/story-2.webp", hint: "Read what Tim says." },
+    { id: "l1-13", lesson: "1", mode: "mc", prompt: "Who are students?", passage: "Rosy: Look, Billy! This is Miss Lee. She’s a teacher. Tim: And Rosy and I are students!", answer: "Tim and Rosy", options: ["Tim and Rosy", "Miss Lee and Billy", "Miss Lee and Tim"], image: "assets/img/story-1.webp", hint: "Read what Tim says." },
+    { id: "l1-14", lesson: "1", mode: "scramble", prompt: "Put the words in order.", answer: "She’s a teacher.", words: ["She’s", "a", "teacher."] },
+    { id: "l1-15", lesson: "1", mode: "blank", prompt: "Look! This is my ___. (quả bóng)", answer: "ball", accept: ["ball"], hint: "You kick it." },
+    /* lesson 2 */
+    { id: "l2-01", lesson: "2", mode: "mc", prompt: "___ a firefighter. (a man)", answer: "He’s", options: ["He’s", "She’s", "Is"], image: "assets/img/firefighter.webp" },
+    { id: "l2-02", lesson: "2", mode: "mc", prompt: "___ a cook. (a woman)", answer: "She’s", options: ["She’s", "He’s", "Is"], image: "assets/img/cook.webp" },
+    { id: "l2-03", lesson: "2", mode: "mc", prompt: "He’s ___ pilot.", answer: "a", options: ["a", "is", "he"], image: "assets/img/pilot.webp" },
+    { id: "l2-04", lesson: "2", mode: "mc", prompt: "___ she a teacher?", answer: "Is", options: ["Is", "She’s", "He’s"], image: "assets/img/teacher.webp" },
+    { id: "l2-05", lesson: "2", mode: "mc", prompt: "Is he a student? (✓)", answer: "Yes, he is.", options: ["Yes, he is.", "No, he isn’t.", "Yes, he’s."], image: "assets/img/student.webp" },
+    { id: "l2-06", lesson: "2", mode: "mc", prompt: "Is she a pilot? (✗)", answer: "No, she isn’t.", options: ["No, she isn’t.", "Yes, she is.", "No, she is."], image: "assets/img/cook.webp" },
+    { id: "l2-07", lesson: "2", mode: "mc", prompt: "Is she a cook? (✓)", answer: "Yes, she is.", options: ["Yes, she is.", "Yes, he is.", "No, he isn’t."], image: "assets/img/cook.webp" },
+    { id: "l2-08", lesson: "2", mode: "mc", prompt: "Is he a teacher? No, he isn’t. He’s a ___.", answer: "firefighter", options: ["firefighter", "teacher", "cook"], image: "assets/img/firefighter.webp" },
+    { id: "l2-09", lesson: "2", mode: "mc", prompt: "Which one is right?", answer: "She’s a teacher.", options: ["She’s a teacher.", "She’s teacher.", "She a teacher."], image: "assets/img/teacher.webp" },
+    { id: "l2-10", lesson: "2", mode: "mc", prompt: "Which one is right?", answer: "Is he a pilot?", options: ["Is he a pilot?", "He is a pilot?", "Is a pilot he?"], image: "assets/img/pilot.webp" },
+    { id: "l2-11", lesson: "2", mode: "mc", prompt: "This is my mom. ___ a cook.", answer: "She’s", options: ["She’s", "He’s", "It’s"], image: "assets/img/cook.webp", hint: "Mom is a woman." },
+    { id: "l2-12", lesson: "2", mode: "mc", prompt: "Is he a cook? No, he ___.", answer: "isn’t", options: ["isn’t", "is", "he’s"], hint: "Look at “no”.", image: "assets/img/pilot.webp" },
+    { id: "l2-13", lesson: "2", mode: "blank", prompt: "Is he a pilot? Yes, he ___.", answer: "is", accept: ["is"], image: "assets/img/pilot.webp" },
+    { id: "l2-14", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "Is she a cook?", words: ["Is", "she", "a", "cook?"] },
+    { id: "l2-15", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "No, he isn’t.", words: ["No,", "he", "isn’t."] },
+    /* lesson 3 */
+    { id: "l3-01", lesson: "3", mode: "mc", prompt: "Who is she?", answer: "doctor", options: ["doctor", "farmer", "mailman"], image: "assets/img/doctor.webp" },
+    { id: "l3-02", lesson: "3", mode: "mc", prompt: "Who is she?", answer: "police officer", options: ["police officer", "zookeeper", "doctor"], image: "assets/img/police-officer.webp" },
+    { id: "l3-03", lesson: "3", mode: "mc", prompt: "Who is he?", answer: "farmer", options: ["mailman", "farmer", "pilot"], image: "assets/img/farmer.webp" },
+    { id: "l3-04", lesson: "3", mode: "mc", prompt: "Who is he?", answer: "mailman", options: ["mailman", "police officer", "farmer"], image: "assets/img/mailman.webp" },
+    { id: "l3-05", lesson: "3", mode: "mc", prompt: "Who is she?", answer: "zookeeper", options: ["doctor", "zookeeper", "cook"], image: "assets/img/zookeeper.webp" },
+    { id: "l3-06", lesson: "3", mode: "mc", prompt: "Two ___", answer: "doctors", options: ["doctors", "doctor", "a doctor"], image: "assets/img/doctor.webp", hint: "Two: add -s." },
+    { id: "l3-07", lesson: "3", mode: "mc", prompt: "She’s a police ___.", answer: "officer", options: ["officer", "man", "keeper"], image: "assets/img/police-officer.webp" },
+    { id: "l3-08", lesson: "3", mode: "mc", prompt: "Who works with animals at the zoo?", answer: "a zookeeper", options: ["a zookeeper", "a mailman", "a pilot"], image: "assets/img/zookeeper.webp" },
+    { id: "l3-09", lesson: "3", mode: "mc", prompt: "Who brings letters?", answer: "a mailman", options: ["a mailman", "a doctor", "a cook"], image: "assets/img/mailman.webp" },
+    { id: "l3-10", lesson: "3", mode: "tf", prompt: "True or False: A farmer works on a farm.", answer: "True", image: "assets/img/farmer.webp" },
+    { id: "l3-11", lesson: "3", mode: "tf", prompt: "True or False: A doctor flies a plane.", answer: "False", image: "assets/img/doctor.webp", hint: "A pilot flies a plane." },
+    { id: "l3-12", lesson: "3", mode: "mc", prompt: "Is he a farmer? (✓)", answer: "Yes, he is.", options: ["Yes, he is.", "No, he isn’t.", "Yes, she is."], image: "assets/img/farmer.webp" },
+    { id: "l3-13", lesson: "3", mode: "blank", prompt: "She’s a ___. (bác sĩ)", answer: "doctor", accept: ["doctor"], image: "assets/img/doctor.webp" },
+    { id: "l3-14", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "He’s a mailman.", words: ["He’s", "a", "mailman."] },
+    /* lesson 4 */
+    { id: "l4-01", lesson: "4", mode: "mc", prompt: "Which word starts with m?", answer: "mom", options: ["mom", "pen", "nurse"] },
+    { id: "l4-02", lesson: "4", mode: "mc", prompt: "Which word starts with n?", answer: "nurse", options: ["orange", "nurse", "mom"] },
+    { id: "l4-03", lesson: "4", mode: "mc", prompt: "Which word starts with o?", answer: "orange", options: ["pen", "mom", "orange"] },
+    { id: "l4-04", lesson: "4", mode: "mc", prompt: "Which word starts with p?", answer: "pen", options: ["pen", "nurse", "orange"] },
+    { id: "l4-05", lesson: "4", mode: "mc", prompt: "_ urse", answer: "n", options: ["n", "m", "p"], image: "assets/img/nurse.webp" },
+    { id: "l4-06", lesson: "4", mode: "mc", prompt: "_ en", answer: "p", options: ["p", "o", "m"], image: "assets/img/pen.webp" },
+    { id: "l4-07", lesson: "4", mode: "mc", prompt: "_ om", answer: "m", options: ["m", "n", "o"], image: "assets/img/mom.webp" },
+    { id: "l4-08", lesson: "4", mode: "mc", prompt: "_ range", answer: "o", options: ["o", "p", "n"], image: "assets/img/orange.webp" },
+    { id: "l4-09", lesson: "4", mode: "tf", prompt: "True or False: pilot starts with p.", answer: "True", image: "assets/img/pilot.webp" },
+    { id: "l4-10", lesson: "4", mode: "tf", prompt: "True or False: mailman starts with n.", answer: "False", image: "assets/img/mailman.webp", hint: "mailman starts with m." },
+    { id: "l4-11", lesson: "4", mode: "mc", prompt: "What is Mom’s job?", passage: "Mom is a nurse with an orange pen!", answer: "nurse", options: ["nurse", "doctor", "cook"], image: "assets/img/chant.webp", hint: "Mom is a …" },
+    { id: "l4-12", lesson: "4", mode: "blank", prompt: "Type the first letter: _ en (cây bút)", answer: "p", accept: ["p"], image: "assets/img/pen.webp" },
+    { id: "l4-13", lesson: "4", mode: "scramble", prompt: "Put the words in order.", answer: "She’s a nurse.", words: ["She’s", "a", "nurse."] },
+    /* lesson 5 */
+    { id: "l5-01", lesson: "5", mode: "mc", prompt: "How old is Milly?", passage: "Hi! I’m Milly. I’m seven. This is my family.", answer: "seven", options: ["seven", "six", "eight"], image: "assets/img/milly.webp" },
+    { id: "l5-02", lesson: "5", mode: "mc", prompt: "What’s Milly’s mom’s job?", passage: "This is my mom. She’s a doctor. She’s very kind.", answer: "doctor", options: ["doctor", "cook", "teacher"], image: "assets/img/milly-mom.webp" },
+    { id: "l5-03", lesson: "5", mode: "mc", prompt: "What’s Milly’s dad’s job?", passage: "This is my dad. He isn’t a doctor. He’s a police officer.", answer: "police officer", options: ["police officer", "doctor", "pilot"], image: "assets/img/milly-dad.webp" },
+    { id: "l5-04", lesson: "5", mode: "mc", prompt: "Who is Sam?", passage: "This is my brother, Sam. He’s a student, like me.", answer: "Milly’s brother", options: ["Milly’s brother", "Milly’s dad", "Milly’s grandpa"], image: "assets/img/brother.webp" },
+    { id: "l5-05", lesson: "5", mode: "mc", prompt: "Who is a farmer?", passage: "This is my dad. He isn’t a doctor. He’s a police officer. This is my brother, Sam. He’s a student, like me. And this is my grandpa. He’s a farmer. I love my family!", answer: "Grandpa", options: ["Grandpa", "Dad", "Sam"], hint: "Find the word farmer." },
+    { id: "l5-06", lesson: "5", mode: "tf", prompt: "True or False: Milly’s dad is a doctor.", passage: "This is my dad. He isn’t a doctor. He’s a police officer.", answer: "False", image: "assets/img/milly-dad.webp", hint: "He isn’t a doctor. He’s a police officer." },
+    { id: "l5-07", lesson: "5", mode: "tf", prompt: "True or False: Sam is a student.", passage: "This is my brother, Sam. He’s a student, like me.", answer: "True", image: "assets/img/brother.webp" },
+    { id: "l5-08", lesson: "5", mode: "tf", prompt: "True or False: Milly’s mom is very kind.", passage: "This is my mom. She’s a doctor. She’s very kind.", answer: "True", image: "assets/img/milly-mom.webp" },
+    { id: "l5-09", lesson: "5", mode: "mc", prompt: "This is my mom. ___ a doctor.", answer: "She’s", options: ["She’s", "He’s", "Is"], image: "assets/img/milly-mom.webp" },
+    { id: "l5-10", lesson: "5", mode: "mc", prompt: "This is my grandpa. ___ a farmer.", answer: "He’s", options: ["He’s", "She’s", "Is"], image: "assets/img/grandpa.webp" },
+    { id: "l5-11", lesson: "5", mode: "mc", prompt: "He ___ a doctor. He’s a police officer.", answer: "isn’t", options: ["isn’t", "is", "’s"], image: "assets/img/milly-dad.webp" },
+    { id: "l5-12", lesson: "5", mode: "blank", prompt: "I love my ___! (gia đình)", answer: "family", accept: ["family"], image: "assets/img/family.webp" },
+    { id: "l5-13", lesson: "5", mode: "scramble", prompt: "Put the words in order.", answer: "This is my brother.", words: ["This", "is", "my", "brother."] },
+    /* lesson 6 */
+    { id: "l6-01", lesson: "6", mode: "mc", prompt: "Who is this?", answer: "a man", options: ["a man", "a woman", "a girl"], image: "assets/img/man.webp" },
+    { id: "l6-02", lesson: "6", mode: "mc", prompt: "Who is this?", answer: "a girl", options: ["a girl", "a boy", "a man"], image: "assets/img/girl.webp" },
+    { id: "l6-03", lesson: "6", mode: "mc", prompt: "What is Mr. Fox’s job?", passage: "This is Mr. Fox. Is he a pilot? No, he isn’t. He’s a mailman.", answer: "mailman", options: ["mailman", "pilot", "doctor"], hint: "Read the last sentence." },
+    { id: "l6-04", lesson: "6", mode: "mc", prompt: "What is Mrs. Bell’s job?", passage: "This is Mrs. Bell. She’s a doctor.", answer: "doctor", options: ["doctor", "cook", "zookeeper"], hint: "Read the last sentence." },
+    { id: "l6-05", lesson: "6", mode: "mc", prompt: "Is Mr. Wood a cook?", passage: "This is Mr. Wood. Is he a cook? Yes, he is.", answer: "Yes, he is.", options: ["Yes, he is.", "No, he isn’t.", "Yes, she is."], hint: "Read the last words." },
+    { id: "l6-06", lesson: "6", mode: "mc", prompt: "What is Miss Day’s job?", passage: "This is Miss Day. She isn’t a doctor. She’s a zookeeper.", answer: "zookeeper", options: ["zookeeper", "doctor", "pilot"], hint: "Read the last sentence." },
+    { id: "l6-07", lesson: "6", mode: "mc", prompt: "Which one is right?", answer: "He’s a farmer.", options: ["He’s a farmer.", "he’s a farmer.", "He’s a farmer"], image: "assets/img/grandpa.webp" },
+    { id: "l6-08", lesson: "6", mode: "mc", prompt: "Which one is right?", answer: "My mom is a nurse.", options: ["My mom is a nurse.", "my mom is a nurse.", "My mom is a nurse"], image: "assets/img/nurse.webp" },
+    { id: "l6-09", lesson: "6", mode: "mc", prompt: "A sentence ends with ___.", answer: "a period", options: ["a period", "a capital letter", "a picture"] },
+    { id: "l6-10", lesson: "6", mode: "mc", prompt: "Which sentence starts well?", answer: "She’s a nurse.", options: ["She’s a nurse.", "she’s a nurse.", "sHe’s a nurse."], hint: "The first letter is big.", image: "assets/img/nurse.webp" },
+    { id: "l6-11", lesson: "6", mode: "blank", prompt: "Is she a doctor? Yes, she ___.", answer: "is", accept: ["is"], image: "assets/img/mrs-bell.webp" },
+    { id: "l6-12", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "Is he a pilot?", words: ["Is", "he", "a", "pilot?"] },
+    { id: "l6-13", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "My dad is a police officer.", words: ["My", "dad", "is", "a", "police", "officer."] },
+    /* mixed */
+    { id: "mx-01", lesson: "mix", mode: "mc", prompt: "Who flies a plane?", answer: "a pilot", options: ["a pilot", "a farmer", "a cook"], image: "assets/img/pilot.webp" },
+    { id: "mx-02", lesson: "mix", mode: "mc", prompt: "Who helps sick people?", answer: "a doctor", options: ["a doctor", "a mailman", "a student"], image: "assets/img/doctor.webp" },
+    { id: "mx-03", lesson: "mix", mode: "mc", prompt: "Who cooks food?", answer: "a cook", options: ["a cook", "a zookeeper", "a firefighter"], image: "assets/img/cook.webp" },
+    { id: "mx-04", lesson: "mix", mode: "mc", prompt: "Which word starts with p?", answer: "police officer", options: ["police officer", "mailman", "nurse"] },
+    { id: "mx-05", lesson: "mix", mode: "tf", prompt: "True or False: A firefighter is a hero.", answer: "True", image: "assets/img/firefighter.webp" },
+    { id: "mx-06", lesson: "mix", mode: "scramble", prompt: "Put the words in order.", answer: "Is she a zookeeper?", words: ["Is", "she", "a", "zookeeper?"] },
+    { id: "mx-07", lesson: "mix", mode: "blank", prompt: "He’s a ___. (nông dân)", answer: "farmer", accept: ["farmer"], image: "assets/img/farmer.webp" },
+    { id: "mx-08", lesson: "mix", mode: "mc", prompt: "Is he a mailman? (✗)", answer: "No, he isn’t.", options: ["No, he isn’t.", "Yes, he is.", "No, she isn’t."], image: "assets/img/farmer.webp" },
+    { id: "mx-09", lesson: "mix", mode: "mc", prompt: "This is my dad. ___ a teacher.", answer: "He’s", options: ["He’s", "She’s", "I’m"], image: "assets/img/milly-dad.webp" },
+    { id: "mx-10", lesson: "mix", mode: "mc", prompt: "A firefighter helps people. He’s a ___!", answer: "hero", options: ["hero", "student", "farmer"], hint: "You say it to a brave person." },
+  ];
 
   window.PEA_UNIT = {
     meta: { id: "ff1-unit4-city-heroes", title: "City Heroes", titleWords: ["City", "Heroes"], course: "Family and Friends 1, Unit 4",
@@ -526,6 +516,6 @@
       how: "Answer the question. A right answer pins one badge.",
       finish: "Thank you, city heroes!", cheerAll: "Well done!", cheerSome: "Good try!",
     },
-    questions,
+    questions: QUESTIONS,
   };
 })();

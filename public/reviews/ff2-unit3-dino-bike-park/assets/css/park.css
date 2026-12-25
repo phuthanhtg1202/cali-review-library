@@ -375,3 +375,6 @@ details.again .board{margin-top:10px;padding:0;box-shadow:none}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .sticker-in:hover{transform:rotate(var(--tilt))}
 }
+
+/* the text a question needs, shown above it */
+.q blockquote{margin:0 0 10px;padding:10px 14px;border-left:4px solid currentColor;border-radius:8px;font-size:18px;line-height:1.5}

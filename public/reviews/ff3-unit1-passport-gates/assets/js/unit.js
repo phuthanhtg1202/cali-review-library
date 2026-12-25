@@ -319,101 +319,93 @@
     },
   ];
 
-  /* ---------- questions ---------- */
-  const questions = [];
-  const mc = (lesson, prompt, answer, others, image, hint) => questions.push({ lesson, mode: "mc", prompt, answer, options: [answer, ...others], ...(image ? { image: img(image) } : {}), hint });
-  const tf = (lesson, prompt, answer, image, hint) => questions.push({ lesson, mode: "tf", prompt: `True or False: ${prompt}`, answer: answer ? "True" : "False", ...(image ? { image: img(image) } : {}), hint });
-  const blank = (lesson, prompt, answer, accept, image, hint) => questions.push({ lesson, mode: "blank", prompt, answer, accept: [answer, ...(accept || [])], ...(image ? { image: img(image) } : {}), hint });
-  const scramble = (lesson, answer, hint) => questions.push({ lesson, mode: "scramble", prompt: "Put the words in order.", answer, words: answer.split(" "), hint });
-
-  /* 1 Countries */
-  mc("1", "Which country is this flag?", "Australia", ["Brazil", "Spain"], "flag-australia", "Think of kangaroos.");
-  mc("1", "Which country is this flag?", "Vietnam", ["Mexico", "Thailand"], "flag-vietnam", "A yellow star on red.");
-  mc("1", "Which country is this flag?", "Brazil", ["Spain", "South Korea"], "flag-brazil", "Green, yellow and blue.");
-  mc("1", "Which country is this flag?", "South Korea", ["Thailand", "Mexico"], "flag-south-korea", "A circle in the middle.");
-  mc("1", "Where are Amy and Leo from in our story?", "Australia", ["Mexico", "Spain"], "amy-leo", "Read the story at the airport.");
-  mc("1", "Complete: ___! I’m Holly.", "Hi", ["Really", "Goodbye"], "holly", "We say it first.");
-  mc("1", "What do you say when you meet a new friend?", "Nice to meet you!", ["I’m from Spain.", "He’s nine."], "story-2", "It is polite.");
-  tf("1", "This is the flag of Mexico.", true, "flag-mexico", "Green, white and red.");
-  tf("1", "This is the flag of Spain.", false, "flag-thailand", "Look at the stripes.");
-  tf("1", "Holly meets her cousins at the airport.", true, "story-1", "Look at the story.");
-  blank("1", "He’s from the ___ (nước Mỹ).", "U.S.A.", ["USA", "U S A"], "flag-usa", "Three letters.");
-  blank("1", "Write the country: ___ (Thái Lan).", "Thailand", [], "flag-thailand", "It starts with T.");
-  scramble("1", "This is my friend.", "Start with This.");
-
-  /* 2 Pronouns and be */
-  mc("2", "I ___ from South Korea.", "’m", ["’s", "’re"], "pronoun-i", "I goes with ’m.");
-  mc("2", "He ___ from Brazil.", "’s", ["’m", "’re"], "pronoun-he", "One boy: ’s.");
-  mc("2", "They ___ from Mexico.", "’re", ["’m", "’s"], "pronoun-they", "They: ’re.");
-  mc("2", "We ___ friends.", "’re", ["’s", "’m"], "pronoun-we", "We: ’re.");
-  mc("2", "Amy is a girl. Say:", "She’s", ["He’s", "They’re"], "amy", "A girl.");
-  mc("2", "Amy and Leo are two people. Say:", "They’re", ["She’s", "I’m"], "amy-leo", "Two people.");
-  mc("2", "___ are you from?", "Where", ["How old", "Who"], "pronoun-you", "Ask about a place.");
-  mc("2", "A kangaroo: ___ from Australia.", "It’s", ["He’s", "They’re"], "pronoun-it", "An animal.");
-  tf("2", "“I’m” is short for “I am”.", true, "pronoun-i", "Think of the apostrophe.");
-  tf("2", "“They’s from Spain.” is correct.", false, "pronoun-they", "They goes with are.");
-  blank("2", "Where ___ he from?", "is", [], "pronoun-he", "One boy.");
-  blank("2", "Where ___ they from?", "are", [], "pronoun-they", "Two people.");
-  scramble("2", "She’s from South Korea.", "Start with She’s.");
-  scramble("2", "Where are they from?", "A question: start with Where.");
-
-  /* 3 Friends and ages */
-  mc("3", "How ___ are you?", "old", ["from", "many"], "birthday", "Ask about age.");
-  mc("3", "Where is Ji-Young from?", "South Korea", ["Mexico", "Brazil"], "kid-ji-young", "Look at her profile.");
-  mc("3", "Where is Carlos from?", "Mexico", ["Spain", "Australia"], "kid-carlos", "Look at his profile.");
-  mc("3", "How old is Jack?", "nine", ["eight", "ten"], "kid-jack", "Look at his profile.");
-  mc("3", "___ is my friend.", "This", ["He’s", "They"], "friend", "Point to your friend.");
-  mc("3", "Where is she from? — ___ from Australia.", "She’s", ["He’s", "They’re"], "kid-ellie", "A girl.");
-  mc("3", "Ji-Young and Eun-Hee are from South Korea. ___ from South Korea.", "They’re", ["She’s", "He’s"], "kid-eun-hee", "Two girls.");
-  tf("3", "Zoe is from the U.S.A.", true, "kid-zoe", "Look at her profile.");
-  tf("3", "Ellie is from Vietnam.", false, "kid-ellie", "Look at her profile.");
-  blank("3", "How old are you? — I’m ___ . (8)", "eight", ["8"], "cake-8", "A number word.");
-  blank("3", "Nice to ___ you!", "meet", [], "friend", "We say it to new friends.");
-  scramble("3", "Where is she from?", "A question: start with Where.");
-  scramble("3", "This is my friend.", "Start with This.");
-
-  /* 4 Phonics */
-  mc("4", "Which word starts with br?", "brush", ["crayon", "drink"], "brush", "b + r.");
-  mc("4", "Which word starts with sp?", "spoon", ["snake", "play"], "spoon", "s + p.");
-  mc("4", "Which word starts with sn?", "snake", ["spoon", "drink"], "snake", "s + n.");
-  mc("4", "Which word starts with cr?", "crayon", ["brush", "play"], "crayon", "c + r.");
-  mc("4", "___ink", "dr", ["br", "sp"], "drink", "A cup of juice.");
-  mc("4", "___ay", "pl", ["sn", "cr"], "play", "Let’s …!");
-  mc("4", "___oon", "sp", ["dr", "pl"], "spoon", "You eat soup with it.");
-  tf("4", "“snake” starts with sn.", true, "snake", "Listen: sn.");
-  tf("4", "“drink” starts with br.", false, "drink", "Listen: dr.");
-  blank("4", "___ush (br, cr)", "br", [], "brush", "For your teeth or the floor.");
-  blank("4", "___ayon", "cr", [], "crayon", "You draw with it.");
-  scramble("4", "Let’s play with crayons.", "Start with Let’s.");
-
-  /* 5 Seasons and the bear */
-  mc("5", "It’s hot in ___ .", "summer", ["winter", "fall"], "season-summer", "Sun and beach.");
-  mc("5", "It’s cold in ___ .", "winter", ["summer", "spring"], "season-winter", "Snow.");
-  mc("5", "Which season is this?", "spring", ["fall", "winter"], "season-spring", "Flowers.");
-  mc("5", "Which season is this?", "fall", ["summer", "spring"], "season-fall", "Orange leaves.");
-  mc("5", "How is Bruno in the spring?", "lazy", ["busy", "hungry"], "bear-1", "He sleeps all day.");
-  mc("5", "Who gives Bruno food?", "the birds", ["the fish", "Max"], "bear-5", "Read part five.");
-  mc("5", "When is Bruno hungry and alone?", "in winter", ["in spring", "in summer"], "bear-4", "It is cold.");
-  tf("5", "Bruno is busy in summer.", false, "bear-2", "He is asleep.");
-  tf("5", "Bruno works in the garden at the end.", true, "bear-6", "Read part six.");
-  blank("5", "A year has four ___ .", "seasons", [], "seasons", "Spring is one of them.");
-  blank("5", "The ___ is green.", "garden", [], "garden", "Flowers grow here.");
-  scramble("5", "It’s cold in winter.", "Start with It’s.");
-  scramble("5", "Bruno is asleep under a tree.", "Start with Bruno.");
-
-  /* 6 About me */
-  mc("6", "___ is your favorite season?", "What", ["How old", "Where"], "seasons", "Ask about a thing.");
-  mc("6", "“i’m from spain.” Which letters need to be capitals?", "I and S", ["m and p", "f and S"], "flag-spain", "Capital I and capital S.");
-  mc("6", "“her birthday is in june.” Which words need a capital letter?", "her and june", ["birthday and is", "in and june"], "month-june", "The first word and the month.");
-  mc("6", "Which word needs a capital letter?", "december", ["cold", "season"], "month-december", "It is a month.");
-  mc("6", "Katie: When is your birthday?", "In March.", ["I’m eight.", "I’m from the U.S.A."], "katie", "Listen: a month.");
-  mc("6", "What’s your favorite season? — ___", "Summer.", ["Eight.", "Brazil."], "seasons", "A season.");
-  tf("6", "“alex” needs a capital A.", true, "writing", "It is a name.");
-  tf("6", "“season” always needs a capital S.", false, "seasons", "It is not a name.");
-  blank("6", "Is Kim from ___ ? (Thái Lan)", "Thailand", [], "flag-thailand", "Start with a capital.");
-  blank("6", "My birthday is in ___ . (tháng Ba)", "March", [], "month-march", "Start with a capital.");
-  scramble("6", "Is Kim from Thailand?", "A question: start with Is.");
-  scramble("6", "He’s from Mexico.", "Start with He’s.");
+  /* ---------- questions: one per line. Any question about a reading or a story carries its text in `passage` ---------- */
+  const QUESTIONS = [
+    /* lesson 1 */
+    { id: "q1", lesson: "1", mode: "mc", prompt: "Which country is this flag?", answer: "Australia", options: ["Australia", "Brazil", "Spain"], image: "assets/img/flag-australia.webp", hint: "Think of kangaroos." },
+    { id: "q2", lesson: "1", mode: "mc", prompt: "Which country is this flag?", answer: "Vietnam", options: ["Vietnam", "Mexico", "Thailand"], image: "assets/img/flag-vietnam.webp", hint: "A yellow star on red." },
+    { id: "q3", lesson: "1", mode: "mc", prompt: "Which country is this flag?", answer: "Brazil", options: ["Brazil", "Spain", "South Korea"], image: "assets/img/flag-brazil.webp", hint: "Green, yellow and blue." },
+    { id: "q4", lesson: "1", mode: "mc", prompt: "Which country is this flag?", answer: "South Korea", options: ["South Korea", "Thailand", "Mexico"], image: "assets/img/flag-south-korea.webp", hint: "A circle in the middle." },
+    { id: "q5", lesson: "1", mode: "mc", prompt: "Where are Amy and Leo from?", passage: "Amy: Hi, Holly! This is my brother, Leo. Max: Nice to meet you! Leo: We’re from Australia. Max: Really? That’s far!", answer: "Australia", options: ["Australia", "Mexico", "Spain"], hint: "Read what Leo says." },
+    { id: "q6", lesson: "1", mode: "mc", prompt: "Complete: ___! I’m Holly.", answer: "Hi", options: ["Hi", "Really", "Goodbye"], image: "assets/img/holly.webp", hint: "We say it first." },
+    { id: "q7", lesson: "1", mode: "mc", prompt: "What do you say when you meet a new friend?", answer: "Nice to meet you!", options: ["Nice to meet you!", "I’m from Spain.", "He’s nine."], image: "assets/img/story-2.webp", hint: "It is polite." },
+    { id: "q8", lesson: "1", mode: "tf", prompt: "True or False: This is the flag of Mexico.", answer: "True", image: "assets/img/flag-mexico.webp", hint: "Green, white and red." },
+    { id: "q9", lesson: "1", mode: "tf", prompt: "True or False: This is the flag of Spain.", answer: "False", image: "assets/img/flag-thailand.webp", hint: "Look at the stripes." },
+    { id: "q10", lesson: "1", mode: "mc", prompt: "Who are Amy and Leo?", passage: "Mom: Look! Our cousins are here. Holly: Hi! I’m Holly. Amy: Hi, Holly! This is my brother, Leo. Max: Nice to meet you!", answer: "Holly’s cousins", options: ["Holly’s cousins", "Holly’s friends", "Holly’s brothers"], hint: "Read what Mom says." },
+    { id: "q11", lesson: "1", mode: "blank", prompt: "He’s from the ___ (nước Mỹ).", answer: "U.S.A.", accept: ["U.S.A.", "USA", "U S A"], image: "assets/img/flag-usa.webp", hint: "Three letters." },
+    { id: "q12", lesson: "1", mode: "blank", prompt: "Write the country: ___ (Thái Lan).", answer: "Thailand", accept: ["Thailand"], image: "assets/img/flag-thailand.webp", hint: "It starts with T." },
+    { id: "q13", lesson: "1", mode: "scramble", prompt: "Put the words in order.", answer: "This is my friend.", words: ["This", "is", "my", "friend."], hint: "Start with This." },
+    /* lesson 2 */
+    { id: "q14", lesson: "2", mode: "mc", prompt: "I ___ from South Korea.", answer: "’m", options: ["’m", "’s", "’re"], image: "assets/img/pronoun-i.webp", hint: "I goes with ’m." },
+    { id: "q15", lesson: "2", mode: "mc", prompt: "He ___ from Brazil.", answer: "’s", options: ["’s", "’m", "’re"], image: "assets/img/pronoun-he.webp", hint: "One boy: ’s." },
+    { id: "q16", lesson: "2", mode: "mc", prompt: "They ___ from Mexico.", answer: "’re", options: ["’re", "’m", "’s"], image: "assets/img/pronoun-they.webp" },
+    { id: "q17", lesson: "2", mode: "mc", prompt: "We ___ friends.", answer: "’re", options: ["’re", "’s", "’m"], image: "assets/img/pronoun-we.webp" },
+    { id: "q18", lesson: "2", mode: "mc", prompt: "Amy is a girl. Say:", answer: "She’s", options: ["She’s", "He’s", "They’re"], image: "assets/img/amy.webp", hint: "A girl." },
+    { id: "q19", lesson: "2", mode: "mc", prompt: "Amy and Leo are two people. Say:", answer: "They’re", options: ["They’re", "She’s", "I’m"], image: "assets/img/amy-leo.webp", hint: "Two people." },
+    { id: "q20", lesson: "2", mode: "mc", prompt: "___ are you from?", answer: "Where", options: ["Where", "How old", "Who"], image: "assets/img/pronoun-you.webp", hint: "Ask about a place." },
+    { id: "q21", lesson: "2", mode: "mc", prompt: "A kangaroo: ___ from Australia.", answer: "It’s", options: ["It’s", "He’s", "They’re"], image: "assets/img/pronoun-it.webp", hint: "An animal." },
+    { id: "q22", lesson: "2", mode: "mc", prompt: "I am from Vietnam. ___ from Vietnam.", answer: "I’m", options: ["I’m", "Im", "I’s"], image: "assets/img/pronoun-i.webp" },
+    { id: "q23", lesson: "2", mode: "mc", prompt: "Which one is right?", answer: "They’re from Spain.", options: ["They’re from Spain.", "They’s from Spain.", "They from Spain."], image: "assets/img/pronoun-they.webp", hint: "they → are" },
+    { id: "q24", lesson: "2", mode: "blank", prompt: "Where ___ he from?", answer: "is", accept: ["is"], image: "assets/img/pronoun-he.webp", hint: "One boy." },
+    { id: "q25", lesson: "2", mode: "blank", prompt: "Where ___ they from?", answer: "are", accept: ["are"], image: "assets/img/pronoun-they.webp", hint: "Two people." },
+    { id: "q26", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "She’s from South Korea.", words: ["She’s", "from", "South", "Korea."], hint: "Start with She’s." },
+    { id: "q27", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "Where are they from?", words: ["Where", "are", "they", "from?"], hint: "A question: start with Where." },
+    /* lesson 3 */
+    { id: "q28", lesson: "3", mode: "mc", prompt: "How ___ are you?", answer: "old", options: ["old", "from", "many"], image: "assets/img/birthday.webp", hint: "Ask about age." },
+    { id: "q29", lesson: "3", mode: "mc", prompt: "Where is Ji-Young from?", passage: "Hi! I’m Ji-Young. I’m eight. I’m from South Korea.", answer: "South Korea", options: ["South Korea", "Mexico", "Brazil"], image: "assets/img/kid-ji-young.webp" },
+    { id: "q30", lesson: "3", mode: "mc", prompt: "Where is Carlos from?", passage: "Hello! My name is Carlos. I’m eight. I’m from Mexico.", answer: "Mexico", options: ["Mexico", "Spain", "Australia"], image: "assets/img/kid-carlos.webp" },
+    { id: "q31", lesson: "3", mode: "mc", prompt: "How old is Jack?", passage: "Hi! I’m Jack. I’m nine. I’m from the U.S.A.", answer: "nine", options: ["nine", "eight", "ten"], image: "assets/img/kid-jack.webp" },
+    { id: "q32", lesson: "3", mode: "mc", prompt: "___ is my friend.", answer: "This", options: ["This", "He’s", "They"], image: "assets/img/friend.webp", hint: "Point to your friend." },
+    { id: "q33", lesson: "3", mode: "mc", prompt: "Where is Ellie from? — ___ from Australia.", answer: "She’s", options: ["She’s", "He’s", "They’re"], image: "assets/img/kid-ellie.webp" },
+    { id: "q34", lesson: "3", mode: "mc", prompt: "Ji-Young and Eun-Hee are friends. ___ from South Korea.", answer: "They’re", options: ["They’re", "She’s", "He’s"], hint: "two people" },
+    { id: "q35", lesson: "3", mode: "tf", prompt: "True or False: Zoe is from the U.S.A.", passage: "Hello! I’m Zoe. I’m eight. I’m from the U.S.A.", answer: "True", image: "assets/img/kid-zoe.webp" },
+    { id: "q36", lesson: "3", mode: "tf", prompt: "True or False: Ellie is from Vietnam.", passage: "Hi! I’m Ellie. I’m nine. I’m from Australia.", answer: "False", image: "assets/img/kid-ellie.webp" },
+    { id: "q37", lesson: "3", mode: "blank", prompt: "How old are you? — I’m ___ . (8)", answer: "eight", accept: ["eight", "8"], image: "assets/img/cake-8.webp", hint: "A number word." },
+    { id: "q38", lesson: "3", mode: "blank", prompt: "Nice to ___ you!", answer: "meet", accept: ["meet"], image: "assets/img/friend.webp", hint: "We say it to new friends." },
+    { id: "q39", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "Where is she from?", words: ["Where", "is", "she", "from?"], hint: "A question: start with Where." },
+    { id: "q40", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "This is my friend.", words: ["This", "is", "my", "friend."], hint: "Start with This." },
+    /* lesson 4 */
+    { id: "q41", lesson: "4", mode: "mc", prompt: "Which word starts with br?", answer: "brush", options: ["brush", "crayon", "drink"], image: "assets/img/brush.webp", hint: "b + r." },
+    { id: "q42", lesson: "4", mode: "mc", prompt: "Which word starts with sp?", answer: "spoon", options: ["spoon", "snake", "play"], image: "assets/img/spoon.webp", hint: "s + p." },
+    { id: "q43", lesson: "4", mode: "mc", prompt: "Which word starts with sn?", answer: "snake", options: ["snake", "spoon", "drink"], image: "assets/img/snake.webp", hint: "s + n." },
+    { id: "q44", lesson: "4", mode: "mc", prompt: "Which word starts with cr?", answer: "crayon", options: ["crayon", "brush", "play"], image: "assets/img/crayon.webp", hint: "c + r." },
+    { id: "q45", lesson: "4", mode: "mc", prompt: "___ink", answer: "dr", options: ["dr", "br", "sp"], image: "assets/img/drink.webp", hint: "A cup of juice." },
+    { id: "q46", lesson: "4", mode: "mc", prompt: "___ay", answer: "pl", options: ["pl", "sn", "cr"], image: "assets/img/play.webp", hint: "Let’s …!" },
+    { id: "q47", lesson: "4", mode: "mc", prompt: "___oon", answer: "sp", options: ["sp", "dr", "pl"], image: "assets/img/spoon.webp", hint: "You eat soup with it." },
+    { id: "q48", lesson: "4", mode: "tf", prompt: "True or False: “snake” starts with sn.", answer: "True", image: "assets/img/snake.webp", hint: "Listen: sn." },
+    { id: "q49", lesson: "4", mode: "tf", prompt: "True or False: “drink” starts with br.", answer: "False", image: "assets/img/drink.webp", hint: "Listen: dr." },
+    { id: "q50", lesson: "4", mode: "blank", prompt: "Write the word.", answer: "brush", image: "assets/img/brush.webp", accept: ["brush"] },
+    { id: "q51", lesson: "4", mode: "blank", prompt: "Write the word.", answer: "crayon", image: "assets/img/crayon.webp", accept: ["crayon"] },
+    { id: "q52", lesson: "4", mode: "scramble", prompt: "Put the words in order.", answer: "Let’s play with crayons.", words: ["Let’s", "play", "with", "crayons."], hint: "Start with Let’s." },
+    /* lesson 5 */
+    { id: "q53", lesson: "5", mode: "mc", prompt: "It’s hot in ___ .", answer: "summer", options: ["summer", "winter", "fall"], image: "assets/img/season-summer.webp", hint: "Sun and beach." },
+    { id: "q54", lesson: "5", mode: "mc", prompt: "It’s cold in ___ .", answer: "winter", options: ["winter", "summer", "spring"], image: "assets/img/season-winter.webp", hint: "Snow." },
+    { id: "q55", lesson: "5", mode: "mc", prompt: "Which season is this?", answer: "spring", options: ["spring", "fall", "winter"], image: "assets/img/season-spring.webp", hint: "Flowers." },
+    { id: "q56", lesson: "5", mode: "mc", prompt: "Which season is this?", answer: "fall", options: ["fall", "summer", "spring"], image: "assets/img/season-fall.webp", hint: "Orange leaves." },
+    { id: "q57", lesson: "5", mode: "mc", prompt: "How is Bruno in the spring?", passage: "It’s spring. The garden is green. Bruno is lazy. He’s asleep under a tree.", answer: "lazy", options: ["lazy", "busy", "hungry"], hint: "Read the first three sentences." },
+    { id: "q58", lesson: "5", mode: "mc", prompt: "Who gives Bruno food?", passage: "The birds give him food. “Thank you, friends!” says Bruno.", answer: "the birds", options: ["the birds", "the fish", "Max"], hint: "Read part five." },
+    { id: "q59", lesson: "5", mode: "mc", prompt: "When is Bruno hungry and alone?", passage: "It’s fall. It’s windy. The birds have food. Bruno has no food. It’s winter. It’s cold. Bruno is hungry and all alone.", answer: "in winter", options: ["in winter", "in spring", "in summer"], hint: "It is cold." },
+    { id: "q60", lesson: "5", mode: "mc", prompt: "Who is busy in the summer?", passage: "It’s summer. It’s hot. The birds are busy, but Bruno is asleep.", answer: "the birds", options: ["the birds", "Bruno", "the garden"], hint: "Read the last sentence." },
+    { id: "q61", lesson: "5", mode: "tf", prompt: "True or False: Bruno works in the garden at the end.", passage: "It’s spring again. Bruno is awake. He works in the garden with his friends.", answer: "True", image: "assets/img/bear-6.webp", hint: "Read part six." },
+    { id: "q62", lesson: "5", mode: "blank", prompt: "A year has four ___ .", answer: "seasons", accept: ["seasons"], image: "assets/img/seasons.webp", hint: "Spring is one of them." },
+    { id: "q63", lesson: "5", mode: "blank", prompt: "The ___ is green.", answer: "garden", accept: ["garden"], image: "assets/img/garden.webp", hint: "Flowers grow here." },
+    { id: "q64", lesson: "5", mode: "scramble", prompt: "Put the words in order.", answer: "It’s cold in winter.", words: ["It’s", "cold", "in", "winter."], hint: "Start with It’s." },
+    { id: "q65", lesson: "5", mode: "scramble", prompt: "Put the words in order.", answer: "Bruno is asleep under a tree.", words: ["Bruno", "is", "asleep", "under", "a", "tree."], hint: "Start with Bruno." },
+    /* lesson 6 */
+    { id: "q66", lesson: "6", mode: "mc", prompt: "___ is your favorite season?", answer: "What", options: ["What", "How old", "Where"], image: "assets/img/seasons.webp", hint: "Ask about a thing." },
+    { id: "q67", lesson: "6", mode: "mc", prompt: "“i’m from spain.” Which letters need to be capitals?", answer: "i and s", options: ["i and s", "m and p", "f and s"], image: "assets/img/flag-spain.webp", hint: "The first letter, and the country." },
+    { id: "q68", lesson: "6", mode: "mc", prompt: "“her birthday is in june.” Which words need a capital letter?", answer: "her and june", options: ["her and june", "birthday and is", "in and june"], image: "assets/img/month-june.webp", hint: "The first word and the month." },
+    { id: "q69", lesson: "6", mode: "mc", prompt: "Which word needs a capital letter?", answer: "december", options: ["december", "cold", "season"], image: "assets/img/month-december.webp", hint: "It is a month." },
+    { id: "q70", lesson: "6", mode: "mc", prompt: "When is Katie’s birthday?", passage: "Hi! I’m Katie. I’m eight. My birthday is in March. I’m from the U.S.A. My favorite season is summer.", answer: "in March", options: ["in March", "in June", "in December"], hint: "My birthday is …" },
+    { id: "q71", lesson: "6", mode: "mc", prompt: "What’s your favorite season? — ___", answer: "Summer.", options: ["Summer.", "Eight.", "Brazil."], image: "assets/img/seasons.webp", hint: "A season." },
+    { id: "q72", lesson: "6", mode: "mc", prompt: "Which name is right?", answer: "Alex", options: ["Alex", "alex", "aLex"], image: "assets/img/writing.webp", hint: "A name starts with a big letter." },
+    { id: "q73", lesson: "6", mode: "mc", prompt: "Which one is right?", answer: "My favorite season is summer.", options: ["My favorite season is summer.", "My favorite Season is summer.", "my favorite season is summer."], image: "assets/img/seasons.webp", hint: "Only the first letter is big." },
+    { id: "q74", lesson: "6", mode: "blank", prompt: "Is Kim from ___ ? (Thái Lan)", answer: "Thailand", accept: ["Thailand"], image: "assets/img/flag-thailand.webp", hint: "Start with a capital." },
+    { id: "q75", lesson: "6", mode: "blank", prompt: "My birthday is in ___ . (tháng Ba)", answer: "March", accept: ["March"], image: "assets/img/month-march.webp", hint: "Start with a capital." },
+    { id: "q76", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "Is Kim from Thailand?", words: ["Is", "Kim", "from", "Thailand?"], hint: "A question: start with Is." },
+    { id: "q77", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "He’s from Mexico.", words: ["He’s", "from", "Mexico."], hint: "Start with He’s." },
+    { id: "q78", lesson: "6", mode: "mc", prompt: "What is Katie’s favorite season?", passage: "Hi! I’m Katie. I’m eight. My birthday is in March. I’m from the U.S.A. My favorite season is summer.", answer: "summer", options: ["summer", "winter", "spring"], hint: "Read the last sentence." },
+  ];
 
   window.PEA_UNIT = {
     meta: { id: "ff3-unit1-passport-gates", title: "Passport Gates", titleWords: ["Passport", "Gates"], course: "Family and Friends 3, Unit 1",
@@ -454,6 +446,6 @@
       some: "Good flight. Fly again for more stamps.", someVi: "Chuyến bay tốt. Bay lại để thêm dấu.",
       again: "Fly again", againVi: "Bay lại", how: "Answer a question to stamp a country.", finish: "Finish", cheerAll: "World traveler!", cheerSome: "Nice flying!",
     },
-    questions,
+    questions: QUESTIONS,
   };
 })();

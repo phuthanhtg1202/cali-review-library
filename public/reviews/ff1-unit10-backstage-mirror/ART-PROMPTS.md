@@ -1,7 +1,7 @@
 # Backstage Mirror: pictures
 
 Family and Friends 1, Unit 10 “A new friend!” (Cali Book 1, Student Book pages 80–87, with Fluency Time 4 and the Craft).
-The page uses 57 pictures in `assets/img/`. 51 are the finished Cali Book 1 Unit 10 artwork, copied from `public/books/book-1/unit-10/` (the file it came from is named under each one). **6 are blank placeholders** that still need making: `hero.webp`, `alice-guide.webp`, `eyebrows.webp`, `sisters.webp`, `toy-train.webp`, `coat.webp`.
+The page uses 57 pictures in `assets/img/`. All are finished: 51 are the Cali Book 1 Unit 10 artwork, copied from `public/books/book-1/unit-10/` (the file it came from is named under each one). The other 6 were made from the prompts below: `hero.webp`, `alice-guide.webp`, `eyebrows.webp`, `sisters.webp`, `toy-train.webp`, `coat.webp`.
 To make or redo a picture, make it from its prompt, export it at the size given, and save it as WebP under the **same file name** in `assets/img/`
 (overwrite the old one). The page and the presentation pick it up with no code change.
 
@@ -13,7 +13,7 @@ To make or redo a picture, make it from its prompt, export it at the size given,
 - Word pictures are shown cropped to 4:3, so keep the subject centred with a little space around it.
 - `alice-guide.webp` needs a transparent background: remove the background, keep the alpha channel when saving to WebP, and trim the empty edges.
 
-## Placeholders to make (6)
+## The 6 made from prompts
 
 Each prompt already ends with the style line, so you can paste it as it is.
 

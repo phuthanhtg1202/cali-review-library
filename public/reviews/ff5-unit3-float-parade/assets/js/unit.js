@@ -339,85 +339,82 @@
     },
   ];
 
-  /* questions: 9 or 10 per lesson plus a mixed set */
-  const Q = [];
-  const mc = (id, lesson, prompt, options, extra = {}) => Q.push({ id, lesson, mode: "mc", prompt, answer: options[0], options, ...extra });
-  const tf = (id, lesson, prompt, yes, extra = {}) => Q.push({ id, lesson, mode: "tf", prompt: `True or False: ${prompt}`, answer: yes ? "True" : "False", ...extra });
-  const blank = (id, lesson, prompt, answer, accept = [], extra = {}) => Q.push({ id, lesson, mode: "blank", prompt, answer, accept: [...new Set([answer, answer.replace(/’/g, "'"), ...accept])], ...extra });
-  const scramble = (id, lesson, answer, extra = {}) => Q.push({ id, lesson, mode: "scramble", prompt: "Put the words in order.", answer, words: answer.split(" "), ...extra });
-
-  mc("l1-01", "1", "A big decorated truck in a parade is a ___.", ["float", "mask", "stage"], { image: img("float"), hint: "It moves down the street." });
-  mc("l1-02", "1", "People walk on long sticks. They are on ___.", ["stilts", "speakers", "floats"], { image: img("stilts"), hint: "They look very tall." });
-  mc("l1-03", "1", "Lots of people together in the street are a ___.", ["crowd", "dancer", "parade"], { image: img("crowd"), hint: "Many, many people." });
-  mc("l1-04", "1", "You sing or talk into a ___.", ["microphone", "mask", "float"], { image: img("microphone"), hint: "It makes your voice loud." });
-  mc("l1-05", "1", "The music comes out of the ___.", ["speakers", "stilts", "masks"], { image: img("speakers"), hint: "They make sound." });
-  tf("l1-06", "1", "You wear a mask on your feet.", false, { image: img("mask"), hint: "You wear it on your face." });
-  tf("l1-07", "1", "Dancers dance in the parade.", true, { image: img("dancers"), hint: "Look at the picture." });
-  mc("l1-08", "1", "___ the float! It’s a big dragon.", ["Look at", "Look", "See at"], { image: img("dragon-float"), hint: "Look + at." });
-  blank("l1-09", "1", "There are lots of people in the ___. (c _ _ _ d)", "crowd", [], { image: img("crowd"), hint: "c-r-o-w-d" });
-  scramble("l1-10", "1", "Can you see the people on stilts?", { image: img("stilts"), hint: "Start with Can." });
-
-  mc("l2-01", "2", "The crowd ___ their hands for the dancers.", ["clap", "plug", "decorate"], { image: img("clap"), hint: "You do it with your hands." });
-  mc("l2-02", "2", "We shout “Hooray!” We ___.", ["cheer", "wave", "plug in"], { image: img("cheer"), hint: "A happy shout." });
-  mc("l2-03", "2", "___ the speakers, please. We need music!", ["Plug in", "Wave", "Clap"], { image: img("plug-in"), hint: "The speakers need electricity." });
-  mc("l2-04", "2", "Let’s ___ the float with flowers.", ["decorate", "decoration", "decorations"], { image: img("decorate"), hint: "After Let’s, use the verb." });
-  mc("l2-05", "2", "The ___ are beautiful.", ["decorations", "decorate", "decorated"], { image: img("decorations"), hint: "After The, use the noun." });
-  mc("l2-06", "2", "celebrate → ___", ["celebration", "celebrateion", "celebrating"], { hint: "Take off e, add -ion." });
-  tf("l2-07", "2", "You wave with your hand.", true, { image: img("wave"), hint: "Move your hand to say hello." });
-  blank("l2-08", "2", "decorate → ___", "decoration", [], { hint: "Take off e, add -ion." });
-  scramble("l2-09", "2", "Let’s decorate the float.", { image: img("decorate"), hint: "Start with Let’s." });
-
-  mc("l3-01", "3", "The red float is ___ than the blue float.", ["bigger", "big", "the biggest"], { image: img("float"), hint: "Two things: -er than." });
-  mc("l3-02", "3", "It’s the ___ famous carnival in the U.S.A.", ["most", "more", "as"], { image: img("new-orleans"), hint: "One out of many: the most." });
-  mc("l3-03", "3", "It’s as colorful ___ the carnival in Rio.", ["as", "than", "like"], { image: img("rio"), hint: "as … as" });
-  mc("l3-04", "3", "The New Orleans Carnival ___ as big as the carnival in Rio.", ["isn’t", "is", "not"], { image: img("new-orleans"), hint: "Rio is bigger." });
-  mc("l3-05", "3", "The ___ time is the last five days.", ["busiest", "busyest", "most busy"], { image: img("busy"), hint: "busy: y → i, + est." });
-  mc("l3-06", "3", "It’s the ___ time to visit New Orleans!", ["best", "goodest", "most good"], { image: img("carnival"), hint: "good → better → the best." });
-  mc("l3-07", "3", "This mask is ___ expensive than that one.", ["more", "most", "as"], { image: img("expensive"), hint: "A long word: more … than." });
-  tf("l3-08", "3", "“as tall as” means the two people are the same.", true, { image: img("stilts"), hint: "as … as = no difference." });
-  blank("l3-09", "3", "My bag is ___ than your bag. (big)", "bigger", [], { hint: "big → bigger (double g)." });
-  scramble("l3-10", "3", "It is the most exciting day of the year.", { image: img("exciting"), hint: "Start with It." });
-
-  mc("l4-01", "4", "The music is ___ loud! Turn it down.", ["too", "enough", "as"], { image: img("too-loud"), hint: "A problem: too." });
-  mc("l4-02", "4", "I’m not tall ___ to see the parade.", ["enough", "too", "as"], { image: img("not-tall-enough"), hint: "enough after the adjective." });
-  mc("l4-03", "4", "There isn’t ___ light in here.", ["enough", "too", "as"], { image: img("not-enough-light"), hint: "enough before a noun." });
-  mc("l4-04", "4", "It’s too ___ now. I can’t see.", ["dark", "light", "bright"], { image: img("too-dark"), hint: "You can’t see." });
-  mc("l4-05", "4", "This box is ___ heavy for me. I can’t lift it.", ["too", "enough", "not"], { image: img("too-heavy"), hint: "More than you can lift." });
-  tf("l4-06", "4", "“The cape isn’t long enough” means the cape is too short.", true, { image: img("cape"), hint: "not long enough = too short." });
-  tf("l4-07", "4", "“I’m enough tall” is right.", false, { hint: "enough comes after the adjective." });
-  mc("l4-08", "4", "Harry couldn’t follow them. The dancers moved ___.", ["too fast", "fast enough", "enough fast"], { image: img("too-fast"), hint: "A problem for Harry." });
-  blank("l4-09", "4", "We have ___ masks for everyone. (e _ _ _ _ h)", "enough", [], { image: img("mask"), hint: "Not too few." });
-  scramble("l4-10", "4", "The music is too loud.", { image: img("too-loud"), hint: "Start with The music." });
-
-  mc("l5-01", "5", "What was Harry dressed up as?", ["a superhero", "a pop star", "a dancer"], { image: img("superhero"), hint: "He had a long red cape." });
-  mc("l5-02", "5", "What was Emily dressed up as?", ["a pop star", "a superhero", "a firefighter"], { image: img("pop-star"), hint: "Read panel 1." });
-  mc("l5-03", "5", "Why couldn’t Harry get back to his family?", ["The dancers moved too fast.", "It was too dark.", "He was too tired."], { image: img("story-2"), hint: "Read panel 2." });
-  mc("l5-04", "5", "Where was Harry?", ["on a float", "on a stage", "at home"], { image: img("story-3"), hint: "It started to move." });
-  mc("l5-05", "5", "How did Harry’s family hear him?", ["His voice came through the speakers.", "He used a phone.", "He waved a flag."], { image: img("story-4"), hint: "He had a microphone." });
-  tf("l5-06", "5", "It was a rainy day.", false, { image: img("story-1"), hint: "It was the sunniest day of the year." });
-  tf("l5-07", "5", "Harry’s cape was long and red.", true, { image: img("cape"), hint: "Read panel 1." });
-  mc("l5-08", "5", "Mom said, “Where have you ___?”", ["been", "be", "was"], { image: img("story-5"), hint: "Where have you been?" });
-  scramble("l5-09", "5", "Emily was dressed up as a pop star.", { image: img("pop-star"), hint: "Start with Emily." });
-
-  mc("l6-01", "6", "Where was Liam at the beginning of the story?", ["outside the costume store", "at the parade", "in his bedroom"], { image: img("liam-store"), hint: "Read the beginning." });
-  mc("l6-02", "6", "What costume did Liam want?", ["a firefighter costume", "a superhero costume", "a pop star costume"], { image: img("firefighter"), hint: "It was in the window." });
-  mc("l6-03", "6", "Why couldn’t Liam buy it?", ["It was too late. It was sold.", "It was too big.", "It wasn’t colorful enough."], { image: img("label"), hint: "The label said SOLD." });
-  mc("l6-04", "6", "Who gave Liam the costume?", ["Mom and Dad", "the store", "his friend"], { image: img("note"), hint: "Read the note." });
-  mc("l6-05", "6", "“It was a rainy Saturday afternoon.” This is a ___.", ["beginning", "ending", "title"], { hint: "It says when." });
-  mc("l6-06", "6", "“She ran home to tell her parents all about her exciting day.” This is an ___.", ["ending", "beginning", "address"], { hint: "It says what happens in the end." });
-  tf("l6-07", "6", "Liam’s homemade costume was as good as the costume in the store.", false, { image: img("liam-home"), hint: "It wasn’t as good as …" });
-  tf("l6-08", "6", "A story beginning says where the story takes place.", true, { image: img("liam-store"), hint: "When, where, who." });
-  scramble("l6-09", "6", "It was the day before the parade.", { image: img("liam-store"), hint: "Start with It." });
-
-  mc("mx-01", "mix", "Which word goes with a parade?", ["float", "kitchen", "pencil"], { image: img("parade"), hint: "Lesson 1." });
-  mc("mx-02", "mix", "This float is as colorful ___ that one.", ["as", "than", "like"], { image: img("colorful"), hint: "as … as" });
-  mc("mx-03", "mix", "The music is too ___.", ["loud", "enough", "more"], { image: img("too-loud"), hint: "too + adjective." });
-  mc("mx-04", "mix", "The noun for decorate is ___.", ["decoration", "decorate", "decorating"], { image: img("decorations"), hint: "Lesson 2." });
-  tf("mx-05", "mix", "Harry was on a float with lots of dancers.", true, { image: img("story-3"), hint: "Lesson 5." });
-  scramble("mx-06", "mix", "It is the best party ever!", { image: img("hero"), hint: "Start with It." });
-
   const L = (id) => lessons.find((x) => x.id === id);
   const collectIds = [["1", 0], ["1", 1], ["1", 2], ["1", 3], ["1", 4], ["1", 5], ["1", 6], ["1", 7], ["5", 1], ["5", 2]];
+
+  /* ---------- questions: one per line. Any question about a reading or a story carries its text in `passage` ---------- */
+  const QUESTIONS = [
+    /* lesson 1 */
+    { id: "l1-01", lesson: "1", mode: "mc", prompt: "A big decorated truck in a parade is a ___.", answer: "float", options: ["float", "mask", "stage"], image: "assets/img/float.webp", hint: "It moves down the street." },
+    { id: "l1-02", lesson: "1", mode: "mc", prompt: "People walk on long sticks. They are on ___.", answer: "stilts", options: ["stilts", "speakers", "floats"], image: "assets/img/stilts.webp", hint: "They look very tall." },
+    { id: "l1-03", lesson: "1", mode: "mc", prompt: "Lots of people together in the street are a ___.", answer: "crowd", options: ["crowd", "dancer", "parade"], image: "assets/img/crowd.webp", hint: "Many, many people." },
+    { id: "l1-04", lesson: "1", mode: "mc", prompt: "You sing or talk into a ___.", answer: "microphone", options: ["microphone", "mask", "float"], image: "assets/img/microphone.webp", hint: "It makes your voice loud." },
+    { id: "l1-05", lesson: "1", mode: "mc", prompt: "The music comes out of the ___.", answer: "speakers", options: ["speakers", "stilts", "masks"], image: "assets/img/speakers.webp", hint: "They make sound." },
+    { id: "l1-06", lesson: "1", mode: "mc", prompt: "You wear a mask on your ___.", answer: "face", options: ["face", "feet", "hands"], image: "assets/img/mask.webp" },
+    { id: "l1-07", lesson: "1", mode: "mc", prompt: "The ___ move to the music in the parade.", answer: "dancers", options: ["dancers", "speakers", "masks"], image: "assets/img/dancers.webp" },
+    { id: "l1-08", lesson: "1", mode: "mc", prompt: "___ the float! It’s a big dragon.", answer: "Look at", options: ["Look at", "Look", "See at"], image: "assets/img/dragon-float.webp" },
+    { id: "l1-09", lesson: "1", mode: "blank", prompt: "There are lots of people in the street. It’s a big ___. (đám đông)", answer: "crowd", image: "assets/img/crowd.webp", accept: ["crowd"] },
+    { id: "l1-10", lesson: "1", mode: "scramble", prompt: "Put the words in order.", answer: "Can you see the people on stilts?", words: ["Can", "you", "see", "the", "people", "on", "stilts?"], image: "assets/img/stilts.webp", hint: "Start with Can." },
+    /* lesson 2 */
+    { id: "l2-01", lesson: "2", mode: "mc", prompt: "The crowd ___ their hands for the dancers.", answer: "clap", options: ["clap", "plug", "decorate"], image: "assets/img/clap.webp", hint: "You do it with your hands." },
+    { id: "l2-02", lesson: "2", mode: "mc", prompt: "We shout “Hooray!” We ___.", answer: "cheer", options: ["cheer", "wave", "plug in"], image: "assets/img/cheer.webp", hint: "A happy shout." },
+    { id: "l2-03", lesson: "2", mode: "mc", prompt: "___ the speakers, please. We need music!", answer: "Plug in", options: ["Plug in", "Wave", "Clap"], image: "assets/img/plug-in.webp", hint: "The speakers need electricity." },
+    { id: "l2-04", lesson: "2", mode: "mc", prompt: "Let’s ___ the float with flowers.", answer: "decorate", options: ["decorate", "decoration", "decorations"], image: "assets/img/decorate.webp", hint: "After Let’s, use the verb." },
+    { id: "l2-05", lesson: "2", mode: "mc", prompt: "The ___ are beautiful.", answer: "decorations", options: ["decorations", "decorate", "decorated"], image: "assets/img/decorations.webp", hint: "After The, use the noun." },
+    { id: "l2-06", lesson: "2", mode: "mc", prompt: "We celebrate the New Year. It’s a big ___.", answer: "celebration", options: ["celebration", "celebrating", "celebrate"] },
+    { id: "l2-07", lesson: "2", mode: "mc", prompt: "You see a friend in the parade. What do you do with your hand?", answer: "wave", options: ["wave", "plug in", "cheer"], image: "assets/img/wave.webp" },
+    { id: "l2-08", lesson: "2", mode: "blank", prompt: "Look at the beautiful flower ___ on the float! (decorate)", answer: "decorations", accept: ["decorations", "decoration"], image: "assets/img/decorations.webp" },
+    { id: "l2-09", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "Let’s decorate the float.", words: ["Let’s", "decorate", "the", "float."], image: "assets/img/decorate.webp", hint: "Start with Let’s." },
+    /* lesson 3 */
+    { id: "l3-01", lesson: "3", mode: "mc", prompt: "The red float is ___ than the blue float.", answer: "bigger", options: ["bigger", "big", "the biggest"], image: "assets/img/float.webp", hint: "Two things: -er than." },
+    { id: "l3-02", lesson: "3", mode: "mc", prompt: "It’s the ___ famous carnival in the U.S.A.", answer: "most", options: ["most", "more", "as"], image: "assets/img/new-orleans.webp" },
+    { id: "l3-03", lesson: "3", mode: "mc", prompt: "It’s as colorful ___ the carnival in Rio.", answer: "as", options: ["as", "than", "like"], image: "assets/img/rio.webp", hint: "as … as" },
+    { id: "l3-04", lesson: "3", mode: "mc", prompt: "Rio’s carnival is bigger. The carnival in New Orleans ___ as big as the carnival in Rio.", answer: "isn’t", options: ["isn’t", "is", "not"], image: "assets/img/new-orleans.webp" },
+    { id: "l3-05", lesson: "3", mode: "mc", prompt: "The ___ time is the last five days.", answer: "busiest", options: ["busiest", "busyest", "most busy"], image: "assets/img/busy.webp", hint: "busy: y → i, + est." },
+    { id: "l3-06", lesson: "3", mode: "mc", prompt: "It’s the ___ time to visit New Orleans!", answer: "best", options: ["best", "goodest", "most good"], image: "assets/img/carnival.webp" },
+    { id: "l3-07", lesson: "3", mode: "mc", prompt: "This mask is ___ expensive than that one.", answer: "more", options: ["more", "most", "as"], image: "assets/img/expensive.webp" },
+    { id: "l3-08", lesson: "3", mode: "mc", prompt: "Tom is 140 cm. Ann is 140 cm. Tom is ___ Ann.", answer: "as tall as", options: ["as tall as", "taller than", "not as tall as"], image: "assets/img/stilts.webp" },
+    { id: "l3-09", lesson: "3", mode: "blank", prompt: "My bag is ___ than your bag. (big)", answer: "bigger", accept: ["bigger"], hint: "Look at “big”." },
+    { id: "l3-10", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "It is the most exciting day of the year.", words: ["It", "is", "the", "most", "exciting", "day", "of", "the", "year."], image: "assets/img/exciting.webp", hint: "Start with It." },
+    /* lesson 4 */
+    { id: "l4-01", lesson: "4", mode: "mc", prompt: "The music is ___ loud! Turn it down.", answer: "too", options: ["too", "enough", "as"], image: "assets/img/too-loud.webp" },
+    { id: "l4-02", lesson: "4", mode: "mc", prompt: "I’m not tall ___ to see the parade.", answer: "enough", options: ["enough", "too", "as"], image: "assets/img/not-tall-enough.webp" },
+    { id: "l4-03", lesson: "4", mode: "mc", prompt: "There isn’t ___ light in here.", answer: "enough", options: ["enough", "too", "as"], image: "assets/img/not-enough-light.webp" },
+    { id: "l4-04", lesson: "4", mode: "mc", prompt: "It’s too ___ now. I can’t see.", answer: "dark", options: ["dark", "light", "bright"], image: "assets/img/too-dark.webp", hint: "You can’t see." },
+    { id: "l4-05", lesson: "4", mode: "mc", prompt: "This box is ___ heavy for me. I can’t lift it.", answer: "too", options: ["too", "enough", "not"], image: "assets/img/too-heavy.webp", hint: "More than you can lift." },
+    { id: "l4-06", lesson: "4", mode: "mc", prompt: "My cape isn’t long enough. What does it mean?", answer: "It’s too short.", options: ["It’s too short.", "It’s too long.", "It’s just right."], image: "assets/img/cape.webp" },
+    { id: "l4-07", lesson: "4", mode: "mc", prompt: "Which one is right?", answer: "I’m not tall enough.", options: ["I’m not tall enough.", "I’m not enough tall.", "I’m not too tall enough."], hint: "tall + enough", image: "assets/img/not-tall-enough.webp" },
+    { id: "l4-08", lesson: "4", mode: "mc", prompt: "Harry couldn’t follow the dancers. They moved ___.", answer: "too fast", options: ["too fast", "fast enough", "enough fast"], image: "assets/img/too-fast.webp" },
+    { id: "l4-09", lesson: "4", mode: "blank", prompt: "Everyone can have a mask. We have ___ masks. (đủ)", answer: "enough", image: "assets/img/mask.webp", accept: ["enough"] },
+    { id: "l4-10", lesson: "4", mode: "scramble", prompt: "Put the words in order.", answer: "The music is too loud.", words: ["The", "music", "is", "too", "loud."], image: "assets/img/too-loud.webp", hint: "Start with The music." },
+    /* lesson 5 */
+    { id: "l5-01", lesson: "5", mode: "mc", prompt: "What was Harry dressed up as?", passage: "It was the sunniest day of the year. Harry and Emily were at the parade with Mom and Dad. Harry was a superhero with a long red cape. Emily was dressed up as a pop star.", answer: "a superhero", options: ["a superhero", "a pop star", "a dancer"], hint: "He had a long red cape." },
+    { id: "l5-02", lesson: "5", mode: "mc", prompt: "What was Emily dressed up as?", passage: "It was the sunniest day of the year. Harry and Emily were at the parade with Mom and Dad. Harry was a superhero with a long red cape. Emily was dressed up as a pop star.", answer: "a pop star", options: ["a pop star", "a superhero", "a firefighter"], hint: "Read panel 1." },
+    { id: "l5-03", lesson: "5", mode: "mc", prompt: "Why couldn’t Harry push through the crowd?", passage: "They waved at the floats. Then dancers and people on stilts came down the street. Harry tried to push through the crowd, but the dancers moved too fast.", answer: "The dancers moved too fast.", options: ["The dancers moved too fast.", "It was too dark.", "He was too tired."], hint: "Read the last sentence." },
+    { id: "l5-04", lesson: "5", mode: "mc", prompt: "Where was Harry?", passage: "Suddenly, Harry started to move. He wasn’t on a stage. He was on a float!", answer: "on a float", options: ["on a float", "on a stage", "at home"], hint: "It started to move." },
+    { id: "l5-05", lesson: "5", mode: "mc", prompt: "How did Harry’s family hear him?", passage: "Harry picked up a microphone, and his voice came through the speakers. Harry: Hello! I’m Harry. Mom, Dad, Emily, where are you?", answer: "His voice came through the speakers.", options: ["His voice came through the speakers.", "He used a phone.", "He waved a flag."], hint: "He had a microphone." },
+    { id: "l5-06", lesson: "5", mode: "mc", prompt: "What was the weather like?", passage: "It was the sunniest day of the year. Harry and Emily were at the parade with Mom and Dad. Harry was a superhero with a long red cape. Emily was dressed up as a pop star.", answer: "sunny", options: ["sunny", "rainy", "snowy"], hint: "Read the first sentence." },
+    { id: "l5-07", lesson: "5", mode: "mc", prompt: "What did Harry’s cape look like?", passage: "It was the sunniest day of the year. Harry and Emily were at the parade with Mom and Dad. Harry was a superhero with a long red cape. Emily was dressed up as a pop star.", answer: "long and red", options: ["long and red", "long and blue", "short and red"], hint: "Find the word cape." },
+    { id: "l5-08", lesson: "5", mode: "mc", prompt: "Mom said, “Where have you ___?”", answer: "been", options: ["been", "be", "was"] },
+    { id: "l5-09", lesson: "5", mode: "scramble", prompt: "Put the words in order.", answer: "Emily was dressed up as a pop star.", words: ["Emily", "was", "dressed", "up", "as", "a", "pop", "star."], image: "assets/img/pop-star.webp", hint: "Start with Emily." },
+    /* lesson 6 */
+    { id: "l6-01", lesson: "6", mode: "mc", prompt: "Where was Liam?", passage: "It was the day before the parade. Liam was outside the costume store. There was a wonderful firefighter costume in the window.", answer: "outside the costume store", options: ["outside the costume store", "at the parade", "in his bedroom"] },
+    { id: "l6-02", lesson: "6", mode: "mc", prompt: "What costume did Liam want?", passage: "There was a wonderful firefighter costume in the window. Liam wanted the costume, but it was too late. A label on it said “SOLD”.", answer: "a firefighter costume", options: ["a firefighter costume", "a superhero costume", "a pop star costume"] },
+    { id: "l6-03", lesson: "6", mode: "mc", prompt: "Why couldn’t Liam buy the costume?", passage: "There was a wonderful firefighter costume in the window. Liam wanted the costume, but it was too late. A label on it said “SOLD”.", answer: "It was sold.", options: ["It was sold.", "It was too big.", "It was too expensive."] },
+    { id: "l6-04", lesson: "6", mode: "mc", prompt: "Who gave Liam the costume?", passage: "The next morning, the firefighter costume was on his door with a note: “To Liam, from Mom and Dad.”", answer: "Mom and Dad", options: ["Mom and Dad", "the store", "his friend"] },
+    { id: "l6-05", lesson: "6", mode: "mc", prompt: "“It was a rainy Saturday afternoon.” Where does this go in a story?", answer: "at the beginning", options: ["at the beginning", "at the end"], hint: "It tells you when." },
+    { id: "l6-06", lesson: "6", mode: "mc", prompt: "“She ran home to tell her parents all about her exciting day.” Where does this go in a story?", answer: "at the end", options: ["at the end", "at the beginning"] },
+    { id: "l6-07", lesson: "6", mode: "mc", prompt: "Which costume was better?", passage: "At home, Liam made a parade costume, but it wasn’t as good as the costume in the store. He hung it on his bedroom door.", answer: "the costume in the store", options: ["the costume in the store", "Liam’s costume"], hint: "It wasn’t as good as …" },
+    { id: "l6-08", lesson: "6", mode: "mc", prompt: "Which one is a good story beginning?", answer: "One sunny morning, Liam was at the store.", options: ["One sunny morning, Liam was at the store.", "He was happy to be home again.", "“You’re the best parents in the world!” he said."], image: "assets/img/liam-store.webp", hint: "Who? Where? When?" },
+    { id: "l6-09", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "It was the day before the parade.", words: ["It", "was", "the", "day", "before", "the", "parade."], image: "assets/img/liam-store.webp", hint: "Start with It." },
+    /* mixed */
+    { id: "mx-01", lesson: "mix", mode: "mc", prompt: "Which one can you see in a parade?", answer: "a float", options: ["a float", "a kitchen", "a classroom"], image: "assets/img/parade.webp" },
+    { id: "mx-02", lesson: "mix", mode: "mc", prompt: "This float is as colorful ___ that one.", answer: "as", options: ["as", "than", "like"], image: "assets/img/colorful.webp", hint: "as … as" },
+    { id: "mx-03", lesson: "mix", mode: "mc", prompt: "The music is too ___.", answer: "loud", options: ["loud", "enough", "more"], image: "assets/img/too-loud.webp", hint: "too + adjective." },
+    { id: "mx-04", lesson: "mix", mode: "mc", prompt: "decorate → ___", answer: "decoration", options: ["decoration", "decorateion", "decorating"], image: "assets/img/decorations.webp", hint: "the noun" },
+    { id: "mx-05", lesson: "mix", mode: "mc", prompt: "Who picked up a microphone?", passage: "Harry picked up a microphone, and his voice came through the speakers. Harry: Hello! I’m Harry. Mom, Dad, Emily, where are you?", answer: "Harry", options: ["Harry", "Emily", "Mom"], hint: "Read the first sentence." },
+    { id: "mx-06", lesson: "mix", mode: "scramble", prompt: "Put the words in order.", answer: "It is the best party ever!", words: ["It", "is", "the", "best", "party", "ever!"], image: "assets/img/hero.webp", hint: "Start with It." },
+  ];
 
   window.PEA_UNIT = {
     meta: { id: "ff5-unit3-float-parade", title: "Float Parade", titleWords: ["Float", "Parade"], course: "Family and Friends 5 · Unit 3", home: "../../Family-and-Friends.html#book-5" },
@@ -460,6 +457,6 @@
       how: "Answer the question. A right answer rolls the next float onto the road.",
       finish: "The whole street is cheering!", cheerAll: "Parade star!", cheerSome: "Nice float!",
     },
-    questions: Q,
+    questions: QUESTIONS,
   };
 })();

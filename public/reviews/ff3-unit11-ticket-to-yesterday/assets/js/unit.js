@@ -8,7 +8,6 @@
   const W = (word, vi, model, modelVi, name = word) => ({ word, vi, model, modelVi, image: img(name.replace(/ /g, "-")) });
 
   /* ---------- grammar slide helpers ---------- */
-  const b = (step, pieces, extra = {}) => ({ step, build: pieces, ...extra });
   const ask = (step, q, a, vi, aVi, image) => ({ step, ask: { q, a }, vi, aVi, ...(image ? { image: img(image) } : {}) });
 
   /* ---------- then and now: three places, the same view twice ---------- */
@@ -368,107 +367,103 @@
 
   const lessons = [L1, L2, L3, L4, L5, L6];
 
-  /* ---------- questions ---------- */
-  const questions = [];
-  const count = {};
-  const push = (lesson, q) => { count[lesson] = (count[lesson] || 0) + 1; questions.push({ id: `l${lesson === "mix" ? "m" : lesson}-${String(count[lesson]).padStart(2, "0")}`, lesson, ...q }); };
-  const mc = (l, prompt, answer, wrong, image) => push(l, { mode: "mc", prompt, answer, options: [answer, ...wrong], ...(image ? { image: img(image) } : {}) });
-  const tf = (l, prompt, answer, image) => push(l, { mode: "tf", prompt: `True or False: ${prompt}`, answer: answer ? "True" : "False", ...(image ? { image: img(image) } : {}) });
-  const blank = (l, prompt, answer, accept, image, hint) => push(l, { mode: "blank", prompt, answer, accept, ...(image ? { image: img(image) } : {}), ...(hint ? { hint } : {}) });
-  const order = (l, sentence, image) => push(l, { mode: "scramble", prompt: "Make a sentence.", answer: sentence, words: sentence.split(" "), ...(image ? { image: img(image) } : {}) });
-
-  mc("1", "What is it?", "a ferry", ["a train", "a taxi"], "ferry");
-  mc("1", "What is it?", "a helicopter", ["a plane", "a motorcycle"], "helicopter");
-  mc("1", "What is it?", "a trolley", ["a bus", "a ferry"], "trolley");
-  mc("1", "What is it?", "a motorcycle", ["a taxi", "a helicopter"], "motorcycle");
-  mc("1", "Which word means “xe taxi”?", "taxi", ["train", "trolley"]);
-  mc("1", "Which word means “máy bay”?", "plane", ["ferry", "bus"]);
-  mc("1", "There ___ two buses.", "are", ["is", "am"], "bus");
-  tf("1", "There’s a train.", true, "train");
-  tf("1", "There’s a plane.", false, "ferry");
-  mc("1", "In the story, Grandpa Tu was the ___ of the trolley.", "driver", ["cook", "doctor"], "story-4");
-  tf("1", "In the story, Linh finds a cap under the seat.", true, "story-5");
-  blank("1", "It’s a he__copter. Write the word.", "helicopter", ["helicopter"], "helicopter", "It flies and goes up and down.");
-  order("1", "There are two trains.", "train");
-
-  mc("2", "There ___ a ferry yesterday.", "was", ["were", "is"], "yesterday");
-  mc("2", "There ___ two buses last week.", "were", ["was", "are"], "last-week");
-  mc("2", "There ___ a bridge a long time ago.", "wasn’t", ["weren’t", "isn’t"], "then-river");
-  mc("2", "There weren’t ___ taxis.", "any", ["a", "some"], "then-street");
-  mc("2", "___ there a helicopter? Yes, there was.", "Was", ["Were", "Is"], "room-blue");
-  mc("2", "___ there any trolleys? No, there weren’t.", "Were", ["Was", "Are"], "room-red");
-  mc("2", "Which word tells about the past?", "last year", ["now", "today"]);
-  tf("2", "There was a plane in the yellow room.", true, "room-yellow");
-  tf("2", "There were buses in the green room.", false, "room-green");
-  blank("2", "is → ___ (past)", "was", ["was"], "yesterday", "One thing.");
-  blank("2", "There ___ three planes last year.", "were", ["were"], "plane", "Three is more than one.");
-  order("2", "There was a taxi last night.", "last-night");
-  order("2", "There weren’t any buses.", "then-station");
-
-  mc("3", "There were ___ bikes. (a very big number)", "lots of", ["any", "a"], "bike");
-  mc("3", "There were ___ boats. (a few)", "some", ["any", "a"], "boat");
-  mc("3", "There weren’t ___ cars.", "any", ["some", "lots"], "car");
-  mc("3", "Were there ___ horses?", "any", ["a", "much"], "horse");
-  mc("3", "___ there lots of people?", "Were", ["Was", "Is"], "people");
-  mc("3", "There ___ a cart.", "was", ["were", "are"], "cart");
-  tf("3", "In the old street picture, there weren’t any taxis.", true, "then-street");
-  tf("3", "In the old river picture, there was a bridge.", false, "then-river");
-  blank("3", "There were ___ of people.", "lots", ["lots"], "people", "A very big number.");
-  blank("3", "There weren’t ___ cars.", "any", ["any"], "car", "Use it after weren’t.");
-  order("3", "There were some horses.", "horse");
-  order("3", "Were there any boats?", "boat");
-
-  mc("4", "Which word has ea?", "sea", ["tree", "baby"], "sea");
-  mc("4", "Which word has ee?", "tree", ["leaf", "city"], "tree");
-  mc("4", "Which word ends with y?", "city", ["green", "dream"], "city");
-  mc("4", "Choose the letters: dr__m", "ea", ["ee", "ai"], "dream");
-  mc("4", "Choose the letters: thr__", "ee", ["ea", "ey"], "three");
-  mc("4", "Choose the letter: happ_", "y", ["a", "o"], "happy");
-  tf("4", "leaf and green have the same vowel sound.", true, "leaf");
-  tf("4", "baby is spelled with ee at the end.", false, "baby");
-  blank("4", "Write the word.", "green", ["green"], "green", "A colour. It has ee.");
-  blank("4", "Write the word.", "dream", ["dream"], "dream", "You see it when you sleep. It has ea.");
-  blank("4", "Write the word.", "baby", ["baby"], "baby", "Very, very young. It ends with y.");
-  order("4", "The train is green.", "green");
-
-  mc("5", "The new people sailed on a ___.", "ship", ["plane", "train"], "ship");
-  mc("5", "They walked ___ the beach.", "along", ["inside", "between"], "along");
-  mc("5", "They walked ___ the forest.", "through", ["inside", "on"], "through");
-  mc("5", "The village was ___ the sea and the forest.", "between", ["through", "along"], "between");
-  mc("5", "They slept ___ the houses.", "inside", ["along", "between"], "inside");
-  mc("5", "Who showed them how to plant corn?", "Squanto", ["Grandpa Tu", "Ben"], "read-4");
-  tf("5", "The ship was called the Mayflower.", true, "read-1");
-  tf("5", "There was lots of food in the first winter.", false, "read-3");
-  tf("5", "The Wampanoag people came to the feast.", true, "read-6");
-  blank("5", "There was a big f__st.", "feast", ["feast"], "feast", "A very big meal.");
-  order("5", "They walked through the forest.", "through");
-
-  mc("6", "Which sentence matches?", "There was a small wooden house.", ["There was a big ship.", "There was a plane."], "frame-1");
-  mc("6", "Which sentence matches?", "There were some candles.", ["There were some taxis.", "There was a ferry."], "frame-4");
-  mc("6", "Which sentence matches?", "There was a farm with lots of corn.", ["There was a station.", "There weren’t any plants."], "frame-5");
-  mc("6", "Which starts the “then” paragraph?", "A long time ago,", ["Now", "Today"]);
-  mc("6", "A new idea starts a new ___.", "paragraph", ["letter", "word"]);
-  tf("6", "In the “now” paragraph we say There is.", true);
-  tf("6", "In frame 6, there were lots of cars.", false, "frame-6");
-  blank("6", "A long time ago, there ___ a well.", "was", ["was"], "well", "Long ago, one thing.");
-  blank("6", "Now there ___ lots of people.", "are", ["are"], "now-station", "Now, many.");
-  order("6", "There was a warm fire.", "fire");
-  order("6", "Now there is a school.", "now-street");
-
-  mc("mix", "___ there a ferry yesterday?", "Was", ["Were", "Did"], "ferry");
-  mc("mix", "There are lots of ___.", "motorcycles", ["motorcycle", "a motorcycle"], "motorcycle");
-  mc("mix", "Which one flies?", "helicopter", ["ferry", "trolley"], "helicopter");
-  tf("mix", "A ferry goes on water.", true, "ferry");
-  mc("mix", "Which word has ee?", "three", ["sea", "happy"], "three");
-  blank("mix", "There weren’t ___ trolleys.", "any", ["any"], "trolley");
-  order("mix", "There were lots of bikes.", "bike");
-  order("mix", "Was there a train?", "train");
-
   /* ---------- the big review ---------- */
   const collectWords = [
     ["ferry", "phà"], ["bus", "xe buýt"], ["helicopter", "trực thăng"], ["motorcycle", "xe máy"], ["plane", "máy bay"], ["taxi", "xe taxi"],
     ["train", "tàu hỏa"], ["trolley", "xe điện"], ["bike", "xe đạp"], ["green", "màu xanh lá"], ["ship", "con tàu biển"], ["house", "ngôi nhà"],
   ].map(([word, vi]) => ({ word, vi, image: img(word) }));
+
+  /* ---------- questions: one per line. Any question about a reading or a story carries its text in `passage` ---------- */
+  const QUESTIONS = [
+    /* lesson 1 */
+    { id: "l1-01", lesson: "1", mode: "mc", prompt: "What is it?", answer: "a ferry", options: ["a ferry", "a train", "a taxi"], image: "assets/img/ferry.webp" },
+    { id: "l1-02", lesson: "1", mode: "mc", prompt: "What is it?", answer: "a helicopter", options: ["a helicopter", "a plane", "a motorcycle"], image: "assets/img/helicopter.webp" },
+    { id: "l1-03", lesson: "1", mode: "mc", prompt: "What is it?", answer: "a trolley", options: ["a trolley", "a bus", "a ferry"], image: "assets/img/trolley.webp" },
+    { id: "l1-04", lesson: "1", mode: "mc", prompt: "What is it?", answer: "a motorcycle", options: ["a motorcycle", "a taxi", "a helicopter"], image: "assets/img/motorcycle.webp" },
+    { id: "l1-05", lesson: "1", mode: "mc", prompt: "You pay the driver and the car takes you home. What is it?", answer: "a taxi", options: ["a taxi", "a train", "a trolley"] },
+    { id: "l1-06", lesson: "1", mode: "mc", prompt: "It flies and it has big wings. What is it?", answer: "a plane", options: ["a plane", "a ferry", "a bus"] },
+    { id: "l1-07", lesson: "1", mode: "mc", prompt: "There ___ two buses.", answer: "are", options: ["are", "is", "am"], image: "assets/img/bus.webp" },
+    { id: "l1-08", lesson: "1", mode: "tf", prompt: "True or False: There’s a train.", answer: "True", image: "assets/img/train.webp" },
+    { id: "l1-09", lesson: "1", mode: "tf", prompt: "True or False: There’s a ferry.", answer: "True", image: "assets/img/ferry.webp" },
+    { id: "l1-10", lesson: "1", mode: "mc", prompt: "Who was the driver of the trolley?", passage: "Grandpa Tu: I was the driver. Ben: Wow! Ding, ding!", answer: "Grandpa Tu", options: ["Grandpa Tu", "Ben", "Linh"], hint: "Read who says “I was …”." },
+    { id: "l1-11", lesson: "1", mode: "mc", prompt: "What does Linh find?", passage: "Linh: There’s a cap under the seat! Grandpa Tu: My old cap! Ben: You look great, Grandpa Tu! Grandpa Tu: Thank you. What a happy day!", answer: "a cap", options: ["a cap", "a ticket", "a bus"], hint: "There’s … under the seat!" },
+    { id: "l1-12", lesson: "1", mode: "blank", prompt: "It flies, but it isn’t a plane. It’s a ___. (trực thăng)", answer: "helicopter", image: "assets/img/helicopter.webp", accept: ["helicopter"] },
+    { id: "l1-13", lesson: "1", mode: "scramble", prompt: "Make a sentence.", answer: "There are two trains.", words: ["There", "are", "two", "trains."], image: "assets/img/train.webp" },
+    /* lesson 2 */
+    { id: "l2-01", lesson: "2", mode: "mc", prompt: "There ___ a ferry yesterday.", answer: "was", options: ["was", "were", "is"], image: "assets/img/yesterday.webp" },
+    { id: "l2-02", lesson: "2", mode: "mc", prompt: "There ___ two buses last week.", answer: "were", options: ["were", "was", "are"], image: "assets/img/last-week.webp" },
+    { id: "l2-03", lesson: "2", mode: "mc", prompt: "There ___ a bridge a long time ago.", answer: "wasn’t", options: ["wasn’t", "weren’t", "isn’t"], image: "assets/img/then-river.webp" },
+    { id: "l2-04", lesson: "2", mode: "mc", prompt: "There weren’t ___ taxis.", answer: "any", options: ["any", "a", "some"], image: "assets/img/then-street.webp" },
+    { id: "l2-05", lesson: "2", mode: "mc", prompt: "___ there a helicopter? Yes, there was.", answer: "Was", options: ["Was", "Were", "Is"], image: "assets/img/room-blue.webp" },
+    { id: "l2-06", lesson: "2", mode: "mc", prompt: "___ there any trolleys? No, there weren’t.", answer: "Were", options: ["Were", "Was", "Are"], image: "assets/img/room-red.webp" },
+    { id: "l2-07", lesson: "2", mode: "mc", prompt: "Which word tells about the past?", answer: "last year", options: ["last year", "now", "today"] },
+    { id: "l2-08", lesson: "2", mode: "tf", prompt: "True or False: There was a plane in the yellow room.", answer: "True", image: "assets/img/room-yellow.webp" },
+    { id: "l2-09", lesson: "2", mode: "tf", prompt: "True or False: There were buses in the green room.", answer: "False", image: "assets/img/room-green.webp" },
+    { id: "l2-10", lesson: "2", mode: "blank", prompt: "is → ___ (past)", answer: "was", accept: ["was"], image: "assets/img/yesterday.webp", hint: "One thing." },
+    { id: "l2-11", lesson: "2", mode: "blank", prompt: "There ___ three planes last year.", answer: "were", accept: ["were"], image: "assets/img/plane.webp", hint: "Three is more than one." },
+    { id: "l2-12", lesson: "2", mode: "scramble", prompt: "Make a sentence.", answer: "There was a taxi last night.", words: ["There", "was", "a", "taxi", "last", "night."], image: "assets/img/last-night.webp" },
+    { id: "l2-13", lesson: "2", mode: "scramble", prompt: "Make a sentence.", answer: "There weren’t any buses.", words: ["There", "weren’t", "any", "buses."], image: "assets/img/then-station.webp" },
+    /* lesson 3 */
+    { id: "l3-01", lesson: "3", mode: "mc", prompt: "There were ___ bikes. (a very big number)", answer: "lots of", options: ["lots of", "any", "a"], image: "assets/img/bike.webp" },
+    { id: "l3-02", lesson: "3", mode: "mc", prompt: "There were ___ boats. (a few)", answer: "some", options: ["some", "any", "a"], image: "assets/img/boat.webp" },
+    { id: "l3-03", lesson: "3", mode: "mc", prompt: "There weren’t ___ cars.", answer: "any", options: ["any", "some", "lots"], image: "assets/img/car.webp" },
+    { id: "l3-04", lesson: "3", mode: "mc", prompt: "Were there ___ horses?", answer: "any", options: ["any", "a", "much"], image: "assets/img/horse.webp" },
+    { id: "l3-05", lesson: "3", mode: "mc", prompt: "___ there lots of people?", answer: "Were", options: ["Were", "Was", "Is"], image: "assets/img/people.webp" },
+    { id: "l3-06", lesson: "3", mode: "mc", prompt: "There ___ a cart.", answer: "was", options: ["was", "were", "are"], image: "assets/img/cart.webp" },
+    { id: "l3-07", lesson: "3", mode: "tf", prompt: "True or False: There weren’t any taxis in the old street.", answer: "True", image: "assets/img/then-street.webp" },
+    { id: "l3-08", lesson: "3", mode: "tf", prompt: "True or False: There was a bridge over the old river.", answer: "False", image: "assets/img/then-river.webp" },
+    { id: "l3-09", lesson: "3", mode: "blank", prompt: "There were ___ of people.", answer: "lots", accept: ["lots"], image: "assets/img/people.webp", hint: "A very big number." },
+    { id: "l3-10", lesson: "3", mode: "blank", prompt: "There ___ any cars a long time ago. (were not)", answer: "weren’t", image: "assets/img/car.webp", accept: ["weren’t", "weren't"] },
+    { id: "l3-11", lesson: "3", mode: "scramble", prompt: "Make a sentence.", answer: "There were some horses.", words: ["There", "were", "some", "horses."], image: "assets/img/horse.webp" },
+    { id: "l3-12", lesson: "3", mode: "scramble", prompt: "Make a sentence.", answer: "Were there any boats?", words: ["Were", "there", "any", "boats?"], image: "assets/img/boat.webp" },
+    /* lesson 4 */
+    { id: "l4-01", lesson: "4", mode: "mc", prompt: "Which word has ea?", answer: "sea", options: ["sea", "tree", "baby"], image: "assets/img/sea.webp" },
+    { id: "l4-02", lesson: "4", mode: "mc", prompt: "Which word has ee?", answer: "tree", options: ["tree", "leaf", "city"], image: "assets/img/tree.webp" },
+    { id: "l4-03", lesson: "4", mode: "mc", prompt: "Which word ends with y?", answer: "city", options: ["city", "green", "dream"], image: "assets/img/city.webp" },
+    { id: "l4-04", lesson: "4", mode: "mc", prompt: "Choose the letters: dr__m", answer: "ea", options: ["ea", "ee", "ai"], image: "assets/img/dream.webp" },
+    { id: "l4-05", lesson: "4", mode: "mc", prompt: "Choose the letters: thr__", answer: "ee", options: ["ee", "ea", "ey"], image: "assets/img/three.webp" },
+    { id: "l4-06", lesson: "4", mode: "mc", prompt: "Choose the letter: happ_", answer: "y", options: ["y", "a", "o"], image: "assets/img/happy.webp" },
+    { id: "l4-07", lesson: "4", mode: "mc", prompt: "Which word has the same sound as leaf?", answer: "green", options: ["green", "baby", "train"], image: "assets/img/leaf.webp", hint: "ea = ee" },
+    { id: "l4-08", lesson: "4", mode: "mc", prompt: "Which spelling is right?", answer: "baby", options: ["baby", "babee", "babey"], image: "assets/img/baby.webp", hint: "It ends with y." },
+    { id: "l4-09", lesson: "4", mode: "blank", prompt: "Write the word.", answer: "green", accept: ["green"], image: "assets/img/green.webp", hint: "A colour. It has ee." },
+    { id: "l4-10", lesson: "4", mode: "blank", prompt: "Write the word.", answer: "dream", accept: ["dream"], image: "assets/img/dream.webp", hint: "You see it when you sleep. It has ea." },
+    { id: "l4-11", lesson: "4", mode: "blank", prompt: "Write the word.", answer: "baby", accept: ["baby"], image: "assets/img/baby.webp", hint: "Very, very young. It ends with y." },
+    { id: "l4-12", lesson: "4", mode: "scramble", prompt: "Make a sentence.", answer: "The train is green.", words: ["The", "train", "is", "green."], image: "assets/img/green.webp" },
+    /* lesson 5 */
+    { id: "l5-01", lesson: "5", mode: "mc", prompt: "What was the Mayflower?", passage: "In 1620, a ship sailed across the sea. It was called the Mayflower. There were about one hundred passengers on it.", answer: "a ship", options: ["a ship", "a village", "a forest"], hint: "Read the first two sentences." },
+    { id: "l5-02", lesson: "5", mode: "mc", prompt: "Where did they walk?", passage: "In the winter, they arrived. They walked along the beach and through the forest. It was very cold.", answer: "along the beach", options: ["along the beach", "along the river", "inside the ship"], hint: "Find the word walked." },
+    { id: "l5-03", lesson: "5", mode: "mc", prompt: "They walked ___ the forest.", answer: "through", options: ["through", "inside", "on"], image: "assets/img/through.webp" },
+    { id: "l5-04", lesson: "5", mode: "mc", prompt: "Where was the village?", passage: "They built a village between the sea and the forest. There wasn’t much food.", answer: "between the sea and the forest", options: ["between the sea and the forest", "inside the forest", "next to a city"], hint: "Read the first sentence." },
+    { id: "l5-05", lesson: "5", mode: "mc", prompt: "It’s cold, so they sleep ___ the house.", answer: "inside", options: ["inside", "along", "between"], image: "assets/img/inside.webp" },
+    { id: "l5-06", lesson: "5", mode: "mc", prompt: "Who showed them how to plant corn?", passage: "In spring, the Wampanoag people helped them. A man called Squanto showed them how to plant corn.", answer: "Squanto", options: ["Squanto", "Grandpa Tu", "Ben"] },
+    { id: "l5-07", lesson: "5", mode: "mc", prompt: "How many passengers were on the Mayflower?", passage: "In 1620, a ship sailed across the sea. It was called the Mayflower. There were about one hundred passengers on it.", answer: "about one hundred", options: ["about one hundred", "about twenty", "about one thousand"], hint: "Read the last sentence." },
+    { id: "l5-08", lesson: "5", mode: "tf", prompt: "True or False: There wasn’t much food in the first winter.", passage: "In the winter, they arrived. They walked along the beach and through the forest. It was very cold. They built a village between the sea and the forest. There wasn’t much food.", answer: "True", hint: "Read the last sentence." },
+    { id: "l5-09", lesson: "5", mode: "tf", prompt: "True or False: The Wampanoag people came to the feast.", passage: "There was a big feast, outside and inside the houses. The Wampanoag came, and they all ate together.", answer: "True" },
+    { id: "l5-10", lesson: "5", mode: "blank", prompt: "There was lots of food and they all ate together. It was a big ___. (bữa tiệc lớn)", answer: "feast", image: "assets/img/feast.webp", accept: ["feast"] },
+    { id: "l5-11", lesson: "5", mode: "scramble", prompt: "Make a sentence.", answer: "They walked through the forest.", words: ["They", "walked", "through", "the", "forest."], image: "assets/img/through.webp" },
+    /* lesson 6 */
+    { id: "l6-01", lesson: "6", mode: "mc", prompt: "Which sentence matches?", answer: "There was a small wooden house.", options: ["There was a small wooden house.", "There was a big ship.", "There was a plane."], image: "assets/img/frame-1.webp" },
+    { id: "l6-02", lesson: "6", mode: "mc", prompt: "Which sentence matches?", answer: "There were some candles.", options: ["There were some candles.", "There were some taxis.", "There was a ferry."], image: "assets/img/frame-4.webp" },
+    { id: "l6-03", lesson: "6", mode: "mc", prompt: "Which sentence matches?", answer: "There was a farm with lots of corn.", options: ["There was a farm with lots of corn.", "There was a station.", "There weren’t any plants."], image: "assets/img/frame-5.webp" },
+    { id: "l6-04", lesson: "6", mode: "mc", prompt: "Which starts the “then” paragraph?", answer: "A long time ago,", options: ["A long time ago,", "Now", "Today"] },
+    { id: "l6-05", lesson: "6", mode: "mc", prompt: "A new idea starts a new ___.", answer: "paragraph", options: ["paragraph", "letter", "word"] },
+    { id: "l6-06", lesson: "6", mode: "mc", prompt: "Now there ___ a big school here.", answer: "is", options: ["is", "was", "were"], image: "assets/img/now-street.webp" },
+    { id: "l6-07", lesson: "6", mode: "tf", prompt: "True or False: There weren’t any cars.", passage: "There weren’t any cars. A man walked through the forest.", answer: "True", hint: "Read the first sentence." },
+    { id: "l6-08", lesson: "6", mode: "blank", prompt: "A long time ago, there ___ a well.", answer: "was", accept: ["was"], image: "assets/img/well.webp", hint: "Long ago, one thing." },
+    { id: "l6-09", lesson: "6", mode: "blank", prompt: "Now there ___ lots of people.", answer: "are", accept: ["are"], image: "assets/img/now-station.webp", hint: "Now, many." },
+    { id: "l6-10", lesson: "6", mode: "scramble", prompt: "Make a sentence.", answer: "There was a warm fire.", words: ["There", "was", "a", "warm", "fire."], image: "assets/img/fire.webp" },
+    { id: "l6-11", lesson: "6", mode: "scramble", prompt: "Make a sentence.", answer: "Now there is a school.", words: ["Now", "there", "is", "a", "school."], image: "assets/img/now-street.webp" },
+    { id: "l6-12", lesson: "6", mode: "mc", prompt: "How did the children get water?", passage: "There were two children. They carried water from the well.", answer: "They carried it from the well.", options: ["They carried it from the well.", "They walked to the sea.", "They cooked it."], hint: "Find the word water." },
+    /* mixed */
+    { id: "lm-01", lesson: "mix", mode: "mc", prompt: "___ there any trolleys yesterday?", answer: "Were", options: ["Were", "Was", "Did"], image: "assets/img/trolley.webp" },
+    { id: "lm-02", lesson: "mix", mode: "mc", prompt: "There are lots of ___.", answer: "motorcycles", options: ["motorcycles", "motorcycle", "a motorcycle"], image: "assets/img/motorcycle.webp" },
+    { id: "lm-03", lesson: "mix", mode: "mc", prompt: "Which one flies?", answer: "helicopter", options: ["helicopter", "ferry", "trolley"], image: "assets/img/helicopter.webp" },
+    { id: "lm-04", lesson: "mix", mode: "tf", prompt: "True or False: A ferry goes on water.", answer: "True", image: "assets/img/ferry.webp" },
+    { id: "lm-05", lesson: "mix", mode: "mc", prompt: "Which word has ee?", answer: "three", options: ["three", "sea", "happy"], image: "assets/img/three.webp" },
+    { id: "lm-06", lesson: "mix", mode: "blank", prompt: "There weren’t ___ trolleys.", answer: "any", accept: ["any"], image: "assets/img/trolley.webp" },
+    { id: "lm-07", lesson: "mix", mode: "scramble", prompt: "Make a sentence.", answer: "There were lots of bikes.", words: ["There", "were", "lots", "of", "bikes."], image: "assets/img/bike.webp" },
+    { id: "lm-08", lesson: "mix", mode: "scramble", prompt: "Make a sentence.", answer: "Was there a train?", words: ["Was", "there", "a", "train?"], image: "assets/img/train.webp" },
+  ];
 
   window.PEA_UNIT = {
     meta: { id: "ff3-unit11-ticket-to-yesterday", title: "Ticket to Yesterday", titleWords: ["Ticket to", "Yesterday"], course: "Family and Friends 3, Unit 11" },
@@ -486,7 +481,7 @@
     guide: { name: "Grandpa Tu", image: img("guide"), alt: "Grandpa Tu, an old trolley driver, smiling and holding a ticket punch", hello: "Answer a question and I will punch your ticket!", helloVi: "Trả lời đúng là ông bấm vé cho!" },
     pairs: PAIRS,
     lessons,
-    questions,
+    questions: QUESTIONS,
     final: {
       intro: "Punch all twelve holes in your ticket by answering questions from the whole unit.", introVi: "Trả lời câu hỏi cả bài để bấm đủ mười hai lỗ trên vé.",
       stop: img("hero"),

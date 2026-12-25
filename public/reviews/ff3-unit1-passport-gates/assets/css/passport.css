@@ -278,3 +278,6 @@ dialog#slides::backdrop{background:#0c3320cc}
 #gamesHost .frg .frg-lane.is-active{background:rgba(255,210,63,.28)}
 #gamesHost .frg .frg-lane-path{display:none}
 #gamesHost [data-frg-back] img,#gamesHost [data-frg-j-back] img{width:1.2em;height:1.2em;vertical-align:-.25em}
+
+/* the text a question needs, shown above it */
+.q blockquote{margin:0 0 10px;padding:10px 14px;border-left:4px solid currentColor;border-radius:8px;font-size:18px;line-height:1.5}

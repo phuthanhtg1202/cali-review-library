@@ -337,120 +337,107 @@
     },
   ];
 
-  /* ---------- questions ---------- */
-  const Q = [];
-  let n = 0;
-  const qid = (l) => `l${l}-${String(++n).padStart(2, "0")}`;
-  const mc = (l, prompt, answer, options, x = {}) => Q.push({ id: qid(l), lesson: String(l), mode: "mc", prompt, answer, options, ...x });
-  const tf = (l, prompt, answer, x = {}) => Q.push({ id: qid(l), lesson: String(l), mode: "tf", prompt: `True or False: ${prompt}`, answer, options: ["True", "False"], ...x });
-  const bl = (l, prompt, answer, accept, x = {}) => Q.push({ id: qid(l), lesson: String(l), mode: "blank", prompt, answer, accept: accept || [answer], ...x });
-  const sc = (l, prompt, answer, x = {}) => Q.push({ id: qid(l), lesson: String(l), mode: "scramble", prompt, answer, words: answer.split(" "), ...x });
-
-  /* Lesson 1 */
-  mc(1, "Which subject is it?", "art", ["art", "math", "music"], { image: img("art"), hint: "Paint and brushes." });
-  mc(1, "Which subject is it?", "math", ["math", "science", "English"], { image: img("math"), hint: "Numbers and sums." });
-  mc(1, "Which subject is it?", "music", ["music", "P.E.", "art"], { image: img("music"), hint: "Songs and a guitar." });
-  mc(1, "Which subject is it?", "science", ["science", "English", "math"], { image: img("science"), hint: "A magnifying glass and a leaf." });
-  mc(1, "Which subject is it?", "P.E.", ["P.E.", "music", "science"], { image: img("pe"), hint: "A ball and sneakers.", speak: "P E" });
-  mc(1, "What do they have on Monday?", "English and math", ["English and math", "art and music", "P.E. and science"], { image: img("story-1"), hint: "Read Tim’s line in panel 1." });
-  mc(1, "When do they have P.E.?", "on Thursday", ["on Thursday", "on Monday", "on Tuesday"], { image: img("story-2"), hint: "Read panel 2." });
-  mc(1, "Whose bag does Tim have?", "Rosy’s bag", ["Rosy’s bag", "Mom’s bag", "his bag"], { image: img("story-4"), hint: "Look at the pink clothes." });
-  tf(1, "Rosy is happy about P.E.", "True", { image: img("story-2"), hint: "She says, “Oh good!”" });
-  tf(1, "Tim can play soccer in Rosy’s clothes.", "False", { image: img("story-4"), hint: "He says, “I can’t play soccer now!”" });
-  tf(1, "Tim says thank you to the teacher.", "True", { image: img("story-6"), hint: "Read panel 6." });
-  sc(1, "Put the words in order.", "What do we have on Monday?");
-  bl(1, "We have English. ___ we have math.", "Then", ["Then", "then"], { hint: "It means “after that”." });
-
-  /* Lesson 2 */
-  mc(2, "What do we have on Monday? — We have ___.", "math", ["math", "art", "music"], { image: img("monday"), hint: "Look at the timetable: Monday is math." });
-  mc(2, "What do we have on Tuesday? — We have ___.", "science", ["science", "music", "English"], { image: img("tuesday"), hint: "Tuesday is science." });
-  mc(2, "What do we have on Wednesday? — We have ___.", "art", ["art", "P.E.", "math"], { image: img("wednesday"), hint: "Wednesday is art." });
-  mc(2, "When do we have music? — We have music on ___.", "Thursday", ["Thursday", "Monday", "Tuesday"], { image: img("music"), hint: "Thursday is music." });
-  mc(2, "___ do we have P.E.? — On Thursday.", "When", ["When", "What", "Who"], { hint: "The answer is a day." });
-  mc(2, "___ do we have on Monday? — We have English.", "What", ["What", "When", "Where"], { hint: "The answer is a subject." });
-  mc(2, "We have art ___ Wednesday.", "on", ["on", "in", "at"], { hint: "Days go with on." });
-  mc(2, "These are ___ bags. (we have them)", "our", ["our", "their", "we"], { image: img("our-bags"), hint: "We have them: our." });
-  mc(2, "Those are ___ T-shirts. (they have them)", "their", ["their", "our", "they"], { image: img("their-clothes"), hint: "They have them: their." });
-  tf(2, "We say “We have P.E. in Thursday.”", "False", { hint: "Days go with on." });
-  tf(2, "our means “của chúng mình”.", "True");
-  sc(2, "Put the words in order.", "When do we have P.E.?");
-  sc(2, "Put the words in order.", "We have art on Wednesday.");
-  bl(2, "You can wear ___ clothes. (they have the clothes)", "their", ["their"], { hint: "They have them." });
-
-  /* Lesson 3 */
-  mc(3, "Where is it?", "school yard", ["school yard", "gym", "computer room"], { image: img("school-yard") });
-  mc(3, "Where is it?", "field", ["field", "art room", "gym"], { image: img("field") });
-  mc(3, "Where is it?", "art room", ["art room", "computer room", "school yard"], { image: img("art-room") });
-  mc(3, "Where is it?", "computer room", ["computer room", "gym", "field"], { image: img("computer-room") });
-  mc(3, "Where is it?", "gym", ["gym", "art room", "school yard"], { image: img("gym") });
-  mc(3, "In the art room we paint and ___.", "draw", ["draw", "run", "hear"], { hint: "Sing the song." });
-  mc(3, "In the computer room we look and ___.", "hear", ["hear", "draw", "jump"], { hint: "We put headphones on our ears." });
-  mc(3, "We put the headphones on our ___.", "ears", ["ears", "walls", "eyes"]);
-  tf(3, "In the school yard we play, we talk, we jump, we run.", "True");
-  tf(3, "We put our pictures on the floor.", "False", { hint: "On the walls." });
-  bl(3, "In the school yard we have lots of ___.", "fun", ["fun"]);
-  sc(3, "Put the words in order.", "In the art room we paint and draw.");
-
-  /* Lesson 4 */
-  mc(4, "Which sound? ___um", "dr", ["dr", "tr", "cr"], { image: img("drum") });
-  mc(4, "Which sound? ___uck", "tr", ["tr", "dr", "cr"], { image: img("truck") });
-  mc(4, "Which sound? ___ab", "cr", ["cr", "tr", "dr"], { image: img("crab") });
-  mc(4, "Which sound? ___ee", "tr", ["tr", "cr", "dr"], { image: img("tree") });
-  mc(4, "Which sound? ___ess", "dr", ["dr", "cr", "tr"], { image: img("dress") });
-  mc(4, "Which sound? ___ayon", "cr", ["cr", "dr", "tr"], { image: img("crayon") });
-  mc(4, "Which word has tr?", "train", ["train", "drum", "crab"]);
-  mc(4, "Which word has cr?", "crayon", ["crayon", "dress", "tree"]);
-  tf(4, "drum starts with dr.", "True", { image: img("drum") });
-  tf(4, "crab starts with tr.", "False", { image: img("crab"), hint: "c-r-a-b." });
-  bl(4, "A bird in a ___ .", "tree", ["tree"], { image: img("tree") });
-  bl(4, "A girl in a ___ .", "dress", ["dress"], { image: img("dress") });
-
-  /* Lesson 5 */
-  const READ = "At our school we have a big computer room. We have 12 computers in the room, one for every student. The computers have headphones, so the students can listen and speak.";
-  mc(5, "How many computers do they have?", "12", ["12", "18", "20"], { passage: READ, hint: "Read the second sentence.", speak: "twelve" });
-  mc(5, "The computer room is ___.", "big", ["big", "small", "old"], { passage: READ });
-  mc(5, "The computers have ___.", "headphones", ["headphones", "crayons", "soccer goals"], { passage: READ });
-  mc(5, "With headphones the students can listen and ___.", "speak", ["speak", "eat", "run"], { passage: READ });
-  mc(5, "When do the children come to the computer room?", "every Tuesday and Thursday", ["every Tuesday and Thursday", "every Monday", "every Tuesday and Wednesday"], { hint: "Read the last line." });
-  mc(5, "They can draw and color pictures with the ___.", "computer", ["computer", "crayon", "board"]);
-  tf(5, "We have a small computer room.", "False", { hint: "It is a big computer room." });
-  tf(5, "There is one computer for every student.", "True", { passage: READ });
-  tf(5, "The students can study English, music, and math there.", "True");
-  tf(5, "The computers help the students to run and write.", "False", { hint: "They help them to read and write." });
-  bl(5, "We have 12 ___ in the room.", "computers", ["computers"], { hint: "Many computers: add s." });
-  sc(5, "Put the words in order.", "The students can listen and speak.");
-
-  /* Lesson 6 */
-  mc(6, "What do we have on the field?", "soccer goals", ["soccer goals", "computers", "crayons"], { image: img("field") });
-  mc(6, "What do we have in the art room?", "crayons", ["crayons", "soccer goals", "a board"], { image: img("art-room") });
-  mc(6, "What do we have in the computer room?", "computers", ["computers", "soccer goals", "crayons"], { image: img("computer-room") });
-  mc(6, "What do we have in the classroom?", "a board", ["a board", "soccer goals", "a gym"], { image: img("classroom") });
-  mc(6, "Which is right?", "We have math on Tuesday.", ["We have math on Tuesday.", "We have math on tuesday.", "we have math on tuesday."], { hint: "Days start with a capital letter." });
-  mc(6, "Which is right?", "Do we have P.E. on Tuesday?", ["Do we have P.E. on Tuesday?", "Do we have P.E. on tuesday?", "do we have P.E. on Tuesday?"]);
-  mc(6, "Which word needs a capital letter? “We go to the gym on thursday.”", "Thursday", ["Thursday", "Gym", "Go"]);
-  tf(6, "“monday” needs a capital M.", "True");
-  tf(6, "We have soccer goals in the art room.", "False", { hint: "Soccer goals are on the field." });
-  bl(6, "What do we have in the art room? — We have ___.", "crayons", ["crayons"], { image: img("crayons") });
-  sc(6, "Put the words in order.", "What do we have in the art room?");
-  sc(6, "Put the words in order.", "We go to the gym on Thursday.");
-
-  /* Lesson 7 */
-  mc(7, "A picture you draw of yourself is a ___.", "self-portrait", ["self-portrait", "mirror", "background"], { image: img("self-portrait") });
-  mc(7, "You look in a ___ to see your face.", "hand mirror", ["hand mirror", "crayon", "board"], { image: img("hand-mirror") });
-  mc(7, "A person who paints pictures is an ___.", "artist", ["artist", "student", "teacher"], { image: img("artist") });
-  mc(7, "My eyes ___ blue.", "are", ["are", "is", "am"], { hint: "Two eyes: are." });
-  mc(7, "My hair ___ long and blond.", "is", ["is", "are", "have"]);
-  mc(7, "The colors behind your face are the ___.", "background", ["background", "skin", "mirror"], { image: img("background") });
-  tf(7, "A self-portrait is a picture of your friend.", "False", { hint: "It is a picture of you." });
-  tf(7, "You can look in a mirror to help you draw a self-portrait.", "True");
-  tf(7, "You can see light and dark in Rembrandt’s pictures.", "True");
-  tf(7, "Suzanne Valadon likes red things.", "True", { hint: "Red hair, a red dress." });
-  bl(7, "There are flowers in the ___ of my picture.", "background", ["background"]);
-  sc(7, "Put the words in order.", "This is my self-portrait.");
-
   const L = (id) => lessons.find((x) => x.id === id);
   /* the twelve timetable boxes for the big review: [lesson, word index] */
   const collectIds = [["1", 0], ["1", 1], ["1", 2], ["1", 3], ["1", 4], ["1", 5], ["3", 0], ["3", 2], ["3", 3], ["4", 0], ["6", 2], ["7", 5]];
+
+  /* ---------- questions: one per line. Any question about a reading or a story carries its text in `passage` ---------- */
+  const QUESTIONS = [
+    /* lesson 1 */
+    { id: "l1-01", lesson: "1", mode: "mc", prompt: "Which subject is it?", answer: "art", options: ["art", "math", "music"], image: "assets/img/art.webp", hint: "Paint and brushes." },
+    { id: "l1-02", lesson: "1", mode: "mc", prompt: "Which subject is it?", answer: "math", options: ["math", "science", "English"], image: "assets/img/math.webp", hint: "Numbers and sums." },
+    { id: "l1-03", lesson: "1", mode: "mc", prompt: "Which subject is it?", answer: "music", options: ["music", "P.E.", "art"], image: "assets/img/music.webp", hint: "Songs and a guitar." },
+    { id: "l1-04", lesson: "1", mode: "mc", prompt: "Which subject is it?", answer: "science", options: ["science", "English", "math"], image: "assets/img/science.webp", hint: "A magnifying glass and a leaf." },
+    { id: "l1-05", lesson: "1", mode: "mc", prompt: "Which subject is it?", answer: "P.E.", options: ["P.E.", "music", "science"], image: "assets/img/pe.webp", hint: "A ball and sneakers.", speak: "P E" },
+    { id: "l1-06", lesson: "1", mode: "mc", prompt: "What do they have on Monday?", passage: "Rosy: What do we have on Monday? Tim: We have English. Then we have math.", answer: "English and math", options: ["English and math", "art and music", "P.E. and science"], hint: "Read Tim’s line in panel 1." },
+    { id: "l1-07", lesson: "1", mode: "mc", prompt: "When do they have P.E.?", passage: "Rosy: When do we have P.E.? Tim: We have P.E. on Thursday. Rosy: Oh good!", answer: "on Thursday", options: ["on Thursday", "on Monday", "on Tuesday"], hint: "Read panel 2." },
+    { id: "l1-08", lesson: "1", mode: "mc", prompt: "Whose bag does Tim have?", passage: "Tim: Oh no! This is Rosy’s bag. I can’t play soccer now!", answer: "Rosy’s bag", options: ["Rosy’s bag", "Mom’s bag", "the teacher’s bag"], hint: "This is …" },
+    { id: "l1-09", lesson: "1", mode: "tf", prompt: "True or False: Rosy is happy about P.E.", passage: "Rosy: When do we have P.E.? Tim: We have P.E. on Thursday. Rosy: Oh good!", answer: "True", options: ["True", "False"], image: "assets/img/story-2.webp", hint: "She says, “Oh good!”" },
+    { id: "l1-10", lesson: "1", mode: "tf", prompt: "True or False: Tim can play soccer today.", passage: "Teacher: It’s time for soccer. Teacher: You can wear their clothes, Tim. Tim: Thank you very much!", answer: "True", image: "assets/img/story-4.webp", hint: "Read what the teacher says." },
+    { id: "l1-11", lesson: "1", mode: "mc", prompt: "Who helps Tim?", passage: "Teacher: You can wear their clothes, Tim. Tim: Thank you very much!", answer: "the teacher", options: ["the teacher", "Rosy", "Mom"], image: "assets/img/story-6.webp", hint: "Who says “You can wear …”?" },
+    { id: "l1-12", lesson: "1", mode: "scramble", prompt: "Put the words in order.", answer: "What do we have on Monday?", words: ["What", "do", "we", "have", "on", "Monday?"] },
+    { id: "l1-13", lesson: "1", mode: "blank", prompt: "First we have English. ___ we have math.", answer: "Then", hint: "First …, …", accept: ["Then"] },
+    /* lesson 2 */
+    { id: "l2-14", lesson: "2", mode: "mc", prompt: "What do we have on Monday? — We have ___.", answer: "math", options: ["math", "art", "music"], image: "assets/img/monday.webp" },
+    { id: "l2-15", lesson: "2", mode: "mc", prompt: "What do we have on Tuesday? — We have ___.", answer: "science", options: ["science", "music", "English"], image: "assets/img/tuesday.webp" },
+    { id: "l2-16", lesson: "2", mode: "mc", prompt: "What do we have on Wednesday? — We have ___.", answer: "art", options: ["art", "P.E.", "math"], image: "assets/img/wednesday.webp" },
+    { id: "l2-17", lesson: "2", mode: "mc", prompt: "When do we have music? — We have music on ___.", answer: "Thursday", options: ["Thursday", "Monday", "Tuesday"], image: "assets/img/music.webp" },
+    { id: "l2-18", lesson: "2", mode: "mc", prompt: "___ do we have P.E.? — On Thursday.", answer: "When", options: ["When", "What", "Who"], hint: "The answer is a day." },
+    { id: "l2-19", lesson: "2", mode: "mc", prompt: "___ do we have on Monday? — We have English.", answer: "What", options: ["What", "When", "Where"], hint: "The answer is a subject." },
+    { id: "l2-20", lesson: "2", mode: "mc", prompt: "We have art ___ Wednesday.", answer: "on", options: ["on", "in", "at"], hint: "Days go with on." },
+    { id: "l2-21", lesson: "2", mode: "mc", prompt: "These are ___ bags. (we have them)", answer: "our", options: ["our", "their", "we"], image: "assets/img/our-bags.webp" },
+    { id: "l2-22", lesson: "2", mode: "mc", prompt: "Those are ___ T-shirts. (the children have them)", answer: "their", options: ["their", "our", "they"], image: "assets/img/their-clothes.webp" },
+    { id: "l2-23", lesson: "2", mode: "mc", prompt: "We have P.E. ___ Thursday.", answer: "on", options: ["on", "in", "at"], hint: "day → on", image: "assets/img/pe.webp" },
+    { id: "l2-24", lesson: "2", mode: "mc", prompt: "This is my school. I’m here with my friends. It’s ___ school.", answer: "our", options: ["our", "their", "they"], hint: "my friends and I" },
+    { id: "l2-25", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "When do we have P.E.?", words: ["When", "do", "we", "have", "P.E.?"] },
+    { id: "l2-26", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "We have art on Wednesday.", words: ["We", "have", "art", "on", "Wednesday."] },
+    { id: "l2-27", lesson: "2", mode: "blank", prompt: "You can wear ___ clothes. (they have the clothes)", answer: "their", accept: ["their"], hint: "They have them." },
+    /* lesson 3 */
+    { id: "l3-28", lesson: "3", mode: "mc", prompt: "Where is it?", answer: "school yard", options: ["school yard", "gym", "computer room"], image: "assets/img/school-yard.webp" },
+    { id: "l3-29", lesson: "3", mode: "mc", prompt: "Where is it?", answer: "field", options: ["field", "art room", "gym"], image: "assets/img/field.webp" },
+    { id: "l3-30", lesson: "3", mode: "mc", prompt: "Where is it?", answer: "art room", options: ["art room", "computer room", "school yard"], image: "assets/img/art-room.webp" },
+    { id: "l3-31", lesson: "3", mode: "mc", prompt: "Where is it?", answer: "computer room", options: ["computer room", "gym", "field"], image: "assets/img/computer-room.webp" },
+    { id: "l3-32", lesson: "3", mode: "mc", prompt: "Where is it?", answer: "gym", options: ["gym", "art room", "school yard"], image: "assets/img/gym.webp" },
+    { id: "l3-33", lesson: "3", mode: "mc", prompt: "In the art room we paint and ___.", answer: "draw", options: ["draw", "run", "hear"], hint: "Sing the song." },
+    { id: "l3-34", lesson: "3", mode: "mc", prompt: "In the music room we listen and ___.", answer: "sing", options: ["sing", "draw", "paint"], hint: "la la la!" },
+    { id: "l3-35", lesson: "3", mode: "mc", prompt: "We put the headphones on our ___.", answer: "ears", options: ["ears", "walls", "eyes"] },
+    { id: "l3-36", lesson: "3", mode: "mc", prompt: "What do we do in the school yard?", passage: "In the school yard we have lots of fun. We play, we talk, we jump, we run.", answer: "We play and run.", options: ["We play and run.", "We paint and draw.", "We look and hear."], hint: "Read the second line.", image: "assets/img/school-yard.webp" },
+    { id: "l3-37", lesson: "3", mode: "mc", prompt: "Where do they put the pictures?", passage: "In the art room we paint and draw. We put our pictures on the walls.", answer: "on the walls", options: ["on the walls", "on the floor", "on their ears"], hint: "Read the last word." },
+    { id: "l3-38", lesson: "3", mode: "blank", prompt: "We play, talk and jump in the school ___.", answer: "yard", accept: ["yard"], hint: "It is outside.", image: "assets/img/school-yard.webp" },
+    { id: "l3-39", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "In the art room we paint and draw.", words: ["In", "the", "art", "room", "we", "paint", "and", "draw."] },
+    /* lesson 4 */
+    { id: "l4-40", lesson: "4", mode: "mc", prompt: "Which sound? ___um", answer: "dr", options: ["dr", "tr", "cr"], image: "assets/img/drum.webp" },
+    { id: "l4-41", lesson: "4", mode: "mc", prompt: "Which sound? ___uck", answer: "tr", options: ["tr", "dr", "cr"], image: "assets/img/truck.webp" },
+    { id: "l4-42", lesson: "4", mode: "mc", prompt: "Which sound? ___ab", answer: "cr", options: ["cr", "tr", "dr"], image: "assets/img/crab.webp" },
+    { id: "l4-43", lesson: "4", mode: "mc", prompt: "Which sound? ___ee", answer: "tr", options: ["tr", "cr", "dr"], image: "assets/img/tree.webp" },
+    { id: "l4-44", lesson: "4", mode: "mc", prompt: "Which sound? ___ess", answer: "dr", options: ["dr", "cr", "tr"], image: "assets/img/dress.webp" },
+    { id: "l4-45", lesson: "4", mode: "mc", prompt: "Which sound? ___ayon", answer: "cr", options: ["cr", "dr", "tr"], image: "assets/img/crayon.webp" },
+    { id: "l4-46", lesson: "4", mode: "mc", prompt: "Which word has tr?", answer: "train", options: ["train", "drum", "crab"] },
+    { id: "l4-47", lesson: "4", mode: "mc", prompt: "Which word has cr?", answer: "crayon", options: ["crayon", "dress", "tree"] },
+    { id: "l4-48", lesson: "4", mode: "mc", prompt: "Which two words start with dr?", answer: "drum and dress", options: ["drum and dress", "drum and tree", "dress and crab"], image: "assets/img/drum.webp", hint: "dr, dr" },
+    { id: "l4-49", lesson: "4", mode: "tf", prompt: "True or False: crab starts with tr.", answer: "False", options: ["True", "False"], image: "assets/img/crab.webp", hint: "c-r-a-b." },
+    { id: "l4-50", lesson: "4", mode: "blank", prompt: "A bird in a ___ .", answer: "tree", accept: ["tree"], image: "assets/img/tree.webp" },
+    { id: "l4-51", lesson: "4", mode: "blank", prompt: "A girl in a ___ .", answer: "dress", accept: ["dress"], image: "assets/img/dress.webp" },
+    /* lesson 5 */
+    { id: "l5-52", lesson: "5", mode: "mc", prompt: "How many computers do they have?", passage: "At our school we have a big computer room. We have 12 computers in the room, one for every student. The computers have headphones, so the students can listen and speak.", answer: "12", options: ["12", "18", "20"], hint: "Read the second sentence.", speak: "twelve" },
+    { id: "l5-53", lesson: "5", mode: "mc", prompt: "The computer room is ___.", passage: "At our school we have a big computer room. We have 12 computers in the room, one for every student. The computers have headphones, so the students can listen and speak.", answer: "big", options: ["big", "small", "old"] },
+    { id: "l5-54", lesson: "5", mode: "mc", prompt: "The computers have ___.", passage: "At our school we have a big computer room. We have 12 computers in the room, one for every student. The computers have headphones, so the students can listen and speak.", answer: "headphones", options: ["headphones", "crayons", "soccer goals"] },
+    { id: "l5-55", lesson: "5", mode: "mc", prompt: "With headphones the students can listen and ___.", passage: "At our school we have a big computer room. We have 12 computers in the room, one for every student. The computers have headphones, so the students can listen and speak.", answer: "speak", options: ["speak", "eat", "run"] },
+    { id: "l5-56", lesson: "5", mode: "mc", prompt: "When do the children come to the computer room?", passage: "The children come to the computer room every Tuesday and Thursday.", answer: "every Tuesday and Thursday", options: ["every Tuesday and Thursday", "every Monday", "every Tuesday and Wednesday"], hint: "Read the last line." },
+    { id: "l5-57", lesson: "5", mode: "mc", prompt: "What can they draw with?", passage: "In the computer room, the students can study English, music, and math. They do art here, too; they can draw and color pictures with the computer. The computers also help the students to read and write.", answer: "the computer", options: ["the computer", "the headphones", "the board"], hint: "… with the …" },
+    { id: "l5-58", lesson: "5", mode: "tf", prompt: "True or False: We have a small computer room.", passage: "At our school we have a big computer room. We have 12 computers in the room, one for every student. The computers have headphones, so the students can listen and speak.", answer: "False", options: ["True", "False"], hint: "It is a big computer room." },
+    { id: "l5-59", lesson: "5", mode: "tf", prompt: "True or False: There is one computer for every student.", passage: "At our school we have a big computer room. We have 12 computers in the room, one for every student. The computers have headphones, so the students can listen and speak.", answer: "True", options: ["True", "False"] },
+    { id: "l5-60", lesson: "5", mode: "tf", prompt: "True or False: The students can study English, music, and math there.", passage: "In the computer room, the students can study English, music, and math. They do art here, too; they can draw and color pictures with the computer. The computers also help the students to read and write.", answer: "True", options: ["True", "False"] },
+    { id: "l5-61", lesson: "5", mode: "tf", prompt: "True or False: The computers help the students to read and write.", passage: "In the computer room, the students can study English, music, and math. They do art here, too; they can draw and color pictures with the computer. The computers also help the students to read and write.", answer: "True", hint: "Read the last sentence." },
+    { id: "l5-62", lesson: "5", mode: "blank", prompt: "Look! We have a big computer room. We have lots of ___.", answer: "computers", hint: "More than one: add -s.", accept: ["computers"], image: "assets/img/computer-room.webp" },
+    { id: "l5-63", lesson: "5", mode: "scramble", prompt: "Put the words in order.", answer: "The students can listen and speak.", words: ["The", "students", "can", "listen", "and", "speak."] },
+    /* lesson 6 */
+    { id: "l6-64", lesson: "6", mode: "mc", prompt: "What do we have on the field?", answer: "soccer goals", options: ["soccer goals", "computers", "crayons"] },
+    { id: "l6-65", lesson: "6", mode: "mc", prompt: "What do we have in the art room?", answer: "crayons", options: ["crayons", "soccer goals", "headphones"] },
+    { id: "l6-66", lesson: "6", mode: "mc", prompt: "What do we have in the computer room?", answer: "computers", options: ["computers", "soccer goals", "crayons"] },
+    { id: "l6-67", lesson: "6", mode: "mc", prompt: "What do we have in the classroom?", answer: "a board", options: ["a board", "soccer goals", "a gym"] },
+    { id: "l6-68", lesson: "6", mode: "mc", prompt: "Which is right?", answer: "We have math on Tuesday.", options: ["We have math on Tuesday.", "We have math on tuesday.", "we have math on tuesday."], hint: "Days start with a capital letter." },
+    { id: "l6-69", lesson: "6", mode: "mc", prompt: "Which is right?", answer: "Do we have P.E. on Tuesday?", options: ["Do we have P.E. on Tuesday?", "Do we have P.E. on tuesday?", "do we have P.E. on Tuesday?"] },
+    { id: "l6-70", lesson: "6", mode: "mc", prompt: "Which word needs a capital letter? “We go to the gym on thursday.”", answer: "thursday", options: ["thursday", "gym", "go"], hint: "Days of the week." },
+    { id: "l6-71", lesson: "6", mode: "mc", prompt: "Which day is right?", answer: "Monday", options: ["Monday", "monday", "monDay"], hint: "The first letter is big." },
+    { id: "l6-72", lesson: "6", mode: "tf", prompt: "True or False: We play soccer in the art room.", answer: "False", image: "assets/img/art-room.webp" },
+    { id: "l6-73", lesson: "6", mode: "blank", prompt: "We draw with ___ in the art room.", answer: "crayons", image: "assets/img/crayons.webp", accept: ["crayons"], hint: "red, blue, green …" },
+    { id: "l6-74", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "What do we have in the art room?", words: ["What", "do", "we", "have", "in", "the", "art", "room?"] },
+    { id: "l6-75", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "We go to the gym on Thursday.", words: ["We", "go", "to", "the", "gym", "on", "Thursday."] },
+    /* lesson 7 */
+    { id: "l7-76", lesson: "7", mode: "mc", prompt: "A picture you draw of yourself is a ___.", answer: "self-portrait", options: ["self-portrait", "mirror", "background"], image: "assets/img/self-portrait.webp" },
+    { id: "l7-77", lesson: "7", mode: "mc", prompt: "You look in a ___ to see your face.", answer: "hand mirror", options: ["hand mirror", "crayon", "board"], image: "assets/img/hand-mirror.webp" },
+    { id: "l7-78", lesson: "7", mode: "mc", prompt: "A person who paints pictures is an ___.", answer: "artist", options: ["artist", "student", "teacher"], image: "assets/img/artist.webp" },
+    { id: "l7-79", lesson: "7", mode: "mc", prompt: "My eyes ___ blue.", answer: "are", options: ["are", "is", "am"] },
+    { id: "l7-80", lesson: "7", mode: "mc", prompt: "My hair ___ long and blond.", answer: "is", options: ["is", "are", "have"] },
+    { id: "l7-81", lesson: "7", mode: "mc", prompt: "The colors and things behind your face are the ___.", answer: "background", options: ["background", "skin", "mirror"], image: "assets/img/background.webp" },
+    { id: "l7-82", lesson: "7", mode: "tf", prompt: "True or False: You draw a picture of your friend. It is a self-portrait.", answer: "False", hint: "self = you" },
+    { id: "l7-83", lesson: "7", mode: "mc", prompt: "What can help you draw a self-portrait?", passage: "You can look in a mirror to help you draw a self-portrait.", answer: "a mirror", options: ["a mirror", "headphones", "a ball"], hint: "You can see your face in it." },
+    { id: "l7-84", lesson: "7", mode: "mc", prompt: "The artist ___ red hair.", answer: "has", options: ["has", "have", "is"] },
+    { id: "l7-85", lesson: "7", mode: "tf", prompt: "True or False: She likes red things.", passage: "The artist Suzanne Valadon painted a picture of herself. She has red hair and a red dress. She likes red things!", answer: "True", hint: "Read the last sentence." },
+    { id: "l7-86", lesson: "7", mode: "blank", prompt: "In my picture the flowers are behind me. They are in the ___.", answer: "background", accept: ["background"], hint: "behind the face", image: "assets/img/background.webp" },
+    { id: "l7-87", lesson: "7", mode: "scramble", prompt: "Put the words in order.", answer: "This is my self-portrait.", words: ["This", "is", "my", "self-portrait."] },
+  ];
 
   window.PEA_UNIT = {
     meta: { id: "ff2-unit5-school-gates", title: "School Gates", titleWords: ["School", "Gates"], course: "Family and Friends 2, Unit 5" },
@@ -492,6 +479,6 @@
       how: "Answer the question. A right answer fills the next box.",
       finish: "Our week is ready!", cheerAll: "School star!", cheerSome: "Good work!",
     },
-    questions: Q,
+    questions: QUESTIONS,
   };
 })();

@@ -389,101 +389,90 @@
     },
   ];
 
-  /* ---------- questions ---------- */
-  const questions = [];
-  const add = (lesson, list) => list.forEach((q, i) => questions.push({ id: `l${lesson}-${String(i + 1).padStart(2, "0")}`, lesson: String(lesson), ...q, ...(q.image ? { image: img(q.image) } : {}) }));
-  const mc = (prompt, answer, others, hint, image) => ({ mode: "mc", prompt, answer, options: [answer, ...others], hint, image });
-  const tf = (prompt, answer, hint, image) => ({ mode: "tf", prompt: `True or False: ${prompt}`, answer: answer ? "True" : "False", hint, image });
-  const blank = (prompt, answer, hint, image, accept) => ({ mode: "blank", prompt, answer, hint, image, accept });
-  const scr = (answer, hint, image) => ({ mode: "scramble", prompt: "Put the words in order.", answer, words: answer.split(" "), hint, image });
-
-  add(1, [
-    mc("Which sport uses a board on the waves?", "surf", ["sail", "swim"], "You stand up on a board.", "surf"),
-    mc("Which sport uses a little boat and a paddle?", "kayak", ["dive", "waterski"], "You sit and paddle.", "kayak"),
-    mc("A boat pulls you across the water. You ___.", "waterski", ["snorkel", "dive"], "You wear skis.", "waterski"),
-    mc("You look at fish with a mask and a tube. You ___.", "snorkel", ["sail", "surf"], "The tube helps you breathe.", "snorkel"),
-    mc("Where is Max in the story?", "in the sea", ["at the mall", "in bed"], "Read panel 2.", "story-2"),
-    mc("What can Holly see?", "lots of fish", ["a dolphin", "a ball"], "Read panel 3.", "story-3"),
-    tf("Leo likes snorkeling.", false, "Read panel 4.", "story-4"),
-    tf("Holly is snorkeling.", true, "Read panel 3.", "story-3"),
-    tf("Leo falls into the water.", true, "Look at panel 6.", "story-6"),
-    blank("___ careful, Leo!", "Be", "Two letters.", "story-5"),
-    blank("Look at me! I’m standing on my ___.", "hands", "You have two of them.", "story-5"),
-    scr("Where is Max?", "Start with Where.", "story-2"),
-  ]);
-  add(2, [
-    mc("Look at me! ___ swimming.", "I’m", ["He’s", "They’re"], "You talk about yourself.", "swimming"),
-    mc("He ___ surfing.", "is", ["am", "are"], "One boy.", "surfing"),
-    mc("We ___ sailing.", "are", ["is", "am"], "We = more than one.", "sailing"),
-    mc("They ___ waterskiing. They’re swimming.", "aren’t", ["isn’t", "’m not"], "They goes with are.", "swimming"),
-    mc("She ___ snorkeling. She’s diving.", "isn’t", ["aren’t", "’m not"], "One girl.", "diving"),
-    mc("Which spelling is right?", "swimming", ["swiming", "swimeing"], "Two m’s.", "swimming"),
-    mc("dive + ing = ___", "diving", ["diveing", "divving"], "Drop the e.", "diving"),
-    tf("“I’m not surfing.” means I am surfing now.", false, "not = không.", "surfing"),
-    tf("“They’re” is “they are”.", true, "The apostrophe takes the place of a.", "sailing"),
-    blank("I ___ not waterskiing. (am / is)", "am", "It goes with I.", "swimming"),
-    blank("They ___ snorkeling. (not)", "aren’t", "are + not", "sailing", ["aren’t", "are not"]),
-    scr("She isn’t swimming.", "Start with She.", "diving"),
-    scr("We’re sailing today.", "Start with We’re.", "sailing"),
-  ]);
-  add(3, [
-    mc("She’s ___ sunglasses.", "wearing", ["wear", "wears"], "Right now: add ing.", "sunglasses"),
-    mc("He isn’t swimming. He’s ___.", "reading", ["read", "reads"], "Right now: add ing.", "reading-boy"),
-    mc("They ___ playing with a ball.", "are", ["is", "am"], "Two children.", "playing-ball"),
-    mc("What protects your eyes from the sun?", "sunglasses", ["a little boat", "a ball"], "You wear them on your face.", "sunglasses"),
-    mc("In picture B, the girl is ___.", "surfing", ["reading", "sleeping"], "Look at picture B.", "beach-b"),
-    tf("In picture A, the boy is swimming.", true, "Look at picture A.", "beach-a"),
-    tf("In picture B, two children are playing with a ball.", false, "Look at picture B.", "beach-b"),
-    tf("“They aren’t sleeping.” means they are not sleeping.", true, "aren’t = are not.", "playing-ball"),
-    blank("He’s wearing a sun ___.", "hat", "It goes on your head.", "sun-hat"),
-    blank("The girl is ___ on the sand. (sit)", "sitting", "Two t’s.", "sit"),
-    scr("They’re sitting in a boat.", "Start with They’re.", "little-boat"),
-    scr("He isn’t swimming.", "Start with He.", "reading-boy"),
-  ]);
-  add(4, [
-    mc("Which word has the all sound?", "wall", ["boat", "sun"], "Listen for /ɔːl/.", "wall"),
-    mc("Where do you go shopping?", "the mall", ["the wall", "the ball"], "Many shops are there.", "mall"),
-    mc("The boy is not big. He is ___.", "small", ["tall", "all"], "The opposite of big.", "small"),
-    mc("You can throw and catch a ___.", "ball", ["mall", "wall"], "It is round.", "ball"),
-    mc("Which word is the odd one out?", "boat", ["ball", "tall"], "It has no all.", "little-boat"),
-    tf("“Tall” and “small” have the same ending.", true, "Both end in all.", "tall"),
-    tf("A mall is a water sport.", false, "You go shopping there.", "mall"),
-    blank("The ball is on the w___.", "wall", "The end is all.", "wall", ["wall", "all"]),
-    blank("A giraffe is very t___.", "tall", "The end is all.", "tall", ["tall", "all"]),
-    blank("I don’t want one. I want them ___.", "all", "Everything.", "all"),
-    scr("The wall is tall.", "Start with The.", "tall"),
-    scr("I can see a ball.", "Start with I.", "ball"),
-  ]);
-  add(5, [
-    mc("The water has lots of rubbish. It is ___.", "polluted", ["clean", "safe"], "Dirty water.", "polluted"),
-    mc("Big waves and sharp rocks. It is ___.", "dangerous", ["safe", "clean"], "You can get hurt.", "dangerous"),
-    mc("The opposite of beautiful is ___.", "ugly", ["safe", "clean"], "Not nice to look at.", "ugly"),
-    mc("The opposite of dangerous is ___.", "safe", ["ugly", "polluted"], "Nothing can hurt you.", "safe"),
-    mc("Where can you swim with dolphins in the brochure?", "Dolphin Bay", ["the mall", "a river"], "Read the title.", "dolphin"),
-    tf("The water at Dolphin Bay is polluted.", false, "Read part 1.", "brochure-1"),
-    tf("Dolphins like playing with people.", true, "Read part 2.", "brochure-2"),
-    tf("Dolphins can breathe under water.", false, "They come up for air.", "brochure-2"),
-    tf("Lifeguards are watching at Dolphin Bay.", true, "Read part 3.", "brochure-3"),
-    blank("The beach is ___. I love it! (not ugly)", "beautiful", "Very nice to look at.", "beautiful"),
-    blank("This river isn’t polluted. It’s ___.", "clean", "The opposite of polluted.", "clean"),
-    scr("The water is clean.", "Start with The.", "clean"),
-  ]);
-  add(6, [
-    mc("I like ___ dolphins.", "watching", ["watch", "watches"], "After like, add ing.", "watching"),
-    mc("Which is right?", "taking", ["takeing", "takking"], "Drop the e.", "taking-photos"),
-    mc("Which is right?", "writing", ["writeing", "writting"], "Drop the e, one t.", "writing"),
-    mc("What do you like doing at the beach?", "I like swimming.", ["I like swim.", "I swimming."], "like + verb-ing.", "swimming"),
-    mc("In the listening, who likes kayaking?", "Mai", ["Ben", "Lily"], "She goes with her dad.", "kayak"),
-    tf("Ben likes waterskiing.", true, "Listen to Ben again.", "waterski"),
-    tf("Sara likes surfing.", false, "Sara likes swimming.", "swim"),
-    blank("I like ___ . (cook)", "cooking", "Add ing.", "cooking"),
-    blank("I like ___ . (listen) to music.", "listening", "Add ing.", "listening"),
-    blank("I like ___ . (read)", "reading", "Add ing.", "reading"),
-    scr("I like taking photos.", "Start with I.", "taking-photos"),
-    scr("What do you like doing?", "Start with What.", "writing"),
-  ]);
-
   const item = (word, vi, image) => ({ word, vi, image: img(image) });
+  /* ---------- questions: one per line. Any question about a reading or a story carries its text in `passage` ---------- */
+  const QUESTIONS = [
+    /* lesson 1 */
+    { id: "l1-01", lesson: "1", mode: "mc", prompt: "Which sport uses a board on the waves?", answer: "surf", options: ["surf", "sail", "swim"], hint: "You stand up on a board.", image: "assets/img/surf.webp" },
+    { id: "l1-02", lesson: "1", mode: "mc", prompt: "Which sport uses a little boat and a paddle?", answer: "kayak", options: ["kayak", "dive", "waterski"], hint: "You sit and paddle.", image: "assets/img/kayak.webp" },
+    { id: "l1-03", lesson: "1", mode: "mc", prompt: "A boat pulls you across the water. You ___.", answer: "waterski", options: ["waterski", "snorkel", "dive"], hint: "You wear skis.", image: "assets/img/waterski.webp" },
+    { id: "l1-04", lesson: "1", mode: "mc", prompt: "You look at fish with a mask and a tube. You ___.", answer: "snorkel", options: ["snorkel", "sail", "surf"], hint: "The tube helps you breathe.", image: "assets/img/snorkel.webp" },
+    { id: "l1-05", lesson: "1", mode: "mc", prompt: "Where is Max in the story?", passage: "Mom: Where’s Max? Amy: He’s in the sea. He’s swimming.", answer: "in the sea", options: ["in the sea", "at the mall", "in bed"], hint: "Read panel 2." },
+    { id: "l1-06", lesson: "1", mode: "mc", prompt: "What can Holly see?", passage: "Amy: And Holly is snorkeling. Holly: Look! I can see lots of fish!", answer: "lots of fish", options: ["lots of fish", "a dolphin", "a ball"], hint: "Read panel 3." },
+    { id: "l1-07", lesson: "1", mode: "tf", prompt: "True or False: Leo likes snorkeling.", passage: "Mom: Is Leo snorkeling, too? Amy: No, he isn’t. He doesn’t like snorkeling. Leo: I’m surfing today!", answer: "False", hint: "Read panel 4.", image: "assets/img/story-4.webp" },
+    { id: "l1-08", lesson: "1", mode: "tf", prompt: "True or False: Holly is snorkeling.", passage: "Amy: And Holly is snorkeling. Holly: Look! I can see lots of fish!", answer: "True", hint: "Read panel 3.", image: "assets/img/story-3.webp" },
+    { id: "l1-09", lesson: "1", mode: "mc", prompt: "What does Leo do now?", passage: "Mom: Oh no! He’s falling! Leo: I’m OK! I’m not surfing now. I’m swimming!", answer: "He’s swimming.", options: ["He’s swimming.", "He’s surfing.", "He’s sleeping."], hint: "Read Leo’s last words." },
+    { id: "l1-10", lesson: "1", mode: "blank", prompt: "It’s dangerous! ___ careful!", answer: "Be", hint: "… careful!", accept: ["Be"] },
+    { id: "l1-11", lesson: "1", mode: "mc", prompt: "What is Leo standing on?", passage: "Leo: Look at me! I’m standing on my hands! Amy: Be careful, Leo!", answer: "his hands", options: ["his hands", "a boat", "a wall"], hint: "Read what Leo says." },
+    { id: "l1-12", lesson: "1", mode: "scramble", prompt: "Put the words in order.", answer: "Where is Max?", words: ["Where", "is", "Max?"], hint: "Start with Where.", image: "assets/img/story-2.webp" },
+    /* lesson 2 */
+    { id: "l2-01", lesson: "2", mode: "mc", prompt: "Look at me! ___ swimming.", answer: "I’m", options: ["I’m", "He’s", "They’re"], hint: "You talk about yourself.", image: "assets/img/swimming.webp" },
+    { id: "l2-02", lesson: "2", mode: "mc", prompt: "He ___ surfing.", answer: "is", options: ["is", "am", "are"], hint: "One boy.", image: "assets/img/surfing.webp" },
+    { id: "l2-03", lesson: "2", mode: "mc", prompt: "We ___ sailing.", answer: "are", options: ["are", "is", "am"], hint: "We = more than one.", image: "assets/img/sailing.webp" },
+    { id: "l2-04", lesson: "2", mode: "mc", prompt: "They ___ waterskiing. They’re swimming.", answer: "aren’t", options: ["aren’t", "isn’t", "’m not"], hint: "They goes with are.", image: "assets/img/swimming.webp" },
+    { id: "l2-05", lesson: "2", mode: "mc", prompt: "She ___ snorkeling. She’s diving.", answer: "isn’t", options: ["isn’t", "aren’t", "’m not"], hint: "One girl.", image: "assets/img/diving.webp" },
+    { id: "l2-06", lesson: "2", mode: "mc", prompt: "Which spelling is right?", answer: "swimming", options: ["swimming", "swiming", "swimeing"], hint: "Two m’s.", image: "assets/img/swimming.webp" },
+    { id: "l2-07", lesson: "2", mode: "mc", prompt: "dive + ing = ___", answer: "diving", options: ["diving", "diveing", "divving"], hint: "Drop the e.", image: "assets/img/diving.webp" },
+    { id: "l2-08", lesson: "2", mode: "mc", prompt: "I’m not surfing. What does it mean?", answer: "I am not on a surfboard now.", options: ["I am not on a surfboard now.", "I am on a surfboard now.", "I like surfing."], hint: "not = không" },
+    { id: "l2-09", lesson: "2", mode: "mc", prompt: "They are sailing. ___ sailing.", answer: "They’re", options: ["They’re", "Their", "There"], image: "assets/img/sailing.webp" },
+    { id: "l2-10", lesson: "2", mode: "blank", prompt: "I ___ not waterskiing. (am / is)", answer: "am", hint: "It goes with I.", image: "assets/img/swimming.webp" },
+    { id: "l2-11", lesson: "2", mode: "blank", prompt: "They ___ snorkeling. (not)", answer: "aren’t", hint: "are + not", image: "assets/img/sailing.webp", accept: ["aren’t", "are not"] },
+    { id: "l2-12", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "She isn’t swimming.", words: ["She", "isn’t", "swimming."], hint: "Start with She.", image: "assets/img/diving.webp" },
+    { id: "l2-13", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "We’re sailing today.", words: ["We’re", "sailing", "today."], hint: "Start with We’re.", image: "assets/img/sailing.webp" },
+    /* lesson 3 */
+    { id: "l3-01", lesson: "3", mode: "mc", prompt: "She’s ___ sunglasses.", answer: "wearing", options: ["wearing", "wear", "wears"], hint: "Right now: add ing.", image: "assets/img/sunglasses.webp" },
+    { id: "l3-02", lesson: "3", mode: "mc", prompt: "He isn’t swimming. He’s ___.", answer: "reading", options: ["reading", "read", "reads"], hint: "Right now: add ing.", image: "assets/img/reading-boy.webp" },
+    { id: "l3-03", lesson: "3", mode: "mc", prompt: "They ___ playing with a ball.", answer: "are", options: ["are", "is", "am"], hint: "Two children.", image: "assets/img/playing-ball.webp" },
+    { id: "l3-04", lesson: "3", mode: "mc", prompt: "What protects your eyes from the sun?", answer: "sunglasses", options: ["sunglasses", "a little boat", "a ball"], hint: "You wear them on your face.", image: "assets/img/sunglasses.webp" },
+    { id: "l3-05", lesson: "3", mode: "mc", prompt: "The girl is ___.", answer: "surfing", options: ["surfing", "reading", "sleeping"], image: "assets/img/beach-b.webp" },
+    { id: "l3-06", lesson: "3", mode: "tf", prompt: "True or False: The boy is swimming.", answer: "True", image: "assets/img/beach-a.webp" },
+    { id: "l3-07", lesson: "3", mode: "tf", prompt: "True or False: Two children are playing with a ball.", answer: "False", image: "assets/img/beach-b.webp" },
+    { id: "l3-08", lesson: "3", mode: "mc", prompt: "They ___ sleeping. They’re playing.", answer: "aren’t", options: ["aren’t", "isn’t", "don’t"], hint: "Look at “they”.", image: "assets/img/playing-ball.webp" },
+    { id: "l3-09", lesson: "3", mode: "blank", prompt: "He’s wearing a sun ___.", answer: "hat", hint: "It goes on your head.", image: "assets/img/sun-hat.webp" },
+    { id: "l3-10", lesson: "3", mode: "blank", prompt: "The girl is ___ on the sand. (sit)", answer: "sitting", hint: "Two t’s.", image: "assets/img/sit.webp" },
+    { id: "l3-11", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "They’re sitting in a boat.", words: ["They’re", "sitting", "in", "a", "boat."], hint: "Start with They’re.", image: "assets/img/little-boat.webp" },
+    { id: "l3-12", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "He isn’t swimming.", words: ["He", "isn’t", "swimming."], hint: "Start with He.", image: "assets/img/reading-boy.webp" },
+    /* lesson 4 */
+    { id: "l4-01", lesson: "4", mode: "mc", prompt: "Which word has the all sound?", answer: "wall", options: ["wall", "boat", "sun"], hint: "Listen for /ɔːl/.", image: "assets/img/wall.webp" },
+    { id: "l4-02", lesson: "4", mode: "mc", prompt: "Where do you go shopping?", answer: "the mall", options: ["the mall", "the wall", "the ball"], hint: "Many shops are there.", image: "assets/img/mall.webp" },
+    { id: "l4-03", lesson: "4", mode: "mc", prompt: "The boy is not big. He is ___.", answer: "small", options: ["small", "tall", "all"], hint: "The opposite of big.", image: "assets/img/small.webp" },
+    { id: "l4-04", lesson: "4", mode: "mc", prompt: "You can throw and catch a ___.", answer: "ball", options: ["ball", "mall", "wall"], hint: "It is round.", image: "assets/img/ball.webp" },
+    { id: "l4-05", lesson: "4", mode: "mc", prompt: "Which word is the odd one out?", answer: "boat", options: ["boat", "ball", "tall"], hint: "It has no all.", image: "assets/img/little-boat.webp" },
+    { id: "l4-06", lesson: "4", mode: "tf", prompt: "True or False: “Tall” and “small” have the same ending.", answer: "True", hint: "Both end in all.", image: "assets/img/tall.webp" },
+    { id: "l4-07", lesson: "4", mode: "tf", prompt: "True or False: You can buy things at the mall.", answer: "True", image: "assets/img/mall.webp" },
+    { id: "l4-08", lesson: "4", mode: "blank", prompt: "The ball is on the w___.", answer: "wall", hint: "The end is all.", image: "assets/img/wall.webp", accept: ["wall", "all"] },
+    { id: "l4-09", lesson: "4", mode: "blank", prompt: "A giraffe is very t___.", answer: "tall", hint: "The end is all.", image: "assets/img/tall.webp", accept: ["tall", "all"] },
+    { id: "l4-10", lesson: "4", mode: "blank", prompt: "I don’t want one. I want them ___.", answer: "all", hint: "Everything.", image: "assets/img/all.webp" },
+    { id: "l4-11", lesson: "4", mode: "scramble", prompt: "Put the words in order.", answer: "The wall is tall.", words: ["The", "wall", "is", "tall."], hint: "Start with The.", image: "assets/img/tall.webp" },
+    { id: "l4-12", lesson: "4", mode: "scramble", prompt: "Put the words in order.", answer: "I can see a ball.", words: ["I", "can", "see", "a", "ball."], hint: "Start with I.", image: "assets/img/ball.webp" },
+    /* lesson 5 */
+    { id: "l5-01", lesson: "5", mode: "mc", prompt: "The water has lots of rubbish. It is ___.", answer: "polluted", options: ["polluted", "clean", "safe"], hint: "Dirty water.", image: "assets/img/polluted.webp" },
+    { id: "l5-02", lesson: "5", mode: "mc", prompt: "Big waves and sharp rocks. It is ___.", answer: "dangerous", options: ["dangerous", "safe", "clean"], hint: "You can get hurt.", image: "assets/img/dangerous.webp" },
+    { id: "l5-03", lesson: "5", mode: "mc", prompt: "The opposite of beautiful is ___.", answer: "ugly", options: ["ugly", "safe", "clean"], hint: "Not nice to look at.", image: "assets/img/ugly.webp" },
+    { id: "l5-04", lesson: "5", mode: "mc", prompt: "The opposite of dangerous is ___.", answer: "safe", options: ["safe", "ugly", "polluted"], hint: "Nothing can hurt you.", image: "assets/img/safe.webp" },
+    { id: "l5-05", lesson: "5", mode: "mc", prompt: "Where can you play with dolphins?", passage: "Do you dream of dolphins? Come to Dolphin Bay! Our beach is beautiful. The water is clean. It isn’t polluted. You can swim and play with our friendly dolphins. They like playing with people. Dolphins can’t breathe under water. They come up for air.", answer: "at Dolphin Bay", options: ["at Dolphin Bay", "at the mall", "in a river"], hint: "Come to …!" },
+    { id: "l5-06", lesson: "5", mode: "tf", prompt: "True or False: The water at Dolphin Bay is polluted.", passage: "Do you dream of dolphins? Come to Dolphin Bay! Our beach is beautiful. The water is clean. It isn’t polluted.", answer: "False", hint: "Read the last two sentences." },
+    { id: "l5-07", lesson: "5", mode: "tf", prompt: "True or False: Dolphins like playing with people.", passage: "You can swim and play with our friendly dolphins. They like playing with people. Dolphins can’t breathe under water. They come up for air.", answer: "True", hint: "Read part 2.", image: "assets/img/brochure-2.webp" },
+    { id: "l5-08", lesson: "5", mode: "mc", prompt: "Why do dolphins come up?", passage: "You can swim and play with our friendly dolphins. They like playing with people. Dolphins can’t breathe under water. They come up for air.", answer: "for air", options: ["for air", "for food", "for the sun"], hint: "Read the last sentence." },
+    { id: "l5-09", lesson: "5", mode: "mc", prompt: "Who is watching the swimmers?", passage: "Is it dangerous? No! You are safe here. Our lifeguards are always watching. Book your holiday today!", answer: "the lifeguards", options: ["the lifeguards", "the dolphins", "the fish"], hint: "Read the third sentence." },
+    { id: "l5-10", lesson: "5", mode: "blank", prompt: "The beach is ___. I love it! (not ugly)", answer: "beautiful", hint: "Very nice to look at.", image: "assets/img/beautiful.webp" },
+    { id: "l5-11", lesson: "5", mode: "blank", prompt: "This river isn’t polluted. It’s ___.", answer: "clean", hint: "The opposite of polluted.", image: "assets/img/clean.webp" },
+    { id: "l5-12", lesson: "5", mode: "scramble", prompt: "Put the words in order.", answer: "The water is clean.", words: ["The", "water", "is", "clean."], hint: "Start with The.", image: "assets/img/clean.webp" },
+    /* lesson 6 */
+    { id: "l6-01", lesson: "6", mode: "mc", prompt: "I like ___ dolphins.", answer: "watching", options: ["watching", "watch", "watches"], hint: "After like, add ing.", image: "assets/img/watching.webp" },
+    { id: "l6-02", lesson: "6", mode: "mc", prompt: "Which is right?", answer: "taking", options: ["taking", "takeing", "takking"], hint: "Drop the e.", image: "assets/img/taking-photos.webp" },
+    { id: "l6-03", lesson: "6", mode: "mc", prompt: "Which is right?", answer: "writing", options: ["writing", "writeing", "writting"], hint: "Drop the e, one t.", image: "assets/img/writing.webp" },
+    { id: "l6-04", lesson: "6", mode: "mc", prompt: "What do you like doing at the beach?", answer: "I like swimming.", options: ["I like swimming.", "I like swim.", "I swimming."], hint: "like + verb-ing.", image: "assets/img/swimming.webp" },
+    { id: "l6-05", lesson: "6", mode: "mc", prompt: "Who likes kayaking?", passage: "Lily: I like snorkeling. Ben: I like waterskiing. Mai: I like kayaking with my dad.", answer: "Mai", options: ["Mai", "Ben", "Lily"] },
+    { id: "l6-06", lesson: "6", mode: "mc", prompt: "Why does Ben like waterskiing?", passage: "I’m Ben. I like waterskiing. It’s very fast!", answer: "It’s very fast.", options: ["It’s very fast.", "It’s very slow.", "It’s very safe."] },
+    { id: "l6-07", lesson: "6", mode: "tf", prompt: "True or False: Sara likes swimming.", passage: "I’m Sara. I like swimming in the sea every day.", answer: "True" },
+    { id: "l6-08", lesson: "6", mode: "blank", prompt: "I like ___ . (cook)", answer: "cooking", hint: "Add ing.", image: "assets/img/cooking.webp" },
+    { id: "l6-09", lesson: "6", mode: "blank", prompt: "I like ___ . (listen) to music.", answer: "listening", hint: "Add ing.", image: "assets/img/listening.webp" },
+    { id: "l6-10", lesson: "6", mode: "blank", prompt: "I like ___ . (read)", answer: "reading", hint: "Add ing.", image: "assets/img/reading.webp" },
+    { id: "l6-11", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "I like taking photos.", words: ["I", "like", "taking", "photos."], hint: "Start with I.", image: "assets/img/taking-photos.webp" },
+    { id: "l6-12", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "What do you like doing?", words: ["What", "do", "you", "like", "doing?"], hint: "Start with What.", image: "assets/img/writing.webp" },
+  ];
+
   window.PEA_UNIT = {
     meta: {
       id: "ff3-unit4-beach-lookout",
@@ -512,7 +501,7 @@
       hello: "Lifeguard, what can you see?", helloVi: "Đội cứu hộ ơi, bạn thấy gì nào?",
     },
     lessons,
-    questions,
+    questions: QUESTIONS,
     final: {
       intro: "Look back at all six watches, then fill the bay with buoys.",
       introVi: "Ôn lại sáu ca trực rồi thả đủ phao trên vịnh.",

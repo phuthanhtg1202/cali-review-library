@@ -1,6 +1,6 @@
 /* Billy’s Dinner Table, Family and Friends 1 (Cali Book 1) Unit 12 “Dinnertime!” (Student Book pages 96–101).
    The unit's content (window.PEA_UNIT), read by ../_kit/review-kit.js and drawn by assets/js/table.js.
-   Every picture under assets/img/ is a blank placeholder for now: ART-PROMPTS.md has the prompt for each one.
+   The pictures under assets/img/ are the finished artwork: ART-PROMPTS.md has the prompt for each one.
    Rebuilt parts (the scan does not give them): the Lesson 6 listening script and its answers 2–6 (only item 1 is
    shown in the book), and the café's name (“The Cali Café” in place of the original course name). */
 (() => {
@@ -8,11 +8,6 @@
   /* one word card: word, Vietnamese, picture, model sentence, its Vietnamese, then extras */
   /* extras may hold zoom: [x %, y %, scale], where the presentation's close-up aims (the part the class can guess from) */
   const w = (word, vi, image, model, modelVi, extra = {}) => ({ word, vi, image: img(image), model, modelVi, ...extra });
-  /* questions: multiple choice, true/false, typed, scramble */
-  const mc = (id, lesson, prompt, answer, options, image, extra = {}) => ({ id, lesson, mode: "mc", prompt, answer, options, ...(image ? { image: img(image) } : {}), ...extra });
-  const tf = (id, lesson, prompt, answer, image, extra = {}) => ({ id, lesson, mode: "tf", prompt: `True or False: ${prompt}`, answer, ...(image ? { image: img(image) } : {}), ...extra });
-  const bl = (id, lesson, prompt, answer, accept, image, extra = {}) => ({ id, lesson, mode: "blank", prompt, answer, accept, ...(image ? { image: img(image) } : {}), ...extra });
-  const sc = (id, lesson, answer, extra = {}) => ({ id, lesson, mode: "scramble", prompt: "Put the words in order.", answer, words: answer.split(" "), ...extra });
 
   const colors = { deep: "#34495e", accent1: "#ffb238", accent2: "#2e7d4f", accent3: "#9ad1f5", accent4: "#c0392b", paper: "#fffaf2", ink: "#1b2a38" };
 
@@ -348,118 +343,114 @@
     },
   ];
 
-  const questions = [
-    /* Lesson 1 */
-    mc("l1-01", "1", "What’s this?", "rice", ["rice", "meat", "bread"], "rice"),
-    mc("l1-02", "1", "What are these?", "carrots", ["fish", "carrots", "yogurt"], "carrots"),
-    mc("l1-03", "1", "What’s this?", "fish", ["fish", "bread", "rice"], "fish"),
-    mc("l1-04", "1", "What’s this?", "yogurt", ["meat", "yogurt", "carrots"], "yogurt"),
-    mc("l1-05", "1", "What’s this?", "bread", ["rice", "fish", "bread"], "bread"),
-    mc("l1-06", "1", "What’s this?", "meat", ["meat", "yogurt", "bread"], "meat"),
-    tf("l1-07", "1", "Billy likes carrots.", "False", "story-1", { hint: "Billy says: No carrots for me!" }),
-    tf("l1-08", "1", "Billy likes yogurt.", "True", "story-3"),
-    mc("l1-09", "1", "Mom: Do you like carrots, Billy? Billy: “No, I ___.”", "don’t", ["don’t", "do", "like"], "story-1"),
-    mc("l1-10", "1", "Mom: “First your carrots and ___ a yogurt.”", "then", ["then", "but", "too"], "story-2"),
-    mc("l1-11", "1", "Mom: “Good boy. Here’s your ___.”", "yogurt", ["yogurt", "carrots", "rice"], "story-3"),
-    tf("l1-12", "1", "Mom gives Billy rice, meat, and fish.", "False", "story-1", { hint: "Rice, meat, and carrots." }),
-    bl("l1-13", "1", "Type the word: ca _ _ ots", "carrots", ["carrots", "carrot"], "carrots"),
-    sc("l1-14", "1", "No carrots for me!"),
-    mc("l1-15", "1", "What happens at the end?", "The yogurt goes on Billy’s face.", ["The yogurt goes on Billy’s face.", "Billy eats the carrots.", "Mom eats the yogurt."], "story-4"),
-
-    /* Lesson 2 */
-    mc("l2-01", "2", "What’s this?", "ice cream", ["ice cream", "yogurt", "rice"], "ice-cream"),
-    mc("l2-02", "2", "What are these?", "tomatoes", ["carrots", "tomatoes", "meat"], "tomatoes"),
-    mc("l2-03", "2", "Do you like yogurt? (🙂)", "Yes, I do.", ["Yes, I do.", "No, I don’t.", "Yes, I like."], "ex3-yogurt"),
-    mc("l2-04", "2", "Do you like bread? (🙁)", "No, I don’t.", ["Yes, I do.", "No, I don’t.", "No, I not."], "ex3-bread"),
-    mc("l2-05", "2", "Do you like fish? (🙁)", "No, I don’t.", ["No, I don’t.", "Yes, I do.", "No, I do."], "ex3-fish"),
-    mc("l2-06", "2", "Do you like carrots? (🙂)", "Yes, I do.", ["Yes, I don’t.", "Yes, I do.", "No, I don’t."], "ex3-carrots"),
-    mc("l2-07", "2", "___ you like meat?", "Do", ["Do", "Are", "Is"], "meat"),
-    mc("l2-08", "2", "What do you like? I ___ yogurt.", "like", ["like", "do", "don’t"], "yogurt"),
-    tf("l2-09", "2", "don’t = do not", "True"),
-    tf("l2-10", "2", "“Do you like rice?” “Yes, I like.” is right.", "False", "rice", { hint: "Say: Yes, I do." }),
-    bl("l2-11", "2", "Do you like tomatoes? No, I ___.", "don’t", ["don’t", "don't", "do not"], "tomatoes"),
-    bl("l2-12", "2", "Do you like ice cream? Yes, I ___.", "do", ["do"], "ice-cream"),
-    sc("l2-13", "2", "Do you like ice cream?"),
-    sc("l2-14", "2", "What do you like?"),
-    mc("l2-15", "2", "Which is a question?", "Do you like fish?", ["Do you like fish?", "I like fish.", "No, I don’t."], "fish"),
-
-    /* Lesson 3 */
-    mc("l3-01", "3", "What’s this?", "milk", ["milk", "water", "tea"], "milk"),
-    mc("l3-02", "3", "What’s this?", "juice", ["juice", "milk", "eggs"], "juice"),
-    mc("l3-03", "3", "What’s this?", "hot chocolate", ["tea", "hot chocolate", "water"], "hot-chocolate"),
-    mc("l3-04", "3", "What’s this?", "tea", ["juice", "milk", "tea"], "tea"),
-    mc("l3-05", "3", "What’s this?", "water", ["water", "milk", "juice"], "water"),
-    mc("l3-06", "3", "What are these?", "eggs", ["eggs", "bread", "rice"], "eggs"),
-    mc("l3-07", "3", "Eat your eggs and ___ your milk.", "drink", ["drink", "eat", "like"], "song-1"),
-    mc("l3-08", "3", "Eat your ___ and drink your juice.", "bread", ["bread", "milk", "water"], "song-2"),
-    mc("l3-09", "3", "Here’s your water, here’s your ___.", "bag", ["bag", "milk", "eggs"], "song-3"),
-    mc("l3-10", "3", "Don’t be ___ for school!", "late", ["late", "eat", "like"], "song-3"),
-    tf("l3-11", "3", "We eat milk.", "False", "milk", { hint: "We drink milk." }),
-    tf("l3-12", "3", "We drink juice.", "True", "juice"),
-    bl("l3-13", "3", "Drink your ___. (It’s white.)", "milk", ["milk"], "milk"),
-    sc("l3-14", "3", "Eat your eggs and drink your milk."),
-    sc("l3-15", "3", "Don’t be late for school!"),
-
-    /* Lesson 4 */
-    mc("l4-01", "4", "What’s this?", "bed", ["bed", "pen", "red"], "bed"),
-    mc("l4-02", "4", "What’s this?", "pen", ["hen", "pen", "bed"], "pen"),
-    mc("l4-03", "4", "What colour is it?", "red", ["red", "bed", "Ken"], "red"),
-    mc("l4-04", "4", "Which word rhymes with Ken?", "pen", ["pen", "hat", "fan"], "ken"),
-    mc("l4-05", "4", "Which word rhymes with red?", "bed", ["bed", "cat", "man"], "red"),
-    mc("l4-06", "4", "Which word rhymes with cat?", "hat", ["hat", "pen", "bed"], "cat"),
-    mc("l4-07", "4", "Which word rhymes with man?", "fan", ["fan", "red", "Ken"], "man"),
-    mc("l4-08", "4", "Which word has e in the middle?", "pen", ["pen", "hat", "cat"]),
-    tf("l4-09", "4", "Ken’s pen is red.", "True", "chant"),
-    tf("l4-10", "4", "Ken’s pen is on the table.", "False", "chant", { hint: "It’s on Ken’s bed." }),
-    mc("l4-11", "4", "Where’s Ken’s pen?", "It’s on Ken’s bed.", ["It’s on Ken’s bed.", "It’s red.", "Ken has a pen."], "chant"),
-    bl("l4-12", "4", "Type the missing letter: b _ d", "e", ["e", "bed"], "bed"),
-    bl("l4-13", "4", "Type the missing letter: p _ n", "e", ["e", "pen"], "pen"),
-    sc("l4-14", "4", "Ken’s pen is red."),
-
-    /* Lesson 5 */
-    mc("l5-01", "5", "What’s this?", "banana", ["banana", "apple", "grapes"], "banana"),
-    mc("l5-02", "5", "What are these?", "grapes", ["grapes", "eggs", "carrots"], "grapes"),
-    mc("l5-03", "5", "What’s this?", "orange juice", ["apple juice", "orange juice", "milk"], "orange-juice"),
-    mc("l5-04", "5", "What’s this?", "apple", ["apple", "banana", "tomato"], "apple"),
-    mc("l5-05", "5", "Sally likes ___ and rice.", "meat", ["meat", "fish", "eggs"], "sally", { passage: "Sally: I like meat and rice. I like carrots, too." }),
-    tf("l5-06", "5", "Sally likes fish.", "False", "sally", { passage: "Sally: I don’t like fish or eggs.", hint: "I don’t like fish." }),
-    tf("l5-07", "5", "Sally likes apple juice.", "True", "sally", { passage: "Sally: I like apple juice, but I don’t like milk." }),
-    tf("l5-08", "5", "Emma likes carrots.", "False", "emma", { passage: "Emma: I like rice, but I don’t like carrots." }),
-    tf("l5-09", "5", "Emma likes milk.", "True", "emma", { passage: "Emma: I like milk, but I don’t like apple juice." }),
-    mc("l5-10", "5", "Emma likes bananas, but she doesn’t like ___.", "grapes", ["grapes", "ice cream", "eggs"], "emma", { passage: "Emma: I like bananas, but I don’t like grapes." }),
-    mc("l5-11", "5", "Who likes ice cream?", "Sally and Emma", ["Sally and Emma", "Sally", "Emma"], "ice-cream"),
-    mc("l5-12", "5", "I like rice, ___ I don’t like carrots.", "but", ["but", "too", "or"], "rice"),
-    mc("l5-13", "5", "I like carrots, ___.", "too", ["too", "but", "and"], "carrots"),
-    sc("l5-14", "5", "I like bananas, but I don’t like grapes."),
-    bl("l5-15", "5", "Ice cream is on the menu under: Food, Desserts or Drinks?", "Desserts", ["Desserts", "desserts", "dessert"], "menu"),
-
-    /* Lesson 6 */
-    mc("l6-01", "6", "What’s this?", "sandwich", ["sandwich", "bread", "meat"], "sandwich"),
-    mc("l6-02", "6", "What are these?", "shorts", ["shorts", "socks", "shoes"], "shorts"),
-    mc("l6-03", "6", "isn’t = ___", "is not", ["is not", "are not", "do not"]),
-    mc("l6-04", "6", "don’t = ___", "do not", ["do not", "is not", "are not"]),
-    mc("l6-05", "6", "aren’t = ___", "are not", ["are not", "is not", "do not"]),
-    mc("l6-06", "6", "I don’t like tea. = ___", "I do not like tea.", ["I do not like tea.", "I is not like tea.", "I are not like tea."], "tea"),
-    mc("l6-07", "6", "It isn’t a banana. = ___", "It is not a banana.", ["It is not a banana.", "It do not a banana.", "It are not a banana."], "apple"),
-    mc("l6-08", "6", "They aren’t my shorts. = ___", "They are not my shorts.", ["They are not my shorts.", "They is not my shorts.", "They do not my shorts."], "shorts"),
-    mc("l6-09", "6", "She isn’t my sister. = ___", "She is not my sister.", ["She is not my sister.", "She do not my sister.", "She are not my sister."], "sister"),
-    bl("l6-10", "6", "n’t = n _ t. Type the missing letter.", "o", ["o", "not"]),
-    tf("l6-11", "6", "In the listening, Lily likes the strawberry ice cream.", "True", "sundae"),
-    mc("l6-12", "6", "What do you like?", "I like eggs and bread.", ["I like eggs and bread.", "Yes, I do.", "No, I don’t."], "eggs"),
-    sc("l6-13", "6", "They aren’t my shorts."),
-    sc("l6-14", "6", "I don’t like tea."),
-
+  /* ---------- questions: one per line. Any question about a reading or a story carries its text in `passage` ---------- */
+  const QUESTIONS = [
+    /* lesson 1 */
+    { id: "l1-01", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "rice", options: ["rice", "meat", "bread"], image: "assets/img/rice.webp" },
+    { id: "l1-02", lesson: "1", mode: "mc", prompt: "What are these?", answer: "carrots", options: ["fish", "carrots", "yogurt"], image: "assets/img/carrots.webp" },
+    { id: "l1-03", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "fish", options: ["fish", "bread", "rice"], image: "assets/img/fish.webp" },
+    { id: "l1-04", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "yogurt", options: ["meat", "yogurt", "carrots"], image: "assets/img/yogurt.webp" },
+    { id: "l1-05", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "bread", options: ["rice", "fish", "bread"], image: "assets/img/bread.webp" },
+    { id: "l1-06", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "meat", options: ["meat", "yogurt", "bread"], image: "assets/img/meat.webp" },
+    { id: "l1-07", lesson: "1", mode: "tf", prompt: "True or False: Billy likes carrots.", passage: "Mom: Rice, meat, and carrots for Billy. Do you like carrots, Billy? Billy: No, I don’t. No carrots for me!", answer: "False", image: "assets/img/story-1.webp", hint: "Billy says: No carrots for me!" },
+    { id: "l1-08", lesson: "1", mode: "tf", prompt: "True or False: Billy likes yogurt.", passage: "Billy: Finished! Mom: Good boy. Here’s your yogurt. Billy: Mmm. I like yogurt.", answer: "True", image: "assets/img/story-3.webp" },
+    { id: "l1-09", lesson: "1", mode: "mc", prompt: "Do you like carrots? No, I ___.", answer: "don’t", options: ["don’t", "do", "like"], image: "assets/img/carrots.webp", hint: "No, I …" },
+    { id: "l1-10", lesson: "1", mode: "mc", prompt: "What does Billy eat first?", passage: "Mom: What do you like, Billy? Do you like yogurt? Billy: Yes, I do! Mom: OK. First your carrots and then a yogurt.", answer: "the carrots", options: ["the carrots", "the yogurt", "the bread"], image: "assets/img/story-2.webp", hint: "First …" },
+    { id: "l1-11", lesson: "1", mode: "mc", prompt: "What does Mom give Billy at the end?", passage: "Billy: Finished! Mom: Good boy. Here’s your yogurt. Billy: Mmm. I like yogurt.", answer: "yogurt", options: ["yogurt", "carrots", "rice"], image: "assets/img/story-3.webp", hint: "Here’s your …" },
+    { id: "l1-12", lesson: "1", mode: "tf", prompt: "True or False: There is fish for Billy.", passage: "Mom: Rice, meat, and carrots for Billy. Do you like carrots, Billy? Billy: No, I don’t. No carrots for me!", answer: "False", image: "assets/img/story-1.webp", hint: "Rice, …, and …" },
+    { id: "l1-13", lesson: "1", mode: "blank", prompt: "Type the word: ca _ _ ots", answer: "carrots", accept: ["carrots", "carrot"], image: "assets/img/carrots.webp" },
+    { id: "l1-14", lesson: "1", mode: "scramble", prompt: "Put the words in order.", answer: "No carrots for me!", words: ["No", "carrots", "for", "me!"] },
+    { id: "l1-15", lesson: "1", mode: "mc", prompt: "What does Billy like?", passage: "Mom: Rice, meat, and carrots for Billy. Do you like carrots, Billy? Billy: No, I don’t. No carrots for me! Billy: Finished! Mom: Good boy. Here’s your yogurt. Billy: Mmm. I like yogurt.", answer: "yogurt", options: ["yogurt", "carrots", "meat"], hint: "I like …" },
+    /* lesson 2 */
+    { id: "l2-01", lesson: "2", mode: "mc", prompt: "What’s this?", answer: "ice cream", options: ["ice cream", "yogurt", "rice"], image: "assets/img/ice-cream.webp" },
+    { id: "l2-02", lesson: "2", mode: "mc", prompt: "What are these?", answer: "tomatoes", options: ["carrots", "tomatoes", "meat"], image: "assets/img/tomatoes.webp" },
+    { id: "l2-03", lesson: "2", mode: "mc", prompt: "Do you like yogurt? (🙂)", answer: "Yes, I do.", options: ["Yes, I do.", "No, I don’t.", "Yes, I like."], image: "assets/img/ex3-yogurt.webp" },
+    { id: "l2-04", lesson: "2", mode: "mc", prompt: "Do you like bread? (🙁)", answer: "No, I don’t.", options: ["Yes, I do.", "No, I don’t.", "No, I not."], image: "assets/img/ex3-bread.webp" },
+    { id: "l2-05", lesson: "2", mode: "mc", prompt: "Do you like fish? (🙁)", answer: "No, I don’t.", options: ["No, I don’t.", "Yes, I do.", "No, I do."], image: "assets/img/ex3-fish.webp" },
+    { id: "l2-06", lesson: "2", mode: "mc", prompt: "Do you like carrots? (🙂)", answer: "Yes, I do.", options: ["Yes, I don’t.", "Yes, I do.", "No, I don’t."], image: "assets/img/ex3-carrots.webp" },
+    { id: "l2-07", lesson: "2", mode: "mc", prompt: "___ you like meat?", answer: "Do", options: ["Do", "Are", "Is"], image: "assets/img/meat.webp" },
+    { id: "l2-08", lesson: "2", mode: "mc", prompt: "What do you like? I ___ yogurt.", answer: "like", options: ["like", "do", "don’t"], image: "assets/img/yogurt.webp" },
+    { id: "l2-09", lesson: "2", mode: "tf", prompt: "True or False: Look at the face 🙁. “I don’t like fish.”", answer: "True", image: "assets/img/ex3-fish.webp" },
+    { id: "l2-10", lesson: "2", mode: "mc", prompt: "Do you like rice?", answer: "Yes, I do.", options: ["Yes, I do.", "Yes, I like.", "Yes, I am."], image: "assets/img/rice.webp" },
+    { id: "l2-11", lesson: "2", mode: "blank", prompt: "Do you like tomatoes? No, I ___.", answer: "don’t", accept: ["don’t", "don't", "do not"], image: "assets/img/tomatoes.webp" },
+    { id: "l2-12", lesson: "2", mode: "blank", prompt: "Do you like ice cream? Yes, I ___.", answer: "do", accept: ["do"], image: "assets/img/ice-cream.webp" },
+    { id: "l2-13", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "Do you like ice cream?", words: ["Do", "you", "like", "ice", "cream?"] },
+    { id: "l2-14", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "What do you like?", words: ["What", "do", "you", "like?"] },
+    { id: "l2-15", lesson: "2", mode: "mc", prompt: "Which is a question?", answer: "Do you like fish?", options: ["Do you like fish?", "I like fish.", "No, I don’t."], image: "assets/img/fish.webp" },
+    /* lesson 3 */
+    { id: "l3-01", lesson: "3", mode: "mc", prompt: "What’s this?", answer: "milk", options: ["milk", "water", "tea"], image: "assets/img/milk.webp" },
+    { id: "l3-02", lesson: "3", mode: "mc", prompt: "What’s this?", answer: "juice", options: ["juice", "milk", "eggs"], image: "assets/img/juice.webp" },
+    { id: "l3-03", lesson: "3", mode: "mc", prompt: "What’s this?", answer: "hot chocolate", options: ["tea", "hot chocolate", "water"], image: "assets/img/hot-chocolate.webp" },
+    { id: "l3-04", lesson: "3", mode: "mc", prompt: "What’s this?", answer: "tea", options: ["juice", "milk", "tea"], image: "assets/img/tea.webp" },
+    { id: "l3-05", lesson: "3", mode: "mc", prompt: "What’s this?", answer: "water", options: ["water", "milk", "juice"], image: "assets/img/water.webp" },
+    { id: "l3-06", lesson: "3", mode: "mc", prompt: "What are these?", answer: "eggs", options: ["eggs", "bread", "rice"], image: "assets/img/eggs.webp" },
+    { id: "l3-07", lesson: "3", mode: "mc", prompt: "What do you do with milk?", passage: "Eat your eggs and drink your milk, Drink your milk, Drink your milk. Eat your eggs and drink your milk. Don’t be late for school!", answer: "drink it", options: ["drink it", "eat it", "wear it"], image: "assets/img/milk.webp" },
+    { id: "l3-08", lesson: "3", mode: "mc", prompt: "Eat your ___ and drink your juice.", answer: "bread", options: ["bread", "milk", "water"], hint: "You eat it." },
+    { id: "l3-09", lesson: "3", mode: "mc", prompt: "What do they need for school?", passage: "Here’s your water, here’s your bag, Here’s your bag, Here’s your bag. Here’s your water, here’s your bag. Don’t be late for school!", answer: "water and a bag", options: ["water and a bag", "milk and a bed", "tea and a pen"], hint: "Here’s your … here’s your …" },
+    { id: "l3-10", lesson: "3", mode: "mc", prompt: "Hurry up! Don’t be ___ for school!", answer: "late", options: ["late", "eat", "like"] },
+    { id: "l3-11", lesson: "3", mode: "tf", prompt: "True or False: We eat milk.", answer: "False", image: "assets/img/milk.webp", hint: "We drink milk." },
+    { id: "l3-12", lesson: "3", mode: "tf", prompt: "True or False: We drink juice.", answer: "True", image: "assets/img/juice.webp" },
+    { id: "l3-13", lesson: "3", mode: "blank", prompt: "Drink your ___. It’s white.", answer: "milk", accept: ["milk"], hint: "It comes from a cow." },
+    { id: "l3-14", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "Eat your eggs and drink your milk.", words: ["Eat", "your", "eggs", "and", "drink", "your", "milk."] },
+    { id: "l3-15", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "Don’t be late for school!", words: ["Don’t", "be", "late", "for", "school!"] },
+    /* lesson 4 */
+    { id: "l4-01", lesson: "4", mode: "mc", prompt: "What’s this?", answer: "bed", options: ["bed", "pen", "red"], image: "assets/img/bed.webp" },
+    { id: "l4-02", lesson: "4", mode: "mc", prompt: "What’s this?", answer: "pen", options: ["hen", "pen", "bed"], image: "assets/img/pen.webp" },
+    { id: "l4-03", lesson: "4", mode: "mc", prompt: "What colour is it?", answer: "red", options: ["red", "bed", "Ken"], image: "assets/img/red.webp" },
+    { id: "l4-04", lesson: "4", mode: "mc", prompt: "Which word rhymes with Ken?", answer: "pen", options: ["pen", "hat", "fan"], image: "assets/img/ken.webp" },
+    { id: "l4-05", lesson: "4", mode: "mc", prompt: "Which word rhymes with red?", answer: "bed", options: ["bed", "cat", "man"], image: "assets/img/red.webp" },
+    { id: "l4-06", lesson: "4", mode: "mc", prompt: "Which word rhymes with cat?", answer: "hat", options: ["hat", "pen", "bed"], image: "assets/img/cat.webp" },
+    { id: "l4-07", lesson: "4", mode: "mc", prompt: "Which word rhymes with man?", answer: "fan", options: ["fan", "red", "Ken"], image: "assets/img/man.webp" },
+    { id: "l4-08", lesson: "4", mode: "mc", prompt: "Which word has e in the middle?", answer: "pen", options: ["pen", "hat", "cat"] },
+    { id: "l4-09", lesson: "4", mode: "tf", prompt: "True or False: Ken’s pen is red.", passage: "Ken’s pen is red, It’s on Ken’s bed,", answer: "True", image: "assets/img/chant.webp" },
+    { id: "l4-10", lesson: "4", mode: "tf", prompt: "True or False: Ken’s pen is on the table.", passage: "Ken’s pen is red, It’s on Ken’s bed,", answer: "False", image: "assets/img/chant.webp", hint: "It’s on Ken’s bed." },
+    { id: "l4-11", lesson: "4", mode: "mc", prompt: "Where’s Ken’s pen?", passage: "Where’s Ken’s pen? It’s on Ken’s bed,", answer: "It’s on Ken’s bed.", options: ["It’s on Ken’s bed.", "It’s red.", "Ken has a pen."], image: "assets/img/chant.webp" },
+    { id: "l4-12", lesson: "4", mode: "blank", prompt: "Type the missing letter: b _ d", answer: "e", accept: ["e", "bed"], image: "assets/img/bed.webp" },
+    { id: "l4-13", lesson: "4", mode: "blank", prompt: "Type the missing letter: p _ n", answer: "e", accept: ["e", "pen"], image: "assets/img/pen.webp" },
+    { id: "l4-14", lesson: "4", mode: "scramble", prompt: "Put the words in order.", answer: "Ken’s pen is red.", words: ["Ken’s", "pen", "is", "red."] },
+    /* lesson 5 */
+    { id: "l5-01", lesson: "5", mode: "mc", prompt: "What’s this?", answer: "banana", options: ["banana", "apple", "grapes"], image: "assets/img/banana.webp" },
+    { id: "l5-02", lesson: "5", mode: "mc", prompt: "What are these?", answer: "grapes", options: ["grapes", "eggs", "carrots"], image: "assets/img/grapes.webp" },
+    { id: "l5-03", lesson: "5", mode: "mc", prompt: "What’s this?", answer: "orange juice", options: ["apple juice", "orange juice", "milk"], image: "assets/img/orange-juice.webp" },
+    { id: "l5-04", lesson: "5", mode: "mc", prompt: "What’s this?", answer: "apple", options: ["apple", "banana", "tomato"], image: "assets/img/apple.webp" },
+    { id: "l5-05", lesson: "5", mode: "mc", prompt: "Which food does Sally like?", passage: "Sally: I’m hungry. Let’s look at the menu. I like meat and rice. I like carrots, too. I don’t like fish or eggs. I like ice cream. I like apple juice, but I don’t like milk. What do you like, Emma?", answer: "meat and rice", options: ["meat and rice", "fish and eggs", "fish and rice"], hint: "Find “I like …”" },
+    { id: "l5-06", lesson: "5", mode: "tf", prompt: "True or False: Sally likes fish.", passage: "Sally: I’m hungry. Let’s look at the menu. I like meat and rice. I like carrots, too. I don’t like fish or eggs. I like ice cream. I like apple juice, but I don’t like milk. What do you like, Emma?", answer: "False", image: "assets/img/sally.webp", hint: "I don’t like fish." },
+    { id: "l5-07", lesson: "5", mode: "tf", prompt: "True or False: Sally likes apple juice.", passage: "Sally: I’m hungry. Let’s look at the menu. I like meat and rice. I like carrots, too. I don’t like fish or eggs. I like ice cream. I like apple juice, but I don’t like milk. What do you like, Emma?", answer: "True", image: "assets/img/sally.webp" },
+    { id: "l5-08", lesson: "5", mode: "tf", prompt: "True or False: Emma likes carrots.", passage: "Emma: I like ice cream, too. And I like fish and eggs. I like rice, but I don’t like carrots. I like bananas, but I don’t like grapes. I like milk, but I don’t like apple juice.", answer: "False", image: "assets/img/emma.webp" },
+    { id: "l5-09", lesson: "5", mode: "tf", prompt: "True or False: Emma likes milk.", passage: "Emma: I like ice cream, too. And I like fish and eggs. I like rice, but I don’t like carrots. I like bananas, but I don’t like grapes. I like milk, but I don’t like apple juice.", answer: "True", image: "assets/img/emma.webp" },
+    { id: "l5-10", lesson: "5", mode: "mc", prompt: "What does Emma NOT like?", passage: "Emma: I like ice cream, too. And I like fish and eggs. I like rice, but I don’t like carrots. I like bananas, but I don’t like grapes. I like milk, but I don’t like apple juice.", answer: "grapes", options: ["grapes", "ice cream", "eggs"], hint: "Find “I don’t like …”" },
+    { id: "l5-11", lesson: "5", mode: "mc", prompt: "Who likes ice cream?", passage: "Sally: I’m hungry. Let’s look at the menu. I like meat and rice. I like carrots, too. I don’t like fish or eggs. I like ice cream. I like apple juice, but I don’t like milk. What do you like, Emma? Emma: I like ice cream, too. And I like fish and eggs. I like rice, but I don’t like carrots. I like bananas, but I don’t like grapes. I like milk, but I don’t like apple juice.", answer: "Sally and Emma", options: ["Sally and Emma", "only Sally", "only Emma"], hint: "Read both." },
+    { id: "l5-12", lesson: "5", mode: "mc", prompt: "I like rice, ___ I don’t like carrots.", answer: "but", options: ["but", "too", "or"], image: "assets/img/rice.webp" },
+    { id: "l5-13", lesson: "5", mode: "mc", prompt: "I like carrots, ___.", answer: "too", options: ["too", "but", "and"], image: "assets/img/carrots.webp" },
+    { id: "l5-14", lesson: "5", mode: "scramble", prompt: "Put the words in order.", answer: "I like bananas, but I don’t like grapes.", words: ["I", "like", "bananas,", "but", "I", "don’t", "like", "grapes."] },
+    { id: "l5-15", lesson: "5", mode: "mc", prompt: "Where is ice cream on the menu?", passage: "Food: meat, fish, rice, bread, eggs, carrots, tomatoes. Desserts: ice cream, yogurt, apple, banana, grapes. Drinks: apple juice, orange juice, water, hot chocolate, milk.", answer: "Desserts", options: ["Desserts", "Food", "Drinks"], hint: "Find ice cream." },
+    /* lesson 6 */
+    { id: "l6-01", lesson: "6", mode: "mc", prompt: "What’s this?", answer: "sandwich", options: ["sandwich", "bread", "meat"], image: "assets/img/sandwich.webp" },
+    { id: "l6-02", lesson: "6", mode: "mc", prompt: "What are these?", answer: "shorts", options: ["shorts", "socks", "shoes"], image: "assets/img/shorts.webp" },
+    { id: "l6-03", lesson: "6", mode: "mc", prompt: "isn’t = ___", answer: "is not", options: ["is not", "are not", "do not"] },
+    { id: "l6-04", lesson: "6", mode: "mc", prompt: "don’t = ___", answer: "do not", options: ["do not", "is not", "are not"] },
+    { id: "l6-05", lesson: "6", mode: "mc", prompt: "aren’t = ___", answer: "are not", options: ["are not", "is not", "do not"] },
+    { id: "l6-06", lesson: "6", mode: "mc", prompt: "I don’t like tea. = ___", answer: "I do not like tea.", options: ["I do not like tea.", "I is not like tea.", "I are not like tea."], image: "assets/img/tea.webp" },
+    { id: "l6-07", lesson: "6", mode: "mc", prompt: "It isn’t a banana. = ___", answer: "It is not a banana.", options: ["It is not a banana.", "It do not a banana.", "It are not a banana."], image: "assets/img/apple.webp" },
+    { id: "l6-08", lesson: "6", mode: "mc", prompt: "They aren’t my shorts. = ___", answer: "They are not my shorts.", options: ["They are not my shorts.", "They is not my shorts.", "They do not my shorts."], image: "assets/img/shorts.webp" },
+    { id: "l6-09", lesson: "6", mode: "mc", prompt: "She isn’t my sister. = ___", answer: "She is not my sister.", options: ["She is not my sister.", "She do not my sister.", "She are not my sister."], image: "assets/img/sister.webp" },
+    { id: "l6-10", lesson: "6", mode: "mc", prompt: "Which one is the same as “I don’t like milk”?", answer: "I do not like milk.", options: ["I do not like milk.", "I not like milk.", "I do like milk."], hint: "don’t = do not", image: "assets/img/milk.webp" },
+    { id: "l6-11", lesson: "6", mode: "tf", prompt: "True or False: Lily likes strawberry ice cream.", passage: "Dad: Do you like strawberry ice cream, Lily? Lily: Yes, I do!", answer: "True", hint: "Read what Lily says." },
+    { id: "l6-12", lesson: "6", mode: "mc", prompt: "What do you like?", answer: "I like eggs and bread.", options: ["I like eggs and bread.", "Yes, I do.", "No, I don’t."], image: "assets/img/eggs.webp" },
+    { id: "l6-13", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "They aren’t my shorts.", words: ["They", "aren’t", "my", "shorts."] },
+    { id: "l6-14", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "I don’t like tea.", words: ["I", "don’t", "like", "tea."] },
+    { id: "l6-15", lesson: "6", mode: "mc", prompt: "Does Lily like sandwiches?", passage: "Dad: Do you like sandwiches, Lily? Lily: No, I don’t.", answer: "No, she doesn’t.", options: ["No, she doesn’t.", "Yes, she does.", "Yes, I do."], hint: "Read what Lily says." },
     /* mixed */
-    mc("mx-01", "mix", "Which one is a drink?", "milk", ["milk", "rice", "bread"]),
-    mc("mx-02", "mix", "Which one is a food?", "fish", ["fish", "tea", "juice"]),
-    mc("mx-03", "mix", "Do you like ice cream? 🙂", "Yes, I do.", ["Yes, I do.", "No, I don’t.", "Yes, I like."], "ice-cream"),
-    mc("mx-04", "mix", "Do you like tomatoes? 🙁", "No, I don’t.", ["No, I don’t.", "Yes, I do.", "No, I not."], "tomatoes"),
-    tf("mx-05", "mix", "bed, pen and red all have e in the middle.", "True"),
-    mc("mx-06", "mix", "Drink your ___.", "juice", ["juice", "eggs", "bread"], "juice"),
-    mc("mx-07", "mix", "Eat your ___.", "eggs", ["eggs", "milk", "water"], "eggs"),
-    sc("mx-08", "mix", "Do you like fish?"),
-    bl("mx-09", "mix", "I like bananas, ___ I don’t like grapes.", "but", ["but"], "banana"),
-    mc("mx-10", "mix", "Here’s your ___.", "yogurt", ["yogurt", "like", "don’t"], "yogurt"),
+    { id: "mx-01", lesson: "mix", mode: "mc", prompt: "Which one is a drink?", answer: "milk", options: ["milk", "rice", "bread"] },
+    { id: "mx-02", lesson: "mix", mode: "mc", prompt: "Which one is a food?", answer: "fish", options: ["fish", "tea", "juice"] },
+    { id: "mx-03", lesson: "mix", mode: "mc", prompt: "Do you like ice cream? 🙂", answer: "Yes, I do.", options: ["Yes, I do.", "No, I don’t.", "Yes, I like."], image: "assets/img/ice-cream.webp" },
+    { id: "mx-04", lesson: "mix", mode: "mc", prompt: "Do you like tomatoes? 🙁", answer: "No, I don’t.", options: ["No, I don’t.", "Yes, I do.", "No, I not."], image: "assets/img/tomatoes.webp" },
+    { id: "mx-05", lesson: "mix", mode: "mc", prompt: "Which three words have e in the middle?", answer: "bed, pen, red", options: ["bed, pen, red", "bed, pig, hat", "pen, man, cat"], hint: "b-e-d" },
+    { id: "mx-06", lesson: "mix", mode: "mc", prompt: "Drink your ___.", answer: "juice", options: ["juice", "eggs", "bread"], image: "assets/img/juice.webp" },
+    { id: "mx-07", lesson: "mix", mode: "mc", prompt: "Eat your ___.", answer: "eggs", options: ["eggs", "milk", "water"], image: "assets/img/eggs.webp" },
+    { id: "mx-08", lesson: "mix", mode: "scramble", prompt: "Put the words in order.", answer: "Do you like fish?", words: ["Do", "you", "like", "fish?"] },
+    { id: "mx-09", lesson: "mix", mode: "blank", prompt: "I like bananas, ___ I don’t like grapes.", answer: "but", accept: ["but"], image: "assets/img/banana.webp" },
+    { id: "mx-10", lesson: "mix", mode: "mc", prompt: "Here’s your ___.", answer: "yogurt", options: ["yogurt", "like", "don’t"], image: "assets/img/yogurt.webp" },
   ];
 
   window.PEA_UNIT = {
@@ -507,6 +498,6 @@
       how: "Answer the question. A right answer puts a dish on the tray.",
       finish: "Enjoy your meal!", cheerAll: "Well done!", cheerSome: "Good try!",
     },
-    questions,
+    questions: QUESTIONS,
   };
 })();

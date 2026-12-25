@@ -398,117 +398,105 @@
     },
   ];
 
-  /* ---------- questions ---------- */
-  const Q = [];
-  const add = (lesson, mode, prompt, answer, more = {}) => Q.push({ id: `l${lesson}-${String(Q.filter((q) => q.lesson === lesson).length + 1).padStart(2, "0")}`, lesson, mode, prompt, answer, ...more });
-  const mc = (l, prompt, answer, options, more) => add(l, "mc", prompt, answer, { options, ...more });
-  const tf = (l, prompt, answer, more) => add(l, "tf", `True or False: ${prompt}`, answer ? "True" : "False", more);
-  const blank = (l, prompt, answer, accept, more) => add(l, "blank", prompt, answer, { accept, ...more });
-  const scr = (l, answer, more) => add(l, "scramble", "Put the words in order.", answer, { words: answer.split(" "), ...more });
-
-  // Lesson 1
-  mc("1", "What’s this?", "printer", ["printer", "screen", "speakers"], { image: img("printer") });
-  mc("1", "What’s this?", "mouse", ["mouse", "memory stick", "printer"], { image: img("mouse") });
-  mc("1", "What’s this?", "speakers", ["speakers", "screen", "mouse"], { image: img("speakers") });
-  mc("1", "What’s this?", "memory stick", ["memory stick", "mouse", "speakers"], { image: img("memory-stick") });
-  mc("1", "You look at the ___ to see the pictures.", "screen", ["screen", "speakers", "mouse"], { image: img("screen") });
-  mc("1", "Look at the picture. What is she doing?", "searching the Internet", ["searching the Internet", "saving a document", "logging on"], { image: img("search-the-internet") });
-  mc("1", "Type your name to ___.", "log on", ["log on", "print", "click"], { image: img("log-on") });
-  mc("1", "Save the document ___ your memory stick.", "on", ["on", "at", "for"], { image: img("save-a-document") });
-  tf("1", "Holly is searching the Internet for pictures of cats.", false, { hint: "She’s looking for pictures of birds.", image: img("story-2") });
-  tf("1", "Max plays music on the speakers.", true, { image: img("story-3") });
-  tf("1", "The printer isn’t working because there isn’t any paper.", true, { image: img("story-4") });
-  mc("1", "What has Max printed?", "a picture of a fat cat", ["a picture of a fat cat", "his homework", "a bird"], { image: img("story-5") });
-  blank("1", "Dad, can I ___ the computer? (use)", "use", ["use"]);
-  scr("1", "I’ve printed my homework!");
-
-  // Lesson 2
-  mc("2", "I ___ printed my homework.", "have", ["have", "has", "am"], { image: img("pp-printed") });
-  mc("2", "She ___ saved the document.", "has", ["has", "have", "is"], { image: img("pp-saved") });
-  mc("2", "We’ve ___ our homework.", "finished", ["finished", "finish", "finishing"], { image: img("pp-finished") });
-  mc("2", "They’ve ___ their homework.", "done", ["done", "do", "doing"], { image: img("pp-done") });
-  mc("2", "He’s ___ the books on the shelves.", "put", ["put", "putted", "puts"], { image: img("pp-put") });
-  mc("2", "I have → ___", "I’ve", ["I’ve", "I’s", "I’m"]);
-  mc("2", "save → ___", "saved", ["saved", "saveed", "saves"]);
-  mc("2", "tidy → ___", "tidied", ["tidied", "tidyed", "tided"]);
-  tf("2", "“Max have finished his homework.” is right.", false, { hint: "Max is one person: has." });
-  tf("2", "“He’s logged on.” means “He has logged on.”", true, { image: img("pp-logged") });
-  blank("2", "Holly ___ printed a picture. (have / has)", "has", ["has"]);
-  blank("2", "I’ve ___ the document. (save)", "saved", ["saved"]);
-  scr("2", "We have finished our homework.");
-  scr("2", "She has saved the document.");
-
-  // Lesson 3
-  mc("3", "___ you seen my new speakers?", "Have", ["Have", "Has", "Do"], { image: img("speakers") });
-  mc("3", "___ Ryan fed the cat?", "Has", ["Has", "Have", "Is"], { image: img("chore-cat") });
-  mc("3", "Have you done your homework? Yes, I ___.", "have", ["have", "has", "do"]);
-  mc("3", "Has Ryan washed the dishes? No, he ___.", "hasn’t", ["hasn’t", "haven’t", "isn’t"], { image: img("chore-dishes") });
-  mc("3", "Look at Ryan’s chart. Has he made his bed?", "Yes, he has.", ["Yes, he has.", "No, he hasn’t.", "Yes, he does."], { image: img("chore-bed") });
-  mc("3", "Look at Ryan’s chart. Has he walked the dog?", "No, he hasn’t.", ["No, he hasn’t.", "Yes, he has.", "No, he isn’t."], { image: img("chore-dog") });
-  mc("3", "He hasn’t ___ his room.", "tidied", ["tidied", "tidy", "tidying"], { image: img("chore-room") });
-  mc("3", "has not → ___", "hasn’t", ["hasn’t", "haven’t", "isn’t"]);
-  tf("3", "Ryan has watered the plants.", true, { image: img("chore-plants") });
-  tf("3", "“Has he walk the dog?” is right.", false, { hint: "Use the done-word: walked." });
-  tf("3", "The song on page 82 is called “I’ve really tried!”", true);
-  blank("3", "I ___ printed the document. (have not)", "haven’t", ["haven’t", "have not"]);
-  blank("3", "Has she done her homework? Yes, she ___.", "has", ["has"]);
-  scr("3", "Have you seen my new speakers?");
-  scr("3", "He hasn’t walked the dog.");
-
-  // Lesson 4
-  mc("4", "Which letters?  g _ _ l", "ir", ["ir", "ur"], { image: img("girl"), speak: "girl" });
-  mc("4", "Which letters?  n _ _ se", "ur", ["ur", "ir"], { image: img("nurse"), speak: "nurse" });
-  mc("4", "Which letters?  b _ _ d", "ir", ["ir", "ur"], { image: img("bird"), speak: "bird" });
-  mc("4", "Which letters?  h _ _ t", "ur", ["ur", "ir"], { image: img("hurt"), speak: "hurt" });
-  mc("4", "What’s this?", "curtains", ["curtains", "circle", "shirt"], { image: img("curtains") });
-  mc("4", "What’s this?", "shirt", ["shirt", "girl", "nurse"], { image: img("shirt") });
-  mc("4", "Which word is spelled right?", "Thursday", ["Thursday", "Thirsday", "Thersday"]);
-  mc("4", "Which word is spelled right?", "circle", ["circle", "curcle", "sircle"]);
-  tf("4", "nurse and girl have the same sound.", true);
-  tf("4", "bird is spelled with ur.", false, { hint: "b, i, r, d: bird." });
-  blank("4", "sh___t (you wear it)", "ir", ["ir", "shirt"], { image: img("shirt") });
-  blank("4", "c___tains (at the window)", "ur", ["ur", "curtains"], { image: img("curtains") });
-  scr("4", "The girl has hurt her arm.");
-
-  // Lesson 5
-  mc("5", "An email is a ___ on a computer.", "message", ["message", "printer", "mouse"], { image: img("email") });
-  mc("5", "What do you do first?", "Log on and click on New message.", ["Log on and click on New message.", "Click on Send.", "Attach a photo."], { image: img("log-on") });
-  mc("5", "What do you do last?", "Click on Send.", ["Click on Send.", "Type the email address.", "Write the subject."], { image: img("send-a-message") });
-  mc("5", "The ___ says what the email is about.", "subject", ["subject", "address", "photo"], { image: img("subject") });
-  mc("5", "Look at the picture. What is she doing?", "attaching a photo", ["attaching a photo", "typing the email address", "printing a photo"], { image: img("attach-a-photo") });
-  mc("5", "Who is Holly’s email to?", "Grandma", ["Grandma", "Max", "Dad"], { image: img("email") });
-  mc("5", "What has Holly attached?", "a photo of a robin", ["a photo of a robin", "a picture of a cat", "her homework"]);
-  tf("5", "You type the email address after you click on Send.", false, { hint: "First the address. Send comes last." });
-  tf("5", "Holly’s subject is “My bird homework”.", true);
-  mc("5", "___ forget the subject!", "Don’t", ["Don’t", "Not", "No"]);
-  mc("5", "___, click on Send.", "Finally", ["Finally", "First", "Then"], { hint: "It is the last step." });
-  blank("5", "___ the email address. (type)", "Type", ["Type", "type"]);
-  scr("5", "First, type the email address.");
-  scr("5", "Don’t forget the subject!");
-
-  // Lesson 6
-  mc("6", "What does Amy use a computer for?", "to make pictures", ["to make pictures", "to play games", "to watch videos"], { image: img("amy") });
-  mc("6", "When does Leo play games?", "on Saturdays", ["on Saturdays", "every day", "twice a week"], { image: img("leo") });
-  mc("6", "What has Max watched this week?", "a video about sharks", ["a video about sharks", "a space game", "a picture of a cat"], { image: img("max") });
-  mc("6", "Who does Ryan talk to on a video call?", "Grandma", ["Grandma", "Dad", "Leo"], { image: img("ryan") });
-  mc("6", "Which word is a noun?", "printer", ["printer", "type", "fast"]);
-  mc("6", "Which word is a verb?", "click", ["click", "screen", "new"]);
-  mc("6", "Which word is an adjective?", "brilliant", ["brilliant", "mouse", "send"]);
-  mc("6", "I use a computer ___ send emails.", "to", ["to", "for", "and"], { image: img("use-emails") });
-  tf("6", "In “a new printer”, new is an adjective.", true);
-  tf("6", "“a printer new” is right.", false, { hint: "The adjective goes before the noun: a new printer." });
-  mc("6", "Look at the picture. What is he doing?", "listening to music", ["listening to music", "playing games", "making pictures"], { image: img("use-music") });
-  blank("6", "Leo uses a computer to ___ games. (play)", "play", ["play"]);
-  scr("6", "I use a computer to do my homework.");
-
-  // mixed
-  const mix = (mode, prompt, answer, more) => Q.push({ id: `mix-${String(Q.filter((q) => q.lesson === "mix").length + 1).padStart(2, "0")}`, lesson: "mix", mode, prompt, answer, ...more });
-  mix("mc", "Have you saved the document? Yes, I ___.", "have", { options: ["have", "has", "am"], image: img("save-a-document") });
-  mix("mc", "Which word has the same sound as bird?", "nurse", { options: ["nurse", "boat", "cat"] });
-  mix("mc", "She ___ printed the email.", "hasn’t", { options: ["hasn’t", "haven’t", "don’t"], image: img("printer") });
-  mix("mc", "Type the address. ___, write the subject.", "Next", { options: ["Next", "First", "Don’t"], image: img("subject") });
-  mix("mc", "I’m ___ the Internet.", "searching", { options: ["searching", "search", "searched"], image: img("search-the-internet") });
-  mix("tf", "True or False: “He’s put the books on the shelves.” is right.", "True", { image: img("pp-put") });
+  /* ---------- questions: one per line. Any question about a reading or a story carries its text in `passage` ---------- */
+  const QUESTIONS = [
+    /* lesson 1 */
+    { id: "l1-01", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "printer", options: ["printer", "screen", "speakers"], image: "assets/img/printer.webp" },
+    { id: "l1-02", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "mouse", options: ["mouse", "memory stick", "printer"], image: "assets/img/mouse.webp" },
+    { id: "l1-03", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "speakers", options: ["speakers", "screen", "mouse"], image: "assets/img/speakers.webp" },
+    { id: "l1-04", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "memory stick", options: ["memory stick", "mouse", "speakers"], image: "assets/img/memory-stick.webp" },
+    { id: "l1-05", lesson: "1", mode: "mc", prompt: "You look at the ___ to see the pictures.", answer: "screen", options: ["screen", "speakers", "mouse"], image: "assets/img/screen.webp" },
+    { id: "l1-06", lesson: "1", mode: "mc", prompt: "Look at the picture. What is she doing?", answer: "searching the Internet", options: ["searching the Internet", "saving a document", "logging on"], image: "assets/img/search-the-internet.webp" },
+    { id: "l1-07", lesson: "1", mode: "mc", prompt: "Type your name to ___.", answer: "log on", options: ["log on", "print", "click"], image: "assets/img/log-on.webp" },
+    { id: "l1-08", lesson: "1", mode: "mc", prompt: "Save the document ___ your memory stick.", answer: "on", options: ["on", "at", "for"], image: "assets/img/save-a-document.webp" },
+    { id: "l1-09", lesson: "1", mode: "mc", prompt: "What is Holly looking for on the Internet?", passage: "Holly: I’m searching the Internet for pictures of birds. Max: Click on that one! It’s brilliant!", answer: "pictures of birds", options: ["pictures of birds", "pictures of cats", "some music"], hint: "Read what Holly says." },
+    { id: "l1-10", lesson: "1", mode: "mc", prompt: "What does Max want to do?", passage: "Holly: Now I’ll save the document on my memory stick. Max: Can I play some music on the speakers?", answer: "play some music", options: ["play some music", "print a photo", "feed the birds"], hint: "Read what Max says." },
+    { id: "l1-11", lesson: "1", mode: "mc", prompt: "Why isn’t the printer working?", passage: "Holly: Oh no! The printer isn’t working! Dad: Look! There isn’t any paper in it.", answer: "There isn’t any paper.", options: ["There isn’t any paper.", "There isn’t a mouse.", "It’s very old."], hint: "Read what Dad says." },
+    { id: "l1-12", lesson: "1", mode: "mc", prompt: "What has Max printed?", passage: "Holly: Hooray! I’ve printed my homework! Max: And I’ve printed a picture of a fat cat!", answer: "a picture of a fat cat", options: ["a picture of a fat cat", "his homework", "a bird"] },
+    { id: "l1-13", lesson: "1", mode: "blank", prompt: "Dad, can I ___ the computer? (use)", answer: "use", accept: ["use"] },
+    { id: "l1-14", lesson: "1", mode: "scramble", prompt: "Put the words in order.", answer: "I’ve printed my homework!", words: ["I’ve", "printed", "my", "homework!"] },
+    /* lesson 2 */
+    { id: "l2-01", lesson: "2", mode: "mc", prompt: "I ___ printed my homework.", answer: "have", options: ["have", "has", "am"], image: "assets/img/pp-printed.webp" },
+    { id: "l2-02", lesson: "2", mode: "mc", prompt: "She ___ saved the document.", answer: "has", options: ["has", "have", "is"], image: "assets/img/pp-saved.webp" },
+    { id: "l2-03", lesson: "2", mode: "mc", prompt: "We’ve ___ our homework.", answer: "finished", options: ["finished", "finish", "finishing"], image: "assets/img/pp-finished.webp" },
+    { id: "l2-04", lesson: "2", mode: "mc", prompt: "They’ve ___ their homework.", answer: "done", options: ["done", "do", "doing"], image: "assets/img/pp-done.webp" },
+    { id: "l2-05", lesson: "2", mode: "mc", prompt: "He’s ___ the books on the shelves.", answer: "put", options: ["put", "putted", "puts"], image: "assets/img/pp-put.webp" },
+    { id: "l2-06", lesson: "2", mode: "mc", prompt: "I have → ___", answer: "I’ve", options: ["I’ve", "I’s", "I’m"] },
+    { id: "l2-07", lesson: "2", mode: "mc", prompt: "save → ___", answer: "saved", options: ["saved", "saveed", "saves"] },
+    { id: "l2-08", lesson: "2", mode: "mc", prompt: "tidy → ___", answer: "tidied", options: ["tidied", "tidyed", "tided"] },
+    { id: "l2-09", lesson: "2", mode: "mc", prompt: "Which one is right?", answer: "Max has finished his homework.", options: ["Max has finished his homework.", "Max have finished his homework.", "Max has finish his homework."], hint: "Max → has", image: "assets/img/pp-finished.webp" },
+    { id: "l2-10", lesson: "2", mode: "mc", prompt: "“He’s logged on.” What does ’s mean here?", answer: "has", options: ["has", "is", "his"], image: "assets/img/pp-logged.webp" },
+    { id: "l2-11", lesson: "2", mode: "blank", prompt: "Holly ___ printed a picture. (have / has)", answer: "has", accept: ["has"] },
+    { id: "l2-12", lesson: "2", mode: "blank", prompt: "I’ve ___ the document. (save)", answer: "saved", accept: ["saved"] },
+    { id: "l2-13", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "We have finished our homework.", words: ["We", "have", "finished", "our", "homework."] },
+    { id: "l2-14", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "She has saved the document.", words: ["She", "has", "saved", "the", "document."] },
+    /* lesson 3 */
+    { id: "l3-01", lesson: "3", mode: "mc", prompt: "___ you seen my new speakers?", answer: "Have", options: ["Have", "Has", "Do"], image: "assets/img/speakers.webp" },
+    { id: "l3-02", lesson: "3", mode: "mc", prompt: "___ Ryan fed the cat?", answer: "Has", options: ["Has", "Have", "Is"], image: "assets/img/chore-cat.webp" },
+    { id: "l3-03", lesson: "3", mode: "mc", prompt: "Have you done your homework? Yes, I ___.", answer: "have", options: ["have", "has", "do"] },
+    { id: "l3-04", lesson: "3", mode: "mc", prompt: "Has Ryan washed the dishes? No, he ___.", answer: "hasn’t", options: ["hasn’t", "haven’t", "isn’t"], image: "assets/img/chore-dishes.webp" },
+    { id: "l3-05", lesson: "3", mode: "mc", prompt: "Has Ryan made his bed?", passage: "Ryan has made his bed, fed the cat and watered the plants. He hasn’t tidied his room, washed the dishes or walked the dog.", answer: "Yes, he has.", options: ["Yes, he has.", "No, he hasn’t.", "Yes, he does."], hint: "Find the word bed." },
+    { id: "l3-06", lesson: "3", mode: "mc", prompt: "Has Ryan walked the dog?", passage: "Ryan has made his bed, fed the cat and watered the plants. He hasn’t tidied his room, washed the dishes or walked the dog.", answer: "No, he hasn’t.", options: ["No, he hasn’t.", "Yes, he has.", "No, he isn’t."], hint: "Find the word dog." },
+    { id: "l3-07", lesson: "3", mode: "mc", prompt: "He hasn’t ___ his room.", answer: "tidied", options: ["tidied", "tidy", "tidying"], image: "assets/img/chore-room.webp" },
+    { id: "l3-08", lesson: "3", mode: "mc", prompt: "has not → ___", answer: "hasn’t", options: ["hasn’t", "haven’t", "isn’t"] },
+    { id: "l3-09", lesson: "3", mode: "mc", prompt: "What has Ryan done?", passage: "Ryan has made his bed, fed the cat and watered the plants. He hasn’t tidied his room, washed the dishes or walked the dog.", answer: "He has watered the plants.", options: ["He has watered the plants.", "He has washed the dishes.", "He has tidied his room."], hint: "Read the first sentence." },
+    { id: "l3-10", lesson: "3", mode: "mc", prompt: "Which one is right?", answer: "Has he walked the dog?", options: ["Has he walked the dog?", "Has he walk the dog?", "Have he walked the dog?"], image: "assets/img/chore-dog.webp" },
+    { id: "l3-11", lesson: "3", mode: "mc", prompt: "Which one is right?", answer: "I’ve put the books on the shelves.", options: ["I’ve put the books on the shelves.", "I’ve putted the books on the shelves.", "I’ve putting the books on the shelves."], hint: "put → put", image: "assets/img/pp-put.webp" },
+    { id: "l3-12", lesson: "3", mode: "blank", prompt: "I ___ printed the document. (have not)", answer: "haven’t", accept: ["haven’t", "have not"] },
+    { id: "l3-13", lesson: "3", mode: "blank", prompt: "Has she done her homework? Yes, she ___.", answer: "has", accept: ["has"] },
+    { id: "l3-14", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "Have you seen my new speakers?", words: ["Have", "you", "seen", "my", "new", "speakers?"] },
+    { id: "l3-15", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "He hasn’t walked the dog.", words: ["He", "hasn’t", "walked", "the", "dog."] },
+    /* lesson 4 */
+    { id: "l4-01", lesson: "4", mode: "mc", prompt: "Which letters?  g _ _ l", answer: "ir", options: ["ir", "ur"], image: "assets/img/girl.webp", speak: "girl" },
+    { id: "l4-02", lesson: "4", mode: "mc", prompt: "Which letters?  n _ _ se", answer: "ur", options: ["ur", "ir"], image: "assets/img/nurse.webp", speak: "nurse" },
+    { id: "l4-03", lesson: "4", mode: "mc", prompt: "Which letters?  b _ _ d", answer: "ir", options: ["ir", "ur"], image: "assets/img/bird.webp", speak: "bird" },
+    { id: "l4-04", lesson: "4", mode: "mc", prompt: "Which letters?  h _ _ t", answer: "ur", options: ["ur", "ir"], image: "assets/img/hurt.webp", speak: "hurt" },
+    { id: "l4-05", lesson: "4", mode: "mc", prompt: "What’s this?", answer: "curtains", options: ["curtains", "circle", "shirt"], image: "assets/img/curtains.webp" },
+    { id: "l4-06", lesson: "4", mode: "mc", prompt: "What’s this?", answer: "shirt", options: ["shirt", "girl", "nurse"], image: "assets/img/shirt.webp" },
+    { id: "l4-07", lesson: "4", mode: "mc", prompt: "Which word is spelled right?", answer: "Thursday", options: ["Thursday", "Thirsday", "Thersday"] },
+    { id: "l4-08", lesson: "4", mode: "mc", prompt: "Which word is spelled right?", answer: "circle", options: ["circle", "curcle", "sircle"] },
+    { id: "l4-09", lesson: "4", mode: "mc", prompt: "Which word has the same sound as girl?", answer: "nurse", options: ["nurse", "hat", "train"], hint: "ir = ur", image: "assets/img/girl.webp" },
+    { id: "l4-10", lesson: "4", mode: "mc", prompt: "Which spelling is right?", answer: "bird", options: ["bird", "burd", "berd"], image: "assets/img/bird.webp" },
+    { id: "l4-11", lesson: "4", mode: "blank", prompt: "I’m wearing a new white ___. (áo sơ mi)", answer: "shirt", image: "assets/img/shirt.webp", accept: ["shirt"], hint: "It has ir." },
+    { id: "l4-12", lesson: "4", mode: "blank", prompt: "It’s dark in here. Open the ___. (rèm cửa)", answer: "curtains", image: "assets/img/curtains.webp", accept: ["curtains"], hint: "It has ur." },
+    { id: "l4-13", lesson: "4", mode: "scramble", prompt: "Put the words in order.", answer: "The girl has hurt her arm.", words: ["The", "girl", "has", "hurt", "her", "arm."] },
+    /* lesson 5 */
+    { id: "l5-01", lesson: "5", mode: "mc", prompt: "An email is a ___ on a computer.", answer: "message", options: ["message", "printer", "mouse"], image: "assets/img/email.webp" },
+    { id: "l5-02", lesson: "5", mode: "mc", prompt: "What do you do first?", passage: "First, log on and click on New message. Then, type the email address. Check every letter! Next, write the subject. It says what the email is about.", answer: "log on and click on New message", options: ["log on and click on New message", "click on Send", "attach a photo"], hint: "Find the word First." },
+    { id: "l5-03", lesson: "5", mode: "mc", prompt: "What do you do last?", passage: "Next, write the subject. It says what the email is about. Type your message. You can attach a photo, too. Finally, click on Send. Your message goes to your friend in a second!", answer: "click on Send", options: ["click on Send", "type the email address", "write the subject"], hint: "Finally = last" },
+    { id: "l5-04", lesson: "5", mode: "mc", prompt: "The ___ says what the email is about.", passage: "Next, write the subject. It says what the email is about.", answer: "subject", options: ["subject", "address", "photo"] },
+    { id: "l5-05", lesson: "5", mode: "mc", prompt: "Look at the picture. What is she doing?", answer: "attaching a photo", options: ["attaching a photo", "typing the email address", "printing a photo"], image: "assets/img/attach-a-photo.webp" },
+    { id: "l5-06", lesson: "5", mode: "mc", prompt: "Who is Holly’s email to?", passage: "To: Grandma. Subject: My bird homework. Hi Grandma, I’ve finished my homework about birds. I’ve printed it, and I’ve attached a photo of a robin in our garden. Love, Holly", answer: "Grandma", options: ["Grandma", "Max", "Dad"] },
+    { id: "l5-07", lesson: "5", mode: "mc", prompt: "What has Holly attached?", passage: "To: Grandma. Subject: My bird homework. Hi Grandma, I’ve finished my homework about birds. I’ve printed it, and I’ve attached a photo of a robin in our garden. Love, Holly", answer: "a photo of a robin", options: ["a photo of a robin", "a picture of a cat", "her homework"], hint: "I’ve attached …" },
+    { id: "l5-08", lesson: "5", mode: "mc", prompt: "What must you check?", passage: "Then, type the email address. Check every letter!", answer: "every letter of the address", options: ["every letter of the address", "the printer", "the speakers"], hint: "Read the second sentence." },
+    { id: "l5-09", lesson: "5", mode: "mc", prompt: "What is Holly’s email about?", passage: "To: Grandma. Subject: My bird homework. Hi Grandma, I’ve finished my homework about birds. I’ve printed it, and I’ve attached a photo of a robin in our garden. Love, Holly", answer: "her bird homework", options: ["her bird homework", "her cat", "her new printer"], hint: "Read the subject." },
+    { id: "l5-10", lesson: "5", mode: "mc", prompt: "___ forget the subject!", answer: "Don’t", options: ["Don’t", "Not", "No"] },
+    { id: "l5-11", lesson: "5", mode: "mc", prompt: "___, click on Send.", answer: "Finally", options: ["Finally", "First", "Then"], hint: "It is the last step." },
+    { id: "l5-12", lesson: "5", mode: "blank", prompt: "___ the email address. (type)", answer: "Type", accept: ["Type", "type"] },
+    { id: "l5-13", lesson: "5", mode: "scramble", prompt: "Put the words in order.", answer: "First, type the email address.", words: ["First,", "type", "the", "email", "address."] },
+    { id: "l5-14", lesson: "5", mode: "scramble", prompt: "Put the words in order.", answer: "Don’t forget the subject!", words: ["Don’t", "forget", "the", "subject!"] },
+    /* lesson 6 */
+    { id: "l6-01", lesson: "6", mode: "mc", prompt: "What does Amy use a computer for?", passage: "Amy uses a computer to make pictures. She uses it every day. This week she has made a picture of her cat.", answer: "to make pictures", options: ["to make pictures", "to play games", "to watch videos"] },
+    { id: "l6-02", lesson: "6", mode: "mc", prompt: "When does Leo play games?", passage: "Leo uses a computer to play games on Saturdays. This week he has played a new space game.", answer: "on Saturdays", options: ["on Saturdays", "every day", "twice a week"] },
+    { id: "l6-03", lesson: "6", mode: "mc", prompt: "What has Max watched this week?", passage: "Max uses a computer to watch videos twice a week. This week he has watched a video about sharks.", answer: "a video about sharks", options: ["a video about sharks", "a video about cats", "a space movie"] },
+    { id: "l6-04", lesson: "6", mode: "mc", prompt: "Who does Ryan talk to on a video call?", passage: "Ryan uses a computer to talk to Grandma on a video call every Sunday. This week he has told Grandma about his new dog.", answer: "Grandma", options: ["Grandma", "Dad", "Leo"] },
+    { id: "l6-05", lesson: "6", mode: "mc", prompt: "Which word is a noun?", answer: "printer", options: ["printer", "type", "fast"] },
+    { id: "l6-06", lesson: "6", mode: "mc", prompt: "Which word is a verb?", answer: "click", options: ["click", "screen", "new"] },
+    { id: "l6-07", lesson: "6", mode: "mc", prompt: "Which word is an adjective?", answer: "brilliant", options: ["brilliant", "mouse", "send"] },
+    { id: "l6-08", lesson: "6", mode: "mc", prompt: "I use a computer ___ send emails.", answer: "to", options: ["to", "for", "and"], image: "assets/img/use-emails.webp" },
+    { id: "l6-09", lesson: "6", mode: "mc", prompt: "“We have a new printer.” Which word tells you about the printer?", answer: "new", options: ["new", "have", "we"], hint: "an adjective" },
+    { id: "l6-10", lesson: "6", mode: "mc", prompt: "Which one is right?", answer: "a new printer", options: ["a new printer", "a printer new", "new a printer"], image: "assets/img/printer.webp" },
+    { id: "l6-11", lesson: "6", mode: "mc", prompt: "Look at the picture. What is he doing?", answer: "listening to music", options: ["listening to music", "playing games", "making pictures"], image: "assets/img/use-music.webp" },
+    { id: "l6-12", lesson: "6", mode: "blank", prompt: "Leo uses a computer to ___ games. (play)", answer: "play", accept: ["play"] },
+    { id: "l6-13", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "I use a computer to do my homework.", words: ["I", "use", "a", "computer", "to", "do", "my", "homework."] },
+    /* mixed */
+    { id: "mix-01", lesson: "mix", mode: "mc", prompt: "Have you saved the document? Yes, I ___.", answer: "have", options: ["have", "has", "am"], image: "assets/img/save-a-document.webp" },
+    { id: "mix-02", lesson: "mix", mode: "mc", prompt: "Which word has the same sound as bird?", answer: "nurse", options: ["nurse", "boat", "cat"] },
+    { id: "mix-03", lesson: "mix", mode: "mc", prompt: "She ___ printed the email.", answer: "hasn’t", options: ["hasn’t", "haven’t", "don’t"], image: "assets/img/printer.webp" },
+    { id: "mix-04", lesson: "mix", mode: "mc", prompt: "Type the address. ___, write the subject.", answer: "Next", options: ["Next", "First", "Don’t"], image: "assets/img/subject.webp" },
+    { id: "mix-05", lesson: "mix", mode: "mc", prompt: "I’m ___ the Internet.", answer: "searching", options: ["searching", "search", "searched"], image: "assets/img/search-the-internet.webp" },
+    { id: "mix-06", lesson: "mix", mode: "tf", prompt: "True or False: “He’s put the books on the shelves.” is right.", answer: "True", image: "assets/img/pp-put.webp" },
+  ];
 
   window.PEA_UNIT = {
     meta: { id: "ff4-unit10-homework-desktop", title: "Homework Desktop", titleWords: ["Homework", "Desktop"], course: "Family and Friends 4 · Unit 10", unit: "I’ve printed my homework",
@@ -563,6 +551,6 @@
       how: "Answer to print the next page.",
       cheerAll: "I’ve printed my homework!", cheerSome: "Keep printing!",
     },
-    questions: Q,
+    questions: QUESTIONS,
   };
 })();

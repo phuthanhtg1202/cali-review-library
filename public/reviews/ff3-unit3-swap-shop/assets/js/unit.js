@@ -361,102 +361,103 @@
     },
   ];
 
-  /* ---------- questions ---------- */
-  const Q = [];
-  const add = (lesson, mode, prompt, answer, options, extra = {}) => Q.push({ id: `l${lesson}-${String(Q.length + 1).padStart(2, "0")}`, lesson: String(lesson), mode, prompt, answer, ...(options ? { options } : {}), ...extra });
-  const tf = (lesson, prompt, answer, extra) => add(lesson, "tf", `True or False: ${prompt}`, answer ? "True" : "False", null, extra);
-  const whats = (lesson, pic, answer, others, hint) => add(lesson, "mc", "What’s this?", answer, [answer, ...others], { image: img(pic), hint });
-
-  whats(1, "camera", "a camera", ["a computer", "a TV"], "You take photos with it.");
-  whats(1, "tv", "a TV", ["a CD player", "a camera"], "You watch it.");
-  whats(1, "computer", "a computer", ["a DVD player", "an MP3 player"], "It has a keyboard.");
-  whats(1, "dvd-player", "a DVD player", ["a TV", "a camera"], "It plays movies from a disc.");
-  whats(1, "cd-player", "a CD player", ["a computer", "a TV"], "It plays music from a disc.");
-  whats(1, "mp3-player", "an MP3 player", ["a DVD player", "a computer"], "It is small and plays songs.");
-  add(1, "mc", "I want to watch a show. Please ___ the TV.", "turn on", ["turn on", "turn off", "close"], { image: img("turn-on"), hint: "The screen is dark now." });
-  add(1, "mc", "It’s bedtime. Please ___ the TV.", "turn off", ["turn off", "turn on", "open"], { image: img("turn-off"), hint: "We stop watching." });
-  tf(1, "We take photos with a camera.", true);
-  tf(1, "We watch movies on a camera bag.", false, { hint: "We watch movies on a TV." });
-  add(1, "mc", "In the story, what does Ben ask to use?", "a camera", ["a camera", "a TV", "a computer"], { hint: "Look at picture 2." });
-  add(1, "mc", "Who says “Welcome to the Swap Shop!”?", "Ollie", ["Ollie", "Mia", "Ben"]);
-  tf(1, "In the story, the CD player is very loud.", true, { hint: "Look at picture 5." });
-  add(1, "blank", "Write the word: We listen to songs on a CD ___.", "player", null, { hint: "p _ _ _ _ _" });
-  add(1, "scramble", "Make the sentence.", "Turn off the computer.", null, { words: ["Turn", "off", "the", "computer."] });
-
-  add(2, "mc", "We have a computer. It is ___ computer.", "our", ["our", "we", "us"], { image: img("our-computer"), hint: "we → our" });
-  add(2, "mc", "They have a TV. It is ___ TV.", "their", ["their", "they", "them"], { image: img("their-tv"), hint: "they → their" });
-  add(2, "mc", "You have a camera. Is it ___ camera?", "your", ["your", "you", "yours"], { image: img("your-camera"), hint: "you → your" });
-  add(2, "mc", "I have an MP3 player. It is ___ MP3 player.", "my", ["my", "I", "me"], { image: img("my-mp3"), hint: "I → my" });
-  add(2, "mc", "___ I use your camera, please?", "Can", ["Can", "Am", "Is"], { image: img("can-i") });
-  add(2, "mc", "Can I use your CD player? Yes, ___.", "you can", ["you can", "you are", "you do"], { image: img("yes-can") });
-  add(2, "mc", "Can I use your TV? No, you ___.", "can’t", ["can’t", "aren’t", "don’t"], { image: img("no-cant") });
-  add(2, "mc", "You give a friend the camera. What do you say?", "Here you are.", ["Here you are.", "Good night.", "Goodbye."], { image: img("here-you-are") });
-  tf(2, "“our” is for your things and my things together.", true);
-  tf(2, "We say “their” about our own things.", false, { hint: "their is for other people." });
-  add(2, "blank", "Can I use ___ computer, please? (you)", "your", null, { hint: "you → your" });
-  add(2, "scramble", "Make the question.", "Can I use your camera, please?", null, { words: ["Can", "I", "use", "your", "camera,", "please?"] });
-  add(2, "mc", "Mia and Ben talk about their own computer: “___ computer is new.”", "Our", ["Our", "Their", "Your"], { image: img("our-computer"), hint: "They are speaking." });
-
-  add(3, "mc", "___ you turn on the TV, please?", "Can", ["Can", "Are", "Is"], { image: img("ask-tv-on") });
-  add(3, "mc", "I want to watch. Can you turn ___ the TV, please?", "on", ["on", "off", "in"], { image: img("ask-tv-on") });
-  add(3, "mc", "It’s very loud! Can you turn ___ the CD player, please?", "off", ["off", "on", "in"], { image: img("cd-player") });
-  add(3, "mc", "Which is a nice way to ask?", "Can you help me, please?", ["Can you help me, please?", "Help me now!", "You help."], { image: img("ask-help") });
-  add(3, "mc", "Can you open the box? ___!", "Sure", ["Sure", "Thank you", "Goodbye"], { image: img("sure") });
-  tf(3, "We say “please” when we ask for help.", true);
-  tf(3, "It’s OK to take a friend’s camera and not ask.", false, { hint: "Ask first." });
-  add(3, "mc", "It’s time for bed. Can you ___ the computer, please?", "turn off", ["turn off", "turn on", "open"], { image: img("ask-computer-off") });
-  add(3, "mc", "Can you open the box? Sorry, I ___.", "can’t", ["can’t", "am not", "don’t"], { image: img("sorry") });
-  add(3, "blank", "Can ___ help me, please? (bạn)", "you", null, { hint: "bạn = y _ _" });
-  add(3, "scramble", "Make the request.", "Can you turn off the TV, please?", null, { words: ["Can", "you", "turn", "off", "the", "TV,", "please?"] });
-  add(3, "mc", "A friend helps you. What do you say?", "Thank you!", ["Thank you!", "Sorry, I can’t.", "No!"], { image: img("thank-you") });
-
-  whats(4, "car", "a car", ["a star", "a park"], "It has four wheels.");
-  whats(4, "shark", "a shark", ["a scarf", "a car"], "It lives in the sea.");
-  whats(4, "star", "a star", ["a car", "a shark"], "You see it at night.");
-  whats(4, "scarf", "a scarf", ["a shark", "a star"], "You wear it.");
-  add(4, "mc", "We play in the ___.", "park", ["park", "shark", "scarf"], { image: img("park") });
-  add(4, "mc", "Which word has “ar”?", "star", ["star", "sea", "stop"]);
-  add(4, "mc", "Which word does NOT have “ar”?", "shell", ["shell", "car", "scarf"]);
-  tf(4, "“car”, “park” and “shark” have the sound “ar”.", true);
-  tf(4, "“comic” has the sound “ar”.", false);
-  add(4, "blank", "Put them together: sh + ar + k = ___", "shark", null, { image: img("shark") });
-  add(4, "blank", "Put them together: sc + ar + f = ___", "scarf", null, { image: img("scarf") });
-  add(4, "mc", "Which letters are missing? p _ _ k", "ar", ["ar", "or", "er"], { image: img("park") });
-
-  add(5, "mc", "What are these?", "stickers", ["stickers", "shells", "comics"], { image: img("stickers") });
-  add(5, "mc", "What are these?", "shells", ["shells", "pins", "posters"], { image: img("shells") });
-  add(5, "mc", "What are these?", "postcards", ["postcards", "posters", "stickers"], { image: img("postcards") });
-  add(5, "mc", "Who collects stickers?", "Mia", ["Mia", "Ben", "Leo"], { passage: "I’m Mia. I collect stickers. I have fifty stickers." });
-  add(5, "mc", "What does Leo collect?", "posters", ["posters", "pins", "comics"], { passage: "My name is Leo. I collect posters. They are on my wall." });
-  add(5, "mc", "What do Mia and Ben collect together?", "shells", ["shells", "stickers", "pins"], { passage: "We collect shells. Our shells are from the beach." });
-  tf(5, "Zoe collects pins.", true, { passage: "Hi, I’m Zoe. I collect pins. I put my pins on my bag." });
-  tf(5, "Leo and Zoe collect comics.", false, { passage: "Leo and Zoe collect postcards. Their postcards are from many countries." });
-  add(5, "mc", "Leo and Zoe have postcards. These are ___ postcards.", "their", ["their", "they", "them"], { image: img("postcards") });
-  add(5, "mc", "Where are their shells from?", "the beach", ["the beach", "the shop", "the school"], { passage: "We collect shells. Our shells are from the beach." });
-  add(5, "blank", "A group of things you collect is a ___.", "collection", null, { hint: "c _ _ _ _ _ _ _ _ _" });
-  add(5, "mc", "My ___ sticker is a star. I like it best.", "favorite", ["favorite", "collect", "many"], { image: img("collection") });
-
-  add(6, "mc", "What ___ you collect?", "do", ["do", "are", "is"], { image: img("what-collect") });
-  add(6, "mc", "I ___ postcards.", "collect", ["collect", "collects", "collecting"], { image: img("i-collect") });
-  add(6, "mc", "Which mark goes at the end? “What do you collect”", "question mark ?", ["question mark ?", "period .", "comma ,"], { image: img("question-mark") });
-  add(6, "mc", "Which mark goes at the end? “I collect stickers”", "period .", ["period .", "question mark ?", "comma ,"], { image: img("period") });
-  add(6, "mc", "Which mark goes after “pins”? “I collect pins ___ shells and comics.”", "comma ,", ["comma ,", "period .", "question mark ?"], { image: img("comma") });
-  add(6, "mc", "How many comics do you have?", "I have twenty.", ["I have twenty.", "Yes, I do.", "It is blue."], { image: img("how-many") });
-  tf(6, "A question ends with a question mark.", true);
-  tf(6, "We put a comma at the end of every sentence.", false);
-  add(6, "blank", "How ___ stickers do you have?", "many", null, { hint: "m _ _ _" });
-  add(6, "scramble", "Make the question.", "What do you collect?", null, { words: ["What", "do", "you", "collect?"] });
-  add(6, "scramble", "Make the sentence.", "My favorite color is pink.", null, { words: ["My", "favorite", "color", "is", "pink."] });
-
-  add("mix", "mc", "Can I use your camera? Yes, you ___.", "can", ["can", "are", "do"]);
-  add("mix", "mc", "We collect shells. These are ___ shells.", "our", ["our", "we", "us"]);
-  add("mix", "mc", "Can you ___ the CD player, please? It’s too loud!", "turn off", ["turn off", "turn on", "collect"]);
-  add("mix", "mc", "Which thing plays music?", "a CD player", ["a CD player", "a scarf", "a shell"]);
-  add("mix", "mc", "They have stickers. ___ stickers are new.", "Their", ["Their", "They", "Them"]);
-  tf("mix", "We ask first before we use a friend’s things.", true);
-
   /* the eight borrowed things of the big review: who each one goes back to */
   const back = (word, vi, image, owner, ownerVi) => ({ word, vi, image: img(image), owner, ownerVi });
+
+  /* ---------- questions: one per line. Any question about a reading or a story carries its text in `passage` ---------- */
+  const QUESTIONS = [
+    /* lesson 1 */
+    { id: "l1-01", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "a camera", options: ["a camera", "a computer", "a TV"], image: "assets/img/camera.webp", hint: "You take photos with it." },
+    { id: "l1-02", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "a TV", options: ["a TV", "a CD player", "a camera"], image: "assets/img/tv.webp", hint: "You watch it." },
+    { id: "l1-03", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "a computer", options: ["a computer", "a DVD player", "an MP3 player"], image: "assets/img/computer.webp", hint: "It has a keyboard." },
+    { id: "l1-04", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "a DVD player", options: ["a DVD player", "a TV", "a camera"], image: "assets/img/dvd-player.webp", hint: "It plays movies from a disc." },
+    { id: "l1-05", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "a CD player", options: ["a CD player", "a computer", "a TV"], image: "assets/img/cd-player.webp", hint: "It plays music from a disc." },
+    { id: "l1-06", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "an MP3 player", options: ["an MP3 player", "a DVD player", "a computer"], image: "assets/img/mp3-player.webp", hint: "It is small and plays songs." },
+    { id: "l1-07", lesson: "1", mode: "mc", prompt: "I want to watch a show. Please ___ the TV.", answer: "turn on", options: ["turn on", "turn off", "close"], image: "assets/img/turn-on.webp", hint: "The screen is dark now." },
+    { id: "l1-08", lesson: "1", mode: "mc", prompt: "It’s bedtime. Please ___ the TV.", answer: "turn off", options: ["turn off", "turn on", "open"], image: "assets/img/turn-off.webp", hint: "We stop watching." },
+    { id: "l1-09", lesson: "1", mode: "tf", prompt: "True or False: We take photos with a camera.", answer: "True" },
+    { id: "l1-10", lesson: "1", mode: "tf", prompt: "True or False: We watch movies on a TV.", answer: "True", image: "assets/img/tv.webp" },
+    { id: "l1-11", lesson: "1", mode: "mc", prompt: "What does Ben want to use?", passage: "Ben: Can I use your camera, please? Ollie: Yes, you can. Here you are.", answer: "a camera", options: ["a camera", "a TV", "a computer"], hint: "Read what Ben says." },
+    { id: "l1-12", lesson: "1", mode: "mc", prompt: "Who has the Swap Shop?", passage: "Mia: Look at all these things! Ollie: Welcome to the Swap Shop! You can borrow our things.", answer: "Ollie", options: ["Ollie", "Mia", "Ben"], hint: "Who says “Welcome”?" },
+    { id: "l1-13", lesson: "1", mode: "mc", prompt: "What is very loud?", passage: "Ben: Oh no! The CD player is very loud. Mia: Can you turn it off, please?", answer: "the CD player", options: ["the CD player", "the TV", "the camera"], hint: "Read what Ben says." },
+    { id: "l1-14", lesson: "1", mode: "blank", prompt: "Let’s listen to songs on the CD ___.", answer: "player", accept: ["player"], image: "assets/img/cd-player.webp" },
+    { id: "l1-15", lesson: "1", mode: "scramble", prompt: "Make the sentence.", answer: "Turn off the computer.", words: ["Turn", "off", "the", "computer."] },
+    /* lesson 2 */
+    { id: "l2-16", lesson: "2", mode: "mc", prompt: "We have a computer. It is ___ computer.", answer: "our", options: ["our", "we", "us"], image: "assets/img/our-computer.webp", hint: "Look at “we”." },
+    { id: "l2-17", lesson: "2", mode: "mc", prompt: "They have a TV. It is ___ TV.", answer: "their", options: ["their", "they", "them"], image: "assets/img/their-tv.webp", hint: "Look at “they”." },
+    { id: "l2-18", lesson: "2", mode: "mc", prompt: "You have a camera. Is it ___ camera?", answer: "your", options: ["your", "you", "yours"], image: "assets/img/your-camera.webp", hint: "Look at “you”." },
+    { id: "l2-19", lesson: "2", mode: "mc", prompt: "I have an MP3 player. It is ___ MP3 player.", answer: "my", options: ["my", "I", "me"], image: "assets/img/my-mp3.webp", hint: "I → my" },
+    { id: "l2-20", lesson: "2", mode: "mc", prompt: "___ I use your camera, please?", answer: "Can", options: ["Can", "Am", "Is"], image: "assets/img/can-i.webp" },
+    { id: "l2-21", lesson: "2", mode: "mc", prompt: "Can I use your CD player? Yes, ___.", answer: "you can", options: ["you can", "you are", "you do"], image: "assets/img/yes-can.webp" },
+    { id: "l2-22", lesson: "2", mode: "mc", prompt: "Can I use your TV? No, you ___.", answer: "can’t", options: ["can’t", "aren’t", "don’t"], image: "assets/img/no-cant.webp" },
+    { id: "l2-23", lesson: "2", mode: "mc", prompt: "You give a friend the camera. What do you say?", answer: "Here you are.", options: ["Here you are.", "Good night.", "Goodbye."], image: "assets/img/here-you-are.webp" },
+    { id: "l2-24", lesson: "2", mode: "mc", prompt: "The camera is for you and me. It’s ___ camera.", answer: "our", options: ["our", "their", "his"], hint: "you and me" },
+    { id: "l2-25", lesson: "2", mode: "mc", prompt: "Zoe and Ben have a TV. It’s ___ TV.", answer: "their", options: ["their", "our", "her"], hint: "Zoe and Ben", image: "assets/img/their-tv.webp" },
+    { id: "l2-26", lesson: "2", mode: "blank", prompt: "Can I use ___ computer, please? (you)", answer: "your", hint: "Look at “you”." },
+    { id: "l2-27", lesson: "2", mode: "scramble", prompt: "Make the question.", answer: "Can I use your camera, please?", words: ["Can", "I", "use", "your", "camera,", "please?"] },
+    { id: "l2-28", lesson: "2", mode: "mc", prompt: "Mia and Ben talk about their own computer: “___ computer is new.”", answer: "Our", options: ["Our", "Their", "Your"], image: "assets/img/our-computer.webp", hint: "They are speaking." },
+    /* lesson 3 */
+    { id: "l3-29", lesson: "3", mode: "mc", prompt: "___ you turn on the TV, please?", answer: "Can", options: ["Can", "Are", "Is"], image: "assets/img/ask-tv-on.webp" },
+    { id: "l3-30", lesson: "3", mode: "mc", prompt: "I want to watch. Can you turn ___ the TV, please?", answer: "on", options: ["on", "off", "in"], image: "assets/img/ask-tv-on.webp" },
+    { id: "l3-31", lesson: "3", mode: "mc", prompt: "It’s very loud! Can you turn ___ the CD player, please?", answer: "off", options: ["off", "on", "in"], image: "assets/img/cd-player.webp" },
+    { id: "l3-32", lesson: "3", mode: "mc", prompt: "Which is a nice way to ask?", answer: "Can you help me, please?", options: ["Can you help me, please?", "Help me now!", "You help."], image: "assets/img/ask-help.webp" },
+    { id: "l3-33", lesson: "3", mode: "mc", prompt: "Can you open the box? ___!", answer: "Sure", options: ["Sure", "Thank you", "Goodbye"], image: "assets/img/sure.webp" },
+    { id: "l3-34", lesson: "3", mode: "mc", prompt: "Which word makes it nice? “Can you help me, ___?”", answer: "please", options: ["please", "sorry", "sure"], image: "assets/img/ask-help.webp" },
+    { id: "l3-35", lesson: "3", mode: "mc", prompt: "You want to use a friend’s camera. What do you do?", answer: "Ask first.", options: ["Ask first.", "Take it.", "Turn it off."], image: "assets/img/can-i.webp" },
+    { id: "l3-36", lesson: "3", mode: "mc", prompt: "It’s time for bed. Can you ___ the computer, please?", answer: "turn off", options: ["turn off", "turn on", "open"], image: "assets/img/ask-computer-off.webp" },
+    { id: "l3-37", lesson: "3", mode: "mc", prompt: "Can you open the box? Sorry, I ___.", answer: "can’t", options: ["can’t", "am not", "don’t"], image: "assets/img/sorry.webp" },
+    { id: "l3-38", lesson: "3", mode: "blank", prompt: "Can ___ help me, please? (bạn)", answer: "you", hint: "bạn = y _ _" },
+    { id: "l3-39", lesson: "3", mode: "scramble", prompt: "Make the request.", answer: "Can you turn off the TV, please?", words: ["Can", "you", "turn", "off", "the", "TV,", "please?"] },
+    { id: "l3-40", lesson: "3", mode: "mc", prompt: "A friend helps you. What do you say?", answer: "Thank you!", options: ["Thank you!", "Sorry, I can’t.", "No!"], image: "assets/img/thank-you.webp" },
+    /* lesson 4 */
+    { id: "l4-41", lesson: "4", mode: "mc", prompt: "What’s this?", answer: "a car", options: ["a car", "a star", "a park"], image: "assets/img/car.webp", hint: "It has four wheels." },
+    { id: "l4-42", lesson: "4", mode: "mc", prompt: "What’s this?", answer: "a shark", options: ["a shark", "a scarf", "a car"], image: "assets/img/shark.webp", hint: "It lives in the sea." },
+    { id: "l4-43", lesson: "4", mode: "mc", prompt: "What’s this?", answer: "a star", options: ["a star", "a car", "a shark"], image: "assets/img/star.webp", hint: "You see it at night." },
+    { id: "l4-44", lesson: "4", mode: "mc", prompt: "What’s this?", answer: "a scarf", options: ["a scarf", "a shark", "a star"], image: "assets/img/scarf.webp", hint: "You wear it." },
+    { id: "l4-45", lesson: "4", mode: "mc", prompt: "We play in the ___.", answer: "park", options: ["park", "shark", "scarf"], image: "assets/img/park.webp" },
+    { id: "l4-46", lesson: "4", mode: "mc", prompt: "Which word has “ar”?", answer: "star", options: ["star", "sea", "stop"] },
+    { id: "l4-47", lesson: "4", mode: "mc", prompt: "Which word does NOT have “ar”?", answer: "shell", options: ["shell", "car", "scarf"] },
+    { id: "l4-48", lesson: "4", mode: "mc", prompt: "Which three words have ar?", answer: "car, park, shark", options: ["car, park, shark", "car, comic, star", "park, pin, scarf"], hint: "c-ar" },
+    { id: "l4-49", lesson: "4", mode: "mc", prompt: "Which word has the same sound as car?", answer: "star", options: ["star", "comic", "shell"], image: "assets/img/car.webp" },
+    { id: "l4-50", lesson: "4", mode: "blank", prompt: "Put them together: sh + ar + k = ___", answer: "shark", image: "assets/img/shark.webp" },
+    { id: "l4-51", lesson: "4", mode: "blank", prompt: "Put them together: sc + ar + f = ___", answer: "scarf", image: "assets/img/scarf.webp" },
+    { id: "l4-52", lesson: "4", mode: "mc", prompt: "Which letters are missing? p _ _ k", answer: "ar", options: ["ar", "or", "er"], image: "assets/img/park.webp" },
+    /* lesson 5 */
+    { id: "l5-53", lesson: "5", mode: "mc", prompt: "What are these?", answer: "stickers", options: ["stickers", "shells", "comics"], image: "assets/img/stickers.webp" },
+    { id: "l5-54", lesson: "5", mode: "mc", prompt: "What are these?", answer: "shells", options: ["shells", "pins", "posters"], image: "assets/img/shells.webp" },
+    { id: "l5-55", lesson: "5", mode: "mc", prompt: "What are these?", answer: "postcards", options: ["postcards", "posters", "stickers"], image: "assets/img/postcards.webp" },
+    { id: "l5-56", lesson: "5", mode: "mc", prompt: "Who collects stickers?", passage: "Mia: I’m Mia. I collect stickers. I have fifty stickers. My favorite sticker is a star. Ben: I’m Ben. I collect comics. My comics are funny. You can read them, but please ask first. Leo: My name is Leo. I collect posters. My posters have bright colors. They are on my wall.", answer: "Mia", options: ["Mia", "Ben", "Leo"], hint: "Find the word stickers." },
+    { id: "l5-57", lesson: "5", mode: "mc", prompt: "What does Leo collect?", passage: "Leo: My name is Leo. I collect posters. My posters have bright colors. They are on my wall.", answer: "posters", options: ["posters", "pins", "comics"] },
+    { id: "l5-58", lesson: "5", mode: "mc", prompt: "What do Mia and Ben collect together?", passage: "Mia and Ben: We collect shells. Our shells are from the beach. Some are big and some are small.", answer: "shells", options: ["shells", "stickers", "pins"] },
+    { id: "l5-59", lesson: "5", mode: "tf", prompt: "True or False: Zoe collects pins.", passage: "Zoe: Hi, I’m Zoe. I collect pins. I put my pins on my bag. I have twelve.", answer: "True" },
+    { id: "l5-60", lesson: "5", mode: "tf", prompt: "True or False: Leo and Zoe collect postcards.", passage: "Leo and Zoe: Leo and Zoe collect postcards. Their postcards are from many countries.", answer: "True", hint: "Read the first sentence." },
+    { id: "l5-61", lesson: "5", mode: "mc", prompt: "Leo and Zoe have postcards. These are ___ postcards.", answer: "their", options: ["their", "they", "them"], image: "assets/img/postcards.webp" },
+    { id: "l5-62", lesson: "5", mode: "mc", prompt: "Where are their shells from?", passage: "Mia and Ben: We collect shells. Our shells are from the beach. Some are big and some are small.", answer: "the beach", options: ["the beach", "the shop", "the school"] },
+    { id: "l5-63", lesson: "5", mode: "blank", prompt: "A group of things you collect is a ___.", answer: "collection", hint: "c _ _ _ _ _ _ _ _ _" },
+    { id: "l5-64", lesson: "5", mode: "mc", prompt: "I like this sticker best. It’s my ___ sticker.", answer: "favorite", options: ["favorite", "collect", "many"], image: "assets/img/collection.webp" },
+    { id: "l5-65", lesson: "5", mode: "mc", prompt: "How many stickers does Mia have?", passage: "Mia: I’m Mia. I collect stickers. I have fifty stickers. My favorite sticker is a star.", answer: "fifty", options: ["fifty", "fifteen", "twelve"], hint: "Read the third sentence." },
+    { id: "l5-66", lesson: "5", mode: "mc", prompt: "Where does Zoe put her pins?", passage: "Zoe: Hi, I’m Zoe. I collect pins. I put my pins on my bag. I have twelve.", answer: "on her bag", options: ["on her bag", "on her wall", "in a box"], hint: "I put my pins …" },
+    /* lesson 6 */
+    { id: "l6-65", lesson: "6", mode: "mc", prompt: "What ___ you collect?", answer: "do", options: ["do", "are", "is"], image: "assets/img/what-collect.webp" },
+    { id: "l6-66", lesson: "6", mode: "mc", prompt: "I ___ postcards.", answer: "collect", options: ["collect", "collects", "collecting"], image: "assets/img/i-collect.webp" },
+    { id: "l6-67", lesson: "6", mode: "mc", prompt: "Which mark goes at the end? “What do you collect”", answer: "a question mark ( ? )", options: ["a question mark ( ? )", "a period ( . )", "a comma ( , )"], image: "assets/img/question-mark.webp" },
+    { id: "l6-68", lesson: "6", mode: "mc", prompt: "Which mark goes at the end? “I collect stickers”", answer: "a period ( . )", options: ["a period ( . )", "a question mark ( ? )", "a comma ( , )"], image: "assets/img/period.webp" },
+    { id: "l6-69", lesson: "6", mode: "mc", prompt: "Which mark goes in the gap? “I collect pins ___ shells and comics.”", answer: "a comma ( , )", options: ["a comma ( , )", "a period ( . )", "a question mark ( ? )"], image: "assets/img/comma.webp" },
+    { id: "l6-70", lesson: "6", mode: "mc", prompt: "How many comics do you have?", answer: "I have twenty.", options: ["I have twenty.", "Yes, I do.", "It is blue."], image: "assets/img/how-many.webp" },
+    { id: "l6-71", lesson: "6", mode: "mc", prompt: "Which one is right?", answer: "How many pins do you have?", options: ["How many pins do you have?", "How many pins do you have.", "how many pins do you have?"], hint: "It is a question." },
+    { id: "l6-72", lesson: "6", mode: "mc", prompt: "Which one is right?", answer: "I collect pins, shells and comics.", options: ["I collect pins, shells and comics.", "I collect, pins shells and comics.", "I collect pins shells, and comics."], hint: "The comma goes between the things." },
+    { id: "l6-73", lesson: "6", mode: "blank", prompt: "How ___ stickers do you have?", answer: "many", hint: "m _ _ _" },
+    { id: "l6-74", lesson: "6", mode: "scramble", prompt: "Make the question.", answer: "What do you collect?", words: ["What", "do", "you", "collect?"] },
+    { id: "l6-75", lesson: "6", mode: "scramble", prompt: "Make the sentence.", answer: "My favorite color is pink.", words: ["My", "favorite", "color", "is", "pink."] },
+    { id: "l6-76", lesson: "6", mode: "mc", prompt: "How many postcards does Lan have?", passage: "Hello, I’m Lan. I collect postcards. I have thirty postcards.", answer: "thirty", options: ["thirty", "thirteen", "nine"] },
+    /* mixed */
+    { id: "lmix-76", lesson: "mix", mode: "mc", prompt: "Can I use your camera? Yes, you ___.", answer: "can", options: ["can", "are", "do"] },
+    { id: "lmix-77", lesson: "mix", mode: "mc", prompt: "We collect shells. These are ___ shells.", answer: "our", options: ["our", "we", "us"] },
+    { id: "lmix-78", lesson: "mix", mode: "mc", prompt: "Can you ___ the CD player, please? It’s too loud!", answer: "turn off", options: ["turn off", "turn on", "collect"] },
+    { id: "lmix-79", lesson: "mix", mode: "mc", prompt: "Which thing plays music?", answer: "a CD player", options: ["a CD player", "a scarf", "a shell"] },
+    { id: "lmix-80", lesson: "mix", mode: "mc", prompt: "They have stickers. ___ stickers are new.", answer: "Their", options: ["Their", "They", "Them"] },
+    { id: "lmix-81", lesson: "mix", mode: "tf", prompt: "True or False: Ben asks first.", passage: "Ben: Can I use your camera, please? Ollie: Yes, you can. Here you are.", answer: "True", hint: "Can I …, please?" },
+  ];
 
   window.PEA_UNIT = {
     meta: {
@@ -514,6 +515,6 @@
       how: "Answer to return the next thing.", howVi: "Trả lời để trả món tiếp theo.",
       finish: "Finish", cheerAll: "Great shopkeeping!", cheerSome: "Nearly there!",
     },
-    questions: Q,
+    questions: QUESTIONS,
   };
 })();

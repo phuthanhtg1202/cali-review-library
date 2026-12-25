@@ -392,113 +392,101 @@
     },
   ];
 
-  /* ---------- questions ---------- */
-  const Q = [];
-  const add = (lesson, mode, prompt, answer, more = {}) => Q.push({ id: `l${lesson}-${String(Q.filter((q) => q.lesson === lesson).length + 1).padStart(2, "0")}`, lesson, mode, prompt, answer, ...more });
-  const mc = (l, prompt, answer, options, more) => add(l, "mc", prompt, answer, { options, ...more });
-  const tf = (l, prompt, answer, more) => add(l, "tf", `True or False: ${prompt}`, answer ? "True" : "False", more);
-  const blank = (l, prompt, answer, accept, more) => add(l, "blank", prompt, answer, { accept, ...more });
-  const scr = (l, answer, more) => add(l, "scramble", "Put the words in order.", answer, { words: answer.split(" "), ...more });
-
-  // Lesson 1
-  mc("1", "What’s this place?", "volcano", ["volcano", "village", "cave"], { image: img("volcano") });
-  mc("1", "What’s this place?", "oasis", ["oasis", "ocean", "island"], { image: img("oasis") });
-  mc("1", "What’s this place?", "rainforest", ["rainforest", "desert", "town"], { image: img("rainforest") });
-  mc("1", "What’s this place?", "cave", ["cave", "capital city", "island"], { image: img("cave") });
-  mc("1", "What’s this place?", "capital city", ["capital city", "village", "volcano"], { image: img("capital-city") });
-  mc("1", "Land with water all around it is an ___.", "island", ["island", "oasis", "ocean"], { image: img("island") });
-  mc("1", "A very hot, dry place with lots of sand is a ___.", "desert", ["desert", "rainforest", "town"], { image: img("desert") });
-  mc("1", "A small place in the country with a few houses is a ___.", "village", ["village", "capital city", "volcano"], { image: img("village") });
-  tf("1", "Grandma Rosa has lots of postcards.", true, { image: img("story-1") });
-  tf("1", "An oasis has water and palm trees.", true, { image: img("story-2") });
-  tf("1", "Grandma went to the volcano on a bus.", false, { hint: "She went on a boat across the ocean.", image: img("story-3") });
-  tf("1", "Grandma has been to a cave.", false, { hint: "No, she hasn’t. Let’s go to a cave together!", image: img("story-6") });
-  blank("1", "Hanoi is the ___ city of Vietnam.", "capital", ["capital"], { image: img("capital-city") });
-  scr("1", "Let’s go to a cave together!");
-
-  // Lesson 2
-  mc("2", "___ you ever been to an island?", "Have", ["Have", "Has", "Did"], { image: img("ever-island") });
-  mc("2", "Has Grandma ever ___ to a desert?", "been", ["been", "go", "went"], { image: img("ever-desert") });
-  mc("2", "Have you ever ___ a volcano?", "seen", ["seen", "see", "saw"], { image: img("ever-volcano") });
-  mc("2", "Have you ever visited a capital city? Yes, I ___.", "have", ["have", "did", "has"], { image: img("ever-city") });
-  mc("2", "Has Kai ever been to a cave? No, he ___.", "hasn’t", ["hasn’t", "haven’t", "didn’t"], { image: img("ever-cave") });
-  mc("2", "___ Kai ever swum in the ocean?", "Has", ["Has", "Have", "Is"], { image: img("ever-ocean") });
-  mc("2", "Has Grandma ever been to a rainforest?", "Yes, she has.", ["Yes, she has.", "Yes, she have.", "Yes, she did."], { image: img("rainforest") });
-  tf("2", "“Have you ever been to an island? Yes, I did.” is right.", false, { hint: "Have … ? → Yes, I have." });
-  tf("2", "We use has with he, she and one person.", true);
-  tf("2", "haven’t = have not", true);
-  blank("2", "Have you ever ___ to a desert? (be)", "been", ["been"]);
-  blank("2", "Has she ever ___ a whale? (see)", "seen", ["seen"]);
-  scr("2", "Have you ever been to an island?");
-  scr("2", "Has Grandma ever been to a desert?");
-
-  // Lesson 3
-  mc("3", "I’ve never ___ a mountain.", "climbed", ["climbed", "climb", "climbing"], { image: img("climbed-mountain") });
-  mc("3", "Kai ___ never ridden a camel.", "has", ["has", "have", "is"], { image: img("ridden-camel") });
-  mc("3", "We’ve never ___ in a tent.", "slept", ["slept", "sleep", "sleeping"], { image: img("slept-tent") });
-  mc("3", "She’s never ___ a whale.", "seen", ["seen", "see", "saw"], { image: img("seen-whale") });
-  mc("3", "I’ve never ___ in a lake.", "swum", ["swum", "swim", "swims"], { image: img("swum-lake") });
-  mc("3", "What is the V3 of eat?", "eaten", ["eaten", "ate", "eated"], { image: img("eaten-coconut") });
-  mc("3", "I’ve never = I ___ never", "have", ["have", "has", "had"]);
-  mc("3", "He’s never ridden a camel. He’s = ___", "He has", ["He has", "He is", "He was"]);
-  tf("3", "The V3 of climb is climbed.", true);
-  tf("3", "“I’ve never see a whale.” is right.", false, { hint: "see → seen: I’ve never seen a whale." });
-  tf("3", "The song in this lesson is called “One day soon”.", true);
-  blank("3", "Zoe has never ___ a coconut. (eat)", "eaten", ["eaten"], { image: img("eaten-coconut") });
-  blank("3", "I’ve ___ ridden a camel. (= not ever)", "never", ["never"]);
-  scr("3", "I’ve never climbed a mountain.");
-
-  // Lesson 4
-  mc("4", "Which spelling? h___d", "ea", ["ea", "e"], { image: img("head"), speak: "head" });
-  mc("4", "Which spelling? t___nt", "e", ["e", "ea"], { image: img("tent"), speak: "tent" });
-  mc("4", "Which spelling? br___d", "ea", ["ea", "e"], { image: img("bread"), speak: "bread" });
-  mc("4", "Which spelling? h___lp", "e", ["e", "ea"], { image: img("help"), speak: "help" });
-  mc("4", "What’s this?", "feather", ["feather", "bread", "present"], { image: img("feather") });
-  mc("4", "What’s this?", "present", ["present", "tent", "head"], { image: img("present") });
-  mc("4", "Which word is spelled right?", "heavy", ["heavy", "hevy", "heavey"]);
-  mc("4", "Which word is spelled right?", "present", ["present", "preasent", "presant"]);
-  tf("4", "In bread, ea says a short e.", true, { image: img("bread") });
-  tf("4", "spend is spelled with ea.", false, { hint: "s, p, e, n, d: spend." });
-  blank("4", "f___ther (a bird has lots of them)", "ea", ["ea", "feather"], { image: img("feather") });
-  blank("4", "t___nt (you sleep in it at camp)", "e", ["e", "tent"], { image: img("tent") });
-
-  // Lesson 5
-  mc("5", "Where is Mount Everest?", "in Nepal", ["in Nepal", "in Vietnam", "on an island"], { image: img("read-1") });
-  mc("5", "Mount Everest is the ___ mountain in the world.", "highest", ["highest", "smallest", "hottest"], { image: img("summit") });
-  mc("5", "What is the capital city of Nepal?", "Kathmandu", ["Kathmandu", "Everest", "Pemba"], { image: img("read-2") });
-  mc("5", "How many times has Pemba climbed Everest?", "six times", ["six times", "ten times", "once"], { image: img("guide") });
-  mc("5", "How did they get to base camp?", "They walked for ten days.", ["They walked for ten days.", "They flew in a plane.", "They went on a boat."], { image: img("base-camp") });
-  mc("5", "Where did they sleep at base camp?", "in tents", ["in tents", "in a cave", "in a town"], { image: img("read-3") });
-  mc("5", "What did they use when they climbed?", "ropes", ["ropes", "boats", "camels"], { image: img("rope") });
-  mc("5", "The top of a mountain is the ___.", "summit", ["summit", "base camp", "cave"], { image: img("summit") });
-  tf("5", "It was hot and sunny at base camp.", false, { hint: "It was very cold and windy." });
-  tf("5", "The climbers have never fallen in the mountains.", true, { image: img("read-4") });
-  tf("5", "They stood on the summit after six weeks.", true, { image: img("read-5") });
-  blank("5", "Anna is a ___. She climbs mountains.", "climber", ["climber"], { image: img("climber") });
-  scr("5", "We’ve never fallen in the mountains.");
-
-  // Lesson 6
-  mc("6", "Who is Nora Hill?", "an explorer", ["an explorer", "a climber’s guide", "Zoe’s grandma"], { image: img("explorer") });
-  mc("6", "What’s this?", "compass", ["compass", "map", "backpack"], { image: img("compass") });
-  mc("6", "What’s this?", "backpack", ["backpack", "blog", "compass"], { image: img("backpack") });
-  mc("6", "Has Nora ever been to a desert?", "Yes, she has.", ["Yes, she has.", "No, she hasn’t.", "Yes, she did."], { image: img("nora-desert") });
-  mc("6", "Has Nora ever climbed Mount Everest?", "No, she hasn’t.", ["No, she hasn’t.", "Yes, she has.", "No, she didn’t."], { image: img("nora-everest") });
-  mc("6", "Where has Nora seen a volcano?", "on an island in the ocean", ["on an island in the ocean", "in a capital city", "in the desert"], { image: img("nora-volcano") });
-  mc("6", "Which sentence is a good topic sentence?", "I love visiting new places.", ["I love visiting new places.", "It was dark.", "Yes, I have."]);
-  mc("6", "Where does a topic sentence go?", "at the start of the paragraph", ["at the start of the paragraph", "at the end of the paragraph", "in the title"]);
-  tf("6", "Nora has slept in a cave.", true, { image: img("nora-cave") });
-  tf("6", "In the cave, it was very noisy.", false, { hint: "It was very dark and very quiet." });
-  blank("6", "Have you ever been to a cave? Yes, I ___.", "have", ["have"]);
-  scr("6", "I love visiting new places.");
-
-  // mixed
-  const mix = (mode, prompt, answer, more) => Q.push({ id: `mix-${String(Q.filter((q) => q.lesson === "mix").length + 1).padStart(2, "0")}`, lesson: "mix", mode, prompt, answer, ...more });
-  mix("mc", "Have you ever ___ to an oasis?", "been", { options: ["been", "go", "went"], image: img("oasis") });
-  mix("mc", "Kai has never ___ a camel.", "ridden", { options: ["ridden", "ride", "rode"], image: img("ridden-camel") });
-  mix("mc", "Which word has a short e spelled ea?", "head", { options: ["head", "tent", "help"] });
-  mix("mc", "Pemba has ___ Everest six times.", "climbed", { options: ["climbed", "climb", "climbing"], image: img("guide") });
-  mix("mc", "Has Grandma ever been to a cave?", "No, she hasn’t.", { options: ["No, she hasn’t.", "No, she didn’t.", "No, she isn’t."], image: img("cave") });
-  mix("tf", "True or False: “I’ve never climb a mountain.” is right.", "False", { hint: "climb → climbed." });
+  /* ---------- questions: one per line. Any question about a reading or a story carries its text in `passage` ---------- */
+  const QUESTIONS = [
+    /* lesson 1 */
+    { id: "l1-01", lesson: "1", mode: "mc", prompt: "What’s this place?", answer: "volcano", options: ["volcano", "village", "cave"], image: "assets/img/volcano.webp" },
+    { id: "l1-02", lesson: "1", mode: "mc", prompt: "What’s this place?", answer: "oasis", options: ["oasis", "ocean", "island"], image: "assets/img/oasis.webp" },
+    { id: "l1-03", lesson: "1", mode: "mc", prompt: "What’s this place?", answer: "rainforest", options: ["rainforest", "desert", "town"], image: "assets/img/rainforest.webp" },
+    { id: "l1-04", lesson: "1", mode: "mc", prompt: "What’s this place?", answer: "cave", options: ["cave", "capital city", "island"], image: "assets/img/cave.webp" },
+    { id: "l1-05", lesson: "1", mode: "mc", prompt: "What’s this place?", answer: "capital city", options: ["capital city", "village", "volcano"], image: "assets/img/capital-city.webp" },
+    { id: "l1-06", lesson: "1", mode: "mc", prompt: "Land with water all around it is an ___.", answer: "island", options: ["island", "oasis", "ocean"], image: "assets/img/island.webp" },
+    { id: "l1-07", lesson: "1", mode: "mc", prompt: "A very hot, dry place with lots of sand is a ___.", answer: "desert", options: ["desert", "rainforest", "town"], image: "assets/img/desert.webp" },
+    { id: "l1-08", lesson: "1", mode: "mc", prompt: "A small place in the country with a few houses is a ___.", answer: "village", options: ["village", "capital city", "volcano"], image: "assets/img/village.webp" },
+    { id: "l1-09", lesson: "1", mode: "mc", prompt: "What does Grandma Rosa love?", passage: "Zoe: Grandma, you have so many postcards! Grandma Rosa: I love travelling. Look at all the places!", answer: "travelling", options: ["travelling", "swimming", "cooking"], hint: "I love …" },
+    { id: "l1-10", lesson: "1", mode: "mc", prompt: "What does the oasis have?", passage: "Kai: Is this a desert? Grandma Rosa: Yes. And that’s an oasis. It has water and palm trees.", answer: "water and palm trees", options: ["water and palm trees", "a volcano and sand", "houses and shops"], hint: "Read what Grandma says." },
+    { id: "l1-11", lesson: "1", mode: "mc", prompt: "How did Grandma go to the volcano?", passage: "Zoe: Wow! A volcano on an island! Grandma Rosa: I went there on a boat across the ocean.", answer: "on a boat", options: ["on a boat", "on a bus", "on a camel"], hint: "Read what Grandma says." },
+    { id: "l1-12", lesson: "1", mode: "tf", prompt: "True or False: Grandma has been to a cave.", passage: "Kai: Have you ever been to a cave, Grandma? Grandma Rosa: No, I haven’t. Let’s go to a cave together!", answer: "False", hint: "No, she hasn’t. Let’s go to a cave together!" },
+    { id: "l1-13", lesson: "1", mode: "blank", prompt: "Hanoi is the ___ city of Vietnam. (thủ đô)", answer: "capital", image: "assets/img/capital-city.webp", accept: ["capital"] },
+    { id: "l1-14", lesson: "1", mode: "scramble", prompt: "Put the words in order.", answer: "Let’s go to a cave together!", words: ["Let’s", "go", "to", "a", "cave", "together!"] },
+    /* lesson 2 */
+    { id: "l2-01", lesson: "2", mode: "mc", prompt: "___ you ever been to an island?", answer: "Have", options: ["Have", "Has", "Did"], image: "assets/img/ever-island.webp" },
+    { id: "l2-02", lesson: "2", mode: "mc", prompt: "Has Grandma ever ___ to a desert?", answer: "been", options: ["been", "go", "went"], image: "assets/img/ever-desert.webp" },
+    { id: "l2-03", lesson: "2", mode: "mc", prompt: "Have you ever ___ a volcano?", answer: "seen", options: ["seen", "see", "saw"], image: "assets/img/ever-volcano.webp" },
+    { id: "l2-04", lesson: "2", mode: "mc", prompt: "Have you ever visited a capital city? Yes, I ___.", answer: "have", options: ["have", "did", "has"], image: "assets/img/ever-city.webp" },
+    { id: "l2-05", lesson: "2", mode: "mc", prompt: "Has Kai ever been to a cave? No, he ___.", answer: "hasn’t", options: ["hasn’t", "haven’t", "didn’t"], image: "assets/img/ever-cave.webp" },
+    { id: "l2-06", lesson: "2", mode: "mc", prompt: "___ Kai ever swum in the ocean?", answer: "Has", options: ["Has", "Have", "Is"], image: "assets/img/ever-ocean.webp" },
+    { id: "l2-07", lesson: "2", mode: "mc", prompt: "“Has Grandma ever been to a rainforest?” “___”", answer: "Yes, she has.", options: ["Yes, she has.", "Yes, she have.", "Yes, she did."], image: "assets/img/rainforest.webp" },
+    { id: "l2-08", lesson: "2", mode: "mc", prompt: "“Have you ever been to an island?” “___”", answer: "Yes, I have.", options: ["Yes, I have.", "Yes, I did.", "Yes, I am."], hint: "Have you …? → have", image: "assets/img/ever-island.webp" },
+    { id: "l2-09", lesson: "2", mode: "mc", prompt: "___ Zoe and Kai ever seen a whale?", answer: "Have", options: ["Have", "Has", "Are"], hint: "two people", image: "assets/img/seen-whale.webp" },
+    { id: "l2-10", lesson: "2", mode: "mc", prompt: "I ___ been to a desert. I want to go one day!", answer: "haven’t", options: ["haven’t", "hasn’t", "didn’t"] },
+    { id: "l2-11", lesson: "2", mode: "blank", prompt: "Have you ever ___ to a desert? (be)", answer: "been", accept: ["been"] },
+    { id: "l2-12", lesson: "2", mode: "blank", prompt: "Has she ever ___ a whale? (see)", answer: "seen", accept: ["seen"] },
+    { id: "l2-13", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "Have you ever been to an island?", words: ["Have", "you", "ever", "been", "to", "an", "island?"] },
+    { id: "l2-14", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "Has Grandma ever been to a desert?", words: ["Has", "Grandma", "ever", "been", "to", "a", "desert?"] },
+    /* lesson 3 */
+    { id: "l3-01", lesson: "3", mode: "mc", prompt: "I’ve never ___ a mountain.", answer: "climbed", options: ["climbed", "climb", "climbing"], image: "assets/img/climbed-mountain.webp" },
+    { id: "l3-02", lesson: "3", mode: "mc", prompt: "Kai ___ never ridden a camel.", answer: "has", options: ["has", "have", "is"], image: "assets/img/ridden-camel.webp" },
+    { id: "l3-03", lesson: "3", mode: "mc", prompt: "We’ve never ___ in a tent.", answer: "slept", options: ["slept", "sleep", "sleeping"], image: "assets/img/slept-tent.webp" },
+    { id: "l3-04", lesson: "3", mode: "mc", prompt: "She’s never ___ a whale.", answer: "seen", options: ["seen", "see", "saw"], image: "assets/img/seen-whale.webp" },
+    { id: "l3-05", lesson: "3", mode: "mc", prompt: "I’ve never ___ in a lake.", answer: "swum", options: ["swum", "swim", "swims"], image: "assets/img/swum-lake.webp" },
+    { id: "l3-06", lesson: "3", mode: "mc", prompt: "I’ve never ___ a coconut.", answer: "eaten", options: ["eaten", "ate", "eated"], image: "assets/img/eaten-coconut.webp" },
+    { id: "l3-07", lesson: "3", mode: "mc", prompt: "I’ve never = I ___ never", answer: "have", options: ["have", "has", "had"] },
+    { id: "l3-08", lesson: "3", mode: "mc", prompt: "“He’s never ridden a camel.” What does ’s mean here?", answer: "has", options: ["has", "is", "was"], image: "assets/img/ridden-camel.webp" },
+    { id: "l3-09", lesson: "3", mode: "mc", prompt: "Which word goes with “I’ve never …”?", answer: "seen", options: ["seen", "see", "saw"], image: "assets/img/seen-whale.webp" },
+    { id: "l3-10", lesson: "3", mode: "mc", prompt: "Which one is right?", answer: "I’ve never seen a whale.", options: ["I’ve never seen a whale.", "I’ve never see a whale.", "I never have saw a whale."], image: "assets/img/seen-whale.webp" },
+    { id: "l3-11", lesson: "3", mode: "mc", prompt: "I’ve never climbed a mountain, but I want to go ___!", answer: "one day", options: ["one day", "yesterday", "last week"], image: "assets/img/climbed-mountain.webp" },
+    { id: "l3-12", lesson: "3", mode: "blank", prompt: "Zoe has never ___ a coconut. (eat)", answer: "eaten", accept: ["eaten"], image: "assets/img/eaten-coconut.webp" },
+    { id: "l3-13", lesson: "3", mode: "blank", prompt: "I’ve ___ ridden a camel. (= not ever)", answer: "never", accept: ["never"] },
+    { id: "l3-14", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "I’ve never climbed a mountain.", words: ["I’ve", "never", "climbed", "a", "mountain."] },
+    /* lesson 4 */
+    { id: "l4-01", lesson: "4", mode: "mc", prompt: "Which spelling? h___d", answer: "ea", options: ["ea", "e"], image: "assets/img/head.webp", speak: "head" },
+    { id: "l4-02", lesson: "4", mode: "mc", prompt: "Which spelling? t___nt", answer: "e", options: ["e", "ea"], image: "assets/img/tent.webp", speak: "tent" },
+    { id: "l4-03", lesson: "4", mode: "mc", prompt: "Which spelling? br___d", answer: "ea", options: ["ea", "e"], image: "assets/img/bread.webp", speak: "bread" },
+    { id: "l4-04", lesson: "4", mode: "mc", prompt: "Which spelling? h___lp", answer: "e", options: ["e", "ea"], image: "assets/img/help.webp", speak: "help" },
+    { id: "l4-05", lesson: "4", mode: "mc", prompt: "What’s this?", answer: "feather", options: ["feather", "bread", "present"], image: "assets/img/feather.webp" },
+    { id: "l4-06", lesson: "4", mode: "mc", prompt: "What’s this?", answer: "present", options: ["present", "tent", "head"], image: "assets/img/present.webp" },
+    { id: "l4-07", lesson: "4", mode: "mc", prompt: "Which word is spelled right?", answer: "heavy", options: ["heavy", "hevy", "heavey"] },
+    { id: "l4-08", lesson: "4", mode: "mc", prompt: "Which word is spelled right?", answer: "present", options: ["present", "preasent", "presant"] },
+    { id: "l4-09", lesson: "4", mode: "mc", prompt: "Which word has the same sound as bread?", answer: "tent", options: ["tent", "tree", "train"], image: "assets/img/bread.webp" },
+    { id: "l4-10", lesson: "4", mode: "mc", prompt: "Which spelling is right?", answer: "spend", options: ["spend", "speand", "spand"] },
+    { id: "l4-11", lesson: "4", mode: "blank", prompt: "A bird has lots of these. This is one ___. (lông vũ)", answer: "feather", image: "assets/img/feather.webp", accept: ["feather"], hint: "It has ea." },
+    { id: "l4-12", lesson: "4", mode: "blank", prompt: "We sleep in a ___ at camp. (cái lều)", answer: "tent", image: "assets/img/tent.webp", accept: ["tent"], hint: "It has e." },
+    /* lesson 5 */
+    { id: "l5-01", lesson: "5", mode: "mc", prompt: "Where is Mount Everest?", passage: "My name is Anna and I’m a climber. Last spring, I went on an expedition to Mount Everest in Nepal. It’s the highest mountain in the world.", answer: "in Nepal", options: ["in Nepal", "in Vietnam", "on an island"] },
+    { id: "l5-02", lesson: "5", mode: "mc", prompt: "Mount Everest is the ___ mountain in the world.", passage: "My name is Anna and I’m a climber. Last spring, I went on an expedition to Mount Everest in Nepal. It’s the highest mountain in the world.", answer: "highest", options: ["highest", "smallest", "hottest"], hint: "Read the last sentence." },
+    { id: "l5-03", lesson: "5", mode: "mc", prompt: "What is the capital city of Nepal?", passage: "First, we flew to Kathmandu, the capital city of Nepal. Then we walked for ten days to base camp. Our guide, Pemba, has climbed Everest six times!", answer: "Kathmandu", options: ["Kathmandu", "Everest", "Pemba"] },
+    { id: "l5-04", lesson: "5", mode: "mc", prompt: "How many times has Pemba climbed Everest?", passage: "First, we flew to Kathmandu, the capital city of Nepal. Then we walked for ten days to base camp. Our guide, Pemba, has climbed Everest six times!", answer: "six times", options: ["six times", "ten times", "once"] },
+    { id: "l5-05", lesson: "5", mode: "mc", prompt: "How did they get to base camp?", passage: "First, we flew to Kathmandu, the capital city of Nepal. Then we walked for ten days to base camp. Our guide, Pemba, has climbed Everest six times!", answer: "They walked for ten days.", options: ["They walked for ten days.", "They flew in a plane.", "They went on a boat."] },
+    { id: "l5-06", lesson: "5", mode: "mc", prompt: "Where did they sleep at base camp?", passage: "At base camp, we slept in tents. It was very cold and windy. We had heavy coats, hats and gloves.", answer: "in tents", options: ["in tents", "in a cave", "in a town"] },
+    { id: "l5-07", lesson: "5", mode: "mc", prompt: "What did they use when they climbed?", passage: "Climbing was slow and hard. We used ropes, and we always helped each other. We’ve never fallen in the mountains, because we are very careful.", answer: "ropes", options: ["ropes", "boats", "camels"] },
+    { id: "l5-08", lesson: "5", mode: "mc", prompt: "The top of a mountain is the ___.", answer: "summit", options: ["summit", "base camp", "cave"], image: "assets/img/summit.webp" },
+    { id: "l5-09", lesson: "5", mode: "mc", prompt: "What was it like at base camp?", passage: "At base camp, we slept in tents. It was very cold and windy. We had heavy coats, hats and gloves.", answer: "cold and windy", options: ["cold and windy", "hot and sunny", "warm and rainy"], hint: "Read the second sentence." },
+    { id: "l5-10", lesson: "5", mode: "mc", prompt: "Why have they never fallen?", passage: "Climbing was slow and hard. We used ropes, and we always helped each other. We’ve never fallen in the mountains, because we are very careful.", answer: "They are very careful.", options: ["They are very careful.", "They are very fast.", "They use a boat."], hint: "Find the word because." },
+    { id: "l5-11", lesson: "5", mode: "mc", prompt: "When did they stand on the summit?", passage: "After six weeks, we stood on the summit. I’ve never seen anything so beautiful! Have you ever been on a high mountain?", answer: "after six weeks", options: ["after six weeks", "after ten days", "after one day"], hint: "Read the first sentence." },
+    { id: "l5-12", lesson: "5", mode: "blank", prompt: "Anna is a ___. She climbs mountains.", answer: "climber", accept: ["climber"], image: "assets/img/climber.webp" },
+    { id: "l5-13", lesson: "5", mode: "scramble", prompt: "Put the words in order.", answer: "We’ve never fallen in the mountains.", words: ["We’ve", "never", "fallen", "in", "the", "mountains."] },
+    /* lesson 6 */
+    { id: "l6-01", lesson: "6", mode: "mc", prompt: "A person who travels to new places to learn about them is an ___.", answer: "explorer", options: ["explorer", "interview", "island"], image: "assets/img/explorer.webp" },
+    { id: "l6-02", lesson: "6", mode: "mc", prompt: "What’s this?", answer: "compass", options: ["compass", "map", "backpack"], image: "assets/img/compass.webp" },
+    { id: "l6-03", lesson: "6", mode: "mc", prompt: "What’s this?", answer: "backpack", options: ["backpack", "blog", "compass"], image: "assets/img/backpack.webp" },
+    { id: "l6-04", lesson: "6", mode: "mc", prompt: "Has Nora ever been to a desert?", passage: "Nora, have you ever been to a desert? — Yes, I have. I’ve crossed a big desert on a camel.", answer: "Yes, she has.", options: ["Yes, she has.", "No, she hasn’t.", "Yes, she did."] },
+    { id: "l6-05", lesson: "6", mode: "mc", prompt: "Has Nora ever climbed Mount Everest?", passage: "Nora, have you ever climbed Mount Everest? — No, I haven’t. I’ve never climbed it, but one day soon!", answer: "No, she hasn’t.", options: ["No, she hasn’t.", "Yes, she has.", "No, she didn’t."] },
+    { id: "l6-06", lesson: "6", mode: "mc", prompt: "Where has Nora seen a volcano?", passage: "Nora, have you ever seen a volcano? — Yes, I have. I’ve seen a volcano on an island in the ocean.", answer: "on an island", options: ["on an island", "in a capital city", "in the desert"] },
+    { id: "l6-07", lesson: "6", mode: "mc", prompt: "You write about your trips. Which sentence goes first?", answer: "I love visiting new places.", options: ["I love visiting new places.", "It was dark there.", "Yes, I have."], hint: "It says what the paragraph is about." },
+    { id: "l6-08", lesson: "6", mode: "mc", prompt: "Which is the topic sentence?", passage: "I love visiting new places. I’ve been to an island. I’ve never been to a desert, but one day soon!", answer: "I love visiting new places.", options: ["I love visiting new places.", "I’ve been to an island.", "I’ve never been to a desert."], hint: "It goes at the start." },
+    { id: "l6-09", lesson: "6", mode: "mc", prompt: "How did Nora cross the desert?", passage: "Nora, have you ever been to a desert? — Yes, I have. I’ve crossed a big desert on a camel.", answer: "on a camel", options: ["on a camel", "on a boat", "in a car"] },
+    { id: "l6-10", lesson: "6", mode: "mc", prompt: "What was it like in the cave?", passage: "Nora, have you ever slept in a cave? — Yes, I have! It was very dark and very quiet.", answer: "dark and quiet", options: ["dark and quiet", "noisy and hot", "cold and windy"] },
+    { id: "l6-11", lesson: "6", mode: "blank", prompt: "Have you ever been to a cave? Yes, I ___.", answer: "have", accept: ["have"] },
+    { id: "l6-12", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "I love visiting new places.", words: ["I", "love", "visiting", "new", "places."] },
+    /* mixed */
+    { id: "mix-01", lesson: "mix", mode: "mc", prompt: "Have you ever ___ to an oasis?", answer: "been", options: ["been", "go", "went"], image: "assets/img/oasis.webp" },
+    { id: "mix-02", lesson: "mix", mode: "mc", prompt: "Kai has never ___ a camel.", answer: "ridden", options: ["ridden", "ride", "rode"], image: "assets/img/ridden-camel.webp" },
+    { id: "mix-03", lesson: "mix", mode: "mc", prompt: "Which word has a short e spelled ea?", answer: "head", options: ["head", "tent", "help"] },
+    { id: "mix-04", lesson: "mix", mode: "mc", prompt: "Pemba has ___ Everest six times.", answer: "climbed", options: ["climbed", "climb", "climbing"], image: "assets/img/guide.webp" },
+    { id: "mix-05", lesson: "mix", mode: "mc", prompt: "“Has Grandma ever been to a cave?” “___”", answer: "No, she hasn’t.", options: ["No, she hasn’t.", "No, she didn’t.", "No, she isn’t."], image: "assets/img/cave.webp" },
+    { id: "mix-06", lesson: "mix", mode: "mc", prompt: "Which one is right?", answer: "I’ve never climbed a mountain.", options: ["I’ve never climbed a mountain.", "I’ve never climb a mountain.", "I’ve never climbing a mountain."], image: "assets/img/climbed-mountain.webp" },
+  ];
 
   window.PEA_UNIT = {
     meta: { id: "ff4-unit11-postcard-pinboard", title: "Postcard Pinboard", titleWords: ["Postcard", "Pinboard"], course: "Family and Friends 4 · Unit 11", unit: "Have you ever been …?",
@@ -553,6 +541,6 @@
       how: "Answer to pin the next postcard.",
       cheerAll: "What a trip!", cheerSome: "Keep going!",
     },
-    questions: Q,
+    questions: QUESTIONS,
   };
 })();

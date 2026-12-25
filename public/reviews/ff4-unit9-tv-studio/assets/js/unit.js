@@ -361,111 +361,99 @@
     },
   ];
 
-  /* ---------- questions ---------- */
-  const Q = [];
-  const add = (lesson, mode, prompt, answer, more = {}) => Q.push({ id: `l${lesson}-${String(Q.filter((q) => q.lesson === lesson).length + 1).padStart(2, "0")}`, lesson, mode, prompt, answer, ...more });
-  const mc = (l, prompt, answer, options, more) => add(l, "mc", prompt, answer, { options, ...more });
-  const tf = (l, prompt, answer, more) => add(l, "tf", `True or False: ${prompt}`, answer ? "True" : "False", more);
-  const blank = (l, prompt, answer, accept, more) => add(l, "blank", prompt, answer, { accept, ...more });
-  const scr = (l, answer, more) => add(l, "scramble", "Put the words in order.", answer, { words: answer.split(" "), ...more });
-
-  // Lesson 1
-  mc("1", "What’s this?", "camcorder", ["camcorder", "radio", "cell phone"], { image: img("camcorder") });
-  mc("1", "What’s this?", "remote control", ["remote control", "cell phone", "channel"], { image: img("remote-control") });
-  mc("1", "What’s this?", "radio", ["radio", "camcorder", "news"], { image: img("radio") });
-  mc("1", "What’s this?", "cell phone", ["cell phone", "remote control", "radio"], { image: img("cell-phone") });
-  mc("1", "What’s this?", "cartoon", ["cartoon", "documentary", "news"], { image: img("cartoon") });
-  mc("1", "What’s this?", "advertisement", ["advertisement", "cartoon", "channel"], { image: img("advertisement") });
-  mc("1", "A film about real animals or real places is a ___.", "documentary", ["documentary", "cartoon", "advertisement"], { image: img("documentary") });
-  mc("1", "You press the numbers to change the ___.", "channel", ["channel", "radio", "news"], { image: img("channel") });
-  tf("1", "Theo says, “There’s nothing on TV!”", true, { image: img("story-1") });
-  tf("1", "The children make a cartoon about cats.", false, { hint: "They make a documentary about birds.", image: img("story-3") });
-  tf("1", "Grandpa usually listens to the radio.", true, { image: img("story-4") });
-  mc("1", "Their TV show is on Channel ___.", "9", ["9", "4", "2"], { image: img("story-5") });
-  blank("1", "Let’s ___ our own TV show! (make)", "make", ["make"]);
-  scr("1", "Our TV show is on Channel 9!");
-
-  // Lesson 2
-  mc("2", "I watch documentaries ___ learn about animals.", "to", ["to", "for", "and"], { image: img("why-learn") });
-  mc("2", "Grandpa listens to the radio to ___ the news.", "hear", ["hear", "hears", "hearing"], { image: img("why-news") });
-  mc("2", "Why do you watch cartoons?", "To laugh.", ["To laugh.", "For laugh.", "Laughs."], { image: img("why-laugh") });
-  mc("2", "Nina ___ the camcorder to film birds.", "uses", ["uses", "use", "using"], { image: img("why-film") });
-  mc("2", "Look at the picture. Why does he use the remote control?", "to change the channel", ["to change the channel", "to call his friends", "to hear the news"], { image: img("why-channel") });
-  mc("2", "Look at the picture. Why does she use her cell phone?", "to call her friends", ["to call her friends", "to film birds", "to laugh"], { image: img("why-call") });
-  tf("2", "“I use my cell phone for call Grandma.” is right.", false, { hint: "Use to + a verb: to call." });
-  tf("2", "“Theo watches cartoons to laugh.” is right.", true);
-  mc("2", "Why ___ Grandpa listen to the radio?", "does", ["does", "do", "is"]);
-  blank("2", "I use the camcorder ___ film my cat.", "to", ["to"]);
-  blank("2", "She uses the remote control to ___ the channel. (change)", "change", ["change"]);
-  scr("2", "I watch documentaries to learn about animals.");
-  scr("2", "Why do you watch cartoons?");
-
-  // Lesson 3
-  mc("3", "One time a week = ___ a week.", "once", ["once", "twice", "one"], { image: img("freq-once") });
-  mc("3", "Two times a week = ___ a week.", "twice", ["twice", "once", "two"], { image: img("freq-twice") });
-  mc("3", "Look at the week. How often does he watch cartoons?", "three times a week", ["three times a week", "twice a week", "every day"], { image: img("freq-three") });
-  mc("3", "Look at the week. How often does she listen to the radio?", "every day", ["every day", "once a week", "twice a week"], { image: img("freq-every-day") });
-  mc("3", "___ often do you watch the news?", "How", ["How", "What", "Why"]);
-  mc("3", "How often ___ Nina watch documentaries?", "does", ["does", "do", "is"]);
-  mc("3", "How often do you watch cartoons?", "I watch cartoons twice a week.", ["I watch cartoons twice a week.", "I watch cartoons to laugh.", "Yes, I do."]);
-  tf("3", "“I watch TV two times a week.” is the best way to say it.", false, { hint: "Two times = twice." });
-  tf("3", "Several times a week means more than two times.", true, { image: img("freq-several") });
-  mc("3", "She ___ sports shows once a week.", "watches", ["watches", "watch", "watching"], { image: img("sports-show") });
-  blank("3", "I watch the news every ___.", "day", ["day"]);
-  blank("3", "three ___ a week", "times", ["times"]);
-  scr("3", "How often do you watch cartoons?");
-
-  // Lesson 4
-  mc("4", "Which ending?  doct___", "or", ["or", "er"], { image: img("doctor"), speak: "doctor" });
-  mc("4", "Which ending?  moth___", "er", ["er", "or"], { image: img("mother"), speak: "mother" });
-  mc("4", "Which ending?  act___", "or", ["or", "er"], { image: img("actor"), speak: "actor" });
-  mc("4", "Which ending?  fath___", "er", ["er", "or"], { image: img("father"), speak: "father" });
-  mc("4", "Who is this?", "visitor", ["visitor", "doctor", "father"], { image: img("visitor") });
-  mc("4", "Who is this?", "actor", ["actor", "mother", "sailor"], { image: img("actor") });
-  mc("4", "Which word is spelled right?", "visitor", ["visitor", "visiter", "visittor"]);
-  mc("4", "Which word is spelled right?", "doctor", ["doctor", "docter", "doktor"]);
-  tf("4", "teacher ends with -er.", true, { image: img("teacher") });
-  tf("4", "sailor ends with -er.", false, { hint: "s, a, i, l, o, r: sailor." });
-  blank("4", "moth___ (a person in your family)", "er", ["er", "mother"], { image: img("mother") });
-  blank("4", "doct___ (works in a hospital)", "or", ["or", "doctor"], { image: img("doctor") });
-
-  // Lesson 5
-  mc("5", "What time is Cartoon Club on?", "5:00", ["5:00", "6:00", "8:00"], { image: img("prog-cartoon-club") });
-  mc("5", "Which channel is World News on?", "Channel 4", ["Channel 4", "Channel 9", "Channel 2"], { image: img("prog-world-news") });
-  mc("5", "What’s on Channel 9 at 6:30?", "Wild World", ["Wild World", "Super Chefs", "Space Quiz"]);
-  mc("5", "Which program is a cooking show?", "Super Chefs", ["Super Chefs", "Space Quiz", "World News"], { image: img("cooking-show") });
-  mc("5", "Space Quiz is about ___.", "planets and stars", ["planets and stars", "baby elephants", "pizza"], { image: img("prog-space-quiz") });
-  mc("5", "Wild World is a documentary about ___.", "baby elephants", ["baby elephants", "dolphins", "birds"], { image: img("prog-wild-world") });
-  tf("5", "Super Chefs is on at 7:30.", true);
-  tf("5", "Space Quiz is the first program tonight.", false, { hint: "Cartoon Club is first, at 5:00." });
-  mc("5", "What’s this?", "TV guide", ["TV guide", "quiz show", "remote control"], { image: img("tv-guide") });
-  mc("5", "What time is Wild World on? It’s on ___ 6:30.", "at", ["at", "on", "in"]);
-  blank("5", "The news is ___ Channel 4. (at / on)", "on", ["on"]);
-  scr("5", "What’s on TV tonight?");
-  scr("5", "It’s on at six thirty.");
-
-  // Lesson 6
-  mc("6", "The opposite of happy is ___.", "unhappy", ["unhappy", "unkind", "untidy"], { image: img("unhappy") });
-  mc("6", "The opposite of tidy is ___.", "untidy", ["untidy", "unlucky", "unusual"], { image: img("untidy") });
-  mc("6", "Look at the picture. Which word?", "unlucky", ["unlucky", "unkind", "unhealthy"], { image: img("unlucky") });
-  mc("6", "Look at the picture. Which word?", "unhealthy", ["unhealthy", "unhappy", "unusual"], { image: img("unhealthy") });
-  mc("6", "un- means ___.", "not", ["not", "very", "again"]);
-  mc("6", "What’s Nina’s favorite TV show?", "Wild World", ["Wild World", "Space Quiz", "Super Chefs"], { image: img("nina") });
-  mc("6", "How often does Mom watch Super Chefs?", "once a week", ["once a week", "every day", "twice a week"], { image: img("mom") });
-  mc("6", "Why does Grandpa watch World News?", "to hear the news", ["to hear the news", "to laugh", "to film birds"], { image: img("grandpa") });
-  tf("6", "Theo watches Space Quiz twice a week.", true, { image: img("theo") });
-  tf("6", "kind → kindun", false, { hint: "un- goes at the start: unkind." });
-  blank("6", "usual → ___usual", "un", ["un", "unusual"], { image: img("unusual") });
-  scr("6", "My favorite TV show is Wild World.");
-
-  // mixed
-  const mix = (mode, prompt, answer, more) => Q.push({ id: `mix-${String(Q.filter((q) => q.lesson === "mix").length + 1).padStart(2, "0")}`, lesson: "mix", mode, prompt, answer, ...more });
-  mix("mc", "I use the remote control ___ change the channel.", "to", { options: ["to", "for", "at"], image: img("remote-control") });
-  mix("mc", "How often does Grandpa listen to the radio?", "every day", { options: ["every day", "to hear the news", "on Channel 4"], image: img("radio") });
-  mix("mc", "Which word ends with -or?", "actor", { options: ["actor", "mother", "teacher"] });
-  mix("mc", "What time is Space Quiz on?", "8:00", { options: ["8:00", "6:30", "5:00"], image: img("prog-space-quiz") });
-  mix("mc", "The opposite of kind is ___.", "unkind", { options: ["unkind", "unhappy", "unlucky"], image: img("unkind") });
-  mix("tf", "True or False: “I watch cartoons two times a week.” is the best way to say it.", "False", { hint: "Two times = twice." });
+  /* ---------- questions: one per line. Any question about a reading or a story carries its text in `passage` ---------- */
+  const QUESTIONS = [
+    /* lesson 1 */
+    { id: "l1-01", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "camcorder", options: ["camcorder", "radio", "cell phone"], image: "assets/img/camcorder.webp" },
+    { id: "l1-02", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "remote control", options: ["remote control", "cell phone", "channel"], image: "assets/img/remote-control.webp" },
+    { id: "l1-03", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "radio", options: ["radio", "camcorder", "news"], image: "assets/img/radio.webp" },
+    { id: "l1-04", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "cell phone", options: ["cell phone", "remote control", "radio"], image: "assets/img/cell-phone.webp" },
+    { id: "l1-05", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "cartoon", options: ["cartoon", "documentary", "news"], image: "assets/img/cartoon.webp" },
+    { id: "l1-06", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "advertisement", options: ["advertisement", "cartoon", "channel"], image: "assets/img/advertisement.webp" },
+    { id: "l1-07", lesson: "1", mode: "mc", prompt: "A TV show about real animals or real places is a ___.", answer: "documentary", options: ["documentary", "cartoon", "advertisement"], image: "assets/img/documentary.webp" },
+    { id: "l1-08", lesson: "1", mode: "mc", prompt: "You press the numbers to change the ___.", answer: "channel", options: ["channel", "radio", "news"], image: "assets/img/channel.webp" },
+    { id: "l1-09", lesson: "1", mode: "mc", prompt: "What is on TV today?", passage: "Theo: There’s nothing on TV! Only cartoons, the news and advertisements. Nina: Let’s make our own TV show!", answer: "cartoons, the news and advertisements", options: ["cartoons, the news and advertisements", "a show about birds", "a cooking show"], hint: "Read what Theo says." },
+    { id: "l1-10", lesson: "1", mode: "mc", prompt: "What is their documentary about?", passage: "Nina: I use the camcorder to film the birds. Theo: Our documentary is about birds in our garden.", answer: "birds in the garden", options: ["birds in the garden", "cats in the park", "an old camcorder"], hint: "Our documentary is about …" },
+    { id: "l1-11", lesson: "1", mode: "tf", prompt: "True or False: Grandpa usually listens to the radio.", passage: "Grandpa: I usually listen to the radio. But tonight I want to watch TV! Mom: I’m calling Grandma on my cell phone. She can watch it, too!", answer: "True", hint: "Find the word usually." },
+    { id: "l1-12", lesson: "1", mode: "mc", prompt: "Their TV show is on Channel ___.", passage: "Nina: Our TV show is on Channel 9! Grandpa: Something new to watch! I love it!", answer: "9", options: ["9", "4", "2"] },
+    { id: "l1-13", lesson: "1", mode: "blank", prompt: "There’s nothing on TV! Let’s ___ our own show! (làm)", answer: "make", accept: ["make"] },
+    { id: "l1-14", lesson: "1", mode: "scramble", prompt: "Put the words in order.", answer: "Our TV show is on Channel 9!", words: ["Our", "TV", "show", "is", "on", "Channel", "9!"] },
+    /* lesson 2 */
+    { id: "l2-01", lesson: "2", mode: "mc", prompt: "I watch documentaries ___ learn about animals.", answer: "to", options: ["to", "for", "and"], image: "assets/img/why-learn.webp" },
+    { id: "l2-02", lesson: "2", mode: "mc", prompt: "Grandpa listens to the radio to ___ the news.", answer: "hear", options: ["hear", "hears", "hearing"], image: "assets/img/why-news.webp" },
+    { id: "l2-03", lesson: "2", mode: "mc", prompt: "Why do you watch cartoons?", answer: "To laugh.", options: ["To laugh.", "For laugh.", "Laughs."], image: "assets/img/why-laugh.webp" },
+    { id: "l2-04", lesson: "2", mode: "mc", prompt: "Nina ___ the camcorder to film birds.", answer: "uses", options: ["uses", "use", "using"], image: "assets/img/why-film.webp" },
+    { id: "l2-05", lesson: "2", mode: "mc", prompt: "Look at the picture. Why does he use the remote control?", answer: "to change the channel", options: ["to change the channel", "to call his friends", "to hear the news"], image: "assets/img/why-channel.webp" },
+    { id: "l2-06", lesson: "2", mode: "mc", prompt: "Look at the picture. Why does she use her cell phone?", answer: "to call her friends", options: ["to call her friends", "to film birds", "to laugh"], image: "assets/img/why-call.webp" },
+    { id: "l2-07", lesson: "2", mode: "mc", prompt: "Which one is right?", answer: "I use my cell phone to call Grandma.", options: ["I use my cell phone to call Grandma.", "I use my cell phone for call Grandma.", "I use my cell phone calling to Grandma."], hint: "to + call", image: "assets/img/cell-phone.webp" },
+    { id: "l2-08", lesson: "2", mode: "mc", prompt: "Which one tells you why?", answer: "Theo watches cartoons to laugh.", options: ["Theo watches cartoons to laugh.", "Theo watches cartoons every day.", "Theo watches cartoons at home."], image: "assets/img/why-laugh.webp" },
+    { id: "l2-09", lesson: "2", mode: "mc", prompt: "Why ___ Grandpa listen to the radio?", answer: "does", options: ["does", "do", "is"] },
+    { id: "l2-10", lesson: "2", mode: "blank", prompt: "I use the camcorder ___ film my cat.", answer: "to", accept: ["to"] },
+    { id: "l2-11", lesson: "2", mode: "blank", prompt: "She uses the remote control to ___ the channel. (change)", answer: "change", accept: ["change"] },
+    { id: "l2-12", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "I watch documentaries to learn about animals.", words: ["I", "watch", "documentaries", "to", "learn", "about", "animals."] },
+    { id: "l2-13", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "Why do you watch cartoons?", words: ["Why", "do", "you", "watch", "cartoons?"] },
+    /* lesson 3 */
+    { id: "l3-01", lesson: "3", mode: "mc", prompt: "One time a week = ___ a week.", answer: "once", options: ["once", "twice", "one"], image: "assets/img/freq-once.webp" },
+    { id: "l3-02", lesson: "3", mode: "mc", prompt: "Two times a week = ___ a week.", answer: "twice", options: ["twice", "once", "two"], image: "assets/img/freq-twice.webp" },
+    { id: "l3-03", lesson: "3", mode: "mc", prompt: "How often does he watch cartoons?", answer: "three times a week", options: ["three times a week", "twice a week", "every day"], image: "assets/img/freq-three.webp", hint: "Count the days." },
+    { id: "l3-04", lesson: "3", mode: "mc", prompt: "How often does she listen to the radio?", answer: "every day", options: ["every day", "once a week", "twice a week"], image: "assets/img/freq-every-day.webp", hint: "Count the days." },
+    { id: "l3-05", lesson: "3", mode: "mc", prompt: "___ often do you watch the news?", answer: "How", options: ["How", "What", "Why"] },
+    { id: "l3-06", lesson: "3", mode: "mc", prompt: "How often ___ Nina watch documentaries?", answer: "does", options: ["does", "do", "is"] },
+    { id: "l3-07", lesson: "3", mode: "mc", prompt: "How often do you watch cartoons?", answer: "I watch cartoons twice a week.", options: ["I watch cartoons twice a week.", "I watch cartoons to laugh.", "Yes, I do."] },
+    { id: "l3-08", lesson: "3", mode: "mc", prompt: "I watch the news on Monday and Friday. How often do I watch it?", answer: "twice a week", options: ["twice a week", "once a week", "every day"], hint: "two days" },
+    { id: "l3-09", lesson: "3", mode: "mc", prompt: "Which one is the most?", answer: "every day", options: ["every day", "several times a week", "once a week"], image: "assets/img/freq-several.webp" },
+    { id: "l3-10", lesson: "3", mode: "mc", prompt: "She ___ sports shows once a week.", answer: "watches", options: ["watches", "watch", "watching"], image: "assets/img/sports-show.webp" },
+    { id: "l3-11", lesson: "3", mode: "blank", prompt: "I watch the news every ___.", answer: "day", accept: ["day"] },
+    { id: "l3-12", lesson: "3", mode: "blank", prompt: "We have art on Monday, Tuesday and Friday. We have it three ___ a week.", answer: "times", accept: ["times"] },
+    { id: "l3-13", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "How often do you watch cartoons?", words: ["How", "often", "do", "you", "watch", "cartoons?"] },
+    /* lesson 4 */
+    { id: "l4-01", lesson: "4", mode: "mc", prompt: "Which ending?  doct___", answer: "or", options: ["or", "er"], image: "assets/img/doctor.webp", speak: "doctor" },
+    { id: "l4-02", lesson: "4", mode: "mc", prompt: "Which ending?  moth___", answer: "er", options: ["er", "or"], image: "assets/img/mother.webp", speak: "mother" },
+    { id: "l4-03", lesson: "4", mode: "mc", prompt: "Which ending?  act___", answer: "or", options: ["or", "er"], image: "assets/img/actor.webp", speak: "actor" },
+    { id: "l4-04", lesson: "4", mode: "mc", prompt: "Which ending?  fath___", answer: "er", options: ["er", "or"], image: "assets/img/father.webp", speak: "father" },
+    { id: "l4-05", lesson: "4", mode: "mc", prompt: "Who is this?", answer: "visitor", options: ["visitor", "doctor", "father"], image: "assets/img/visitor.webp" },
+    { id: "l4-06", lesson: "4", mode: "mc", prompt: "Who is this?", answer: "actor", options: ["actor", "mother", "sailor"], image: "assets/img/actor.webp" },
+    { id: "l4-07", lesson: "4", mode: "mc", prompt: "Which word is spelled right?", answer: "visitor", options: ["visitor", "visiter", "visittor"] },
+    { id: "l4-08", lesson: "4", mode: "mc", prompt: "Which word is spelled right?", answer: "doctor", options: ["doctor", "docter", "doktor"] },
+    { id: "l4-09", lesson: "4", mode: "mc", prompt: "Which word ends with -er?", answer: "teacher", options: ["teacher", "doctor", "sailor"], image: "assets/img/teacher.webp" },
+    { id: "l4-10", lesson: "4", mode: "mc", prompt: "Which spelling is right?", answer: "sailor", options: ["sailor", "sailer", "saillor"] },
+    { id: "l4-11", lesson: "4", mode: "blank", prompt: "She is in my family. She is my dad’s wife. She’s my ___.", answer: "mother", image: "assets/img/mother.webp", accept: ["mother"] },
+    { id: "l4-12", lesson: "4", mode: "blank", prompt: "He works in a hospital and helps sick people. He’s a ___. (bác sĩ)", answer: "doctor", image: "assets/img/doctor.webp", accept: ["doctor"] },
+    /* lesson 5 */
+    { id: "l5-01", lesson: "5", mode: "mc", prompt: "What time is Cartoon Club on?", passage: "5:00 · Channel 2 · Cartoon Club. Funny cartoons about Pip the puppy and Dot the duck.", answer: "5:00", options: ["5:00", "6:00", "8:00"] },
+    { id: "l5-02", lesson: "5", mode: "mc", prompt: "Which channel is World News on?", passage: "6:00 · Channel 4 · World News. The news from around the world, and the weather.", answer: "Channel 4", options: ["Channel 4", "Channel 9", "Channel 2"] },
+    { id: "l5-03", lesson: "5", mode: "mc", prompt: "What’s on Channel 9 at 6:30?", passage: "6:30 · Channel 9 · Wild World. A documentary about baby elephants in Africa. 7:30 · Channel 5 · Super Chefs. A cooking show. Today, three children make pizza. 8:00 · Channel 7 · Space Quiz. An exciting quiz show about planets and stars.", answer: "Wild World", options: ["Wild World", "Super Chefs", "Space Quiz"], hint: "Look for 6:30." },
+    { id: "l5-04", lesson: "5", mode: "mc", prompt: "Which program is a cooking show?", passage: "6:30 · Channel 9 · Wild World. A documentary about baby elephants in Africa. 7:30 · Channel 5 · Super Chefs. A cooking show. Today, three children make pizza. 8:00 · Channel 7 · Space Quiz. An exciting quiz show about planets and stars.", answer: "Super Chefs", options: ["Super Chefs", "Space Quiz", "Wild World"], hint: "Find the word cooking." },
+    { id: "l5-05", lesson: "5", mode: "mc", prompt: "Space Quiz is about ___.", passage: "8:00 · Channel 7 · Space Quiz. An exciting quiz show about planets and stars.", answer: "planets and stars", options: ["planets and stars", "baby elephants", "pizza"] },
+    { id: "l5-06", lesson: "5", mode: "mc", prompt: "Wild World is a documentary about ___.", passage: "6:30 · Channel 9 · Wild World. A documentary about baby elephants in Africa.", answer: "baby elephants", options: ["baby elephants", "dolphins", "birds"] },
+    { id: "l5-07", lesson: "5", mode: "mc", prompt: "What do the children make on Super Chefs?", passage: "7:30 · Channel 5 · Super Chefs. A cooking show. Today, three children make pizza.", answer: "pizza", options: ["pizza", "soup", "cake"], hint: "Read the last sentence." },
+    { id: "l5-08", lesson: "5", mode: "mc", prompt: "Which program is first tonight?", passage: "5:00 · Channel 2 · Cartoon Club. Funny cartoons about Pip the puppy and Dot the duck. 6:00 · Channel 4 · World News. The news from around the world, and the weather. 8:00 · Channel 7 · Space Quiz. An exciting quiz show about planets and stars.", answer: "Cartoon Club", options: ["Cartoon Club", "World News", "Space Quiz"], hint: "Look at the times." },
+    { id: "l5-09", lesson: "5", mode: "mc", prompt: "What’s this?", answer: "TV guide", options: ["TV guide", "quiz show", "remote control"], image: "assets/img/tv-guide.webp" },
+    { id: "l5-10", lesson: "5", mode: "mc", prompt: "What time is Wild World on? It’s on ___ 6:30.", answer: "at", options: ["at", "on", "in"] },
+    { id: "l5-11", lesson: "5", mode: "blank", prompt: "The news is ___ Channel 4. (at / on)", answer: "on", accept: ["on"] },
+    { id: "l5-12", lesson: "5", mode: "scramble", prompt: "Put the words in order.", answer: "What’s on TV tonight?", words: ["What’s", "on", "TV", "tonight?"] },
+    { id: "l5-13", lesson: "5", mode: "scramble", prompt: "Put the words in order.", answer: "It’s on at six thirty.", words: ["It’s", "on", "at", "six", "thirty."] },
+    /* lesson 6 */
+    { id: "l6-01", lesson: "6", mode: "mc", prompt: "The opposite of happy is ___.", answer: "unhappy", options: ["unhappy", "unkind", "untidy"], image: "assets/img/unhappy.webp" },
+    { id: "l6-02", lesson: "6", mode: "mc", prompt: "The opposite of tidy is ___.", answer: "untidy", options: ["untidy", "unlucky", "unusual"], image: "assets/img/untidy.webp" },
+    { id: "l6-03", lesson: "6", mode: "mc", prompt: "Look at the picture. Which word?", answer: "unlucky", options: ["unlucky", "unkind", "unhealthy"], image: "assets/img/unlucky.webp" },
+    { id: "l6-04", lesson: "6", mode: "mc", prompt: "Look at the picture. Which word?", answer: "unhealthy", options: ["unhealthy", "unhappy", "unusual"], image: "assets/img/unhealthy.webp" },
+    { id: "l6-05", lesson: "6", mode: "mc", prompt: "“She is unkind.” What does it mean?", answer: "She is not kind.", options: ["She is not kind.", "She is very kind.", "She is kind again."], image: "assets/img/unkind.webp" },
+    { id: "l6-06", lesson: "6", mode: "mc", prompt: "What’s Nina’s favorite TV show?", passage: "Nina’s favorite show is Wild World. She watches it every day to learn about animals.", answer: "Wild World", options: ["Wild World", "Space Quiz", "Super Chefs"] },
+    { id: "l6-07", lesson: "6", mode: "mc", prompt: "How often does Mom watch Super Chefs?", passage: "Mom’s favorite show is Super Chefs. She watches it once a week to get new ideas for dinner.", answer: "once a week", options: ["once a week", "every day", "twice a week"] },
+    { id: "l6-08", lesson: "6", mode: "mc", prompt: "Why does Grandpa watch World News?", passage: "Grandpa’s favorite show is World News. He watches it every day to hear the news.", answer: "to hear the news", options: ["to hear the news", "to laugh", "to get ideas for dinner"] },
+    { id: "l6-09", lesson: "6", mode: "mc", prompt: "How often does Theo watch Space Quiz?", passage: "Theo’s favorite show is Space Quiz. He watches it twice a week to learn about planets.", answer: "twice a week", options: ["twice a week", "once a week", "every day"] },
+    { id: "l6-10", lesson: "6", mode: "mc", prompt: "Which word is right?", answer: "unkind", options: ["unkind", "kindun", "notkind"], image: "assets/img/unkind.webp" },
+    { id: "l6-11", lesson: "6", mode: "blank", prompt: "It isn’t usual. It’s ___.", answer: "unusual", image: "assets/img/unusual.webp", accept: ["unusual"], hint: "un + usual" },
+    { id: "l6-12", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "My favorite TV show is Wild World.", words: ["My", "favorite", "TV", "show", "is", "Wild", "World."] },
+    /* mixed */
+    { id: "mix-01", lesson: "mix", mode: "mc", prompt: "I use the remote control ___ change the channel.", answer: "to", options: ["to", "for", "at"], image: "assets/img/remote-control.webp" },
+    { id: "mix-02", lesson: "mix", mode: "mc", prompt: "“How often does Grandpa listen to the radio?” “___”", answer: "Every day.", options: ["Every day.", "To hear the news.", "On Channel 4."], image: "assets/img/radio.webp" },
+    { id: "mix-03", lesson: "mix", mode: "mc", prompt: "Which word ends with -or?", answer: "actor", options: ["actor", "mother", "teacher"] },
+    { id: "mix-04", lesson: "mix", mode: "mc", prompt: "What time is Space Quiz on?", passage: "8:00 · Channel 7 · Space Quiz. An exciting quiz show about planets and stars.", answer: "8:00", options: ["8:00", "6:30", "5:00"] },
+    { id: "mix-05", lesson: "mix", mode: "mc", prompt: "The opposite of kind is ___.", answer: "unkind", options: ["unkind", "unhappy", "unlucky"], image: "assets/img/unkind.webp" },
+    { id: "mix-06", lesson: "mix", mode: "mc", prompt: "I swim on Monday, Wednesday and Friday. I swim ___ a week.", answer: "three times", options: ["three times", "twice", "once"] },
+  ];
 
   window.PEA_UNIT = {
     meta: { id: "ff4-unit9-tv-studio", title: "Channel 9 Studio", titleWords: ["Channel 9", "Studio"], course: "Family and Friends 4 · Unit 9", unit: "Something new to watch!",
@@ -520,6 +508,6 @@
       how: "Answer to switch on the next screen.",
       cheerAll: "We’re on air!", cheerSome: "Keep going!",
     },
-    questions: Q,
+    questions: QUESTIONS,
   };
 })();

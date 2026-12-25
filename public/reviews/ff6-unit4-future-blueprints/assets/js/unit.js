@@ -597,112 +597,109 @@
     },
   ];
 
-  /* questions: 10 per lesson plus a mixed set */
-  const Q = [];
-  const mc = (id, lesson, prompt, options, extra = {}) => Q.push({ id, lesson, mode: "mc", prompt, answer: options[0], options, ...extra });
-  const tf = (id, lesson, prompt, yes, extra = {}) => Q.push({ id, lesson, mode: "tf", prompt: `True or False: ${prompt}`, answer: yes ? "True" : "False", ...extra });
-  const blank = (id, lesson, prompt, answer, accept = [], extra = {}) => Q.push({ id, lesson, mode: "blank", prompt, answer, accept: [...new Set([answer, answer.replace(/’/g, "'"), ...accept])], ...extra });
-  const scramble = (id, lesson, answer, extra = {}) => Q.push({ id, lesson, mode: "scramble", prompt: "Put the words in order.", answer, words: answer.split(" "), ...extra });
-
-  mc("l1-01", "1", "What is the competition about?", ["transportation", "food", "festivals"], { image: img("story-2"), hint: "Read what Mr. Martin says." });
-  mc("l1-02", "1", "Where is Mr. Martin from?", ["the Museum of Inventions", "a school", "the airport"], { image: img("story-1"), hint: "Read Fin’s line." });
-  mc("l1-03", "1", "How long do the friends have?", ["two weeks", "two days", "two months"], { image: img("story-3"), hint: "“You have …”" });
-  mc("l1-04", "1", "What is the first prize?", ["a ride in a hot-air balloon", "a new car", "a trip to the museum"], { image: img("story-4"), hint: "Tom says, “Wow! Fantastic!”" });
-  mc("l1-05", "1", "Whose idea is a truck that can travel on water?", ["Kate’s", "Tom’s", "Ed’s"], { image: img("story-5"), passage: "Tom: How about a car that travels at a thousand kilometers an hour? Ed: Or a motorcycle that doesn’t need gas? Kate: Or a truck that can travel on water?", hint: "Read the three ideas." });
-  tf("l1-06", "1", "Mr. Martin is from the Museum of Inventions.", true, { image: img("story-1"), hint: "Fin says so." });
-  tf("l1-07", "1", "The competition is only for schools.", false, { hint: "It’s for local clubs and schools." });
-  tf("l1-08", "1", "Tom doesn’t want to win the trip.", false, { image: img("story-6"), hint: "“I really want to win that trip!”" });
-  blank("l1-09", "1", "Maybe we ___ look around the Museum of Inventions.", "should", [], { image: img("story-6"), hint: "Libby gives a kind idea." });
-  scramble("l1-10", "1", "How long do we have?", { image: img("story-3"), hint: "Start with How long." });
-
-  mc("l2-01", "2", "a type of closed boat that travels under the water", ["submarine", "yacht", "barge"], { image: img("submarine"), hint: "It goes under the water." });
-  mc("l2-02", "2", "a boat with a sail, often used for racing", ["yacht", "barge", "submarine"], { image: img("yacht"), hint: "Look for the sail." });
-  mc("l2-03", "2", "a motor vehicle with two wheels, that one or two people can ride on", ["motorcycle", "truck", "bus"], { image: img("motorcycle"), hint: "Two wheels." });
-  mc("l2-04", "2", "a type of long, flat boat used in the past to carry things along canals and rivers", ["barge", "yacht", "submarine"], { image: img("barge"), hint: "Long and flat." });
-  mc("l2-05", "2", "a flying vehicle with no wings, but with two long, thin parts on top that turn around very fast", ["helicopter", "hot-air balloon", "plane"], { image: img("helicopter"), hint: "No wings." });
-  tf("l2-06", "2", "A truck is used for carrying things by road.", true, { image: img("truck"), hint: "Big and strong." });
-  tf("l2-07", "2", "A hot-air balloon travels under the water.", false, { image: img("hot-air-balloon"), hint: "It carries people through the air." });
-  mc("l2-08", "2", "I can’t go out this evening because I’m looking ___ my little brother.", ["after", "up", "around"], { image: img("look-after"), hint: "Keep him safe." });
-  mc("l2-09", "2", "Can you look ___ this word in your dictionary, please?", ["up", "after", "forward to"], { image: img("look-up"), hint: "Find a word’s meaning." });
-  blank("l2-10", "2", "I’m really looking forward ___ my birthday party tomorrow!", "to", [], { image: img("look-forward"), hint: "look forward …" });
-
-  mc("l3-01", "3", "The lions have been lying there ___ 9:00 a.m.", ["since", "for", "all"], { image: img("lions-runway"), hint: "9:00 a.m. is a starting time." });
-  mc("l3-02", "3", "Passengers have been waiting ___ five hours!", ["for", "since", "all"], { image: img("passengers"), hint: "five hours is how long." });
-  mc("l3-03", "3", "Mom ___ cutting onions for the past ten minutes.", ["has been", "have been", "is been"], { hint: "Mom → has." });
-  mc("l3-04", "3", "They have been ___ since twelve o’clock.", ["swimming", "swim", "swam"], { hint: "been + -ing" });
-  mc("l3-05", "3", "Jenny has been cleaning her room ___.", ["all morning", "since two hours", "for nine o’clock"], { hint: "the whole morning" });
-  tf("l3-06", "3", "Planes can’t leave the airport because of the lions.", true, { image: img("lions-runway"), hint: "The lions are in the way." });
-  tf("l3-07", "3", "The manager wants to move the lions now.", false, { hint: "It’s too dangerous to move them." });
-  tf("l3-08", "3", "The lions will move when the sun goes down.", true, { image: img("lions-runway"), hint: "Read the end of the news." });
-  blank("l3-09", "3", "She’s been ___ a cake all morning. (make)", "making", [], { image: img("make-cake"), hint: "make → making (drop the e)." });
-  scramble("l3-10", "3", "Tim has been running for an hour.", { image: img("run"), hint: "Start with Tim." });
-
-  mc("l4-01", "4", "What has Professor invented?", ["a car that cleans itself", "a flying car", "a robot"], { image: img("chip-2"), hint: "Read panel 2." });
-  mc("l4-02", "4", "Why is Chip wet?", ["The car has been spraying water at him.", "He has been swimming.", "It has been raining."], { image: img("chip-3"), hint: "Read Chip’s answer." });
-  mc("l4-03", "4", "Max is tired because he ___ tennis.", ["has been playing", "have been playing", "has been play"], { image: img("tired"), hint: "he → has been + -ing" });
-  mc("l4-04", "4", "The boys are cold because they ___ in the pool.", ["have been swimming", "has been swimming", "have been swim"], { image: img("cold"), hint: "they → have" });
-  mc("l4-05", "4", "Have you been swimming? — No, I ___.", ["haven’t", "didn’t", "don’t"], { image: img("wet"), hint: "Answer with have." });
-  tf("l4-06", "4", "The Professor is tired because he has been working on an invention.", true, { image: img("chip-1"), hint: "Read panel 1." });
-  tf("l4-07", "4", "Chip has been swimming.", false, { image: img("chip-3"), hint: "“No, I haven’t!”" });
-  mc("l4-08", "4", "Look at Ben. What has he been doing?", ["He’s been riding his bike.", "He’s been making a cake.", "He’s been running a race."], { image: img("ben-bike"), hint: "Look at the picture." });
-  blank("l4-09", "4", "I’m wet because I have been ___ my dad’s car. (clean)", "cleaning", [], { image: img("wet"), hint: "been + -ing" });
-  scramble("l4-10", "4", "What have you been doing?", { image: img("chip-1"), hint: "Start with What." });
-
-  mc("l5-01", "5", "What did people use to travel across the desert?", ["camels", "horses", "elephants"], { image: img("camels"), hint: "“the ships of the desert”" });
-  mc("l5-02", "5", "How long can camels survive without water?", ["a week or more", "a year", "a day"], { image: img("desert"), hint: "Read paragraph 1." });
-  mc("l5-03", "5", "How can you explore Venice?", ["on foot and on the water", "by car", "by train"], { image: img("gondola"), hint: "There are no cars or trucks." });
-  mc("l5-04", "5", "How do most local people in Venice travel today?", ["by water buses or private boats", "by gondola", "by truck"], { image: img("water-bus"), hint: "Gondolas are popular with tourists." });
-  mc("l5-05", "5", "What do people use elephants to transport?", ["logs", "machines", "water"], { image: img("elephant"), hint: "Read the last sentence." });
-  tf("l5-06", "5", "There are about 400 bridges in Venice.", true, { image: img("gondola"), hint: "Read paragraph 2." });
-  tf("l5-07", "5", "Elephants help people go into the mountains.", false, { image: img("forest"), hint: "Thick forests, not mountains." });
-  tf("l5-08", "5", "Camels can shut their ears and noses to stop sand going in.", true, { image: img("camels"), hint: "Read paragraph 1." });
-  blank("l5-09", "5", "Elephants walk on their ___, so they can keep their balance on wet mud.", "toes", [], { image: img("elephant"), hint: "Not on their whole feet." });
-  scramble("l5-10", "5", "Camels can carry heavy loads.", { image: img("camels"), hint: "Start with Camels." });
-
-  mc("l6-01", "6", "(adj) not for everyone to use", ["private", "local", "ideal"], { image: img("private"), hint: "Only for some people." });
-  mc("l6-02", "6", "(verb) to join two places so that you can go from one to the other", ["connect", "balance", "transport"], { image: img("connect"), hint: "Bridges do this." });
-  mc("l6-03", "6", "(adj) the best possible thing", ["ideal", "private", "local"], { image: img("ideal"), hint: "Camels are … for the desert." });
-  mc("l6-04", "6", "(adj) they live in the place you are talking about", ["local", "ideal", "private"], { image: img("local"), hint: "… people" });
-  mc("l6-05", "6", "Elephants can keep their ___ even on wet mud.", ["balance", "loads", "logs"], { image: img("balance"), hint: "They don’t fall over." });
-  tf("l6-06", "6", "This is mud.", true, { image: img("mud"), hint: "Wet, soft earth." });
-  tf("l6-07", "6", "A log is a kind of boat.", false, { image: img("log"), hint: "It’s a big piece of a tree." });
-  tf("l6-08", "6", "Mr. Jones is a helicopter pilot.", true, { image: img("helicopter-pilot"), hint: "The listening, track 39." });
-  blank("l6-09", "6", "I normally travel to school ___ foot.", "on", [], { hint: "Walking: … foot." });
-  scramble("l6-10", "6", "I’d like to travel in a hot-air balloon.", { image: img("hot-air-balloon"), hint: "Start with I’d." });
-
-  mc("l7-01", "7", "What does a process diagram show?", ["how something complicated works", "a story about a trip", "a letter to a friend"], { image: img("balloon-up"), hint: "Read the tips." });
-  mc("l7-02", "7", "To move the balloon up, the pilot ___ gas.", ["releases", "pulls", "turns"], { image: img("balloon-up"), hint: "The burner heats it." });
-  mc("l7-03", "7", "To move the balloon down, the pilot pulls a ___.", ["rope", "burner", "basket"], { image: img("rope"), hint: "It opens the envelope." });
-  mc("l7-04", "7", "Hot gas moves up, ___ the balloon lifts off the ground.", ["so", "however", "because"], { image: img("burners"), hint: "A result." });
-  mc("l7-05", "7", "Barges were built to move things by river. ___, trucks are used more often now.", ["However", "So", "Because"], { image: img("barge"), hint: "A different idea." });
-  tf("l7-06", "7", "The pilot can turn the balloon.", false, { image: img("balloon-wind"), hint: "It goes with the wind." });
-  tf("l7-07", "7", "People and the pilot stand in the basket.", true, { image: img("basket"), hint: "Look at the diagram." });
-  tf("l7-08", "7", "The wind blows in different directions at different heights.", true, { image: img("wind"), hint: "Read step 3." });
-  blank("l7-09", "7", "Wind speed is very important. ___, the pilot must always check it before flying.", "So", ["so"], { image: img("wind"), hint: "A result." });
-  scramble("l7-10", "7", "The burner heats the gas.", { image: img("burners"), hint: "Start with The burner." });
-
-  mc("l8-01", "8", "(noun) a type of boat that travels under the water", ["submarine", "yacht", "gondola"], { image: img("submarine"), hint: "Under the water." });
-  mc("l8-02", "8", "(verb) to walk around a place looking at things", ["look around", "look up", "look after"], { image: img("look-around"), hint: "In a museum …" });
-  mc("l8-03", "8", "Which sentence is correct?", ["We’ve been learning about transportation this morning.", "We’ve been learn about transportation this morning.", "We’ve learning about transportation this morning."], { hint: "been + -ing" });
-  mc("l8-04", "8", "I’ve been waiting here ___ twenty minutes.", ["for", "since", "all"], { image: img("passengers"), hint: "How long?" });
-  mc("l8-05", "8", "Which sentence is correct?", ["He’s been playing tennis all morning.", "He’s all morning been playing tennis.", "He’s been all morning playing tennis."], { image: img("play-tennis"), hint: "all morning goes last." });
-  mc("l8-06", "8", "What’s the name of the traditional boats in Venice?", ["gondolas", "barges", "yachts"], { image: img("gondola"), hint: "Tourists love them." });
-  mc("l8-07", "8", "I was bored, ___ I visited my friend.", ["so", "however", "but"], { hint: "A result." });
-  tf("l8-08", "8", "“Private” means for everyone to use.", false, { image: img("private"), hint: "Not for everyone." });
-  blank("l8-09", "8", "To sail in a ___ and look for old caves.", "yacht", [], { image: img("yacht"), hint: "The song: a boat with a sail." });
-  blank("l8-10", "8", "To fly in a ___ and have lots of fun.", "plane", [], { image: img("plane"), hint: "The song: across the sky." });
-
-  mc("mx-01", "mix", "Which travels on water?", ["a barge", "a truck", "a helicopter"], { image: img("barge"), hint: "Canals and rivers." });
-  mc("mx-02", "mix", "Which travels in the air?", ["a hot-air balloon", "a submarine", "a bus"], { image: img("hot-air-balloon"), hint: "Up in the sky." });
-  mc("mx-03", "mix", "The friends have been ___ ideas all afternoon.", ["drawing", "draw", "drew"], { image: img("story-5"), hint: "been + -ing" });
-  tf("mx-04", "mix", "A gondola is a traditional row boat.", true, { image: img("gondola"), hint: "Venice." });
-  mc("mx-05", "mix", "Has Tim been playing soccer? — Yes, he ___.", ["has", "is", "did"], { image: img("tim-soccer"), hint: "Answer with has." });
-  scramble("mx-06", "mix", "The balloon goes with the wind.", { image: img("balloon-wind"), hint: "Start with The balloon." });
-
   /* the big review draws the prize balloon part by part, then the land, water and sky it flies over: each part is a word from the unit */
   const collectWords = [["7", 2, "basket"], ["7", 1, "tanks"], ["7", 0, "burner"], ["7", 4, "ropes"], ["7", 3, "envelope"], ["7", 5, "wind"],
     ["8", 7, "clouds"], ["2", 1, "helicopter"], ["8", 6, "plane"], ["2", 3, "yacht"], ["2", 2, "submarine"], ["8", 0, "train"]];
   const L = (id) => lessons.find((x) => x.id === id);
+
+  /* ---------- questions: one per line. Any question about a reading or a story carries its text in `passage` ---------- */
+  const QUESTIONS = [
+    /* lesson 1 */
+    { id: "l1-01", lesson: "1", mode: "mc", prompt: "What is the competition about?", passage: "Mr. Martin: Hello! Fin told me you’re very good at competitions! Well, our competition is about transportation.", answer: "transportation", options: ["transportation", "food", "festivals"], hint: "Read what Mr. Martin says." },
+    { id: "l1-02", lesson: "1", mode: "mc", prompt: "Where is Mr. Martin from?", passage: "Fin: Hello, everyone. Mr. Martin is from the Museum of Inventions. He’d like to talk to you about a competition for local clubs and schools.", answer: "the Museum of Inventions", options: ["the Museum of Inventions", "a school", "the airport"], hint: "Read Fin’s line." },
+    { id: "l1-03", lesson: "1", mode: "mc", prompt: "How long do the friends have?", passage: "Mr. Martin: We want you to draw a form of transportation for the future. Libby: How long do we have? Mr. Martin: You have two weeks.", answer: "two weeks", options: ["two weeks", "two days", "two months"], hint: "“You have …”" },
+    { id: "l1-04", lesson: "1", mode: "mc", prompt: "What is the first prize?", passage: "Ed: What’s the first prize? Mr. Martin: It’s a ride in a hot-air balloon. Tom: Wow! Fantastic!", answer: "a ride in a hot-air balloon", options: ["a ride in a hot-air balloon", "a new car", "a trip to the museum"], hint: "Tom says, “Wow! Fantastic!”" },
+    { id: "l1-05", lesson: "1", mode: "mc", prompt: "Whose idea is a truck that can travel on water?", passage: "Tom: How about a car that travels at a thousand kilometers an hour? Ed: Or a motorcycle that doesn’t need gas? Kate: Or a truck that can travel on water?", answer: "Kate’s", options: ["Kate’s", "Tom’s", "Ed’s"], hint: "Read the three ideas." },
+    { id: "l1-06", lesson: "1", mode: "mc", prompt: "What must they draw?", passage: "Mr. Martin: We want you to draw a form of transportation for the future. Libby: How long do we have? Mr. Martin: You have two weeks.", answer: "transportation for the future", options: ["transportation for the future", "famous buildings", "a museum"], hint: "We want you to draw …" },
+    { id: "l1-07", lesson: "1", mode: "mc", prompt: "Who is the competition for?", passage: "Fin: Hello, everyone. Mr. Martin is from the Museum of Inventions. He’d like to talk to you about a competition for local clubs and schools.", answer: "clubs and schools", options: ["clubs and schools", "only schools", "only clubs"], hint: "Read the last words." },
+    { id: "l1-08", lesson: "1", mode: "tf", prompt: "True or False: Tom really wants to win the trip.", passage: "Libby: I’m not sure. Maybe we should look around the Museum of Inventions. Tom: Good idea! But we’ll have to hurry. We only have two weeks and I really want to win that trip!", answer: "True", hint: "Read what Tom says." },
+    { id: "l1-09", lesson: "1", mode: "blank", prompt: "I’m not sure. Maybe we ___ look around the museum. (nên)", answer: "should", accept: ["should"] },
+    { id: "l1-10", lesson: "1", mode: "scramble", prompt: "Put the words in order.", answer: "How long do we have?", words: ["How", "long", "do", "we", "have?"], image: "assets/img/story-3.webp", hint: "Start with How long." },
+    /* lesson 2 */
+    { id: "l2-01", lesson: "2", mode: "mc", prompt: "It’s a boat. It travels under the water.", answer: "submarine", options: ["submarine", "yacht", "barge"], image: "assets/img/submarine.webp" },
+    { id: "l2-02", lesson: "2", mode: "mc", prompt: "It’s a boat with a sail. People race in it.", answer: "yacht", options: ["yacht", "barge", "submarine"], image: "assets/img/yacht.webp" },
+    { id: "l2-03", lesson: "2", mode: "mc", prompt: "It has two wheels and an engine.", answer: "motorcycle", options: ["motorcycle", "truck", "bus"], image: "assets/img/motorcycle.webp" },
+    { id: "l2-04", lesson: "2", mode: "mc", prompt: "It’s a long, flat boat. It carries things on rivers.", answer: "barge", options: ["barge", "yacht", "submarine"], image: "assets/img/barge.webp" },
+    { id: "l2-05", lesson: "2", mode: "mc", prompt: "It flies, but it has no wings. The part on top turns very fast.", answer: "helicopter", options: ["helicopter", "hot-air balloon", "plane"], image: "assets/img/helicopter.webp" },
+    { id: "l2-06", lesson: "2", mode: "mc", prompt: "We use a ___ to carry heavy things by road.", answer: "truck", options: ["truck", "yacht", "submarine"], image: "assets/img/truck.webp" },
+    { id: "l2-07", lesson: "2", mode: "mc", prompt: "It goes up in the sky and people stand in a basket.", answer: "hot-air balloon", options: ["hot-air balloon", "helicopter", "barge"], image: "assets/img/hot-air-balloon.webp" },
+    { id: "l2-08", lesson: "2", mode: "mc", prompt: "I can’t go out this evening because I’m looking ___ my little brother.", answer: "after", options: ["after", "up", "around"], image: "assets/img/look-after.webp", hint: "Keep him safe." },
+    { id: "l2-09", lesson: "2", mode: "mc", prompt: "Can you look ___ this word in your dictionary, please?", answer: "up", options: ["up", "after", "forward to"], image: "assets/img/look-up.webp", hint: "Find a word’s meaning." },
+    { id: "l2-10", lesson: "2", mode: "blank", prompt: "It’s my birthday tomorrow! I’m really looking forward ___ it!", answer: "to", image: "assets/img/look-forward.webp", accept: ["to"] },
+    /* lesson 3 */
+    { id: "l3-01", lesson: "3", mode: "mc", prompt: "They’ve been waiting there ___ 9:00 a.m.", answer: "since", options: ["since", "for", "all"] },
+    { id: "l3-02", lesson: "3", mode: "mc", prompt: "Passengers have been waiting ___ five hours!", answer: "for", options: ["for", "since", "all"], image: "assets/img/passengers.webp", hint: "five hours is how long." },
+    { id: "l3-03", lesson: "3", mode: "mc", prompt: "Mom ___ cutting onions for the past ten minutes.", answer: "has been", options: ["has been", "have been", "is been"], hint: "Mom → has." },
+    { id: "l3-04", lesson: "3", mode: "mc", prompt: "They have been ___ since twelve o’clock.", answer: "swimming", options: ["swimming", "swim", "swam"], hint: "been + -ing" },
+    { id: "l3-05", lesson: "3", mode: "mc", prompt: "Jenny has been cleaning her room ___.", answer: "all morning", options: ["all morning", "since two hours", "for nine o’clock"] },
+    { id: "l3-06", lesson: "3", mode: "mc", prompt: "Why can’t the planes leave?", passage: "News just in! There is a group of lions lying on the runway at a small airport in South Africa. Planes can’t leave because the lions are in the way!", answer: "The lions are in the way.", options: ["The lions are in the way.", "It’s raining.", "There are no passengers."], hint: "Find the word because." },
+    { id: "l3-07", lesson: "3", mode: "mc", prompt: "Why doesn’t the manager move the lions?", passage: "The manager of the airport says that it is too dangerous to move the lions. He thinks they are enjoying the sun and will move when the sun goes down. Until then, everyone must wait!", answer: "It’s too dangerous.", options: ["It’s too dangerous.", "It’s too hot.", "He is too tired."], hint: "Read the first sentence." },
+    { id: "l3-08", lesson: "3", mode: "mc", prompt: "When will the lions move?", passage: "The manager of the airport says that it is too dangerous to move the lions. He thinks they are enjoying the sun and will move when the sun goes down. Until then, everyone must wait!", answer: "when the sun goes down", options: ["when the sun goes down", "at 9:00 a.m.", "in five days"], hint: "Find the word when." },
+    { id: "l3-09", lesson: "3", mode: "blank", prompt: "She’s been ___ a cake all morning. (make)", answer: "making", accept: ["making"], image: "assets/img/make-cake.webp", hint: "Look at “make”." },
+    { id: "l3-10", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "Tim has been running for an hour.", words: ["Tim", "has", "been", "running", "for", "an", "hour."], image: "assets/img/run.webp", hint: "Start with Tim." },
+    /* lesson 4 */
+    { id: "l4-01", lesson: "4", mode: "mc", prompt: "What has Professor invented?", passage: "Professor: I’ve been making a special car that cleans itself.", answer: "a car that cleans itself", options: ["a car that cleans itself", "a flying car", "a robot"], hint: "Read panel 2." },
+    { id: "l4-02", lesson: "4", mode: "mc", prompt: "Why is Chip wet?", passage: "Professor: Hey! What have you been doing? Why are you wet? Have you been swimming? Chip: No, I haven’t! I’m wet because your special car has been spraying water at me!", answer: "The car has been spraying water at him.", options: ["The car has been spraying water at him.", "He has been swimming.", "It has been raining."], hint: "Read Chip’s answer." },
+    { id: "l4-03", lesson: "4", mode: "mc", prompt: "Max is tired because he ___ tennis.", answer: "has been playing", options: ["has been playing", "have been playing", "has been play"], image: "assets/img/tired.webp", hint: "he → has been + -ing" },
+    { id: "l4-04", lesson: "4", mode: "mc", prompt: "The boys are cold because they ___ in the pool.", answer: "have been swimming", options: ["have been swimming", "has been swimming", "have been swim"], image: "assets/img/cold.webp", hint: "they → have" },
+    { id: "l4-05", lesson: "4", mode: "mc", prompt: "Have you been swimming? — No, I ___.", answer: "haven’t", options: ["haven’t", "didn’t", "don’t"], image: "assets/img/wet.webp", hint: "Answer with have." },
+    { id: "l4-06", lesson: "4", mode: "mc", prompt: "Why is Professor tired?", passage: "Chip: You look tired. What have you been doing? Professor: I’m tired because I’ve been working on a new invention.", answer: "He has been working on an invention.", options: ["He has been working on an invention.", "He has been swimming.", "He has been playing tennis."], hint: "Find the word because." },
+    { id: "l4-07", lesson: "4", mode: "tf", prompt: "True or False: Chip has been swimming.", passage: "Professor: Hey! What have you been doing? Why are you wet? Have you been swimming? Chip: No, I haven’t! I’m wet because your special car has been spraying water at me!", answer: "False", hint: "Read what Chip says." },
+    { id: "l4-08", lesson: "4", mode: "mc", prompt: "What has Ben been doing?", answer: "He’s been riding his bike.", options: ["He’s been riding his bike.", "He’s been making a cake.", "He’s been swimming."], image: "assets/img/ben-bike.webp" },
+    { id: "l4-09", lesson: "4", mode: "blank", prompt: "I’m wet because I have been ___ my dad’s car. (clean)", answer: "cleaning", accept: ["cleaning"], image: "assets/img/wet.webp", hint: "been + -ing" },
+    { id: "l4-10", lesson: "4", mode: "scramble", prompt: "Put the words in order.", answer: "What have you been doing?", words: ["What", "have", "you", "been", "doing?"], image: "assets/img/chip-1.webp", hint: "Start with What." },
+    /* lesson 5 */
+    { id: "l5-01", lesson: "5", mode: "mc", prompt: "What did people use to travel across the desert?", passage: "Camels: In desert areas, camels have traditionally been used as a form of transportation. They are ideal for traveling across the desert because they can survive for a week or more without water. Also, their ears and noses can shut tightly to stop sand going into them. They are known as “the ships of the desert” because of their ability to carry heavy loads for long distances. There isn’t any other animal that could survive so long in the desert, carrying heavy things.", answer: "camels", options: ["camels", "horses", "elephants"], hint: "“the ships of the desert”" },
+    { id: "l5-02", lesson: "5", mode: "mc", prompt: "How long can camels survive without water?", passage: "Camels: In desert areas, camels have traditionally been used as a form of transportation. They are ideal for traveling across the desert because they can survive for a week or more without water. Also, their ears and noses can shut tightly to stop sand going into them. They are known as “the ships of the desert” because of their ability to carry heavy loads for long distances. There isn’t any other animal that could survive so long in the desert, carrying heavy things.", answer: "a week or more", options: ["a week or more", "a year", "a day"], hint: "Read paragraph 1." },
+    { id: "l5-03", lesson: "5", mode: "mc", prompt: "How can you explore Venice?", passage: "Venice: The city of Venice was built on a group of 118 islands. There are about 400 bridges which connect the islands. The only way to get around is on foot or on the water. There are no cars or trucks. The gondola is a traditional row boat and for centuries gondolas were the main form of transportation. Today, they are still popular with tourists but most local people travel by water buses or private boats.", answer: "on foot and on the water", options: ["on foot and on the water", "by car", "by train"], hint: "There are no cars or trucks." },
+    { id: "l5-04", lesson: "5", mode: "mc", prompt: "How do most local people in Venice travel today?", passage: "Venice: The city of Venice was built on a group of 118 islands. There are about 400 bridges which connect the islands. The only way to get around is on foot or on the water. There are no cars or trucks. The gondola is a traditional row boat and for centuries gondolas were the main form of transportation. Today, they are still popular with tourists but most local people travel by water buses or private boats.", answer: "by water buses or private boats", options: ["by water buses or private boats", "by gondola", "by truck"], hint: "Gondolas are popular with tourists." },
+    { id: "l5-05", lesson: "5", mode: "mc", prompt: "What do people use elephants to transport?", passage: "Elephants: Large areas in Asia have thick forests that are difficult to explore on foot. For thousands of years, humans have used elephants to help them go into these places. Elephants walk on their toes which means they can keep their balance even on wet mud. They are strong, so they can clear a path through plants and bushes. Today, people still use elephants to transport logs in areas where it’s difficult for trucks to go.", answer: "logs", options: ["logs", "machines", "water"], hint: "Read the last sentence." },
+    { id: "l5-06", lesson: "5", mode: "mc", prompt: "How many bridges are there in Venice?", passage: "Venice: The city of Venice was built on a group of 118 islands. There are about 400 bridges which connect the islands. The only way to get around is on foot or on the water. There are no cars or trucks. The gondola is a traditional row boat and for centuries gondolas were the main form of transportation. Today, they are still popular with tourists but most local people travel by water buses or private boats.", answer: "about 400", options: ["about 400", "118", "about 1,000"], hint: "Find the word bridges." },
+    { id: "l5-07", lesson: "5", mode: "mc", prompt: "Where do elephants help people go?", passage: "Elephants: Large areas in Asia have thick forests that are difficult to explore on foot. For thousands of years, humans have used elephants to help them go into these places. Elephants walk on their toes which means they can keep their balance even on wet mud. They are strong, so they can clear a path through plants and bushes. Today, people still use elephants to transport logs in areas where it’s difficult for trucks to go.", answer: "into thick forests", options: ["into thick forests", "across the desert", "under the water"], hint: "Read the first two sentences." },
+    { id: "l5-08", lesson: "5", mode: "mc", prompt: "Why do camels shut their ears and noses?", passage: "Camels: In desert areas, camels have traditionally been used as a form of transportation. They are ideal for traveling across the desert because they can survive for a week or more without water. Also, their ears and noses can shut tightly to stop sand going into them. They are known as “the ships of the desert” because of their ability to carry heavy loads for long distances. There isn’t any other animal that could survive so long in the desert, carrying heavy things.", answer: "to stop the sand", options: ["to stop the sand", "to sleep", "to drink water"], hint: "Find the word sand." },
+    { id: "l5-09", lesson: "5", mode: "blank", prompt: "Elephants can walk on wet mud. They walk on their ___. (ngón chân)", passage: "Elephants: Large areas in Asia have thick forests that are difficult to explore on foot. For thousands of years, humans have used elephants to help them go into these places. Elephants walk on their toes which means they can keep their balance even on wet mud. They are strong, so they can clear a path through plants and bushes. Today, people still use elephants to transport logs in areas where it’s difficult for trucks to go.", answer: "toes", hint: "Find the word walk.", accept: ["toes"] },
+    { id: "l5-10", lesson: "5", mode: "scramble", prompt: "Put the words in order.", answer: "Camels can carry heavy loads.", words: ["Camels", "can", "carry", "heavy", "loads."], image: "assets/img/camels.webp", hint: "Start with Camels." },
+    /* lesson 6 */
+    { id: "l6-01", lesson: "6", mode: "mc", prompt: "You can’t go in. This beach is ___. It’s only for the family.", answer: "private", options: ["private", "local", "ideal"], image: "assets/img/private.webp" },
+    { id: "l6-02", lesson: "6", mode: "mc", prompt: "Bridges ___ the islands. You can walk from one to the other.", answer: "connect", options: ["connect", "balance", "carry"], image: "assets/img/connect.webp" },
+    { id: "l6-03", lesson: "6", mode: "mc", prompt: "It’s sunny and there’s some wind. It’s the ___ day to sail!", answer: "ideal", options: ["ideal", "private", "local"], image: "assets/img/ideal.webp" },
+    { id: "l6-04", lesson: "6", mode: "mc", prompt: "They live in this town. They are ___ people.", answer: "local", options: ["local", "ideal", "private"], image: "assets/img/local.webp" },
+    { id: "l6-05", lesson: "6", mode: "mc", prompt: "Elephants can keep their ___ even on wet mud.", answer: "balance", options: ["balance", "loads", "logs"], image: "assets/img/balance.webp", hint: "They don’t fall over." },
+    { id: "l6-06", lesson: "6", mode: "mc", prompt: "It has rained a lot. There is wet ___ on the road.", answer: "mud", options: ["mud", "sand", "snow"], image: "assets/img/mud.webp" },
+    { id: "l6-07", lesson: "6", mode: "mc", prompt: "What is a log?", answer: "a big piece of a tree", options: ["a big piece of a tree", "a kind of boat", "a heavy animal"], image: "assets/img/log.webp" },
+    { id: "l6-08", lesson: "6", mode: "mc", prompt: "What does this man do?", answer: "He flies a helicopter.", options: ["He flies a helicopter.", "He drives a truck.", "He sails a yacht."], image: "assets/img/helicopter-pilot.webp" },
+    { id: "l6-09", lesson: "6", mode: "blank", prompt: "I normally travel to school ___ foot.", answer: "on", accept: ["on"], hint: "Walking: … foot." },
+    { id: "l6-10", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "I’d like to travel in a hot-air balloon.", words: ["I’d", "like", "to", "travel", "in", "a", "hot-air", "balloon."], image: "assets/img/hot-air-balloon.webp", hint: "Start with I’d." },
+    /* lesson 7 */
+    { id: "l7-01", lesson: "7", mode: "mc", prompt: "What does this picture show?", answer: "how a balloon works", options: ["how a balloon works", "a trip to Venice", "a letter to a friend"], image: "assets/img/balloon-up.webp" },
+    { id: "l7-02", lesson: "7", mode: "mc", prompt: "To move the balloon up, the pilot ___ gas.", passage: "To move the balloon up, the pilot releases gas. The burner heats it. Hot gas moves up, so the balloon lifts off the ground. The more gas that is released, the higher the balloon goes.", answer: "releases", options: ["releases", "pulls", "turns"], image: "assets/img/balloon-up.webp" },
+    { id: "l7-03", lesson: "7", mode: "mc", prompt: "To move the balloon down, the pilot pulls a ___.", passage: "To move the balloon down, the pilot pulls a rope. The rope opens the envelope and hot gas goes out of the balloon. When there is less hot gas in the balloon, the balloon moves down.", answer: "rope", options: ["rope", "burner", "basket"], image: "assets/img/rope.webp", hint: "It opens the envelope." },
+    { id: "l7-04", lesson: "7", mode: "mc", prompt: "Hot gas moves up, ___ the balloon lifts off the ground.", answer: "so", options: ["so", "however", "because"], image: "assets/img/burners.webp", hint: "A result." },
+    { id: "l7-05", lesson: "7", mode: "mc", prompt: "Barges were built to move things by river. ___, trucks are used more often now.", answer: "However", options: ["However", "So", "Because"], image: "assets/img/barge.webp", hint: "A different idea." },
+    { id: "l7-06", lesson: "7", mode: "tf", prompt: "True or False: The balloon goes the same way as the wind.", passage: "The pilot can’t turn the balloon. The balloon goes in the same direction as the wind. However, the wind blows in different directions at different heights. If the pilot wants to move one way, he can go up or down until he finds a wind blowing in that direction.", answer: "True", hint: "Read the second sentence." },
+    { id: "l7-07", lesson: "7", mode: "mc", prompt: "Where does the pilot stand?", answer: "in the basket", options: ["in the basket", "in the envelope", "on the burner"], image: "assets/img/basket.webp" },
+    { id: "l7-08", lesson: "7", mode: "mc", prompt: "The pilot wants to go a different way. What can he do?", passage: "The pilot can’t turn the balloon. The balloon goes in the same direction as the wind. However, the wind blows in different directions at different heights. If the pilot wants to move one way, he can go up or down until he finds a wind blowing in that direction.", answer: "go up or down", options: ["go up or down", "turn the balloon", "stop the wind"], hint: "Read the last sentence." },
+    { id: "l7-09", lesson: "7", mode: "blank", prompt: "The wind is very strong, ___ we can’t fly today. (nên)", answer: "so", image: "assets/img/wind.webp", accept: ["so"] },
+    { id: "l7-10", lesson: "7", mode: "scramble", prompt: "Put the words in order.", answer: "The burner heats the gas.", words: ["The", "burner", "heats", "the", "gas."], image: "assets/img/burners.webp", hint: "Start with The burner." },
+    /* lesson 8 */
+    { id: "l8-01", lesson: "8", mode: "mc", prompt: "It’s a boat and it can go under the water.", answer: "submarine", options: ["submarine", "yacht", "gondola"], image: "assets/img/submarine.webp" },
+    { id: "l8-02", lesson: "8", mode: "mc", prompt: "We walked and saw all the things in the museum. We ___ the museum.", answer: "looked around", options: ["looked around", "looked up", "looked after"], image: "assets/img/look-around.webp" },
+    { id: "l8-03", lesson: "8", mode: "mc", prompt: "Which one is right?", answer: "We’ve been learning about cars.", options: ["We’ve been learning about cars.", "We’ve been learn about cars.", "We’ve learning about cars."] },
+    { id: "l8-04", lesson: "8", mode: "mc", prompt: "I’ve been waiting here ___ twenty minutes.", answer: "for", options: ["for", "since", "all"], image: "assets/img/passengers.webp", hint: "How long?" },
+    { id: "l8-05", lesson: "8", mode: "mc", prompt: "Which one is right?", answer: "He’s been playing tennis all morning.", options: ["He’s been playing tennis all morning.", "He’s all morning been playing tennis.", "He’s been all morning playing tennis."], image: "assets/img/play-tennis.webp" },
+    { id: "l8-06", lesson: "8", mode: "mc", prompt: "What’s the name of the traditional boats in Venice?", answer: "gondolas", options: ["gondolas", "barges", "yachts"], image: "assets/img/gondola.webp", hint: "Tourists love them." },
+    { id: "l8-07", lesson: "8", mode: "mc", prompt: "I was bored, ___ I visited my friend.", answer: "so", options: ["so", "however", "but"], hint: "A result." },
+    { id: "l8-08", lesson: "8", mode: "tf", prompt: "True or False: Everyone can use a private boat.", answer: "False", image: "assets/img/private.webp" },
+    { id: "l8-09", lesson: "8", mode: "blank", prompt: "We sailed in a white ___ to look for old caves. (du thuyền)", answer: "yacht", image: "assets/img/yacht.webp", accept: ["yacht"] },
+    { id: "l8-10", lesson: "8", mode: "blank", prompt: "I’d love to fly in a ___ and see the clouds. (máy bay)", answer: "plane", image: "assets/img/plane.webp", accept: ["plane"] },
+    /* mixed */
+    { id: "mx-01", lesson: "mix", mode: "mc", prompt: "Which travels on water?", answer: "a barge", options: ["a barge", "a truck", "a helicopter"], image: "assets/img/barge.webp", hint: "Canals and rivers." },
+    { id: "mx-02", lesson: "mix", mode: "mc", prompt: "Which travels in the air?", answer: "a hot-air balloon", options: ["a hot-air balloon", "a submarine", "a bus"], image: "assets/img/hot-air-balloon.webp", hint: "Up in the sky." },
+    { id: "mx-03", lesson: "mix", mode: "mc", prompt: "The friends have been ___ ideas all afternoon.", answer: "drawing", options: ["drawing", "draw", "drew"], image: "assets/img/story-5.webp", hint: "been + -ing" },
+    { id: "mx-04", lesson: "mix", mode: "mc", prompt: "What are the traditional boats in Venice called?", answer: "gondolas", options: ["gondolas", "barges", "submarines"], image: "assets/img/gondola.webp" },
+    { id: "mx-05", lesson: "mix", mode: "mc", prompt: "“Has Tim been playing soccer?” “Yes, he ___.”", answer: "has", options: ["has", "is", "did"], image: "assets/img/tim-soccer.webp" },
+    { id: "mx-06", lesson: "mix", mode: "scramble", prompt: "Put the words in order.", answer: "The balloon goes with the wind.", words: ["The", "balloon", "goes", "with", "the", "wind."], image: "assets/img/balloon-wind.webp", hint: "Start with The balloon." },
+  ];
 
   window.PEA_UNIT = {
     meta: { id: "ff6-unit4-future-blueprints", title: "Future Blueprints", titleWords: ["Future", "Blueprints"], course: "Family and Friends 6 · Unit 4", home: "../../Family-and-Friends.html#book-6" },
@@ -750,6 +747,6 @@
       how: "Answer the question. A right answer builds the next part.",
       finish: "The balloon is ready!", cheerAll: "What an inventor!", cheerSome: "Nice building!",
     },
-    questions: Q,
+    questions: QUESTIONS,
   };
 })();

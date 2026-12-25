@@ -299,97 +299,117 @@
     },
   ];
 
-  /* ---------- questions ---------- */
-  const questions = [];
-  const mc = (lesson, prompt, answer, options, image, hint) => questions.push(Object.assign({ lesson, mode: "mc", prompt, answer, options }, image ? { image: img(image) } : {}, hint ? { hint } : {}));
-  const tf = (lesson, prompt, ok, image) => questions.push(Object.assign({ lesson, mode: "tf", prompt: `True or False: ${prompt}`, answer: ok ? "True" : "False" }, image ? { image: img(image) } : {}));
-  const blank = (lesson, prompt, answer, accept, image) => questions.push(Object.assign({ lesson, mode: "blank", prompt, answer }, accept ? { accept: [...new Set([answer, ...accept])] } : {}, image ? { image: img(image) } : {}));
-  const sc = (lesson, answer) => questions.push({ lesson, mode: "scramble", prompt: "Put the words in order.", answer, words: answer.split(" ") });
   /* "What does this child do?" with three activities; the right one moves around */
-  const pictureQ = (lesson, ids) => ids.forEach(([a, b, c], i) => {
-    const [x, y, z] = [a, b, c].map((id) => ACT[id][0]);
-    mc(lesson, "What does this child do after school?", x, [[x, y, z], [y, x, z], [z, y, x]][i % 3], a);
-  });
 
-  /* 1 */
-  pictureQ("1", [["help-mom", "swimming", "watch-tv"], ["homework", "grandma", "swimming"], ["grandma", "watch-tv", "homework"], ["swimming", "help-mom", "music-lesson"], ["music-lesson", "homework", "grandma"], ["watch-tv", "music-lesson", "help-mom"]]);
-  mc("1", "I ___ my homework.", "do", ["do", "does", "doing"]);
-  mc("1", "Can you play after school ___ Monday?", "on", ["in", "on", "at"]);
-  mc("1", "Sorry, no. I ___ a music lesson every Monday.", "have", ["has", "have", "am"]);
-  mc("1", "In the story, why can’t Kai play on Monday?", "He has a music lesson.", ["He goes swimming.", "He has a music lesson.", "He visits his grandma."], "story-2");
-  tf("1", "In the story, Zoe visits her grandma every Tuesday.", true, "story-3");
-  tf("1", "In the story, Theo goes swimming on Friday.", false, "story-4");
-  tf("1", "The boy goes swimming.", true, "swimming"); tf("1", "The girl helps her mom.", true, "help-mom");
-  blank("1", "I v _ _ _ t my grandma.", "visit", null, "grandma");
-  blank("1", "Write the word: I do my h _ _ _ _ _ _ k.", "homework", null, "homework");
-  sc("1", "I have a music lesson."); sc("1", "Can you play after school?");
-  /* 2 */
-  mc("2", "I ___ watch TV on Monday.", "don’t", ["don’t", "doesn’t", "not"], "no-tv");
-  mc("2", "I ___ swimming every Thursday.", "go", ["goes", "go", "going"], "swimming");
-  mc("2", "I don’t ___ a music lesson.", "have", ["has", "having", "have"], "no-music");
-  mc("2", "She ___ TV every Saturday.", "watches", ["watch", "watches", "watching"], "watch-tv");
-  mc("2", "He ___ his homework.", "does", ["do", "does", "doing"], "homework");
-  mc("2", "I visit my grandma ___ Tuesday.", "every", ["every", "in", "at"], "grandma");
-  mc("2", "Which sentence says NO?", "I don’t go swimming.", ["I go swimming.", "I don’t go swimming.", "She goes swimming."], "no-swim");
-  mc("2", "I have homework ___ do.", "to", ["to", "at", "on"], "homework");
-  tf("2", "“don’t” means “do not”.", true);
-  tf("2", "We say: He don’t watch TV.", false);
-  tf("2", "We say: I don’t help my mom.", true);
-  blank("2", "Short form: do not = _____", "don’t", ["don't", "don’t"]);
-  blank("2", "She _____ TV. (watch)", "watches", null, "watch-tv");
-  sc("2", "I don’t watch TV."); sc("2", "I visit my grandma every Tuesday."); sc("2", "I don’t have a music lesson.");
-  /* 3 */
-  pictureQ("3", [["listen-music", "read-book", "write-email"], ["play-friends", "listen-music", "read-book"], ["read-book", "write-email", "play-friends"], ["write-email", "play-friends", "listen-music"]]);
-  mc("3", "I ___ to music.", "listen", ["listen", "read", "write"], "listen-music");
-  mc("3", "I ___ an email.", "write", ["listen", "write", "play"], "write-email");
-  mc("3", "I ___ with my friends.", "play", ["play", "read", "write"], "play-friends");
-  mc("3", "I listen ___ music.", "to", ["to", "at", "on"], "listen-music");
-  mc("3", "After school, I read ___ book.", "a", ["a", "an", "to"], "read-book");
-  mc("3", "“I enjoy music” means …", "I like music a lot.", ["I don’t like music.", "I like music a lot.", "I can’t hear music."]);
-  tf("3", "The child is reading a book.", true, "read-book"); tf("3", "The child is writing an email.", false, "listen-music");
-  blank("3", "I r _ _ d a book.", "read", null, "read-book");
-  blank("3", "I w _ _ _ e an email.", "write", null, "write-email");
-  sc("3", "I listen to music."); sc("3", "Then I play with friends.");
-  /* 4 */
-  [["flower", "flag", "plate"], ["flag", "plum", "flower"], ["plum", "plate", "blanket"], ["plate", "blanket", "plum"], ["blanket", "flag", "plate"]]
-    .forEach(([a, b, c], i) => mc("4", "What’s this?", a, [[a, b, c], [b, a, c], [c, b, a]][i % 3], a));
-  mc("4", "Which word starts with fl?", "flag", ["flag", "plum", "blue"]);
-  mc("4", "Which word starts with pl?", "plate", ["flower", "plate", "blanket"]);
-  mc("4", "Which word starts with bl?", "blue", ["flag", "plum", "blue"]);
-  mc("4", "Which word has the same first sound as flag?", "flower", ["flower", "blue", "plate"]);
-  mc("4", "Is the blanket blue?", "Yes, it is.", ["Yes, it is.", "No, he isn’t.", "Yes, they are."], "blanket");
-  tf("4", "This is a plum.", true, "plum"); tf("4", "This is a flag.", false, "flower");
-  blank("4", "Write the two letters: __ower", "fl", null, "flower");
-  blank("4", "Write the two letters: __anket", "bl", null, "blanket");
-  blank("4", "Write the two letters: __ate", "pl", null, "plate");
-  sc("4", "Is the blanket blue?"); sc("4", "It’s a flower.");
-  /* 5 */
-  mc("5", "What does Nina do after her homework?", "She draws pictures.", ["She draws pictures.", "She watches TV.", "She plays soccer."], "read-nina");
-  mc("5", "Where does Kai play soccer?", "in the park", ["at school", "in the park", "at home"], "read-kai");
-  mc("5", "Who helps their dad?", "Zoe", ["Nina", "Zoe", "Theo"], "read-zoe");
-  mc("5", "When does Theo go swimming?", "every Monday", ["every Monday", "every Thursday", "every Sunday"], "read-theo");
-  mc("5", "Who rides a bike home?", "Kai", ["Kai", "Theo", "Zoe"]);
-  mc("5", "What ___ she do?", "does", ["do", "does", "is"], "read-zoe");
-  mc("5", "He ___ soccer.", "plays", ["play", "plays", "playing"], "act-soccer");
-  mc("5", "She ___ pictures.", "draws", ["draw", "drawing", "draws"], "act-draw");
-  mc("5", "I ___ in the park.", "skate", ["skate", "skates", "skating"], "act-skate");
-  tf("5", "Nina watches TV after school.", false, "read-nina"); tf("5", "Theo plays tennis with his sister.", true, "read-theo"); tf("5", "Zoe writes stories.", true, "read-zoe");
-  blank("5", "Kai _____ his bike home. (ride)", "rides", null, "act-bike");
-  blank("5", "Nina _____ her homework. (do)", "does", null, "read-nina");
-  sc("5", "What does he do?"); sc("5", "He plays soccer in the park.");
-  /* 6 */
-  mc("6", "What do you do after school?", "I read a book.", ["I read a book.", "I’m a book.", "Yes, I do."], "read-book");
-  mc("6", "___ do you do after school?", "What", ["What", "Who", "Where"]);
-  mc("6", "What ___ you do after school?", "do", ["does", "do", "are"]);
-  mc("6", "I help my mom ___ I watch TV.", "and", ["and", "to", "on"], "help-mom");
-  mc("6", "Which word is a verb?", "ride", ["bike", "ride", "park"], "act-bike");
-  mc("6", "Which word is NOT a verb?", "book", ["read", "book", "write"], "read-book");
-  mc("6", "I don’t ___ a bike.", "ride", ["rides", "riding", "ride"], "act-bike");
-  mc("6", "I ___ my homework.", "do", ["do", "watch", "play"], "homework");
-  tf("6", "“read”, “ride” and “play” are verbs.", true); tf("6", "We say: What you do after school?", false);
-  blank("6", "Fill the verb: I _____ TV. (watch)", "watch", null, "watch-tv");
-  blank("6", "Fill the verb: I _____ an email. (write)", "write", null, "write-email");
-  sc("6", "What do you do after school?"); sc("6", "I don’t ride my bike."); sc("6", "I help my mom and I watch TV.");
+/* 6 */
+/* ---------- questions: one per line. Any question about a reading or a story carries its text in `passage` ---------- */
+  const QUESTIONS = [
+    /* lesson 1 */
+    { id: "q1", lesson: "1", mode: "mc", prompt: "What does this child do after school?", answer: "help my mom", options: ["help my mom", "go swimming", "watch TV"], image: "assets/img/help-mom.webp" },
+    { id: "q2", lesson: "1", mode: "mc", prompt: "What does this child do after school?", answer: "do my homework", options: ["visit my grandma", "do my homework", "go swimming"], image: "assets/img/homework.webp" },
+    { id: "q3", lesson: "1", mode: "mc", prompt: "What does this child do after school?", answer: "visit my grandma", options: ["do my homework", "watch TV", "visit my grandma"], image: "assets/img/grandma.webp" },
+    { id: "q4", lesson: "1", mode: "mc", prompt: "What does this child do after school?", answer: "go swimming", options: ["go swimming", "help my mom", "have a music lesson"], image: "assets/img/swimming.webp" },
+    { id: "q5", lesson: "1", mode: "mc", prompt: "What does this child do after school?", answer: "have a music lesson", options: ["do my homework", "have a music lesson", "visit my grandma"], image: "assets/img/music-lesson.webp" },
+    { id: "q6", lesson: "1", mode: "mc", prompt: "What does this child do after school?", answer: "watch TV", options: ["help my mom", "have a music lesson", "watch TV"], image: "assets/img/watch-tv.webp" },
+    { id: "q7", lesson: "1", mode: "mc", prompt: "I ___ my homework.", answer: "do", options: ["do", "does", "doing"] },
+    { id: "q8", lesson: "1", mode: "mc", prompt: "Can you play after school ___ Monday?", answer: "on", options: ["in", "on", "at"] },
+    { id: "q9", lesson: "1", mode: "mc", prompt: "Sorry, no. I ___ a music lesson every Monday.", answer: "have", options: ["has", "have", "am"] },
+    { id: "q10", lesson: "1", mode: "mc", prompt: "Why can’t Kai play on Monday?", passage: "Nina: Kai, can you play after school on Monday? Kai: Sorry, no. I have a music lesson.", answer: "He has a music lesson.", options: ["He goes swimming.", "He has a music lesson.", "He visits his grandma."], hint: "Read what Kai says." },
+    { id: "q11", lesson: "1", mode: "tf", prompt: "True or False: Zoe visits her grandma every Tuesday.", passage: "Nina: Zoe, can you play on Tuesday? Zoe: Sorry, no. I visit my grandma every Tuesday.", answer: "True", image: "assets/img/story-3.webp", hint: "Read what Zoe says." },
+    { id: "q12", lesson: "1", mode: "tf", prompt: "True or False: Theo goes swimming on Friday.", passage: "Nina: Theo, what about Friday? Theo: Yes! I don’t go swimming on Friday.", answer: "False", hint: "Find the word don’t." },
+    { id: "q13", lesson: "1", mode: "tf", prompt: "True or False: The boy goes swimming.", answer: "True", image: "assets/img/swimming.webp" },
+    { id: "q14", lesson: "1", mode: "tf", prompt: "True or False: The girl helps her mom.", answer: "True", image: "assets/img/help-mom.webp" },
+    { id: "q15", lesson: "1", mode: "blank", prompt: "I ___ my grandma on Sunday. (thăm)", answer: "visit", image: "assets/img/grandma.webp", accept: ["visit"], hint: "It starts with v." },
+    { id: "q16", lesson: "1", mode: "blank", prompt: "I do my ___ after school. (bài tập về nhà)", answer: "homework", image: "assets/img/homework.webp", accept: ["homework"], hint: "home + work" },
+    { id: "q17", lesson: "1", mode: "scramble", prompt: "Put the words in order.", answer: "I have a music lesson.", words: ["I", "have", "a", "music", "lesson."] },
+    { id: "q18", lesson: "1", mode: "scramble", prompt: "Put the words in order.", answer: "Can you play after school?", words: ["Can", "you", "play", "after", "school?"] },
+    /* lesson 2 */
+    { id: "q19", lesson: "2", mode: "mc", prompt: "I ___ watch TV on Monday.", answer: "don’t", options: ["don’t", "doesn’t", "not"], image: "assets/img/no-tv.webp" },
+    { id: "q20", lesson: "2", mode: "mc", prompt: "I ___ swimming every Thursday.", answer: "go", options: ["goes", "go", "going"], image: "assets/img/swimming.webp" },
+    { id: "q21", lesson: "2", mode: "mc", prompt: "I don’t ___ a music lesson.", answer: "have", options: ["has", "having", "have"], image: "assets/img/no-music.webp" },
+    { id: "q22", lesson: "2", mode: "mc", prompt: "She ___ TV every Saturday.", answer: "watches", options: ["watch", "watches", "watching"], image: "assets/img/watch-tv.webp" },
+    { id: "q23", lesson: "2", mode: "mc", prompt: "He ___ his homework.", answer: "does", options: ["do", "does", "doing"], image: "assets/img/homework.webp" },
+    { id: "q24", lesson: "2", mode: "mc", prompt: "I visit my grandma ___ Tuesday.", answer: "every", options: ["every", "in", "at"], image: "assets/img/grandma.webp" },
+    { id: "q25", lesson: "2", mode: "mc", prompt: "Which one is the same as “I do not go swimming”?", answer: "I don’t go swimming.", options: ["I go swimming.", "I don’t go swimming.", "I can go swimming."], image: "assets/img/no-swim.webp" },
+    { id: "q26", lesson: "2", mode: "mc", prompt: "I have homework ___ do.", answer: "to", options: ["to", "at", "on"], image: "assets/img/homework.webp" },
+    { id: "q27", lesson: "2", mode: "mc", prompt: "I ___ like TV. I like books.", answer: "don’t", options: ["don’t", "doesn’t", "isn’t"], hint: "Look at “I”." },
+    { id: "q28", lesson: "2", mode: "mc", prompt: "Which one is right?", answer: "I don’t watch TV.", options: ["I don’t watch TV.", "I doesn’t watch TV.", "I not watch TV."], hint: "I → don’t", image: "assets/img/no-tv.webp" },
+    { id: "q29", lesson: "2", mode: "mc", prompt: "I like helping. I ___ my mom every day.", answer: "help", options: ["help", "helps", "helping"], image: "assets/img/help-mom.webp" },
+    { id: "q30", lesson: "2", mode: "blank", prompt: "Write the short form. I do not have a bike. I ___ have a bike.", answer: "don’t", accept: ["don’t", "don't"], hint: "do + n’t" },
+    { id: "q31", lesson: "2", mode: "blank", prompt: "She _____ TV. (watch)", answer: "watches", image: "assets/img/watch-tv.webp" },
+    { id: "q32", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "I don’t watch TV.", words: ["I", "don’t", "watch", "TV."] },
+    { id: "q33", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "I visit my grandma every Tuesday.", words: ["I", "visit", "my", "grandma", "every", "Tuesday."] },
+    { id: "q34", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "I don’t have a music lesson.", words: ["I", "don’t", "have", "a", "music", "lesson."] },
+    /* lesson 3 */
+    { id: "q35", lesson: "3", mode: "mc", prompt: "What does this child do after school?", answer: "listen to music", options: ["listen to music", "read a book", "write an email"], image: "assets/img/listen-music.webp" },
+    { id: "q36", lesson: "3", mode: "mc", prompt: "What does this child do after school?", answer: "play with friends", options: ["listen to music", "play with friends", "read a book"], image: "assets/img/play-friends.webp" },
+    { id: "q37", lesson: "3", mode: "mc", prompt: "What does this child do after school?", answer: "read a book", options: ["play with friends", "write an email", "read a book"], image: "assets/img/read-book.webp" },
+    { id: "q38", lesson: "3", mode: "mc", prompt: "What does this child do after school?", answer: "write an email", options: ["write an email", "play with friends", "listen to music"], image: "assets/img/write-email.webp" },
+    { id: "q39", lesson: "3", mode: "mc", prompt: "I ___ to music.", answer: "listen", options: ["listen", "read", "write"], image: "assets/img/listen-music.webp" },
+    { id: "q40", lesson: "3", mode: "mc", prompt: "I ___ an email.", answer: "write", options: ["listen", "write", "play"], image: "assets/img/write-email.webp" },
+    { id: "q41", lesson: "3", mode: "mc", prompt: "I ___ with my friends.", answer: "play", options: ["play", "read", "write"], image: "assets/img/play-friends.webp" },
+    { id: "q42", lesson: "3", mode: "mc", prompt: "I listen ___ music.", answer: "to", options: ["to", "at", "on"], image: "assets/img/listen-music.webp" },
+    { id: "q43", lesson: "3", mode: "mc", prompt: "After school, I read ___ book.", answer: "a", options: ["a", "an", "two"], image: "assets/img/read-book.webp" },
+    { id: "q44", lesson: "3", mode: "mc", prompt: "Three fifteen, the school is done! What time is it?", passage: "Three fifteen, the school is done!", answer: "3:15", options: ["3:15", "3:50", "5:30"], hint: "fifteen = 15" },
+    { id: "q45", lesson: "3", mode: "tf", prompt: "True or False: The child is reading a book.", answer: "True", image: "assets/img/read-book.webp" },
+    { id: "q46", lesson: "3", mode: "tf", prompt: "True or False: The child is writing an email.", answer: "False", image: "assets/img/listen-music.webp" },
+    { id: "q47", lesson: "3", mode: "blank", prompt: "I ___ a book. (đọc)", answer: "read", image: "assets/img/read-book.webp", accept: ["read"] },
+    { id: "q48", lesson: "3", mode: "blank", prompt: "I ___ an email. (viết)", answer: "write", image: "assets/img/write-email.webp", accept: ["write"] },
+    { id: "q49", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "I listen to music.", words: ["I", "listen", "to", "music."] },
+    { id: "q50", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "Then I play with friends.", words: ["Then", "I", "play", "with", "friends."] },
+    /* lesson 4 */
+    { id: "q51", lesson: "4", mode: "mc", prompt: "What’s this?", answer: "flower", options: ["flower", "flag", "plate"], image: "assets/img/flower.webp" },
+    { id: "q52", lesson: "4", mode: "mc", prompt: "What’s this?", answer: "flag", options: ["plum", "flag", "flower"], image: "assets/img/flag.webp" },
+    { id: "q53", lesson: "4", mode: "mc", prompt: "What’s this?", answer: "plum", options: ["blanket", "plate", "plum"], image: "assets/img/plum.webp" },
+    { id: "q54", lesson: "4", mode: "mc", prompt: "What’s this?", answer: "plate", options: ["plate", "blanket", "plum"], image: "assets/img/plate.webp" },
+    { id: "q55", lesson: "4", mode: "mc", prompt: "What’s this?", answer: "blanket", options: ["flag", "blanket", "plate"], image: "assets/img/blanket.webp" },
+    { id: "q56", lesson: "4", mode: "mc", prompt: "Which word starts with fl?", answer: "flag", options: ["flag", "plum", "blue"] },
+    { id: "q57", lesson: "4", mode: "mc", prompt: "Which word starts with pl?", answer: "plate", options: ["flower", "plate", "blanket"] },
+    { id: "q58", lesson: "4", mode: "mc", prompt: "Which word starts with bl?", answer: "blue", options: ["flag", "plum", "blue"] },
+    { id: "q59", lesson: "4", mode: "mc", prompt: "Which word has the same first sound as flag?", answer: "flower", options: ["flower", "blue", "plate"] },
+    { id: "q60", lesson: "4", mode: "mc", prompt: "What color is the blanket?", passage: "A blue, blue blanket on the floor.", answer: "blue", options: ["blue", "red", "yellow"], image: "assets/img/blanket.webp", hint: "A …, … blanket" },
+    { id: "q61", lesson: "4", mode: "tf", prompt: "True or False: This is a plum.", answer: "True", image: "assets/img/plum.webp" },
+    { id: "q62", lesson: "4", mode: "tf", prompt: "True or False: This is a flag.", answer: "False", image: "assets/img/flower.webp" },
+    { id: "q63", lesson: "4", mode: "blank", prompt: "Write the word.", answer: "flower", image: "assets/img/flower.webp", accept: ["flower"] },
+    { id: "q64", lesson: "4", mode: "blank", prompt: "Write the word.", answer: "blanket", image: "assets/img/blanket.webp", accept: ["blanket"] },
+    { id: "q65", lesson: "4", mode: "blank", prompt: "Write the word.", answer: "plate", image: "assets/img/plate.webp", accept: ["plate"] },
+    { id: "q66", lesson: "4", mode: "scramble", prompt: "Put the words in order.", answer: "Is the blanket blue?", words: ["Is", "the", "blanket", "blue?"] },
+    { id: "q67", lesson: "4", mode: "scramble", prompt: "Put the words in order.", answer: "It’s a flower.", words: ["It’s", "a", "flower."] },
+    /* lesson 5 */
+    { id: "q68", lesson: "5", mode: "mc", prompt: "What does Nina do after her homework?", passage: "Nina: My name’s Nina. After school, I do my homework. Then I draw pictures. I don’t watch TV.", answer: "She draws pictures.", options: ["She draws pictures.", "She watches TV.", "She plays soccer."] },
+    { id: "q69", lesson: "5", mode: "mc", prompt: "Where does Kai play soccer?", passage: "Kai: I’m Kai. I like sports. After school, I play soccer in the park. Then I ride my bike home.", answer: "in the park", options: ["at school", "in the park", "at home"], image: "assets/img/read-kai.webp" },
+    { id: "q70", lesson: "5", mode: "mc", prompt: "Who helps their dad?", passage: "Nina: My name’s Nina. After school, I do my homework. Then I draw pictures. I don’t watch TV. Zoe: I’m Zoe. After school, I help my dad. Then I read a book and I write stories. Theo: My name’s Theo. I go swimming every Monday. I play tennis with my sister every Thursday.", answer: "Zoe", options: ["Nina", "Zoe", "Theo"], image: "assets/img/read-zoe.webp" },
+    { id: "q71", lesson: "5", mode: "mc", prompt: "When does Theo go swimming?", passage: "Theo: My name’s Theo. I go swimming every Monday. I play tennis with my sister every Thursday.", answer: "every Monday", options: ["every Monday", "every Thursday", "every Sunday"], image: "assets/img/read-theo.webp" },
+    { id: "q72", lesson: "5", mode: "mc", prompt: "Who rides a bike home?", passage: "Kai: I’m Kai. I like sports. After school, I play soccer in the park. Then I ride my bike home. Zoe: I’m Zoe. After school, I help my dad. Then I read a book and I write stories. Theo: My name’s Theo. I go swimming every Monday. I play tennis with my sister every Thursday.", answer: "Kai", options: ["Kai", "Theo", "Zoe"], hint: "Find the word bike." },
+    { id: "q73", lesson: "5", mode: "mc", prompt: "What ___ Zoe do after school?", answer: "does", options: ["do", "does", "is"], hint: "Zoe → she" },
+    { id: "q74", lesson: "5", mode: "mc", prompt: "He ___ soccer.", answer: "plays", options: ["play", "plays", "playing"], image: "assets/img/act-soccer.webp" },
+    { id: "q75", lesson: "5", mode: "mc", prompt: "She ___ pictures.", answer: "draws", options: ["draw", "drawing", "draws"], image: "assets/img/act-draw.webp" },
+    { id: "q76", lesson: "5", mode: "mc", prompt: "I ___ in the park.", answer: "skate", options: ["skate", "skates", "skating"], image: "assets/img/act-skate.webp" },
+    { id: "q77", lesson: "5", mode: "tf", prompt: "True or False: Nina watches TV after school.", passage: "Nina: My name’s Nina. After school, I do my homework. Then I draw pictures. I don’t watch TV.", answer: "False", image: "assets/img/read-nina.webp" },
+    { id: "q78", lesson: "5", mode: "tf", prompt: "True or False: Theo plays tennis with his sister.", passage: "Theo: My name’s Theo. I go swimming every Monday. I play tennis with my sister every Thursday.", answer: "True", image: "assets/img/read-theo.webp" },
+    { id: "q79", lesson: "5", mode: "tf", prompt: "True or False: Zoe writes stories.", passage: "Zoe: I’m Zoe. After school, I help my dad. Then I read a book and I write stories.", answer: "True", image: "assets/img/read-zoe.webp" },
+    { id: "q80", lesson: "5", mode: "blank", prompt: "He ___ his bike home. (ride)", answer: "rides", image: "assets/img/act-bike.webp", accept: ["rides"], hint: "he → + s" },
+    { id: "q81", lesson: "5", mode: "blank", prompt: "She ___ her homework. (do)", answer: "does", image: "assets/img/homework.webp", accept: ["does"], hint: "Look at “she”." },
+    { id: "q82", lesson: "5", mode: "scramble", prompt: "Put the words in order.", answer: "What does he do?", words: ["What", "does", "he", "do?"] },
+    { id: "q83", lesson: "5", mode: "scramble", prompt: "Put the words in order.", answer: "He plays soccer in the park.", words: ["He", "plays", "soccer", "in", "the", "park."] },
+    { id: "q99", lesson: "5", mode: "mc", prompt: "What does Nina do first after school?", passage: "Nina: My name’s Nina. After school, I do my homework. Then I draw pictures. I don’t watch TV.", answer: "her homework", options: ["her homework", "draw pictures", "watch TV"], hint: "After school, I …" },
+    /* lesson 6 */
+    { id: "q84", lesson: "6", mode: "mc", prompt: "What do you do after school?", answer: "I read a book.", options: ["I read a book.", "I’m a book.", "Yes, I do."], image: "assets/img/read-book.webp" },
+    { id: "q85", lesson: "6", mode: "mc", prompt: "___ do you do after school?", answer: "What", options: ["What", "Who", "Where"] },
+    { id: "q86", lesson: "6", mode: "mc", prompt: "What ___ you do after school?", answer: "do", options: ["does", "do", "are"] },
+    { id: "q87", lesson: "6", mode: "mc", prompt: "I help my mom ___ I watch TV.", answer: "and", options: ["and", "to", "on"], image: "assets/img/help-mom.webp" },
+    { id: "q88", lesson: "6", mode: "mc", prompt: "Which word is a verb?", answer: "ride", options: ["bike", "ride", "park"], image: "assets/img/act-bike.webp" },
+    { id: "q89", lesson: "6", mode: "mc", prompt: "Which word is NOT a verb?", answer: "book", options: ["read", "book", "write"], image: "assets/img/read-book.webp" },
+    { id: "q90", lesson: "6", mode: "mc", prompt: "I don’t ___ a bike.", answer: "ride", options: ["rides", "riding", "ride"], image: "assets/img/act-bike.webp" },
+    { id: "q91", lesson: "6", mode: "mc", prompt: "I ___ a book in the evening.", answer: "read", options: ["read", "do", "play"], image: "assets/img/homework.webp" },
+    { id: "q92", lesson: "6", mode: "mc", prompt: "Which three words are things you do?", answer: "read, ride, play", options: ["read, ride, play", "read, bike, park", "book, play, TV"], hint: "I can …" },
+    { id: "q93", lesson: "6", mode: "mc", prompt: "Which one is right?", answer: "What do you do after school?", options: ["What do you do after school?", "What you do after school?", "What does you do after school?"], hint: "you → do" },
+    { id: "q94", lesson: "6", mode: "blank", prompt: "I ___ TV with my dad. (xem)", answer: "watch", image: "assets/img/watch-tv.webp", accept: ["watch"] },
+    { id: "q95", lesson: "6", mode: "blank", prompt: "I ___ an email to my friend. (viết)", answer: "write", image: "assets/img/write-email.webp", accept: ["write"] },
+    { id: "q96", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "What do you do after school?", words: ["What", "do", "you", "do", "after", "school?"] },
+    { id: "q97", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "I don’t ride my bike.", words: ["I", "don’t", "ride", "my", "bike."] },
+    { id: "q98", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "I help my mom and I watch TV.", words: ["I", "help", "my", "mom", "and", "I", "watch", "TV."] },
+  ];
 
   window.PEA_UNIT = {
     meta: {
@@ -458,6 +478,6 @@
       again: "Sketch it again", againVi: "Vẽ lại",
       how: "Answer to color a part.", howVi: "Trả lời để tô màu một phần.",
     },
-    questions,
+    questions: QUESTIONS,
   };
 })();

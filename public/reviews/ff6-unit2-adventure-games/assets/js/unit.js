@@ -87,96 +87,95 @@ for(let n of [3,4]){
  lessons[n-1].builder={how:'Pick a sport or action, then answer.',pickers:[{label:'Choose',labelVi:'Chọn',options:opts.map(([a,label])=>({label,image:img(a)}))},{label:'Answer',labelVi:'Trả lời',options:[{label:'Yes'},{label:'No'}]}],rows:opts.flatMap(([a,act,cond,v,c],i)=>['Yes','No'].map((x,j)=>({pick:[i,j],image:img(a),q:'[be:'+(real?'Will':'Would')+'] [who:you] [key:'+act+'] [ask:if] [plain:'+cond+']?',qVi:'Nếu '+c+', bạn có '+v+' không?',a:'[plain:'+x+',] [who:I] [be:'+(j?neg:modal)+'].',aVi:j?'Không, mình sẽ không '+v+'.':'Có, mình sẽ '+v+'.'}))),legend:[['be',modal],['who','person'],['key','action'],['ask','if'],['plain','condition']]}
 }
 
-function bank(l,src){
-const lesson=String(l)
-src.split('\n').forEach((r,i)=>{
- const [prompt,pool,hint,art,passage]=r.split('|'), opts=pool.split('/'),answer=opts[0],mode=prompt==='~'?'scramble':opts.length>1?'mc':['True','False'].includes(answer)?'tf':'blank'
- let q={id:'l'+l+'-v0'+(i+1),lesson,mode,prompt:mode==='scramble'?'Put the words in order.':mode==='tf'?'True or False: '+prompt:prompt,answer,hint}
- if(art)q.image=img(art)
- if(passage)q.passage=passage
- if(mode==='mc')q.options=opts
- if(mode==='blank')q.accept=[answer,answer.replace('’',"'"),...({'won’t':['will not'],'wouldn’t':['would not']}[answer]||[])]
- if(mode==='scramble')q.words=answer.split(' ')
- if(prompt.includes('___')&&!prompt.includes('?'))q.speak=prompt.replace('___',answer).replace(/ *\(.*\)/,'')
- questions.push(q)
-})
-}
-bank(1,`Who finds a useful section?|Ed/Tom/Kate|Look at the boy in red.|shelf|Ed points to a shelf. Tom opens a book.
-What is Tom’s book about?|sports/art/homework|Think of baseball and ice hockey.|book|Tom finds pictures of sports around the world.
-Which sport does Kate suggest for Canada?|ice hockey/baseball/soccer|Think of a game on ice.|friends|Kate chooses ice hockey for Canada and soccer for Brazil.
-Why can’t Ed draw tonight?|He has homework./He has a game./He has a lesson.|Think about his schoolwork.||Ed needs to finish his homework tonight.
-Tom and Libby have an ice skating lesson.|True|Read about their evening.|skate|Tom is going ice skating with Libby for a lesson.
-Kate thinks she draws well.|False|How does Kate feel?|kate|Kate says she is terrible at drawing.
-How about ___ sports? (draw)|drawing|Use the -ing form.|friends
-~|Kate is free this evening.|Start with the name.|kate`)
-bank(2,`Which sport uses a bat?|baseball/ice hockey/ice skating|Look at the ball.|bat
-What sport is this?|mountain biking/caving/skiing|Look at the wheels.|bike
-Which sport takes you underground?|caving/rock climbing/paragliding|Think of a cave.|cave
-What is the opposite of sensitive?|insensitive/dissensitive/unsensitive|Think of incorrect.
-These players are ice skating without sticks.|False|Look for a stick.|hockey
-This sport is paragliding.|True|Look for a wing.|wing
-The answer is wrong. It is ___. (correct)|incorrect|Add a prefix.
-~|They go skiing in the mountains.|Start with They.|ski`)
-bank(3,`If the weather ___ good, we’ll go paragliding.|is/will be/was|Use the present after if.|tandem
-If we score, we ___ win.|will/would/did|Think about a real game tomorrow.|football
-___ you come if it is sunny?|Will/Did/Would|Ask about a real plan.
-If she ___ an instructor, she’ll go climbing.|finds/find/will find|Check the verb after she.|climb
-We will go out in the rain.|False|Look at the negative word.||We won’t go out if it rains.
-Will they ski if it snows? Yes, they will.|True|Find the plan for snow.|ski|They’ll ski if it snows.
-If it rains, we ___ go out. (will not)|won’t|Use the short form.|rain
-~|We’ll win if we score.|Start with the result.|football`)
-bank(4,`If I ___ longer legs, I’d jump higher.|had/have/will have|Imagine a change.|hoop
-I would ___ a picture if I had a camera.|take/took/takes|Use the base verb.|camera
-___ you ski if you lived here?|Would/Will/Do|Notice lived.|chalet
-What does I’d mean in “I’d buy a bike”?|I would/I will/I do|Think about an imaginary purchase.|bike
-Ben has a camera now.|False|Is this real or imaginary?||Ben has no camera. If he had one, he’d take a photo.
-The speaker would play baseball.|True|Find the short answer.|bat|Would you play baseball if you lived in the U.S.A.? Yes, I would.
-No, I ___. (would not)|wouldn’t|Use the short form.
-~|I’d ski if I lived here.|Put the result first.|chalet`)
-bank(5,`Where was William born?|the U.K./New Zealand/Italy|Look for the start of his life.||He was born in the U.K. and later reached New Zealand.
-How old was William when he reached New Zealand?|five/eight/eighteen|Look for the age at the end of the trip.|ship|William reached New Zealand when he was five.
-Where did William train in 2003?|Italy/the U.K./Australia|Find the country with the academy.||In 2003 William trained at an academy in Italy.
-How deep was his 2007 record?|81 meters/100 meters/18 meters|Find the earlier year.|dive|He reached 81 meters in 2007 and 100 meters in 2010.
-Free-divers use breathing equipment.|False|Think about the word without.|gear|Free-divers dive without breathing equipment.
-William cares about dolphins.|True|What does protect mean?|dolphin|William wants to protect Hector’s dolphins.
-In 2010 William reached ___ meters. (number)|100|Use digits.|dive|He swam down one hundred meters in 2010.
-~|His family bought a boat.|Start with His.|ship`)
-bank(6,`What is inside the shell?|a pearl/a dolphin/a helmet|Look at the round object.|pearl
-Which word means very good at something?|talented/insensitive/inexperienced|Think of a skill.
-What is the diver using?|equipment/wildlife/freedom|Look at the tank and fins.|gear
-Which word means the natural world?|environment/freedom/equipment|Think about the world around us.
-This swimmer is snorkeling.|True|Look for a breathing tube.|snorkel
-Jon runs only once a week.|False|How often is every day?||Jon runs every day.
-Would you ___ to try diving? (like)|like|Use the base verb.|dive
-~|I’d love to try snorkeling.|Start with I’d.|snorkel`)
-bank(7,`What goes in the middle of a concept map?|the topic/a detail/an example|Start with the main idea.|map
-Which heading fits “a helmet with a light”?|Equipment/How to start/What is caving?|Think of things to take.|kit
-What belongs under “How to start”?|Join a club./Wear boots./Explore caves.|Where can a beginner meet others?
-Caving involves ___ caves.|exploring/explore/explored|Use the -ing form.|cave
-Megan recommends going alone.|False|Read the word group.||Megan says to go with a group.
-A concept map can help plan a brochure.|True|Look for the writing task.|map|Megan uses her map to write a brochure.
-Put the main ___ in the middle. (topic)|topic|Think of the subject of the map.
-~|The helmet has a light.|Start with The.|kit`)
-bank(8,`Which sport uses a rope on a wall?|rock climbing/caving/ice skating|Think of a steep rock face.|climb
-Choose the opposite of honest.|dishonest/inhonest/disobey|Keep the word honest.
-If it rains this afternoon, we ___ stay home.|will/would/did|This is a real possibility.|rain
-What would you do if you ___ a famous actor?|met/meet/will meet|Choose the past form.
-This player is playing soccer.|True|Look at the ball and feet.|football
-William teaches baseball.|False|Look for the water sport.||William teaches free-diving in the Bahamas.
-I’d ___ if I lived near a rink. (ice skate)|ice skate|Use two words.|skate
-~|I’d run if I saw a snake.|Put the result first.`)
-bank('mix',`Which sport does Tom do with Libby?|ice skating/skiing/rock climbing|Think about their evening lesson.||Libby and Tom have an ice skating lesson tonight.
-I ___ that sport. (opposite of like)|dislike/incorrect/disobey|Add a prefix to like.
-If it snows, I ___ ski.|will/would/was|The if part uses the present.|ski
-If I had a bike, I ___ ride it.|would/will/am|Is the bike real or imaginary?|bike
-William reached 100 meters in 2010.|True|Check the year.|dive|He dived 100 meters in 2010.
-A pearl is a piece of diving equipment.|False|Think of the shell.|pearl
-This player has little experience. He is ___. (experienced)|inexperienced|Use a prefix.
-~|A concept map organizes ideas.|Start with A.|map`)
 const colors={deep:'#071f44',accent1:'#ffca31',accent2:'#0d3cca',accent3:'#ff8267',accent4:'#006968'}
-window.PEA_UNIT={meta:{id:'ff6-unit2-adventure-games',title:'Sports adventures!',titleWords:['Sports','adventures!'],course:'Family and Friends 6 · Unit 2',home:'../../../Family-and-Friends.html#book-6'},
+/* ---------- questions: one per line. Any question about a reading or a story carries its text in `passage` ---------- */
+  const QUESTIONS = [
+    /* lesson 1 */
+    { id: "l1-v01", lesson: "1", mode: "mc", prompt: "Who finds a useful section?", passage: "Ed points to a shelf. Tom opens a book.", answer: "Ed", options: ["Ed", "Tom", "Kate"], hint: "Look at the boy in red.", image: "assets/img/shelf.webp" },
+    { id: "l1-v02", lesson: "1", mode: "mc", prompt: "What is Tom’s book about?", passage: "Tom finds pictures of sports around the world.", answer: "sports", options: ["sports", "art", "homework"], hint: "Think of baseball and ice hockey.", image: "assets/img/book.webp" },
+    { id: "l1-v03", lesson: "1", mode: "mc", prompt: "Which sport does Kate suggest for Canada?", passage: "Kate chooses ice hockey for Canada and soccer for Brazil.", answer: "ice hockey", options: ["ice hockey", "baseball", "soccer"], hint: "Think of a game on ice.", image: "assets/img/friends.webp" },
+    { id: "l1-v04", lesson: "1", mode: "mc", prompt: "Why can’t Ed draw tonight?", passage: "Ed needs to finish his homework tonight.", answer: "He has homework.", options: ["He has homework.", "He has a game.", "He has a lesson."], hint: "Think about his schoolwork." },
+    { id: "l1-v05", lesson: "1", mode: "tf", prompt: "True or False: Tom and Libby have an ice skating lesson.", passage: "Tom is going ice skating with Libby for a lesson.", answer: "True", hint: "Read about their evening.", image: "assets/img/skate.webp" },
+    { id: "l1-v06", lesson: "1", mode: "tf", prompt: "True or False: Kate thinks she draws well.", passage: "Kate says she is terrible at drawing.", answer: "False", hint: "How does Kate feel?", image: "assets/img/kate.webp" },
+    { id: "l1-v07", lesson: "1", mode: "blank", prompt: "How about ___ sports? (draw)", answer: "drawing", accept: ["drawing"] },
+    { id: "l1-v08", lesson: "1", mode: "scramble", prompt: "Put the words in order.", answer: "Kate is free this evening.", hint: "Start with the name.", image: "assets/img/kate.webp", words: ["Kate", "is", "free", "this", "evening."] },
+    /* lesson 2 */
+    { id: "l2-v01", lesson: "2", mode: "mc", prompt: "Which sport uses a bat?", answer: "baseball", options: ["baseball", "ice hockey", "ice skating"], hint: "Look at the ball.", image: "assets/img/bat.webp" },
+    { id: "l2-v02", lesson: "2", mode: "mc", prompt: "What sport is this?", answer: "mountain biking", options: ["mountain biking", "caving", "skiing"], hint: "Look at the wheels.", image: "assets/img/bike.webp" },
+    { id: "l2-v03", lesson: "2", mode: "mc", prompt: "Which sport takes you underground?", answer: "caving", options: ["caving", "rock climbing", "paragliding"], hint: "Think of a cave.", image: "assets/img/cave.webp" },
+    { id: "l2-v04", lesson: "2", mode: "mc", prompt: "Which word is the opposite of sensitive?", answer: "insensitive", options: ["insensitive", "dissensitive", "unsensitive"] },
+    { id: "l2-v05", lesson: "2", mode: "mc", prompt: "What are these players playing?", answer: "ice hockey", options: ["ice hockey", "baseball", "soccer"], image: "assets/img/hockey.webp" },
+    { id: "l2-v06", lesson: "2", mode: "mc", prompt: "What sport is this?", answer: "paragliding", options: ["paragliding", "skiing", "rock climbing"], image: "assets/img/wing.webp" },
+    { id: "l2-v07", lesson: "2", mode: "blank", prompt: "This answer isn’t correct. It is ___. (in- / un- / dis-)", answer: "incorrect", accept: ["incorrect"] },
+    { id: "l2-v08", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "They go skiing in the mountains.", hint: "Start with They.", image: "assets/img/ski.webp", words: ["They", "go", "skiing", "in", "the", "mountains."] },
+    /* lesson 3 */
+    { id: "l3-v01", lesson: "3", mode: "mc", prompt: "If the weather ___ good, we’ll go paragliding.", answer: "is", options: ["is", "will be", "was"], hint: "Use the present after if.", image: "assets/img/tandem.webp", speak: "If the weather is good, we’ll go paragliding." },
+    { id: "l3-v02", lesson: "3", mode: "mc", prompt: "If we score, we ___ win.", answer: "will", options: ["will", "would", "did"], hint: "Think about a real game tomorrow.", image: "assets/img/football.webp", speak: "If we score, we will win." },
+    { id: "l3-v03", lesson: "3", mode: "mc", prompt: "___ you come if it is sunny?", answer: "Will", options: ["Will", "Did", "Would"], hint: "Ask about a real plan." },
+    { id: "l3-v04", lesson: "3", mode: "mc", prompt: "If she ___ an instructor, she’ll go climbing.", answer: "finds", options: ["finds", "find", "will find"], hint: "Check the verb after she.", image: "assets/img/climb.webp", speak: "If she finds an instructor, she’ll go climbing." },
+    { id: "l3-v05", lesson: "3", mode: "tf", prompt: "True or False: We will go out in the rain.", passage: "We won’t go out if it rains.", answer: "False", hint: "Look at the negative word." },
+    { id: "l3-v06", lesson: "3", mode: "tf", prompt: "True or False: Will they ski if it snows? Yes, they will.", passage: "They’ll ski if it snows.", answer: "True", hint: "Find the plan for snow.", image: "assets/img/ski.webp" },
+    { id: "l3-v07", lesson: "3", mode: "blank", prompt: "If it rains, we ___ go out. (will not)", answer: "won’t", hint: "Use the short form.", image: "assets/img/rain.webp", accept: ["won’t", "won't", "will not"], speak: "If it rains, we won’t go out." },
+    { id: "l3-v08", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "We’ll win if we score.", hint: "Start with the result.", image: "assets/img/football.webp", words: ["We’ll", "win", "if", "we", "score."] },
+    /* lesson 4 */
+    { id: "l4-v01", lesson: "4", mode: "mc", prompt: "If I ___ longer legs, I’d jump higher.", answer: "had", options: ["had", "have", "will have"], hint: "Imagine a change.", image: "assets/img/hoop.webp", speak: "If I had longer legs, I’d jump higher." },
+    { id: "l4-v02", lesson: "4", mode: "mc", prompt: "I would ___ a picture if I had a camera.", answer: "take", options: ["take", "took", "takes"], hint: "Use the base verb.", image: "assets/img/camera.webp", speak: "I would take a picture if I had a camera." },
+    { id: "l4-v03", lesson: "4", mode: "mc", prompt: "___ you ski if you lived here?", answer: "Would", options: ["Would", "Will", "Do"], hint: "Notice lived.", image: "assets/img/chalet.webp" },
+    { id: "l4-v04", lesson: "4", mode: "mc", prompt: "“I’d buy a bike.” What does ’d mean?", answer: "would", options: ["would", "will", "did"], image: "assets/img/bike.webp" },
+    { id: "l4-v05", lesson: "4", mode: "tf", prompt: "True or False: Ben has a camera now.", passage: "Ben has no camera. If he had one, he’d take a photo.", answer: "False", hint: "Is this real or imaginary?" },
+    { id: "l4-v06", lesson: "4", mode: "tf", prompt: "True or False: The speaker would play baseball.", passage: "Would you play baseball if you lived in the U.S.A.? Yes, I would.", answer: "True", hint: "Find the short answer.", image: "assets/img/bat.webp" },
+    { id: "l4-v07", lesson: "4", mode: "blank", prompt: "Would you jump off a hill? No, I ___. (would not)", answer: "wouldn’t", accept: ["wouldn’t", "wouldn't"] },
+    { id: "l4-v08", lesson: "4", mode: "scramble", prompt: "Put the words in order.", answer: "I’d ski if I lived here.", hint: "Put the result first.", image: "assets/img/chalet.webp", words: ["I’d", "ski", "if", "I", "lived", "here."] },
+    /* lesson 5 */
+    { id: "l5-v01", lesson: "5", mode: "mc", prompt: "Where was William born?", passage: "He was born in the U.K. and later reached New Zealand.", answer: "the U.K.", options: ["the U.K.", "New Zealand", "Italy"], hint: "Look for the start of his life." },
+    { id: "l5-v02", lesson: "5", mode: "mc", prompt: "How old was William when he reached New Zealand?", passage: "William reached New Zealand when he was five.", answer: "five", options: ["five", "eight", "eighteen"], hint: "Look for the age at the end of the trip.", image: "assets/img/ship.webp" },
+    { id: "l5-v03", lesson: "5", mode: "mc", prompt: "Where did William train in 2003?", passage: "In 2003 William trained at an academy in Italy.", answer: "Italy", options: ["Italy", "the U.K.", "Australia"], hint: "Find the country with the academy." },
+    { id: "l5-v04", lesson: "5", mode: "mc", prompt: "How deep was his 2007 record?", passage: "He reached 81 meters in 2007 and 100 meters in 2010.", answer: "81 meters", options: ["81 meters", "100 meters", "18 meters"], hint: "Find the earlier year.", image: "assets/img/dive.webp" },
+    { id: "l5-v05", lesson: "5", mode: "tf", prompt: "True or False: Free-divers use breathing equipment.", passage: "Free-divers dive without breathing equipment.", answer: "False", hint: "Think about the word without.", image: "assets/img/gear.webp" },
+    { id: "l5-v06", lesson: "5", mode: "tf", prompt: "True or False: William cares about dolphins.", passage: "William wants to protect Hector’s dolphins.", answer: "True", hint: "What does protect mean?", image: "assets/img/dolphin.webp" },
+    { id: "l5-v07", lesson: "5", mode: "mc", prompt: "How deep did William dive in 2010?", passage: "In 2007 he set his first world record at 81 meters. In 2010 he reached 100 meters in the Bahamas.", answer: "100 meters", options: ["100 meters", "81 meters", "18 meters"], hint: "Read the last sentence." },
+    { id: "l5-v08", lesson: "5", mode: "scramble", prompt: "Put the words in order.", answer: "His family bought a boat.", hint: "Start with His.", image: "assets/img/ship.webp", words: ["His", "family", "bought", "a", "boat."] },
+    /* lesson 6 */
+    { id: "l6-v01", lesson: "6", mode: "mc", prompt: "What is inside the shell?", answer: "a pearl", options: ["a pearl", "a dolphin", "a helmet"], hint: "Look at the round object.", image: "assets/img/pearl.webp" },
+    { id: "l6-v02", lesson: "6", mode: "mc", prompt: "She plays five instruments. She is very ___.", answer: "talented", options: ["talented", "insensitive", "inexperienced"] },
+    { id: "l6-v03", lesson: "6", mode: "mc", prompt: "What is the diver using?", answer: "equipment", options: ["equipment", "wildlife", "freedom"], hint: "Look at the tank and fins.", image: "assets/img/gear.webp" },
+    { id: "l6-v04", lesson: "6", mode: "mc", prompt: "The forests, the air and the oceans are our ___.", answer: "environment", options: ["environment", "freedom", "equipment"] },
+    { id: "l6-v05", lesson: "6", mode: "mc", prompt: "What is this swimmer doing?", answer: "snorkeling", options: ["snorkeling", "skiing", "caving"], image: "assets/img/snorkel.webp" },
+    { id: "l6-v06", lesson: "6", mode: "mc", prompt: "How often does Jon run?", passage: "My name is Jon Parks. I’m from Australia. I’m a free-diver. I run every day and swim every day, too. I go to the gym four times a week. I eat fruit and vegetables. My next competition is in the Caribbean.", answer: "every day", options: ["every day", "once a week", "four times a week"], hint: "Find the word run." },
+    { id: "l6-v07", lesson: "6", mode: "blank", prompt: "Would you ___ to try diving? (like)", answer: "like", hint: "Use the base verb.", image: "assets/img/dive.webp", accept: ["like", "like"] },
+    { id: "l6-v08", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "I’d love to try snorkeling.", hint: "Start with I’d.", image: "assets/img/snorkel.webp", words: ["I’d", "love", "to", "try", "snorkeling."] },
+    /* lesson 7 */
+    { id: "l7-v01", lesson: "7", mode: "mc", prompt: "What goes in the middle of a concept map?", answer: "the topic", options: ["the topic", "a detail", "an example"], hint: "Start with the main idea.", image: "assets/img/map.webp" },
+    { id: "l7-v02", lesson: "7", mode: "mc", prompt: "Which heading fits “a helmet with a light”?", answer: "Equipment", options: ["Equipment", "How to start", "What is caving?"], hint: "Think of things to take.", image: "assets/img/kit.webp" },
+    { id: "l7-v03", lesson: "7", mode: "mc", prompt: "What belongs under “How to start”?", answer: "Join a club.", options: ["Join a club.", "Wear boots.", "Explore caves."], hint: "Where can a beginner meet others?" },
+    { id: "l7-v04", lesson: "7", mode: "mc", prompt: "Caving is exciting. You can ___ caves.", answer: "explore", options: ["explore", "explores", "exploring"], image: "assets/img/cave.webp" },
+    { id: "l7-v05", lesson: "7", mode: "tf", prompt: "True or False: Megan recommends going alone.", passage: "Megan says to go with a group.", answer: "False", hint: "Read the word group." },
+    { id: "l7-v06", lesson: "7", mode: "tf", prompt: "True or False: A concept map can help plan a brochure.", passage: "Megan uses her map to write a brochure.", answer: "True", hint: "Look for the writing task.", image: "assets/img/map.webp" },
+    { id: "l7-v07", lesson: "7", mode: "blank", prompt: "Write the main ___ in the middle of the concept map. (chủ đề)", answer: "topic", accept: ["topic"] },
+    { id: "l7-v08", lesson: "7", mode: "scramble", prompt: "Put the words in order.", answer: "The helmet has a light.", hint: "Start with The.", image: "assets/img/kit.webp", words: ["The", "helmet", "has", "a", "light."] },
+    /* lesson 8 */
+    { id: "l8-v01", lesson: "8", mode: "mc", prompt: "Which sport uses a rope on a wall?", answer: "rock climbing", options: ["rock climbing", "caving", "ice skating"], hint: "Think of a steep rock face.", image: "assets/img/climb.webp" },
+    { id: "l8-v02", lesson: "8", mode: "mc", prompt: "Choose the opposite of honest.", answer: "dishonest", options: ["dishonest", "inhonest", "disobey"], hint: "Keep the word honest." },
+    { id: "l8-v03", lesson: "8", mode: "mc", prompt: "If it rains this afternoon, we ___ stay home.", answer: "will", options: ["will", "would", "did"], hint: "This is a real possibility.", image: "assets/img/rain.webp", speak: "If it rains this afternoon, we will stay home." },
+    { id: "l8-v04", lesson: "8", mode: "mc", prompt: "What would you do if you ___ a famous actor?", answer: "met", options: ["met", "meet", "will meet"], hint: "Choose the past form." },
+    { id: "l8-v05", lesson: "8", mode: "mc", prompt: "What sport is this?", answer: "soccer", options: ["soccer", "baseball", "ice hockey"], image: "assets/img/football.webp" },
+    { id: "l8-v06", lesson: "8", mode: "tf", prompt: "True or False: William teaches baseball.", passage: "William teaches free-diving in the Bahamas.", answer: "False", hint: "Look for the water sport." },
+    { id: "l8-v07", lesson: "8", mode: "blank", prompt: "I’d ___ if I lived near a rink. (ice skate)", answer: "ice skate", hint: "Use two words.", image: "assets/img/skate.webp", accept: ["ice skate", "ice skate"], speak: "I’d ice skate if I lived near a rink." },
+    { id: "l8-v08", lesson: "8", mode: "scramble", prompt: "Put the words in order.", answer: "I’d run if I saw a snake.", hint: "Put the result first.", words: ["I’d", "run", "if", "I", "saw", "a", "snake."] },
+    /* mixed */
+    { id: "lmix-v01", lesson: "mix", mode: "mc", prompt: "Which sport does Tom do with Libby?", passage: "Libby and Tom have an ice skating lesson tonight.", answer: "ice skating", options: ["ice skating", "skiing", "rock climbing"], hint: "Think about their evening lesson." },
+    { id: "lmix-v02", lesson: "mix", mode: "mc", prompt: "I ___ that sport. (opposite of like)", answer: "dislike", options: ["dislike", "incorrect", "disobey"], hint: "Add a prefix to like.", speak: "I dislike that sport." },
+    { id: "lmix-v03", lesson: "mix", mode: "mc", prompt: "If it snows, I ___ ski.", answer: "will", options: ["will", "would", "was"], hint: "The if part uses the present.", image: "assets/img/ski.webp", speak: "If it snows, I will ski." },
+    { id: "lmix-v04", lesson: "mix", mode: "mc", prompt: "If I had a bike, I ___ ride it.", answer: "would", options: ["would", "will", "am"], hint: "Is the bike real or imaginary?", image: "assets/img/bike.webp", speak: "If I had a bike, I would ride it." },
+    { id: "lmix-v05", lesson: "mix", mode: "tf", prompt: "True or False: William reached 100 meters in 2010.", passage: "He dived 100 meters in 2010.", answer: "True", hint: "Check the year.", image: "assets/img/dive.webp" },
+    { id: "lmix-v06", lesson: "mix", mode: "mc", prompt: "Where can you find a pearl?", answer: "in a shell", options: ["in a shell", "in a cave", "on a mountain"], image: "assets/img/pearl.webp" },
+    { id: "lmix-v07", lesson: "mix", mode: "blank", prompt: "He has only climbed one mountain. He is an ___ climber. (experienced)", answer: "inexperienced", hint: "in- + experienced", accept: ["inexperienced"] },
+    { id: "lmix-v08", lesson: "mix", mode: "scramble", prompt: "Put the words in order.", answer: "A concept map organizes ideas.", hint: "Start with A.", image: "assets/img/map.webp", words: ["A", "concept", "map", "organizes", "ideas."] },
+  ];
+
+  window.PEA_UNIT={meta:{id:'ff6-unit2-adventure-games',title:'Sports adventures!',titleWords:['Sports','adventures!'],course:'Family and Friends 6 · Unit 2',home:'../../../Family-and-Friends.html#book-6'},
 design:{concept:'A Bauhaus alpine sports meet on the edge of a mountain',navigation:'Race numbers on a start line with eight open lanes',signature:'Earn eight illustrated sports pennants at the finish line',fonts:['Barlow Condensed','Be Vietnam Pro'],palette:Object.values(colors),motifs:['race bibs','paraglider wings','chequered finish']},theme:{colors},
 hero:{image:img('summit'),alt:'A red paraglider above blue mountains',line:'Race through eight lessons and collect a flag for every sport.',lineVi:'Vượt 8 chặng và sưu tầm cờ của từng môn thể thao.',start:'Start the race'},
-lessons,questions,final:{intro:'Race for eight flags!',introVi:'Chinh phục 8 lá cờ!',summary:lessons.map(l=>({lesson:l.title,lessonVi:l.titleVi,cue:l.sub,cueVi:l.subVi,reply:l.grammar.steps[0].examples[0][0],replyVi:l.grammar.steps[0].examples[0][1],key:l.oops.tip,keyVi:l.oops.tipVi})),stories:[{...story,lines:story.panels.flatMap(p=>p.lines)}]},collect:{items:lessons[1].words,board:'{n} of {total} flags',boardVi:'{n} trên {total} lá cờ',got:'You won the {word} flag!',gotVi:'Em đã giành cờ môn {vi}!',all:'Finish line!',allVi:'Về đích!',some:'Keep racing!',someVi:'Tiếp tục nào!'}}
+lessons,questions: QUESTIONS,final:{intro:'Race for eight flags!',introVi:'Chinh phục 8 lá cờ!',summary:lessons.map(l=>({lesson:l.title,lessonVi:l.titleVi,cue:l.sub,cueVi:l.subVi,reply:l.grammar.steps[0].examples[0][0],replyVi:l.grammar.steps[0].examples[0][1],key:l.oops.tip,keyVi:l.oops.tipVi})),stories:[{...story,lines:story.panels.flatMap(p=>p.lines)}]},collect:{items:lessons[1].words,board:'{n} of {total} flags',boardVi:'{n} trên {total} lá cờ',got:'You won the {word} flag!',gotVi:'Em đã giành cờ môn {vi}!',all:'Finish line!',allVi:'Về đích!',some:'Keep racing!',someVi:'Tiếp tục nào!'}}
 })()
 

@@ -1,0 +1,248 @@
+/* SOS Island, Family and Friends 6 Unit 9: presentation mode on a class screen.
+   Layout comes from ../_kit/present-base.css; this file sets its variables, then dresses the slides as the review page
+   does: wet sand with tide ripples, deep lagoon bars, pictures pegged up like the washing line, crate-lid keys, the day
+   number on a round slice of driftwood in Big Shoulders Stencil Display. Manrope carries the reading; Grape Nuts is the castaway's
+   handwriting. Motion is calm: fades only (calm: true), the item being called gets an outline. */
+:root {
+  --display: "Big Shoulders Stencil Display", system-ui, sans-serif;
+  --read: "Manrope", system-ui, sans-serif;
+  --hand: "Grape Nuts", "Manrope", cursive;
+
+  --bg: #f7f0e1; --ink: #16282b; --ink-2: #4a5a5c; --card: #fffaf0; --edge: #e3cfa6;
+  --bar: #123f45; --bar-ink: #ffffff;
+  --main: #ff9f1c; --main-edge: #16282b; --main-ink: #16282b;
+  --good: #2c7a4b; --good-edge: #1c5233; --good-pale: #dff1e4; --bad: #b8402b;
+  --focus: #1b7f86;
+  /* sentence colours: the same values as the page's --c-* (island.css) */
+  --c-ask: #1b7f86; --c-ask-ink: #ffffff;
+  --c-be: #8a4f24; --c-be-ink: #ffffff;
+  --c-who: #f2d479; --c-who-ink: #16282b;
+  --c-key: #ffb35c; --c-key-ink: #16282b;
+
+  --tint: #1b7f86; --tint-mid: #b9e0dd; --tint-pale: #e4f3f1; --tint-edge: #11585d; --tint-ink: #ffffff;
+}
+/* one colour per day on the island; --tint-ink is the text on --tint */
+[data-tint="lagoon"]    { --tint: #1b7f86; --tint-mid: #b9e0dd; --tint-pale: #e4f3f1; --tint-edge: #11585d; --tint-ink: #ffffff; }
+[data-tint="sun"]       { --tint: #ff9f1c; --tint-mid: #ffd59c; --tint-pale: #fff1dc; --tint-edge: #b86d06; --tint-ink: #16282b; }
+[data-tint="driftwood"] { --tint: #8a4f24; --tint-mid: #e2c3a2; --tint-pale: #f6ece1; --tint-edge: #5e3416; --tint-ink: #ffffff; }
+[data-tint="jungle"]    { --tint: #3f7a34; --tint-mid: #c6e1bc; --tint-pale: #ebf5e7; --tint-edge: #2a5523; --tint-ink: #ffffff; }
+[data-tint="sand"]      { --tint: #f2d479; --tint-mid: #f8e8b5; --tint-pale: #fdf7e3; --tint-edge: #a88a2a; --tint-ink: #16282b; }
+[data-tint="storm"]     { --tint: #4b5d72; --tint-mid: #cbd4de; --tint-pale: #eef1f5; --tint-edge: #33414f; --tint-ink: #ffffff; }
+[data-tint="coral"]     { --tint: #e8684f; --tint-mid: #f7c6bb; --tint-pale: #fdece8; --tint-edge: #a6432f; --tint-ink: #ffffff; }
+[data-tint="palm"]      { --tint: #2f9e7d; --tint-mid: #bfe6d9; --tint-pale: #e6f5f0; --tint-edge: #1f6f57; --tint-ink: #ffffff; }
+[data-tint="night"]     { --tint: #123f45; --tint-mid: #b9e0dd; --tint-pale: #e4f3f1; --tint-edge: #0c2e33; --tint-ink: #ffffff; }
+
+/* the stencil face has one weight (800): no fake bold or slant */
+.pv-body { font-synthesis: none; }
+
+/* ---------- wet sand, lagoon bars ---------- */
+.pv-show { background-color: var(--bg);
+  background-image: repeating-radial-gradient(ellipse 140% 60% at 50% 120%, transparent 0 26px, rgba(138, 79, 36, .05) 26px 28px); }
+.pv-top, .pv-foot { background: var(--bar); color: var(--bar-ink);
+  background-image: repeating-linear-gradient(60deg, rgba(255, 255, 255, .05) 0 6px, transparent 6px 12px); }
+.pv-where-chapter { font-family: var(--display); font-weight: 400; letter-spacing: .04em; }
+.pv-where-part { color: #cde9e6; }
+.pv-tool { color: var(--ink); border-radius: 999px; }
+.pv-top .pv-tool { box-shadow: 0 3px 0 #0c2e33; }
+.pv-round { border-radius: 50%; }
+
+/* ---------- start screen ---------- */
+.pv-start { background: #0c2e33; }
+.pv-start-shade { background: linear-gradient(180deg, rgba(12, 46, 51, .05) 0%, rgba(12, 46, 51, .3) 45%, rgba(12, 46, 51, .92) 100%); }
+.pv-start-card { background: var(--card); color: var(--ink); border: 3px solid var(--ink); border-radius: 20px; box-shadow: 0 8px 0 rgba(12, 46, 51, .45); }
+.pv-start-card .pv-start-title { font-family: var(--display); font-weight: 400; line-height: .95; color: var(--bar); letter-spacing: .03em; }
+.pv-start-card .pv-start-title span { display: block; margin-top: .5em; font: 600 .3em/1.2 var(--read); color: var(--ink-2); letter-spacing: 0; }
+.pv-start-card .pv-start-vi { color: var(--ink-2); }
+.pv-start .pv-btn-main { background: var(--main); color: var(--main-ink); border: 3px solid var(--ink); border-radius: 999px; font-family: var(--display); font-weight: 400; box-shadow: 0 5px 0 var(--ink); }
+.pv-start .pv-btn-main:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--ink); }
+.pv-start .pv-btn-plain { border-radius: 999px; }
+.pv-back-link { border-radius: 999px; }
+.pv-mission { border-radius: 16px; border: 3px solid var(--tint); background: var(--card); }
+.pv-mission-pic { border-radius: 12px; }
+.pv-keys-box { border-radius: 14px; }
+
+/* ---------- pictures pegged up: a canvas print with a wooden peg ---------- */
+.pv-pic.is-photo { position: relative; padding: clamp(8px, 1.2vmin, 14px); border: 3px solid var(--ink); border-radius: 10px; background: #fff; box-shadow: 0 clamp(5px, .8vmin, 9px) 0 var(--tint-mid); }
+.pv-pic.is-photo::before { content: ""; position: absolute; z-index: 1; left: 50%; top: clamp(-22px, -2.4vmin, -12px); width: clamp(14px, 1.6vmin, 22px); height: clamp(30px, 4vmin, 50px);
+  margin-left: clamp(-11px, -.8vmin, -7px); border: 2px solid var(--ink); border-radius: 4px; background: linear-gradient(90deg, #e8c99c 0 45%, #c89c66 45% 55%, #e8c99c 55%); pointer-events: none; }
+.pv-pic.is-photo img { border-radius: 6px; }
+.pv-pic-small.is-photo { padding: clamp(5px, .7vmin, 9px); box-shadow: none; }
+.pv-pic-small.is-photo::before { display: none; }
+.pv-tile { border-radius: 12px; border: clamp(3px, .5vmin, 6px) solid var(--ink); background: #fff; }
+.pv-tile img { border-radius: 8px; }
+.pv-tile-name { font-family: var(--display); font-weight: 400; border-radius: 8px; }
+.pv-thumbs img, .pv-thumbs .pv-pic { border-radius: 10px; }
+/* immersive slides: no peg on the full-height picture */
+[data-immersive] .pv-slide.is-imm > .pv-pic::before { display: none; }
+
+/* ---------- words and text ---------- */
+.pv-big { font-family: var(--display); font-weight: 400; letter-spacing: .01em; }
+.pv-ask, .pv-call, .pv-prompt, .pv-topline, .pv-recap-name, .pv-recall-en, .pv-counter { font-weight: 400; }
+.pv-kicker { border-radius: 999px; font-family: var(--display); font-weight: 400; letter-spacing: .05em; }
+.pv-kicker, .pv-cover-kicker { display: none; }   /* no labels above titles (the teacher's rule) */
+.pv-example { border-radius: 14px; border: 3px dashed var(--tint-edge); background: var(--tint-pale); }
+.pv-chip { border-radius: 999px; }
+.pv-bubble { border-radius: 22px 22px 22px 6px; border: 3px solid var(--ink); }
+.pv-act-vi, .pv-vi-big { font-family: var(--hand); font-weight: 400; }
+
+/* ---------- covers: the day number on a round slice of driftwood ---------- */
+.pv-cover-num { font-family: var(--display); font-weight: 400; border-radius: 50%; color: var(--ink);
+  background: repeating-radial-gradient(circle at 50% 50%, #e7c79c 0 6px, #d8b48b 6px 9px); box-shadow: inset 0 0 0 3px var(--ink), 0 clamp(5px, .8vmin, 9px) 0 var(--ink); }
+.pv-cover-title { font-family: var(--display); font-weight: 400; }
+
+/* ---------- games on the beach ---------- */
+.pv-box-lid { border-radius: 14px; background: #f3e2c7; color: var(--ink); border: 3px solid var(--ink);
+  background-image: repeating-linear-gradient(176deg, rgba(138, 79, 36, .1) 0 2px, transparent 2px 14px); box-shadow: 0 4px 0 var(--ink); }
+.pv-box-lid b { font-family: var(--display); font-weight: 400; }
+.pv-wheel { box-shadow: 0 0 0 clamp(6px, 1vmin, 12px) var(--tint), 0 0 0 clamp(9px, 1.4vmin, 16px) var(--ink); }
+.pv-team { border-radius: 16px; }
+.pv-score { font-family: var(--display); font-weight: 400; }
+.pv-letter { border-radius: 10px; }
+.pv-letterbox { border-radius: 10px; }
+.pv-end .pv-big { font-family: var(--display); }
+.pv-scrub-tip { border-radius: 10px; }
+.pv-bar-show { border-radius: 999px; }
+.pv-mini span { background: var(--main); }
+
+/* ---------- the unit's own slides: shared pieces ---------- */
+.pv-kit, .pv-sounds, .pv-topic, .pv-read, .pv-tf, .pv-ben, .pv-advice, .pv-advice-start, .pv-song, .pv-song-gap { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+.is-say { font: 700 var(--t-read)/1.3 var(--read); }
+.is-hear { display: inline-flex; align-items: center; gap: .45em; min-height: 56px; padding: .35em .9em; border: 3px solid var(--ink); border-radius: 999px;
+  background: var(--card); color: var(--ink); text-shadow: none; font: 700 var(--t-small)/1.2 var(--read); box-shadow: 0 4px 0 var(--ink); }
+.is-hear svg { width: 1.4em; height: 1.4em; fill: none; stroke: var(--tint-edge); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.is-hear [lang="vi"] { font-weight: 400; color: var(--ink-2); }
+.is-hear:hover { outline: 4px solid var(--main); outline-offset: 3px; }
+.is-choices { display: flex; flex-wrap: wrap; gap: clamp(10px, 1.6vmin, 18px); margin: 0; padding: 0; list-style: none; }
+.is-choice { display: inline-block; min-height: 60px; padding: .3em .9em; border: 3px solid var(--ink); border-radius: 999px; background: var(--card); color: var(--ink); text-shadow: none;
+  font: 700 var(--t-head)/1.15 var(--read); box-shadow: 0 5px 0 var(--ink); transition: opacity .3s ease; }
+.is-choice[data-tap]:hover { outline: 5px solid var(--main); outline-offset: 3px; }
+.is-choice.is-miss { opacity: .35; text-decoration: line-through; box-shadow: none; }
+mark { padding: 0 .15em; border-radius: 6px; background: var(--c-who); color: var(--ink); text-shadow: none; }
+.pv-source { font: 400 var(--t-small)/1.35 var(--read); font-style: italic; opacity: .85; max-width: 60ch; }
+.pv-read-intro { font: 600 var(--t-read)/1.4 var(--read); max-width: 40ch; }
+[data-immersive] .pv-slide.is-imm > .pv-text .pv-verdict.is-yes { color: #bff0cf; }
+[data-immersive] .pv-slide.is-imm > .pv-text .pv-verdict.is-no { color: #ffd0c4; }
+
+/* what is it for? the PACKED tag ties on when the use is right */
+.pv-kit-word { position: relative; display: inline-flex; align-items: center; gap: .5em; margin: 0; padding: .15em .55em; border: 3px solid var(--ink); border-radius: 12px; background: #fff; color: var(--ink);
+  text-shadow: none; font: 400 clamp(28px, 5vmin, 64px)/1.05 var(--display); box-shadow: 0 clamp(4px, .7vmin, 8px) 0 var(--tint-mid); }
+.pv-kit-tag { padding: .12em .5em; border: 2px solid var(--ink); border-radius: 4px 10px 10px 4px; background: var(--c-who); font: 400 .42em/1.2 var(--display); letter-spacing: .1em; text-transform: uppercase; transform: rotate(6deg); }
+.pv-kit .pv-ask { font-size: var(--t-head); }
+
+/* same sound: the pair as two shells */
+.pv-sounds-pair { display: flex; align-items: center; gap: .5em; margin: 0; font: 400 var(--t-line)/1 var(--display); }
+.pv-sounds-pair span { color: var(--main); }
+.pv-sounds-hint { font: 600 var(--t-small)/1.3 var(--read); }
+.pv-sounds-line { font: 700 var(--t-head)/1.3 var(--read); background: rgba(255, 255, 255, .96); }
+.pv-sounds-line .pv-gap { border-bottom-color: var(--ink) !important; }
+
+/* ---------- the reading: Robinson Crusoe ---------- */
+.pv-ideas-box { display: grid; gap: 10px; padding: clamp(10px, 1.6vmin, 18px); border-radius: 18px; background: rgba(255, 255, 255, .14); }
+.pv-ideas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(8px, 1.2vmin, 14px); margin: 0; padding: 0; list-style: none; }
+.pv-ideas li { display: grid; gap: 4px; justify-items: center; text-align: center; font: 700 var(--t-small)/1.2 var(--read); }
+.pv-ideas img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; border: 3px solid #fff; }
+.pv-read-head { display: flex; flex-wrap: wrap; align-items: center; gap: .4em; margin: 0; font: 400 var(--t-head)/1.1 var(--display); }
+.pv-read-head [lang="vi"] { font: 400 var(--t-small)/1.2 var(--read); opacity: .85; }
+.pv-read-no { display: inline-grid; place-items: center; width: 1.4em; height: 1.4em; border-radius: 50%; background: var(--main); color: var(--ink); text-shadow: none; font-size: .8em; }
+.pv-read-text { max-width: 42ch; padding: .5em .7em; border-radius: 16px; background: rgba(255, 255, 255, .96); color: var(--ink); text-shadow: none; font: 600 var(--t-read)/1.45 var(--read); }
+.pv-read.is-long .pv-read-text { font-size: clamp(18px, 2.6vmin, 32px); }
+[data-immersive] .pv-slide.is-imm.pv-read.is-long > .pv-pic img, [data-immersive] .pv-slide.is-imm.pv-tf.is-long > .pv-pic img { max-width: 40vw; }
+.pv-read-all .pv-text { justify-items: stretch; width: min(1500px, 100%); }
+.pv-read-title { font: 400 var(--t-head)/1.1 var(--display); color: var(--bar); text-align: center; }
+.pv-read-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 1.6vmin, 20px); margin: 0; padding: 0; list-style: none; }
+.pv-read-list li { display: grid; grid-template-columns: minmax(0, 28%) 1fr; gap: 12px; align-items: start; padding: 10px; border: 2px solid var(--edge); border-radius: 14px; background: #fffdf6; }
+.pv-read-list img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; }
+.pv-read-list p { font: 500 clamp(15px, 1.9vmin, 24px)/1.4 var(--read); }
+.pv-read-all .pv-source { justify-self: center; text-align: center; }
+.pv-tf .pv-call { font: 700 var(--t-head)/1.2 var(--read); max-width: 26ch; }
+.pv-proof { max-width: 46ch; padding: .5em .7em; border-radius: 16px; background: rgba(255, 255, 255, .96); color: var(--ink); text-shadow: none; font: 600 var(--t-read)/1.45 var(--read); }
+.pv-tf.is-long .pv-proof { font-size: clamp(17px, 2.4vmin, 30px); }
+
+/* ---------- the listening: Ben's island ---------- */
+.pv-order-pics .pv-text { width: min(1600px, 100%); }
+.pv-evs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1.6vmin, 22px); width: 100%; margin: 0; padding: 0; list-style: none; }
+.pv-ev { position: relative; display: grid; gap: 8px; padding: 8px; border: 3px solid var(--ink); border-radius: 14px; background: #fff; box-shadow: 0 5px 0 var(--ink); transition: opacity .3s ease; }
+.pv-ev img { width: 100%; height: min(30vh, 320px); object-fit: cover; border-radius: 8px; }
+.pv-ev[data-tap]:hover { outline: 5px solid var(--main); outline-offset: 3px; }
+.pv-ev.is-miss { opacity: .35; box-shadow: none; }
+.pv-ev.is-set { border-color: var(--good); background: var(--good-pale); box-shadow: 0 5px 0 var(--good-edge); }
+.pv-ev-no { position: absolute; left: 16px; top: 16px; display: grid; place-items: center; width: 1.6em; height: 1.6em; border: 3px solid var(--ink); border-radius: 50%; background: var(--card); font: 400 var(--t-head)/1 var(--display); }
+.pv-ev.is-set .pv-ev-no { background: var(--good); color: #fff; border-color: var(--good-edge); }
+.pv-ev-line { font: 600 clamp(14px, 1.8vmin, 22px)/1.35 var(--read); text-align: left; }
+@media (max-width: 900px) { .pv-evs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pv-ev img { height: 20vh; } }
+
+/* ---------- the writing: the advice board ---------- */
+.pv-heads { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.pv-heads li { padding: .2em .8em; border-radius: 999px; background: var(--tint); color: var(--tint-ink); text-shadow: none; font: 400 var(--t-read)/1.2 var(--display); }
+.pv-ad-head { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: .4em; margin: 0; padding: .15em .7em; border-radius: 999px; background: var(--tint); color: var(--tint-ink); text-shadow: none; font: 400 var(--t-head)/1.1 var(--display); }
+.pv-ad-head [lang="vi"] { font: 400 var(--t-small)/1.2 var(--read); color: inherit; opacity: .9; }
+.pv-ad-bul { display: grid; gap: clamp(10px, 1.6vh, 18px); margin: 0; padding: 0; list-style: none; }
+.pv-ad-bul li { padding: .45em .7em; border-radius: 14px; background: rgba(255, 255, 255, .96); color: var(--ink); text-shadow: none; }
+.pv-ad-bul li > p { font: 700 var(--t-read)/1.35 var(--read); }
+.pv-ad-bul li > p::before { content: "• "; color: var(--main); }
+[data-immersive] .pv-slide.is-imm > .pv-text .pv-ad-bul .pv-vi { color: var(--ink-2); text-shadow: none; }
+.pv-tips .pv-text, .pv-plan-board .pv-text { width: min(1300px, 100%); }
+.pv-tip-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 1.6vmin, 20px); width: 100%; margin: 0; padding: 0; list-style: none; counter-reset: tip; }
+.pv-tip-list li { position: relative; padding: .6em .8em .6em 2.4em; border: 3px solid var(--ink); border-radius: 16px; background: var(--good-pale); text-align: left; counter-increment: tip; }
+.pv-tip-list li::before { content: counter(tip); position: absolute; left: .6em; top: .5em; display: grid; place-items: center; width: 1.3em; height: 1.3em; border-radius: 50%; background: var(--good); color: #fff; font: 400 var(--t-read)/1 var(--display); }
+.pv-tip-list li p { font: 400 var(--t-read)/1.35 var(--hand); }
+.pv-frames { display: grid; gap: clamp(10px, 1.6vmin, 20px); width: 100%; margin: 0; padding: 0; list-style: none; }
+.pv-frames li { padding: .5em .9em; border: 3px dashed var(--edge); border-radius: 16px; background: #fffdf6; text-align: left; transition: opacity .3s ease; }
+.pv-frames li.is-now { border: 3px solid var(--ink); outline: 4px solid var(--main); outline-offset: 3px; }
+.pv-frames li.is-later { opacity: .55; }
+.pv-frames b { font: 400 var(--t-read)/1.2 var(--display); color: var(--tint-edge); }
+.pv-frames li p { font: 400 var(--t-head)/1.3 var(--hand); }
+
+/* ---------- the song ---------- */
+.pv-song-words { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.pv-song-words li { padding: .2em .8em; border: 3px solid var(--ink); border-radius: 999px; background: var(--card); color: var(--ink); text-shadow: none; font: 700 var(--t-read)/1.2 var(--read); }
+.pv-song-no { font: 400 var(--t-read)/1 var(--display); letter-spacing: .06em; opacity: .85; }
+.pv-song-line { max-width: 30ch; padding: .45em .7em; border-radius: 18px; background: rgba(255, 255, 255, .96); color: var(--ink); text-shadow: none; font: 400 var(--t-head)/1.35 var(--hand); }
+.pv-song-line .pv-gap { border-bottom-color: var(--ink) !important; }
+.pv-song-all .pv-text { width: min(1200px, 100%); }
+.pv-song-all-list { display: grid; gap: 4px; margin: 0; padding: .6em 1em; list-style: none; border: 3px solid var(--ink); border-radius: 20px; background: #fffdf6; text-align: left;
+  font: 400 clamp(18px, 2.8vmin, 34px)/1.35 var(--hand); }
+.pv-song-all-list li.is-head { color: var(--tint-edge); }
+
+/* ---------- the unit quiz: a message in a bottle ---------- */
+.pv-unitquiz .pv-text { width: min(1200px, 100%); padding: clamp(16px, 3vmin, 40px); border: 3px solid var(--ink); border-radius: 28px; background: #fffdf6;
+  background-image: repeating-linear-gradient(180deg, transparent 0 46px, rgba(27, 127, 134, .13) 46px 48px); }
+.pv-quiz-no { display: inline-flex; align-items: baseline; gap: .2em; padding: .1em .6em; border-radius: 999px; background: var(--tint); color: var(--tint-ink); font: 400 var(--t-head)/1 var(--display); }
+.pv-quiz-no span { font-size: .55em; }
+.pv-unitquiz .pv-call { font: 700 var(--t-head)/1.25 var(--read); }
+.pv-quiz-a { padding: .25em .8em; border: 3px solid var(--good); border-radius: 16px; background: var(--good-pale); color: var(--ink); font: 400 var(--t-head)/1.25 var(--hand); }
+
+/* ---------- today on the island, full-screen slides and the island map (lesson opening, immersive, unit review) ----------
+   Deep lagoon behind the quarters; numbers on driftwood slices; the badge a rope-ringed buoy; can-do ticks are SOS stones. */
+.pv-intro, .pv-quad, .pv-storyall-grid > li { background: #0c2e33; }
+.pv-quad.is-shut .pv-quad-shade { background: rgba(12, 46, 51, .6); background-image: repeating-radial-gradient(ellipse 140% 60% at 50% 120%, transparent 0 22px, rgba(255, 255, 255, .05) 22px 24px); }
+.pv-quad-shade { background: linear-gradient(var(--shade-dir, to top), rgba(12, 46, 51, .92) 0%, rgba(12, 46, 51, .58) 40%, rgba(12, 46, 51, 0) 72%); }
+.pv-quad.is-here { box-shadow: inset 0 0 0 6px var(--main); }
+.pv-quad .pv-plan-num { border-radius: 50%; background: repeating-radial-gradient(circle, #e7c79c 0 4px, #d8b48b 4px 6px); color: var(--ink); font-family: var(--display); font-weight: 400; box-shadow: inset 0 0 0 2px var(--ink); }
+.pv-quad .pv-plan-icon svg { stroke: var(--c-who); }
+.pv-quad-chips li { background: var(--card); color: var(--ink); border-radius: 999px; }
+.pv-quad-label, .pv-quad-count b, .pv-intro-badge .pv-intro-title, .pv-cover-chip, .pv-review-name, .pv-rmap-name, .pv-cando-name { font-family: var(--display); font-weight: 400; }
+.pv-intro-badge { border-radius: 26px; background: var(--card); box-shadow: 0 0 0 8px #0c2e33, 0 0 0 12px #b98a55, 0 24px 46px -14px rgba(0, 0, 0, .7); }
+.pv-intro-num { border-radius: 50%; background: var(--bar); color: #fff; font-family: var(--display); font-weight: 400; box-shadow: 0 0 0 4px var(--main); }
+.pv-intro-badge .pv-intro-title { color: var(--bar); }
+.pv-cover-chip .pv-cover-num { border-radius: 50%; }
+.pv-cover-full .pv-cover-count { border-radius: 999px; background: var(--main); color: var(--ink); font-family: var(--display); font-weight: 400; }
+.pv-review-head .pv-cover-num { box-shadow: 0 0 0 4px var(--bg), 0 0 0 7px var(--main); }
+.pv-review-grid li, .pv-rmap li, .pv-cando-list > li { border-radius: 14px; }
+.pv-rmap li { box-shadow: inset 0 6px 0 var(--tint), 0 0 0 2px var(--edge); }
+.pv-review-grid img, .pv-rmap img { border-radius: 10px; box-shadow: 0 0 0 3px var(--tint); }
+.pv-goal-check { border-color: var(--bar); border-radius: 50% 50% 44% 44%; }
+.pv-goal-list.is-done .pv-goal-check { border: 2px solid var(--ink); background: #8d8a80; }
+.pv-goal-list.is-done .pv-goal-check svg { stroke: #fff; }
+.pv-cando-list > li.is-ticked { background: #fff6e4; }
+.pv-cando-done img { border-radius: 16px; border: 10px solid var(--bar); box-shadow: 0 0 0 4px var(--main); }
+.pv-cando-done .pv-big { color: var(--bar); }
+
+@media (max-width: 760px) {
+  .pv-kit, .pv-sounds, .pv-topic, .pv-read, .pv-tf, .pv-ben, .pv-advice, .pv-advice-start, .pv-song, .pv-song-gap { grid-template-columns: 1fr; }
+  .pv-ideas, .pv-read-list, .pv-tip-list { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  .pv-start .pv-btn-main:active { transform: none; }
+}

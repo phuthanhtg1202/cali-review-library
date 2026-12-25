@@ -444,3 +444,7 @@ button:disabled{cursor:default}
   *{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
 }
+
+/* long reading texts wrap on a phone instead of widening the box */
+.bento>.cell,.q-body{min-width:0}
+.q-body{grid-template-columns:minmax(0,1fr)}

@@ -35,107 +35,116 @@
   /* ---------- questions ---------- */
   const Q = [];
   const mc = (lesson, prompt, answer, options, extra = {}) => Q.push({ id: `q${Q.length + 1}`, lesson, mode: "mc", prompt, answer, options, ...extra });
-  const tf = (lesson, prompt, answer, extra = {}) => Q.push({ id: `q${Q.length + 1}`, lesson, mode: "tf", prompt: `True or False: ${prompt}`, answer, ...extra });
-  const bl = (lesson, prompt, answer, accept, extra = {}) => Q.push({ id: `q${Q.length + 1}`, lesson, mode: "blank", prompt, answer, accept, ...extra });
-  const sc = (lesson, answer, extra = {}) => Q.push({ id: `q${Q.length + 1}`, lesson, mode: "scramble", prompt: "Put the words in order.", answer, words: answer.split(" "), ...extra });
 
   // Lesson 1: food and the picnic story
   [["salad", ["salad", "fries", "chicken"]], ["fries", ["fries", "pizza", "salad"]], ["pizza", ["pizza", "milkshake", "chicken"]],
    ["milkshake", ["milkshake", "salad", "fries"]], ["cheese sandwich", ["cheese sandwich", "pizza", "chicken"]], ["chicken", ["chicken", "cheese sandwich", "milkshake"]]]
     .forEach(([w, o]) => mc("1", "What’s this?", w, o, { image: img(w.replace(" ", "-")) }));
-  tf("1", "Rosy has a milkshake.", "True");
-  tf("1", "Billy is behind the tree.", "True");
-  tf("1", "Billy has his sandwich at the end.", "False", { hint: "The birds have it." });
-  tf("1", "The birds like the food.", "True");
-  mc("1", "Where’s Billy?", "He’s behind the tree.", ["He’s behind the tree.", "He’s under the table.", "He’s in the car."]);
-  mc("1", "Mom says: “Here you are, Billy.” Billy says: …", "Thank you.", ["Thank you.", "Bad birds!", "Yes, I do."]);
-  mc("1", "Who has Billy’s salad?", "the birds", ["the birds", "Rosy", "Mom"]);
-  bl("1", "It’s OK. We have more ___.", "food", ["food"]);
-  bl("1", "Do you have a ___, Rosy? (a drink)", "milkshake", ["milkshake"], { image: img("milkshake") });
-  sc("1", "Here you are, Billy.");
 
-  // Lesson 2: Do you have…? Does he have…?
-  mc("2", "___ you have a milkshake?", "Do", ["Do", "Does", "Is"]);
-  mc("2", "___ he have a sandwich?", "Does", ["Does", "Do", "Are"]);
-  mc("2", "___ she have a pizza?", "Does", ["Does", "Do", "Has"]);
-  mc("2", "Do you have fries? No, I ___.", "don’t", ["don’t", "doesn’t", "not"]);
-  mc("2", "Does he have salad? Yes, he ___.", "does", ["does", "do", "is"]);
-  mc("2", "Does she have chicken? No, she ___.", "doesn’t", ["doesn’t", "don’t", "isn’t"]);
-  mc("2", "Which one is right?", "Does he have a pizza?", ["Does he have a pizza?", "Does he has a pizza?", "Do he have a pizza?"], { hint: "After does, say have." });
-  tf("2", "“Do you have a milkshake?” “Yes, I do.”", "True");
-  tf("2", "“Does she have salad?” “Yes, she do.”", "False", { hint: "She → does." });
-  tf("2", "doesn’t = does not", "True");
-  bl("2", "Do you have a sandwich? Yes, I ___.", "do", ["do"]);
-  bl("2", "Does he have fries? No, he ___.", "doesn’t", ["doesn’t", "doesn't", "does not"]);
-  sc("2", "Do you have a milkshake?");
-  sc("2", "Does she have a pizza?");
-  sc("2", "No, he doesn’t.");
-
-  // Lesson 3: numbers 10 to 100 and the song
-  [["20", "twenty", ["twelve", "twenty", "thirty"]], ["40", "forty", ["forty", "fourty", "fourteen"]], ["60", "sixty", ["sixteen", "sixty", "seventy"]],
-   ["80", "eighty", ["eighty", "eighteen", "ninety"]], ["100", "one hundred", ["one hundred", "ten", "ninety"]], ["50", "fifty", ["fifteen", "fifty", "five"]]]
-    .forEach(([n, w, o]) => mc("3", `How do you say ${n}?`, w, o, { image: img(`num-${n}`) }));
-  mc("3", "10, 20, 30, ___", "40", ["40", "31", "50"]);
-  mc("3", "70, 80, ___, 100", "90", ["90", "19", "85"]);
-  tf("3", "seventy = 70", "True");
-  tf("3", "thirty = 13", "False", { hint: "thirty = 30, thirteen = 13." });
-  bl("3", "Let’s count to one ___.", "hundred", ["hundred"]);
-  bl("3", "ten, twenty, ___, forty", "thirty", ["thirty", "30"]);
-  sc("3", "Let’s count to one hundred.");
-  mc("3", "Counting is ___!", "fun", ["fun", "high", "late"]);
-
-  // Lesson 4: gr br fr
-  [["grass", "gr", ["gr", "br", "fr"]], ["bread", "br", ["br", "gr", "fr"]], ["frog", "fr", ["fr", "br", "gr"]],
-   ["grapes", "gr", ["gr", "fr", "br"]], ["brush", "br", ["br", "fr", "gr"]], ["frisbee", "fr", ["fr", "gr", "br"]]]
-    .forEach(([w, s, o]) => mc("4", `Which sound starts “${w}”?`, s, o, { image: img(w), speak: w }));
-  mc("4", "Which word starts with gr?", "green", ["green", "brown", "frog"]);
-  mc("4", "Which word starts with br?", "brown", ["brown", "grass", "frisbee"]);
-  tf("4", "“frog” starts with fr.", "True");
-  tf("4", "“bread” starts with gr.", "False", { hint: "bread → br." });
-  bl("4", "___ush (you brush your hair)", "br", ["br"], { image: img("brush") });
-  bl("4", "___isbee (a flying toy)", "fr", ["fr"], { image: img("frisbee") });
-  bl("4", "___een (the colour of grass)", "gr", ["gr"]);
-  sc("4", "Play with a frisbee.");
-
-  // Lesson 5: the pizza story
-  const PIZZA = "One pizza and one banana milkshake, please. Sorry, it’s late. We don’t have much food now. Do you have tomatoes? No, sorry. Do you have chicken? No, we don’t have chicken. Do you have bananas? Yes, we have lots of bananas.";
-  tf("5", "They have tomatoes.", "False", { passage: PIZZA });
-  tf("5", "They have chicken.", "False", { passage: PIZZA });
-  tf("5", "They have lots of bananas.", "True", { passage: PIZZA });
-  tf("5", "It’s late.", "True", { passage: PIZZA });
-  mc("5", "What pizza does the boy get?", "a banana pizza", ["a banana pizza", "a chicken pizza", "a tomato pizza"]);
-  mc("5", "What milkshake does he want?", "a banana milkshake", ["a banana milkshake", "a chocolate milkshake", "a strawberry milkshake"]);
-  mc("5", "The cook says: “A banana pizza?! Are you sure?” The boy says: …", "Yes, please.", ["Yes, please.", "No, I don’t.", "Thank you, Mom."]);
-  mc("5", "“It’s my new ___!”", "favorite", ["favorite", "food", "late"]);
-  bl("5", "We have lots ___ bananas.", "of", ["of"]);
-  bl("5", "One pizza and one banana milkshake, ___.", "please", ["please"]);
-  sc("5", "Do you have tomatoes?");
-  sc("5", "We have lots of bananas.");
-  mc("5", "What’s this?", "tomatoes", ["tomatoes", "bananas", "grapes"], { image: img("tomatoes") });
-  mc("5", "What’s this?", "bananas", ["bananas", "pears", "oranges"], { image: img("bananas") });
-
-  // Lesson 6: fruit, ask and answer, ? and .
-  [["apples", ["apples", "oranges", "figs"]], ["pears", ["pears", "apples", "grapes"]], ["figs", ["figs", "pears", "bananas"]],
-   ["oranges", ["oranges", "pineapples", "apples"]], ["pineapples", ["pineapples", "bananas", "pears"]]]
-    .forEach(([w, o]) => mc("6", "What are these?", w, o, { image: img(w) }));
-  mc("6", "Do you have apples? Yes, we ___.", "do", ["do", "does", "have"]);
-  mc("6", "Do you have pineapples? No, we ___.", "don’t", ["don’t", "doesn’t", "not"]);
-  mc("6", "Which one needs a question mark?", "Do you like figs", ["Do you like figs", "We like fruit", "She has an orange"]);
-  mc("6", "Which one needs a period?", "I can’t ride a horse", ["I can’t ride a horse", "Can you ride a bike", "Does he have an apple"]);
-  tf("6", "“Does he have an apple” needs a question mark (?).", "True");
-  tf("6", "“We like fruit” needs a question mark (?).", "False", { hint: "It tells you something: use a period (.)." });
-  bl("6", "Do you have a sandwich___ (? or .)", "?", ["?"]);
-  bl("6", "Yes, we do___ (? or .)", ".", ["."]);
-  sc("6", "Do you have oranges?");
-  sc("6", "Yes, we do.");
-
-  // mixed
-  mc("mix", "Do you have pizza? Yes, I ___.", "do", ["do", "does", "am"]);
-  mc("mix", "___ she have grapes?", "Does", ["Does", "Do", "Is"]);
-  mc("mix", "Which number is the biggest?", "one hundred", ["one hundred", "ninety", "sixty"]);
-  mc("mix", "Which food starts with br?", "bread", ["bread", "grapes", "fries"]);
-  tf("mix", "Billy’s birds and the banana pizza are both in this unit.", "True");
-  sc("mix", "Does he have a sandwich?");
+  /* ---------- questions: one per line. Any question about a reading or a story carries its text in `passage` ---------- */
+  const QUESTIONS = [
+    /* lesson 1 */
+    { id: "q1", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "salad", options: ["salad", "fries", "chicken"], image: "assets/img/salad.webp" },
+    { id: "q2", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "fries", options: ["fries", "pizza", "salad"], image: "assets/img/fries.webp" },
+    { id: "q3", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "pizza", options: ["pizza", "milkshake", "chicken"], image: "assets/img/pizza.webp" },
+    { id: "q4", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "milkshake", options: ["milkshake", "salad", "fries"], image: "assets/img/milkshake.webp" },
+    { id: "q5", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "cheese sandwich", options: ["cheese sandwich", "pizza", "chicken"], image: "assets/img/cheese-sandwich.webp" },
+    { id: "q6", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "chicken", options: ["chicken", "cheese sandwich", "milkshake"], image: "assets/img/chicken.webp" },
+    { id: "q7", lesson: "1", mode: "tf", prompt: "True or False: Rosy has a milkshake.", passage: "Mom: Do you have a milkshake, Rosy? Rosy: Yes, I do.", answer: "True", hint: "Read what Rosy says." },
+    { id: "q8", lesson: "1", mode: "tf", prompt: "True or False: Billy is under the tree.", passage: "Mom: Where’s Billy? Tim: He’s behind the tree.", answer: "False", hint: "Read what Tim says." },
+    { id: "q9", lesson: "1", mode: "tf", prompt: "True or False: Billy has his salad.", passage: "Tim: Does he have a sandwich? Rosy: No, he doesn’t. And he doesn’t have his salad.", answer: "False", hint: "Read to the end." },
+    { id: "q10", lesson: "1", mode: "tf", prompt: "True or False: The birds have Billy’s food.", passage: "Tim: Does he have a sandwich? Rosy: No, he doesn’t. And he doesn’t have his salad. Mom: Billy. Do you like the food? Billy: Well… they like the food. Mom: They? Rosy: Bad birds! Billy: Sorry, Mom. Mom: It’s OK. We have more food.", answer: "True", hint: "“They” are the birds." },
+    { id: "q11", lesson: "1", mode: "mc", prompt: "Where’s Billy?", passage: "Mom: Where’s Billy? Tim: He’s behind the tree.", answer: "He’s behind the tree.", options: ["He’s behind the tree.", "He’s under the table.", "He’s in the car."] },
+    { id: "q12", lesson: "1", mode: "mc", prompt: "Mom gives Billy his food. What does he say?", passage: "Mom: Here you are, Billy. Billy: Thank you.", answer: "Thank you.", options: ["Thank you.", "Sorry, Mom.", "Yes, I do."], hint: "Read what Billy says." },
+    { id: "q13", lesson: "1", mode: "mc", prompt: "Is Mom angry with Billy?", passage: "Rosy: Bad birds! Billy: Sorry, Mom. Mom: It’s OK. We have more food.", answer: "No. She says, “It’s OK.”", options: ["No. She says, “It’s OK.”", "Yes. She says, “Bad birds!”", "Yes. She says, “Sorry.”"], hint: "Read what Mom says." },
+    { id: "q14", lesson: "1", mode: "blank", prompt: "Pizza, salad and fries are ___. You eat them.", answer: "food", accept: ["food"], hint: "Not drinks." },
+    { id: "q15", lesson: "1", mode: "blank", prompt: "Do you have a ___, Rosy? (a drink)", answer: "milkshake", accept: ["milkshake"], image: "assets/img/milkshake.webp" },
+    { id: "q16", lesson: "1", mode: "scramble", prompt: "Put the words in order.", answer: "Here you are, Billy.", words: ["Here", "you", "are,", "Billy."] },
+    /* lesson 2 */
+    { id: "q17", lesson: "2", mode: "mc", prompt: "___ you have a milkshake?", answer: "Do", options: ["Do", "Does", "Is"] },
+    { id: "q18", lesson: "2", mode: "mc", prompt: "___ he have a sandwich?", answer: "Does", options: ["Does", "Do", "Are"] },
+    { id: "q19", lesson: "2", mode: "mc", prompt: "___ she have a pizza?", answer: "Does", options: ["Does", "Do", "Has"] },
+    { id: "q20", lesson: "2", mode: "mc", prompt: "Do you have fries? No, I ___.", answer: "don’t", options: ["don’t", "doesn’t", "not"] },
+    { id: "q21", lesson: "2", mode: "mc", prompt: "Does he have salad? Yes, he ___.", answer: "does", options: ["does", "do", "is"] },
+    { id: "q22", lesson: "2", mode: "mc", prompt: "Does she have chicken? No, she ___.", answer: "doesn’t", options: ["doesn’t", "don’t", "isn’t"] },
+    { id: "q23", lesson: "2", mode: "mc", prompt: "Which one is right?", answer: "Does he have a pizza?", options: ["Does he have a pizza?", "Does he has a pizza?", "Do he have a pizza?"], hint: "After does, say have." },
+    { id: "q24", lesson: "2", mode: "mc", prompt: "Do you have a milkshake?", answer: "Yes, I do.", options: ["Yes, I do.", "Yes, I does.", "Yes, I have a."], hint: "you → I do", image: "assets/img/milkshake.webp" },
+    { id: "q25", lesson: "2", mode: "mc", prompt: "Does she have salad?", answer: "Yes, she does.", options: ["Yes, she does.", "Yes, she do.", "Yes, she has a."], hint: "she → does", image: "assets/img/salad.webp" },
+    { id: "q26", lesson: "2", mode: "mc", prompt: "She ___ have a pizza. She has salad.", answer: "doesn’t", options: ["doesn’t", "don’t", "isn’t"], hint: "Look at “she”.", image: "assets/img/salad.webp" },
+    { id: "q27", lesson: "2", mode: "blank", prompt: "Do you have a sandwich? Yes, I ___.", answer: "do", accept: ["do"] },
+    { id: "q28", lesson: "2", mode: "blank", prompt: "Does he have fries? No, he ___.", answer: "doesn’t", accept: ["doesn’t", "doesn't", "does not"] },
+    { id: "q29", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "Do you have a milkshake?", words: ["Do", "you", "have", "a", "milkshake?"] },
+    { id: "q30", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "Does she have a pizza?", words: ["Does", "she", "have", "a", "pizza?"] },
+    { id: "q31", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "No, he doesn’t.", words: ["No,", "he", "doesn’t."] },
+    /* lesson 3 */
+    { id: "q32", lesson: "3", mode: "mc", prompt: "How do you say 20?", answer: "twenty", options: ["twelve", "twenty", "thirty"], image: "assets/img/num-20.webp" },
+    { id: "q33", lesson: "3", mode: "mc", prompt: "How do you say 40?", answer: "forty", options: ["forty", "fourty", "fourteen"], image: "assets/img/num-40.webp" },
+    { id: "q34", lesson: "3", mode: "mc", prompt: "How do you say 60?", answer: "sixty", options: ["sixteen", "sixty", "seventy"], image: "assets/img/num-60.webp" },
+    { id: "q35", lesson: "3", mode: "mc", prompt: "How do you say 80?", answer: "eighty", options: ["eighty", "eighteen", "ninety"], image: "assets/img/num-80.webp" },
+    { id: "q36", lesson: "3", mode: "mc", prompt: "How do you say 100?", answer: "one hundred", options: ["one hundred", "ten", "ninety"], image: "assets/img/num-100.webp" },
+    { id: "q37", lesson: "3", mode: "mc", prompt: "How do you say 50?", answer: "fifty", options: ["fifteen", "fifty", "five"], image: "assets/img/num-50.webp" },
+    { id: "q38", lesson: "3", mode: "mc", prompt: "10, 20, 30, ___", answer: "40", options: ["40", "31", "50"] },
+    { id: "q39", lesson: "3", mode: "mc", prompt: "70, 80, ___, 100", answer: "90", options: ["90", "19", "85"] },
+    { id: "q40", lesson: "3", mode: "tf", prompt: "True or False: seventy = 70", answer: "True" },
+    { id: "q41", lesson: "3", mode: "mc", prompt: "How do you say 30?", answer: "thirty", options: ["thirty", "thirteen", "three"], hint: "3 and 0" },
+    { id: "q42", lesson: "3", mode: "blank", prompt: "90, 100. It’s one ___.", answer: "hundred", accept: ["hundred"], hint: "100" },
+    { id: "q43", lesson: "3", mode: "blank", prompt: "ten, twenty, ___, forty", answer: "thirty", accept: ["thirty", "30"] },
+    { id: "q44", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "Let’s count to one hundred.", words: ["Let’s", "count", "to", "one", "hundred."] },
+    { id: "q45", lesson: "3", mode: "mc", prompt: "40, 50, 60, ___", answer: "70", options: ["70", "61", "65"] },
+    /* lesson 4 */
+    { id: "q46", lesson: "4", mode: "mc", prompt: "Which sound starts “grass”?", answer: "gr", options: ["gr", "br", "fr"], image: "assets/img/grass.webp", speak: "grass" },
+    { id: "q47", lesson: "4", mode: "mc", prompt: "Which sound starts “bread”?", answer: "br", options: ["br", "gr", "fr"], image: "assets/img/bread.webp", speak: "bread" },
+    { id: "q48", lesson: "4", mode: "mc", prompt: "Which sound starts “frog”?", answer: "fr", options: ["fr", "br", "gr"], image: "assets/img/frog.webp", speak: "frog" },
+    { id: "q49", lesson: "4", mode: "mc", prompt: "Which sound starts “grapes”?", answer: "gr", options: ["gr", "fr", "br"], image: "assets/img/grapes.webp", speak: "grapes" },
+    { id: "q50", lesson: "4", mode: "mc", prompt: "Which sound starts “brush”?", answer: "br", options: ["br", "fr", "gr"], image: "assets/img/brush.webp", speak: "brush" },
+    { id: "q51", lesson: "4", mode: "mc", prompt: "Which sound starts “frisbee”?", answer: "fr", options: ["fr", "gr", "br"], image: "assets/img/frisbee.webp", speak: "frisbee" },
+    { id: "q52", lesson: "4", mode: "mc", prompt: "Which word starts with gr?", answer: "green", options: ["green", "brown", "frog"] },
+    { id: "q53", lesson: "4", mode: "mc", prompt: "Which word starts with br?", answer: "brown", options: ["brown", "grass", "frisbee"] },
+    { id: "q54", lesson: "4", mode: "mc", prompt: "Which two words start with fr?", answer: "frog and frisbee", options: ["frog and frisbee", "frog and bread", "fries and grapes"], hint: "fr, fr" },
+    { id: "q55", lesson: "4", mode: "mc", prompt: "Which word starts like bread?", answer: "brush", options: ["brush", "grass", "frog"], hint: "br, br", image: "assets/img/bread.webp" },
+    { id: "q56", lesson: "4", mode: "blank", prompt: "You brush your hair with a ___. (bàn chải)", answer: "brush", image: "assets/img/brush.webp", accept: ["brush"] },
+    { id: "q57", lesson: "4", mode: "blank", prompt: "Let’s play with the ___! (đĩa bay)", answer: "frisbee", image: "assets/img/frisbee.webp", accept: ["frisbee"] },
+    { id: "q58", lesson: "4", mode: "blank", prompt: "The grass is ___. (a color)", answer: "green", accept: ["green"] },
+    { id: "q59", lesson: "4", mode: "scramble", prompt: "Put the words in order.", answer: "Play with a frisbee.", words: ["Play", "with", "a", "frisbee."] },
+    /* lesson 5 */
+    { id: "q60", lesson: "5", mode: "tf", prompt: "True or False: The cook has tomatoes.", passage: "Boy: Do you have tomatoes? Cook: No, sorry. We don’t have tomatoes now.", answer: "False", hint: "Read what the cook says." },
+    { id: "q61", lesson: "5", mode: "tf", prompt: "True or False: The cook has chicken.", passage: "Boy: Do you have chicken? Cook: No, we don’t have chicken. You’re too late.", answer: "False", hint: "Read what the cook says." },
+    { id: "q62", lesson: "5", mode: "tf", prompt: "True or False: The cook has lots of bananas.", passage: "Boy: Oh no! And my milkshake? Do you have bananas? Cook: Yes, we have lots of bananas.", answer: "True", hint: "Read what the cook says." },
+    { id: "q63", lesson: "5", mode: "mc", prompt: "Why don’t they have much food?", passage: "Boy: One pizza and one banana milkshake, please. Cook: Sorry, it’s late. We don’t have much food now.", answer: "It’s late.", options: ["It’s late.", "It’s cold.", "It’s free."], hint: "Sorry, it’s …" },
+    { id: "q64", lesson: "5", mode: "mc", prompt: "What pizza does the boy get?", passage: "Boy: Oh good! One banana milkshake and one banana pizza, please! Cook: A banana pizza?! Are you sure? Boy: Yes, please. Boy: Look! I have a banana pizza! It’s my new favorite!", answer: "a banana pizza", options: ["a banana pizza", "a chicken pizza", "a tomato pizza"], hint: "Look! I have a …" },
+    { id: "q65", lesson: "5", mode: "mc", prompt: "What drink does the boy want?", passage: "Boy: One pizza and one banana milkshake, please. Cook: Sorry, it’s late. We don’t have much food now.", answer: "a banana milkshake", options: ["a banana milkshake", "water", "orange juice"], hint: "Read what the boy says." },
+    { id: "q66", lesson: "5", mode: "mc", prompt: "Does the boy want a banana pizza?", passage: "Boy: Oh good! One banana milkshake and one banana pizza, please! Cook: A banana pizza?! Are you sure? Boy: Yes, please.", answer: "Yes, he does.", options: ["Yes, he does.", "No, he doesn’t.", "No, he wants chicken."], hint: "Yes, please." },
+    { id: "q67", lesson: "5", mode: "mc", prompt: "Does the boy like the banana pizza?", passage: "Boy: Look! I have a banana pizza! It’s my new favorite!", answer: "Yes. It’s his new favorite.", options: ["Yes. It’s his new favorite.", "No. He likes chicken.", "No. It’s too late."], hint: "Read the last sentence." },
+    { id: "q68", lesson: "5", mode: "blank", prompt: "We have lots ___ bananas.", answer: "of", accept: ["of"] },
+    { id: "q69", lesson: "5", mode: "blank", prompt: "One pizza and one banana milkshake, ___.", answer: "please", accept: ["please"] },
+    { id: "q70", lesson: "5", mode: "scramble", prompt: "Put the words in order.", answer: "Do you have tomatoes?", words: ["Do", "you", "have", "tomatoes?"] },
+    { id: "q71", lesson: "5", mode: "scramble", prompt: "Put the words in order.", answer: "We have lots of bananas.", words: ["We", "have", "lots", "of", "bananas."] },
+    { id: "q72", lesson: "5", mode: "mc", prompt: "What are these?", answer: "tomatoes", options: ["tomatoes", "bananas", "grapes"], image: "assets/img/tomatoes.webp" },
+    { id: "q73", lesson: "5", mode: "mc", prompt: "What are these?", answer: "bananas", options: ["bananas", "pears", "oranges"], image: "assets/img/bananas.webp" },
+    /* lesson 6 */
+    { id: "q74", lesson: "6", mode: "mc", prompt: "What are these?", answer: "apples", options: ["apples", "oranges", "figs"], image: "assets/img/apples.webp" },
+    { id: "q75", lesson: "6", mode: "mc", prompt: "What are these?", answer: "pears", options: ["pears", "apples", "grapes"], image: "assets/img/pears.webp" },
+    { id: "q76", lesson: "6", mode: "mc", prompt: "What are these?", answer: "figs", options: ["figs", "pears", "bananas"], image: "assets/img/figs.webp" },
+    { id: "q77", lesson: "6", mode: "mc", prompt: "What are these?", answer: "oranges", options: ["oranges", "pineapples", "apples"], image: "assets/img/oranges.webp" },
+    { id: "q78", lesson: "6", mode: "mc", prompt: "What are these?", answer: "pineapples", options: ["pineapples", "bananas", "pears"], image: "assets/img/pineapples.webp" },
+    { id: "q79", lesson: "6", mode: "mc", prompt: "Do you have apples? Yes, we ___.", answer: "do", options: ["do", "does", "have"] },
+    { id: "q80", lesson: "6", mode: "mc", prompt: "Do you have pineapples? No, we ___.", answer: "don’t", options: ["don’t", "doesn’t", "not"] },
+    { id: "q81", lesson: "6", mode: "mc", prompt: "Which one is a question?", answer: "Do you like figs?", options: ["Do you like figs?", "We like fruit.", "She has an orange."], hint: "Look at the end." },
+    { id: "q82", lesson: "6", mode: "mc", prompt: "Which one needs a full stop ( . )?", answer: "I can’t ride a horse", options: ["I can’t ride a horse", "Can you ride a bike", "Does he have an apple"], hint: "It is not a question." },
+    { id: "q83", lesson: "6", mode: "mc", prompt: "Which mark goes at the end? “Does he have an apple”", answer: "?", options: ["?", ".", ","], image: "assets/img/apples.webp" },
+    { id: "q84", lesson: "6", mode: "mc", prompt: "Which one is right?", answer: "We like fruit.", options: ["We like fruit.", "We like fruit?", "we like fruit."], hint: "It is not a question." },
+    { id: "q85", lesson: "6", mode: "mc", prompt: "Do you have a sandwich ___", answer: "?", options: ["?", "."], hint: "It is a question.", image: "assets/img/cheese-sandwich.webp" },
+    { id: "q86", lesson: "6", mode: "mc", prompt: "Yes, we do ___", answer: ".", options: [".", "?"], hint: "It is an answer." },
+    { id: "q87", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "Do you have oranges?", words: ["Do", "you", "have", "oranges?"] },
+    { id: "q88", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "Yes, we do.", words: ["Yes,", "we", "do."] },
+    /* mixed */
+    { id: "q89", lesson: "mix", mode: "mc", prompt: "Do you have pizza? Yes, I ___.", answer: "do", options: ["do", "does", "am"] },
+    { id: "q90", lesson: "mix", mode: "mc", prompt: "___ she have grapes?", answer: "Does", options: ["Does", "Do", "Is"] },
+    { id: "q91", lesson: "mix", mode: "mc", prompt: "Which number is the biggest?", answer: "one hundred", options: ["one hundred", "ninety", "sixty"] },
+    { id: "q92", lesson: "mix", mode: "mc", prompt: "Which food starts with br?", answer: "bread", options: ["bread", "grapes", "fries"] },
+    { id: "q93", lesson: "mix", mode: "mc", prompt: "What does the cook make at the end?", passage: "Boy: Oh good! One banana milkshake and one banana pizza, please! Cook: A banana pizza?! Are you sure? Boy: Yes, please. Boy: Look! I have a banana pizza! It’s my new favorite!", answer: "a banana pizza", options: ["a banana pizza", "a cheese sandwich", "a salad"], hint: "Look! I have a …" },
+    { id: "q94", lesson: "mix", mode: "scramble", prompt: "Put the words in order.", answer: "Does he have a sandwich?", words: ["Does", "he", "have", "a", "sandwich?"] },
+  ];
 
   window.PEA_UNIT = {
     meta: {
@@ -481,6 +490,6 @@
       how: "Answer a question to add a scoop.", finish: "Serve the sundae", cheerAll: "Super sundae!", cheerSome: "Nice try!",
     },
 
-    questions: Q,
+    questions: QUESTIONS,
   };
 })();

@@ -960,6 +960,9 @@ q('Who brings Max and Ryan home?','Ai đưa Max và Ryan về nhà?','Ryan’s b
 q('What keeps a boat from floating away?','Làm gì để thuyền không trôi đi?','Tie it up.','Stare at it.|Paint it blue.','Em cần một sợi dây.','Tie the boat to something secure.'),
 q('Which line is ready for your story?','Câu nào đã viết đúng để đưa vào truyện?','“Land!” shouted Max.','“Land”! shouted Max.|“Land! shouted Max.”','Dấu chấm than nằm bên trong ngoặc kép.','Only the spoken words and their punctuation go inside the quotation marks.')]];
 lessons.forEach((items,i)=>items.forEach((s,j)=>{s.id=i+'-'+j;s.lesson=i}));
+/* the story or listening text a question is about, shown with the question */
+const sourceOf={'What will each group paint?':'The club walls','Who wants to paint famous people?':'Three ideas','Where does Libby want to meet?':'A plan for tomorrow','Did the group agree on a design today?':'A plan for tomorrow','Look at our plan. What are we doing at 9:00?':'Saturday at the gallery','How do the cousins reach the island?':'Island Adventure','Why can’t they go home?':'The empty beach','What helps Ryan’s brother find the boys on the island?':'A familiar voice','What should the boys have done before taking the boat?':'Island Adventure','In the guide’s painting, what looks closest?':'The gallery guide','Why does the guide like the painting?':'The gallery guide','How long does the storm last?':'A storm at sea','What is the theme of the club mural?':'The club walls','Who brings Max and Ryan home?':'A familiar voice'};
+const sourceText=s=>{const from=sourceOf[s.en]&&lessons.flat().find(x=>x.title===sourceOf[s.en]&&(x.kind==='story'||x.kind==='listen'));return from?'<p class="example source">'+from.en+vi(from.vi)+'</p>':''};
 const bank=lessons.flat().filter(s=>s.kind==='quiz');
 const sentences=[
 ['We|are going to|paint|a mural.','Chúng mình dự định vẽ tranh tường.'],
@@ -1035,7 +1038,7 @@ function play(b,id){
 }
 function quiz(s){
  const over=correct||tries.length>=2;
- return (mode==='practice'&&s.en.includes('our plan')?'<p class="example">'+lessons[3][0].en+vi(lessons[3][0].vi)+'</p>':'')+'<p class="prompt">'+brushText(s.en)+vi(s.vi)+'</p><div class="choices">'+selection.map((c,i)=>{
+ return sourceText(s)+'<p class="prompt">'+brushText(s.en)+vi(s.vi)+'</p><div class="choices">'+selection.map((c,i)=>{
  const wrong=tries.includes(c),good=over&&c===s.ans;
  return btn('answer:'+i,'<b>'+(good?'✓':wrong?'×':'ABC'[i])+'</b><span>'+c+'</span>','choice '+(good?'yes':wrong?'no':''),over||wrong?'disabled':'')
  }).join('')+'</div><div role="status" class="feedback '+(correct?'good':'')+'">'+(over?(correct?'Well done! ':'Answer: '+s.ans+' — ')+s.why+vi(s.hint):tries.length?'Try again. '+vi(s.hint,true):'')+'</div>';
@@ -1354,7 +1357,7 @@ function promptTask(){
 function checkMarkup(s,j){
  const r=answering[s.id]??={options:shuffle(s.options),guesses:[]};
  const over=r.good||r.guesses.length>=2;
- return '<div class="qhead"><span>'+(j+1)+'</span><p>'+brushText(s.en)+vi(s.vi)+'</p>'+aud(s.id)+'</div><div class="choices">'+r.options.map((w,k)=>{
+ return '<div class="qhead"><span>'+(j+1)+'</span><p>'+brushText(s.en)+vi(s.vi)+'</p>'+aud(s.id)+'</div>'+sourceText(s)+'<div class="choices">'+r.options.map((w,k)=>{
  const hit=over&&w===s.ans,wrong=r.guesses.includes(w);
  return make('check:'+j+':'+k,'<b>'+(hit?'✓':wrong?'×':'ABC'[k])+'</b><span>'+w+'</span>','choice '+(hit?'yes':wrong?'no':''),over||wrong?'disabled':'');
  }).join('')+'</div><div class="feedback '+(r.good?'good':'')+'" aria-live="polite">'+(over?(r.good?'Well done! ':s.ans+' — ')+s.why+vi(s.hint):r.guesses.length?'Try again.'+vi(s.hint,true):'')+'</div>';
@@ -1439,7 +1442,7 @@ function drill(){
  return host('Color cup',scores+'<h2>'+(wins.length===1?wins[0]+' wins!':'Tie! '+wins.join(' & '))+'</h2>'+make('newTeam','Play again','primary'));
  }
  const s=deck[round];
- host('Color cup',scores+'<strong>'+names[active]+'’s turn · '+(round+1)+' / '+deck.length+'</strong>'+(s.en.includes('our plan')?'<p>'+lessons[3][0].en+vi(lessons[3][0].vi)+'</p>':'')+(s.en.includes('guide')?aud(lessons[5].find(z=>z.kind==='listen').id,'Play passage'):'')+'<p>'+brushText(s.en)+vi(s.vi)+'</p><div class="choices">'+s.options.map((w,j)=>make('teamAnswer:'+j,'<b>'+'ABC'[j]+'</b><span>'+w+'</span>','choice '+(selected<0?'':w===s.ans?'yes':selected===j?'no':''),selected<0?'':'disabled')).join('')+'</div>'+(selected<0?'':'<div role="status">'+(s.options[selected]===s.ans?'One point! ':'')+s.why+vi(s.hint)+'</div>'+make('nextTeam',round===deck.length-1?'Results':'Next team ›','chip navy')));
+ host('Color cup',scores+'<strong>'+names[active]+'’s turn · '+(round+1)+' / '+deck.length+'</strong>'+sourceText(s)+(s.en.includes('guide')?aud(lessons[5].find(z=>z.kind==='listen').id,'Play passage'):'')+'<p>'+brushText(s.en)+vi(s.vi)+'</p><div class="choices">'+s.options.map((w,j)=>make('teamAnswer:'+j,'<b>'+'ABC'[j]+'</b><span>'+w+'</span>','choice '+(selected<0?'':w===s.ans?'yes':selected===j?'no':''),selected<0?'':'disabled')).join('')+'</div>'+(selected<0?'':'<div role="status">'+(s.options[selected]===s.ans?'One point! ':'')+s.why+vi(s.hint)+'</div>'+make('nextTeam',round===deck.length-1?'Results':'Next team ›','chip navy')));
 }
 document.addEventListener('submit',e=>{
  if(!e.target.matches('.spellForm'))return;
@@ -1559,7 +1562,7 @@ function deckGo(delta){atDeck(lessonStart(idx)+pos+delta)}
 function deckContent(s){
  if(s.kind==='quiz'){
  const attempted=deckAnswer>=0;
- return '<div class="quizMark">Quick check '+(sets('quiz').findIndex(q=>q.id===s.id)+1)+' / '+sets('quiz').length+'</div><h2 class="deckQuestion">'+s.en+'</h2>'+vi(s.vi)+(coverChoices?'':'<div class="choices">'+selection.map((w,j)=>{
+ return '<div class="quizMark">Quick check '+(sets('quiz').findIndex(q=>q.id===s.id)+1)+' / '+sets('quiz').length+'</div>'+sourceText(s)+'<h2 class="deckQuestion">'+s.en+'</h2>'+vi(s.vi)+(coverChoices?'':'<div class="choices">'+selection.map((w,j)=>{
  const good=(deckReveal||deckAnswer===j)&&w===s.ans,bad=deckAnswer===j&&!good;
  return make('guess:'+j,'<b>'+(good?'✓':bad?'×':'ABC'[j])+'</b><span>'+w+'</span>','choice '+(good?'yes':bad?'no':''),'aria-pressed="'+(deckAnswer===j)+'"')
  }).join('')+'</div><p role="status" class="deckFeedback">'+(deckReveal||selection[deckAnswer]===s.ans?s.why+vi(s.hint):attempted?'Try again.'+vi(s.hint,true):'')+'</p>');

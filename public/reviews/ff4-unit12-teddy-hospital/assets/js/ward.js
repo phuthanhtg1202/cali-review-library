@@ -42,7 +42,7 @@
       <p class="q-tools"><button type="button" data-check-tiles>Check${vi("Kiểm tra")}</button> <button type="button" data-clear>Clear${vi("Xóa")}</button></p>`;
     else body = `<p class="type"><input type="text" autocomplete="off" aria-label="Your answer" data-type> <button type="button" data-check-type>Check${vi("Kiểm tra")}</button></p>`;
     return `<div class="q" data-q="${esc(q.id)}">${q.image ? `<img src="${q.image}" alt="">` : ""}
-      <div class="q-main"><p class="q-prompt">${esc(nice(q.prompt))}</p>${q.passage ? `<details class="q-pass"><summary>Read the text${vi("Đọc bài")}</summary><p>${esc(nice(q.passage))}</p></details>` : ""}${body}
+      <div class="q-main">${q.passage ? `<blockquote>${esc(nice(q.passage))}</blockquote>` : ""}<p class="q-prompt">${esc(nice(q.prompt))}</p>${body}
       <p class="fb" aria-live="polite"></p></div></div>`;
   }
 

@@ -325,99 +325,95 @@
     },
   ];
 
-  /* ---------- questions ---------- */
-  const Q = [];
-  const add = (lesson, mode, prompt, answer, extra = {}) => { const n = Q.filter((q) => q.lesson === lesson).length + 1; Q.push({ id: `${lesson === "mix" ? "mix" : `l${lesson}`}-${String(n).padStart(2, "0")}`, lesson, mode, prompt, answer, ...extra }); };
-  const mc = (l, p, a, others, image, hint) => add(l, "mc", p, a, { options: [a, ...others], ...(image ? { image: img(image) } : {}), ...(hint ? { hint } : {}) });
-  const tf = (l, p, a, image) => add(l, "tf", `True or False: ${p}`, a ? "True" : "False", image ? { image: img(image) } : {});
-  const blank = (l, p, a, image, accept) => add(l, "blank", p, a, { ...(image ? { image: img(image) } : {}), ...(accept ? { accept } : {}) });
-  const sc = (l, s) => add(l, "scramble", "Put the words in order.", s, { words: s.split(" ") });
-
-  mc("1", "You paint with this. It has soft hair.", "paintbrush", ["calculator", "dictionary"], "paintbrush");
-  mc("1", "You use this to find a word.", "dictionary", ["apron", "lunchbox"], "dictionary");
-  mc("1", "Your food is in this.", "lunchbox", ["backpack", "paint"], "lunchbox");
-  mc("1", "You wear this when you paint.", "apron", ["calculator", "paint"], "apron");
-  mc("1", "You use this in maths.", "calculator", ["paintbrush", "apron"], "calculator");
-  mc("1", "You wear these for sport.", "P.E. clothes", ["a backpack", "a dictionary"], "pe-clothes");
-  tf("1", "Poppy wore her apron.", false, "story-2");
-  tf("1", "Poppy used her new calculator.", true, "story-3");
-  tf("1", "Max had Poppy’s lunchbox.", true, "story-6");
-  blank("1", "I put my books in my ___. (ba lô)", "backpack", "backpack");
-  blank("1", "Did you have a good day? Yes, I ___.", "did", "story-1");
-  sc("1", "Did you have a good day?");
-
-  mc("2", "___ you play football?", "Did", ["Do you did", "Was"], "play-football", "The past question word.");
-  mc("2", "Did you ___ a book?", "read", ["reads", "reading"], "read-book");
-  mc("2", "Did she draw a picture? Yes, ___.", "she did", ["she does", "she was"], "draw-picture");
-  mc("2", "Did you ride a bike? No, ___.", "I didn’t", ["I don’t", "I not"], "ride-bike");
-  mc("2", "Did he ___ lunch?", "eat", ["ate", "eating"], "eat-lunch");
-  tf("2", "“Did you played football?” is correct.", false);
-  tf("2", "“No, I didn’t.” is a short answer.", true);
-  blank("2", "Did you do maths? Yes, I ___.", "did", "do-maths");
-  blank("2", "Did you see Tom? No, I ___.", "didn’t", "story-1", ["didn’t", "didn't", "did not"]);
-  sc("2", "Did you play football?");
-  sc("2", "Did she ride a bike?");
-  sc("2", "No, I didn’t.");
-
-  mc("3", "___ did you paint? In the art room.", "Where", ["What", "When"], "art-room");
-  mc("3", "___ did you read? At lunchtime.", "When", ["What", "Where"], "lunchtime");
-  mc("3", "___ did you do? I played football.", "What", ["Where", "When"], "playground");
-  mc("3", "Where did you read a book?", "In the library.", ["At lunchtime.", "I read it."], "library");
-  mc("3", "When did you play?", "In the afternoon.", ["In the playground.", "Yes, I did."], "afternoon");
-  mc("3", "What did you ___?", "do", ["did", "does"], "morning");
-  tf("3", "“When” asks about time.", true);
-  tf("3", "“Where did you paint?” asks about a thing.", false);
-  blank("3", "___ did you go? I went to the library.", "Where", "library");
-  blank("3", "What did you do? I ___ a picture. (paint)", "painted", "art-room");
-  sc("3", "What did you do?");
-  sc("3", "Where did you read your book?");
-
-  mc("4", "Which word has oo?", "moon", ["blue", "tune"], "moon");
-  mc("4", "Which word has ue?", "glue", ["boot", "tube"], "glue");
-  mc("4", "Which word has u_e?", "tune", ["moon", "blue"], "tune");
-  mc("4", "Which word is a colour?", "blue", ["glue", "boot"], "blue");
-  mc("4", "Which word does NOT have a long u?", "bus", ["boot", "tube"]);
-  mc("4", "You wear it on your foot.", "boot", ["tube", "tune"], "boot");
-  tf("4", "In “tube”, the e is silent.", true, "tube");
-  tf("4", "“Moon” has a short u.", false, "moon");
-  blank("4", "gl___ (keo dán): write two letters.", "ue", "glue", ["ue", "glue"]);
-  blank("4", "m___n (mặt trăng): write two letters.", "oo", "moon", ["oo", "moon"]);
-  blank("4", "The paint is in a ___. (tuýp)", "tube", "tube");
-  sc("4", "My boot is blue.");
-
-  mc("5", "You sleep inside this.", "tent", ["frying pan", "rope"], "tent");
-  mc("5", "You use it to see at night.", "flashlight", ["matches", "rope"], "flashlight");
-  mc("5", "Dad cooked eggs in a ___.", "frying pan", ["sleeping bag", "flashlight"], "frying-pan");
-  mc("5", "Where did Ben’s family put the tent?", "near the river", ["near the school", "in the garden"], "read-2");
-  mc("5", "Who did Ben go camping with?", "his family", ["his class", "his dog"], "read-1");
-  mc("5", "What made the noise at night?", "a frog", ["a bear", "Ben’s dad"], "read-4");
-  tf("5", "Ben slept very well.", false, "read-4");
-  tf("5", "Ben’s dad cooked eggs.", true, "read-3");
-  blank("5", "We took a tent. take → ___", "took", "read-1");
-  blank("5", "I ___ touch the matches. (không)", "didn’t", "matches", ["didn’t", "didn't", "did not"]);
-  sc("5", "Where did you put the tent?");
-  sc("5", "We put it near the river.");
-
-  mc("6", "Which word starts a story?", "First", ["Finally", "After that"], "ev-tent");
-  mc("6", "Which word ends a story?", "Finally", ["First", "Then"], "ev-sleep");
-  mc("6", "What did Sam do on Monday?", "He did P.E.", ["He painted.", "He played football."], "week-pe");
-  mc("6", "What did Sam do on Tuesday?", "He painted a picture.", ["He did P.E.", "He went to the library."], "week-paint");
-  mc("6", "When did Sam go to the library?", "On Wednesday.", ["On Monday.", "On Thursday."], "week-library");
-  mc("6", "What did Sam do on Thursday?", "He played football.", ["He read a book.", "He cooked."], "week-football");
-  tf("6", "“Next” and “then” are for the middle.", true);
-  tf("6", "Sam painted on Monday.", false, "week-paint");
-  blank("6", "___, we put up the tent. (đầu tiên)", "First", "ev-tent");
-  blank("6", "After ___, we sang songs.", "that", "ev-songs");
-  sc("6", "First, we put up the tent.");
-  sc("6", "Finally, we went to sleep.");
-
-  mc("mix", "Did you wear your ___ when you painted?", "apron", ["tent", "rope"], "apron");
-  mc("mix", "Where did you put your ___? In the tent.", "sleeping bag", ["moon", "morning"], "sleeping-bag");
-  mc("mix", "___ did you use your flashlight? At night.", "When", ["Where", "What"], "flashlight");
-  tf("mix", "After “did”, we use the base verb.", true);
-  sc("mix", "Did you have a good day at school?");
-
   const item = ([word, vi, image]) => ({ word, vi, image: img(image) });
+
+  /* ---------- questions: one per line. Any question about a reading or a story carries its text in `passage` ---------- */
+  const QUESTIONS = [
+    /* lesson 1 */
+    { id: "l1-01", lesson: "1", mode: "mc", prompt: "You paint with this. It has soft hair.", answer: "paintbrush", options: ["paintbrush", "calculator", "dictionary"], image: "assets/img/paintbrush.webp" },
+    { id: "l1-02", lesson: "1", mode: "mc", prompt: "You use this to find a word.", answer: "dictionary", options: ["dictionary", "apron", "lunchbox"], image: "assets/img/dictionary.webp" },
+    { id: "l1-03", lesson: "1", mode: "mc", prompt: "Your food is in this.", answer: "lunchbox", options: ["lunchbox", "backpack", "paint"], image: "assets/img/lunchbox.webp" },
+    { id: "l1-04", lesson: "1", mode: "mc", prompt: "You wear this when you paint.", answer: "apron", options: ["apron", "calculator", "paint"], image: "assets/img/apron.webp" },
+    { id: "l1-05", lesson: "1", mode: "mc", prompt: "You use this in maths.", answer: "calculator", options: ["calculator", "paintbrush", "apron"], image: "assets/img/calculator.webp" },
+    { id: "l1-06", lesson: "1", mode: "mc", prompt: "You wear these for sport.", answer: "P.E. clothes", options: ["P.E. clothes", "a backpack", "a dictionary"], image: "assets/img/pe-clothes.webp" },
+    { id: "l1-07", lesson: "1", mode: "tf", prompt: "True or False: Poppy wore her apron.", passage: "Poppy: We painted big pictures. Mum: Did you wear your apron? Poppy: No, I didn’t. Look at my T-shirt!", answer: "False", hint: "Did you wear your apron?" },
+    { id: "l1-08", lesson: "1", mode: "mc", prompt: "What did Poppy use in maths?", passage: "Mum: What did you do after lunch? Poppy: We did maths. I used my new calculator.", answer: "her calculator", options: ["her calculator", "her dictionary", "her paintbrush"], hint: "I used my new …" },
+    { id: "l1-09", lesson: "1", mode: "mc", prompt: "Who had Poppy’s lunchbox?", passage: "Mum: Where is your lunchbox? Poppy: Oh no! It isn’t in my backpack! Max: Poppy! Wait! Here’s your lunchbox! Poppy: Thank you, Max! Now it’s a very good day.", answer: "Max", options: ["Max", "Mum", "Poppy"], hint: "Read the text again." },
+    { id: "l1-10", lesson: "1", mode: "blank", prompt: "I put my books in my ___. (ba lô)", answer: "backpack", image: "assets/img/backpack.webp" },
+    { id: "l1-11", lesson: "1", mode: "blank", prompt: "Did you have a good day? Yes, I ___.", answer: "did", image: "assets/img/story-1.webp" },
+    { id: "l1-12", lesson: "1", mode: "scramble", prompt: "Put the words in order.", answer: "Did you have a good day?", words: ["Did", "you", "have", "a", "good", "day?"] },
+    /* lesson 2 */
+    { id: "l2-01", lesson: "2", mode: "mc", prompt: "___ you play football?", answer: "Did", options: ["Did", "Do you did", "Was"], image: "assets/img/play-football.webp", hint: "The past question word." },
+    { id: "l2-02", lesson: "2", mode: "mc", prompt: "Did you ___ a book?", answer: "read", options: ["read", "reads", "reading"], image: "assets/img/read-book.webp" },
+    { id: "l2-03", lesson: "2", mode: "mc", prompt: "Did she draw a picture? Yes, ___.", answer: "she did", options: ["she did", "she does", "she was"], image: "assets/img/draw-picture.webp" },
+    { id: "l2-04", lesson: "2", mode: "mc", prompt: "Did you ride a bike? No, ___.", answer: "I didn’t", options: ["I didn’t", "I don’t", "I not"], image: "assets/img/ride-bike.webp" },
+    { id: "l2-05", lesson: "2", mode: "mc", prompt: "Did he ___ lunch?", answer: "eat", options: ["eat", "ate", "eating"], image: "assets/img/eat-lunch.webp" },
+    { id: "l2-06", lesson: "2", mode: "mc", prompt: "Which one is right?", answer: "Did you play football?", options: ["Did you play football?", "Did you played football?", "Did you playing football?"], hint: "Did + play", image: "assets/img/play-football.webp" },
+    { id: "l2-07", lesson: "2", mode: "mc", prompt: "Did you read a book?", answer: "No, I didn’t.", options: ["No, I didn’t.", "No, I don’t.", "No, I wasn’t."], hint: "Did …? → didn’t", image: "assets/img/read-book.webp" },
+    { id: "l2-08", lesson: "2", mode: "blank", prompt: "Did you do maths? Yes, I ___.", answer: "did", image: "assets/img/do-maths.webp" },
+    { id: "l2-09", lesson: "2", mode: "blank", prompt: "Did you see Tom? No, I ___.", answer: "didn’t", image: "assets/img/story-1.webp", accept: ["didn’t", "didn't", "did not"] },
+    { id: "l2-10", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "Did you play football?", words: ["Did", "you", "play", "football?"] },
+    { id: "l2-11", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "Did she ride a bike?", words: ["Did", "she", "ride", "a", "bike?"] },
+    { id: "l2-12", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "No, I didn’t.", words: ["No,", "I", "didn’t."] },
+    /* lesson 3 */
+    { id: "l3-01", lesson: "3", mode: "mc", prompt: "___ did you paint? In the art room.", answer: "Where", options: ["Where", "What", "When"], image: "assets/img/art-room.webp" },
+    { id: "l3-02", lesson: "3", mode: "mc", prompt: "___ did you read? At lunchtime.", answer: "When", options: ["When", "What", "Where"], image: "assets/img/lunchtime.webp" },
+    { id: "l3-03", lesson: "3", mode: "mc", prompt: "___ did you do? I played football.", answer: "What", options: ["What", "Where", "When"], image: "assets/img/playground.webp" },
+    { id: "l3-04", lesson: "3", mode: "mc", prompt: "Where did you read a book?", answer: "In the library.", options: ["In the library.", "At lunchtime.", "I read it."], image: "assets/img/library.webp" },
+    { id: "l3-05", lesson: "3", mode: "mc", prompt: "When did you play?", answer: "In the afternoon.", options: ["In the afternoon.", "In the playground.", "Yes, I did."], image: "assets/img/afternoon.webp" },
+    { id: "l3-06", lesson: "3", mode: "mc", prompt: "What did you ___?", answer: "do", options: ["do", "did", "does"], image: "assets/img/morning.webp" },
+    { id: "l3-07", lesson: "3", mode: "mc", prompt: "___ did you eat lunch? At twelve o’clock.", answer: "When", options: ["When", "Where", "Who"], image: "assets/img/lunchtime.webp" },
+    { id: "l3-08", lesson: "3", mode: "mc", prompt: "___ did you play? In the playground.", answer: "Where", options: ["Where", "When", "What"], image: "assets/img/playground.webp" },
+    { id: "l3-09", lesson: "3", mode: "blank", prompt: "___ did you go? I went to the library.", answer: "Where", image: "assets/img/library.webp" },
+    { id: "l3-10", lesson: "3", mode: "blank", prompt: "What did you do? I ___ a picture. (paint)", answer: "painted", image: "assets/img/art-room.webp" },
+    { id: "l3-11", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "What did you do?", words: ["What", "did", "you", "do?"] },
+    { id: "l3-12", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "Where did you read your book?", words: ["Where", "did", "you", "read", "your", "book?"] },
+    /* lesson 4 */
+    { id: "l4-01", lesson: "4", mode: "mc", prompt: "Which word has oo?", answer: "moon", options: ["moon", "blue", "tune"], image: "assets/img/moon.webp" },
+    { id: "l4-02", lesson: "4", mode: "mc", prompt: "Which word has ue?", answer: "glue", options: ["glue", "boot", "tube"], image: "assets/img/glue.webp" },
+    { id: "l4-03", lesson: "4", mode: "mc", prompt: "Which word has u_e?", answer: "tune", options: ["tune", "moon", "blue"], image: "assets/img/tune.webp" },
+    { id: "l4-04", lesson: "4", mode: "mc", prompt: "Which word is a colour?", answer: "blue", options: ["blue", "glue", "boot"], image: "assets/img/blue.webp" },
+    { id: "l4-05", lesson: "4", mode: "mc", prompt: "Which word does NOT have a long u?", answer: "bus", options: ["bus", "boot", "tube"] },
+    { id: "l4-06", lesson: "4", mode: "mc", prompt: "You wear it on your foot.", answer: "boot", options: ["boot", "tube", "tune"], image: "assets/img/boot.webp" },
+    { id: "l4-07", lesson: "4", mode: "mc", prompt: "Which letter is quiet in “tube”?", answer: "e", options: ["e", "t", "u"], image: "assets/img/tube.webp", hint: "We don’t say it." },
+    { id: "l4-08", lesson: "4", mode: "mc", prompt: "Which word has the same sound as moon?", answer: "blue", options: ["blue", "bus", "book"], image: "assets/img/moon.webp" },
+    { id: "l4-09", lesson: "4", mode: "blank", prompt: "Stick the paper with ___. (keo dán)", answer: "glue", image: "assets/img/glue.webp", accept: ["glue"] },
+    { id: "l4-10", lesson: "4", mode: "blank", prompt: "We can see the ___ at night. (mặt trăng)", answer: "moon", image: "assets/img/moon.webp", accept: ["moon"] },
+    { id: "l4-11", lesson: "4", mode: "blank", prompt: "The paint is in a ___. (tuýp)", answer: "tube", image: "assets/img/tube.webp" },
+    { id: "l4-12", lesson: "4", mode: "scramble", prompt: "Put the words in order.", answer: "My boot is blue.", words: ["My", "boot", "is", "blue."] },
+    /* lesson 5 */
+    { id: "l5-01", lesson: "5", mode: "mc", prompt: "You sleep inside this.", answer: "tent", options: ["tent", "frying pan", "rope"], image: "assets/img/tent.webp" },
+    { id: "l5-02", lesson: "5", mode: "mc", prompt: "You use it to see at night.", answer: "flashlight", options: ["flashlight", "matches", "rope"], image: "assets/img/flashlight.webp" },
+    { id: "l5-03", lesson: "5", mode: "mc", prompt: "What did Dad cook in the frying pan?", passage: "Dad cooked eggs in a frying pan. He lit the fire with matches. I didn’t touch the matches.", answer: "eggs", options: ["eggs", "fish", "soup"], hint: "Read the first sentence." },
+    { id: "l5-04", lesson: "5", mode: "mc", prompt: "Where did Ben’s family put the tent?", passage: "We put it near the river, under a tall tree.", answer: "near the river", options: ["near the river", "near the school", "in the garden"], hint: "Read the first words." },
+    { id: "l5-05", lesson: "5", mode: "mc", prompt: "Who did Ben go camping with?", passage: "Did you go camping, Ben? — Yes, I did. I went with my family. We took a big tent, two sleeping bags and a rope.", answer: "his family", options: ["his family", "his class", "his dog"], hint: "I went with …" },
+    { id: "l5-06", lesson: "5", mode: "mc", prompt: "What made the noise at night?", passage: "No, I didn’t! I heard a noise at night. I used my flashlight. It was only a frog!", answer: "a frog", options: ["a frog", "a bear", "Ben’s dad"] },
+    { id: "l5-07", lesson: "5", mode: "tf", prompt: "True or False: Ben slept very well.", passage: "Did you sleep well, Ben? — No, I didn’t! I heard a noise at night. I used my flashlight. It was only a frog!", answer: "False", hint: "Read Ben’s first words." },
+    { id: "l5-08", lesson: "5", mode: "mc", prompt: "Who lit the fire?", passage: "Dad cooked eggs in a frying pan. He lit the fire with matches. I didn’t touch the matches.", answer: "Dad", options: ["Dad", "Ben", "Mum"], hint: "He lit the fire …" },
+    { id: "l5-09", lesson: "5", mode: "blank", prompt: "Last week we ___ a tent to the camp. (take)", answer: "took", image: "assets/img/tent.webp", accept: ["took"], hint: "take → t…k" },
+    { id: "l5-10", lesson: "5", mode: "blank", prompt: "I ___ touch the matches. (không)", answer: "didn’t", image: "assets/img/matches.webp", accept: ["didn’t", "didn't", "did not"] },
+    { id: "l5-11", lesson: "5", mode: "scramble", prompt: "Put the words in order.", answer: "Where did you put the tent?", words: ["Where", "did", "you", "put", "the", "tent?"] },
+    { id: "l5-12", lesson: "5", mode: "scramble", prompt: "Put the words in order.", answer: "We put it near the river.", words: ["We", "put", "it", "near", "the", "river."] },
+    /* lesson 6 */
+    { id: "l6-01", lesson: "6", mode: "mc", prompt: "Which word starts a story?", answer: "First", options: ["First", "Finally", "After that"], image: "assets/img/ev-tent.webp" },
+    { id: "l6-02", lesson: "6", mode: "mc", prompt: "Which word ends a story?", answer: "Finally", options: ["Finally", "First", "Then"], image: "assets/img/ev-sleep.webp" },
+    { id: "l6-03", lesson: "6", mode: "mc", prompt: "What did Sam do on Monday?", passage: "On Monday, I did P.E. On Tuesday, I painted a picture. On Wednesday, I went to the library. On Thursday, I played football.", answer: "He did P.E.", options: ["He did P.E.", "He painted.", "He played football."], hint: "Find Monday." },
+    { id: "l6-04", lesson: "6", mode: "mc", prompt: "What did Sam do on Tuesday?", passage: "On Monday, I did P.E. On Tuesday, I painted a picture. On Wednesday, I went to the library. On Thursday, I played football.", answer: "He painted a picture.", options: ["He painted a picture.", "He did P.E.", "He went to the library."], hint: "Find Tuesday." },
+    { id: "l6-05", lesson: "6", mode: "mc", prompt: "When did Sam go to the library?", passage: "On Monday, I did P.E. On Tuesday, I painted a picture. On Wednesday, I went to the library. On Thursday, I played football.", answer: "On Wednesday.", options: ["On Wednesday.", "On Monday.", "On Thursday."], hint: "Find the word library." },
+    { id: "l6-06", lesson: "6", mode: "mc", prompt: "When did Sam play football?", passage: "On Monday, I did P.E. On Tuesday, I painted a picture. On Wednesday, I went to the library. On Thursday, I played football.", answer: "On Thursday.", options: ["On Thursday.", "On Tuesday.", "On Monday."], hint: "Find the word football." },
+    { id: "l6-07", lesson: "6", mode: "mc", prompt: "First, we put up the tent. ___, we cooked dinner. Finally, we went to sleep.", answer: "Then", options: ["Then", "First", "Yesterday"], hint: "the middle" },
+    { id: "l6-08", lesson: "6", mode: "mc", prompt: "First, we put up the tent. What did they do last?", passage: "First, we put up the tent. After that, we sang songs. Finally, we went to sleep.", answer: "They went to sleep.", options: ["They went to sleep.", "They put up the tent.", "They sang songs."], image: "assets/img/week-paint.webp", hint: "Finally = last" },
+    { id: "l6-09", lesson: "6", mode: "blank", prompt: "___, we put up the tent. (đầu tiên)", answer: "First", image: "assets/img/ev-tent.webp" },
+    { id: "l6-10", lesson: "6", mode: "blank", prompt: "After ___, we sang songs.", answer: "that", image: "assets/img/ev-songs.webp" },
+    { id: "l6-11", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "First, we put up the tent.", words: ["First,", "we", "put", "up", "the", "tent."] },
+    { id: "l6-12", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "Finally, we went to sleep.", words: ["Finally,", "we", "went", "to", "sleep."] },
+    /* mixed */
+    { id: "mix-01", lesson: "mix", mode: "mc", prompt: "Did you wear your ___ when you painted?", answer: "apron", options: ["apron", "tent", "rope"], image: "assets/img/apron.webp" },
+    { id: "mix-02", lesson: "mix", mode: "mc", prompt: "Where did you put your ___? In the tent.", answer: "sleeping bag", options: ["sleeping bag", "moon", "morning"], image: "assets/img/sleeping-bag.webp" },
+    { id: "mix-03", lesson: "mix", mode: "mc", prompt: "___ did you use your flashlight? At night.", answer: "When", options: ["When", "Where", "What"], image: "assets/img/flashlight.webp" },
+    { id: "mix-04", lesson: "mix", mode: "mc", prompt: "Did you ___ your apron?", answer: "wear", options: ["wear", "wore", "wearing"], image: "assets/img/apron.webp" },
+    { id: "mix-05", lesson: "mix", mode: "scramble", prompt: "Put the words in order.", answer: "Did you have a good day at school?", words: ["Did", "you", "have", "a", "good", "day", "at", "school?"] },
+  ];
 
   window.PEA_UNIT = {
     meta: { id: "ff3-unit14-camp-journal", title: "Camp Journal", titleWords: ["Camp", "Journal"], course: "Family and Friends 3, Unit 14", home: "https://pea-review-library.phuthanhtg1202.workers.dev/" },
@@ -456,6 +452,6 @@
       how: "Answer a question to stick one snapshot in.", howVi: "Trả lời đúng để dán một ảnh.",
       some: "Keep going!", someVi: "Tiếp tục nhé!", finish: "Finish", cheerAll: "Well done!", cheerSome: "Good work!",
     },
-    questions: Q,
+    questions: QUESTIONS,
   };
 })();

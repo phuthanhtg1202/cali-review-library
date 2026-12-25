@@ -399,126 +399,113 @@
     },
   ];
 
-  /* ---------- questions ---------- */
-  const questions = [];
-  const mc = (lesson, prompt, answer, others, extra = {}) => questions.push({ lesson, mode: "mc", prompt, answer, options: [answer, ...others], ...extra });
-  const tf = (lesson, prompt, answer, extra = {}) => questions.push({ lesson, mode: "tf", prompt: `True or False: ${prompt}`, answer: answer ? "True" : "False", ...extra });
-  const bl = (lesson, prompt, answer, extra = {}) => questions.push({ lesson, mode: "blank", prompt, answer, ...extra });
-  const sc = (lesson, answer, extra = {}) => questions.push({ lesson, mode: "scramble", prompt: "Put the words in order.", answer, words: answer.split(" "), ...extra });
-  const P = (name) => ({ image: img(name) });
-
-  /* 1 */
-  mc("1", "Which word is this?", "laugh", ["start", "live", "use"], P("laugh"));
-  mc("1", "Which word is this?", "start", ["finish", "hate", "want"], P("start"));
-  mc("1", "Which word means “ghét”?", "hate", ["love", "want", "use"]);
-  mc("1", "Which word means “làm xong, kết thúc”?", "finish", ["start", "laugh", "live"]);
-  mc("1", "I ___ in a small house.", "live", ["lives", "living", "to live"], P("live"));
-  mc("1", "We ___ a pencil to draw.", "use", ["uses", "using", "to use"], P("use"));
-  mc("1", "Max says, “Yuck! I ___ beans.”", "hate", ["love", "live", "laugh"], P("hate"));
-  mc("1", "I’m hungry. I ___ some soup.", "want", ["wants", "wanting", "to want"], P("want"));
-  tf("1", "The Ancient Mayans used pictures to write.", true, P("story-1"));
-  tf("1", "Amy, Max and Holly cooked a pizza.", false, P("story-4"));
-  tf("1", "In the end, Max loved the soup.", true, P("story-5"));
-  bl("1", "He ___ beans. (hate)", "hates", { hint: "he + verb + s" });
-  bl("1", "I ___ to know more. (want)", "want");
-  sc("1", "I love corn soup.");
-  sc("1", "I want to know more.");
-
-  /* 2 */
-  mc("2", "They ___ 5,000 years ago.", "lived", ["live", "lives", "living"], P("live"));
-  mc("2", "Yesterday the men ___ in the fields.", "worked", ["work", "works", "working"], P("work"));
-  mc("2", "They didn’t ___ in apartments.", "live", ["lived", "lives", "living"], P("apartment"));
-  mc("2", "A long time ago, they ___ watch TV.", "didn’t", ["don’t", "aren’t", "wasn’t"], P("watch"));
-  mc("2", "The past of “love” is …", "loved", ["loveed", "lovd", "loving"], P("love"));
-  mc("2", "The past of “use” is …", "used", ["useed", "usied", "using"], P("use"));
-  mc("2", "Which one is “a long time ago”?", "ngày xưa", ["ngày mai", "hôm nay", "tối nay"], P("long-ago"));
-  tf("2", "“They didn’t cooked” is correct.", false, P("cook"));
-  tf("2", "“didn’t” means “did not”.", true);
-  bl("2", "The children ___ ball yesterday. (play)", "played", P("play"));
-  bl("2", "The women ___ soup yesterday. (cook)", "cooked", P("cook"));
-  bl("2", "They didn’t ___ TV. (watch)", "watch", P("watch"));
-  bl("2", "did not = ___", "didn’t", { accept: ["didn't", "didn’t"] });
-  sc("2", "They lived a long time ago.");
-  sc("2", "They didn’t live in apartments.");
-
-  /* 3 */
-  mc("3", "Yesterday I ___ soccer.", "played", ["play", "plays", "playing"], P("play"));
-  mc("3", "I ___ cook yesterday.", "didn’t", ["don’t", "not", "isn’t"], P("cook"));
-  mc("3", "I danced, ___ I didn’t sing.", "but", ["and", "so", "because"], P("dance"));
-  mc("3", "Which word is this?", "balloon", ["present", "birthday", "song"], P("balloon"));
-  mc("3", "Which word is this?", "present", ["party", "balloon", "song"], P("present"));
-  mc("3", "We ___ a birthday song yesterday.", "sang", ["sing", "sings", "singing"], P("song"));
-  tf("3", "In the song, the child played with friends all day.", true, P("party"));
-  tf("3", "In the song, the child cooked dinner.", false, P("cook"));
-  tf("3", "“I didn’t played” is correct.", false);
-  bl("3", "I ___ TV last night. (watch)", "watched", P("watch"));
-  bl("3", "We ___ all day. (dance)", "danced", P("dance"));
-  bl("3", "I didn’t ___ my mom. (help)", "help");
-  sc("3", "I played soccer yesterday.");
-  sc("3", "I didn’t listen to music.");
-
-  /* 4 */
-  mc("4", "Which word has “ow”?", "snow", ["coat", "nose", "stone"], P("snow"));
-  mc("4", "Which word has “oa”?", "soap", ["bowl", "bone", "nose"], P("soap"));
-  mc("4", "Which word has “o_e”?", "stone", ["boat", "elbow", "coat"], P("stone"));
-  mc("4", "Odd one out: which word is NOT spelled with “oa”?", "bone", ["coat", "soap", "boat"]);
-  mc("4", "Odd one out: which word is NOT spelled with “ow”?", "nose", ["snow", "elbow", "bowl"]);
-  mc("4", "Which word is this?", "elbow", ["nose", "bowl", "bone"], P("elbow"));
-  mc("4", "Which word is this?", "coat", ["boat", "soap", "snow"], P("coat"));
-  tf("4", "“snow” and “boat” have the same vowel sound.", true);
-  tf("4", "In “nose”, you say the e at the end.", false, P("nose"));
-  bl("4", "Write the word: the dog has a b _ _ _ .", "bone", P("bone"));
-  bl("4", "Write the word: sn _ _", "snow", { ...P("snow"), hint: "o + w" });
-  bl("4", "Write the word: b _ _ t", "boat", { ...P("boat"), hint: "o + a" });
-  sc("4", "There is snow on my nose.");
-  sc("4", "The goat is in the boat.");
-
-  /* 5 */
-  const T5 = reading.parts.map((p) => p.en);
-  mc("5", "What is a hammock?", "a bed", ["a boat", "a coat", "a bowl"], { passage: T5[0] });
-  mc("5", "The Mayans made hammocks from …", "the bark of trees", ["stones", "snow", "soap"], { passage: T5[1] });
-  mc("5", "Who used hammocks on ships?", "sailors from Europe", ["math teachers", "artists", "writers"], { passage: T5[2] });
-  mc("5", "Where do people put hammocks today?", "in their backyards", ["in their bags", "on their noses", "in their bowls"], { passage: T5[3] });
-  mc("5", "The opposite of “heavy” is …", "light", ["hard", "easy", "soft"], P("heavy"));
-  mc("5", "The opposite of “hard” is …", "soft", ["light", "difficult", "heavy"], P("hard"));
-  mc("5", "The opposite of “easy” is …", "difficult", ["soft", "light", "heavy"], P("easy"));
-  mc("5", "The beds ___ heavy.", "were", ["was", "is", "am"], P("heavy"));
-  tf("5", "Mayan hammocks were light.", true, { passage: T5[1] });
-  tf("5", "Wooden beds were soft.", false, { passage: T5[2] });
-  tf("5", "It is easy to get up from a soft hammock.", false, { passage: T5[3] });
-  bl("5", "It was ___ to carry. (the opposite of difficult)", "easy", P("easy"));
-  bl("5", "The pillow is ___. (the opposite of hard)", "soft", P("soft"));
-  sc("5", "The hammock was light.");
-  sc("5", "It was easy to carry.");
-
-  /* 6 */
-  const HEARD = listening.script.join(" ");
-  mc("6", "What did they do first?", "played soccer", ["had math", "painted a picture", "laughed"], { passage: HEARD });
-  mc("6", "The math question was very …", "difficult", ["easy", "soft", "light"], { passage: HEARD });
-  mc("6", "What did the boy paint?", "a Mayan city", ["a soccer ball", "a hammock", "a birthday cake"], { passage: HEARD });
-  mc("6", "Which word is this?", "artist", ["writer", "question", "math"], P("artist"));
-  mc("6", "Which word is this?", "living room", ["math", "yesterday", "question"], P("living-room"));
-  mc("6", "Which heading fits? “Today, people love hammocks.”", "Hammocks today", ["Mayan life", "What is a hammock?", "Hammocks in Europe"]);
-  mc("6", "Which heading fits? “The Mayans made hammocks from bark.”", "Mayan life", ["Hammocks today", "What is a hammock?", "Hammocks in Europe"]);
-  mc("6", "First, … Then, … ___ that, …", "After", ["Before", "Because", "But"]);
-  tf("6", "A heading tells the topic of a paragraph.", true);
-  tf("6", "At the end of the day, they cried.", false, { passage: HEARD });
-  bl("6", "Yesterday Tom ___ to music. (listen)", "listened", P("day-6"));
-  bl("6", "Tom didn’t ___ TV. (watch)", "watch", P("day-5"));
-  sc("6", "Tom walked to school.", P("day-2"));
-  sc("6", "First, we played soccer.", P("listen-c"));
-
-  /* mixed, for the big review */
-  mc("mix", "A long time ago, people ___ in stone cities.", "lived", ["live", "lives", "living"], P("long-ago"));
-  mc("mix", "They didn’t ___ computers.", "use", ["used", "uses", "using"], P("use"));
-  tf("mix", "“boat”, “bone” and “bowl” all have the /əʊ/ sound.", true);
-  sc("mix", "We lived and we laughed.");
-
   /* ---------- the secret message: twelve glyph stones, one word on each ---------- */
   const glyph = (n, word, vi) => ({ word, vi, image: img(`glyph-${String(n).padStart(2, "0")}`) });
   const message = [
     glyph(1, "We", "chúng tôi"), glyph(2, "lived", "đã sống"), glyph(3, "here", "ở đây"), glyph(4, "long", "rất lâu"), glyph(5, "ago.", "trước đây."), glyph(6, "We", "chúng tôi"),
     glyph(7, "worked,", "đã làm việc,"), glyph(8, "we", "chúng tôi"), glyph(9, "played", "đã chơi"), glyph(10, "and", "và"), glyph(11, "we", "chúng tôi"), glyph(12, "laughed.", "đã cười."),
+  ];
+
+  /* ---------- questions: one per line. Any question about a reading or a story carries its text in `passage` ---------- */
+  const QUESTIONS = [
+    /* lesson 1 */
+    { id: "q1", lesson: "1", mode: "mc", prompt: "Which word is this?", answer: "laugh", options: ["laugh", "start", "live", "use"], image: "assets/img/laugh.webp" },
+    { id: "q2", lesson: "1", mode: "mc", prompt: "Which word is this?", answer: "start", options: ["start", "finish", "hate", "want"], image: "assets/img/start.webp" },
+    { id: "q3", lesson: "1", mode: "mc", prompt: "“I don’t like it! It’s very bad!” Which word is it?", answer: "hate", options: ["hate", "love", "want", "use"] },
+    { id: "q4", lesson: "1", mode: "mc", prompt: "Which word is the opposite of start?", answer: "finish", options: ["finish", "live", "use", "laugh"] },
+    { id: "q5", lesson: "1", mode: "mc", prompt: "I ___ in a small house.", answer: "live", options: ["live", "lives", "living", "to live"], image: "assets/img/live.webp" },
+    { id: "q6", lesson: "1", mode: "mc", prompt: "We ___ a pencil to draw.", answer: "use", options: ["use", "uses", "using", "to use"], image: "assets/img/use.webp" },
+    { id: "q7", lesson: "1", mode: "mc", prompt: "Max says, “Yuck! I ___ beans.”", answer: "hate", options: ["hate", "love", "live", "laugh"], image: "assets/img/hate.webp" },
+    { id: "q8", lesson: "1", mode: "mc", prompt: "I’m hungry. I ___ some soup.", answer: "want", options: ["want", "wants", "wanting", "to want"], image: "assets/img/want.webp" },
+    { id: "q9", lesson: "1", mode: "mc", prompt: "What did the Mayans use to write?", passage: "Amy: Look! It’s a very old message. Max: We can’t read it. There are only pictures! Holly: The Ancient Mayans used pictures to write.", answer: "pictures", options: ["pictures", "letters", "numbers", "computers"], hint: "Read what Holly says." },
+    { id: "q10", lesson: "1", mode: "mc", prompt: "What did they cook?", passage: "Amy: Let’s cook the soup! Holly: I love cooking! Max: Oh no. I hate beans. Amy: We finished the soup! Holly: Try it, Max.", answer: "soup", options: ["soup", "pizza", "fish", "rice"], hint: "We finished the …" },
+    { id: "q11", lesson: "1", mode: "tf", prompt: "True or False: In the end, Max loved the soup.", passage: "Max: Wow! I didn’t hate it. I loved it! Holly: You wanted beans after all!", answer: "True", hint: "Read what Max says." },
+    { id: "q12", lesson: "1", mode: "blank", prompt: "He ___ beans. (hate)", answer: "hates", hint: "he + verb + s" },
+    { id: "q13", lesson: "1", mode: "blank", prompt: "I ___ to know more. (want)", answer: "want" },
+    { id: "q14", lesson: "1", mode: "scramble", prompt: "Put the words in order.", answer: "I love corn soup.", words: ["I", "love", "corn", "soup."] },
+    { id: "q15", lesson: "1", mode: "scramble", prompt: "Put the words in order.", answer: "I want to know more.", words: ["I", "want", "to", "know", "more."] },
+    /* lesson 2 */
+    { id: "q16", lesson: "2", mode: "mc", prompt: "They ___ 5,000 years ago.", answer: "lived", options: ["lived", "live", "lives", "living"], image: "assets/img/live.webp" },
+    { id: "q17", lesson: "2", mode: "mc", prompt: "Yesterday the men ___ in the fields.", answer: "worked", options: ["worked", "work", "works", "working"], image: "assets/img/work.webp" },
+    { id: "q18", lesson: "2", mode: "mc", prompt: "They didn’t ___ in apartments.", answer: "live", options: ["live", "lived", "lives", "living"], image: "assets/img/apartment.webp" },
+    { id: "q19", lesson: "2", mode: "mc", prompt: "A long time ago, they ___ watch TV.", answer: "didn’t", options: ["didn’t", "don’t", "aren’t", "wasn’t"], image: "assets/img/watch.webp" },
+    { id: "q20", lesson: "2", mode: "mc", prompt: "The past of “love” is …", answer: "loved", options: ["loved", "loveed", "lovd", "loving"], image: "assets/img/love.webp" },
+    { id: "q21", lesson: "2", mode: "mc", prompt: "The past of “use” is …", answer: "used", options: ["used", "useed", "usied", "using"], image: "assets/img/use.webp" },
+    { id: "q22", lesson: "2", mode: "mc", prompt: "Which one goes with the past?", answer: "a long time ago", options: ["a long time ago", "tomorrow", "next week", "tonight"], image: "assets/img/long-ago.webp" },
+    { id: "q23", lesson: "2", mode: "mc", prompt: "Which one is right?", answer: "They didn’t cook.", options: ["They didn’t cook.", "They didn’t cooked.", "They don’t cooked.", "They not cooked."], image: "assets/img/cook.webp", hint: "didn’t + cook" },
+    { id: "q24", lesson: "2", mode: "mc", prompt: "We ___ watch TV yesterday. We played ball.", answer: "didn’t", options: ["didn’t", "don’t", "aren’t", "wasn’t"], hint: "did + not" },
+    { id: "q25", lesson: "2", mode: "blank", prompt: "The children ___ ball yesterday. (play)", answer: "played", image: "assets/img/play.webp" },
+    { id: "q26", lesson: "2", mode: "blank", prompt: "The women ___ soup yesterday. (cook)", answer: "cooked", image: "assets/img/cook.webp" },
+    { id: "q27", lesson: "2", mode: "blank", prompt: "They didn’t ___ TV. (watch)", answer: "watch", image: "assets/img/watch.webp" },
+    { id: "q28", lesson: "2", mode: "blank", prompt: "Write the short form. I did not cook. I ___ cook.", answer: "didn’t", accept: ["didn’t", "didn't"], hint: "did + n’t" },
+    { id: "q29", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "They lived a long time ago.", words: ["They", "lived", "a", "long", "time", "ago."] },
+    { id: "q30", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "They didn’t live in apartments.", words: ["They", "didn’t", "live", "in", "apartments."] },
+    /* lesson 3 */
+    { id: "q31", lesson: "3", mode: "mc", prompt: "Yesterday I ___ soccer.", answer: "played", options: ["played", "play", "plays", "playing"], image: "assets/img/play.webp" },
+    { id: "q32", lesson: "3", mode: "mc", prompt: "I ___ cook yesterday.", answer: "didn’t", options: ["didn’t", "don’t", "not", "isn’t"], image: "assets/img/cook.webp" },
+    { id: "q33", lesson: "3", mode: "mc", prompt: "I danced, ___ I didn’t sing.", answer: "but", options: ["but", "and", "so", "because"], image: "assets/img/dance.webp" },
+    { id: "q34", lesson: "3", mode: "mc", prompt: "Which word is this?", answer: "balloon", options: ["balloon", "present", "birthday", "song"], image: "assets/img/balloon.webp" },
+    { id: "q35", lesson: "3", mode: "mc", prompt: "Which word is this?", answer: "present", options: ["present", "party", "balloon", "song"], image: "assets/img/present.webp" },
+    { id: "q36", lesson: "3", mode: "mc", prompt: "We ___ a birthday song yesterday.", answer: "sang", options: ["sang", "sing", "sings", "singing"], image: "assets/img/song.webp" },
+    { id: "q37", lesson: "3", mode: "tf", prompt: "True or False: In the song, the child played with friends all day.", passage: "Yesterday was my birthday, hooray! I played with my friends all day.", answer: "True" },
+    { id: "q38", lesson: "3", mode: "tf", prompt: "True or False: The child cooked yesterday.", passage: "Yesterday was my birthday, hooray! I didn’t work, I didn’t cook, I didn’t open any book.", answer: "False", hint: "Find the word cook." },
+    { id: "q39", lesson: "3", mode: "mc", prompt: "Which one is right?", answer: "I didn’t play.", options: ["I didn’t play.", "I didn’t played.", "I don’t played.", "I not play."], hint: "didn’t + play" },
+    { id: "q40", lesson: "3", mode: "blank", prompt: "I ___ TV last night. (watch)", answer: "watched", image: "assets/img/watch.webp" },
+    { id: "q41", lesson: "3", mode: "blank", prompt: "We ___ all day. (dance)", answer: "danced", image: "assets/img/dance.webp" },
+    { id: "q42", lesson: "3", mode: "blank", prompt: "I didn’t ___ my mom yesterday. (help)", answer: "help", accept: ["help"], hint: "After didn’t: no -ed." },
+    { id: "q43", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "I played soccer yesterday.", words: ["I", "played", "soccer", "yesterday."] },
+    { id: "q44", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "I didn’t listen to music.", words: ["I", "didn’t", "listen", "to", "music."] },
+    /* lesson 4 */
+    { id: "q45", lesson: "4", mode: "mc", prompt: "Which word has “ow”?", answer: "snow", options: ["snow", "coat", "nose", "stone"], image: "assets/img/snow.webp" },
+    { id: "q46", lesson: "4", mode: "mc", prompt: "Which word has “oa”?", answer: "soap", options: ["soap", "bowl", "bone", "nose"], image: "assets/img/soap.webp" },
+    { id: "q47", lesson: "4", mode: "mc", prompt: "Which word has “o_e”?", answer: "stone", options: ["stone", "boat", "elbow", "coat"], image: "assets/img/stone.webp" },
+    { id: "q48", lesson: "4", mode: "mc", prompt: "Odd one out: which word is NOT spelled with “oa”?", answer: "bone", options: ["bone", "coat", "soap", "boat"] },
+    { id: "q49", lesson: "4", mode: "mc", prompt: "Odd one out: which word is NOT spelled with “ow”?", answer: "nose", options: ["nose", "snow", "elbow", "bowl"] },
+    { id: "q50", lesson: "4", mode: "mc", prompt: "Which word is this?", answer: "elbow", options: ["elbow", "nose", "bowl", "bone"], image: "assets/img/elbow.webp" },
+    { id: "q51", lesson: "4", mode: "mc", prompt: "Which word is this?", answer: "coat", options: ["coat", "boat", "soap", "snow"], image: "assets/img/coat.webp" },
+    { id: "q52", lesson: "4", mode: "mc", prompt: "Which word has the same sound as “snow”?", answer: "boat", options: ["boat", "cow", "noon", "stop"] },
+    { id: "q53", lesson: "4", mode: "mc", prompt: "Which letter is quiet in “nose”?", answer: "e", options: ["e", "n", "o", "s"], image: "assets/img/nose.webp", hint: "We don’t say it." },
+    { id: "q54", lesson: "4", mode: "blank", prompt: "Write the word: the dog has a b _ _ _ .", answer: "bone", image: "assets/img/bone.webp" },
+    { id: "q55", lesson: "4", mode: "blank", prompt: "Write the word: sn _ _", answer: "snow", image: "assets/img/snow.webp", hint: "o + w" },
+    { id: "q56", lesson: "4", mode: "blank", prompt: "Write the word: b _ _ t", answer: "boat", image: "assets/img/boat.webp", hint: "o + a" },
+    { id: "q57", lesson: "4", mode: "scramble", prompt: "Put the words in order.", answer: "There is snow on my nose.", words: ["There", "is", "snow", "on", "my", "nose."] },
+    { id: "q58", lesson: "4", mode: "scramble", prompt: "Put the words in order.", answer: "The goat is in the boat.", words: ["The", "goat", "is", "in", "the", "boat."] },
+    /* lesson 5 */
+    { id: "q59", lesson: "5", mode: "mc", prompt: "What is a hammock?", passage: "A hammock is a bed. It hangs between two trees. It is soft and it moves gently.", answer: "a bed", options: ["a bed", "a boat", "a coat", "a bowl"] },
+    { id: "q60", lesson: "5", mode: "mc", prompt: "The Mayans made hammocks from …", passage: "A long time ago, the Ancient Mayans used hammocks. They made them from the bark of trees. The hammocks were light, so it was easy to carry them.", answer: "the bark of trees", options: ["the bark of trees", "stones", "snow", "soap"] },
+    { id: "q61", lesson: "5", mode: "mc", prompt: "Who used hammocks on ships?", passage: "Later, sailors from Europe saw hammocks. They used them on their ships. Wooden beds were heavy and hard. Hammocks were light and soft.", answer: "sailors from Europe", options: ["sailors from Europe", "math teachers", "artists", "writers"] },
+    { id: "q62", lesson: "5", mode: "mc", prompt: "Where do people put hammocks today?", passage: "Today, people love hammocks. They put them in their backyards. It is difficult to get up from a soft hammock!", answer: "in their backyards", options: ["in their backyards", "in their bags", "on their noses", "in their bowls"] },
+    { id: "q63", lesson: "5", mode: "mc", prompt: "The opposite of “heavy” is …", answer: "light", options: ["light", "hard", "easy", "soft"], image: "assets/img/heavy.webp" },
+    { id: "q64", lesson: "5", mode: "mc", prompt: "The opposite of “hard” is …", answer: "soft", options: ["soft", "light", "difficult", "heavy"], image: "assets/img/hard.webp" },
+    { id: "q65", lesson: "5", mode: "mc", prompt: "The opposite of “easy” is …", answer: "difficult", options: ["difficult", "soft", "light", "heavy"], image: "assets/img/easy.webp" },
+    { id: "q66", lesson: "5", mode: "mc", prompt: "The beds ___ heavy.", answer: "were", options: ["were", "was", "is", "am"], image: "assets/img/heavy.webp" },
+    { id: "q67", lesson: "5", mode: "tf", prompt: "True or False: Mayan hammocks were light.", passage: "A long time ago, the Ancient Mayans used hammocks. They made them from the bark of trees. The hammocks were light, so it was easy to carry them.", answer: "True" },
+    { id: "q68", lesson: "5", mode: "tf", prompt: "True or False: Wooden beds were hard.", passage: "Later, sailors from Europe saw hammocks. They used them on their ships. Wooden beds were heavy and hard. Hammocks were light and soft.", answer: "True", hint: "Read the third sentence." },
+    { id: "q69", lesson: "5", mode: "tf", prompt: "True or False: It is difficult to get up from a hammock.", passage: "Today, people love hammocks. They put them in their backyards. It is difficult to get up from a soft hammock!", answer: "True", hint: "Read the last sentence." },
+    { id: "q70", lesson: "5", mode: "blank", prompt: "It was ___ to carry. (the opposite of difficult)", answer: "easy", image: "assets/img/easy.webp" },
+    { id: "q71", lesson: "5", mode: "blank", prompt: "The pillow is ___. (the opposite of hard)", answer: "soft", image: "assets/img/soft.webp" },
+    { id: "q72", lesson: "5", mode: "scramble", prompt: "Put the words in order.", answer: "The hammock was light.", words: ["The", "hammock", "was", "light."] },
+    { id: "q73", lesson: "5", mode: "scramble", prompt: "Put the words in order.", answer: "It was easy to carry.", words: ["It", "was", "easy", "to", "carry."] },
+    /* lesson 6 */
+    { id: "q74", lesson: "6", mode: "mc", prompt: "What did they do first?", passage: "Yesterday at school was a funny day. First, we played soccer in the yard. Then we had math. The question was very difficult!", answer: "played soccer", options: ["played soccer", "had math", "painted a picture", "laughed"] },
+    { id: "q75", lesson: "6", mode: "mc", prompt: "The math question was very …", passage: "Then we had math. The question was very difficult!", answer: "difficult", options: ["difficult", "easy", "soft", "light"] },
+    { id: "q76", lesson: "6", mode: "mc", prompt: "What did the boy paint?", passage: "After that, I painted a picture of a Mayan city.", answer: "a Mayan city", options: ["a Mayan city", "a soccer ball", "a hammock", "a birthday cake"] },
+    { id: "q77", lesson: "6", mode: "mc", prompt: "Which word is this?", answer: "artist", options: ["artist", "writer", "question", "math"], image: "assets/img/artist.webp" },
+    { id: "q78", lesson: "6", mode: "mc", prompt: "Which word is this?", answer: "living room", options: ["living room", "math", "yesterday", "question"], image: "assets/img/living-room.webp" },
+    { id: "q79", lesson: "6", mode: "mc", prompt: "Which heading fits? “Today, people love hammocks.”", answer: "Hammocks today", options: ["Hammocks today", "Mayan life", "What is a hammock?", "Hammocks in Europe"] },
+    { id: "q80", lesson: "6", mode: "mc", prompt: "Which heading fits? “The Mayans made hammocks from bark.”", answer: "Mayan life", options: ["Mayan life", "Hammocks today", "What is a hammock?", "Hammocks in Europe"] },
+    { id: "q81", lesson: "6", mode: "mc", prompt: "First, … Then, … ___ that, …", answer: "After", options: ["After", "Before", "Because", "But"] },
+    { id: "q82", lesson: "6", mode: "mc", prompt: "Which one is a heading?", answer: "Mayan life", options: ["Mayan life", "They lived there.", "First, we played.", "I loved it!"], hint: "It is short. It goes at the top." },
+    { id: "q83", lesson: "6", mode: "mc", prompt: "What did they do at the end of the day?", passage: "At the end of the day, my friend told a joke and we laughed and laughed.", answer: "They laughed.", options: ["They laughed.", "They cried.", "They cooked.", "They slept."], hint: "Read the last words." },
+    { id: "q84", lesson: "6", mode: "blank", prompt: "Yesterday Tom ___ to music. (listen)", answer: "listened", image: "assets/img/day-6.webp" },
+    { id: "q85", lesson: "6", mode: "blank", prompt: "Tom didn’t ___ TV. (watch)", answer: "watch", image: "assets/img/day-5.webp" },
+    { id: "q86", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "Tom walked to school.", words: ["Tom", "walked", "to", "school."], image: "assets/img/day-2.webp" },
+    { id: "q87", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "First, we played soccer.", words: ["First,", "we", "played", "soccer."], image: "assets/img/listen-c.webp" },
+    /* mixed */
+    { id: "q88", lesson: "mix", mode: "mc", prompt: "A long time ago, people ___ in stone cities.", answer: "lived", options: ["lived", "live", "lives", "living"], image: "assets/img/long-ago.webp" },
+    { id: "q89", lesson: "mix", mode: "mc", prompt: "They didn’t ___ computers.", answer: "use", options: ["use", "used", "uses", "using"], image: "assets/img/use.webp" },
+    { id: "q90", lesson: "mix", mode: "mc", prompt: "Which three words have the same sound?", answer: "boat, bone, bowl", options: ["boat, bone, bowl", "boat, cow, bone", "bowl, book, boat", "bone, boot, snow"], hint: "ō" },
+    { id: "q91", lesson: "mix", mode: "scramble", prompt: "Put the words in order.", answer: "We lived and we laughed.", words: ["We", "lived", "and", "we", "laughed."] },
   ];
 
   window.PEA_UNIT = {
@@ -558,6 +545,6 @@
       again: "Try again", againVi: "Làm lại", how: "Each right answer opens one stone.", finish: "The message is complete.",
       cheerAll: "We lived here long ago. We worked, we played and we laughed.", cheerSome: "Keep going!",
     },
-    questions,
+    questions: QUESTIONS,
   };
 })();

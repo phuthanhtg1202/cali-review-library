@@ -1,0 +1,193 @@
+/* Dear Future, Family and Friends 5 Unit 11: presentation mode on a class screen.
+   Layout comes from ../_kit/present-base.css; this file sets its variables, then dresses the slides as the review page does:
+   cream museum paper with faint ruled lines under the slides, dark soil in the bars, pictures framed like postcards with a
+   steel rim, the cover number on a red wax seal, games drawn as capsule compartments, and label-maker tape for the unit's
+   own slide. Unbounded carries the stamped lettering and the big word; Bitter the reading; Dancing Script the handwriting
+   of the letters to the future and the Vietnamese. */
+:root {
+  --display: "Unbounded", "Bitter", system-ui, sans-serif;
+  --read: "Bitter", Georgia, serif;
+  --hand: "Dancing Script", "Bitter", cursive;
+
+  --bg: #f4ecdd; --ink: #22190f; --ink-2: #56463a; --card: #fffdf7; --edge: #e2d2b6;
+  --bar: #39203c; --bar-ink: #ffffff;
+  --main: #f2b48c; --main-edge: #c98a62; --main-ink: #22190f;
+  --good: #1f6f78; --good-edge: #15535a; --good-pale: #dff0ee; --bad: #a8322d;
+  --focus: #3b4cb8;
+  --c-ask: #3b4cb8; --c-ask-ink: #ffffff;
+  --c-be: #f2b48c; --c-be-ink: #22190f;
+  --c-who: #f08a6c; --c-who-ink: #22190f;
+  --c-key: #1f6f78; --c-key-ink: #ffffff;
+
+  --tint: #f2b48c; --tint-mid: #fbe1d0; --tint-pale: #fef3ec; --tint-edge: #c98a62; --tint-ink: #22190f;
+}
+/* one colour per compartment; --tint-ink is the text on --tint */
+[data-tint="copper"]  { --tint: #f2b48c; --tint-mid: #fbe1d0; --tint-pale: #fef3ec; --tint-edge: #c98a62; --tint-ink: #22190f; }
+[data-tint="teal"]   { --tint: #1f6f78; --tint-mid: #bfe0dd; --tint-pale: #e6f3f1; --tint-edge: #15535a; --tint-ink: #ffffff; }
+[data-tint="lilac"]  { --tint: #d9c3f0; --tint-mid: #ece0f8; --tint-pale: #f7f1fc; --tint-edge: #a98bc9; --tint-ink: #22190f; }
+[data-tint="indigo"] { --tint: #4a4f9a; --tint-mid: #cfd0ec; --tint-pale: #eeeef9; --tint-edge: #363a78; --tint-ink: #ffffff; }
+[data-tint="rose"]   { --tint: #b8476a; --tint-mid: #efc6d3; --tint-pale: #f9e9ee; --tint-edge: #8a2f4c; --tint-ink: #ffffff; }
+[data-tint="moss"]   { --tint: #5f7f2e; --tint-mid: #d4e2b9; --tint-pale: #eef4e3; --tint-edge: #45601e; --tint-ink: #ffffff; }
+[data-tint="plum"]   { --tint: #6b3f7d; --tint-mid: #dccbe4; --tint-pale: #f3ecf6; --tint-edge: #4c2b5a; --tint-ink: #ffffff; }
+[data-tint="sky"]    { --tint: #7fb6d8; --tint-mid: #d3e8f4; --tint-pale: #eef6fb; --tint-edge: #4f8ab0; --tint-ink: #22190f; }
+[data-tint="wax"]    { --tint: #a8322d; --tint-mid: #ebc3bf; --tint-pale: #f8e9e7; --tint-edge: #7e1f1b; --tint-ink: #ffffff; }
+
+/* ---------- the stage: museum paper with faint ruled lines, inside a soil-dark frame ---------- */
+.pv-show { background-color: var(--bg);
+  background-image: repeating-linear-gradient(180deg, transparent 0 46px, rgba(59, 76, 184, .07) 46px 48px),
+    linear-gradient(90deg, transparent 72px, rgba(168, 50, 45, .16) 72px 74px, transparent 74px);
+  box-shadow: inset 0 0 0 10px #39203c; }
+.pv-top, .pv-foot { background: var(--bar); color: var(--bar-ink); }
+.pv-where-chapter { font-family: var(--display); font-weight: 700; letter-spacing: .04em; color: var(--main); }
+.pv-where-part { color: #f1e3cf; }
+.pv-tool { color: var(--ink); }
+
+/* ---------- start screen: the park at golden hour, a postcard to the future ---------- */
+.pv-start { background: #39203c; }
+.pv-start-shade { background: linear-gradient(0deg, rgba(57, 32, 60, .94) 0%, rgba(57, 32, 60, .5) 45%, rgba(57, 32, 60, .05) 80%); }
+.pv-start-card { color: var(--ink); border-radius: 8px; background: #fffdf7;
+  background-image: repeating-linear-gradient(180deg, transparent 0 30px, rgba(59, 76, 184, .1) 30px 31px);
+  box-shadow: 0 0 0 1px #e2d2b6, 0 18px 40px rgba(0, 0, 0, .5); }
+.pv-start-card .pv-start-title { font-family: var(--display); font-weight: 800; line-height: 1; color: #39203c; }
+.pv-start-card .pv-start-title span { display: block; margin-top: .55em; font: 600 .3em/1.2 var(--read); color: var(--ink-2); }
+.pv-start-card .pv-start-vi { color: #7e1f1b; font-family: var(--hand); font-size: 1.25em; }
+.pv-start .pv-btn-main { background: var(--main); color: var(--main-ink); border-radius: 30px; font-family: var(--display); font-weight: 700; }
+.pv-start .pv-btn-plain { border-radius: 30px; }
+.pv-back-link { border-radius: 30px; }
+.pv-mission { border-radius: 12px; box-shadow: 0 0 0 4px var(--tint), 0 0 0 7px #9aa7b0; }
+.pv-mission-pic { border-radius: 50%; }
+.pv-keys-box { border-radius: 12px; }
+
+/* ---------- pictures framed like postcards with a steel rim ---------- */
+.pv-pic.is-photo { position: relative; padding: clamp(6px, 1vmin, 12px); border-radius: 6px; background: #fffdf7; box-shadow: 0 0 0 clamp(3px, .5vmin, 6px) var(--tint), 0 0 0 clamp(6px, .9vmin, 10px) #9aa7b0, 0 16px 30px -12px rgba(57, 32, 60, .5); }
+.pv-pic.is-photo img { border-radius: 3px; }
+.pv-pic-small.is-photo { padding: clamp(4px, .6vmin, 8px); }
+.pv-tile { border-radius: 8px; box-shadow: 0 0 0 clamp(4px, .6vmin, 8px) var(--tint); }
+.pv-tile img { border-radius: 4px; }
+.pv-tile-name { font-family: var(--display); font-weight: 700; border-radius: 3px; }
+.pv-thumbs img, .pv-thumbs .pv-pic { border-radius: 4px; }
+
+/* ---------- words and text ---------- */
+.pv-big { font-family: var(--display); font-weight: 800; color: var(--ink); }
+.pv-kicker { border-radius: 3px; font-family: var(--display); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.pv-example { border-radius: 6px; box-shadow: 0 0 0 3px var(--tint); }
+.pv-chip { border-radius: 3px; }
+.pv-bubble { border-radius: 16px 16px 16px 4px; border: 3px solid #39203c; }
+.pv-act-vi, .pv-vi-big { font-family: var(--hand); font-weight: 600; }
+.pv-vi { font-family: var(--hand); font-weight: 600; }
+
+/* ---------- covers: the compartment number on a red wax seal ---------- */
+.pv-cover-num { font-family: var(--display); font-weight: 800; border-radius: 50%; background: #a8322d !important; color: #fff !important; box-shadow: 0 0 0 5px #d5665f, 0 0 0 9px #7e1f1b, 0 8px 20px rgba(0, 0, 0, .4); }
+.pv-cover-title { font-family: var(--display); font-weight: 800; }
+
+/* ---------- games as capsule compartments ---------- */
+.pv-box-lid { border-radius: 12px; color: #22190f;
+  background: linear-gradient(180deg, #d9e0e4, #9aa7b0 45%, #6f7b84 55%, #b9c3c9);
+  box-shadow: inset 0 0 0 4px rgba(0, 0, 0, .14), inset 0 0 0 9px rgba(255, 255, 255, .25); }
+.pv-guess-box { border-radius: 3px; background: #1d1d22; color: #fff; }
+.pv-score { font-family: var(--display); font-weight: 800; color: var(--main); background: #39203c; border-radius: 8px; }
+.pv-scrub-tip { border-radius: 6px; }
+.pv-bar-show { border-radius: 30px; }
+.pv-mini span { background: var(--main); }
+.pv-trail { border-radius: 30px; }
+.pv-end { font-family: var(--display); font-weight: 800; }
+
+/* ---------- the unit's own slides ---------- */
+.df-head { text-align: center; }
+.df-task { font: 600 clamp(18px, 2.8vmin, 30px)/1.3 var(--read); }
+.df-quote, .df-clue { font: 700 clamp(24px, 4.2vmin, 48px)/1.3 var(--read); }
+.df-verb { font-family: var(--hand); color: var(--main); }
+.df-line { font: 800 clamp(28px, 4.8vmin, 58px)/1.15 var(--display); }
+.df-line.is-center { text-align: center; }
+.df-hear { display: inline-flex; align-items: center; gap: .5em; align-self: flex-start; min-height: 52px; padding: .4em 1.1em; border: 0; border-radius: 30px; background: var(--main); color: var(--main-ink); font: 700 clamp(17px, 2.4vmin, 26px)/1.2 var(--read); cursor: pointer; text-shadow: none; }
+.df-hear [lang="vi"] { color: var(--main-ink); }
+.df-hear svg { width: 1.3em; height: 1.3em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.df-choices { display: flex; flex-wrap: wrap; gap: clamp(8px, 1.4vmin, 16px); margin: 0; padding: 0; list-style: none; }
+.df-choices li { min-height: 52px; display: grid; place-items: center; padding: .3em 1.1em; border-radius: 30px; background: var(--card); color: var(--ink); box-shadow: 0 0 0 3px var(--edge); font: 700 clamp(19px, 3vmin, 34px)/1.2 var(--read); cursor: pointer; text-shadow: none; }
+.df-choices.is-long li { border-radius: 10px; place-items: start; text-align: left; font-size: clamp(18px, 2.6vmin, 30px); }
+.df-choices.is-chips li { min-width: 5.5em; }
+.df-choices li [lang="vi"] { display: block; font: 600 .62em/1.2 var(--hand); color: var(--ink-2); }
+.df-choices li.is-right { background: var(--good); color: #fff; box-shadow: 0 0 0 3px var(--good-edge); }
+.df-choices li.is-right [lang="vi"] { color: #fff; }
+.df-choices li.is-dim, .df-choices li.is-miss { background: #ddd4c4; color: #4c463c; box-shadow: none; cursor: default; }
+.df-proof { padding: .5em .8em; border-radius: 8px; background: var(--card); color: var(--ink); box-shadow: 0 0 0 4px var(--good); font: 600 clamp(20px, 3.2vmin, 36px)/1.35 var(--read); text-shadow: none; }
+.df-tape { display: inline-block; margin: .1em .15em; padding: .12em .5em .16em; border-radius: 4px; background: #1d1d22; color: #fff; font: 700 clamp(24px, 4.4vmin, 54px)/1.2 var(--display); letter-spacing: .05em; text-transform: uppercase;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, .6), 0 -1px 0 rgba(255, 255, 255, .25); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 4px 8px rgba(0, 0, 0, .3); }
+.df-tapeline { display: flex; flex-wrap: wrap; align-items: center; }
+.df-tapeline .df-tape:nth-child(2) { background: var(--main); color: var(--main-ink); text-shadow: none; }
+.df-tapeline .df-tape:nth-child(3) { background: var(--good); }
+
+/* two meanings */
+.df-mean { display: grid; justify-items: center; gap: clamp(8px, 1.6vmin, 20px); }
+.df-mean-word .df-tape { font-size: clamp(30px, 6vmin, 72px); }
+.df-mean-row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: clamp(10px, 2.4vmin, 32px); width: min(100%, 1500px); }
+.df-mean-side { margin: 0; display: grid; gap: 8px; justify-items: center; padding: clamp(6px, 1vmin, 12px); border-radius: 6px; background: #fffdf7; box-shadow: 0 0 0 5px var(--tint), 0 0 0 9px #9aa7b0; }
+.df-mean-side img { width: 100%; height: min(46vh, 38vw); object-fit: cover; border-radius: 3px; }
+.df-mean-side figcaption { display: grid; justify-items: center; color: var(--ink); text-align: center; }
+.df-mean-side b { font: 800 clamp(26px, 4.6vmin, 56px)/1.1 var(--display); color: #39203c; }
+.df-mean-side [lang="vi"] { font: 600 clamp(18px, 2.8vmin, 32px)/1.3 var(--hand); color: #7e1f1b; }
+.df-mean-side i { font: 600 clamp(14px, 2vmin, 22px)/1.3 var(--read); font-style: normal; color: var(--good-edge); }
+.df-mean-side.is-wait { background: #efe4d0; }
+.df-q { display: grid; place-items: center; width: 100%; height: min(46vh, 38vw); border-radius: 3px; border: 4px dashed #b8a27d; color: #a8322d; font: 800 clamp(80px, 16vmin, 200px)/1 var(--display); }
+.df-mean-mark { font: 800 clamp(44px, 7vmin, 90px)/1 var(--display); color: var(--bad); }
+
+/* the book's own parts: reading, listening, writing, song, what is it? */
+.df-ideas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 2vmin, 24px); width: min(100%, 1400px); margin: clamp(8px, 2vmin, 20px) auto 0; padding: 0; list-style: none; }
+.df-ideas.is-words { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.df-ideas.is-things { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.df-ideas li { display: grid; justify-items: center; gap: 2px; padding: clamp(6px, 1vmin, 12px); border-radius: 8px; background: var(--card); color: var(--ink); box-shadow: 0 0 0 3px var(--edge); text-align: center; cursor: pointer; }
+.df-ideas li.is-on, .df-ideas li.is-right { background: var(--good-pale); box-shadow: 0 0 0 6px var(--good); }
+.df-ideas li.is-dim, .df-ideas li.is-miss { opacity: .45; cursor: default; }
+.df-ideas img { width: 100%; height: clamp(70px, 24vh, 280px); object-fit: cover; border-radius: 4px; }
+.df-ideas.is-words img { height: clamp(60px, 20vh, 230px); }
+.df-ideas b { font: 700 clamp(16px, 2.4vmin, 28px)/1.2 var(--read); }
+.df-ideas span { font: 600 clamp(14px, 2.2vmin, 24px)/1.2 var(--hand); color: var(--ink-2); }
+.df-guessfirst { padding-top: clamp(48px, 7vh, 80px); }
+.df-para { font: 600 clamp(22px, 3.6vmin, 42px)/1.4 var(--read); }
+.pv-slide.is-imm.pv-read > .pv-pic img { max-width: 44vw !important; }
+.df-wholetext, .df-pad, .df-sort, .df-riddle { display: grid; justify-items: center; gap: clamp(10px, 2vmin, 20px); }
+.df-sheet { display: grid; gap: .5em; width: min(100%, 1150px); padding: clamp(16px, 3vmin, 36px); border-radius: 6px; background: var(--card); color: var(--ink); box-shadow: 0 0 0 1px #e2d2b6, 0 0 0 7px #f2b48c; font: 400 clamp(16px, 2.4vmin, 28px)/1.4 var(--read); }
+.df-sheet b { display: inline-grid; place-items: center; width: 1.5em; height: 1.5em; margin-right: .3em; border-radius: 50%; background: var(--bad); color: #fff; font: 800 .75em/1 var(--display); }
+.df-sheet-title { font: 800 1.2em/1.15 var(--display); color: #39203c; }
+.df-by, .df-sheet-part { font: 600 1.25em/1.2 var(--hand); color: #7e1f1b; }
+.df-sheet .df-hear { justify-self: start; }
+.df-sheet.is-pad { background-color: #fffdf7; background-image: repeating-linear-gradient(180deg, transparent 0 1.9em, rgba(59, 76, 184, .18) 1.9em calc(1.9em + 2px)); font-weight: 600; line-height: 1.9; }
+.df-sheet.is-pad p { margin: 0; }
+.df-bins { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 3vmin, 40px); width: min(100%, 1100px); margin: 0; padding: 0; list-style: none; }
+.df-bins li { display: grid; place-items: center; gap: 4px; min-height: 22vh; padding: 1em; border-radius: 12px; background: var(--card); color: var(--ink); box-shadow: 0 0 0 4px var(--edge); text-align: center; cursor: pointer; }
+.df-bins li:first-child { box-shadow: 0 0 0 4px #1f6f78; }
+.df-bins li:last-child { box-shadow: 0 0 0 4px #f08a6c; }
+.df-bins b { font: 800 clamp(30px, 5.4vmin, 64px)/1 var(--display); }
+.df-bins span { font: 600 clamp(16px, 2.4vmin, 28px)/1.2 var(--hand); color: var(--ink-2); }
+.df-bins li.is-right { background: var(--good); color: #fff; }
+.df-bins li.is-right span { color: #fff; }
+.df-bins li.is-dim, .df-bins li.is-miss { opacity: .45; cursor: default; }
+.df-part { display: inline-block; padding: .2em .7em; border-radius: 3px; background: #1d1d22; color: #fff; font: 600 clamp(15px, 2.2vmin, 24px)/1.3 var(--display); text-transform: uppercase; letter-spacing: .05em; text-shadow: none; }
+.df-part [lang="vi"] { color: #f1e3cf; text-transform: none; letter-spacing: 0; }
+.df-note { display: inline-block; padding: .3em .7em; border-radius: 6px; background: #fffdf7; color: #2b3889; font: 600 clamp(24px, 4vmin, 46px)/1.3 var(--hand); text-shadow: none; box-shadow: 0 0 0 3px #cbd0f2; }
+.df-full { font: 700 clamp(20px, 3.4vmin, 40px)/1.35 var(--read); }
+@media (max-width: 800px) { .df-ideas, .df-ideas.is-words, .df-ideas.is-things { grid-template-columns: repeat(2, minmax(0, 1fr)); } .df-ideas img { height: 14vh; } .df-mean-row { grid-template-columns: 1fr; } .df-mean-mark { display: none; } }
+
+/* ---------- immersive slides: what stands on the dark side is white ---------- */
+[data-immersive] .pv-slide.is-imm > .pv-text :is(.pv-big, .pv-ask, .df-task, .df-para, .df-line, .df-quote, .df-clue, .df-full) { color: #fff; }
+[data-immersive] .pv-slide.is-imm > .pv-text .pv-big.pv-gaps { color: #fff; }
+[data-immersive] .pv-slide.is-imm > .pv-text .df-choices li, [data-immersive] .pv-slide.is-imm > .pv-text .df-proof, [data-immersive] .pv-slide.is-imm > .pv-text .df-note { color: var(--ink); text-shadow: none; }
+[data-immersive] .pv-slide.is-imm > .pv-text .df-choices li.is-right { color: #fff; }
+.pv-struct .ps-arrow { color: #7e1f1b; }
+.pv-cando-done .pv-big, .pv-cando-done .pv-vi { color: var(--ink); text-shadow: none; }
+.pv-review-tag, .pv-review-tag span { color: var(--ink); }
+
+/* ---------- long patterns and eight compartments must fit a short classroom screen ---------- */
+.pv-pattern .pv-formula { font-size: min(calc(var(--t-line) * .62), 4.2vh); }
+.pv-pattern .pv-formula.is-rule { font-size: min(calc(var(--t-line) * .48), 3.3vh); margin: 0; }
+.pv-pattern .pv-examples li { font-size: min(var(--t-head), 3.5vh); }
+.pv-struct .pv-formula { font-size: min(calc(var(--t-line) * .52), 3.6vh); }
+.pv-struct .pv-formula.is-rule { font-size: min(calc(var(--t-line) * .42), 2.9vh); }
+.pv-rmap img { height: 17vh; object-fit: cover; }
+.pv-cando-list { font-size: .86em; }
+.pv-cando .pv-goal-text { font-size: min(1em, 2.1vh); }
+.pv-cando .pv-goal-text .pv-vi { font-size: .82em; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

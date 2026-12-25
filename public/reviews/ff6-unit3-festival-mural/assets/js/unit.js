@@ -600,111 +600,107 @@
     },
   ];
 
-  /* questions: 8 to 10 per lesson plus a mixed set */
-  const Q = [];
-  const mc = (id, lesson, prompt, options, extra = {}) => Q.push({ id, lesson, mode: "mc", prompt, answer: options[0], options, ...extra });
-  const tf = (id, lesson, prompt, yes, extra = {}) => Q.push({ id, lesson, mode: "tf", prompt: `True or False: ${prompt}`, answer: yes ? "True" : "False", ...extra });
-  const blank = (id, lesson, prompt, answer, accept = [], extra = {}) => Q.push({ id, lesson, mode: "blank", prompt, answer, accept: [...new Set([answer, answer.replace(/’/g, "'"), ...accept])], ...extra });
-  const scramble = (id, lesson, answer, extra = {}) => Q.push({ id, lesson, mode: "scramble", prompt: "Put the words in order.", answer, words: answer.split(" "), ...extra });
-
-  mc("l1-01", "1", "What does Kate draw?", ["famous buildings", "sports", "food"], { image: img("story-4"), hint: "Look at her pictures." });
-  mc("l1-02", "1", "What does Kate use to draw the buildings?", ["a ruler", "a camera", "a computer"], { image: img("story-3"), hint: "It helps you draw straight lines." });
-  mc("l1-03", "1", "What is the theme of the celebration?", ["Around the world", "The Future", "Sports"], { image: img("story-5"), hint: "Read what Fin says." });
-  mc("l1-04", "1", "Where are the towers in Kate’s picture?", ["in Malaysia", "in New York", "in Brazil"], { passage: "Kate: This is the Empire State Building in New York and these towers are in Malaysia.", hint: "Read Kate’s line." });
-  tf("l1-05", "1", "Kate arrives early at the club.", false, { image: img("story-2"), hint: "Libby asks, “Where’s Kate?”" });
-  tf("l1-06", "1", "Kate has told Ed about the pictures.", false, { hint: "Ed says, “She hasn’t told me!”" });
-  tf("l1-07", "1", "Kate has changed their idea.", true, { image: img("story-3"), hint: "Buildings, not sports." });
-  tf("l1-08", "1", "The wall doesn’t look good.", false, { image: img("story-6"), hint: "Ed says it looks amazing." });
-  blank("l1-09", "1", "We’re going to ___ famous buildings. (paint)", "paint", [], { hint: "After going to, use the base verb.", speak: "We’re going to paint famous buildings." });
-  scramble("l1-10", "1", "Who wants to start?", { hint: "Start with Who." });
-
-  mc("l2-01", "2", "These pancakes are ___. Can I have some more, please?", ["delicious", "deserted", "awful"], { image: img("delicious"), hint: "You want more!" });
-  mc("l2-02", "2", "The music was ___. No one liked it.", ["awful", "bright", "amazing"], { image: img("awful"), hint: "No one liked it." });
-  mc("l2-03", "2", "The streets were ___ because there was an important basketball game on.", ["deserted", "bright", "traditional"], { image: img("deserted"), hint: "No one is there." });
-  mc("l2-04", "2", "The costumes are really ___. I’ve never seen anything like them before.", ["original", "disgusting", "deserted"], { image: img("original"), hint: "New and different." });
-  mc("l2-05", "2", "Everybody wore ___ clothes from their different countries.", ["traditional", "deserted", "awful"], { image: img("traditional"), hint: "Done in the same way for a long time." });
-  tf("l2-06", "2", "This costume is bright.", true, { image: img("bright"), hint: "Look at the strong red." });
-  tf("l2-07", "2", "This food looks delicious.", false, { image: img("disgusting"), hint: "Look at the face." });
-  mc("l2-08", "2", "Fireworks can be ___, so be careful when you’re near them.", ["dangerous", "danger", "dangerus"], { image: img("dangerous"), hint: "danger + ous" });
-  blank("l2-09", "2", "My mom was ___ when I broke the window. (fury)", "furious", [], { image: img("furious"), hint: "Change y to i, then add ous." });
-  blank("l2-10", "2", "My brother’s really ___. He loves traveling to different places. (adventure)", "adventurous", [], { hint: "Drop the e, then add ous." });
-
-  mc("l3-01", "3", "I’ve been here ___ nine o’clock this morning.", ["since", "for", "yet"], { image: img("reporter"), hint: "nine o’clock is a starting time." });
-  mc("l3-02", "3", "The festival has been going on ___ two days.", ["for", "since", "already"], { image: img("parade"), hint: "two days is how long." });
-  mc("l3-03", "3", "I haven’t been to a festival like this ___.", ["before", "already", "just"], { hint: "never / not … before" });
-  mc("l3-04", "3", "He hasn’t cleaned his room ___, so he can’t go out.", ["yet", "already", "since"], { hint: "A negative sentence." });
-  mc("l3-05", "3", "I don’t want a sandwich, thank you. I’ve ___ had lunch.", ["just", "yet", "before"], { image: img("pancakes"), hint: "A moment ago." });
-  mc("l3-06", "3", "We’ve ___ seen the fireworks. They were great.", ["already", "yet", "for"], { image: img("fireworks"), hint: "A positive sentence: already." });
-  tf("l3-07", "3", "The reporter has already seen the fireworks.", false, { image: img("fireworks"), passage: "I haven’t seen any fireworks yet. They’re going to be on later tonight.", hint: "Read the last lines." });
-  tf("l3-08", "3", "The parade has already finished.", true, { image: img("parade"), hint: "Read the report." });
-  blank("l3-09", "3", "Emma has known her friend ___ 2011.", "since", [], { image: img("emma-france"), hint: "2011 is a starting time." });
-  scramble("l3-10", "3", "She’s lived in France for four months.", { image: img("emma-france"), hint: "Start with She’s." });
-
-  mc("l4-01", "4", "I ___ to the festival yesterday. It was great!", ["went", "have gone", "go"], { hint: "yesterday is a finished time." });
-  mc("l4-02", "4", "I ___ to New York three times in my life.", ["have been", "went", "go"], { image: img("new-york"), hint: "No finished time: present perfect." });
-  mc("l4-03", "4", "We ___ Brazil last summer.", ["visited", "have visited", "visit"], { image: img("brazil"), hint: "last summer is a finished time." });
-  mc("l4-04", "4", "Has Tim ever seen fireworks? — Yes, he ___.", ["has", "did", "saw"], { image: img("fireworks"), hint: "Answer with has." });
-  mc("l4-05", "4", "When ___ he see them?", ["did", "has", "does"], { hint: "When? Use the simple past." });
-  tf("l4-06", "4", "“I’ve made my costume!” is the present perfect.", true, { image: img("costume"), hint: "have + made" });
-  tf("l4-07", "4", "Fred has seen fireworks.", false, { passage: "Fred: fireworks ✗, a basketball game ✓ (two weeks ago), New York ✓ (last summer)", hint: "Look at the cross." });
-  tf("l4-08", "4", "Chip went to the parade last year.", true, { image: img("chip-1"), hint: "“I went there last year.”" });
-  blank("l4-09", "4", "I ___ my lunch at one o’clock. (have)", "had", [], { hint: "at one o’clock is a finished time." });
-  scramble("l4-10", "4", "He saw them two months ago.", { image: img("fireworks"), hint: "Start with He." });
-
-  const article = "The Kimchi Festival takes place in October in Korea and lasts for five days. The Gilroy Garlic Festival is in July in the U.S.A., on a weekend. The Moon Festival is in September or October in China and lasts for three days.";
-  mc("l5-01", "5", "Where is the Gilroy Garlic Festival?", ["in the U.S.A.", "in Korea", "in China"], { image: img("garlic-festival"), hint: "Gilroy is in California." });
-  mc("l5-02", "5", "When is the Kimchi Festival?", ["in October", "in July", "in May"], { passage: article, hint: "Read the first sentence." });
-  mc("l5-03", "5", "How long does the Moon Festival last?", ["three days", "five days", "a weekend"], { image: img("moon-festival"), passage: article, hint: "Find the Moon Festival." });
-  mc("l5-04", "5", "What is the special food at the Moon Festival?", ["moon cakes", "kimchi", "garlic fries"], { image: img("moon-cakes"), hint: "Round, sweet cakes." });
-  mc("l5-05", "5", "What do people carry at the Moon Festival?", ["lanterns", "garlic", "pancakes"], { image: img("lanterns"), hint: "They give light." });
-  tf("l5-06", "5", "Kimchi is very spicy, but it can be sweet, too.", true, { image: img("kimchi"), hint: "Read paragraph 1." });
-  tf("l5-07", "5", "You can eat garlic ice cream at the Kimchi Festival.", false, { image: img("garlic-ice-cream"), hint: "Which festival is about garlic?" });
-  tf("l5-08", "5", "The Moon Festival celebrates the end of the summer harvest.", true, { image: img("moon-festival"), hint: "Read paragraph 3." });
-  blank("l5-09", "5", "The Kimchi Festival ___ for five days. (last)", "lasts", [], { hint: "It → lasts." });
-  scramble("l5-10", "5", "It takes place in October.", { image: img("kimchi-festival"), hint: "Start with It." });
-
-  mc("l6-01", "6", "Our science teacher gives us a ___ when we do experiments.", ["demonstration", "harvest", "filling"], { image: img("demonstration"), hint: "The teacher shows how." });
-  mc("l6-02", "6", "My favorite sandwich ___ is strawberry jelly.", ["filling", "garlic", "harvest"], { image: img("filling"), hint: "What is inside the sandwich?" });
-  mc("l6-03", "6", "We have lots of fruit and vegetables at ___ time.", ["harvest", "spicy", "last"], { image: img("harvest"), hint: "Farmers pick the food." });
-  mc("l6-04", "6", "My dad likes really hot and ___ food.", ["spicy", "sweet", "deserted"], { image: img("spicy"), hint: "hot and …" });
-  mc("l6-05", "6", "The exam doesn’t ___ long. It’s only an hour.", ["last", "celebrate", "taste"], { image: img("last"), hint: "How long does it go on?" });
-  tf("l6-06", "6", "This is garlic.", true, { image: img("garlic"), hint: "A white vegetable in the onion family." });
-  tf("l6-07", "6", "Chocolate and ice cream are spicy things.", false, { image: img("sweet"), hint: "They are sweet." });
-  tf("l6-08", "6", "The rice festival takes place in France.", true, { image: img("rice-festival"), hint: "The listening, track 30." });
-  blank("l6-09", "6", "I always ___ my birthday with a party.", "celebrate", [], { image: img("celebrate"), hint: "Have a party for a special day." });
-  scramble("l6-10", "6", "I’d like to eat the moon cakes.", { image: img("moon-cakes"), hint: "Start with I’d." });
-
-  mc("l7-01", "7", "What type of letter is Danny’s letter?", ["a thank-you letter", "an invitation", "a letter of complaint"], { image: img("thank-you-letter"), hint: "“Thank you so much for …”" });
-  mc("l7-02", "7", "What festival did Danny go to?", ["the Gilroy Garlic Festival", "the Kimchi Festival", "the Moon Festival"], { image: img("garlic-festival"), hint: "Read the first line." });
-  mc("l7-03", "7", "What was Danny’s favorite part of the festival?", ["the cooking demonstration", "the fireworks", "the parade"], { hint: "He learned to make garlic ice cream." });
-  mc("l7-04", "7", "Where do we write the address?", ["at the top, on the right", "at the bottom", "under the name"], { image: img("address"), hint: "Look at Danny’s letter." });
-  mc("l7-05", "7", "It was great to stay in that ___ hotel.", ["amazing, big, new", "big, new, amazing", "new, amazing, big"], { image: img("hotel"), hint: "Opinion, size, age." });
-  tf("l7-06", "7", "We write the date under the address.", true, { image: img("date"), hint: "Look at the notes." });
-  tf("l7-07", "7", "We start a letter with “Best wishes.”", false, { image: img("best-wishes"), hint: "We start with “Dear”." });
-  tf("l7-08", "7", "Danny has sent Joe a picture.", true, { hint: "“I have sent you a picture …”" });
-  blank("l7-09", "7", "Thank you for ___ me to the festival. (invite)", "inviting", [], { hint: "After for, add ing." });
-  scramble("l7-10", "7", "They were amazing, huge, red fireworks.", { image: img("fireworks"), hint: "Opinion, size, color." });
-
-  mc("l8-01", "8", "(adj) tasting very good. What is the word?", ["delicious", "deserted", "disgusting"], { image: img("delicious"), hint: "Pancakes can be …" });
-  mc("l8-02", "8", "Make the word into an adjective: danger", ["dangerous", "dangerious", "dangerful"], { hint: "danger + ous" });
-  mc("l8-03", "8", "Correct the sentence: I’ve known Jon ___ three years.", ["for", "since", "yet"], { hint: "three years is how long." });
-  mc("l8-04", "8", "Correct the sentence: I ___ to Mexico last year.", ["went", "have been", "go"], { hint: "last year is a finished time." });
-  mc("l8-05", "8", "Which sentence is correct?", ["Have you had dinner yet?", "Have you yet had dinner?", "Have you had yet dinner?"], { hint: "yet goes at the end." });
-  mc("l8-06", "8", "(noun) a vegetable in the onion family with a strong taste and smell.", ["garlic", "kimchi", "filling"], { image: img("garlic"), hint: "It’s in garlic ice cream." });
-  mc("l8-07", "8", "Which is correct?", ["She had lovely, long, black hair.", "She had black, lovely, long hair.", "She had long, black, lovely hair."], { hint: "Opinion, size, color." });
-  tf("l8-08", "8", "“From, Andy” goes at the start of a letter.", false, { image: img("best-wishes"), hint: "It goes at the end." });
-  blank("l8-09", "8", "It’s time to celebrate, people are out in the ___.", "street", [], { image: img("street-party"), hint: "The song, line 1." });
-  blank("l8-10", "8", "It’s all over now. The streets are ___ again.", "deserted", [], { image: img("deserted"), hint: "Empty, with no one there." });
-
-  mc("mx-01", "mix", "Which festival has moon cakes?", ["the Moon Festival", "the Kimchi Festival", "the Gilroy Garlic Festival"], { image: img("moon-cakes"), hint: "Look at the name." });
-  mc("mx-02", "mix", "Kate has ___ finished the pictures.", ["already", "yet", "since"], { image: img("story-3"), hint: "A positive sentence." });
-  mc("mx-03", "mix", "The music was so ___! Everyone danced.", ["amazing", "awful", "deserted"], { image: img("band"), hint: "Everyone liked it." });
-  tf("mx-04", "mix", "The friends paint famous buildings on the wall.", true, { image: img("story-6"), hint: "The story, panel 6." });
-  mc("mx-05", "mix", "Has Jon ever been to New York? — Yes, he ___.", ["has", "did", "is"], { image: img("new-york"), hint: "Answer with has." });
-  scramble("mx-06", "mix", "The festival has been going on for two days.", { image: img("parade"), hint: "Start with The festival." });
-
   const L = (id) => lessons.find((x) => x.id === id);
   const collectIds = [["2", 0], ["2", 2], ["2", 7], ["3", 1], ["3", 3], ["3", 4], ["4", 0], ["5", 0], ["5", 3], ["5", 4], ["6", 3], ["8", 1]];
+
+  /* ---------- questions: one per line. Any question about a reading or a story carries its text in `passage` ---------- */
+  const QUESTIONS = [
+    /* lesson 1 */
+    { id: "l1-01", lesson: "1", mode: "mc", prompt: "What does Kate draw?", passage: "Libby: But these aren’t sports! They’re buildings! Kate: I couldn’t draw sports. So, I used a ruler to draw buildings! It was easy! Kate: We’re going to paint famous buildings from around the world. This is the Empire State Building in New York and these towers are in Malaysia.", answer: "famous buildings", options: ["famous buildings", "sports", "food"], hint: "Look at her pictures." },
+    { id: "l1-02", lesson: "1", mode: "mc", prompt: "What does Kate use to draw the buildings?", passage: "Libby: But these aren’t sports! They’re buildings! Kate: I couldn’t draw sports. So, I used a ruler to draw buildings! It was easy!", answer: "a ruler", options: ["a ruler", "a camera", "a computer"], hint: "It helps you draw straight lines." },
+    { id: "l1-03", lesson: "1", mode: "mc", prompt: "What is the theme of the celebration?", passage: "Fin: Well done! These are all great ideas! Next week, we’ll paint the murals and have a celebration! Fin: The theme is … “Around the world!” Please bring some traditional food from around the world!", answer: "Around the world", options: ["Around the world", "The Future", "Sports"], hint: "Read what Fin says." },
+    { id: "l1-04", lesson: "1", mode: "mc", prompt: "Where are the towers in Kate’s picture?", passage: "Kate: We’re going to paint famous buildings from around the world. This is the Empire State Building in New York and these towers are in Malaysia.", answer: "in Malaysia", options: ["in Malaysia", "in New York", "in Brazil"], hint: "Read Kate’s line." },
+    { id: "l1-05", lesson: "1", mode: "mc", prompt: "Who is late?", passage: "Fin: Right, you all have your ideas ready. Who wants to start? Libby: Where’s Kate? Has she done the pictures yet? Ed: I don’t know! She hasn’t told me! Libby: Oh no! We need Kate’s pictures. Tom: Look! Here she is!", answer: "Kate", options: ["Kate", "Libby", "Tom"], hint: "Where’s …?" },
+    { id: "l1-06", lesson: "1", mode: "mc", prompt: "Does Ed know if the pictures are ready?", passage: "Fin: Right, you all have your ideas ready. Who wants to start? Libby: Where’s Kate? Has she done the pictures yet? Ed: I don’t know! She hasn’t told me!", answer: "No, he doesn’t.", options: ["No, he doesn’t.", "Yes, he does.", "No, she doesn’t."], hint: "Read what Ed says." },
+    { id: "l1-07", lesson: "1", mode: "mc", prompt: "Why did Kate draw buildings?", passage: "Libby: But these aren’t sports! They’re buildings! Kate: I couldn’t draw sports. So, I used a ruler to draw buildings! It was easy!", answer: "She couldn’t draw sports.", options: ["She couldn’t draw sports.", "She didn’t like the club.", "She didn’t have a ruler."], hint: "Read what Kate says." },
+    { id: "l1-08", lesson: "1", mode: "tf", prompt: "True or False: Ed likes the wall.", passage: "Ed: Our wall looks amazing! Libby: It’s the best! Tom: That was a smart idea, Kate.", answer: "True", hint: "Read what Ed says." },
+    { id: "l1-09", lesson: "1", mode: "blank", prompt: "We’re going to ___ famous buildings. (paint)", answer: "paint", accept: ["paint"], hint: "After going to, use the base verb.", speak: "We’re going to paint famous buildings." },
+    { id: "l1-10", lesson: "1", mode: "scramble", prompt: "Put the words in order.", answer: "Who wants to start?", words: ["Who", "wants", "to", "start?"], hint: "Start with Who." },
+    /* lesson 2 */
+    { id: "l2-01", lesson: "2", mode: "mc", prompt: "These pancakes are ___. Can I have some more, please?", answer: "delicious", options: ["delicious", "deserted", "awful"], image: "assets/img/delicious.webp", hint: "You want more!" },
+    { id: "l2-02", lesson: "2", mode: "mc", prompt: "The music was ___. No one liked it.", answer: "awful", options: ["awful", "bright", "amazing"], image: "assets/img/awful.webp", hint: "No one liked it." },
+    { id: "l2-03", lesson: "2", mode: "mc", prompt: "The streets were ___ because there was an important basketball game on.", answer: "deserted", options: ["deserted", "bright", "traditional"], image: "assets/img/deserted.webp", hint: "No one is there." },
+    { id: "l2-04", lesson: "2", mode: "mc", prompt: "The costumes are really ___. I’ve never seen anything like them before.", answer: "original", options: ["original", "disgusting", "deserted"], image: "assets/img/original.webp", hint: "New and different." },
+    { id: "l2-05", lesson: "2", mode: "mc", prompt: "Everybody wore ___ clothes from their different countries.", answer: "traditional", options: ["traditional", "deserted", "awful"], image: "assets/img/traditional.webp", hint: "Done in the same way for a long time." },
+    { id: "l2-06", lesson: "2", mode: "mc", prompt: "Which word goes with this costume?", answer: "bright", options: ["bright", "deserted", "awful"], image: "assets/img/bright.webp" },
+    { id: "l2-07", lesson: "2", mode: "mc", prompt: "This food smells bad and tastes bad. It’s ___.", answer: "disgusting", options: ["disgusting", "delicious", "original"], image: "assets/img/disgusting.webp" },
+    { id: "l2-08", lesson: "2", mode: "mc", prompt: "Fireworks can be ___, so be careful when you’re near them.", answer: "dangerous", options: ["dangerous", "danger", "dangerus"], image: "assets/img/dangerous.webp", hint: "danger + ous" },
+    { id: "l2-09", lesson: "2", mode: "blank", prompt: "My mom was ___ when I broke the window. (fury)", answer: "furious", accept: ["furious"], image: "assets/img/furious.webp", hint: "Change y to i, then add ous." },
+    { id: "l2-10", lesson: "2", mode: "blank", prompt: "My brother’s really ___. He loves traveling to different places. (adventure)", answer: "adventurous", accept: ["adventurous"], hint: "Drop the e, then add ous." },
+    /* lesson 3 */
+    { id: "l3-01", lesson: "3", mode: "mc", prompt: "I’ve been here ___ nine o’clock this morning.", answer: "since", options: ["since", "for", "yet"], image: "assets/img/reporter.webp", hint: "nine o’clock is a starting time." },
+    { id: "l3-02", lesson: "3", mode: "mc", prompt: "The festival has been going on ___ two days.", answer: "for", options: ["for", "since", "already"], image: "assets/img/parade.webp", hint: "two days is how long." },
+    { id: "l3-03", lesson: "3", mode: "mc", prompt: "I haven’t been to a festival like this ___.", answer: "before", options: ["before", "already", "just"] },
+    { id: "l3-04", lesson: "3", mode: "mc", prompt: "He hasn’t cleaned his room ___, so he can’t go out.", answer: "yet", options: ["yet", "already", "since"], hint: "A negative sentence." },
+    { id: "l3-05", lesson: "3", mode: "mc", prompt: "I don’t want a sandwich, thank you. I’ve ___ had lunch.", answer: "just", options: ["just", "yet", "before"], image: "assets/img/pancakes.webp", hint: "A moment ago." },
+    { id: "l3-06", lesson: "3", mode: "mc", prompt: "We’ve ___ seen the fireworks. They were great.", answer: "already", options: ["already", "yet", "for"], image: "assets/img/fireworks.webp" },
+    { id: "l3-07", lesson: "3", mode: "mc", prompt: "What hasn’t the reporter seen yet?", passage: "The parade has already finished. There are food stalls everywhere and I’ve just eaten some delicious pancakes. I haven’t seen any fireworks yet. They’re going to be on later tonight.", answer: "the fireworks", options: ["the fireworks", "the parade", "the food stalls"], hint: "Find the word yet." },
+    { id: "l3-08", lesson: "3", mode: "mc", prompt: "What has the reporter just eaten?", passage: "The parade has already finished. There are food stalls everywhere and I’ve just eaten some delicious pancakes.", answer: "pancakes", options: ["pancakes", "moon cakes", "ice cream"], hint: "Find the word just." },
+    { id: "l3-09", lesson: "3", mode: "blank", prompt: "Emma has known her friend ___ 2011.", answer: "since", accept: ["since"], image: "assets/img/emma-france.webp", hint: "2011 is a starting time." },
+    { id: "l3-10", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "She’s lived in France for four months.", words: ["She’s", "lived", "in", "France", "for", "four", "months."], image: "assets/img/emma-france.webp", hint: "Start with She’s." },
+    /* lesson 4 */
+    { id: "l4-01", lesson: "4", mode: "mc", prompt: "I ___ to the festival yesterday. It was great!", answer: "went", options: ["went", "have gone", "go"], hint: "yesterday is a finished time." },
+    { id: "l4-02", lesson: "4", mode: "mc", prompt: "I ___ to New York three times in my life.", answer: "have been", options: ["have been", "went", "go"], image: "assets/img/new-york.webp", hint: "No finished time: present perfect." },
+    { id: "l4-03", lesson: "4", mode: "mc", prompt: "We ___ Brazil last summer.", answer: "visited", options: ["visited", "have visited", "visit"], image: "assets/img/brazil.webp", hint: "last summer is a finished time." },
+    { id: "l4-04", lesson: "4", mode: "mc", prompt: "“Has Tim ever seen fireworks?” “Yes, he ___.”", answer: "has", options: ["has", "did", "saw"], image: "assets/img/fireworks.webp" },
+    { id: "l4-05", lesson: "4", mode: "mc", prompt: "When ___ he see them?", answer: "did", options: ["did", "has", "does"], hint: "When? Use the simple past." },
+    { id: "l4-06", lesson: "4", mode: "mc", prompt: "“I’ve made my costume!” What does ’ve mean?", answer: "have", options: ["have", "has", "am"], image: "assets/img/costume.webp" },
+    { id: "l4-07", lesson: "4", mode: "mc", prompt: "Has Fred ever seen fireworks?", passage: "Fred has never seen fireworks. He went to a basketball game two weeks ago. He went to New York last summer.", answer: "No, he hasn’t.", options: ["No, he hasn’t.", "Yes, he has.", "No, he didn’t."], hint: "Find the word never." },
+    { id: "l4-08", lesson: "4", mode: "mc", prompt: "When did Chip go to the parade?", passage: "Professor: Look at this parade! Everyone has to wear a costume. This year, the theme is “The Future.” Chip: I went there last year. It was fun!", answer: "last year", options: ["last year", "yesterday", "two months ago"], hint: "Read what Chip says." },
+    { id: "l4-09", lesson: "4", mode: "blank", prompt: "I ___ my lunch at one o’clock. (have)", answer: "had", accept: ["had"], hint: "at one o’clock is a finished time." },
+    { id: "l4-10", lesson: "4", mode: "scramble", prompt: "Put the words in order.", answer: "He saw them two months ago.", words: ["He", "saw", "them", "two", "months", "ago."], image: "assets/img/fireworks.webp", hint: "Start with He." },
+    /* lesson 5 */
+    { id: "l5-01", lesson: "5", mode: "mc", prompt: "Where is the Gilroy Garlic Festival?", passage: "The Gilroy Garlic Festival: The Gilroy Garlic Festival is one of the largest food festivals in the U.S.A. It takes place every year in Gilroy, California, on the last weekend in July. People eat lots of things made with garlic, including garlic ice cream and garlic fries. There are also garlic cooking demonstrations, music, and dancing.", answer: "in the U.S.A.", options: ["in the U.S.A.", "in Korea", "in China"], hint: "Gilroy is in California." },
+    { id: "l5-02", lesson: "5", mode: "mc", prompt: "When is the Kimchi Festival?", passage: "The Kimchi Festival: If you like food, you’ll love the Kimchi Festival. It takes place in October every year in Gwangju in Korea. It lasts for five days. Kimchi is a traditional dish made with onions, garlic, peppers and other vegetables. It is very spicy, but it can be sweet, too. Visitors can taste different kinds of kimchi.", answer: "in October", options: ["in October", "in July", "in May"], hint: "Read the first sentence." },
+    { id: "l5-03", lesson: "5", mode: "mc", prompt: "How long does the Moon Festival last?", passage: "The Moon Festival: People celebrate the Moon Festival in different parts of Asia, including China. It takes place every year in September or October. It lasts for three days and people celebrate the end of the summer harvest. The traditional food is moon cakes. These are round, sweet cakes with different fillings. People also carry lanterns and watch traditional dancing.", answer: "three days", options: ["three days", "five days", "a weekend"], hint: "Find the Moon Festival." },
+    { id: "l5-04", lesson: "5", mode: "mc", prompt: "What is the special food at the Moon Festival?", passage: "The Moon Festival: People celebrate the Moon Festival in different parts of Asia, including China. It takes place every year in September or October. It lasts for three days and people celebrate the end of the summer harvest. The traditional food is moon cakes. These are round, sweet cakes with different fillings. People also carry lanterns and watch traditional dancing.", answer: "moon cakes", options: ["moon cakes", "kimchi", "garlic fries"], hint: "Round, sweet cakes." },
+    { id: "l5-05", lesson: "5", mode: "mc", prompt: "What do people carry at the Moon Festival?", passage: "The Moon Festival: People celebrate the Moon Festival in different parts of Asia, including China. It takes place every year in September or October. It lasts for three days and people celebrate the end of the summer harvest. The traditional food is moon cakes. These are round, sweet cakes with different fillings. People also carry lanterns and watch traditional dancing.", answer: "lanterns", options: ["lanterns", "garlic", "pancakes"], hint: "They give light." },
+    { id: "l5-06", lesson: "5", mode: "tf", prompt: "True or False: Kimchi can be spicy and sweet.", passage: "The Kimchi Festival: If you like food, you’ll love the Kimchi Festival. It takes place in October every year in Gwangju in Korea. It lasts for five days. Kimchi is a traditional dish made with onions, garlic, peppers and other vegetables. It is very spicy, but it can be sweet, too. Visitors can taste different kinds of kimchi.", answer: "True", hint: "Read the sentence before the last one." },
+    { id: "l5-07", lesson: "5", mode: "mc", prompt: "What can you eat at the Gilroy Garlic Festival?", passage: "The Gilroy Garlic Festival: The Gilroy Garlic Festival is one of the largest food festivals in the U.S.A. It takes place every year in Gilroy, California, on the last weekend in July. People eat lots of things made with garlic, including garlic ice cream and garlic fries. There are also garlic cooking demonstrations, music, and dancing.", answer: "garlic ice cream", options: ["garlic ice cream", "moon cakes", "kimchi"], hint: "Read the third sentence." },
+    { id: "l5-08", lesson: "5", mode: "mc", prompt: "What do people celebrate at the Moon Festival?", passage: "The Moon Festival: People celebrate the Moon Festival in different parts of Asia, including China. It takes place every year in September or October. It lasts for three days and people celebrate the end of the summer harvest. The traditional food is moon cakes. These are round, sweet cakes with different fillings. People also carry lanterns and watch traditional dancing.", answer: "the end of the harvest", options: ["the end of the harvest", "the start of summer", "the new year"], hint: "Find the word celebrate." },
+    { id: "l5-09", lesson: "5", mode: "blank", prompt: "The Kimchi Festival ___ for five days. (last)", answer: "lasts", accept: ["lasts"] },
+    { id: "l5-10", lesson: "5", mode: "scramble", prompt: "Put the words in order.", answer: "It takes place in October.", words: ["It", "takes", "place", "in", "October."], image: "assets/img/kimchi-festival.webp", hint: "Start with It." },
+    /* lesson 6 */
+    { id: "l6-01", lesson: "6", mode: "mc", prompt: "Our science teacher gives us a ___ when we do experiments.", answer: "demonstration", options: ["demonstration", "harvest", "filling"], image: "assets/img/demonstration.webp", hint: "The teacher shows how." },
+    { id: "l6-02", lesson: "6", mode: "mc", prompt: "My favorite sandwich ___ is strawberry jelly.", answer: "filling", options: ["filling", "garlic", "harvest"], image: "assets/img/filling.webp", hint: "What is inside the sandwich?" },
+    { id: "l6-03", lesson: "6", mode: "mc", prompt: "We have lots of fruit and vegetables at ___ time.", answer: "harvest", options: ["harvest", "spicy", "last"], image: "assets/img/harvest.webp", hint: "Farmers pick the food." },
+    { id: "l6-04", lesson: "6", mode: "mc", prompt: "My dad likes really hot and ___ food.", answer: "spicy", options: ["spicy", "sweet", "deserted"], image: "assets/img/spicy.webp", hint: "hot and …" },
+    { id: "l6-05", lesson: "6", mode: "mc", prompt: "The exam doesn’t ___ long. It’s only an hour.", answer: "last", options: ["last", "celebrate", "taste"], image: "assets/img/last.webp", hint: "How long does it go on?" },
+    { id: "l6-06", lesson: "6", mode: "mc", prompt: "It’s a vegetable. It has a strong smell. What is it?", answer: "garlic", options: ["garlic", "a filling", "a moon cake"], image: "assets/img/garlic.webp" },
+    { id: "l6-07", lesson: "6", mode: "mc", prompt: "Chocolate and ice cream are ___ things.", answer: "sweet", options: ["sweet", "spicy", "deserted"], image: "assets/img/sweet.webp" },
+    { id: "l6-08", lesson: "6", mode: "mc", prompt: "What do people do at this festival?", answer: "They ride horses in the streets.", options: ["They ride horses in the streets.", "They carry lanterns.", "They eat kimchi."], image: "assets/img/rice-festival.webp" },
+    { id: "l6-09", lesson: "6", mode: "blank", prompt: "I always ___ my birthday with a party.", answer: "celebrate", accept: ["celebrate"], image: "assets/img/celebrate.webp", hint: "Have a party for a special day." },
+    { id: "l6-10", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "I’d like to eat the moon cakes.", words: ["I’d", "like", "to", "eat", "the", "moon", "cakes."], image: "assets/img/moon-cakes.webp", hint: "Start with I’d." },
+    /* lesson 7 */
+    { id: "l7-01", lesson: "7", mode: "mc", prompt: "What type of letter is it?", passage: "Thank you so much for inviting me to the Gilroy Garlic Festival. It was so interesting to see all the different food. My favorite part of the festival was the cooking demonstration when we learned how to make garlic ice cream! I made it for my mom and dad when I came back to Hong Kong. I also loved the garlic fries. They were delicious!", answer: "a thank-you letter", options: ["a thank-you letter", "an invitation", "a letter of complaint"], hint: "Read the first two words." },
+    { id: "l7-02", lesson: "7", mode: "mc", prompt: "What festival did Danny go to?", passage: "Thank you so much for inviting me to the Gilroy Garlic Festival. It was so interesting to see all the different food. My favorite part of the festival was the cooking demonstration when we learned how to make garlic ice cream! I made it for my mom and dad when I came back to Hong Kong. I also loved the garlic fries. They were delicious!", answer: "the Gilroy Garlic Festival", options: ["the Gilroy Garlic Festival", "the Kimchi Festival", "the Moon Festival"], hint: "Read the first line." },
+    { id: "l7-03", lesson: "7", mode: "mc", prompt: "What was Danny’s favorite part of the festival?", passage: "Thank you so much for inviting me to the Gilroy Garlic Festival. It was so interesting to see all the different food. My favorite part of the festival was the cooking demonstration when we learned how to make garlic ice cream! I made it for my mom and dad when I came back to Hong Kong. I also loved the garlic fries. They were delicious!", answer: "the cooking demonstration", options: ["the cooking demonstration", "the fireworks", "the parade"], hint: "He learned to make garlic ice cream." },
+    { id: "l7-04", lesson: "7", mode: "mc", prompt: "Where do we write the address?", answer: "at the top, on the right", options: ["at the top, on the right", "at the bottom", "under the name"], image: "assets/img/address.webp", hint: "Look at Danny’s letter." },
+    { id: "l7-05", lesson: "7", mode: "mc", prompt: "It was great to stay in that ___ hotel.", answer: "amazing, big, new", options: ["amazing, big, new", "big, new, amazing", "new, amazing, big"], image: "assets/img/hotel.webp", hint: "Opinion, size, age." },
+    { id: "l7-06", lesson: "7", mode: "mc", prompt: "Where do we write the date?", answer: "under the address", options: ["under the address", "next to “Dear”", "after “Best wishes”"], image: "assets/img/date.webp" },
+    { id: "l7-07", lesson: "7", mode: "mc", prompt: "Which one goes at the end of a letter?", answer: "Best wishes,", options: ["Best wishes,", "Dear Joe,", "Thank you for …"], image: "assets/img/best-wishes.webp" },
+    { id: "l7-08", lesson: "7", mode: "mc", prompt: "What has Danny sent?", passage: "I have sent you a picture I took at the garlic festival so we always remember it!", answer: "a picture", options: ["a picture", "some garlic", "an invitation"], hint: "I have sent you …" },
+    { id: "l7-09", lesson: "7", mode: "blank", prompt: "Thank you for ___ me to the festival. (invite)", answer: "inviting", accept: ["inviting"], hint: "After for, add ing." },
+    { id: "l7-10", lesson: "7", mode: "scramble", prompt: "Put the words in order.", answer: "They were amazing, huge, red fireworks.", words: ["They", "were", "amazing,", "huge,", "red", "fireworks."], image: "assets/img/fireworks.webp", hint: "Opinion, size, color." },
+    /* lesson 8 */
+    { id: "l8-01", lesson: "8", mode: "mc", prompt: "These cakes taste very good. They’re ___!", answer: "delicious", options: ["delicious", "deserted", "disgusting"], image: "assets/img/delicious.webp" },
+    { id: "l8-02", lesson: "8", mode: "mc", prompt: "“danger” → Don’t touch it! It’s ___.", answer: "dangerous", options: ["dangerous", "dangerious", "dangerful"] },
+    { id: "l8-03", lesson: "8", mode: "mc", prompt: "I’ve known Jon ___ three years.", answer: "for", options: ["for", "since", "yet"] },
+    { id: "l8-04", lesson: "8", mode: "mc", prompt: "I ___ to Mexico last year.", answer: "went", options: ["went", "have been", "go"] },
+    { id: "l8-05", lesson: "8", mode: "mc", prompt: "Which one is right?", answer: "Have you had dinner yet?", options: ["Have you had dinner yet?", "Have you yet had dinner?", "Have you had yet dinner?"] },
+    { id: "l8-06", lesson: "8", mode: "mc", prompt: "It’s in the onion family and it has a strong taste. What is it?", answer: "garlic", options: ["garlic", "kimchi", "filling"], image: "assets/img/garlic.webp" },
+    { id: "l8-07", lesson: "8", mode: "mc", prompt: "Which one is right?", answer: "She had lovely, long, black hair.", options: ["She had lovely, long, black hair.", "She had black, lovely, long hair.", "She had long, black, lovely hair."] },
+    { id: "l8-08", lesson: "8", mode: "mc", prompt: "Where does “From, Andy” go in a letter?", answer: "at the end", options: ["at the end", "at the start"], image: "assets/img/best-wishes.webp" },
+    { id: "l8-09", lesson: "8", mode: "blank", prompt: "There’s a band and everyone is dancing out in the ___. (đường phố)", answer: "street", image: "assets/img/street-party.webp", accept: ["street"] },
+    { id: "l8-10", lesson: "8", mode: "blank", prompt: "Everyone has gone home. The streets are ___. (vắng vẻ)", answer: "deserted", image: "assets/img/deserted.webp", accept: ["deserted"] },
+    /* mixed */
+    { id: "mx-01", lesson: "mix", mode: "mc", prompt: "What cakes do people eat at the Moon Festival?", passage: "The Moon Festival: People celebrate the Moon Festival in different parts of Asia, including China. It takes place every year in September or October. It lasts for three days and people celebrate the end of the summer harvest. The traditional food is moon cakes. These are round, sweet cakes with different fillings. People also carry lanterns and watch traditional dancing.", answer: "moon cakes", options: ["moon cakes", "pancakes", "cupcakes"], image: "assets/img/moon-cakes.webp" },
+    { id: "mx-02", lesson: "mix", mode: "mc", prompt: "Has Kate done the pictures? Yes! She has ___ finished them.", answer: "already", options: ["already", "yet", "since"] },
+    { id: "mx-03", lesson: "mix", mode: "mc", prompt: "The music was so ___! Everyone danced.", answer: "amazing", options: ["amazing", "awful", "deserted"], image: "assets/img/band.webp", hint: "Everyone liked it." },
+    { id: "mx-04", lesson: "mix", mode: "mc", prompt: "What do the friends paint on the wall?", passage: "Kate: We’re going to paint famous buildings from around the world. This is the Empire State Building in New York and these towers are in Malaysia. Fin: Well done! These are all great ideas! Next week, we’ll paint the murals and have a celebration! Fin: The theme is … “Around the world!” Please bring some traditional food from around the world!", answer: "famous buildings", options: ["famous buildings", "sports", "food"], hint: "Read what Kate says." },
+    { id: "mx-05", lesson: "mix", mode: "mc", prompt: "Has Jon ever been to New York? — Yes, he ___.", answer: "has", options: ["has", "did", "is"], image: "assets/img/new-york.webp" },
+    { id: "mx-06", lesson: "mix", mode: "scramble", prompt: "Put the words in order.", answer: "The festival has been going on for two days.", words: ["The", "festival", "has", "been", "going", "on", "for", "two", "days."], image: "assets/img/parade.webp", hint: "Start with The festival." },
+  ];
 
   window.PEA_UNIT = {
     meta: { id: "ff6-unit3-festival-mural", title: "The Festival Mural", titleWords: ["Festival", "Mural"], course: "Family and Friends 6 · Unit 3", home: "../../Family-and-Friends.html#book-6" },
@@ -752,6 +748,6 @@
       how: "Answer the question. A right answer paints the next sketch.",
       finish: "The mural is finished!", cheerAll: "What an artist!", cheerSome: "Nice painting!",
     },
-    questions: Q,
+    questions: QUESTIONS,
   };
 })();

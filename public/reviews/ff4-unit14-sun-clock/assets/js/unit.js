@@ -363,99 +363,95 @@
     },
   ];
 
-  /* ---------- questions ---------- */
-  const Q = [];
-  const add = (lesson, mode, prompt, answer, extra = {}) => { const n = Q.filter((q) => q.lesson === lesson).length + 1; Q.push({ id: `${lesson === "mix" ? "mix" : `l${lesson}`}-${String(n).padStart(2, "0")}`, lesson, mode, prompt, answer, ...extra }); };
-  const mc = (l, p, a, others, image, hint) => add(l, "mc", p, a, { options: [a, ...others], ...(image ? { image: img(image) } : {}), ...(hint ? { hint } : {}) });
-  const tf = (l, p, a, image) => add(l, "tf", `True or False: ${p}`, a ? "True" : "False", image ? { image: img(image) } : {});
-  const blank = (l, p, a, image, accept) => add(l, "blank", p, a, { ...(image ? { image: img(image) } : {}), ...(accept ? { accept } : {}) });
-  const sc = (l, s) => add(l, "scramble", "Put the words in order.", s, { words: s.split(" ") });
-
-  mc("1", "Dad is Grandpa’s ___.", "son", ["daughter", "niece"], "son");
-  mc("1", "Aunt Rosa is Grandpa’s ___.", "daughter", ["son", "nephew"], "daughter");
-  mc("1", "Grandma May is Grandpa’s ___.", "wife", ["husband", "niece"], "wife");
-  mc("1", "Uncle Ben is Aunt Rosa’s ___.", "husband", ["wife", "daughter"], "husband");
-  mc("1", "Kai is a boy. He is Dad’s ___.", "nephew", ["niece", "wife"], "nephew");
-  mc("1", "Lena is a girl. She is Aunt Rosa’s ___.", "niece", ["nephew", "husband"], "niece");
-  mc("1", "Grandpa is Mom’s ___.", "father-in-law", ["mother-in-law", "nephew"], "father-in-law");
-  tf("1", "Grandma May is Mom’s mother-in-law.", true, "mother-in-law");
-  tf("1", "In the photo, Aunt Rosa was swimming.", false, "story-3");
-  tf("1", "Dad fell in the lake.", true, "story-6");
-  blank("1", "Lena’s dad is Grandpa’s ___. (con trai)", "son", "son");
-  sc("1", "Kai is Dad’s nephew.");
-
-  mc("2", "Grandpa ___ fishing.", "was", ["were", "be"], "fishing", "One person: was.");
-  mc("2", "Kai and Lena ___ swimming.", "were", ["was", "be"], "swimming", "Two people: were.");
-  mc("2", "Mom was ___ photos.", "taking", ["take", "takes"], "taking-photos");
-  mc("2", "What were you doing? I ___ looking at photos.", "was", ["were", "be"], "looking-at-photos");
-  mc("2", "Was Dad fishing? No, he ___. He was sleeping.", "wasn’t", ["weren’t", "didn’t"], "sleeping");
-  mc("2", "What ___ they doing? They were having a picnic.", "were", ["was", "did"], "picnic");
-  tf("2", "“We was fishing.” is correct.", false);
-  tf("2", "“They were swimming.” is correct.", true, "swimming");
-  blank("2", "Dad was ___ under a tree. (sleep)", "sleeping", "sleeping");
-  blank("2", "We ___ having a picnic. (was / were)", "were", "picnic");
-  sc("2", "What were you doing?");
-  sc("2", "Grandpa was fishing at the lake.");
-
-  mc("3", "How do you say “July 9th”?", "July ninth", ["July nine", "July nineteen"], "date-jul-9");
-  mc("3", "How do you say “May 22nd”?", "May twenty-second", ["May twenty-two", "May second"], "date-may-22");
-  mc("3", "My dad was born ___ 1971.", "in", ["on", "at"], "born-1971", "A year: in.");
-  mc("3", "Lena was born ___ May 22nd.", "on", ["in", "at"], "date-may-22", "A day: on.");
-  mc("3", "When ___ you born?", "were", ["was", "are"], "song");
-  mc("3", "When was Kai born?", "He was born on October 3rd.", ["He is born October.", "He born in October 3rd."], "date-oct-3");
-  tf("3", "“1st” says “first”.", true, "date-jan-1");
-  tf("3", "We say “in” before a date like July 9th.", false, "date-jul-9");
-  blank("3", "Grandpa was born on January ___. (1st, in words)", "first", "date-jan-1", ["first", "1st"]);
-  blank("3", "I was born ___ 2016. (in / on)", "in", "born-2016");
-  sc("3", "When were you born?");
-  sc("3", "She was born on May 22nd.");
-
-  mc("4", "Which word ends in -shion?", "fashion", ["station", "addition"], "fashion");
-  mc("4", "Which word ends in -tion?", "invitation", ["cushion", "fashion"], "invitation");
-  mc("4", "2 + 3 = 5 is an ___.", "addition", ["subtraction", "station"], "addition");
-  mc("4", "7 − 2 = 5 is a ___.", "subtraction", ["addition", "cushion"], "subtraction");
-  mc("4", "You can sit on it. It’s soft.", "cushion", ["station", "invitation"], "cushion");
-  mc("4", "Trains stop here.", "station", ["fashion", "addition"], "station");
-  tf("4", "-tion and -shion say the same sound.", true);
-  tf("4", "“Cushion” ends in -tion.", false, "cushion");
-  blank("4", "invita___ (thiệp mời): write four letters.", "tion", "invitation", ["tion", "invitation"]);
-  blank("4", "fa___ (thời trang): write five letters.", "shion", "fashion", ["shion", "fashion"]);
-  blank("4", "We met Grandpa at the train ___. (nhà ga)", "station", "station");
-  sc("4", "I got an invitation to a party.");
-
-  mc("5", "All the people in your family are your ___.", "relatives", ["cushions", "flowers"], "relatives");
-  mc("5", "Visitors sleep in the ___.", "guest room", ["station", "cake"], "guest-room");
-  mc("5", "Why were the relatives coming?", "for Grandpa’s birthday", ["for a picnic", "for the school play"], "read-1");
-  mc("5", "What was Mom doing at ten o’clock?", "She was baking a cake.", ["She was making the beds.", "She was buying flowers."], "read-2");
-  mc("5", "Where was Grandpa at ten o’clock?", "at the market", ["in the guest room", "at the lake"], "buy-flowers");
-  mc("5", "Who was at the door at five o’clock?", "Aunt Rosa, Uncle Ben and Kai", ["Grandma and Grandpa", "Lena’s friends"], "read-4");
-  tf("5", "Lena was making the beds at nine o’clock.", true, "make-beds");
-  tf("5", "The cat was hanging the banner.", false, "read-3");
-  blank("5", "Mom was ___ a cake. (bake)", "baking", "bake-cake");
-  blank("5", "At twelve o’clock, we were ___ a banner. (hang)", "hanging", "hang-banner");
-  sc("5", "At ten o’clock, Mom was baking a cake.");
-  sc("5", "My relatives are coming!");
-
-  mc("6", "What is Kai’s favorite memory?", "a snowy day", ["the school play", "the beach"], "mem-snow");
-  mc("6", "What was Mom doing in the school play?", "She was singing a song.", ["She was making a snowman.", "She was dancing on the beach."], "mem-play");
-  mc("6", "Whose favorite memory is a trip to the beach?", "Grandpa’s", ["Lena’s", "Kai’s"], "mem-beach");
-  mc("6", "How old was Lena at her party?", "seven", ["five", "eight"], "mem-party");
-  mc("6", "My favorite memory ___ my first day at school.", "is", ["are", "were"], "mem-school");
-  mc("6", "When I was six, I ___ holding Mom’s hand.", "was", ["were", "be"], "mem-school");
-  tf("6", "A poem has short lines.", true, "poem");
-  tf("6", "Kai was building sandcastles in his memory.", false, "mem-snow");
-  blank("6", "I ___ six years old. (am → past)", "was", "mem-school");
-  blank("6", "The sun was ___. (shine)", "shining", "mem-beach");
-  sc("6", "My favorite memory is a snowy day.");
-  sc("6", "We were building sandcastles.");
-
-  mc("mix", "Kai is Aunt Rosa’s ___.", "son", ["daughter", "niece"], "story-5");
-  mc("mix", "At five o’clock, we ___ fishing.", "were", ["was", "be"], "fishing");
-  mc("mix", "He was born ___ July 9th, 1971.", "on", ["in", "at"], "date-jul-9");
-  tf("mix", "“station” and “fashion” end with the same sound.", true);
-  sc("mix", "We were fishing at sunset.");
-
   const item = ([word, vi, image]) => ({ word, vi, image: img(image) });
+
+  /* ---------- questions: one per line. Any question about a reading or a story carries its text in `passage` ---------- */
+  const QUESTIONS = [
+    /* lesson 1 */
+    { id: "l1-01", lesson: "1", mode: "mc", prompt: "Dad is Grandpa’s ___.", answer: "son", options: ["son", "daughter", "niece"], image: "assets/img/son.webp" },
+    { id: "l1-02", lesson: "1", mode: "mc", prompt: "Aunt Rosa is Grandpa’s ___.", answer: "daughter", options: ["daughter", "son", "nephew"], image: "assets/img/daughter.webp" },
+    { id: "l1-03", lesson: "1", mode: "mc", prompt: "Grandma May is Grandpa’s ___.", answer: "wife", options: ["wife", "husband", "niece"], image: "assets/img/wife.webp" },
+    { id: "l1-04", lesson: "1", mode: "mc", prompt: "Uncle Ben is Aunt Rosa’s ___.", answer: "husband", options: ["husband", "wife", "daughter"], image: "assets/img/husband.webp" },
+    { id: "l1-05", lesson: "1", mode: "mc", prompt: "Kai is Dad’s sister’s son. He is Dad’s ___.", answer: "nephew", options: ["nephew", "niece", "wife"], image: "assets/img/nephew.webp" },
+    { id: "l1-06", lesson: "1", mode: "mc", prompt: "Lena is Aunt Rosa’s brother’s daughter. She is Aunt Rosa’s ___.", answer: "niece", options: ["niece", "nephew", "husband"], image: "assets/img/niece.webp" },
+    { id: "l1-07", lesson: "1", mode: "mc", prompt: "Grandpa is Mom’s ___.", answer: "father-in-law", options: ["father-in-law", "mother-in-law", "nephew"], image: "assets/img/father-in-law.webp" },
+    { id: "l1-08", lesson: "1", mode: "tf", prompt: "True or False: Your husband’s mom is your mother-in-law.", answer: "True", image: "assets/img/mother-in-law.webp" },
+    { id: "l1-09", lesson: "1", mode: "mc", prompt: "What was Aunt Rosa doing?", passage: "Lena: What was the girl doing? Grandpa: That’s our daughter, Aunt Rosa. She was eating a sandwich.", answer: "She was eating a sandwich.", options: ["She was eating a sandwich.", "She was fishing.", "She was swimming."], hint: "Read the last sentence." },
+    { id: "l1-10", lesson: "1", mode: "mc", prompt: "Who fell in the lake?", passage: "Lena: What were you doing here, Grandpa? Grandpa: We were fishing, and your dad fell in the lake! Splash!", answer: "Lena’s dad", options: ["Lena’s dad", "Grandpa", "Kai"], hint: "Read what Grandpa says." },
+    { id: "l1-11", lesson: "1", mode: "blank", prompt: "Dad is a boy in Grandpa’s old photo. He is Grandpa’s ___. (con trai)", answer: "son", image: "assets/img/son.webp", accept: ["son"] },
+    { id: "l1-12", lesson: "1", mode: "scramble", prompt: "Put the words in order.", answer: "Kai is Dad’s nephew.", words: ["Kai", "is", "Dad’s", "nephew."] },
+    /* lesson 2 */
+    { id: "l2-01", lesson: "2", mode: "mc", prompt: "Grandpa ___ fishing.", answer: "was", options: ["was", "were", "be"], image: "assets/img/fishing.webp" },
+    { id: "l2-02", lesson: "2", mode: "mc", prompt: "Kai and Lena ___ swimming.", answer: "were", options: ["were", "was", "be"], image: "assets/img/swimming.webp" },
+    { id: "l2-03", lesson: "2", mode: "mc", prompt: "Mom was ___ photos.", answer: "taking", options: ["taking", "take", "takes"], image: "assets/img/taking-photos.webp" },
+    { id: "l2-04", lesson: "2", mode: "mc", prompt: "What were you doing? I ___ looking at photos.", answer: "was", options: ["was", "were", "be"], image: "assets/img/looking-at-photos.webp" },
+    { id: "l2-05", lesson: "2", mode: "mc", prompt: "Was Dad fishing? No, he ___. He was sleeping.", answer: "wasn’t", options: ["wasn’t", "weren’t", "didn’t"], image: "assets/img/sleeping.webp" },
+    { id: "l2-06", lesson: "2", mode: "mc", prompt: "What ___ they doing? They were having a picnic.", answer: "were", options: ["were", "was", "did"], image: "assets/img/picnic.webp" },
+    { id: "l2-07", lesson: "2", mode: "mc", prompt: "Which one is right?", answer: "We were fishing.", options: ["We were fishing.", "We was fishing.", "We were fish."], image: "assets/img/fishing.webp" },
+    { id: "l2-08", lesson: "2", mode: "tf", prompt: "True or False: They were swimming.", answer: "True", image: "assets/img/swimming.webp" },
+    { id: "l2-09", lesson: "2", mode: "blank", prompt: "Dad was ___ under a tree. (sleep)", answer: "sleeping", image: "assets/img/sleeping.webp" },
+    { id: "l2-10", lesson: "2", mode: "blank", prompt: "We ___ having a picnic. (was / were)", answer: "were", image: "assets/img/picnic.webp" },
+    { id: "l2-11", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "What were you doing?", words: ["What", "were", "you", "doing?"] },
+    { id: "l2-12", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "Grandpa was fishing at the lake.", words: ["Grandpa", "was", "fishing", "at", "the", "lake."] },
+    /* lesson 3 */
+    { id: "l3-01", lesson: "3", mode: "mc", prompt: "How do you say “July 9th”?", answer: "July ninth", options: ["July ninth", "July nine", "July nineteen"], image: "assets/img/date-jul-9.webp" },
+    { id: "l3-02", lesson: "3", mode: "mc", prompt: "How do you say “May 22nd”?", answer: "May twenty-second", options: ["May twenty-second", "May twenty-two", "May second"], image: "assets/img/date-may-22.webp" },
+    { id: "l3-03", lesson: "3", mode: "mc", prompt: "My dad was born ___ 1971.", answer: "in", options: ["in", "on", "at"], image: "assets/img/born-1971.webp", hint: "A year: in." },
+    { id: "l3-04", lesson: "3", mode: "mc", prompt: "Lena was born ___ May 22nd.", answer: "on", options: ["on", "in", "at"], image: "assets/img/date-may-22.webp", hint: "A day: on." },
+    { id: "l3-05", lesson: "3", mode: "mc", prompt: "When ___ you born?", answer: "were", options: ["were", "was", "are"], hint: "Look at “you”." },
+    { id: "l3-06", lesson: "3", mode: "mc", prompt: "“When was Kai born?” “___”", answer: "He was born on October 3rd.", options: ["He was born on October 3rd.", "He is born on October 3rd.", "He born on October 3rd."], image: "assets/img/date-oct-3.webp" },
+    { id: "l3-07", lesson: "3", mode: "mc", prompt: "How do you say “January 1st”?", answer: "January first", options: ["January first", "January one", "January oneth"], image: "assets/img/date-jan-1.webp" },
+    { id: "l3-08", lesson: "3", mode: "mc", prompt: "Kai was born ___ October.", answer: "in", options: ["in", "on", "at"], hint: "a month → in" },
+    { id: "l3-09", lesson: "3", mode: "blank", prompt: "Grandpa was born on January ___. (1st, in words)", answer: "first", image: "assets/img/date-jan-1.webp", accept: ["first", "1st"] },
+    { id: "l3-10", lesson: "3", mode: "blank", prompt: "I was born ___ 2016. (in / on)", answer: "in", image: "assets/img/born-2016.webp" },
+    { id: "l3-11", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "When were you born?", words: ["When", "were", "you", "born?"] },
+    { id: "l3-12", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "She was born on May 22nd.", words: ["She", "was", "born", "on", "May", "22nd."] },
+    /* lesson 4 */
+    { id: "l4-01", lesson: "4", mode: "mc", prompt: "Which word ends in -shion?", answer: "fashion", options: ["fashion", "station", "addition"], image: "assets/img/fashion.webp" },
+    { id: "l4-02", lesson: "4", mode: "mc", prompt: "Which word ends in -tion?", answer: "invitation", options: ["invitation", "cushion", "fashion"], image: "assets/img/invitation.webp" },
+    { id: "l4-03", lesson: "4", mode: "mc", prompt: "2 + 3 = 5 is an ___.", answer: "addition", options: ["addition", "subtraction", "station"], image: "assets/img/addition.webp" },
+    { id: "l4-04", lesson: "4", mode: "mc", prompt: "7 − 2 = 5 is a ___.", answer: "subtraction", options: ["subtraction", "addition", "cushion"], image: "assets/img/subtraction.webp" },
+    { id: "l4-05", lesson: "4", mode: "mc", prompt: "You can sit on it. It’s soft.", answer: "cushion", options: ["cushion", "station", "invitation"], image: "assets/img/cushion.webp" },
+    { id: "l4-06", lesson: "4", mode: "mc", prompt: "Trains stop here.", answer: "station", options: ["station", "fashion", "addition"], image: "assets/img/station.webp" },
+    { id: "l4-07", lesson: "4", mode: "mc", prompt: "Which word ends with the same sound as station?", answer: "cushion", options: ["cushion", "sandwich", "garden"], hint: "-tion = -shion", image: "assets/img/station.webp" },
+    { id: "l4-08", lesson: "4", mode: "mc", prompt: "Which spelling is right?", answer: "cushion", options: ["cushion", "cushtion", "cution"], image: "assets/img/cushion.webp" },
+    { id: "l4-09", lesson: "4", mode: "blank", prompt: "Come to my party! Here is your ___. (thiệp mời)", answer: "invitation", image: "assets/img/invitation.webp", accept: ["invitation"], hint: "It ends with tion." },
+    { id: "l4-10", lesson: "4", mode: "blank", prompt: "She loves clothes. She loves ___. (thời trang)", answer: "fashion", image: "assets/img/fashion.webp", accept: ["fashion"], hint: "It ends with shion." },
+    { id: "l4-11", lesson: "4", mode: "blank", prompt: "We met Grandpa at the train ___. (nhà ga)", answer: "station", image: "assets/img/station.webp" },
+    { id: "l4-12", lesson: "4", mode: "scramble", prompt: "Put the words in order.", answer: "I got an invitation to a party.", words: ["I", "got", "an", "invitation", "to", "a", "party."] },
+    /* lesson 5 */
+    { id: "l5-01", lesson: "5", mode: "mc", prompt: "All the people in your family are your ___.", answer: "relatives", options: ["relatives", "cushions", "flowers"], image: "assets/img/relatives.webp" },
+    { id: "l5-02", lesson: "5", mode: "mc", prompt: "Visitors sleep in the ___.", answer: "guest room", options: ["guest room", "station", "cake"], image: "assets/img/guest-room.webp" },
+    { id: "l5-03", lesson: "5", mode: "mc", prompt: "Why were the relatives coming?", passage: "Our relatives were coming for Grandpa’s birthday! At nine o’clock, Dad was cleaning the guest room and I was making the beds.", answer: "for Grandpa’s birthday", options: ["for Grandpa’s birthday", "for a picnic", "for the school play"] },
+    { id: "l5-04", lesson: "5", mode: "mc", prompt: "What was Mom doing at ten o’clock?", passage: "At ten o’clock, Mom was baking a big chocolate cake. Grandpa wasn’t helping. He was buying flowers at the market.", answer: "She was baking a cake.", options: ["She was baking a cake.", "She was making the beds.", "She was buying flowers."] },
+    { id: "l5-05", lesson: "5", mode: "mc", prompt: "What was Grandpa doing at ten o’clock?", passage: "Our relatives were coming for Grandpa’s birthday! At nine o’clock, Dad was cleaning the guest room and I was making the beds. At ten o’clock, Mom was baking a big chocolate cake. Grandpa wasn’t helping. He was buying flowers at the market.", answer: "He was buying flowers.", options: ["He was buying flowers.", "He was baking a cake.", "He was cleaning the guest room."], hint: "Read about Grandpa." },
+    { id: "l5-06", lesson: "5", mode: "mc", prompt: "Who was at the door at five o’clock?", passage: "At five o’clock, the doorbell rang. Aunt Rosa, her husband Uncle Ben and my cousin Kai were at the door. Hooray!", answer: "Aunt Rosa, Uncle Ben and Kai", options: ["Aunt Rosa, Uncle Ben and Kai", "Grandma and Grandpa", "Lena’s friends"] },
+    { id: "l5-07", lesson: "5", mode: "mc", prompt: "Who was cleaning the guest room?", passage: "Our relatives were coming for Grandpa’s birthday! At nine o’clock, Dad was cleaning the guest room and I was making the beds.", answer: "Dad", options: ["Dad", "Mom", "Lena"], hint: "Read the second sentence." },
+    { id: "l5-08", lesson: "5", mode: "mc", prompt: "What was the cat doing?", passage: "At twelve o’clock, we were hanging a banner. It said “Happy Birthday, Grandpa!” The cat was sleeping on a cushion.", answer: "It was sleeping.", options: ["It was sleeping.", "It was hanging a banner.", "It was eating the cake."], hint: "Read the last sentence." },
+    { id: "l5-09", lesson: "5", mode: "blank", prompt: "Mom was ___ a cake. (bake)", answer: "baking", image: "assets/img/bake-cake.webp" },
+    { id: "l5-10", lesson: "5", mode: "blank", prompt: "At twelve o’clock, we were ___ a banner. (hang)", answer: "hanging", image: "assets/img/hang-banner.webp" },
+    { id: "l5-11", lesson: "5", mode: "scramble", prompt: "Put the words in order.", answer: "At ten o’clock, Mom was baking a cake.", words: ["At", "ten", "o’clock,", "Mom", "was", "baking", "a", "cake."] },
+    { id: "l5-12", lesson: "5", mode: "scramble", prompt: "Put the words in order.", answer: "My relatives are coming!", words: ["My", "relatives", "are", "coming!"] },
+    /* lesson 6 */
+    { id: "l6-01", lesson: "6", mode: "mc", prompt: "What is Kai’s favorite memory?", passage: "Kai: My favorite memory is a snowy day. I was five. We were making a big snowman.", answer: "a snowy day", options: ["a snowy day", "the school play", "a trip to the beach"] },
+    { id: "l6-02", lesson: "6", mode: "mc", prompt: "What was Mom doing in the school play?", passage: "Mom: My favorite memory is the school play. I was eight. I was singing a song and everyone was clapping.", answer: "She was singing a song.", options: ["She was singing a song.", "She was clapping.", "She was dancing."] },
+    { id: "l6-03", lesson: "6", mode: "mc", prompt: "Whose favorite memory is a trip to the beach?", passage: "Kai: My favorite memory is a snowy day. Grandpa: My favorite memory is a trip to the beach. Lena: My favorite memory is my birthday party.", answer: "Grandpa’s", options: ["Grandpa’s", "Kai’s", "Lena’s"] },
+    { id: "l6-04", lesson: "6", mode: "mc", prompt: "How old was Lena at her party?", passage: "Lena: My favorite memory is my birthday party. I was seven. My friends were dancing and laughing.", answer: "seven", options: ["seven", "five", "eight"] },
+    { id: "l6-05", lesson: "6", mode: "mc", prompt: "My favorite memory ___ my first day at school.", answer: "is", options: ["is", "are", "be"], image: "assets/img/mem-school.webp" },
+    { id: "l6-06", lesson: "6", mode: "mc", prompt: "When I was six, I ___ holding Mom’s hand.", answer: "was", options: ["was", "were", "be"], image: "assets/img/mem-school.webp" },
+    { id: "l6-07", lesson: "6", mode: "mc", prompt: "Which one is a line from a poem?", answer: "The sun was shining, the bells were ringing.", options: ["The sun was shining, the bells were ringing.", "Can I have a sandwich, please?", "Turn left at the station."], image: "assets/img/poem.webp" },
+    { id: "l6-08", lesson: "6", mode: "mc", prompt: "What was Kai making?", passage: "Kai: My favorite memory is a snowy day. I was five. We were making a big snowman.", answer: "a snowman", options: ["a snowman", "a sandcastle", "a cake"] },
+    { id: "l6-09", lesson: "6", mode: "blank", prompt: "I ___ six years old. (am → past)", answer: "was", image: "assets/img/mem-school.webp" },
+    { id: "l6-10", lesson: "6", mode: "blank", prompt: "The sun was ___. (shine)", answer: "shining", image: "assets/img/mem-beach.webp" },
+    { id: "l6-11", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "My favorite memory is a snowy day.", words: ["My", "favorite", "memory", "is", "a", "snowy", "day."] },
+    { id: "l6-12", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "We were building sandcastles.", words: ["We", "were", "building", "sandcastles."] },
+    /* mixed */
+    { id: "mix-01", lesson: "mix", mode: "mc", prompt: "Kai is Aunt Rosa’s ___.", passage: "Grandpa: Here’s Aunt Rosa with her husband, Uncle Ben, and their son, Kai. Lena: Kai is Dad’s nephew, and I’m Aunt Rosa’s niece!", answer: "son", options: ["son", "daughter", "niece"], hint: "Read what Grandpa says." },
+    { id: "mix-02", lesson: "mix", mode: "mc", prompt: "At five o’clock, we ___ fishing.", answer: "were", options: ["were", "was", "be"], image: "assets/img/fishing.webp" },
+    { id: "mix-03", lesson: "mix", mode: "mc", prompt: "He was born ___ July 9th, 1971.", answer: "on", options: ["on", "in", "at"], image: "assets/img/date-jul-9.webp" },
+    { id: "mix-04", lesson: "mix", mode: "mc", prompt: "Which two words end with the same sound?", answer: "station and fashion", options: ["station and fashion", "station and cake", "cushion and wish"] },
+    { id: "mix-05", lesson: "mix", mode: "scramble", prompt: "Put the words in order.", answer: "We were fishing at sunset.", words: ["We", "were", "fishing", "at", "sunset."] },
+  ];
 
   window.PEA_UNIT = {
     meta: { id: "ff4-unit14-sun-clock", title: "Sun Clock", titleWords: ["Sun", "Clock"], course: "Family and Friends 4, Unit 14", home: "https://pea-review-library.phuthanhtg1202.workers.dev/" },
@@ -494,6 +490,6 @@
       how: "Answer a question to turn the clock back one hour.", howVi: "Trả lời đúng để quay ngược đồng hồ một giờ.",
       some: "Keep turning!", someVi: "Quay tiếp nhé!", finish: "Finish", cheerAll: "Well done!", cheerSome: "Good work!",
     },
-    questions: Q,
+    questions: QUESTIONS,
   };
 })();

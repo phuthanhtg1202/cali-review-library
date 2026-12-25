@@ -1,0 +1,149 @@
+/* Wild Cam, Family and Friends 5 Unit 6: presentation mode on a class screen.
+   Layout comes from ../_kit/present-base.css; this file sets its variables, then dresses the slides as the review page does:
+   a photographer's light table with film edges top and bottom, pictures as prints in viewfinder brackets, games as camera kit.
+   Bai Jamjuree carries the camera lettering and the big word; Lexend the reading; Mansalva the grease pencil and Vietnamese. */
+:root {
+  --display: "Bai Jamjuree", "Lexend", system-ui, sans-serif;
+  --read: "Lexend", system-ui, sans-serif;
+  --hand: "Mansalva", "Lexend", cursive;
+
+  --bg: #f4efe3; --ink: #1b1f1a; --ink-2: #4e5248; --card: #fffdf6; --edge: #d8cfba;
+  --bar: #26201a; --bar-ink: #fff7e6;
+  --main: #ffcf3f; --main-edge: #c99a12; --main-ink: #1b1f1a;
+  --good: #2f6b2a; --good-edge: #1f4c1b; --good-pale: #e4f1dd; --bad: #c2502a;
+  --focus: #7b3f8f;
+  --c-ask: #2a5c9e; --c-ask-ink: #ffffff;
+  --c-be: #ffcf3f; --c-be-ink: #1b1f1a;
+  --c-who: #4f7a3a; --c-who-ink: #ffffff;
+  --c-key: #c2502a; --c-key-ink: #ffffff;
+
+  --tint: #2b3a2f; --tint-mid: #d6ddd2; --tint-pale: #eef1ea; --tint-edge: #1a241d; --tint-ink: #ffffff;
+}
+/* one colour per camera; --tint-ink is the text on --tint */
+[data-tint="sun"]   { --tint: #ffcf3f; --tint-mid: #ffeaa6; --tint-pale: #fff7dc; --tint-edge: #c99a12; --tint-ink: #1b1f1a; }
+[data-tint="rust"]  { --tint: #c2502a; --tint-mid: #f3c9b8; --tint-pale: #fbebe4; --tint-edge: #9a3a1b; --tint-ink: #ffffff; }
+[data-tint="sky"]   { --tint: #c7e8f2; --tint-mid: #e3f3f8; --tint-pale: #f2fafc; --tint-edge: #7fb6c9; --tint-ink: #1b1f1a; }
+[data-tint="plum"]  { --tint: #7b3f8f; --tint-mid: #e2cdea; --tint-pale: #f4ecf7; --tint-edge: #5d2c6c; --tint-ink: #ffffff; }
+[data-tint="leaf"]  { --tint: #4f7a3a; --tint-mid: #d3e3c8; --tint-pale: #edf4e8; --tint-edge: #365827; --tint-ink: #ffffff; }
+[data-tint="amber"] { --tint: #e89a2b; --tint-mid: #f8dcb0; --tint-pale: #fdf1de; --tint-edge: #b06f12; --tint-ink: #1b1f1a; }
+[data-tint="clay"]  { --tint: #8a5a3c; --tint-mid: #e6d0c0; --tint-pale: #f6ede6; --tint-edge: #643f28; --tint-ink: #ffffff; }
+[data-tint="lake"]  { --tint: #2a5c9e; --tint-mid: #c9d9ee; --tint-pale: #eaf0f8; --tint-edge: #1c4277; --tint-ink: #ffffff; }
+[data-tint="dark"]  { --tint: #3a1510; --tint-mid: #ecd2c8; --tint-pale: #f8ece7; --tint-edge: #24100b; --tint-ink: #fff7e6; }
+
+/* ---------- the stage: a light table between two film edges ---------- */
+.pv-show { background-color: var(--bg);
+  background-image: linear-gradient(rgba(43, 58, 47, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(43, 58, 47, .045) 1px, transparent 1px);
+  background-size: 48px 48px; }
+.pv-top, .pv-foot { background: var(--bar); color: var(--bar-ink);
+  background-image: repeating-linear-gradient(90deg, #e8dcc4 0 10px, transparent 10px 26px); background-size: 100% 5px; background-repeat: no-repeat; background-position: 0 100%; }
+.pv-foot { background-position: 0 0; }
+.pv-where-chapter { font-family: var(--display); font-weight: 700; letter-spacing: .04em; }
+.pv-where-part { color: #e8dcc4; }
+.pv-tool { color: var(--ink); }
+
+/* ---------- start screen: through the viewfinder ---------- */
+.pv-start { background: #151a16; }
+.pv-start-shade { background: linear-gradient(0deg, rgba(20, 26, 21, .92) 0%, rgba(20, 26, 21, .45) 45%, rgba(20, 26, 21, .05) 80%); }
+.pv-start-card { position: relative; color: #fff; border-radius: 18px; background: rgba(27, 31, 26, .86); box-shadow: 0 18px 40px rgba(0, 0, 0, .45); }
+.pv-start-card::before, .pv-start-card::after { content: ""; position: absolute; width: 34px; height: 34px; border: 0 solid var(--main); }
+.pv-start-card::before { top: 10px; left: 10px; border-top-width: 4px; border-left-width: 4px; }
+.pv-start-card::after { bottom: 10px; right: 10px; border-bottom-width: 4px; border-right-width: 4px; }
+.pv-start-card .pv-start-title { font-family: var(--display); font-weight: 700; line-height: .95; color: #fff; letter-spacing: -.01em; }
+.pv-start-card .pv-start-title span { display: block; margin-top: .45em; font: 600 .3em/1.2 var(--read); color: var(--main); letter-spacing: .06em; }
+.pv-start-card .pv-start-vi { color: #e8dcc4; font-family: var(--hand); }
+.pv-start .pv-btn-main { background: var(--main); color: var(--main-ink); border-radius: 999px; font-family: var(--display); font-weight: 700; }
+.pv-start .pv-btn-plain { border-radius: 999px; }
+.pv-back-link { border-radius: 999px; }
+.pv-mission { border-radius: 10px; box-shadow: 0 0 0 4px var(--tint); }
+.pv-mission-pic { border-radius: 6px; }
+.pv-keys-box { border-radius: 12px; }
+
+/* ---------- pictures as prints ---------- */
+.pv-pic.is-photo { position: relative; padding: clamp(6px, 1vmin, 12px); border-radius: 4px; background: #fffdf6; box-shadow: 0 16px 30px -12px rgba(27, 31, 26, .5); }
+.pv-pic.is-photo::before, .pv-pic.is-photo::after { content: ""; position: absolute; z-index: 2; width: clamp(18px, 3vmin, 34px); height: clamp(18px, 3vmin, 34px); border: 0 solid var(--tint-edge); pointer-events: none; }
+.pv-pic.is-photo::before { top: -8px; left: -8px; border-top-width: 4px; border-left-width: 4px; }
+.pv-pic.is-photo::after { bottom: -8px; right: -8px; border-bottom-width: 4px; border-right-width: 4px; }
+.pv-pic.is-photo img { border-radius: 2px; }
+.pv-pic-small.is-photo { padding: clamp(4px, .6vmin, 8px); }
+.pv-tile { border-radius: 4px; background: #fffdf6; box-shadow: 0 0 0 clamp(4px, .6vmin, 7px) var(--tint), 0 10px 20px -12px rgba(0, 0, 0, .5); }
+.pv-tile img { border-radius: 2px; }
+.pv-tile-name { font-family: var(--read); font-weight: 700; border-radius: 6px; }
+.pv-thumbs img, .pv-thumbs .pv-pic { border-radius: 4px; }
+
+/* ---------- words and text ---------- */
+.pv-big { font-family: var(--display); font-weight: 700; letter-spacing: -.01em; color: var(--ink); }
+.pv-kicker { border-radius: 6px; font-family: var(--display); font-weight: 700; letter-spacing: .05em; }
+.pv-example { border-radius: 10px; box-shadow: 0 0 0 3px var(--tint); }
+.pv-chip { border-radius: 8px; }
+.pv-bubble { border-radius: 18px 18px 18px 6px; border: 3px solid var(--bar); }
+.pv-act-vi, .pv-vi-big { font-family: var(--hand); font-weight: 400; }
+.pv-vi { font-family: var(--hand); }
+
+/* ---------- covers: a camera number in a lens ring ---------- */
+.pv-cover-num { font-family: var(--display); font-weight: 700; border-radius: 50%; box-shadow: inset 0 0 0 6px var(--tint-edge), 0 0 0 6px #1c1c1c, 0 0 0 9px #6a6a6a; }
+.pv-cover-title { font-family: var(--display); font-weight: 700; letter-spacing: -.01em; }
+
+/* ---------- games as camera kit ---------- */
+.pv-box-lid { border-radius: 12px; background: var(--tint); color: var(--tint-ink);
+  background-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, .18) 0 28%, transparent 29%); box-shadow: inset 0 0 0 4px rgba(0, 0, 0, .16); }
+.pv-guess-box { border-radius: 6px; }
+.pv-score { font-family: var(--display); font-weight: 700; }
+.pv-scrub-tip { border-radius: 6px; }
+.pv-bar-show { border-radius: 999px; }
+.pv-mini span { background: var(--main); }
+.pv-trail { border-radius: 8px; }
+.pv-end { font-family: var(--display); }
+
+/* ---------- the unit's own slides ---------- */
+.wc-task { font: 600 clamp(18px, 2.8vmin, 30px)/1.3 var(--read); }
+.wc-hear { display: inline-flex; align-items: center; gap: .5em; align-self: flex-start; min-height: 52px; padding: .4em 1.1em; border-radius: 999px; background: var(--main); color: var(--main-ink); font: 700 clamp(17px, 2.4vmin, 26px)/1.2 var(--read); cursor: pointer; text-shadow: none; }
+.wc-hear [lang="vi"] { color: var(--main-ink); font-family: var(--hand); font-weight: 400; }
+.wc-hear svg { width: 1.3em; height: 1.3em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.wc-stamp { align-self: flex-start; padding: .15em .6em; border-radius: 4px; background: rgba(0, 0, 0, .55); color: var(--main); font: 700 clamp(14px, 2vmin, 22px)/1.3 var(--display); letter-spacing: .1em; }
+.wc-clue { font: 600 clamp(22px, 3.6vmin, 42px)/1.3 var(--read); }
+.wc-pred { padding: .3em .7em; border-radius: 12px; background: var(--card); color: var(--ink); box-shadow: 0 0 0 4px var(--main); font: 700 clamp(26px, 4.6vmin, 56px)/1.2 var(--display); text-shadow: none; }
+.wc-choices, .wc-pick, .wc-sents { display: flex; flex-wrap: wrap; gap: clamp(8px, 1.4vmin, 16px); margin: 0; padding: 0; list-style: none; }
+.wc-choices li, .wc-pick li { min-height: 52px; display: grid; place-items: center; padding: .3em 1.1em; border-radius: 12px; background: var(--card); color: var(--ink); box-shadow: 0 0 0 3px var(--edge); font: 700 clamp(19px, 3vmin, 34px)/1.2 var(--read); cursor: pointer; text-shadow: none; text-align: center; }
+.wc-choices li span { display: block; font: 400 .7em/1.2 var(--hand); color: var(--ink-2); }
+.wc-pick li { font-size: clamp(16px, 2.3vmin, 26px); min-height: 48px; }
+.wc-pick.is-big li { font-size: clamp(24px, 4vmin, 46px); padding: .2em 1em; }
+.wc-pick li.is-on, .wc-choices li.is-on { background: var(--main); box-shadow: 0 0 0 3px var(--main-edge); }
+.wc-choices li.is-right, .wc-sents li.is-right { background: var(--good); color: #fff; box-shadow: 0 0 0 3px var(--good-edge); }
+.wc-choices li.is-dim, .wc-choices li.is-miss, .wc-sents li.is-dim, .wc-sents li.is-miss { background: #d9d2c4; color: #4c463c; box-shadow: none; cursor: default; }
+.wc-sents { flex-direction: column; }
+.wc-sents li { display: block; padding: .45em .9em; border-radius: 12px; background: var(--card); color: var(--ink); box-shadow: 0 0 0 3px var(--edge); font: 600 clamp(18px, 2.8vmin, 32px)/1.3 var(--read); cursor: pointer; text-shadow: none; }
+.wc-sents li [lang="vi"] { display: block; font: 400 .8em/1.25 var(--hand); color: inherit; opacity: .9; }
+.wc-tag { display: inline-block; margin-top: .3em; padding: .05em .5em; border-radius: 4px; background: var(--main); color: var(--ink); font: 700 .6em/1.4 var(--display); letter-spacing: .06em; text-transform: uppercase; }
+.wc-answer .pv-chip { box-shadow: 0 0 0 3px var(--main); }
+.wc-find { padding: .25em .7em; border-radius: 10px; background: var(--main); color: var(--ink); font: 700 clamp(19px, 3vmin, 32px)/1.3 var(--read); text-shadow: none; }
+.wc-para { font: 600 clamp(22px, 3.8vmin, 44px)/1.4 var(--read); }
+.wc-para mark, .wc-sheet mark { padding: 0 .2em; border-radius: 6px; background: var(--main); color: var(--ink); }
+.pv-slide.is-imm.pv-read > .pv-pic img { max-width: 44vw !important; }
+.pv-wholetext { display: grid; justify-items: center; }
+.wc-sheet { display: grid; gap: .5em; width: min(100%, 1100px); padding: clamp(16px, 3vmin, 36px); border-radius: 6px; background: var(--card); color: var(--ink); box-shadow: 0 0 0 6px var(--bar), 0 16px 30px -12px rgba(0, 0, 0, .5); font: 400 clamp(17px, 2.7vmin, 30px)/1.45 var(--read); }
+.wc-sheet p { margin: 0; }
+.wc-sheet-title { font: 700 1.35em/1.2 var(--display); }
+.wc-proof { padding: .5em .8em; border-radius: 12px; background: var(--card); color: var(--ink); box-shadow: 0 0 0 4px var(--good); font: 600 clamp(20px, 3.4vmin, 38px)/1.35 var(--read); text-shadow: none; }
+.wc-who { font: 700 clamp(24px, 4vmin, 46px)/1.2 var(--display); }
+.wc-file { display: grid; gap: .3em; padding: clamp(10px, 1.6vmin, 18px); border-radius: 10px; background: var(--card); color: var(--ink); box-shadow: 0 0 0 4px var(--tint); text-shadow: none; }
+.wc-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2em .6em; font: 600 clamp(17px, 2.6vmin, 30px)/1.3 var(--read); }
+.wc-row [lang="vi"] { font-family: var(--hand); color: var(--ink-2); }
+.wc-row .pv-vi { flex-basis: 100%; color: var(--ink-2); }
+.wc-val { flex-basis: 100%; font: 400 1.2em/1.25 var(--hand); color: var(--ink-2); }
+.wc-row.is-on .wc-val { color: var(--good); }
+.wc-transcript { padding: .5em .8em; border-radius: 10px; background: rgba(255, 253, 246, .92); color: var(--ink); text-shadow: none; font: 400 clamp(15px, 2.2vmin, 24px)/1.4 var(--read); }
+.wc-transcript p { margin: 0 0 .3em; }
+.wc-transcript .pv-vi { color: var(--ink-2); }
+.wc-myline { font: 600 clamp(20px, 3.2vmin, 36px)/1.35 var(--read); }
+.wc-myline.is-topic { padding: .2em .6em; border-radius: 10px; background: var(--main); color: var(--ink); text-shadow: none; }
+
+/* ---------- immersive slides: what stands on the dark side is white ---------- */
+[data-immersive] .pv-slide.is-imm > .pv-text :is(.pv-big, .pv-ask, .pv-call, .wc-task, .wc-clue, .wc-para, .wc-who, .wc-myline:not(.is-topic)) { color: #fff; }
+[data-immersive] .pv-slide.is-imm > .pv-text .pv-big.pv-gaps { color: #fff; }
+.pv-struct .ps-arrow { color: var(--bad); }
+.pv-cando-done .pv-big, .pv-cando-done .pv-vi { color: var(--ink); text-shadow: none; }
+.pv-review-tag, .pv-review-tag span { color: var(--ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

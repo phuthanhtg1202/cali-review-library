@@ -176,7 +176,7 @@
       : `<div class="typed"><input type="text" data-type autocomplete="off" spellcheck="false" aria-label="Your answer"><button type="button" class="check" data-check>Check <span lang="vi">Kiểm tra</span></button></div>`;
     const art = q.image ? `<img class="q-pic" src="${q.image}" alt="">` : "";
     return `<div class="q${art ? "" : " no-pic"}" data-q="${esc(q.id)}">${art}
-      <div class="q-body"><p class="q-prompt">${esc(nice(q.prompt))}</p>${body}<p class="feedback" aria-live="polite"></p></div></div>`;
+      <div class="q-body">${q.passage ? `<blockquote>${esc(nice(q.passage))}</blockquote>` : ""}<p class="q-prompt">${esc(nice(q.prompt))}</p>${body}<p class="feedback" aria-live="polite"></p></div></div>`;
   }
   const byId = {}; K.questions({ shuffle: false }).forEach((q) => { byId[q.id] = q; });
   const practiceList = {}, practiceAt = {};

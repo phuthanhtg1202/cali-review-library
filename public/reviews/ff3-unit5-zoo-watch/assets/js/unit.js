@@ -8,7 +8,6 @@
   const W = (word, vi, model, modelVi, name = word) => ({ word, vi, model, modelVi, image: img(name.replace(/ /g, "-")) });
 
   /* ---------- grammar slide helpers ---------- */
-  const b = (step, pieces, extra = {}) => ({ step, build: pieces, ...extra });
   const ask = (step, q, a, vi, aVi, image) => ({ step, ask: { q, a }, vi, aVi, ...(image ? { image: img(image) } : {}) });
 
   /* ================= Lesson 1: words and story ================= */
@@ -349,108 +348,103 @@
 
   const lessons = [L1, L2, L3, L4, L5, L6];
 
-  /* ---------- questions ---------- */
-  const questions = [];
-  const count = {};
-  const push = (lesson, q) => { count[lesson] = (count[lesson] || 0) + 1; questions.push({ id: `l${lesson === "mix" ? "m" : lesson}-${String(count[lesson]).padStart(2, "0")}`, lesson, ...q }); };
-  const mc = (l, prompt, answer, wrong, image) => push(l, { mode: "mc", prompt, answer, options: [answer, ...wrong], ...(image ? { image: img(image) } : {}) });
-  const tf = (l, prompt, answer, image) => push(l, { mode: "tf", prompt: `True or False: ${prompt}`, answer: answer ? "True" : "False", ...(image ? { image: img(image) } : {}) });
-  const blank = (l, prompt, answer, accept, image, hint) => push(l, { mode: "blank", prompt, answer, accept, ...(image ? { image: img(image) } : {}), ...(hint ? { hint } : {}) });
-  const order = (l, sentence, image) => push(l, { mode: "scramble", prompt: "Make a sentence.", answer: sentence, words: sentence.split(" "), ...(image ? { image: img(image) } : {}) });
-
-  mc("1", "What animal is it?", "a penguin", ["a camel", "a lizard"], "penguin");
-  mc("1", "What animal is it?", "a zebra", ["a kangaroo", "a flamingo"], "zebra");
-  mc("1", "What animal is it?", "a kangaroo", ["a monkey", "a crocodile"], "kangaroo");
-  mc("1", "What animal is it?", "a camel", ["a penguin", "a zebra"], "camel");
-  mc("1", "Which word means “chim hồng hạc”?", "flamingo", ["penguin", "lizard"]);
-  mc("1", "Which word means “cá sấu”?", "crocodile", ["camel", "monkey"]);
-  mc("1", "They’re ___. (two)", "lizards", ["lizard", "a lizard"], "lizard");
-  tf("1", "It’s a monkey.", true, "monkey");
-  tf("1", "It’s a camel.", false, "crocodile");
-  mc("1", "In the story, the monkey takes Bin’s ___.", "cap", ["banana", "bag"], "story-4");
-  tf("1", "In the story, the penguins are swimming.", true, "story-1");
-  blank("1", "It’s a m__key. Write the word.", "monkey", ["monkey"], "monkey", "A funny animal that climbs trees.");
-  order("1", "It’s a funny monkey.", "monkey");
-
-  mc("2", "___ it eating a banana?", "Is", ["Are", "Am"], "eating");
-  mc("2", "___ they swimming?", "Are", ["Is", "Am"], "swimming");
-  mc("2", "Is it sleeping? Yes, ___.", "it is", ["it isn’t", "they are"], "sleeping");
-  mc("2", "Is it eating? No, ___. It’s drinking.", "it isn’t", ["it is", "they aren’t"], "drinking");
-  mc("2", "Are they swimming? Yes, ___.", "they are", ["they aren’t", "it is"], "swimming");
-  mc("2", "What is the monkey doing?", "It’s climbing.", ["It’s swimming.", "It’s sleeping."], "climbing");
-  tf("2", "The kangaroo is jumping.", true, "jumping");
-  tf("2", "The lizard is jumping.", false, "sleeping");
-  blank("2", "swim → ___", "swimming", ["swimming"], "swimming", "Double the m.");
-  blank("2", "Are ___ jumping? Yes, they are.", "they", ["they"], "jumping", "Two or more animals.");
-  order("2", "Is it drinking?", "drinking");
-  order("2", "No, they aren’t.", "swimming");
-
-  mc("3", "What’s it doing?", "It’s standing.", ["It’s flying.", "It’s sleeping."], "standing");
-  mc("3", "What are they doing?", "They’re running.", ["They’re swimming.", "They’re sleeping."], "running");
-  mc("3", "What are they doing?", "They’re flying.", ["They’re sitting.", "They’re eating."], "flying");
-  mc("3", "What’s it doing?", "It’s walking.", ["It’s flying.", "It’s jumping."], "walking");
-  mc("3", "___ are they doing?", "What", ["Is", "Are"], "playing");
-  mc("3", "What ___ it doing?", "is", ["are", "am"], "sitting");
-  mc("3", "Is it flying? No, it isn’t. ___ sitting.", "It’s", ["They’re", "Its"], "sitting");
-  tf("3", "The monkey is sitting.", true, "sitting");
-  tf("3", "The penguins are flying.", false, "playing");
-  blank("3", "run → ___", "running", ["running"], "running", "Double the n.");
-  blank("3", "They’re = they ___", "are", ["are"], "flying");
-  order("3", "What are they doing?", "running");
-  order("3", "It’s standing on one leg.", "standing");
-
-  mc("4", "Which word has or?", "corn", ["paw", "yawn"], "corn");
-  mc("4", "Which word has or?", "horse", ["straw", "paw"], "horse");
-  mc("4", "Which word has aw?", "straw", ["fork", "corn"], "straw");
-  mc("4", "Which word has aw?", "yawn", ["horse", "fork"], "yawn");
-  mc("4", "Choose the letters: f__k", "or", ["aw", "oa"], "fork");
-  mc("4", "Choose the letters: p__", "aw", ["or", "ow"], "paw");
-  tf("4", "paw and fork have the same vowel sound.", true, "paw");
-  tf("4", "straw is spelled with or.", false, "straw");
-  blank("4", "The horse eats c__n. Write the word.", "corn", ["corn"], "corn", "It’s yellow.");
-  blank("4", "Write the word.", "horse", ["horse"], "horse", "It can run fast. It has or.");
-  blank("4", "Write the word.", "fork", ["fork"], "fork", "You eat with it. It has or.");
-  order("4", "Look at its paw.", "paw");
-
-  mc("5", "The lion wakes up. How does he feel?", "angry", ["free", "kind"], "angry");
-  mc("5", "The mouse sees the big lion. How does she feel?", "scared", ["funny", "angry"], "scared");
-  mc("5", "Who is in the net?", "the lion", ["the mouse", "the monkey"], "read-5");
-  mc("5", "Who bites the net?", "the mouse", ["the lion", "the camel"], "read-6");
-  mc("5", "The mouse says, “I’m ___!”", "sorry", ["angry", "free"], "sorry");
-  mc("5", "The lion laughs. “You’re ___!”", "funny", ["scared", "sorry"], "funny");
-  mc("5", "Now the lion can get out. He is ___.", "free", ["scared", "angry"], "free");
-  tf("5", "A little mouse is running on the lion’s nose.", true, "read-1");
-  tf("5", "The lion bites the net.", false, "read-6");
-  tf("5", "The mouse is very kind.", true, "kind");
-  blank("5", "The mouse helps the lion. She is very k___. Write the word.", "kind", ["kind"], "kind", "Tốt bụng.");
-  order("5", "The mouse is scared.", "scared");
-
-  mc("6", "What is it doing?", "It’s drinking water.", ["It’s eating leaves.", "It’s sleeping."], "frame-2");
-  mc("6", "Which sentence matches?", "The monkey is eating a banana.", ["The monkey is drinking water.", "The monkey is swimming."], "frame-1");
-  mc("6", "Which sentence matches?", "The zebras are running.", ["The zebras are sleeping.", "The zebras are flying."], "frame-5");
-  mc("6", "Which one has speech marks?", "“Help!” says the lion.", ["Help says the lion.", "Help! says the lion."]);
-  mc("6", "___ I can help,” says the mouse.", "“", ["!", "."]);
-  tf("6", "Speech marks go around the words someone says.", true);
-  tf("6", "The lizards are swimming.", false, "frame-3");
-  blank("6", "“Run,” ___ Mai.", "says", ["says"], "tree");
-  blank("6", "The monkey is sitting in the ___.", "tree", ["tree"], "tree", "It has leaves.");
-  order("6", "The kangaroo is eating leaves.", "frame-6");
-  order("6", "The camel is drinking water.", "frame-2");
-
-  mc("mix", "___ the monkey eating a banana?", "Is", ["Are", "Does"], "eating");
-  mc("mix", "What ___ the zebras doing?", "are", ["is", "am"], "running");
-  mc("mix", "Which animal likes water and has a long mouth?", "crocodile", ["camel", "zebra"], "crocodile");
-  tf("mix", "A kangaroo can jump.", true, "jumping");
-  mc("mix", "Which word has aw?", "paw", ["fork", "horse"], "paw");
-  blank("mix", "Are they sleeping? No, they ___.", "aren’t", ["aren't", "aren’t", "are not"], "swimming");
-  order("mix", "What’s it doing?", "monkey");
-  order("mix", "They’re penguins.", "penguin");
-
   /* ---------- the big review ---------- */
   const collectWords = [
     ["penguin", "chim cánh cụt"], ["zebra", "ngựa vằn"], ["monkey", "con khỉ"], ["kangaroo", "chuột túi"], ["camel", "lạc đà"], ["lizard", "thằn lằn"],
     ["flamingo", "chim hồng hạc"], ["crocodile", "cá sấu"], ["jumping", "đang nhảy"], ["climbing", "đang leo trèo"], ["horse", "con ngựa"], ["kind", "tốt bụng"],
   ].map(([word, vi]) => ({ word, vi, image: img(word) }));
+
+  /* ---------- questions: one per line. Any question about a reading or a story carries its text in `passage` ---------- */
+  const QUESTIONS = [
+    /* lesson 1 */
+    { id: "l1-01", lesson: "1", mode: "mc", prompt: "What animal is it?", answer: "a penguin", options: ["a penguin", "a camel", "a lizard"], image: "assets/img/penguin.webp" },
+    { id: "l1-02", lesson: "1", mode: "mc", prompt: "What animal is it?", answer: "a zebra", options: ["a zebra", "a kangaroo", "a flamingo"], image: "assets/img/zebra.webp" },
+    { id: "l1-03", lesson: "1", mode: "mc", prompt: "What animal is it?", answer: "a kangaroo", options: ["a kangaroo", "a monkey", "a crocodile"], image: "assets/img/kangaroo.webp" },
+    { id: "l1-04", lesson: "1", mode: "mc", prompt: "What animal is it?", answer: "a camel", options: ["a camel", "a penguin", "a zebra"], image: "assets/img/camel.webp" },
+    { id: "l1-05", lesson: "1", mode: "mc", prompt: "It’s pink and it stands on one leg. What is it?", answer: "a flamingo", options: ["a flamingo", "a penguin", "a lizard"] },
+    { id: "l1-06", lesson: "1", mode: "mc", prompt: "It’s long and green. It has a very big mouth. What is it?", answer: "a crocodile", options: ["a crocodile", "a camel", "a monkey"] },
+    { id: "l1-07", lesson: "1", mode: "mc", prompt: "They’re ___. (two)", answer: "lizards", options: ["lizards", "lizard", "a lizard"], image: "assets/img/lizard.webp" },
+    { id: "l1-08", lesson: "1", mode: "tf", prompt: "True or False: It’s a monkey.", answer: "True", image: "assets/img/monkey.webp" },
+    { id: "l1-09", lesson: "1", mode: "tf", prompt: "True or False: It’s a crocodile.", answer: "True", image: "assets/img/crocodile.webp" },
+    { id: "l1-10", lesson: "1", mode: "mc", prompt: "What does the monkey have?", passage: "Bin: Oh no! My cap! Mai: The monkey has got it! Mai: What’s it doing? Bin: It’s wearing my cap!", answer: "Bin’s cap", options: ["Bin’s cap", "a banana", "Mai’s bag"], hint: "Oh no! My …!" },
+    { id: "l1-11", lesson: "1", mode: "mc", prompt: "What are the penguins doing?", passage: "Mai: Look, Bin! Penguins! Bin: They’re swimming!", answer: "They’re swimming.", options: ["They’re swimming.", "They’re eating.", "They’re sleeping."], hint: "Read what Bin says." },
+    { id: "l1-12", lesson: "1", mode: "blank", prompt: "It has a long tail and it likes bananas. It’s a ___. (con khỉ)", answer: "monkey", image: "assets/img/monkey.webp", accept: ["monkey"] },
+    { id: "l1-13", lesson: "1", mode: "scramble", prompt: "Make a sentence.", answer: "It’s a funny monkey.", words: ["It’s", "a", "funny", "monkey."], image: "assets/img/monkey.webp" },
+    /* lesson 2 */
+    { id: "l2-01", lesson: "2", mode: "mc", prompt: "___ it eating a banana?", answer: "Is", options: ["Is", "Are", "Am"], image: "assets/img/eating.webp" },
+    { id: "l2-02", lesson: "2", mode: "mc", prompt: "___ they swimming?", answer: "Are", options: ["Are", "Is", "Am"], image: "assets/img/swimming.webp" },
+    { id: "l2-03", lesson: "2", mode: "mc", prompt: "Is it sleeping? Yes, ___.", answer: "it is", options: ["it is", "it isn’t", "they are"], image: "assets/img/sleeping.webp" },
+    { id: "l2-04", lesson: "2", mode: "mc", prompt: "Is it eating? No, ___. It’s drinking.", answer: "it isn’t", options: ["it isn’t", "it is", "they aren’t"], image: "assets/img/drinking.webp" },
+    { id: "l2-05", lesson: "2", mode: "mc", prompt: "Are they swimming? Yes, ___.", answer: "they are", options: ["they are", "they aren’t", "it is"], image: "assets/img/swimming.webp" },
+    { id: "l2-06", lesson: "2", mode: "mc", prompt: "What is the monkey doing?", answer: "It’s climbing.", options: ["It’s climbing.", "It’s swimming.", "It’s sleeping."], image: "assets/img/climbing.webp" },
+    { id: "l2-07", lesson: "2", mode: "tf", prompt: "True or False: The kangaroo is jumping.", answer: "True", image: "assets/img/jumping.webp" },
+    { id: "l2-08", lesson: "2", mode: "tf", prompt: "True or False: The lizard is jumping.", answer: "False", image: "assets/img/sleeping.webp" },
+    { id: "l2-09", lesson: "2", mode: "blank", prompt: "swim → ___", answer: "swimming", accept: ["swimming"], image: "assets/img/swimming.webp", hint: "Double the m." },
+    { id: "l2-10", lesson: "2", mode: "blank", prompt: "Are ___ jumping? Yes, they are.", answer: "they", accept: ["they"], image: "assets/img/jumping.webp", hint: "Two or more animals." },
+    { id: "l2-11", lesson: "2", mode: "scramble", prompt: "Make a sentence.", answer: "Is it drinking?", words: ["Is", "it", "drinking?"], image: "assets/img/drinking.webp" },
+    { id: "l2-12", lesson: "2", mode: "scramble", prompt: "Make a sentence.", answer: "No, they aren’t.", words: ["No,", "they", "aren’t."], image: "assets/img/swimming.webp" },
+    /* lesson 3 */
+    { id: "l3-01", lesson: "3", mode: "mc", prompt: "What’s it doing?", answer: "It’s standing.", options: ["It’s standing.", "It’s flying.", "It’s sleeping."], image: "assets/img/standing.webp" },
+    { id: "l3-02", lesson: "3", mode: "mc", prompt: "What are they doing?", answer: "They’re running.", options: ["They’re running.", "They’re swimming.", "They’re sleeping."], image: "assets/img/running.webp" },
+    { id: "l3-03", lesson: "3", mode: "mc", prompt: "What are they doing?", answer: "They’re flying.", options: ["They’re flying.", "They’re sitting.", "They’re eating."], image: "assets/img/flying.webp" },
+    { id: "l3-04", lesson: "3", mode: "mc", prompt: "What’s it doing?", answer: "It’s walking.", options: ["It’s walking.", "It’s flying.", "It’s jumping."], image: "assets/img/walking.webp" },
+    { id: "l3-05", lesson: "3", mode: "mc", prompt: "___ are they doing?", answer: "What", options: ["What", "Is", "Are"], image: "assets/img/playing.webp" },
+    { id: "l3-06", lesson: "3", mode: "mc", prompt: "What ___ it doing?", answer: "is", options: ["is", "are", "am"], image: "assets/img/sitting.webp" },
+    { id: "l3-07", lesson: "3", mode: "mc", prompt: "Is it flying? No, it isn’t. ___ sitting.", answer: "It’s", options: ["It’s", "They’re", "Its"], image: "assets/img/sitting.webp" },
+    { id: "l3-08", lesson: "3", mode: "tf", prompt: "True or False: The monkey is sitting.", answer: "True", image: "assets/img/sitting.webp" },
+    { id: "l3-09", lesson: "3", mode: "tf", prompt: "True or False: The penguins are flying.", answer: "False", image: "assets/img/playing.webp" },
+    { id: "l3-10", lesson: "3", mode: "blank", prompt: "run → ___", answer: "running", accept: ["running"], image: "assets/img/running.webp", hint: "Double the n." },
+    { id: "l3-11", lesson: "3", mode: "blank", prompt: "They’re = they ___", answer: "are", accept: ["are"], image: "assets/img/flying.webp" },
+    { id: "l3-12", lesson: "3", mode: "scramble", prompt: "Make a sentence.", answer: "What are they doing?", words: ["What", "are", "they", "doing?"], image: "assets/img/running.webp" },
+    { id: "l3-13", lesson: "3", mode: "scramble", prompt: "Make a sentence.", answer: "It’s standing on one leg.", words: ["It’s", "standing", "on", "one", "leg."], image: "assets/img/standing.webp" },
+    /* lesson 4 */
+    { id: "l4-01", lesson: "4", mode: "mc", prompt: "Which word has or?", answer: "corn", options: ["corn", "paw", "yawn"], image: "assets/img/corn.webp" },
+    { id: "l4-02", lesson: "4", mode: "mc", prompt: "Which word has or?", answer: "horse", options: ["horse", "straw", "paw"], image: "assets/img/horse.webp" },
+    { id: "l4-03", lesson: "4", mode: "mc", prompt: "Which word has aw?", answer: "straw", options: ["straw", "fork", "corn"], image: "assets/img/straw.webp" },
+    { id: "l4-04", lesson: "4", mode: "mc", prompt: "Which word has aw?", answer: "yawn", options: ["yawn", "horse", "fork"], image: "assets/img/yawn.webp" },
+    { id: "l4-05", lesson: "4", mode: "mc", prompt: "Choose the letters: f__k", answer: "or", options: ["or", "aw", "oa"], image: "assets/img/fork.webp" },
+    { id: "l4-06", lesson: "4", mode: "mc", prompt: "Choose the letters: p__", answer: "aw", options: ["aw", "or", "ow"], image: "assets/img/paw.webp" },
+    { id: "l4-07", lesson: "4", mode: "mc", prompt: "Which word has the same sound as paw?", answer: "yawn", options: ["yawn", "fork", "corn"], image: "assets/img/paw.webp", hint: "aw" },
+    { id: "l4-08", lesson: "4", mode: "mc", prompt: "Which letters are in the word? str _ _", answer: "aw", options: ["aw", "or", "ow"], image: "assets/img/straw.webp" },
+    { id: "l4-09", lesson: "4", mode: "blank", prompt: "The horse eats ___. It’s yellow. (ngô)", answer: "corn", image: "assets/img/corn.webp", accept: ["corn"] },
+    { id: "l4-10", lesson: "4", mode: "blank", prompt: "Write the word.", answer: "horse", accept: ["horse"], image: "assets/img/horse.webp", hint: "It can run fast. It has or." },
+    { id: "l4-11", lesson: "4", mode: "blank", prompt: "Write the word.", answer: "fork", accept: ["fork"], image: "assets/img/fork.webp", hint: "You eat with it. It has or." },
+    { id: "l4-12", lesson: "4", mode: "scramble", prompt: "Make a sentence.", answer: "Look at its paw.", words: ["Look", "at", "its", "paw."], image: "assets/img/paw.webp" },
+    /* lesson 5 */
+    { id: "l5-01", lesson: "5", mode: "mc", prompt: "The lion wakes up. How does he feel?", passage: "A big lion is sleeping. A little mouse is running on his nose. The lion wakes up. He is angry. “What are you doing?” he says.", answer: "angry", options: ["angry", "scared", "happy"], hint: "Read: He is …" },
+    { id: "l5-02", lesson: "5", mode: "mc", prompt: "The lion is angry. How does the mouse feel?", passage: "The mouse is scared. “I’m sorry!” she says. “Let me go. I can help you one day.”", answer: "scared", options: ["scared", "funny", "angry"], hint: "Read the first sentence." },
+    { id: "l5-03", lesson: "5", mode: "mc", prompt: "Who is in the net?", passage: "One day, the lion is in a net. He can’t get out. He is scared.", answer: "the lion", options: ["the lion", "the mouse", "the monkey"] },
+    { id: "l5-04", lesson: "5", mode: "mc", prompt: "Who bites the net?", passage: "The mouse bites the net. The lion is free! “You’re very kind,” he says.", answer: "the mouse", options: ["the mouse", "the lion", "the camel"] },
+    { id: "l5-05", lesson: "5", mode: "mc", prompt: "What does the mouse say to the lion?", passage: "The mouse is scared. “I’m sorry!” she says. “Let me go. I can help you one day.”", answer: "I’m sorry!", options: ["I’m sorry!", "I’m angry!", "You’re funny!"], hint: "Look for “ ”." },
+    { id: "l5-06", lesson: "5", mode: "mc", prompt: "Why does the lion laugh?", passage: "The mouse is scared. “I’m sorry!” she says. “Let me go. I can help you one day.” The lion laughs. “You’re funny!” he says. Now the mouse is free.", answer: "He thinks the mouse is funny.", options: ["He thinks the mouse is funny.", "He is in a net.", "He is sorry."], hint: "Read what the lion says." },
+    { id: "l5-07", lesson: "5", mode: "mc", prompt: "What happens after the mouse bites the net?", passage: "The mouse bites the net. The lion is free! “You’re very kind,” he says.", answer: "The lion is free.", options: ["The lion is free.", "The lion is angry.", "The mouse is in the net."], hint: "Read the second sentence." },
+    { id: "l5-08", lesson: "5", mode: "tf", prompt: "True or False: A little mouse is running on the lion’s nose.", passage: "A big lion is sleeping. A little mouse is running on his nose.", answer: "True", image: "assets/img/read-1.webp" },
+    { id: "l5-09", lesson: "5", mode: "tf", prompt: "True or False: The lion bites the net.", passage: "The mouse bites the net. The lion is free! “You’re very kind,” he says.", answer: "False", image: "assets/img/read-6.webp" },
+    { id: "l5-10", lesson: "5", mode: "mc", prompt: "Who is kind at the end?", passage: "The mouse bites the net. The lion is free! “You’re very kind,” he says.", answer: "the mouse", options: ["the mouse", "the lion", "the monkey"], hint: "The lion says, “You’re …”" },
+    { id: "l5-11", lesson: "5", mode: "blank", prompt: "The mouse helps the lion. She is very ___. (tốt bụng)", answer: "kind", image: "assets/img/kind.webp", accept: ["kind"] },
+    { id: "l5-12", lesson: "5", mode: "scramble", prompt: "Make a sentence.", answer: "The mouse is scared.", words: ["The", "mouse", "is", "scared."], image: "assets/img/scared.webp" },
+    /* lesson 6 */
+    { id: "l6-01", lesson: "6", mode: "mc", prompt: "What is it doing?", answer: "It’s drinking water.", options: ["It’s drinking water.", "It’s eating leaves.", "It’s sleeping."], image: "assets/img/frame-2.webp" },
+    { id: "l6-02", lesson: "6", mode: "mc", prompt: "Which sentence matches?", answer: "The monkey is eating a banana.", options: ["The monkey is eating a banana.", "The monkey is drinking water.", "The monkey is swimming."], image: "assets/img/frame-1.webp" },
+    { id: "l6-03", lesson: "6", mode: "mc", prompt: "Which sentence matches?", answer: "The zebras are running.", options: ["The zebras are running.", "The zebras are sleeping.", "The zebras are flying."], image: "assets/img/frame-5.webp" },
+    { id: "l6-04", lesson: "6", mode: "mc", prompt: "Which one is right?", answer: "“Help!” says the lion.", options: ["“Help!” says the lion.", "Help says the lion.", "“Help says” the lion."], hint: "“ ” go around the lion’s words." },
+    { id: "l6-05", lesson: "6", mode: "mc", prompt: "Which words need “ ”? I can help, says the mouse.", answer: "I can help", options: ["I can help", "says", "the mouse"], hint: "What does the mouse say?" },
+    { id: "l6-06", lesson: "6", mode: "mc", prompt: "Which one is right?", answer: "“I’m sorry,” says the mouse.", options: ["“I’m sorry,” says the mouse.", "I’m sorry, “says the mouse.”", "“I’m sorry, says the mouse.”"], hint: "“ ” go around the mouse’s words." },
+    { id: "l6-07", lesson: "6", mode: "tf", prompt: "True or False: The lizards are swimming.", answer: "False", image: "assets/img/frame-3.webp" },
+    { id: "l6-08", lesson: "6", mode: "blank", prompt: "“Run,” ___ Mai.", answer: "says", accept: ["says"], image: "assets/img/tree.webp" },
+    { id: "l6-09", lesson: "6", mode: "blank", prompt: "The monkey is sitting in the ___.", answer: "tree", accept: ["tree"], image: "assets/img/tree.webp", hint: "It has leaves." },
+    { id: "l6-10", lesson: "6", mode: "scramble", prompt: "Make a sentence.", answer: "The kangaroo is eating leaves.", words: ["The", "kangaroo", "is", "eating", "leaves."], image: "assets/img/frame-6.webp" },
+    { id: "l6-11", lesson: "6", mode: "scramble", prompt: "Make a sentence.", answer: "The camel is drinking water.", words: ["The", "camel", "is", "drinking", "water."], image: "assets/img/frame-2.webp" },
+    /* mixed */
+    { id: "lm-01", lesson: "mix", mode: "mc", prompt: "___ the monkey eating a banana?", answer: "Is", options: ["Is", "Are", "Does"], image: "assets/img/eating.webp" },
+    { id: "lm-02", lesson: "mix", mode: "mc", prompt: "What ___ the zebras doing?", answer: "are", options: ["are", "is", "am"], image: "assets/img/running.webp" },
+    { id: "lm-03", lesson: "mix", mode: "mc", prompt: "Which animal likes water and has a long mouth?", answer: "crocodile", options: ["crocodile", "camel", "zebra"], image: "assets/img/crocodile.webp" },
+    { id: "lm-04", lesson: "mix", mode: "tf", prompt: "True or False: A kangaroo can jump.", answer: "True", image: "assets/img/jumping.webp" },
+    { id: "lm-05", lesson: "mix", mode: "mc", prompt: "Which word has aw?", answer: "paw", options: ["paw", "fork", "horse"], image: "assets/img/paw.webp" },
+    { id: "lm-06", lesson: "mix", mode: "blank", prompt: "Are they sleeping? No, they ___.", answer: "aren’t", accept: ["aren't", "aren’t", "are not"], image: "assets/img/swimming.webp" },
+    { id: "lm-07", lesson: "mix", mode: "scramble", prompt: "Put the words in order.", answer: "What’s it doing?", image: "assets/img/climbing.webp", words: ["What’s", "it", "doing?"] },
+    { id: "lm-08", lesson: "mix", mode: "scramble", prompt: "Make a sentence.", answer: "They’re penguins.", words: ["They’re", "penguins."], image: "assets/img/penguin.webp" },
+  ];
 
   window.PEA_UNIT = {
     meta: { id: "ff3-unit5-zoo-watch", title: "Zoo Watch", titleWords: ["Zoo", "Watch"], course: "Family and Friends 3, Unit 5" },
@@ -467,7 +461,7 @@
       line: "Look through the windows. What are the animals doing?", lineVi: "Nhìn qua các ô cửa. Các con vật đang làm gì?", start: "Start the watch", focus: "50% 50%" },
     guide: { name: "Keeper Tam", image: img("keeper"), alt: "Keeper Tam, the zookeeper, waving", hello: "Open every window and tell me what you see!", helloVi: "Mở hết các ô cửa và kể cho chú nghe em thấy gì nhé!" },
     lessons,
-    questions,
+    questions: QUESTIONS,
     final: {
       intro: "Open all twelve windows by answering questions from the whole unit.", introVi: "Trả lời câu hỏi cả bài để mở đủ mười hai ô cửa.",
       stop: img("hero"),

@@ -1,6 +1,6 @@
 /* Lunchbox Festival, Family and Friends 1 (Cali Book 1) Unit 9 “Lunchtime!” (Student Book pages 72–77).
    The unit's content (window.PEA_UNIT), read by ../_kit/review-kit.js and drawn by assets/js/lunchbox.js.
-   Every picture under assets/img/ is a blank placeholder for now: ART-PROMPTS.md has the prompt for each one.
+   The pictures under assets/img/ are the finished artwork: ART-PROMPTS.md has the prompt for each one.
    Source: the unit's words, grammar and sounds follow the Workbook answer key for Unit 9 (pages 72–77): lunchbox, drink,
    cookie, banana, sandwich, orange; I have / I don’t have; a and an; two sandwiches; pear, grapes, tomato (cherries and
    pineapple from Review 3); the sound ch (Charlie, chick, chair, teacher, lunchbox); Is this a ball? No, it isn’t. It’s an apple.
@@ -11,11 +11,6 @@
   /* one word card: word, Vietnamese, picture, model sentence, its Vietnamese, then extras */
   /* extras may hold zoom: [x %, y %, scale], where the presentation's close-up aims (the part the class can guess from) */
   const w = (word, vi, image, model, modelVi, extra = {}) => ({ word, vi, image: img(image), model, modelVi, ...extra });
-  /* questions: multiple choice, true/false, typed, scramble */
-  const mc = (id, lesson, prompt, answer, options, image, extra = {}) => ({ id, lesson, mode: "mc", prompt, answer, options, ...(image ? { image: img(image) } : {}), ...extra });
-  const tf = (id, lesson, prompt, answer, image, extra = {}) => ({ id, lesson, mode: "tf", prompt: `True or False: ${prompt}`, answer, ...(image ? { image: img(image) } : {}), ...extra });
-  const bl = (id, lesson, prompt, answer, accept, image, extra = {}) => ({ id, lesson, mode: "blank", prompt, answer, accept, ...(image ? { image: img(image) } : {}), ...extra });
-  const sc = (id, lesson, answer, extra = {}) => ({ id, lesson, mode: "scramble", prompt: "Put the words in order.", answer, words: answer.split(" "), ...extra });
 
   const colors = { deep: "#5b2a8a", accent1: "#ffe066", accent2: "#c0392b", accent3: "#a5d86e", accent4: "#00838f", paper: "#fff8ec", ink: "#2a1640" };
 
@@ -327,114 +322,109 @@
     },
   ];
 
-  const questions = [
-    /* Lesson 1 */
-    mc("l1-01", "1", "What’s this?", "lunchbox", ["lunchbox", "sandwich", "cookie"], "lunchbox"),
-    mc("l1-02", "1", "What’s this?", "sandwich", ["banana", "sandwich", "drink"], "sandwich"),
-    mc("l1-03", "1", "What’s this?", "drink", ["drink", "orange", "cookie"], "drink"),
-    mc("l1-04", "1", "What’s this?", "banana", ["orange", "lunchbox", "banana"], "banana"),
-    mc("l1-05", "1", "What’s this?", "cookie", ["cookie", "sandwich", "banana"], "cookie"),
-    mc("l1-06", "1", "What’s this?", "orange", ["drink", "orange", "lunchbox"], "orange"),
-    tf("l1-07", "1", "Tim has a sandwich and a banana.", "True", "story-1"),
-    tf("l1-08", "1", "Rosy has three cookies.", "False", "story-2", { hint: "Rosy says: two cookies." }),
-    tf("l1-09", "1", "Billy has his lunchbox at the start.", "False", "story-3", { hint: "Billy says: I don’t have my lunchbox!" }),
-    mc("l1-10", "1", "Billy: Oh no! I ___ have my lunchbox!", "don’t", ["don’t", "do", "have"], "story-3"),
-    mc("l1-11", "1", "Mom: Billy! Here’s your ___!", "lunchbox", ["lunchbox", "cookie", "banana"], "story-4"),
-    mc("l1-12", "1", "Tim: Here, Billy. Have a ___.", "cookie", ["cookie", "drink", "lunchbox"], "story-3"),
-    mc("l1-13", "1", "What does Billy have in his lunchbox?", "a drink and an apple", ["a drink and an apple", "two cookies", "a sandwich and a banana"], "story-4"),
-    sc("l1-14", "1", "I have a sandwich and a banana."),
-    bl("l1-15", "1", "Billy: Thank ___, Mom!", "you", ["you"], "story-4"),
-
-    /* Lesson 2 */
-    mc("l2-01", "2", "I have ___ apple.", "an", ["an", "a", "two"], "apple"),
-    mc("l2-02", "2", "I have ___ banana.", "a", ["a", "an", "two"], "banana"),
-    mc("l2-03", "2", "I have ___ egg.", "an", ["a", "an", "two"], "egg"),
-    mc("l2-04", "2", "I have ___ orange.", "an", ["an", "a", "two"], "orange"),
-    mc("l2-05", "2", "I have ___ cookie.", "a", ["an", "a", "two"], "cookie"),
-    mc("l2-06", "2", "I have two ___.", "sandwiches", ["sandwiches", "sandwich", "a sandwich"], "two-sandwiches"),
-    mc("l2-07", "2", "I have two ___.", "apples", ["apple", "apples", "an apple"], "two-apples"),
-    mc("l2-08", "2", "✗ I ___ have a cookie.", "don’t", ["don’t", "not", "am"], "dont-have"),
-    tf("l2-09", "2", "We say an apple and an egg.", "True", "apple"),
-    tf("l2-10", "2", "We say an banana.", "False", "banana", { hint: "banana starts with b: a banana." }),
-    mc("l2-11", "2", "Which one is right?", "I have an orange.", ["I have an orange.", "I have a orange.", "I has an orange."], "orange"),
-    mc("l2-12", "2", "Which one is right?", "I don’t have a drink.", ["I don’t have a drink.", "I not have a drink.", "I don’t have an drink."], "drink"),
-    bl("l2-13", "2", "a or an? I have ___ egg.", "an", ["an"], "egg"),
-    sc("l2-14", "2", "I don’t have a banana."),
-    sc("l2-15", "2", "I have two apples."),
-
-    /* Lesson 3 */
-    mc("l3-01", "3", "What’s this?", "pear", ["pear", "tomato", "orange"], "pear"),
-    mc("l3-02", "3", "What are these?", "grapes", ["cherries", "grapes", "bananas"], "grapes"),
-    mc("l3-03", "3", "What’s this?", "tomato", ["apple", "tomato", "pear"], "tomato"),
-    mc("l3-04", "3", "What are these?", "cherries", ["cherries", "grapes", "cookies"], "cherries"),
-    mc("l3-05", "3", "What’s this?", "pineapple", ["banana", "pineapple", "orange"], "pineapple"),
-    mc("l3-06", "3", "Song: I have a pear, and ___ for me!", "grapes", ["grapes", "cherries", "cookies"], "song-1"),
-    mc("l3-07", "3", "Song: I have a tomato, and ___ for me!", "cherries", ["cherries", "grapes", "pears"], "song-2"),
-    mc("l3-08", "3", "What’s ___ your lunchbox?", "in", ["in", "on", "is"], "song-1"),
-    mc("l3-09", "3", "Which one is right?", "I have grapes.", ["I have grapes.", "I have a grapes.", "I have an grapes."], "grapes"),
-    tf("l3-10", "3", "A pineapple is big.", "True", "pineapple"),
-    tf("l3-11", "3", "We say a cherries.", "False", "cherries", { hint: "Many cherries: no a." }),
-    mc("l3-12", "3", "What’s in your lunchbox?", "I have a pear.", ["I have a pear.", "Yes, it is.", "It’s lunchtime."], "pear"),
-    bl("l3-13", "3", "What’s in your lunchbox? I have a ___. (quả dứa)", "pineapple", ["pineapple"], "pineapple"),
-    sc("l3-14", "3", "What’s in your lunchbox?"),
-
-    /* Lesson 4 */
-    mc("l4-01", "4", "Which word has ch?", "chick", ["chick", "kite", "duck"], "chick"),
-    mc("l4-02", "4", "What’s this?", "chair", ["chair", "chick", "teacher"], "chair"),
-    mc("l4-03", "4", "Who is this?", "teacher", ["teacher", "Charlie", "chick"], "teacher"),
-    mc("l4-04", "4", "_ _ ick", "ch", ["ch", "sh", "th"], "chick"),
-    mc("l4-05", "4", "tea _ _ er", "ch", ["ch", "sh", "th"], "teacher"),
-    mc("l4-06", "4", "lun _ _ box", "ch", ["ch", "sh", "th"], "lunchbox"),
-    tf("l4-07", "4", "chick and chair start with ch.", "True"),
-    tf("l4-08", "4", "teacher starts with ch.", "False", "teacher", { hint: "ch is inside: tea-ch-er." }),
-    mc("l4-09", "4", "Chant: The chick is on a ___.", "chair", ["chair", "lunchbox", "teacher"], "chant"),
-    mc("l4-10", "4", "Chant: The teacher has a ___.", "lunchbox", ["lunchbox", "chick", "chair"], "chant"),
-    mc("l4-11", "4", "Which word does NOT have ch?", "banana", ["banana", "lunch", "Charlie"]),
-    bl("l4-12", "4", "Type the missing letters: _ _ air", "ch", ["ch"], "chair"),
-    sc("l4-13", "4", "Charlie has a chick."),
-
-    /* Lesson 5 */
-    mc("l5-01", "5", "Who has an apple?", "Lucy", ["Lucy", "Sam", "Lucy and Sam"], "lucy", { passage: "Lucy: I have a sandwich and an apple. Sam: I don’t have an apple." }),
-    mc("l5-02", "5", "Who has a cookie?", "Sam", ["Sam", "Lucy", "Lucy and Sam"], "sam", { passage: "Lucy: I don’t have a cookie. Sam: I have a cookie!" }),
-    mc("l5-03", "5", "What is Lucy’s drink?", "orange juice", ["orange juice", "milk", "water"], "orange-juice"),
-    mc("l5-04", "5", "How many sandwiches does Sam have?", "two", ["two", "one", "three"], "two-sandwiches"),
-    tf("l5-05", "5", "Lucy has grapes.", "True", "grapes"),
-    tf("l5-06", "5", "Sam has a drink.", "False", "sam", { hint: "Sam says: I don’t have a drink. Oh no!" }),
-    tf("l5-07", "5", "Sam has a banana and an orange.", "True", "banana"),
-    tf("l5-08", "5", "Lucy has a cookie.", "False", "cookie", { hint: "Lucy says: I don’t have a cookie." }),
-    mc("l5-09", "5", "I have a sandwich ___ an apple.", "and", ["and", "too", "don’t"], "sandwich"),
-    mc("l5-10", "5", "I have grapes, ___.", "too", ["too", "and", "a"], "grapes"),
-    mc("l5-11", "5", "It’s ___ at school.", "lunchtime", ["lunchtime", "lunchbox", "teacher"], "picnic"),
-    bl("l5-12", "5", "Sam: I don’t have a drink. Oh ___!", "no", ["no"], "sam"),
-    sc("l5-13", "5", "I have a banana and an orange."),
-
-    /* Lesson 6 */
-    mc("l6-01", "6", "What’s this?", "ball", ["ball", "kite", "umbrella"], "ball"),
-    mc("l6-02", "6", "What’s this?", "umbrella", ["umbrella", "ice cream", "ball"], "umbrella"),
-    mc("l6-03", "6", "What’s this?", "kite", ["kite", "ball", "cookie"], "kite"),
-    mc("l6-04", "6", "What’s this?", "ice cream", ["ice cream", "orange", "egg"], "ice-cream"),
-    mc("l6-05", "6", "Is this a ball? (It’s an apple.)", "No, it isn’t.", ["No, it isn’t.", "Yes, it is.", "No, it is."], "apple"),
-    mc("l6-06", "6", "Is this a banana?", "Yes, it is.", ["Yes, it is.", "No, it isn’t.", "Yes, it’s."], "banana"),
-    mc("l6-07", "6", "It’s ___ umbrella.", "an", ["an", "a", "two"], "umbrella"),
-    mc("l6-08", "6", "It’s ___ kite.", "a", ["a", "an", "two"], "kite"),
-    mc("l6-09", "6", "It’s ___ ice cream.", "an", ["an", "a", "two"], "ice-cream"),
-    mc("l6-10", "6", "isn’t = ___", "is not", ["is not", "do not", "are not"]),
-    tf("l6-11", "6", "We say a umbrella.", "False", "umbrella", { hint: "umbrella starts with u: an umbrella." }),
-    bl("l6-12", "6", "Is this an egg? Yes, it ___.", "is", ["is"], "egg"),
-    sc("l6-13", "6", "Is this a ball?"),
-    sc("l6-14", "6", "It’s an apple."),
-
+  /* ---------- questions: one per line. Any question about a reading or a story carries its text in `passage` ---------- */
+  const QUESTIONS = [
+    /* lesson 1 */
+    { id: "l1-01", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "lunchbox", options: ["lunchbox", "sandwich", "cookie"], image: "assets/img/lunchbox.webp" },
+    { id: "l1-02", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "sandwich", options: ["banana", "sandwich", "drink"], image: "assets/img/sandwich.webp" },
+    { id: "l1-03", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "drink", options: ["drink", "orange", "cookie"], image: "assets/img/drink.webp" },
+    { id: "l1-04", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "banana", options: ["orange", "lunchbox", "banana"], image: "assets/img/banana.webp" },
+    { id: "l1-05", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "cookie", options: ["cookie", "sandwich", "banana"], image: "assets/img/cookie.webp" },
+    { id: "l1-06", lesson: "1", mode: "mc", prompt: "What’s this?", answer: "orange", options: ["drink", "orange", "lunchbox"], image: "assets/img/orange.webp" },
+    { id: "l1-07", lesson: "1", mode: "tf", prompt: "True or False: Tim has a sandwich and a banana.", passage: "Rosy: It’s lunchtime! Let’s open our lunchboxes. Tim: I have a sandwich and a banana.", answer: "True", image: "assets/img/story-1.webp" },
+    { id: "l1-08", lesson: "1", mode: "tf", prompt: "True or False: Rosy has two cookies.", passage: "Rosy: I have a sandwich, too. And I have an orange and two cookies.", answer: "True", image: "assets/img/story-2.webp", hint: "Read to the end." },
+    { id: "l1-09", lesson: "1", mode: "tf", prompt: "True or False: Billy has his lunchbox.", passage: "Billy: Oh no! I don’t have my lunchbox! Tim: Here, Billy. Have a cookie.", answer: "False", image: "assets/img/story-3.webp", hint: "Oh no! …" },
+    { id: "l1-10", lesson: "1", mode: "mc", prompt: "Billy isn’t happy. Why?", passage: "Billy: Oh no! I don’t have my lunchbox! Tim: Here, Billy. Have a cookie.", answer: "He doesn’t have his lunchbox.", options: ["He doesn’t have his lunchbox.", "He doesn’t have a cookie.", "He has two lunchboxes."], image: "assets/img/story-3.webp", hint: "Read what Billy says." },
+    { id: "l1-11", lesson: "1", mode: "mc", prompt: "What does Mom have for Billy?", passage: "Mom: Billy! Here’s your lunchbox! Billy: Thank you, Mom! I have a drink and an apple. Yum!", answer: "his lunchbox", options: ["his lunchbox", "an orange", "a banana"], image: "assets/img/story-4.webp", hint: "Here’s your …!" },
+    { id: "l1-12", lesson: "1", mode: "mc", prompt: "What does Tim give Billy?", passage: "Billy: Oh no! I don’t have my lunchbox! Tim: Here, Billy. Have a cookie.", answer: "a cookie", options: ["a cookie", "a drink", "a lunchbox"], image: "assets/img/story-3.webp", hint: "Have a …" },
+    { id: "l1-13", lesson: "1", mode: "mc", prompt: "What does Billy have in his lunchbox?", passage: "Mom: Billy! Here’s your lunchbox! Billy: Thank you, Mom! I have a drink and an apple. Yum!", answer: "a drink and an apple", options: ["a drink and an apple", "two cookies", "a sandwich and a banana"], image: "assets/img/story-4.webp" },
+    { id: "l1-14", lesson: "1", mode: "scramble", prompt: "Put the words in order.", answer: "I have a sandwich and a banana.", words: ["I", "have", "a", "sandwich", "and", "a", "banana."] },
+    { id: "l1-15", lesson: "1", mode: "blank", prompt: "Here’s your lunchbox! Billy: Thank ___!", answer: "you", image: "assets/img/lunchbox.webp", accept: ["you"], hint: "Thank ___!" },
+    /* lesson 2 */
+    { id: "l2-01", lesson: "2", mode: "mc", prompt: "I have ___ apple.", answer: "an", options: ["an", "a", "two"], image: "assets/img/apple.webp" },
+    { id: "l2-02", lesson: "2", mode: "mc", prompt: "I have ___ banana.", answer: "a", options: ["a", "an", "two"], image: "assets/img/banana.webp" },
+    { id: "l2-03", lesson: "2", mode: "mc", prompt: "I have ___ egg.", answer: "an", options: ["a", "an", "two"], image: "assets/img/egg.webp" },
+    { id: "l2-04", lesson: "2", mode: "mc", prompt: "I have ___ orange.", answer: "an", options: ["an", "a", "two"], image: "assets/img/orange.webp" },
+    { id: "l2-05", lesson: "2", mode: "mc", prompt: "I have ___ cookie.", answer: "a", options: ["an", "a", "two"], image: "assets/img/cookie.webp" },
+    { id: "l2-06", lesson: "2", mode: "mc", prompt: "I have two ___.", answer: "sandwiches", options: ["sandwiches", "sandwich", "a sandwich"], image: "assets/img/two-sandwiches.webp" },
+    { id: "l2-07", lesson: "2", mode: "mc", prompt: "I have two ___.", answer: "apples", options: ["apple", "apples", "an apple"], image: "assets/img/two-apples.webp" },
+    { id: "l2-08", lesson: "2", mode: "mc", prompt: "✗ I ___ have a cookie.", answer: "don’t", options: ["don’t", "not", "am"], image: "assets/img/dont-have.webp" },
+    { id: "l2-09", lesson: "2", mode: "mc", prompt: "Which one is right?", answer: "an apple and an egg", options: ["an apple and an egg", "a apple and a egg", "an apple and a egg"], image: "assets/img/apple.webp", hint: "a, e → an" },
+    { id: "l2-10", lesson: "2", mode: "mc", prompt: "Which one is right?", answer: "a banana", options: ["a banana", "an banana", "a bananas"], image: "assets/img/banana.webp" },
+    { id: "l2-11", lesson: "2", mode: "mc", prompt: "Which one is right?", answer: "I have an orange.", options: ["I have an orange.", "I have a orange.", "I has an orange."], image: "assets/img/orange.webp" },
+    { id: "l2-12", lesson: "2", mode: "mc", prompt: "Which one is right?", answer: "I don’t have a drink.", options: ["I don’t have a drink.", "I not have a drink.", "I don’t have an drink."], image: "assets/img/drink.webp" },
+    { id: "l2-13", lesson: "2", mode: "blank", prompt: "a or an? I have ___ egg.", answer: "an", accept: ["an"], image: "assets/img/egg.webp" },
+    { id: "l2-14", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "I don’t have a banana.", words: ["I", "don’t", "have", "a", "banana."] },
+    { id: "l2-15", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "I have two apples.", words: ["I", "have", "two", "apples."] },
+    /* lesson 3 */
+    { id: "l3-01", lesson: "3", mode: "mc", prompt: "What’s this?", answer: "pear", options: ["pear", "tomato", "orange"], image: "assets/img/pear.webp" },
+    { id: "l3-02", lesson: "3", mode: "mc", prompt: "What are these?", answer: "grapes", options: ["cherries", "grapes", "bananas"], image: "assets/img/grapes.webp" },
+    { id: "l3-03", lesson: "3", mode: "mc", prompt: "What’s this?", answer: "tomato", options: ["apple", "tomato", "pear"], image: "assets/img/tomato.webp" },
+    { id: "l3-04", lesson: "3", mode: "mc", prompt: "What are these?", answer: "cherries", options: ["cherries", "grapes", "cookies"], image: "assets/img/cherries.webp" },
+    { id: "l3-05", lesson: "3", mode: "mc", prompt: "What’s this?", answer: "pineapple", options: ["banana", "pineapple", "orange"], image: "assets/img/pineapple.webp" },
+    { id: "l3-06", lesson: "3", mode: "mc", prompt: "What two fruits are in the lunchbox?", passage: "What’s in your lunchbox? What’s in your lunchbox? I have a pear, I have a pear, And grapes for me!", answer: "a pear and grapes", options: ["a pear and grapes", "a pear and cookies", "grapes and cherries"], image: "assets/img/song-1.webp", hint: "I have a … And …" },
+    { id: "l3-07", lesson: "3", mode: "mc", prompt: "What do they have with the tomato?", passage: "What’s in your lunchbox? What’s in your lunchbox? I have a tomato, I have a tomato, And cherries for me!", answer: "cherries", options: ["cherries", "grapes", "pears"], image: "assets/img/song-2.webp", hint: "And … for me!" },
+    { id: "l3-08", lesson: "3", mode: "mc", prompt: "What’s ___ your lunchbox?", answer: "in", options: ["in", "on", "is"], image: "assets/img/song-1.webp" },
+    { id: "l3-09", lesson: "3", mode: "mc", prompt: "Which one is right?", answer: "I have grapes.", options: ["I have grapes.", "I have a grapes.", "I have an grapes."], image: "assets/img/grapes.webp" },
+    { id: "l3-10", lesson: "3", mode: "tf", prompt: "True or False: A pineapple is big.", answer: "True", image: "assets/img/pineapple.webp" },
+    { id: "l3-11", lesson: "3", mode: "mc", prompt: "I have ___.", answer: "cherries", options: ["cherries", "a cherries", "an cherries"], image: "assets/img/cherries.webp", hint: "More than one: no a / an." },
+    { id: "l3-12", lesson: "3", mode: "mc", prompt: "What’s in your lunchbox?", answer: "I have a pear.", options: ["I have a pear.", "Yes, it is.", "It’s lunchtime."], image: "assets/img/pear.webp" },
+    { id: "l3-13", lesson: "3", mode: "blank", prompt: "What’s in your lunchbox? I have a ___. (quả dứa)", answer: "pineapple", accept: ["pineapple"], image: "assets/img/pineapple.webp" },
+    { id: "l3-14", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "What’s in your lunchbox?", words: ["What’s", "in", "your", "lunchbox?"] },
+    /* lesson 4 */
+    { id: "l4-01", lesson: "4", mode: "mc", prompt: "Which word has ch?", answer: "chick", options: ["chick", "kite", "duck"], image: "assets/img/chick.webp" },
+    { id: "l4-02", lesson: "4", mode: "mc", prompt: "What’s this?", answer: "chair", options: ["chair", "chick", "teacher"], image: "assets/img/chair.webp" },
+    { id: "l4-03", lesson: "4", mode: "mc", prompt: "Who is this?", answer: "teacher", options: ["teacher", "Charlie", "chick"], image: "assets/img/teacher.webp" },
+    { id: "l4-04", lesson: "4", mode: "mc", prompt: "_ _ ick", answer: "ch", options: ["ch", "sh", "th"], image: "assets/img/chick.webp" },
+    { id: "l4-05", lesson: "4", mode: "mc", prompt: "tea _ _ er", answer: "ch", options: ["ch", "sh", "th"], image: "assets/img/teacher.webp" },
+    { id: "l4-06", lesson: "4", mode: "mc", prompt: "lun _ _ box", answer: "ch", options: ["ch", "sh", "th"], image: "assets/img/lunchbox.webp" },
+    { id: "l4-07", lesson: "4", mode: "mc", prompt: "Which two words start with ch?", answer: "chick and chair", options: ["chick and chair", "chick and teacher", "chair and cat"], hint: "Say them." },
+    { id: "l4-08", lesson: "4", mode: "mc", prompt: "What does the teacher have?", passage: "The teacher has a lunchbox, Lunch, lunch, lunch!", answer: "a lunchbox", options: ["a lunchbox", "a chick", "a chair"], image: "assets/img/teacher.webp", hint: "The teacher has a …" },
+    { id: "l4-09", lesson: "4", mode: "mc", prompt: "Where is the chick?", passage: "The chick is on a chair,", answer: "on a chair", options: ["on a chair", "in a lunchbox", "on the teacher"], image: "assets/img/chant.webp", hint: "The chick is on …" },
+    { id: "l4-10", lesson: "4", mode: "mc", prompt: "Who has a chick?", passage: "Charlie has a chick, The teacher has a lunchbox,", answer: "Charlie", options: ["Charlie", "the teacher", "Rosy"], image: "assets/img/chant.webp", hint: "Read the first line." },
+    { id: "l4-11", lesson: "4", mode: "mc", prompt: "Which word does NOT have ch?", answer: "banana", options: ["banana", "lunch", "Charlie"] },
+    { id: "l4-12", lesson: "4", mode: "blank", prompt: "Write the word.", answer: "chair", image: "assets/img/chair.webp", accept: ["chair"] },
+    { id: "l4-13", lesson: "4", mode: "scramble", prompt: "Put the words in order.", answer: "Charlie has a chick.", words: ["Charlie", "has", "a", "chick."] },
+    /* lesson 5 */
+    { id: "l5-01", lesson: "5", mode: "mc", prompt: "Who has an apple?", passage: "Lucy: Hi, I’m Lucy. It’s lunchtime at school. This is my lunchbox. I have a sandwich and an apple. I have grapes, too. I don’t have a cookie. I have a drink. It’s orange juice. Yum! Sam: Hi, I’m Sam. This is my lunchbox. I have two sandwiches. I have a banana and an orange. I don’t have an apple. I have a cookie! I don’t have a drink. Oh no!", answer: "Lucy", options: ["Lucy", "Sam", "Lucy and Sam"], hint: "Look for “I have … an apple”." },
+    { id: "l5-02", lesson: "5", mode: "mc", prompt: "Who has a cookie?", passage: "Lucy: Hi, I’m Lucy. It’s lunchtime at school. This is my lunchbox. I have a sandwich and an apple. I have grapes, too. I don’t have a cookie. I have a drink. It’s orange juice. Yum! Sam: Hi, I’m Sam. This is my lunchbox. I have two sandwiches. I have a banana and an orange. I don’t have an apple. I have a cookie! I don’t have a drink. Oh no!", answer: "Sam", options: ["Sam", "Lucy", "Lucy and Sam"], hint: "Look for “I have a cookie”." },
+    { id: "l5-03", lesson: "5", mode: "mc", prompt: "What is Lucy’s drink?", passage: "Lucy: Hi, I’m Lucy. It’s lunchtime at school. This is my lunchbox. I have a sandwich and an apple. I have grapes, too. I don’t have a cookie. I have a drink. It’s orange juice. Yum!", answer: "orange juice", options: ["orange juice", "milk", "water"], hint: "Read the last two sentences." },
+    { id: "l5-04", lesson: "5", mode: "mc", prompt: "How many sandwiches does Sam have?", passage: "Sam: Hi, I’m Sam. This is my lunchbox. I have two sandwiches. I have a banana and an orange. I don’t have an apple. I have a cookie! I don’t have a drink. Oh no!", answer: "two", options: ["two", "one", "three"], hint: "Find the word sandwiches." },
+    { id: "l5-05", lesson: "5", mode: "tf", prompt: "True or False: Lucy has grapes.", passage: "Lucy: Hi, I’m Lucy. It’s lunchtime at school. This is my lunchbox. I have a sandwich and an apple. I have grapes, too. I don’t have a cookie. I have a drink. It’s orange juice. Yum!", answer: "True", image: "assets/img/grapes.webp" },
+    { id: "l5-06", lesson: "5", mode: "tf", prompt: "True or False: Sam has a drink.", passage: "Sam: Hi, I’m Sam. This is my lunchbox. I have two sandwiches. I have a banana and an orange. I don’t have an apple. I have a cookie! I don’t have a drink. Oh no!", answer: "False", image: "assets/img/sam.webp", hint: "Sam says: I don’t have a drink. Oh no!" },
+    { id: "l5-07", lesson: "5", mode: "tf", prompt: "True or False: Sam has a banana and an orange.", passage: "Sam: Hi, I’m Sam. This is my lunchbox. I have two sandwiches. I have a banana and an orange. I don’t have an apple. I have a cookie! I don’t have a drink. Oh no!", answer: "True", image: "assets/img/banana.webp" },
+    { id: "l5-08", lesson: "5", mode: "tf", prompt: "True or False: Lucy has a cookie.", passage: "Lucy: Hi, I’m Lucy. It’s lunchtime at school. This is my lunchbox. I have a sandwich and an apple. I have grapes, too. I don’t have a cookie. I have a drink. It’s orange juice. Yum!", answer: "False", image: "assets/img/cookie.webp", hint: "Lucy says: I don’t have a cookie." },
+    { id: "l5-09", lesson: "5", mode: "mc", prompt: "I have a sandwich ___ an apple.", answer: "and", options: ["and", "too", "don’t"], image: "assets/img/sandwich.webp" },
+    { id: "l5-10", lesson: "5", mode: "mc", prompt: "I have grapes, ___.", answer: "too", options: ["too", "and", "a"], image: "assets/img/grapes.webp" },
+    { id: "l5-11", lesson: "5", mode: "mc", prompt: "We eat lunch now. It’s ___!", answer: "lunchtime", options: ["lunchtime", "a lunchbox", "a teacher"], image: "assets/img/picnic.webp", hint: "The time for lunch." },
+    { id: "l5-12", lesson: "5", mode: "blank", prompt: "I don’t have a drink. Oh ___!", answer: "no", accept: ["no"], hint: "You say it when you are sad." },
+    { id: "l5-13", lesson: "5", mode: "scramble", prompt: "Put the words in order.", answer: "I have a banana and an orange.", words: ["I", "have", "a", "banana", "and", "an", "orange."] },
+    /* lesson 6 */
+    { id: "l6-01", lesson: "6", mode: "mc", prompt: "What’s this?", answer: "ball", options: ["ball", "kite", "umbrella"], image: "assets/img/ball.webp" },
+    { id: "l6-02", lesson: "6", mode: "mc", prompt: "What’s this?", answer: "umbrella", options: ["umbrella", "ice cream", "ball"], image: "assets/img/umbrella.webp" },
+    { id: "l6-03", lesson: "6", mode: "mc", prompt: "What’s this?", answer: "kite", options: ["kite", "ball", "cookie"], image: "assets/img/kite.webp" },
+    { id: "l6-04", lesson: "6", mode: "mc", prompt: "What’s this?", answer: "ice cream", options: ["ice cream", "orange", "egg"], image: "assets/img/ice-cream.webp" },
+    { id: "l6-05", lesson: "6", mode: "mc", prompt: "Is this a ball?", answer: "No, it isn’t.", options: ["No, it isn’t.", "Yes, it is.", "No, it is."], image: "assets/img/apple.webp" },
+    { id: "l6-06", lesson: "6", mode: "mc", prompt: "Is this a banana?", answer: "Yes, it is.", options: ["Yes, it is.", "No, it isn’t.", "Yes, it’s."], image: "assets/img/banana.webp" },
+    { id: "l6-07", lesson: "6", mode: "mc", prompt: "It’s ___ umbrella.", answer: "an", options: ["an", "a", "two"], image: "assets/img/umbrella.webp" },
+    { id: "l6-08", lesson: "6", mode: "mc", prompt: "It’s ___ kite.", answer: "a", options: ["a", "an", "two"], image: "assets/img/kite.webp" },
+    { id: "l6-09", lesson: "6", mode: "mc", prompt: "It’s ___ ice cream.", answer: "an", options: ["an", "a", "two"], image: "assets/img/ice-cream.webp" },
+    { id: "l6-10", lesson: "6", mode: "mc", prompt: "isn’t = ___", answer: "is not", options: ["is not", "do not", "are not"] },
+    { id: "l6-11", lesson: "6", mode: "mc", prompt: "Which one is right?", answer: "It’s an umbrella.", options: ["It’s an umbrella.", "It’s a umbrella.", "It’s umbrella."], image: "assets/img/umbrella.webp", hint: "u → an" },
+    { id: "l6-12", lesson: "6", mode: "blank", prompt: "Is this an egg? Yes, it ___.", answer: "is", accept: ["is"], image: "assets/img/egg.webp" },
+    { id: "l6-13", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "Is this a ball?", words: ["Is", "this", "a", "ball?"] },
+    { id: "l6-14", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "It’s an apple.", words: ["It’s", "an", "apple."] },
     /* mixed */
-    mc("mx-01", "mix", "Which one is a drink?", "orange juice", ["orange juice", "cookie", "pear"], "orange-juice"),
-    mc("mx-02", "mix", "Which one is a fruit?", "pear", ["pear", "sandwich", "cookie"], "pear"),
-    mc("mx-03", "mix", "I have ___ orange and ___ banana.", "an, a", ["an, a", "a, an", "an, an"], "orange"),
-    mc("mx-04", "mix", "Which word has ch?", "lunchbox", ["lunchbox", "sandwich", "apple"], "lunchbox"),
-    tf("mx-05", "mix", "chick, chair and teacher all have ch.", "True"),
-    sc("mx-06", "mix", "I don’t have my lunchbox."),
-    bl("mx-07", "mix", "I have two ___. (bánh mì kẹp)", "sandwiches", ["sandwiches"], "two-sandwiches"),
-    mc("mx-08", "mix", "Is this an apple? (✓)", "Yes, it is.", ["Yes, it is.", "No, it isn’t.", "Yes, I do."], "apple"),
-    mc("mx-09", "mix", "Here’s your lunchbox!", "Thank you!", ["Thank you!", "Oh no!", "I don’t have."], "story-4"),
-    mc("mx-10", "mix", "What’s in your lunchbox?", "I have cherries.", ["I have cherries.", "I have a cherries.", "It’s cherries."], "cherries"),
+    { id: "mx-01", lesson: "mix", mode: "mc", prompt: "Which one is a drink?", answer: "orange juice", options: ["orange juice", "cookie", "pear"], image: "assets/img/orange-juice.webp" },
+    { id: "mx-02", lesson: "mix", mode: "mc", prompt: "Which one is a fruit?", answer: "pear", options: ["pear", "sandwich", "cookie"], image: "assets/img/pear.webp" },
+    { id: "mx-03", lesson: "mix", mode: "mc", prompt: "I have ___ orange and ___ banana.", answer: "an, a", options: ["an, a", "a, an", "an, an"], image: "assets/img/orange.webp" },
+    { id: "mx-04", lesson: "mix", mode: "mc", prompt: "Which word has ch?", answer: "lunchbox", options: ["lunchbox", "sandwich", "apple"], image: "assets/img/lunchbox.webp" },
+    { id: "mx-05", lesson: "mix", mode: "mc", prompt: "Which word ends with ch?", answer: "lunch", options: ["lunch", "chick", "chair"], hint: "Say the end of the word." },
+    { id: "mx-06", lesson: "mix", mode: "scramble", prompt: "Put the words in order.", answer: "I don’t have my lunchbox.", words: ["I", "don’t", "have", "my", "lunchbox."] },
+    { id: "mx-07", lesson: "mix", mode: "blank", prompt: "I have two ___. (bánh mì kẹp)", answer: "sandwiches", accept: ["sandwiches"], image: "assets/img/two-sandwiches.webp" },
+    { id: "mx-08", lesson: "mix", mode: "mc", prompt: "Is this an apple? (✓)", answer: "Yes, it is.", options: ["Yes, it is.", "No, it isn’t.", "Yes, I do."], image: "assets/img/apple.webp" },
+    { id: "mx-09", lesson: "mix", mode: "mc", prompt: "Here’s your lunchbox!", answer: "Thank you!", options: ["Thank you!", "Oh no!", "I don’t have."], image: "assets/img/story-4.webp" },
+    { id: "mx-10", lesson: "mix", mode: "mc", prompt: "What’s in your lunchbox?", answer: "I have cherries.", options: ["I have cherries.", "I have a cherries.", "It’s cherries."], image: "assets/img/cherries.webp" },
   ];
 
   window.PEA_UNIT = {
@@ -482,6 +472,6 @@
       how: "Answer the question. A right answer opens one lunchbox.",
       finish: "Happy lunchtime!", cheerAll: "Well done!", cheerSome: "Good try!",
     },
-    questions,
+    questions: QUESTIONS,
   };
 })();

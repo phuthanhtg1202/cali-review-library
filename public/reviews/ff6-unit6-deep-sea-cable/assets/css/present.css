@@ -1,0 +1,83 @@
+/* Deep-Sea Cable, Family and Friends 6 Unit 6: presentation mode on a class screen.
+   Layout comes from ../_kit/present-base.css; this file sets its variables, then dresses the slides as the review page does:
+   deep water around sea-glass slides, pictures in round-cornered frames with a glowing cable along their foot, stations as
+   rings on the start screen. Maven Pro carries the titles and the big word, Nunito Sans the reading. */
+:root {
+  --display: "Maven Pro", "Nunito Sans", system-ui, sans-serif;
+  --read: "Nunito Sans", system-ui, sans-serif;
+
+  --bg: #e8f5f4; --ink: #0c1a20; --ink-2: #3f5560; --card: #ffffff; --edge: #c3dcdc;
+  --bar: #061423; --bar-ink: #ffffff;
+  --main: #ffc15e; --main-edge: #c98a1c; --main-ink: #0c1a20;
+  --good: #1f7a5a; --good-edge: #155a41; --good-pale: #def3e9; --bad: #b23045;
+  --focus: #6a44c2;
+  --c-ask: #ffc15e; --c-ask-ink: #0c1a20;
+  --c-be: #0d7482; --c-be-ink: #ffffff;
+  --c-who: #ff9ec4; --c-who-ink: #0c1a20;
+  --c-key: #6a44c2; --c-key-ink: #ffffff;
+
+  --tint: #ffc15e; --tint-mid: #ffe2a8; --tint-pale: #fff1d6; --tint-edge: #c98a1c; --tint-ink: #0c1a20;
+}
+/* one colour per station; --tint-ink is the text on --tint */
+[data-tint="amber"] { --tint: #ffc15e; --tint-mid: #ffe2a8; --tint-pale: #fff1d6; --tint-edge: #c98a1c; --tint-ink: #0c1a20; }
+[data-tint="sea"]   { --tint: #0d7482; --tint-mid: #bfe7e3; --tint-pale: #d9f0ee; --tint-edge: #075561; --tint-ink: #ffffff; }
+[data-tint="pink"] { --tint: #ff9ec4; --tint-mid: #ffd3e6; --tint-pale: #ffe6f1; --tint-edge: #a3336b; --tint-ink: #0c1a20; }
+[data-tint="violet"] { --tint: #6a44c2; --tint-mid: #ddd3f7; --tint-pale: #ece6fa; --tint-edge: #4a2c93; --tint-ink: #ffffff; }
+[data-tint="abyss"] { --tint: #061423; --tint-mid: #bfdcdc; --tint-pale: #e3f1f1; --tint-edge: #031c23; --tint-ink: #ffffff; }
+
+/* ---------- deep water around a sea-glass slide ---------- */
+.pv-show { background: linear-gradient(180deg, #0f5566 0, #083a47 55%, #052630 100%); }
+.pv-top, .pv-foot { background: rgba(6, 47, 58, .94); color: var(--bar-ink); }
+.pv-where-chapter { font-family: var(--display); font-weight: 800; }
+.pv-where-part { color: #bfdcdc; }
+.pv-tool { color: var(--ink); }
+.pv-slide { border-radius: 28px; background: var(--bg); }
+
+/* ---------- start screen ---------- */
+.pv-start { background: #031c23; }
+.pv-start-shade { background: linear-gradient(180deg, rgba(6, 47, 58, .15) 0%, rgba(6, 47, 58, .5) 50%, rgba(3, 28, 35, .92) 100%); }
+.pv-start-card { background: rgba(6, 47, 58, .9); color: #fff; border-radius: 28px; box-shadow: 0 0 0 2px rgba(255, 193, 94, .5), 0 30px 60px -30px rgba(0, 0, 0, .8); }
+.pv-start-card .pv-start-title { font-family: var(--display); font-weight: 800; line-height: 1; color: #fff; }
+.pv-start-card .pv-start-title span { display: block; margin-top: .45em; font: 700 .3em/1.2 var(--display); color: var(--main); letter-spacing: .03em; }
+.pv-start-card .pv-start-vi { color: #cfe6e4; }
+.pv-start .pv-btn-main { background: var(--main); color: var(--main-ink); border-radius: 999px; font-family: var(--display); font-weight: 800; }
+.pv-start .pv-btn-plain { border-radius: 999px; }
+.pv-back-link { border-radius: 999px; }
+.pv-mission { border-radius: 24px; box-shadow: 0 0 0 3px var(--tint); }
+.pv-mission-pic { border-radius: 50%; }
+.pv-keys-box { border-radius: 18px; }
+
+/* ---------- pictures: round-cornered frames resting on the glowing cable ---------- */
+.pv-pic.is-photo { position: relative; padding: 8px 8px 20px; border-radius: 26px; background: var(--card); box-shadow: 0 0 0 1px var(--edge), 0 18px 30px -22px rgba(6, 47, 58, .6); }
+.pv-pic.is-photo::after { content: ""; position: absolute; left: 18px; right: 18px; bottom: 7px; height: 5px; border-radius: 3px; background: var(--tint); }
+.pv-pic.is-photo img { border-radius: 20px; }
+.pv-cover-num { font-family: var(--display); font-weight: 800; border-radius: 50%; }
+.pv-kicker { font-family: var(--display); font-weight: 700; border-radius: 999px; letter-spacing: .02em; }
+.pv-chip { border-radius: 999px; }
+.pv-bubble { border-radius: 22px; }
+.pv-example { border-radius: 22px; background: var(--tint-pale); box-shadow: inset 0 0 0 2px var(--tint-mid); }
+.pv-tile { border-radius: 20px; font-family: var(--display); font-weight: 800; }
+.pv-thumbs img { border-radius: 14px; }
+.pv-trail { font-family: var(--display); }
+.pv-end { font-family: var(--display); font-weight: 800; }
+.pv-scrub-tip { border-radius: 12px; font-family: var(--display); }
+.pv-bar-show { border-radius: 999px; }
+.pv-mini span { background: var(--main); }
+
+/* ---------- the unit's own slide: an incoming signal ---------- */
+.pv-signal { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 4vmin; align-items: center; }
+@media (max-aspect-ratio: 1/1) { .pv-signal { grid-template-columns: 1fr; } }
+.pv-load-screen { padding: 3vmin; border-radius: 28px; background: #062f3a repeating-radial-gradient(circle at 0 100%, rgba(255, 255, 255, .05) 0 2px, transparent 2px 46px); }
+.pv-load-pic { position: relative; }
+.pv-load-pic .pv-pic { margin: 0; clip-path: inset(0 var(--hide) 0 0 round 20px); transition: clip-path .6s ease-out; }
+.pv-load-pic .pv-pic.is-photo { padding: 0; box-shadow: none; background: transparent; }
+.pv-load-pic .pv-pic.is-photo::after { display: none; }
+.pv-load-pic .pv-pic img { max-height: 56vh; width: 100%; object-fit: cover; }
+.pv-load-bar { height: 3.2vmin; min-height: 18px; border-radius: 999px; background: var(--tint-pale); box-shadow: inset 0 0 0 2px var(--tint-mid); overflow: hidden; }
+.pv-load-bar span { display: block; height: 100%; background: var(--tint); border-radius: inherit; transition: width .6s ease-out; }
+.pv-load-pct { margin: .4em 0 0; font: 800 clamp(22px, 4vmin, 44px) var(--display); color: var(--ink-2); }
+.pv-load-word { margin: .3em 0 0; font: 800 clamp(40px, 9vmin, 110px)/1 var(--display); color: var(--ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

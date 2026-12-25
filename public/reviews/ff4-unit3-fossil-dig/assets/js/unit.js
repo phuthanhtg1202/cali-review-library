@@ -438,137 +438,124 @@
     },
   ];
 
-  /* ---------- questions ---------- */
-  const questions = [];
-  const mc = (lesson, prompt, answer, others, extra = {}) => questions.push({ lesson, mode: "mc", prompt, answer, options: [answer, ...others], ...extra });
-  const tf = (lesson, prompt, answer, extra = {}) => questions.push({ lesson, mode: "tf", prompt: `True or False: ${prompt}`, answer: answer ? "True" : "False", ...extra });
-  const bl = (lesson, prompt, answer, extra = {}) => questions.push({ lesson, mode: "blank", prompt, answer, ...extra });
-  const sc = (lesson, answer, extra = {}) => questions.push({ lesson, mode: "scramble", prompt: "Put the words in order.", answer, words: answer.split(" "), ...extra });
-  const P = (name) => ({ image: img(name) });
-
-  /* 1 */
-  mc("1", "Which word is this?", "skeleton", ["model", "robot", "museum"], P("skeleton"));
-  mc("1", "Which word is this?", "robot", ["dinosaur", "model", "skeleton"], P("robot"));
-  mc("1", "Which word is this?", "scream", ["roar", "scary", "alive"], P("scream"));
-  mc("1", "Which word means “còn sống”?", "alive", ["dead", "scary", "robot"]);
-  mc("1", "Which word means “bảo tàng”?", "museum", ["model", "skeleton", "robot"]);
-  mc("1", "The opposite of “alive” is …", "dead", ["scary", "roar", "model"], P("dead"));
-  mc("1", "Where did the children go?", "the dinosaur museum", ["school", "the zoo", "the beach"], P("story-1"));
-  mc("1", "What did Amy buy?", "a dinosaur model", ["a postcard", "a robot", "a skeleton"], P("story-3"));
-  mc("1", "Max says, “I ___ it was alive!”", "thought", ["think", "thinks", "thinking"], P("alive"));
-  tf("1", "The children went to school.", false, P("story-1"));
-  tf("1", "A dinosaur roared and the children screamed.", true, P("story-4"));
-  tf("1", "The roaring dinosaur was alive.", false, P("story-5"));
-  tf("1", "Holly bought a postcard.", true, P("story-3"));
-  bl("1", "It wasn’t alive. It was a r _ _ _ _.", "robot", P("robot"));
-  bl("1", "The lion can r _ _ _ loudly.", "roar", P("roar"));
-  sc("1", "We went to the dinosaur museum.");
-  sc("1", "I thought it was alive.");
-
-  /* 2 */
-  mc("2", "The past of “go” is …", "went", ["goed", "gone", "going"], P("went"));
-  mc("2", "The past of “see” is …", "saw", ["seed", "sees", "seeing"], P("saw"));
-  mc("2", "The past of “buy” is …", "bought", ["buyed", "brought", "buys"], P("bought"));
-  mc("2", "The past of “eat” is …", "ate", ["eated", "eats", "eating"], P("ate"));
-  mc("2", "The past of “write” is …", "wrote", ["writed", "writes", "writing"], P("wrote"));
-  mc("2", "We didn’t ___ to school yesterday.", "go", ["went", "goes", "going"], P("museum"));
-  mc("2", "I saw dinosaurs. I ___ see fish.", "didn’t", ["don’t", "wasn’t", "not"], P("saw"));
-  mc("2", "Children long ago ___ tunics.", "wore", ["wear", "wears", "weared"], P("wore"));
-  mc("2", "Yesterday we ___ a loud roar.", "heard", ["hear", "hears", "heared"], P("heard"));
-  tf("2", "“We didn’t went to school” is correct.", false);
-  tf("2", "“didn’t” means “did not”.", true);
-  tf("2", "The past of “make” is “made”.", true, P("made"));
-  bl("2", "I ___ a paper dinosaur yesterday. (make)", "made", P("made"));
-  bl("2", "We ___ sandwiches outside. (eat)", "ate", P("ate"));
-  bl("2", "Holly didn’t ___ a model. (buy)", "buy", P("bought"));
-  bl("2", "did not = ___", "didn’t", { accept: ["didn't", "didn’t"] });
-  sc("2", "We didn’t go to school.");
-  sc("2", "Amy bought a dinosaur model.");
-
-  /* 3 */
-  mc("3", "___ they go to a museum? Yes, they did.", "Did", ["Do", "Are", "Were"], P("trip"));
-  mc("3", "Did Amy buy a postcard? No, she ___.", "didn’t", ["doesn’t", "isn’t", "did"], P("model"));
-  mc("3", "What did you ___ at the museum?", "see", ["saw", "sees", "seeing"], P("painting"));
-  mc("3", "___ did you go on Saturday? I went to the park.", "Where", ["What", "Who", "When"], P("ship"));
-  mc("3", "What did you eat? I ___ a sandwich.", "ate", ["eat", "eats", "eated"], P("sandwich"));
-  mc("3", "Which word is this?", "painting", ["ship", "pin", "trip"], P("painting"));
-  mc("3", "Which word is this?", "pin", ["sandwich", "painting", "ship"], P("pin"));
-  mc("3", "In the song, what did the child eat at lunchtime?", "a sandwich", ["a pizza", "an apple", "a cake"], P("lunchtime"));
-  tf("3", "In the song, the child went to a museum.", true, P("painting"));
-  tf("3", "In the song, the child bought a painting.", false, P("pin"));
-  tf("3", "“Did you saw a ship?” is correct.", false);
-  bl("3", "Did you have a good day? Yes, I ___.", "did");
-  bl("3", "___ did you see? I saw Ben. (Who / What)", "Who");
-  sc("3", "Where did you go on Saturday?");
-  sc("3", "What did you see?");
-  sc("3", "Did they go to a museum?");
-
-  /* 4 */
-  mc("4", "Which word has “ph”?", "phone", ["frog", "feet", "scarf"], P("phone"));
-  mc("4", "Which word has “f”?", "frog", ["photo", "nephew", "alphabet"], P("frog"));
-  mc("4", "Odd one out: which word is NOT spelled with “ph”?", "flamingo", ["photo", "nephew", "alphabet"]);
-  mc("4", "Odd one out: which word is NOT spelled with “f”?", "phone", ["feet", "scarf", "frog"]);
-  mc("4", "Which word is this?", "nephew", ["phone", "photo", "alphabet"], P("nephew"));
-  mc("4", "Which word is this?", "scarf", ["feet", "frog", "flamingo"], P("scarf"));
-  mc("4", "Which word is this?", "alphabet", ["photo", "phone", "nephew"], P("alphabet"));
-  tf("4", "“ph” and “f” can make the same sound.", true);
-  tf("4", "In “phone”, you say /p/.", false, P("phone"));
-  bl("4", "Write the word: _ _ oto", "photo", { ...P("photo"), hint: "p + h" });
-  bl("4", "Write the word: scar _", "scarf", { ...P("scarf"), hint: "one letter" });
-  bl("4", "Write the word: _ _ og", "frog", { ...P("frog"), hint: "f + r" });
-  sc("4", "I wear a scarf and boots.");
-  sc("4", "We took lots of photos.");
-
-  /* 5 */
-  const T5 = reading.parts.map((p) => p.en);
-  mc("5", "What did the T-Rex eat?", "meat", ["plants", "fish", "bananas"], { passage: T5[0] });
-  mc("5", "What helped the T-Rex to stand and move?", "its big tail", ["its teeth", "its skin", "its small arms"], { passage: T5[0] });
-  mc("5", "Some dinosaurs were as small as …", "a chicken", ["a bus", "a house", "a giraffe"], { passage: T5[1] });
-  mc("5", "Where do scientists find dinosaur bones?", "in rocks", ["in the ocean", "in the sky", "in shops"], { passage: T5[2] });
-  mc("5", "What fell from space?", "an asteroid", ["a dinosaur", "a scientist", "a bone"], { passage: T5[3] });
-  mc("5", "An asteroid is …", "a large rock from space", ["a very big dinosaur", "a kind of plant", "a scientist"], P("asteroid"));
-  mc("5", "Which word is this?", "scientist", ["skin", "pattern", "Earth"], P("scientist"));
-  mc("5", "Which word means “biến mất”?", "disappear", ["fall", "pattern", "skin"]);
-  mc("5", "The past of “fall” is …", "fell", ["falled", "fall", "falls"], P("fall"));
-  tf("5", "No one knows the color of dinosaurs.", true, { passage: T5[2] });
-  tf("5", "All dinosaurs walked on two legs.", false, { passage: T5[1] });
-  tf("5", "After the asteroid fell, the Earth became very hot.", false, { passage: T5[3] });
-  bl("5", "Dinosaurs ___ all different. (was / were)", "were", P("read-2"));
-  bl("5", "The dinosaurs ___ a long time ago. (disappear)", "disappeared", P("disappear"));
-  sc("5", "Some dinosaurs ate plants.");
-  sc("5", "An asteroid fell from space.");
-
-  /* 6 */
-  const HEARD = listening.script.join(" ");
-  mc("6", "Where did Jane go?", "to the beach", ["to the zoo", "to the museum", "to a farm"], { passage: HEARD });
-  mc("6", "What did Simon like best?", "the snake", ["the monkeys", "the boats", "the cows"], { passage: HEARD });
-  mc("6", "What did Lisa see?", "an old car and a skeleton", ["boats and plants", "monkeys and a snake", "cows"], { passage: HEARD });
-  mc("6", "Who went to a farm?", "Max", ["Jane", "Simon", "Lisa"], { passage: HEARD });
-  mc("6", "Which word is this?", "monkey", ["snake", "cows", "plants"], P("monkey"));
-  mc("6", "Which word is this?", "beach", ["zoo", "plants", "cows"], P("beach"));
-  mc("6", "“Don’t touch the bones!” The ! shows …", "an instruction", ["a question", "a list", "a name"]);
-  mc("6", "“Wow, you’re here!” The ! shows …", "a strong feeling", ["an instruction", "a question", "a list"]);
-  mc("6", "Where did she go? She ___ to the zoo.", "went", ["go", "goes", "going"], P("zoo"));
-  tf("6", "Simon went to the beach.", false, { passage: HEARD });
-  tf("6", "Max liked the cows.", true, { passage: HEARD });
-  tf("6", "We use ! for strong feelings.", true);
-  bl("6", "What did he like? He ___ the snake. (like)", "liked", P("snake"));
-  bl("6", "Where ___ Lisa go? She went to the museum.", "did", P("listen-a"));
-  sc("6", "Where did Jane go?", P("beach"));
-  sc("6", "She went to the beach.", P("beach"));
-
-  /* mixed, for the big review */
-  mc("mix", "We ___ a huge skeleton at the museum.", "saw", ["see", "seed", "sees"], P("skeleton"));
-  mc("mix", "Did you buy a model? No, I ___.", "didn’t", ["don’t", "did", "wasn’t"], P("model"));
-  tf("mix", "“phone” and “frog” start with the same sound.", true);
-  sc("mix", "Did you have a good day?");
-
   /* ---------- the big review: twelve sand squares over the skeleton, one past verb under each ---------- */
   const bone = (word, vi, image) => ({ word, vi, image: img(image) });
   const dig = [
     bone("went", "đã đi", "went"), bone("saw", "đã thấy", "saw"), bone("bought", "đã mua", "bought"), bone("ate", "đã ăn", "ate"),
     bone("heard", "đã nghe", "heard"), bone("made", "đã làm", "made"), bone("thought", "đã tưởng", "thought"), bone("wore", "đã mặc", "wore"),
     bone("wrote", "đã viết", "wrote"), bone("roared", "đã gầm", "roar"), bone("screamed", "đã hét", "scream"), bone("fell", "đã rơi", "fall"),
+  ];
+
+  /* ---------- questions: one per line. Any question about a reading or a story carries its text in `passage` ---------- */
+  const QUESTIONS = [
+    /* lesson 1 */
+    { id: "q1", lesson: "1", mode: "mc", prompt: "Which word is this?", answer: "skeleton", options: ["skeleton", "model", "robot", "museum"], image: "assets/img/skeleton.webp" },
+    { id: "q2", lesson: "1", mode: "mc", prompt: "Which word is this?", answer: "robot", options: ["robot", "dinosaur", "model", "skeleton"], image: "assets/img/robot.webp" },
+    { id: "q3", lesson: "1", mode: "mc", prompt: "Which word is this?", answer: "scream", options: ["scream", "roar", "scary", "alive"], image: "assets/img/scream.webp" },
+    { id: "q4", lesson: "1", mode: "mc", prompt: "The dinosaur moves and roars! Is it ___?", answer: "alive", options: ["alive", "dead", "a bone", "a pin"], image: "assets/img/alive.webp" },
+    { id: "q5", lesson: "1", mode: "mc", prompt: "You can see old things and skeletons here. What is it?", answer: "a museum", options: ["a museum", "a beach", "a farm", "a ship"], image: "assets/img/museum.webp" },
+    { id: "q6", lesson: "1", mode: "mc", prompt: "The opposite of “alive” is …", answer: "dead", options: ["dead", "scary", "roar", "model"], image: "assets/img/dead.webp" },
+    { id: "q7", lesson: "1", mode: "mc", prompt: "Where did the children go?", passage: "Aunt: Hi, kids! Where did you go today? Max: We didn’t go to school. We went to the dinosaur museum!", answer: "the dinosaur museum", options: ["the dinosaur museum", "school", "the zoo", "the beach"] },
+    { id: "q8", lesson: "1", mode: "mc", prompt: "What did Amy buy?", passage: "Amy: Look! I bought this dinosaur model in the shop. Holly: I didn’t buy a model. I bought a postcard.", answer: "a dinosaur model", options: ["a dinosaur model", "a postcard", "a robot", "a skeleton"] },
+    { id: "q9", lesson: "1", mode: "mc", prompt: "Max says, “I ___ it was alive!”", answer: "thought", options: ["thought", "think", "thinks", "thinking"], image: "assets/img/alive.webp" },
+    { id: "q10", lesson: "1", mode: "mc", prompt: "What did they learn at the museum?", passage: "Holly: We saw a huge skeleton. Max: And we learned how dinosaurs lived.", answer: "how dinosaurs lived", options: ["how dinosaurs lived", "how to paint", "how to make robots", "how to swim"], hint: "We learned …" },
+    { id: "q11", lesson: "1", mode: "mc", prompt: "What did the children do when the dinosaur roared?", passage: "Max: Then something scary happened. A dinosaur roared! Holly: We all screamed!", answer: "They screamed.", options: ["They screamed.", "They laughed.", "They slept.", "They danced."], hint: "Read the last sentence." },
+    { id: "q12", lesson: "1", mode: "tf", prompt: "True or False: The roaring dinosaur was a robot.", passage: "Max: I thought it was alive! Amy: But it wasn’t alive. It was a robot!", answer: "True", hint: "Read the last sentence." },
+    { id: "q13", lesson: "1", mode: "mc", prompt: "What did Holly buy?", passage: "Amy: Look! I bought this dinosaur model in the shop. Holly: I didn’t buy a model. I bought a postcard.", answer: "a postcard", options: ["a postcard", "a model", "a robot", "a pin"], hint: "Read what Holly says." },
+    { id: "q14", lesson: "1", mode: "blank", prompt: "It isn’t alive. It’s a machine. It’s a ___. (rô-bốt)", answer: "robot", image: "assets/img/robot.webp", accept: ["robot"] },
+    { id: "q15", lesson: "1", mode: "blank", prompt: "Lions and dinosaurs can ___ loudly. (gầm)", answer: "roar", image: "assets/img/roar.webp", accept: ["roar"] },
+    { id: "q16", lesson: "1", mode: "scramble", prompt: "Put the words in order.", answer: "We went to the dinosaur museum.", words: ["We", "went", "to", "the", "dinosaur", "museum."] },
+    { id: "q17", lesson: "1", mode: "scramble", prompt: "Put the words in order.", answer: "I thought it was alive.", words: ["I", "thought", "it", "was", "alive."] },
+    /* lesson 2 */
+    { id: "q18", lesson: "2", mode: "mc", prompt: "The past of “go” is …", answer: "went", options: ["went", "goed", "gone", "going"], image: "assets/img/went.webp" },
+    { id: "q19", lesson: "2", mode: "mc", prompt: "The past of “see” is …", answer: "saw", options: ["saw", "seed", "sees", "seeing"], image: "assets/img/saw.webp" },
+    { id: "q20", lesson: "2", mode: "mc", prompt: "The past of “buy” is …", answer: "bought", options: ["bought", "buyed", "brought", "buys"], image: "assets/img/bought.webp" },
+    { id: "q21", lesson: "2", mode: "mc", prompt: "The past of “eat” is …", answer: "ate", options: ["ate", "eated", "eats", "eating"], image: "assets/img/ate.webp" },
+    { id: "q22", lesson: "2", mode: "mc", prompt: "The past of “write” is …", answer: "wrote", options: ["wrote", "writed", "writes", "writing"], image: "assets/img/wrote.webp" },
+    { id: "q23", lesson: "2", mode: "mc", prompt: "We didn’t ___ to school yesterday.", answer: "go", options: ["go", "went", "goes", "going"], image: "assets/img/museum.webp" },
+    { id: "q24", lesson: "2", mode: "mc", prompt: "I saw dinosaurs. I ___ see fish.", answer: "didn’t", options: ["didn’t", "don’t", "wasn’t", "not"], image: "assets/img/saw.webp" },
+    { id: "q25", lesson: "2", mode: "mc", prompt: "Children long ago ___ tunics.", answer: "wore", options: ["wore", "wear", "wears", "weared"], image: "assets/img/wore.webp" },
+    { id: "q26", lesson: "2", mode: "mc", prompt: "Yesterday we ___ a loud roar.", answer: "heard", options: ["heard", "hear", "hears", "heared"], image: "assets/img/heard.webp" },
+    { id: "q27", lesson: "2", mode: "mc", prompt: "Which one is right?", answer: "We didn’t go to school.", options: ["We didn’t go to school.", "We didn’t went to school.", "We don’t went to school.", "We not go to school."], hint: "didn’t + go" },
+    { id: "q28", lesson: "2", mode: "mc", prompt: "Holly bought a postcard. She ___ buy a model.", answer: "didn’t", options: ["didn’t", "don’t", "wasn’t", "isn’t"] },
+    { id: "q29", lesson: "2", mode: "mc", prompt: "Yesterday Amy ___ a cake.", answer: "made", options: ["made", "maked", "make", "makes"], image: "assets/img/made.webp" },
+    { id: "q30", lesson: "2", mode: "blank", prompt: "I ___ a paper dinosaur yesterday. (make)", answer: "made", image: "assets/img/made.webp" },
+    { id: "q31", lesson: "2", mode: "blank", prompt: "We ___ sandwiches outside. (eat)", answer: "ate", image: "assets/img/ate.webp" },
+    { id: "q32", lesson: "2", mode: "blank", prompt: "Holly didn’t ___ a model. (buy)", answer: "buy", image: "assets/img/bought.webp" },
+    { id: "q33", lesson: "2", mode: "blank", prompt: "Write the short form. I did not see it. I ___ see it.", answer: "didn’t", accept: ["didn’t", "didn't"], hint: "did + n’t" },
+    { id: "q34", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "We didn’t go to school.", words: ["We", "didn’t", "go", "to", "school."] },
+    { id: "q35", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "Amy bought a dinosaur model.", words: ["Amy", "bought", "a", "dinosaur", "model."] },
+    /* lesson 3 */
+    { id: "q36", lesson: "3", mode: "mc", prompt: "___ they go to a museum? Yes, they did.", answer: "Did", options: ["Did", "Do", "Are", "Were"], image: "assets/img/trip.webp" },
+    { id: "q37", lesson: "3", mode: "mc", prompt: "Did Amy buy a postcard? No, she ___.", answer: "didn’t", options: ["didn’t", "doesn’t", "isn’t", "did"], image: "assets/img/model.webp" },
+    { id: "q38", lesson: "3", mode: "mc", prompt: "What did you ___ at the museum?", answer: "see", options: ["see", "saw", "sees", "seeing"], image: "assets/img/painting.webp" },
+    { id: "q39", lesson: "3", mode: "mc", prompt: "___ did you go on Saturday? I went to the park.", answer: "Where", options: ["Where", "What", "Who", "When"], image: "assets/img/ship.webp" },
+    { id: "q40", lesson: "3", mode: "mc", prompt: "What did you eat? I ___ a sandwich.", answer: "ate", options: ["ate", "eat", "eats", "eated"], image: "assets/img/sandwich.webp" },
+    { id: "q41", lesson: "3", mode: "mc", prompt: "Which word is this?", answer: "painting", options: ["painting", "ship", "pin", "trip"], image: "assets/img/painting.webp" },
+    { id: "q42", lesson: "3", mode: "mc", prompt: "Which word is this?", answer: "pin", options: ["pin", "sandwich", "painting", "ship"], image: "assets/img/pin.webp" },
+    { id: "q43", lesson: "3", mode: "mc", prompt: "What did the child eat at lunchtime?", passage: "What did you eat at lunchtime, then? I ate a sandwich with my friend Ben.", answer: "a sandwich", options: ["a sandwich", "a pizza", "an apple", "a cake"], hint: "I ate …" },
+    { id: "q44", lesson: "3", mode: "mc", prompt: "Where did the child go?", passage: "Where did you go on your school trip? Did you see a farm? Did you see a ship? I went to a museum, big and grey, and I saw old paintings on the way.", answer: "to a museum", options: ["to a museum", "to a farm", "to a ship", "to a shop"], hint: "I went to …" },
+    { id: "q45", lesson: "3", mode: "mc", prompt: "Who is the pin for?", passage: "Did you buy a present? Yes, I did! I bought a pin for my brother Sid.", answer: "Sid", options: ["Sid", "Ben", "Mom", "the teacher"], hint: "Read the last line." },
+    { id: "q46", lesson: "3", mode: "mc", prompt: "Which one is right?", answer: "Did you see a ship?", options: ["Did you see a ship?", "Did you saw a ship?", "Did you seeing a ship?", "Do you saw a ship?"], hint: "Did + see", image: "assets/img/ship.webp" },
+    { id: "q47", lesson: "3", mode: "blank", prompt: "Did you have a good day? Yes, I ___.", answer: "did" },
+    { id: "q48", lesson: "3", mode: "blank", prompt: "“___ did you see?” “I saw my friend Ben.” (ai)", answer: "Who", accept: ["Who"] },
+    { id: "q49", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "Where did you go on Saturday?", words: ["Where", "did", "you", "go", "on", "Saturday?"] },
+    { id: "q50", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "What did you see?", words: ["What", "did", "you", "see?"] },
+    { id: "q51", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "Did they go to a museum?", words: ["Did", "they", "go", "to", "a", "museum?"] },
+    /* lesson 4 */
+    { id: "q52", lesson: "4", mode: "mc", prompt: "Which word has “ph”?", answer: "phone", options: ["phone", "frog", "feet", "scarf"], image: "assets/img/phone.webp" },
+    { id: "q53", lesson: "4", mode: "mc", prompt: "Which word has “f”?", answer: "frog", options: ["frog", "photo", "nephew", "alphabet"], image: "assets/img/frog.webp" },
+    { id: "q54", lesson: "4", mode: "mc", prompt: "Odd one out: which word is NOT spelled with “ph”?", answer: "flamingo", options: ["flamingo", "photo", "nephew", "alphabet"] },
+    { id: "q55", lesson: "4", mode: "mc", prompt: "Odd one out: which word is NOT spelled with “f”?", answer: "phone", options: ["phone", "feet", "scarf", "frog"] },
+    { id: "q56", lesson: "4", mode: "mc", prompt: "Which word is this?", answer: "nephew", options: ["nephew", "phone", "photo", "alphabet"], image: "assets/img/nephew.webp" },
+    { id: "q57", lesson: "4", mode: "mc", prompt: "Which word is this?", answer: "scarf", options: ["scarf", "feet", "frog", "flamingo"], image: "assets/img/scarf.webp" },
+    { id: "q58", lesson: "4", mode: "mc", prompt: "Which word is this?", answer: "alphabet", options: ["alphabet", "photo", "phone", "nephew"], image: "assets/img/alphabet.webp" },
+    { id: "q59", lesson: "4", mode: "mc", prompt: "Which word starts with the same sound as “phone”?", answer: "frog", options: ["frog", "pin", "ship", "boat"], hint: "ph = f" },
+    { id: "q60", lesson: "4", mode: "mc", prompt: "Which letters say f in “phone”?", answer: "ph", options: ["ph", "on", "ne", "ho"], image: "assets/img/phone.webp" },
+    { id: "q61", lesson: "4", mode: "blank", prompt: "Say “cheese”! I want to take a ___. (bức ảnh)", answer: "photo", image: "assets/img/photo.webp", accept: ["photo"] },
+    { id: "q62", lesson: "4", mode: "blank", prompt: "It’s cold. Put on your ___. (khăn quàng cổ)", answer: "scarf", image: "assets/img/scarf.webp", accept: ["scarf"] },
+    { id: "q63", lesson: "4", mode: "blank", prompt: "It’s green and it can jump. It’s a ___. (con ếch)", answer: "frog", image: "assets/img/frog.webp", accept: ["frog"] },
+    { id: "q64", lesson: "4", mode: "scramble", prompt: "Put the words in order.", answer: "I wear a scarf and boots.", words: ["I", "wear", "a", "scarf", "and", "boots."] },
+    { id: "q65", lesson: "4", mode: "scramble", prompt: "Put the words in order.", answer: "We took lots of photos.", words: ["We", "took", "lots", "of", "photos."] },
+    /* lesson 5 */
+    { id: "q66", lesson: "5", mode: "mc", prompt: "What did the T-Rex eat?", passage: "Everybody knows the T-Rex. It was as long as a bus and its teeth were longer than a banana. It ate meat. Its big tail helped it to stand and to move. You can see T-Rex skeletons in museums today.", answer: "meat", options: ["meat", "plants", "fish", "bananas"] },
+    { id: "q67", lesson: "5", mode: "mc", prompt: "What helped the T-Rex to stand and move?", passage: "Everybody knows the T-Rex. It was as long as a bus and its teeth were longer than a banana. It ate meat. Its big tail helped it to stand and to move. You can see T-Rex skeletons in museums today.", answer: "its big tail", options: ["its big tail", "its teeth", "its skin", "its small arms"] },
+    { id: "q68", lesson: "5", mode: "mc", prompt: "Some dinosaurs were as small as …", passage: "There were hundreds of different dinosaurs. Some ate plants and some ate meat. Some walked on two legs and some walked on four legs. Some were as small as a chicken!", answer: "a chicken", options: ["a chicken", "a bus", "a house", "a giraffe"] },
+    { id: "q69", lesson: "5", mode: "mc", prompt: "Where do scientists find dinosaur bones?", passage: "Scientists find dinosaur bones in rocks. The bones tell them how big a dinosaur was and what it ate. But the skin didn’t stay, so no one knows the color or the pattern of a dinosaur.", answer: "in rocks", options: ["in rocks", "in the ocean", "in the sky", "in shops"] },
+    { id: "q70", lesson: "5", mode: "mc", prompt: "What fell from space?", passage: "Dinosaurs lived on Earth for millions of years. Then a huge asteroid fell from space. The sky became dark and the Earth became very cold. The dinosaurs disappeared.", answer: "an asteroid", options: ["an asteroid", "a dinosaur", "a scientist", "a bone"] },
+    { id: "q71", lesson: "5", mode: "mc", prompt: "An asteroid is …", answer: "a large rock from space", options: ["a large rock from space", "a very big dinosaur", "a kind of plant", "a scientist"], image: "assets/img/asteroid.webp" },
+    { id: "q72", lesson: "5", mode: "mc", prompt: "Which word is this?", answer: "scientist", options: ["scientist", "skin", "pattern", "Earth"], image: "assets/img/scientist.webp" },
+    { id: "q73", lesson: "5", mode: "mc", prompt: "There are no dinosaurs today. A long time ago, they all ___.", answer: "disappeared", options: ["disappeared", "screamed", "roared", "painted"], image: "assets/img/disappear.webp" },
+    { id: "q74", lesson: "5", mode: "mc", prompt: "The past of “fall” is …", answer: "fell", options: ["fell", "falled", "fall", "falls"], image: "assets/img/fall.webp" },
+    { id: "q75", lesson: "5", mode: "tf", prompt: "True or False: No one knows the color of dinosaurs.", passage: "Scientists find dinosaur bones in rocks. The bones tell them how big a dinosaur was and what it ate. But the skin didn’t stay, so no one knows the color or the pattern of a dinosaur.", answer: "True" },
+    { id: "q76", lesson: "5", mode: "tf", prompt: "True or False: Some dinosaurs walked on two legs.", passage: "There were hundreds of different dinosaurs. Some ate plants and some ate meat. Some walked on two legs and some walked on four legs. Some were as small as a chicken!", answer: "True", hint: "Read the third sentence." },
+    { id: "q77", lesson: "5", mode: "mc", prompt: "What was the Earth like after the asteroid fell?", passage: "Dinosaurs lived on Earth for millions of years. Then a huge asteroid fell from space. The sky became dark and the Earth became very cold. The dinosaurs disappeared.", answer: "very cold", options: ["very cold", "very hot", "very wet", "very green"], hint: "Read the third sentence." },
+    { id: "q78", lesson: "5", mode: "blank", prompt: "There ___ hundreds of different dinosaurs. (was / were)", answer: "were", image: "assets/img/read-2.webp", accept: ["were"], hint: "Look at “hundreds”." },
+    { id: "q79", lesson: "5", mode: "blank", prompt: "The dinosaurs ___ a long time ago. (disappear)", answer: "disappeared", image: "assets/img/disappear.webp" },
+    { id: "q80", lesson: "5", mode: "scramble", prompt: "Put the words in order.", answer: "Some dinosaurs ate plants.", words: ["Some", "dinosaurs", "ate", "plants."] },
+    { id: "q81", lesson: "5", mode: "scramble", prompt: "Put the words in order.", answer: "An asteroid fell from space.", words: ["An", "asteroid", "fell", "from", "space."] },
+    /* lesson 6 */
+    { id: "q82", lesson: "6", mode: "mc", prompt: "Where did Jane go?", passage: "Jane: I went to the beach. I saw boats and some plants on the sand. I liked the red boat best.", answer: "to the beach", options: ["to the beach", "to the zoo", "to the museum", "to a farm"] },
+    { id: "q83", lesson: "6", mode: "mc", prompt: "What did Simon like best?", passage: "Simon: I went to the zoo. I saw monkeys and a big snake. The snake was my favorite!", answer: "the snake", options: ["the snake", "the monkeys", "the boats", "the cows"] },
+    { id: "q84", lesson: "6", mode: "mc", prompt: "What did Lisa see?", passage: "Lisa: I went to the museum. I saw an old car and a dinosaur skeleton. I liked the skeleton best.", answer: "an old car and a skeleton", options: ["an old car and a skeleton", "boats and plants", "monkeys and a snake", "cows"] },
+    { id: "q85", lesson: "6", mode: "mc", prompt: "Who went to a farm?", passage: "Jane: I went to the beach. I saw boats and some plants on the sand. I liked the red boat best. Simon: I went to the zoo. I saw monkeys and a big snake. The snake was my favorite! Max: I went to a farm. I saw lots of cows and we went for a long walk. I liked the cows!", answer: "Max", options: ["Max", "Jane", "Simon", "Lisa"], hint: "Find the word farm." },
+    { id: "q86", lesson: "6", mode: "mc", prompt: "Which word is this?", answer: "monkey", options: ["monkey", "snake", "cows", "plants"], image: "assets/img/monkey.webp" },
+    { id: "q87", lesson: "6", mode: "mc", prompt: "Which word is this?", answer: "beach", options: ["beach", "zoo", "plants", "cows"], image: "assets/img/beach.webp" },
+    { id: "q88", lesson: "6", mode: "mc", prompt: "“Don’t touch the bones!” The ! shows …", answer: "an instruction", options: ["an instruction", "a question", "a list", "a name"] },
+    { id: "q89", lesson: "6", mode: "mc", prompt: "“Wow, you’re here!” The ! shows …", answer: "a strong feeling", options: ["a strong feeling", "an instruction", "a question", "a list"] },
+    { id: "q90", lesson: "6", mode: "mc", prompt: "Where did she go? She ___ to the zoo.", answer: "went", options: ["went", "go", "goes", "going"], image: "assets/img/zoo.webp" },
+    { id: "q91", lesson: "6", mode: "tf", prompt: "True or False: Simon saw monkeys and a big snake.", passage: "Simon: I went to the zoo. I saw monkeys and a big snake. The snake was my favorite!", answer: "True", hint: "Read the second sentence." },
+    { id: "q92", lesson: "6", mode: "tf", prompt: "True or False: Max liked the cows.", passage: "Max: I went to a farm. I saw lots of cows and we went for a long walk. I liked the cows!", answer: "True" },
+    { id: "q93", lesson: "6", mode: "mc", prompt: "Which one needs a ! at the end?", answer: "What a day", options: ["What a day", "Where did you go", "I ate lunch", "Do you like it"], hint: "a strong feeling" },
+    { id: "q94", lesson: "6", mode: "blank", prompt: "What did he like? He ___ the snake. (like)", answer: "liked", image: "assets/img/snake.webp" },
+    { id: "q95", lesson: "6", mode: "blank", prompt: "Where ___ Lisa go? She went to the museum.", answer: "did", image: "assets/img/listen-a.webp" },
+    { id: "q96", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "Where did Jane go?", words: ["Where", "did", "Jane", "go?"], image: "assets/img/beach.webp" },
+    { id: "q97", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "She went to the beach.", words: ["She", "went", "to", "the", "beach."], image: "assets/img/beach.webp" },
+    /* mixed */
+    { id: "q98", lesson: "mix", mode: "mc", prompt: "We ___ a huge skeleton at the museum.", answer: "saw", options: ["saw", "see", "seed", "sees"], image: "assets/img/skeleton.webp" },
+    { id: "q99", lesson: "mix", mode: "mc", prompt: "Did you buy a model? No, I ___.", answer: "didn’t", options: ["didn’t", "don’t", "did", "wasn’t"], image: "assets/img/model.webp" },
+    { id: "q100", lesson: "mix", mode: "mc", prompt: "Which two words start with the same sound?", answer: "phone and frog", options: ["phone and frog", "phone and pin", "photo and painting", "feet and ship"], hint: "ph = f" },
+    { id: "q101", lesson: "mix", mode: "scramble", prompt: "Put the words in order.", answer: "Did you have a good day?", words: ["Did", "you", "have", "a", "good", "day?"] },
   ];
 
   window.PEA_UNIT = {
@@ -608,6 +595,6 @@
       again: "Dig again", againVi: "Đào lại", how: "Each right answer lifts one square of sand.", finish: "The dinosaur is complete.",
       cheerAll: "We went, we saw, we dug, and we found a dinosaur!", cheerSome: "Keep digging!",
     },
-    questions,
+    questions: QUESTIONS,
   };
 })();

@@ -315,97 +315,14 @@
   /* ---------- questions ---------- */
   const questions = [];
   const mc = (lesson, prompt, answer, options, image, hint) => questions.push(Object.assign({ lesson, mode: "mc", prompt, answer, options }, image ? { image: img(image) } : {}, hint ? { hint } : {}));
-  const tf = (lesson, prompt, ok, image) => questions.push(Object.assign({ lesson, mode: "tf", prompt: `True or False: ${prompt}`, answer: ok ? "True" : "False" }, image ? { image: img(image) } : {}));
-  const blank = (lesson, prompt, answer, accept, image) => questions.push(Object.assign({ lesson, mode: "blank", prompt, answer }, accept ? { accept: [...new Set([answer, ...accept])] } : {}, image ? { image: img(image) } : {}));
-  const sc = (lesson, answer) => questions.push({ lesson, mode: "scramble", prompt: "Put the words in order.", answer, words: answer.split(" ") });
 
   /* 1 */
   [["hot", "cold", "happy"], ["cold", "hot", "hungry"], ["hungry", "thirsty", "happy"], ["thirsty", "cold", "sad"], ["happy", "sad", "hungry"], ["sad", "happy", "hot"]]
     .forEach(([a, b, c], i) => mc("1", "How does this child feel?", a, [[a, b, c], [b, a, c], [c, b, a]][i % 3], a));
-  tf("1", "The boy is hot.", true, "hot"); tf("1", "The girl is hot.", false, "cold"); tf("1", "The girl is happy.", true, "happy"); tf("1", "The boy is happy.", false, "sad");
-  mc("1", "Are you thirsty? Yes, I ___.", "am", ["is", "am", "are"]);
-  mc("1", "___ hungry. Can I have some bread?", "I’m", ["I’m", "He", "Are"]);
-  mc("1", "In the story, why are the twins sad at first?", "They’re hot.", ["They’re cold.", "They’re hot.", "They’re tired."], "story-2");
-  tf("1", "In the story, the twins eat watermelon.", true, "story-4");
-  blank("1", "I want water. I’m t _ _ _ _ _ y.", "thirsty", null, "thirsty");
-  blank("1", "I want food. I’m h _ _ _ _ y.", "hungry", null, "hungry");
-  sc("1", "Are you happy?"); sc("1", "They’re happy now.");
-  /* 2 */
-  mc("2", "___ happy. (my friend and I)", "We’re", ["We’re", "They’s", "I’m"], "we-happy");
-  mc("2", "Look at the twins. ___ cold.", "They’re", ["He’s", "They’re", "I’m"], "twins-cold");
-  mc("2", "Are they hot?", "Yes, they are.", ["Yes, they are.", "Yes, they’re.", "Yes, he is."], "twins-hot");
-  mc("2", "Are they hungry?", "No, they aren’t.", ["No, they isn’t.", "No, they aren’t.", "No, he aren’t."], "twins-thirsty");
-  mc("2", "Are you happy, boys and girls?", "Yes, we are.", ["Yes, we are.", "Yes, I is.", "Yes, they am."], "we-happy");
-  mc("2", "___ they sad?", "Are", ["Is", "Am", "Are"], "twins-sad");
-  tf("2", "They’re hungry.", true, "twins-hungry"); tf("2", "They’re hot.", false, "twins-cold"); tf("2", "They’re sad.", true, "twins-sad"); tf("2", "“We’re” means “We are”.", true); tf("2", "“They’re” means “They is”.", false);
-  blank("2", "Are they cold? No, they _____.", "aren’t", ["aren't", "aren’t", "are not"], "twins-hot");
-  blank("2", "Write the short form: We are = _____", "We’re", ["we're", "we’re"]);
-  sc("2", "Are they thirsty?"); sc("2", "No, we aren’t."); sc("2", "They’re hungry now.");
-  /* 3 */
+/* 3 */
   [["tired", "angry", "brave"], ["angry", "scared", "tired"], ["scared", "brave", "angry"], ["brave", "nervous", "scared"], ["nervous", "tired", "angry"]]
     .forEach(([a, b, c], i) => mc("3", "How does this child feel?", a, [[a, b, c], [b, a, c], [c, b, a]][i % 3], a));
-  mc("3", "If you’re angry, ___", "stamp your feet!", ["stamp your feet!", "go to sleep!", "eat a fish!"], "angry");
-  mc("3", "If you’re scared, ___", "hug yourself!", ["kick a ball!", "hug yourself!", "take a bath!"], "scared");
-  mc("3", "If you’re brave, say ___", "“I can!”", ["“Good night!”", "“Help!”", "“I can!”"], "brave");
-  mc("3", "Are you scared? No, I’m ___!", "brave", ["brave", "scared", "tired"], "brave");
-  tf("3", "The girl is angry.", true, "angry"); tf("3", "The boy is brave.", false, "scared"); tf("3", "The boy is tired.", true, "tired");
-  blank("3", "I want to sleep. I’m t _ _ _ d.", "tired", null, "tired");
-  blank("3", "I can do it! I’m b _ _ _ e.", "brave", null, "brave");
-  sc("3", "If you’re angry, stamp your feet!"); sc("3", "No, I’m brave!");
-  /* 4 */
-  [["chair", "shoes", "bath"], ["teacher", "fish", "thumb"], ["shoes", "chair", "teacher"], ["fish", "bath", "chair"], ["thumb", "fish", "shoes"], ["bath", "thumb", "fish"]]
-    .forEach(([a, b, c], i) => mc("4", "What’s this?", a, [[a, b, c], [b, a, c], [c, b, a]][i % 3], a));
-  mc("4", "Which word starts with ch?", "chair", ["shoes", "chair", "thumb"]);
-  mc("4", "Which word starts with sh?", "shoes", ["shoes", "teacher", "thumb"]);
-  mc("4", "Which word starts with th?", "thumb", ["fish", "chair", "thumb"]);
-  mc("4", "Which word ends with sh?", "fish", ["bath", "fish", "teacher"]);
-  mc("4", "Which word ends with th?", "bath", ["bath", "fish", "chair"]);
-  tf("4", "“teacher” has the sound ch.", true, "teacher"); tf("4", "“fish” has the sound th.", false, "fish"); tf("4", "“bath” ends with th.", true, "bath");
-  blank("4", "Write the two letters: _ _ air", "ch", null, "chair");
-  blank("4", "Write the two letters: fi _ _", "sh", null, "fish");
-  blank("4", "Write the two letters: ba _ _", "th", null, "bath");
-  sc("4", "The fish is in the bath.");
-  /* 5 */
-  mc("5", "What is the child doing?", "playing", ["playing", "crying", "sleeping"], "act-play");
-  mc("5", "What is the child doing?", "crying", ["laughing", "crying", "playing"], "act-cry");
-  mc("5", "What is the child doing?", "laughing", ["crying", "sleeping", "laughing"], "act-laugh");
-  mc("5", "When I’m happy, I ___.", "laugh", ["laugh", "cry", "am sad"], "act-laugh");
-  mc("5", "In the poem, when I am sad, I tell my ___.", "dad", ["dog", "dad", "teddy"], "act-cry");
-  mc("5", "In the poem, when I am nervous, I say ___", "“I can do it!”", ["“Good night!”", "“I’m hungry!”", "“I can do it!”"], "brave");
-  mc("5", "Which one is a happy thing?", "smile", ["smile", "cry", "stamp"]);
-  tf("5", "In the poem, happy children jump and play.", true, "act-play");
-  tf("5", "In the poem, a nervous child counts one, two, three.", true, "brave");
-  tf("5", "In the poem, a sad child laughs.", false, "act-cry");
-  tf("5", "In the poem, all feelings are OK.", true);
-  blank("5", "When I’m sad, I c _ _.", "cry", null, "act-cry");
-  blank("5", "I’m happy. I s _ _ _ e.", "smile", null, "act-smile");
-  sc("5", "I can do it!"); sc("5", "When I’m happy, I play.");
-  /* 6 */
-  mc("6", "Is he tired?", "Yes, he is.", ["Yes, he is.", "Yes, she is.", "No, he isn’t."], "tired");
-  mc("6", "Is she hot?", "No, she isn’t.", ["Yes, she is.", "No, she isn’t.", "No, she aren’t."], "cold");
-  mc("6", "Is he sad? No, he isn’t. He’s ___.", "nervous", ["sad", "happy", "nervous"], "nervous");
-  mc("6", "___ she thirsty?", "Is", ["Is", "Are", "Am"], "thirsty");
-  mc("6", "___ scared. (a boy)", "He’s", ["She’s", "He’s", "They’re"], "scared");
-  mc("6", "___ happy. (a girl)", "She’s", ["He’s", "We’re", "She’s"], "happy");
-  mc("6", "She is = ___", "She’s", ["She’s", "Shes’", "She’re"]);
-  mc("6", "You are = ___", "You’re", ["You’s", "You’re", "Your’e"]);
-  tf("6", "She’s cold.", true, "cold"); tf("6", "He’s happy.", false, "scared"); tf("6", "“I’m” means “I am”.", true); tf("6", "“He’s” means “He are”.", false);
-  blank("6", "Write the long form: They’re = They _____", "are", null, "twins-happy");
-  blank("6", "Is he angry? No, he _____.", "isn’t", ["isn't", "isn’t", "is not"], "tired");
-  sc("6", "Is she sad?"); sc("6", "No, he isn’t.");
-  /* 7 */
-  [["frac-whole", "a whole", "a half", "a third"], ["frac-half", "a half", "a quarter", "a whole"], ["frac-third", "a third", "a half", "a quarter"], ["frac-quarter", "a quarter", "a third", "a half"], ["frac-three", "three quarters", "a quarter", "a half"]]
-    .forEach(([pic, a, b, c], i) => mc("7", "How much is there?", a, [[a, b, c], [b, a, c], [c, b, a]][i % 3], pic));
-  mc("7", "How many halves are in a whole?", "two", ["two", "three", "four"], "shape-circle-2");
-  mc("7", "How many quarters are in a whole?", "four", ["two", "three", "four"], "shape-circle-4");
-  mc("7", "Three equal parts. Each part is ___.", "a third", ["a half", "a third", "a quarter"], "shape-rectangle-3");
-  mc("7", "One cake, four children. Cut it into ___.", "quarters", ["halves", "thirds", "quarters"], "shape-square-4");
-  tf("7", "This circle is in two halves.", true, "shape-circle-2"); tf("7", "This square is in thirds.", false, "shape-square-4"); tf("7", "This rectangle is in thirds.", true, "shape-rectangle-3"); tf("7", "A quarter is bigger than a half.", false);
-  blank("7", "two equal parts = two h _ _ _ _ s", "halves", null, "shape-square-2");
-  blank("7", "four equal parts = four q _ _ _ _ _ _ s", "quarters", null, "shape-circle-4");
-  sc("7", "Each part is a half."); sc("7", "Cut the cake into quarters.");
-
-  /* ---------- the big review: build the campfire ---------- */
+/* ---------- the big review: build the campfire ---------- */
   const item = (word, vi, pic) => ({ word, vi, image: img(pic || word) });
   const items = [item("hot", "nóng"), item("cold", "lạnh"), item("hungry", "đói"), item("thirsty", "khát"), item("happy", "vui"), item("sad", "buồn"),
     item("tired", "mệt"), item("angry", "tức giận"), item("scared", "sợ"), item("brave", "dũng cảm"), item("nervous", "hồi hộp"), item("chair", "cái ghế")];
@@ -414,6 +331,135 @@
     deep: "#75297a", accent1: "#ffb83d", accent2: "#2f6b4f", accent3: "#e6c3e8", accent4: "#6e4526",
     paper: "#f7f0e0", ink: "#2a1a2e",
   };
+
+  /* ---------- questions: one per line. Any question about a reading or a story carries its text in `passage` ---------- */
+  const QUESTIONS = [
+    /* lesson 1 */
+    { id: "q1", lesson: "1", mode: "mc", prompt: "How does this child feel?", answer: "hot", options: ["hot", "cold", "happy"], image: "assets/img/hot.webp" },
+    { id: "q2", lesson: "1", mode: "mc", prompt: "How does this child feel?", answer: "cold", options: ["hot", "cold", "hungry"], image: "assets/img/cold.webp" },
+    { id: "q3", lesson: "1", mode: "mc", prompt: "How does this child feel?", answer: "hungry", options: ["happy", "thirsty", "hungry"], image: "assets/img/hungry.webp" },
+    { id: "q4", lesson: "1", mode: "mc", prompt: "How does this child feel?", answer: "thirsty", options: ["thirsty", "cold", "sad"], image: "assets/img/thirsty.webp" },
+    { id: "q5", lesson: "1", mode: "mc", prompt: "How does this child feel?", answer: "happy", options: ["sad", "happy", "hungry"], image: "assets/img/happy.webp" },
+    { id: "q6", lesson: "1", mode: "mc", prompt: "How does this child feel?", answer: "sad", options: ["hot", "happy", "sad"], image: "assets/img/sad.webp" },
+    { id: "q7", lesson: "1", mode: "tf", prompt: "True or False: He is cold.", answer: "False", image: "assets/img/hot.webp" },
+    { id: "q8", lesson: "1", mode: "tf", prompt: "True or False: The girl is hot.", answer: "False", image: "assets/img/cold.webp" },
+    { id: "q9", lesson: "1", mode: "tf", prompt: "True or False: The girl is happy.", answer: "True", image: "assets/img/happy.webp" },
+    { id: "q10", lesson: "1", mode: "tf", prompt: "True or False: The boy is happy.", answer: "False", image: "assets/img/sad.webp" },
+    { id: "q11", lesson: "1", mode: "mc", prompt: "Are you thirsty? Yes, I ___.", answer: "am", options: ["is", "am", "are"] },
+    { id: "q12", lesson: "1", mode: "mc", prompt: "___ hungry. Can I have some bread?", answer: "I’m", options: ["I’m", "He", "Are"] },
+    { id: "q13", lesson: "1", mode: "mc", prompt: "Why are the twins sad?", passage: "Mia: Oh no! They’re sad. Are they cold? Ben: No, they aren’t. Look! They’re hot.", answer: "They’re hot.", options: ["They’re cold.", "They’re hot.", "They’re tired."], hint: "Read what Ben says." },
+    { id: "q14", lesson: "1", mode: "mc", prompt: "What do the twins eat?", passage: "Ben: Now are they hungry? Mia: Yes, they are. Here’s some watermelon!", answer: "watermelon", options: ["watermelon", "fish", "bread"], image: "assets/img/story-4.webp", hint: "Here’s some …" },
+    { id: "q15", lesson: "1", mode: "blank", prompt: "I want water. I’m ___. (khát)", answer: "thirsty", accept: ["thirsty"], hint: "It starts with th." },
+    { id: "q16", lesson: "1", mode: "blank", prompt: "I want food. I’m ___. (đói)", answer: "hungry", accept: ["hungry"], hint: "It starts with h." },
+    { id: "q17", lesson: "1", mode: "scramble", prompt: "Put the words in order.", answer: "Are you happy?", words: ["Are", "you", "happy?"] },
+    { id: "q18", lesson: "1", mode: "scramble", prompt: "Put the words in order.", answer: "They’re happy now.", words: ["They’re", "happy", "now."] },
+    /* lesson 2 */
+    { id: "q19", lesson: "2", mode: "mc", prompt: "My friend and I are happy. ___ happy.", answer: "We’re", options: ["We’re", "They’re", "I’m"], image: "assets/img/we-happy.webp" },
+    { id: "q20", lesson: "2", mode: "mc", prompt: "Look at the twins. ___ cold.", answer: "They’re", options: ["He’s", "They’re", "I’m"], image: "assets/img/twins-cold.webp" },
+    { id: "q21", lesson: "2", mode: "mc", prompt: "Are they hot?", answer: "Yes, they are.", options: ["Yes, they are.", "Yes, they’re.", "Yes, he is."], image: "assets/img/twins-hot.webp" },
+    { id: "q22", lesson: "2", mode: "mc", prompt: "Are they hungry?", answer: "No, they aren’t.", options: ["No, they isn’t.", "No, they aren’t.", "No, he aren’t."], image: "assets/img/twins-thirsty.webp" },
+    { id: "q23", lesson: "2", mode: "mc", prompt: "Are you happy, boys and girls?", answer: "Yes, we are.", options: ["Yes, we are.", "Yes, I is.", "Yes, they am."], image: "assets/img/we-happy.webp" },
+    { id: "q24", lesson: "2", mode: "mc", prompt: "___ they sad?", answer: "Are", options: ["Is", "Am", "Are"], image: "assets/img/twins-sad.webp" },
+    { id: "q25", lesson: "2", mode: "tf", prompt: "True or False: They’re hungry.", answer: "True", image: "assets/img/twins-hungry.webp" },
+    { id: "q26", lesson: "2", mode: "tf", prompt: "True or False: They’re hot.", answer: "False", image: "assets/img/twins-cold.webp" },
+    { id: "q27", lesson: "2", mode: "tf", prompt: "True or False: They’re sad.", answer: "True", image: "assets/img/twins-sad.webp" },
+    { id: "q28", lesson: "2", mode: "mc", prompt: "Which is the same as “We’re hot”?", answer: "We are hot.", options: ["We are hot.", "We is hot.", "We am hot."], hint: "’re = are" },
+    { id: "q29", lesson: "2", mode: "mc", prompt: "The twins are hot. ___ thirsty, too.", answer: "They’re", options: ["They’re", "We’re", "He’s"] },
+    { id: "q30", lesson: "2", mode: "blank", prompt: "Are they cold? No, they _____.", answer: "aren’t", accept: ["aren’t", "aren't", "are not"], image: "assets/img/twins-hot.webp" },
+    { id: "q31", lesson: "2", mode: "blank", prompt: "Write the short form. We are happy. ___ happy.", answer: "We’re", accept: ["We’re", "We're"], hint: "We + ’re", image: "assets/img/we-happy.webp" },
+    { id: "q32", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "Are they thirsty?", words: ["Are", "they", "thirsty?"] },
+    { id: "q33", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "No, we aren’t.", words: ["No,", "we", "aren’t."] },
+    { id: "q34", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "They’re hungry now.", words: ["They’re", "hungry", "now."] },
+    /* lesson 3 */
+    { id: "q35", lesson: "3", mode: "mc", prompt: "How does this child feel?", answer: "tired", options: ["tired", "angry", "brave"], image: "assets/img/tired.webp" },
+    { id: "q36", lesson: "3", mode: "mc", prompt: "How does this child feel?", answer: "angry", options: ["scared", "angry", "tired"], image: "assets/img/angry.webp" },
+    { id: "q37", lesson: "3", mode: "mc", prompt: "How does this child feel?", answer: "scared", options: ["angry", "brave", "scared"], image: "assets/img/scared.webp" },
+    { id: "q38", lesson: "3", mode: "mc", prompt: "How does this child feel?", answer: "brave", options: ["brave", "nervous", "scared"], image: "assets/img/brave.webp" },
+    { id: "q39", lesson: "3", mode: "mc", prompt: "How does this child feel?", answer: "nervous", options: ["tired", "nervous", "angry"], image: "assets/img/nervous.webp" },
+    { id: "q40", lesson: "3", mode: "mc", prompt: "You’re angry. What do you do?", passage: "If you’re angry, stamp, stamp, stamp! If you’re scared, then hug up tight! If you’re tired, say good night!", answer: "Stamp, stamp, stamp!", options: ["Stamp, stamp, stamp!", "Say good night!", "Hug up tight!"], hint: "If you’re angry, …" },
+    { id: "q41", lesson: "3", mode: "mc", prompt: "What do you do if you’re scared?", passage: "If you’re angry, stamp, stamp, stamp! If you’re scared, then hug up tight! If you’re tired, say good night!", answer: "Hug up tight!", options: ["Say good night!", "Hug up tight!", "Stamp, stamp, stamp!"], hint: "If you’re scared, …" },
+    { id: "q42", lesson: "3", mode: "mc", prompt: "You’re brave. What do you say?", passage: "If you’re brave, say “I can! I can!” If you’re tired, say good night!", answer: "I can! I can!", options: ["Good night!", "Oh no!", "I can! I can!"], hint: "If you’re brave, …" },
+    { id: "q43", lesson: "3", mode: "mc", prompt: "Are you scared? No, I’m ___!", answer: "brave", options: ["brave", "scared", "tired"], image: "assets/img/brave.webp" },
+    { id: "q44", lesson: "3", mode: "tf", prompt: "True or False: The girl is angry.", answer: "True", image: "assets/img/angry.webp" },
+    { id: "q45", lesson: "3", mode: "tf", prompt: "True or False: The boy is scared.", answer: "True", image: "assets/img/scared.webp" },
+    { id: "q46", lesson: "3", mode: "tf", prompt: "True or False: The boy is tired.", answer: "True", image: "assets/img/tired.webp" },
+    { id: "q47", lesson: "3", mode: "blank", prompt: "I want to sleep. I’m ___. (mệt)", answer: "tired", image: "assets/img/tired.webp", accept: ["tired"], hint: "It starts with t." },
+    { id: "q48", lesson: "3", mode: "blank", prompt: "I can do it! I’m ___. (dũng cảm)", answer: "brave", image: "assets/img/brave.webp", accept: ["brave"], hint: "It starts with b." },
+    { id: "q49", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "If you’re angry, stamp your feet!", words: ["If", "you’re", "angry,", "stamp", "your", "feet!"] },
+    { id: "q50", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "No, I’m brave!", words: ["No,", "I’m", "brave!"] },
+    { id: "q118", lesson: "3", mode: "mc", prompt: "If you’re nervous, count to ___.", passage: "If you’re nervous, count to three.", answer: "three", options: ["three", "ten", "five"], hint: "Read the last word." },
+    /* lesson 4 */
+    { id: "q51", lesson: "4", mode: "mc", prompt: "What’s this?", answer: "chair", options: ["chair", "shoes", "bath"], image: "assets/img/chair.webp" },
+    { id: "q52", lesson: "4", mode: "mc", prompt: "What’s this?", answer: "teacher", options: ["fish", "teacher", "thumb"], image: "assets/img/teacher.webp" },
+    { id: "q53", lesson: "4", mode: "mc", prompt: "What’s this?", answer: "shoes", options: ["teacher", "chair", "shoes"], image: "assets/img/shoes.webp" },
+    { id: "q54", lesson: "4", mode: "mc", prompt: "What’s this?", answer: "fish", options: ["fish", "bath", "chair"], image: "assets/img/fish.webp" },
+    { id: "q55", lesson: "4", mode: "mc", prompt: "What’s this?", answer: "thumb", options: ["fish", "thumb", "shoes"], image: "assets/img/thumb.webp" },
+    { id: "q56", lesson: "4", mode: "mc", prompt: "What’s this?", answer: "bath", options: ["fish", "thumb", "bath"], image: "assets/img/bath.webp" },
+    { id: "q57", lesson: "4", mode: "mc", prompt: "Which word starts with ch?", answer: "chair", options: ["shoes", "chair", "thumb"] },
+    { id: "q58", lesson: "4", mode: "mc", prompt: "Which word starts with sh?", answer: "shoes", options: ["shoes", "teacher", "thumb"] },
+    { id: "q59", lesson: "4", mode: "mc", prompt: "Which word starts with th?", answer: "thumb", options: ["fish", "chair", "thumb"] },
+    { id: "q60", lesson: "4", mode: "mc", prompt: "Which word ends with sh?", answer: "fish", options: ["bath", "fish", "teacher"] },
+    { id: "q61", lesson: "4", mode: "mc", prompt: "Which word ends with th?", answer: "bath", options: ["bath", "fish", "chair"] },
+    { id: "q62", lesson: "4", mode: "tf", prompt: "True or False: “teacher” has the sound ch.", answer: "True", image: "assets/img/teacher.webp" },
+    { id: "q63", lesson: "4", mode: "tf", prompt: "True or False: “fish” has the sound th.", answer: "False", image: "assets/img/fish.webp" },
+    { id: "q64", lesson: "4", mode: "tf", prompt: "True or False: “bath” ends with th.", answer: "True", image: "assets/img/bath.webp" },
+    { id: "q65", lesson: "4", mode: "blank", prompt: "Write the word.", answer: "chair", image: "assets/img/chair.webp", accept: ["chair"] },
+    { id: "q66", lesson: "4", mode: "blank", prompt: "Write the word.", answer: "fish", image: "assets/img/fish.webp", accept: ["fish"] },
+    { id: "q67", lesson: "4", mode: "blank", prompt: "Write the word.", answer: "bath", image: "assets/img/bath.webp", accept: ["bath"] },
+    { id: "q68", lesson: "4", mode: "scramble", prompt: "Put the words in order.", answer: "The fish is in the bath.", words: ["The", "fish", "is", "in", "the", "bath."] },
+    /* lesson 5 */
+    { id: "q69", lesson: "5", mode: "mc", prompt: "What is the child doing?", answer: "playing", options: ["playing", "crying", "sleeping"], image: "assets/img/act-play.webp" },
+    { id: "q70", lesson: "5", mode: "mc", prompt: "What is the child doing?", answer: "crying", options: ["laughing", "crying", "playing"], image: "assets/img/act-cry.webp" },
+    { id: "q71", lesson: "5", mode: "mc", prompt: "What is the child doing?", answer: "laughing", options: ["crying", "sleeping", "laughing"], image: "assets/img/act-laugh.webp" },
+    { id: "q72", lesson: "5", mode: "mc", prompt: "When I’m happy, I ___.", answer: "laugh", options: ["laugh", "cry", "am sad"], image: "assets/img/act-laugh.webp" },
+    { id: "q73", lesson: "5", mode: "mc", prompt: "When I am sad, who do I tell?", passage: "When I am sad, I cry by a tree. I tell my dad, and he hugs me.", answer: "my dad", options: ["my friend", "my dad", "my teacher"], hint: "I tell …" },
+    { id: "q74", lesson: "5", mode: "mc", prompt: "I am nervous. What do I say?", passage: "When I am nervous, I count one, two, three. I say, “I can do it!” Be brave, little me!", answer: "I can do it!", options: ["Good night!", "I’m hungry!", "I can do it!"], hint: "I say …" },
+    { id: "q75", lesson: "5", mode: "mc", prompt: "Which one is a happy thing?", answer: "smile", options: ["smile", "cry", "stamp"] },
+    { id: "q76", lesson: "5", mode: "tf", prompt: "True or False: Happy children jump and play.", passage: "When I am happy, I jump and I play. I laugh with my friends on a sunny day.", answer: "True", image: "assets/img/act-play.webp", hint: "When I am happy, …" },
+    { id: "q77", lesson: "5", mode: "mc", prompt: "When I am nervous, I count ___.", passage: "When I am nervous, I count one, two, three. I say, “I can do it!” Be brave, little me!", answer: "one, two, three", options: ["one, two, three", "one, two", "one to ten"], hint: "Read the first line." },
+    { id: "q78", lesson: "5", mode: "tf", prompt: "True or False: When I am sad, I laugh.", passage: "When I am sad, I cry by a tree. I tell my dad, and he hugs me.", answer: "False", image: "assets/img/act-cry.webp", hint: "When I am sad, …" },
+    { id: "q79", lesson: "5", mode: "tf", prompt: "True or False: It is OK to be sad.", passage: "Happy or sad, all feelings are OK. I smile at tomorrow, a brand new day.", answer: "True", hint: "all feelings …" },
+    { id: "q80", lesson: "5", mode: "blank", prompt: "When I’m sad, I ___. (khóc)", answer: "cry", image: "assets/img/act-cry.webp", accept: ["cry"] },
+    { id: "q81", lesson: "5", mode: "blank", prompt: "I’m happy. Look at my big ___! (nụ cười)", answer: "smile", image: "assets/img/act-smile.webp", accept: ["smile"] },
+    { id: "q82", lesson: "5", mode: "scramble", prompt: "Put the words in order.", answer: "I can do it!", words: ["I", "can", "do", "it!"] },
+    { id: "q83", lesson: "5", mode: "scramble", prompt: "Put the words in order.", answer: "When I’m happy, I play.", words: ["When", "I’m", "happy,", "I", "play."] },
+    /* lesson 6 */
+    { id: "q84", lesson: "6", mode: "mc", prompt: "Is he tired?", answer: "Yes, he is.", options: ["Yes, he is.", "Yes, she is.", "No, he isn’t."], image: "assets/img/tired.webp" },
+    { id: "q85", lesson: "6", mode: "mc", prompt: "Is she hot?", answer: "No, she isn’t.", options: ["Yes, she is.", "No, she isn’t.", "No, she aren’t."], image: "assets/img/cold.webp" },
+    { id: "q86", lesson: "6", mode: "mc", prompt: "Is he sad? No, he isn’t. He’s ___.", answer: "nervous", options: ["sad", "happy", "nervous"], image: "assets/img/nervous.webp" },
+    { id: "q87", lesson: "6", mode: "mc", prompt: "___ she thirsty?", answer: "Is", options: ["Is", "Are", "Am"], image: "assets/img/thirsty.webp" },
+    { id: "q88", lesson: "6", mode: "mc", prompt: "___ scared. (a boy)", answer: "He’s", options: ["She’s", "He’s", "They’re"], image: "assets/img/scared.webp" },
+    { id: "q89", lesson: "6", mode: "mc", prompt: "___ happy. (a girl)", answer: "She’s", options: ["He’s", "We’re", "She’s"], image: "assets/img/happy.webp" },
+    { id: "q90", lesson: "6", mode: "mc", prompt: "She is happy. = ___ happy.", answer: "She’s", options: ["She’s", "Shes’", "She’re"] },
+    { id: "q91", lesson: "6", mode: "mc", prompt: "You are brave! = ___ brave!", answer: "You’re", options: ["You’s", "You’re", "Your’e"] },
+    { id: "q92", lesson: "6", mode: "tf", prompt: "True or False: She’s cold.", answer: "True", image: "assets/img/cold.webp" },
+    { id: "q93", lesson: "6", mode: "tf", prompt: "True or False: He’s happy.", answer: "False", image: "assets/img/scared.webp" },
+    { id: "q94", lesson: "6", mode: "mc", prompt: "I ___ hungry.", answer: "am", options: ["am", "is", "are"], hint: "I’m = I am" },
+    { id: "q95", lesson: "6", mode: "mc", prompt: "Which is the same as “He’s cold”?", answer: "He is cold.", options: ["He is cold.", "He are cold.", "He am cold."], hint: "He’s = He + is" },
+    { id: "q96", lesson: "6", mode: "blank", prompt: "Write the long form: They’re = They _____", answer: "are", image: "assets/img/twins-happy.webp" },
+    { id: "q97", lesson: "6", mode: "blank", prompt: "Is he angry? No, he _____.", answer: "isn’t", accept: ["isn’t", "isn't", "is not"], image: "assets/img/tired.webp" },
+    { id: "q98", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "Is she sad?", words: ["Is", "she", "sad?"] },
+    { id: "q99", lesson: "6", mode: "scramble", prompt: "Put the words in order.", answer: "No, he isn’t.", words: ["No,", "he", "isn’t."] },
+    { id: "q117", lesson: "6", mode: "mc", prompt: "He wants to sleep. How does he feel?", answer: "He’s tired.", options: ["He’s tired.", "He’s hungry.", "He’s cold."], hint: "to sleep = ngủ" },
+    /* lesson 7 */
+    { id: "q100", lesson: "7", mode: "mc", prompt: "How much is there?", answer: "a whole", options: ["a whole", "a half", "a third"], image: "assets/img/frac-whole.webp" },
+    { id: "q101", lesson: "7", mode: "mc", prompt: "How much is there?", answer: "a half", options: ["a quarter", "a half", "a whole"], image: "assets/img/frac-half.webp" },
+    { id: "q102", lesson: "7", mode: "mc", prompt: "How much is there?", answer: "a third", options: ["a quarter", "a half", "a third"], image: "assets/img/frac-third.webp" },
+    { id: "q103", lesson: "7", mode: "mc", prompt: "How much is there?", answer: "a quarter", options: ["a quarter", "a third", "a half"], image: "assets/img/frac-quarter.webp" },
+    { id: "q104", lesson: "7", mode: "mc", prompt: "How much is there?", answer: "three quarters", options: ["a quarter", "three quarters", "a half"], image: "assets/img/frac-three.webp" },
+    { id: "q105", lesson: "7", mode: "mc", prompt: "How many halves are in a whole?", answer: "two", options: ["two", "three", "four"], image: "assets/img/shape-circle-2.webp" },
+    { id: "q106", lesson: "7", mode: "mc", prompt: "How many quarters are in a whole?", answer: "four", options: ["two", "three", "four"], image: "assets/img/shape-circle-4.webp" },
+    { id: "q107", lesson: "7", mode: "mc", prompt: "Three equal parts. Each part is ___.", answer: "a third", options: ["a half", "a third", "a quarter"], image: "assets/img/shape-rectangle-3.webp" },
+    { id: "q108", lesson: "7", mode: "mc", prompt: "One cake, four children. Cut it into ___.", answer: "quarters", options: ["halves", "thirds", "quarters"], image: "assets/img/shape-square-4.webp" },
+    { id: "q109", lesson: "7", mode: "tf", prompt: "True or False: This circle is in two halves.", answer: "True", image: "assets/img/shape-circle-2.webp" },
+    { id: "q110", lesson: "7", mode: "tf", prompt: "True or False: This square is in thirds.", answer: "False", image: "assets/img/shape-square-4.webp" },
+    { id: "q111", lesson: "7", mode: "tf", prompt: "True or False: This rectangle is in thirds.", answer: "True", image: "assets/img/shape-rectangle-3.webp" },
+    { id: "q112", lesson: "7", mode: "mc", prompt: "Which is bigger?", answer: "a half", options: ["a half", "a quarter", "a third"], hint: "Cut a cake in two, or in four?" },
+    { id: "q113", lesson: "7", mode: "blank", prompt: "Two equal parts are two ___. (một nửa → nhiều)", answer: "halves", image: "assets/img/shape-square-2.webp", accept: ["halves"], hint: "one half, two …" },
+    { id: "q114", lesson: "7", mode: "blank", prompt: "Four equal parts are four ___. (phần tư)", answer: "quarters", image: "assets/img/shape-circle-4.webp", accept: ["quarters"], hint: "one quarter, four …" },
+    { id: "q115", lesson: "7", mode: "scramble", prompt: "Put the words in order.", answer: "Each part is a half.", words: ["Each", "part", "is", "a", "half."] },
+    { id: "q116", lesson: "7", mode: "scramble", prompt: "Put the words in order.", answer: "Cut the cake into quarters.", words: ["Cut", "the", "cake", "into", "quarters."] },
+  ];
 
   window.PEA_UNIT = {
     meta: { id: "ff2-unit2-happy-camp", title: "Happy Camp", titleWords: ["Happy", "Camp"], course: "Family and Friends 2, Unit 2" },
@@ -471,6 +517,6 @@
       how: "Answer right to add a log.", howVi: "Trả lời đúng để thêm một khúc củi.",
       finish: "Light the fire", cheerAll: "Hooray!", cheerSome: "Good work!",
     },
-    questions,
+    questions: QUESTIONS,
   };
 })();

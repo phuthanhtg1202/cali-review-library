@@ -376,3 +376,6 @@ p { margin: 0; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* the text a question needs, shown above it */
+.q blockquote{margin:0 0 10px;padding:10px 14px;border-left:4px solid currentColor;border-radius:8px;font-size:18px;line-height:1.5}

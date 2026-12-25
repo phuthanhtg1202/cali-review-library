@@ -362,119 +362,108 @@
     },
   ];
 
-  /* ---------- questions ---------- */
-  const Q = [];
-  const add = (mode, id, lesson, prompt, answer, extra = {}) => Q.push({ id, lesson, mode, prompt, answer, ...extra });
-  const mc = (id, l, prompt, options, extra) => add("mc", id, l, prompt, options[0], { options, ...extra });
-  const tf = (id, l, s, truth, extra) => add("tf", id, l, `True or False: ${s}`, truth ? "True" : "False", extra);
-  const blank = (id, l, prompt, answer, extra) => add("blank", id, l, prompt, answer, extra);
-  const scramble = (id, l, answer, extra) => add("scramble", id, l, "Put the words in order.", answer, { words: answer.split(" "), ...extra });
-
-  /* Lesson 1 */
-  mc("l1-01", "1", "Who is this?", ["a dentist", "a builder", "a vet"], { image: img("dentist"), hint: "This person looks at your teeth." });
-  mc("l1-02", "1", "Who is this?", ["a mechanic", "an author", "a secretary"], { image: img("mechanic"), hint: "This person fixes cars." });
-  mc("l1-03", "1", "Who helps sick animals?", ["a vet", "a boss", "a receptionist"], { image: img("vet") });
-  mc("l1-04", "1", "Who writes books?", ["an author", "a builder", "a mechanic"], { image: img("author") });
-  mc("l1-05", "1", "Who writes for a newspaper?", ["a journalist", "a dentist", "a vet"], { image: img("journalist") });
-  mc("l1-06", "1", "Where does Mom work?", ["in an office", "in a garage", "in a zoo"], { image: img("office") });
-  mc("l1-07", "1", "Who says hello at the front desk?", ["a receptionist", "a builder", "an author"], { image: img("receptionist") });
-  tf("l1-08", "1", "A builder builds houses.", true, { image: img("builder") });
-  tf("l1-09", "1", "In the story, Mom’s story is on the front page.", true, { image: img("story-1") });
-  tf("l1-10", "1", "In the story, it was sunny when the newspaper came.", false, { image: img("story-3"), hint: "Look at the wet newspaper." });
-  mc("l1-11", "1", "In the story, who gave Dad a newspaper?", ["a builder", "a vet", "the boss"], { image: img("story-4") });
-  mc("l1-12", "1", "What does Ollie say at the end of the story?", ["Good news at last!", "Bad news!", "Don’t worry."], { image: img("story-6") });
-  blank("l1-13", "1", "Grandma is an ______. She writes books.", "author", { image: img("author") });
-  mc("l1-14", "1", "Choose the right one.", ["He’s an author.", "He’s a author.", "He an author."]);
-  scramble("l1-15", "1", "Good news! Your story is on the front page.", { image: img("good-news") });
-
-  /* Lesson 2 */
-  mc("l2-01", "2", "Mom ___ writing a story.", ["was", "were", "are"], { image: img("was-writing") });
-  mc("l2-02", "2", "Ruby and Ollie ___ playing in the garden.", ["were", "was", "is"], { image: img("were-playing") });
-  mc("l2-03", "2", "Dad was ___ a car when the phone rang.", ["fixing", "fix", "fixed"], { image: img("was-fixing") });
-  mc("l2-04", "2", "Mom was writing when the phone ___.", ["rang", "ringing", "ring"], { image: img("phone-rang") });
-  mc("l2-05", "2", "It was raining when the newspaper ___.", ["came", "coming", "come"], { image: img("started-rain") });
-  mc("l2-06", "2", "What ___ you doing when the boss called?", ["were", "was", "did"], { image: img("boss-called") });
-  mc("l2-07", "2", "What was Dad doing when the phone rang?", ["He was fixing a car.", "He fixes a car.", "He fix a car."], { image: img("was-fixing") });
-  tf("l2-08", "2", "“I were reading” is right.", false, { hint: "I → was" });
-  tf("l2-09", "2", "The past of ring is rang.", true);
-  blank("l2-10", "2", "They were ______ (play) when it started to rain.", "playing", { image: img("were-playing") });
-  blank("l2-11", "2", "The boss ______ (call) when Mom was writing.", "called", { image: img("boss-called") });
-  blank("l2-12", "2", "I ______ (be) eating dinner when you called.", "was");
-  scramble("l2-13", "2", "Mom was writing when the phone rang.", { image: img("phone-rang") });
-  scramble("l2-14", "2", "What were you doing yesterday?");
-
-  /* Lesson 3 */
-  mc("l3-01", "3", "Look! The bus is over ___.", ["there", "their", "they’re"], { image: img("over-there") });
-  mc("l3-02", "3", "The children are tired, but ___ happy.", ["they’re", "their", "there"], { image: img("theyre-happy") });
-  mc("l3-03", "3", "These are ___ bags.", ["their", "there", "they’re"], { image: img("their-bags") });
-  mc("l3-04", "3", "___ dog is brown.", ["Their", "There", "They’re"], { image: img("their-dog") });
-  mc("l3-05", "3", "___ almost there!", ["They’re", "Their", "There"], { image: img("almost-there") });
-  mc("l3-06", "3", "What is they’re short for?", ["they are", "there is", "they were"]);
-  tf("l3-07", "3", "there, their and they’re sound the same.", true);
-  tf("l3-08", "3", "their tells us where something is.", false, { hint: "their = it belongs to them." });
-  tf("l3-09", "3", "“They’re walking up the hill.” is right.", true, { image: img("almost-there") });
-  blank("l3-10", "3", "They are happy. = ______ happy.", "They’re", { accept: ["They’re", "They're", "they're", "they’re"] });
-  mc("l3-11", "3", "Which sentence is right?", ["Their bus is over there.", "There bus is over their.", "They’re bus is over there."]);
-  scramble("l3-12", "3", "They’re carrying their bags.", { image: img("their-bags") });
-  mc("l3-13", "3", "What is the name of the song in this lesson?", ["They’re almost there!", "Good news, bad news", "Three Wishes"]);
-
-  /* Lesson 4 */
-  mc("l4-01", "4", "Which word goes with this picture?", ["sea", "see"], { image: img("sea") });
-  mc("l4-02", "4", "Which word goes with this picture?", ["hear", "here"], { image: img("hear") });
-  mc("l4-03", "4", "I can ___ a boat on the sea.", ["see", "sea"], { image: img("see") });
-  mc("l4-04", "4", "___ is my hat?", ["Where", "Wear"], { image: img("where") });
-  mc("l4-05", "4", "I ___ a hat in the sun.", ["wear", "where"], { image: img("wear") });
-  mc("l4-06", "4", "Please ___ your name.", ["write", "right"], { image: img("write") });
-  mc("l4-07", "4", "That’s ___! Well done!", ["right", "write"], { image: img("right") });
-  mc("l4-08", "4", "Come ___, please.", ["here", "hear"], { image: img("here") });
-  tf("l4-09", "4", "see and sea sound the same.", true);
-  tf("l4-10", "4", "see and sea mean the same.", false, { hint: "see: nhìn · sea: biển" });
-  blank("l4-11", "4", "I can h _ _ r the birds.", "hear", { image: img("hear"), hint: "Use your ears." });
-  mc("l4-12", "4", "Which word sounds the same as right?", ["write", "white", "light"]);
-  mc("l4-13", "4", "Which word sounds the same as here?", ["hear", "her", "hair"]);
-
-  /* Lesson 5 */
-  mc("l5-01", "5", "Where did the fisherman live?", ["in a little cottage by the sea", "in a big castle", "in a city office"], { image: img("cottage") });
-  mc("l5-02", "5", "What did he catch in his net?", ["a magic fish", "a sausage", "a boat"], { image: img("magic-fish") });
-  mc("l5-03", "5", "How many wishes could they have?", ["three", "one", "five"], { image: img("wish") });
-  mc("l5-04", "5", "What was Ann doing when she made a wish?", ["She was cooking dinner.", "She was fishing.", "She was sleeping."], { image: img("sausage") });
-  mc("l5-05", "5", "What did Ann wish for?", ["a big sausage", "a new cottage", "a lot of gold"], { image: img("sausage") });
-  mc("l5-06", "5", "Why was the fisherman angry?", ["It was a silly wish.", "The fish was big.", "Dinner was late."], { image: img("angry") });
-  mc("l5-07", "5", "Where was the sausage after the second wish?", ["on Ann’s nose", "in the sea", "in the net"], { image: img("nose") });
-  tf("l5-08", "5", "The magic fish could talk.", true, { image: img("magic-fish") });
-  tf("l5-09", "5", "They had a lot of gold at the end.", false, { image: img("dinner") });
-  tf("l5-10", "5", "They ate the sausage for dinner.", true, { image: img("dinner") });
-  blank("l5-11", "5", "The fisherman was fishing ______ he caught a magic fish.", "when", { image: img("fisherman") });
-  scramble("l5-12", "5", "I wish I had a big sausage!", { image: img("sausage") });
-  mc("l5-13", "5", "What is the last wish?", ["The sausage is on the plate again.", "A big house.", "A new boat."], { image: img("crying") });
-
-  /* Lesson 6 */
-  mc("l6-01", "6", "What does Ruby wish for?", ["to fly", "a puppy", "a new bike"], { image: img("wish-fly") });
-  mc("l6-02", "6", "What does Ollie wish for?", ["a puppy", "snow", "to fly"], { image: img("wish-puppy") });
-  mc("l6-03", "6", "What does Grandma wish for?", ["snow at Christmas", "a new bike", "a puppy"], { image: img("wish-snow") });
-  mc("l6-04", "6", "Why does Dad want a new bike?", ["His old bike is broken.", "He wants to fly.", "He likes snow."], { image: img("wish-bike") });
-  mc("l6-05", "6", "Which one is right?", ["“I’m hungry,” said Ann.", "“I’m hungry, said Ann.", "I’m hungry,” said Ann."], { image: img("speech-marks") });
-  mc("l6-06", "6", "Which one is right?", ["“Where’s my fish?” asked Tom.", "“Where’s my fish” asked Tom?", "Where’s my fish? asked Tom."], { image: img("question-mark") });
-  mc("l6-07", "6", "“Help!” ___ Ann. She was very scared.", ["shouted", "asked", "wished"], { image: img("exclamation-mark") });
-  mc("l6-08", "6", "“Can you help me?” ___ the boy.", ["asked", "shouted", "wished"], { image: img("asked"), hint: "It’s a question." });
-  tf("l6-09", "6", "The comma goes inside the speech marks: “I’m hungry,” said Ann.", true);
-  tf("l6-10", "6", "We use asked after a question.", true);
-  mc("l6-11", "6", "What is this mark: ?", ["a question mark", "a comma", "an exclamation mark"], { image: img("question-mark") });
-  blank("l6-12", "6", "“Good morning,” ______ the fish. (say)", "said", { image: img("said") });
-  mc("l6-13", "6", "Which is a good ending for “Three Wishes”?", ["They ate the sausage and laughed.", "Once there was a poor fisherman.", "He caught a fish in his net."], { image: img("ending") });
-
-  /* mixed */
-  mc("mx-01", "mix", "Who fixes cars?", ["a mechanic", "a dentist", "a secretary"]);
-  mc("mx-02", "mix", "She was cooking when the phone ___.", ["rang", "ringing", "was ring"]);
-  mc("mx-03", "mix", "___ dog is running over ___.", ["Their · there", "There · their", "They’re · their"]);
-  mc("mx-04", "mix", "I ___ a hat when I go to the beach.", ["wear", "where"]);
-  tf("mx-05", "mix", "The fisherman’s wife wished for a sausage.", true);
-  mc("mx-06", "mix", "What were you doing when it started to rain?", ["I was reading.", "I am read.", "I reading."]);
-  mc("mx-07", "mix", "Which word sounds the same as sea?", ["see", "say", "she"]);
-  mc("mx-08", "mix", "“What’s your job?” ___ Ruby.", ["asked", "shouted", "wished"]);
-
   const collectIds = [["1", 0], ["1", 2], ["1", 3], ["1", 4], ["1", 6], ["1", 8], ["1", 9], ["2", 3], ["3", 3], ["4", 1], ["5", 2], ["5", 5]];
   const L = (id) => lessons.find((x) => x.id === id);
+
+  /* ---------- questions: one per line. Any question about a reading or a story carries its text in `passage` ---------- */
+  const QUESTIONS = [
+    /* lesson 1 */
+    { id: "l1-01", lesson: "1", mode: "mc", prompt: "Who is this?", answer: "a dentist", options: ["a dentist", "a builder", "a vet"], image: "assets/img/dentist.webp", hint: "This person looks at your teeth." },
+    { id: "l1-02", lesson: "1", mode: "mc", prompt: "Who is this?", answer: "a mechanic", options: ["a mechanic", "an author", "a secretary"], image: "assets/img/mechanic.webp", hint: "This person fixes cars." },
+    { id: "l1-03", lesson: "1", mode: "mc", prompt: "Who helps sick animals?", answer: "a vet", options: ["a vet", "a boss", "a receptionist"], image: "assets/img/vet.webp" },
+    { id: "l1-04", lesson: "1", mode: "mc", prompt: "Who writes books?", answer: "an author", options: ["an author", "a builder", "a mechanic"], image: "assets/img/author.webp" },
+    { id: "l1-05", lesson: "1", mode: "mc", prompt: "Who writes for a newspaper?", answer: "a journalist", options: ["a journalist", "a dentist", "a vet"], image: "assets/img/journalist.webp" },
+    { id: "l1-06", lesson: "1", mode: "mc", prompt: "Where does the secretary work?", answer: "in an office", options: ["in an office", "in a garage", "in the sea"], image: "assets/img/office.webp" },
+    { id: "l1-07", lesson: "1", mode: "mc", prompt: "Who says hello at the front desk?", answer: "a receptionist", options: ["a receptionist", "a builder", "an author"], image: "assets/img/receptionist.webp" },
+    { id: "l1-08", lesson: "1", mode: "mc", prompt: "Who builds houses?", answer: "a builder", options: ["a builder", "a dentist", "a journalist"], image: "assets/img/builder.webp" },
+    { id: "l1-09", lesson: "1", mode: "mc", prompt: "What is Mom’s story about?", passage: "Boss: Good news! Your story about the zoo vet is on the front page tomorrow. Mom: Wow! Thank you!", answer: "the zoo vet", options: ["the zoo vet", "a magic fish", "a car"], hint: "Read what the boss says." },
+    { id: "l1-10", lesson: "1", mode: "mc", prompt: "Why is the newspaper wet?", passage: "Ollie: Bad news! It was raining when the newspaper came. Ruby: Oh no! It’s all wet.", answer: "It was raining.", options: ["It was raining.", "It fell in the sea.", "The dog took it."], hint: "Read what Ollie says." },
+    { id: "l1-11", lesson: "1", mode: "mc", prompt: "Who gave Dad a newspaper?", passage: "Dad: Don’t worry. I was fixing a car when a builder gave me his newspaper. Ollie: Hooray!", answer: "a builder", options: ["a builder", "a vet", "the boss"], hint: "Read what Dad says." },
+    { id: "l1-12", lesson: "1", mode: "mc", prompt: "What does Grandma think of the story?", passage: "Grandma: I’m an author, and I think it’s a very good story! Ollie: Good news at last!", answer: "It’s very good.", options: ["It’s very good.", "It’s too long.", "It’s bad news."], hint: "I think …" },
+    { id: "l1-13", lesson: "1", mode: "blank", prompt: "She writes books. She’s an ___. (nhà văn)", answer: "author", image: "assets/img/author.webp", accept: ["author"] },
+    { id: "l1-14", lesson: "1", mode: "mc", prompt: "Choose the right one.", answer: "He’s an author.", options: ["He’s an author.", "He’s a author.", "He an author."] },
+    { id: "l1-15", lesson: "1", mode: "scramble", prompt: "Put the words in order.", answer: "Good news! Your story is on the front page.", words: ["Good", "news!", "Your", "story", "is", "on", "the", "front", "page."], image: "assets/img/good-news.webp" },
+    /* lesson 2 */
+    { id: "l2-01", lesson: "2", mode: "mc", prompt: "Mom ___ writing a story.", answer: "was", options: ["was", "were", "are"], image: "assets/img/was-writing.webp" },
+    { id: "l2-02", lesson: "2", mode: "mc", prompt: "Ruby and Ollie ___ playing in the garden.", answer: "were", options: ["were", "was", "is"], image: "assets/img/were-playing.webp" },
+    { id: "l2-03", lesson: "2", mode: "mc", prompt: "Dad was ___ a car when the phone rang.", answer: "fixing", options: ["fixing", "fix", "fixed"], image: "assets/img/was-fixing.webp" },
+    { id: "l2-04", lesson: "2", mode: "mc", prompt: "Mom was writing when the phone ___.", answer: "rang", options: ["rang", "ringing", "ring"], image: "assets/img/phone-rang.webp" },
+    { id: "l2-05", lesson: "2", mode: "mc", prompt: "It was raining when the newspaper ___.", answer: "came", options: ["came", "coming", "come"], image: "assets/img/started-rain.webp" },
+    { id: "l2-06", lesson: "2", mode: "mc", prompt: "What ___ you doing when the boss called?", answer: "were", options: ["were", "was", "did"], image: "assets/img/boss-called.webp" },
+    { id: "l2-07", lesson: "2", mode: "mc", prompt: "What was Dad doing when the phone rang?", answer: "He was fixing a car.", options: ["He was fixing a car.", "He fixes a car.", "He fix a car."], image: "assets/img/was-fixing.webp" },
+    { id: "l2-08", lesson: "2", mode: "mc", prompt: "Which one is right?", answer: "I was reading.", options: ["I was reading.", "I were reading.", "I was read."], hint: "I → was" },
+    { id: "l2-09", lesson: "2", mode: "mc", prompt: "I was eating when my phone ___.", answer: "rang", options: ["rang", "ringed", "rings"], image: "assets/img/phone-rang.webp" },
+    { id: "l2-10", lesson: "2", mode: "blank", prompt: "They were ______ (play) when it started to rain.", answer: "playing", image: "assets/img/were-playing.webp" },
+    { id: "l2-11", lesson: "2", mode: "blank", prompt: "The boss ______ (call) when Mom was writing.", answer: "called", image: "assets/img/boss-called.webp" },
+    { id: "l2-12", lesson: "2", mode: "blank", prompt: "I ______ (be) eating dinner when you called.", answer: "was" },
+    { id: "l2-13", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "Mom was writing when the phone rang.", words: ["Mom", "was", "writing", "when", "the", "phone", "rang."], image: "assets/img/phone-rang.webp" },
+    { id: "l2-14", lesson: "2", mode: "scramble", prompt: "Put the words in order.", answer: "What were you doing yesterday?", words: ["What", "were", "you", "doing", "yesterday?"] },
+    /* lesson 3 */
+    { id: "l3-01", lesson: "3", mode: "mc", prompt: "Look! The bus is over ___.", answer: "there", options: ["there", "their", "they’re"], image: "assets/img/over-there.webp" },
+    { id: "l3-02", lesson: "3", mode: "mc", prompt: "The children are tired, but ___ happy.", answer: "they’re", options: ["they’re", "their", "there"], image: "assets/img/theyre-happy.webp" },
+    { id: "l3-03", lesson: "3", mode: "mc", prompt: "These are ___ bags.", answer: "their", options: ["their", "there", "they’re"], image: "assets/img/their-bags.webp" },
+    { id: "l3-04", lesson: "3", mode: "mc", prompt: "___ dog is brown.", answer: "Their", options: ["Their", "There", "They’re"], image: "assets/img/their-dog.webp" },
+    { id: "l3-05", lesson: "3", mode: "mc", prompt: "___ almost there!", answer: "They’re", options: ["They’re", "Their", "There"], image: "assets/img/almost-there.webp" },
+    { id: "l3-06", lesson: "3", mode: "mc", prompt: "___ my friends.", answer: "They’re", options: ["They’re", "There", "Their"], hint: "They are" },
+    { id: "l3-07", lesson: "3", mode: "mc", prompt: "Which word sounds the same as “there”?", answer: "their", options: ["their", "then", "three"] },
+    { id: "l3-08", lesson: "3", mode: "mc", prompt: "The children have a bus. It’s ___ bus.", answer: "their", options: ["their", "there", "they’re"], hint: "Whose bus?" },
+    { id: "l3-09", lesson: "3", mode: "mc", prompt: "Which one is right?", answer: "They’re walking up the hill.", options: ["They’re walking up the hill.", "Their walking up the hill.", "There walking up the hill."], image: "assets/img/almost-there.webp", hint: "They are" },
+    { id: "l3-10", lesson: "3", mode: "blank", prompt: "Write the short form. They are happy. ___ happy.", answer: "They’re", accept: ["They’re", "They're"], image: "assets/img/theyre-happy.webp" },
+    { id: "l3-11", lesson: "3", mode: "mc", prompt: "Which sentence is right?", answer: "Their bus is over there.", options: ["Their bus is over there.", "There bus is over their.", "They’re bus is over there."] },
+    { id: "l3-12", lesson: "3", mode: "scramble", prompt: "Put the words in order.", answer: "They’re carrying their bags.", words: ["They’re", "carrying", "their", "bags."], image: "assets/img/their-bags.webp" },
+    { id: "l3-13", lesson: "3", mode: "mc", prompt: "What are the children carrying?", passage: "They’re carrying their bags up the hill. They’re almost at the top! Their dog is running in front.", answer: "their bags", options: ["their bags", "their dog", "their hats"], hint: "Read the first sentence." },
+    /* lesson 4 */
+    { id: "l4-01", lesson: "4", mode: "mc", prompt: "Which word goes with this picture?", answer: "sea", options: ["sea", "see"], image: "assets/img/sea.webp" },
+    { id: "l4-02", lesson: "4", mode: "mc", prompt: "Which word goes with this picture?", answer: "hear", options: ["hear", "here"], image: "assets/img/hear.webp" },
+    { id: "l4-03", lesson: "4", mode: "mc", prompt: "I can ___ a boat on the sea.", answer: "see", options: ["see", "sea"], image: "assets/img/see.webp" },
+    { id: "l4-04", lesson: "4", mode: "mc", prompt: "___ is my hat?", answer: "Where", options: ["Where", "Wear"], image: "assets/img/where.webp" },
+    { id: "l4-05", lesson: "4", mode: "mc", prompt: "I ___ a hat in the sun.", answer: "wear", options: ["wear", "where"], image: "assets/img/wear.webp" },
+    { id: "l4-06", lesson: "4", mode: "mc", prompt: "Please ___ your name.", answer: "write", options: ["write", "right"], image: "assets/img/write.webp" },
+    { id: "l4-07", lesson: "4", mode: "mc", prompt: "That’s ___! Well done!", answer: "right", options: ["right", "write"], image: "assets/img/right.webp" },
+    { id: "l4-08", lesson: "4", mode: "mc", prompt: "Come ___, please.", answer: "here", options: ["here", "hear"], image: "assets/img/here.webp" },
+    { id: "l4-09", lesson: "4", mode: "mc", prompt: "Which word sounds the same as “sea”?", answer: "see", options: ["see", "say", "she"], image: "assets/img/sea.webp" },
+    { id: "l4-10", lesson: "4", mode: "mc", prompt: "I swim in the ___. I ___ a big fish.", answer: "sea, see", options: ["sea, see", "see, sea", "sea, sea"] },
+    { id: "l4-11", lesson: "4", mode: "blank", prompt: "I listen. I can ___ the birds. (nghe thấy)", answer: "hear", image: "assets/img/hear.webp", accept: ["hear"] },
+    { id: "l4-12", lesson: "4", mode: "mc", prompt: "Which word sounds the same as right?", answer: "write", options: ["write", "white", "light"] },
+    { id: "l4-13", lesson: "4", mode: "mc", prompt: "Which word sounds the same as here?", answer: "hear", options: ["hear", "her", "hair"] },
+    /* lesson 5 */
+    { id: "l5-01", lesson: "5", mode: "mc", prompt: "Where did the fisherman live?", passage: "Once there was a poor fisherman. He lived in a little cottage by the sea with his wife, Ann.", answer: "in a little cottage by the sea", options: ["in a little cottage by the sea", "in a big castle", "in a city office"] },
+    { id: "l5-02", lesson: "5", mode: "mc", prompt: "What did he catch in his net?", passage: "One day he was fishing when he caught a magic fish in his net. “Let me go,” said the fish, “and you can have three wishes.”", answer: "a magic fish", options: ["a magic fish", "a sausage", "a boat"] },
+    { id: "l5-03", lesson: "5", mode: "mc", prompt: "How many wishes could they have?", passage: "One day he was fishing when he caught a magic fish in his net. “Let me go,” said the fish, “and you can have three wishes.”", answer: "three", options: ["three", "one", "five"] },
+    { id: "l5-04", lesson: "5", mode: "mc", prompt: "What was Ann doing when she made a wish?", passage: "The fisherman went home and told Ann. She was cooking dinner when she said, “I’m hungry. I wish I had a big sausage!” A big sausage came on her plate.", answer: "She was cooking dinner.", options: ["She was cooking dinner.", "She was fishing.", "She was sleeping."] },
+    { id: "l5-05", lesson: "5", mode: "mc", prompt: "What did Ann wish for?", passage: "The fisherman went home and told Ann. She was cooking dinner when she said, “I’m hungry. I wish I had a big sausage!” A big sausage came on her plate.", answer: "a big sausage", options: ["a big sausage", "a magic fish", "a new cottage"], hint: "I wish I had …" },
+    { id: "l5-06", lesson: "5", mode: "mc", prompt: "Why was the fisherman angry?", passage: "The fisherman went home and told Ann. She was cooking dinner when she said, “I’m hungry. I wish I had a big sausage!” A big sausage came on her plate. The fisherman was angry. “That was a silly wish!” he shouted. “I wish the sausage was on your nose!” And it was!", answer: "Ann’s wish was silly.", options: ["Ann’s wish was silly.", "The fish was big.", "Dinner was late."], hint: "Read what he shouted." },
+    { id: "l5-07", lesson: "5", mode: "mc", prompt: "Where was the sausage after the second wish?", passage: "The fisherman was angry. “That was a silly wish!” he shouted. “I wish the sausage was on your nose!” And it was!", answer: "on Ann’s nose", options: ["on Ann’s nose", "in the sea", "in the net"] },
+    { id: "l5-08", lesson: "5", mode: "mc", prompt: "What did the fish say?", passage: "One day he was fishing when he caught a magic fish in his net. “Let me go,” said the fish, “and you can have three wishes.”", answer: "“Let me go.”", options: ["“Let me go.”", "“I’m hungry.”", "“Come here.”"], hint: "Look for “ ”." },
+    { id: "l5-09", lesson: "5", mode: "mc", prompt: "How did they feel at the end?", passage: "The sausage came off her nose. They had no more wishes, but they ate the sausage for dinner and they were happy.", answer: "happy", options: ["happy", "angry", "scared"], hint: "Read the last word." },
+    { id: "l5-10", lesson: "5", mode: "mc", prompt: "What did they have for dinner?", passage: "The sausage came off her nose. They had no more wishes, but they ate the sausage for dinner and they were happy.", answer: "the sausage", options: ["the sausage", "the magic fish", "nothing"], hint: "Read the last sentence." },
+    { id: "l5-11", lesson: "5", mode: "blank", prompt: "He was fishing ___ he caught a magic fish. (khi)", answer: "when", image: "assets/img/fisherman.webp", accept: ["when"] },
+    { id: "l5-12", lesson: "5", mode: "scramble", prompt: "Put the words in order.", answer: "I wish I had a big sausage!", words: ["I", "wish", "I", "had", "a", "big", "sausage!"], image: "assets/img/sausage.webp" },
+    { id: "l5-13", lesson: "5", mode: "mc", prompt: "What is the last wish?", passage: "The fisherman was angry. “That was a silly wish!” he shouted. “I wish the sausage was on your nose!” And it was! Ann was crying. They had one more wish. “I wish the sausage was on the plate again,” said the fisherman.", answer: "The sausage is on the plate again.", options: ["The sausage is on the plate again.", "Ann has a big sausage.", "They have a new boat."], hint: "Read what the fisherman says." },
+    /* lesson 6 */
+    { id: "l6-01", lesson: "6", mode: "mc", prompt: "What does Ruby wish for?", passage: "Ruby: I wish I could fly. I want to fly over the sea!", answer: "to fly", options: ["to fly", "a puppy", "a new bike"] },
+    { id: "l6-02", lesson: "6", mode: "mc", prompt: "What does Ollie wish for?", passage: "Ollie: I wish I had a puppy. A little brown puppy.", answer: "a puppy", options: ["a puppy", "snow", "to fly"] },
+    { id: "l6-03", lesson: "6", mode: "mc", prompt: "What does Grandma wish for?", passage: "Grandma: I wish it would snow at Christmas. I love snow.", answer: "snow at Christmas", options: ["snow at Christmas", "a new bike", "a puppy"] },
+    { id: "l6-04", lesson: "6", mode: "mc", prompt: "Why does Dad want a new bike?", passage: "Dad: My old bike is broken. I wish I had a new bike!", answer: "His old bike is broken.", options: ["His old bike is broken.", "He wants to fly.", "He likes snow."] },
+    { id: "l6-05", lesson: "6", mode: "mc", prompt: "Which one is right?", answer: "“I’m hungry,” said Ann.", options: ["“I’m hungry,” said Ann.", "“I’m hungry, said Ann.", "I’m hungry,” said Ann."], image: "assets/img/speech-marks.webp", hint: "One “ and one ”." },
+    { id: "l6-06", lesson: "6", mode: "mc", prompt: "Which one is right?", answer: "“Where’s my fish?” asked Tom.", options: ["“Where’s my fish?” asked Tom.", "“Where’s my fish” asked Tom?", "Where’s my fish? asked Tom."], image: "assets/img/question-mark.webp" },
+    { id: "l6-07", lesson: "6", mode: "mc", prompt: "“Help!” ___ Ann. She was very scared.", answer: "shouted", options: ["shouted", "asked", "wished"], image: "assets/img/exclamation-mark.webp" },
+    { id: "l6-08", lesson: "6", mode: "mc", prompt: "“Can you help me?” ___ the boy.", answer: "asked", options: ["asked", "shouted", "wished"], image: "assets/img/asked.webp", hint: "It’s a question." },
+    { id: "l6-09", lesson: "6", mode: "mc", prompt: "Which one is right?", answer: "“I’m tired,” said Dad.", options: ["“I’m tired,” said Dad.", "“I’m tired”, said Dad.", "“I’m tired” said, Dad."], hint: "The comma goes inside." },
+    { id: "l6-10", lesson: "6", mode: "mc", prompt: "“What’s your name?” ___ the teacher.", answer: "asked", options: ["asked", "shouted", "wished"], hint: "It’s a question." },
+    { id: "l6-11", lesson: "6", mode: "mc", prompt: "Which mark goes at the end? “Where are you going”", answer: "?", options: ["?", ",", "!"], image: "assets/img/question-mark.webp" },
+    { id: "l6-12", lesson: "6", mode: "blank", prompt: "“Good morning,” ______ the fish. (say)", answer: "said", image: "assets/img/said.webp" },
+    { id: "l6-13", lesson: "6", mode: "mc", prompt: "Which is a good ending for a story?", answer: "They ate dinner and they were all happy.", options: ["They ate dinner and they were all happy.", "Once there was a poor fisherman.", "One day he caught a fish."], image: "assets/img/ending.webp" },
+    /* mixed */
+    { id: "mx-01", lesson: "mix", mode: "mc", prompt: "Who fixes cars?", answer: "a mechanic", options: ["a mechanic", "a dentist", "a secretary"] },
+    { id: "mx-02", lesson: "mix", mode: "mc", prompt: "She was cooking when the phone ___.", answer: "rang", options: ["rang", "ringing", "was ring"] },
+    { id: "mx-03", lesson: "mix", mode: "mc", prompt: "___ dog is running over ___.", answer: "Their · there", options: ["Their · there", "There · their", "They’re · their"] },
+    { id: "mx-04", lesson: "mix", mode: "mc", prompt: "I ___ a hat when I go to the beach.", answer: "wear", options: ["wear", "where"] },
+    { id: "mx-05", lesson: "mix", mode: "mc", prompt: "Who wished for a big sausage?", passage: "The fisherman went home and told Ann. She was cooking dinner when she said, “I’m hungry. I wish I had a big sausage!” A big sausage came on her plate.", answer: "Ann", options: ["Ann", "the fisherman", "the fish"], hint: "Read the text again." },
+    { id: "mx-06", lesson: "mix", mode: "mc", prompt: "What were you doing when it started to rain?", answer: "I was reading.", options: ["I was reading.", "I am read.", "I reading."] },
+    { id: "mx-07", lesson: "mix", mode: "mc", prompt: "Which word sounds the same as “where”?", answer: "wear", options: ["wear", "were", "here"] },
+    { id: "mx-08", lesson: "mix", mode: "mc", prompt: "“What’s your job?” ___ Ruby.", answer: "asked", options: ["asked", "shouted", "wished"] },
+  ];
 
   window.PEA_UNIT = {
     meta: { id: "ff4-unit15-morning-gazette", title: "Morning Gazette", titleWords: ["Morning", "Gazette"], course: "Family and Friends 4 · Unit 15", home: "../../Family-and-Friends.html#book-4" },
@@ -517,6 +506,6 @@
       how: "Answer the question. A right answer prints a new column on the front page.",
       finish: "Hot off the press!", cheerAll: "Star reporter!", cheerSome: "Good reporting!",
     },
-    questions: Q,
+    questions: QUESTIONS,
   };
 })();
