@@ -1,5 +1,5 @@
 /*
- * Shared Review Games (Match Pairs, Fill the Gap, Review Trail, Team Joust).
+ * Shared Review Games: the menu (Team Joust, Lava Climb, Deep Dive) and Team Joust itself. The 3D games have their own pages in ../_3d.
  * One look for every unit: a tournament ground with hanging banners.
  * Fonts are self-hosted in ./fonts so the games look the same offline.
  */
@@ -71,7 +71,7 @@
 .frg :is(ol, ul) { padding: 0; list-style: none; }
 .frg :is(button, select, input) { font: inherit; color: inherit; margin: 0; letter-spacing: normal; text-transform: none; text-shadow: none; }
 .frg [hidden] { display: none !important; }
-.frg .vi { font-weight: 600; }
+.frg .vi { font-weight: 600; color: inherit !important; } /* some unit pages give Vietnamese a colour of its own, too dark on a banner */
 .frg .vi::before { content: "· "; }
 .frg .frg-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
@@ -150,7 +150,7 @@
   outline-offset: 3px;
   box-shadow: 0 0 0 6px var(--gold);
 }
-.frg [data-frg-back], .frg [data-frg-j-back] {
+.frg [data-frg-j-back] {
   justify-self: start;
   min-height: 44px;
   padding: .35rem 1rem;
@@ -159,8 +159,8 @@
   background: #fffdf6;
   font-weight: 800;
 }
-.frg [data-frg-back]:hover, .frg [data-frg-j-back]:hover { background: var(--gold); }
-.frg :is([data-frg-next], [data-frg-j-next], [data-frg-retry], .frg-jgo, [data-frg-j-again]) {
+.frg [data-frg-j-back]:hover { background: var(--gold); }
+.frg :is([data-frg-j-next], .frg-jgo, [data-frg-j-again]) {
   min-height: 52px;
   padding: .55rem 1.5rem;
   border: 0;
@@ -172,7 +172,7 @@
   box-shadow: 0 5px 0 var(--gold-deep);
   transition: translate .08s, box-shadow .08s;
 }
-.frg :is([data-frg-next], [data-frg-j-next], [data-frg-retry], .frg-jgo, [data-frg-j-again]):active {
+.frg :is([data-frg-j-next], .frg-jgo, [data-frg-j-again]):active {
   translate: 0 4px;
   box-shadow: 0 1px 0 var(--gold-deep);
 }
@@ -189,7 +189,7 @@
 .frg .frg-choices {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
   gap: 1rem;
   padding-top: 1.4rem;
 }
@@ -208,12 +208,12 @@
   display: grid;
   align-content: start;
   gap: .55rem;
-  min-height: 17.5rem;
-  padding: 2rem 1rem 3.4rem;
+  padding: 1.7rem 1rem 2.4rem;
   border: 0;
-  background: var(--banner);
+  background: color-mix(in srgb, var(--banner) 86%, #000);
   color: #fff;
   text-align: center;
+  text-decoration: none;
   clip-path: var(--swallow);
   transform-origin: 50% 0;
   transition: rotate .25s;
@@ -233,21 +233,18 @@
 .frg .frg-banner:hover { rotate: -1.6deg; }
 .frg .frg-banner:nth-child(even):hover { rotate: 1.6deg; }
 .frg .frg-banner:focus-visible { outline: 0; box-shadow: inset 0 0 0 5px #fff, inset 0 0 0 8px var(--navy); }
-.frg [data-frg-start="fill"] { --banner: var(--cobalt); }
-.frg [data-frg-start="trail"] { --banner: var(--violet); }
-.frg [data-frg-start="joust"] { --banner: var(--ruby); }
-.frg .frg-cover {
-  display: grid;
-  place-items: center;
-  width: 5.6rem;
-  height: 5.6rem;
-  margin: .2rem auto .1rem;
-  border-radius: 50%;
-  background: #fffdf6;
-  color: var(--banner);
-  box-shadow: 0 0 0 .3rem rgba(255, 255, 255, .35);
+.frg [data-frg-start="lava"] { --banner: color-mix(in srgb, var(--ruby) 45%, #8a1c10); } /* the unit's colour, deep enough for white words */
+.frg [data-frg-start="deep"] { --banner: color-mix(in srgb, var(--cobalt) 55%, #0d4a78); }
+.frg .frg-banner .frg-shot { /* a picture of the game itself */
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 8 / 5;
+  object-fit: cover;
+  object-position: 50% 45%;
+  border-radius: .7rem;
+  box-shadow: 0 0 0 .25rem rgba(255, 255, 255, .85);
 }
-.frg .frg-cover svg { width: 3.8rem; height: 3.8rem; }
 .frg .frg-banner strong {
   font-family: var(--slab);
   font-weight: 400;
@@ -260,12 +257,14 @@
 .frg .frg-banner small { font-size: .92rem; font-weight: 700; line-height: 1.35; }
 .frg .frg-banner small .vi { display: block; font-weight: 600; opacity: .9; }
 .frg .frg-banner small .vi::before { content: none; }
+.frg .frg-banner :is(strong, small) { color: inherit !important; }
+.frg .frg-chip .vi { font-size: inherit !important; }
 .frg .frg-chip {
   justify-self: center;
   padding: .12rem .7rem;
   border-radius: 999px;
-  background: var(--gold);
-  color: var(--navy);
+  background: #fffdf6;
+  color: #14233f;
   font-size: .85rem;
   font-weight: 900;
 }
@@ -296,7 +295,7 @@
 }
 .frg .frg-rule { color: var(--muted); font-weight: 700; }
 
-/* question card (Fill the Gap, Review Trail, Team Joust) */
+/* question card */
 .frg .frg-qcard {
   display: grid;
   gap: .8rem;
@@ -398,80 +397,6 @@
 }
 .frg .frg-solution strong { font-weight: 900; }
 
-/* Review Trail: stepping stones to the flag */
-.frg .frg-trail { display: flex; align-items: center; flex-wrap: wrap; row-gap: .4rem; }
-.frg .frg-trail li {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 2.1rem;
-  height: 2.1rem;
-  margin-inline-start: 1.1rem;
-  border: 2px solid var(--navy);
-  border-radius: 50%;
-  background: #fffdf6;
-  font-weight: 900;
-  font-size: .9rem;
-}
-.frg .frg-trail li:first-child { margin-inline-start: 0; }
-.frg .frg-trail li::before {
-  content: "";
-  position: absolute;
-  inset-inline-end: 100%;
-  top: 50%;
-  width: 1.1rem;
-  border-top: .22rem dotted var(--navy);
-}
-.frg .frg-trail li:first-child::before { content: none; }
-.frg .frg-trail .frg-reached { background: var(--gold); }
-.frg .frg-trail li:last-child { border-radius: .4rem; background: var(--navy); color: #fff; }
-.frg .frg-trail .frg-reached + li:last-child { background: var(--emerald); }
-
-/* ---------- Match Pairs ---------- */
-.frg .frg-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
-.frg .frg-columns section {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-content: start;
-  gap: .6rem;
-  min-width: 0;
-  padding: .7rem;
-  border-radius: 1rem;
-  background: #d8e3ee;
-}
-.frg .frg-columns section + section { background: #f1dfb0; }
-.frg .frg-columns h4 { grid-column: 1 / -1; font-weight: 900; }
-.frg .frg-columns h4 .vi { font-weight: 700; }
-.frg .frg-columns button {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: .3rem;
-  min-height: clamp(4.4rem, 11vw, 6.6rem);
-  padding: .5rem;
-  border: 2px solid var(--navy);
-  border-radius: .9rem;
-  background: var(--cobalt);
-  color: #fff;
-  text-align: center;
-  font-weight: 800;
-  overflow-wrap: anywhere;
-  box-shadow: 0 4px 0 rgba(20, 35, 63, .3);
-  transition: translate .08s;
-}
-.frg .frg-columns section + section button { background: var(--gold); color: var(--navy); }
-.frg .frg-columns button:not(:disabled):hover { translate: 0 -2px; }
-.frg .frg-tile-number { font-family: var(--slab); font-size: clamp(1.4rem, 4vw, 2.3rem); font-weight: 400; }
-.frg .frg-columns button[aria-pressed="true"],
-.frg .frg-columns button:has(> span:not(.frg-tile-number)):not(:disabled) { background: #fffdf6; color: var(--navy); }
-.frg .frg-columns button[aria-pressed="true"] { box-shadow: 0 0 0 4px var(--gold), 0 4px 0 rgba(20, 35, 63, .3); }
-.frg .frg-columns button:disabled { background: #d6f1df !important; color: var(--navy) !important; border-color: var(--emerald); box-shadow: none; opacity: 1; }
-.frg .frg-columns button img { width: 3.4rem; height: 3.4rem; object-fit: contain; }
-.frg .frg-columns button img.frg-pic { width: min(100%, 6.4rem); height: 5rem; }
-.frg .frg-feedback { min-height: 1.6em; font-weight: 800; }
-.frg .frg-results p { font-weight: 800; }
-
 /* ---------- Team Joust ---------- */
 .frg .frg-jsetup { display: grid; gap: 1.1rem; }
 .frg .frg-jrow { display: grid; gap: .5rem; }
@@ -515,6 +440,7 @@
   background: var(--team);
   color: #fff;
   text-align: center;
+  text-decoration: none;
   clip-path: var(--swallow);
   transition: translate .25s;
 }
@@ -717,6 +643,7 @@
   background: var(--team, var(--navy));
   color: #fff;
   text-align: center;
+  text-decoration: none;
   clip-path: var(--swallow);
   animation: frg-drop .7s cubic-bezier(.3, 1.4, .5, 1) both;
 }
@@ -760,8 +687,6 @@
   .frg .frg-lane { grid-template-columns: minmax(0, 1fr); gap: .35rem; padding: .35rem .5rem .8rem; min-height: calc(var(--knight) / .85 + 2.4rem); }
   .frg .frg-lane:first-child { padding-top: 1rem; }
   .frg .frg-lane-plate { justify-self: start; max-width: 100%; }
-  .frg .frg-columns { gap: .5rem; }
-  .frg .frg-columns section { grid-template-columns: minmax(0, 1fr); padding: .5rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .frg *, .frg *::before, .frg *::after { animation: none !important; transition: none !important; }

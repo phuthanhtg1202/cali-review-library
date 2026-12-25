@@ -338,7 +338,8 @@
   setVi(store.get("vi", true));
   K.wireSpeech(document);
   $("#landing").innerHTML = renderLanding();
-  show(VIEWS[0], { scroll: false });
+  const first = typeof location !== "undefined" ? decodeURIComponent((location.hash || "").slice(1)) : "";   // index.html#games opens the games
+  show(first, { scroll: false });
 
   window.PeaPage = { views: () => ["landing", ...VIEWS], render, question, show, deck };
 })();

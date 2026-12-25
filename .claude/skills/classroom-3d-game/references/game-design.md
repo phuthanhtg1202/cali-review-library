@@ -59,4 +59,4 @@ follows. Big effects only for big moments; if everything explodes, nothing does.
 - The risky choice:
 - Alone / in teams (how teams answer, how they are marked):
 - How it ends, and how long it takes:
-- What makes it different from the games the library already has (Match Pairs, Fill the Gap, Review Trail, Team Joust):
+- What makes it different from the games the library already has (Team Joust, Lava Climb, Deep Dive):

@@ -26,7 +26,7 @@ Then change it piece by piece, and never leave it broken.
 | 4. Art | Sculpt this game's own four characters, the danger, the ground and the prizes; light them | `references/art.md` |
 | 5. Power-ups, sound, opening, ending | `powers.js`, icons, `opening()`, `ending()` | `references/kit.md` |
 | 6. Test | Every screen, every unit, no flashing, then look at pictures yourself | `references/sound-speed-testing.md`, `references/layout.md` |
-| 7. Show | A private preview. Link it from unit pages only when the user agrees | |
+| 7. Show | A private preview. When the user agrees, add it to the review games: one entry in `GAMES` and one cover picture (640 x 480, taken from the game) in `public/reviews/_final-review/`, then `scripts/test-menu.cjs` | |
 
 Where the advice came from: `references/sources.md`.
 
@@ -92,9 +92,20 @@ Judge movement from strips of pictures 0.1 to 0.2 seconds apart (`scripts/film.c
 | `scripts/film.cjs` | film strips of any moment of a game |
 | `scripts/flash.cjs` | measures flashing |
 | `scripts/run-tests.sh` | runs a game's tests, three parts at a time |
+| `scripts/test-menu.cjs` | the review games menu on every unit page |
 | `scripts/harness.cjs` | the checks that are the same for every game |
 
-`?unit=<unit folder>` starts a game on a unit; `?quality=0` (best) to `3` (lightest) fixes the picture.
+## In the library
+
+Every unit's games screen shows the same three review games, and only these (the user's choice, December 2026): Team Joust,
+Lava Climb and Deep Dive. The menu is `_final-review/games.js`; Team Joust is played there, the 3D games are links.
+To check the menu, the links and Team Joust on every unit page (three parts, about a minute together):
+
+```bash
+for i in 1 2 3; do node scripts/test-menu.cjs <repo-root> ${i}of3 & done; wait
+```
+
+`?unit=<unit folder>` starts a game on a unit and gives its start screen a way back to that unit's games; `&lesson=<id>` picks a lesson; `?quality=0` (best) to `3` (lightest) fixes the picture.
 
 ## After changing the kit
 

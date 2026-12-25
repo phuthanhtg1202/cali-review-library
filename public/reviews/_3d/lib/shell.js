@@ -73,7 +73,9 @@ export function createShell(cfg) {
   /* ---------- choices ---------- */
   const query = new URLSearchParams(location.search), asked = query.get("unit");
   const opts = { unit: UNITS[0].id, lesson: "all", players: 1, who: 0, speed: "normal", ...cfg.defaults, ...saved.opts };
-  if (UNITS.some((u) => u.id === asked)) { opts.unit = asked; opts.lesson = "all"; }
+  if (UNITS.some((u) => u.id === asked)) { opts.unit = asked; opts.lesson = query.get("lesson") || "all"; }   // the menu falls back to all lessons if this one cannot be played
+  /* opened from a unit's page: a way back to its games */
+  const home = opts.unit === asked ? `<a class="btn" href="${esc(link(asked, "index.html#games"))}">‹ Games${vi("Các trò chơi")}</a>` : "";
   if (!UNITS.some((u) => u.id === opts.unit)) opts.unit = UNITS[0].id;
   for (const k of ORDER) if (!PICKS[k][2].some(([v]) => v === opts[k])) opts[k] = cfg.defaults?.[k] ?? PICKS[k][2][0][0];
 
@@ -214,7 +216,7 @@ export function createShell(cfg) {
       <div class="set"><label for="lesson">Lessons${vi("Phần ôn")}</label><select id="lesson"><option value="all">All lessons</option>${lessons.map((L) => `<option value="${esc(L.id)}" ${L.id === opts.lesson ? "selected" : ""}>${esc(L.label)}</option>`).join("")}</select></div>
       ${ORDER.filter((k) => k !== "who" || +opts.players === 1).map(group).join("")}
       ${note ? `<p class="note" role="alert">${note}</p>` : ""}
-      <div class="row">${button("sound", sound.on ? "Sound on" : "Sound off", sound.on ? "Có tiếng" : "Tắt tiếng", "", `aria-pressed="${sound.on}"`)}${button("start", ...words.start, "go", `id="start" ${unitData ? "" : "disabled"}`)}</div>`;
+      <div class="row">${home}${button("sound", sound.on ? "Sound on" : "Sound off", sound.on ? "Có tiếng" : "Tắt tiếng", "", `aria-pressed="${sound.on}"`)}${button("start", ...words.start, "go", `id="start" ${unitData ? "" : "disabled"}`)}</div>`;
     fit(); hooks.aim(fresh);
   }
   async function pickUnit() {

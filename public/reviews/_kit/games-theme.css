@@ -15,10 +15,8 @@
 .frg.frg-kit .frg-lesson{background:color-mix(in srgb,var(--frg-accent,#f3b530) 35%,#fff);color:var(--frg-ink,var(--frg-deep,#14233f))}
 .frg.frg-kit .frg-qcard blockquote,.frg.frg-kit .frg-options button:not(:disabled):hover{background:color-mix(in srgb,var(--frg-accent,#f3b530) 16%,#fff)}
 .frg.frg-kit .frg-blank{color:color-mix(in srgb,var(--frg-good,#19804a) 80%,#000)}
-.frg.frg-kit .frg-options button.frg-correct,.frg.frg-kit .frg-columns button:disabled{background:color-mix(in srgb,var(--frg-good,#19804a) 16%,#fff)!important}
+.frg.frg-kit .frg-options button.frg-correct{background:color-mix(in srgb,var(--frg-good,#19804a) 16%,#fff)!important}
 .frg.frg-kit .frg-options button.frg-wrong{background:color-mix(in srgb,var(--frg-bad,#c4303a) 14%,#fff)}
-.frg.frg-kit .frg-columns section{background:color-mix(in srgb,var(--frg-cool,#2158b8) 14%,#fff)}
-.frg.frg-kit .frg-columns section+section{background:color-mix(in srgb,var(--frg-accent,#f3b530) 18%,#fff)}
 .frg.frg-kit .frg-stage{background:radial-gradient(circle at 50% 118%,color-mix(in srgb,var(--frg-accent,#f3b530) 70%,transparent),transparent 55%),linear-gradient(var(--frg-deep,#26407a) 0,var(--frg-sky,var(--frg-cool,#5f7dbd)) 40%,color-mix(in srgb,var(--frg-accent,#e9c673) 55%,#fff) 100%)}
 .frg.frg-kit .frg-track{box-shadow:0 0 0 .35rem color-mix(in srgb,var(--frg-wood,#8d6a2c) 80%,#000),0 1.2rem 1.4rem rgba(0,0,0,.35)}
 .frg.frg-kit .frg-lane{background:color-mix(in srgb,var(--frg-line,#e8d196) 85%,var(--frg-accent,#f3b530))}

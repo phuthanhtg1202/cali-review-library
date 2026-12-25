@@ -1,17 +1,14 @@
 (function () {
   "use strict";
 
-  const names = {
-    match: ["Match Pairs", "Ghép cặp"],
-    fill: ["Fill the Gap", "Điền mảnh ghép"],
-    trail: ["Review Trail", "Đường đua ôn tập"],
-    joust: ["Team Joust", "Đấu thương đồng đội"],
-  };
-  const rules = {
-    match: ["Flip one blue tile and one gold tile to find a pair.", "Lật một ô xanh và một ô vàng để tìm cặp."],
-    fill: ["Choose the missing word or phrase.", "Chọn từ hoặc cụm từ còn thiếu."],
-    trail: ["Each correct answer moves you one step toward the flag.", "Mỗi câu đúng giúp bạn tiến một bước về đích."],
-    joust: ["Each team's knight races to the castle. Right answers move you ahead.", "Hiệp sĩ mỗi đội phi về lâu đài. Đúng thì tiến lên."],
+  // The three review games. Joust is played on the page; the two 3D games are pages of their own (../_3d/<page>/).
+  const GAMES = {
+    joust: { name: ["Team Joust", "Đấu thương đồng đội"], who: ["2–6 teams", "2–6 đội"], cover: "cover-joust.webp",
+      rule: ["Each team's knight races to the castle. Right answers move you ahead.", "Hiệp sĩ mỗi đội phi về lâu đài. Đúng thì tiến lên."] },
+    lava: { name: ["Lava Climb", "Leo núi lửa"], who: ["Alone or 2–4 teams", "Một mình hoặc 2–4 đội"], cover: "cover-lava.webp", page: "lava-climb",
+      rule: ["Right answers climb. The lava keeps rising, so do not let it touch you!", "Đúng thì leo lên. Dung nham dâng dần, đừng để nó chạm vào em!"] },
+    deep: { name: ["Deep Dive", "Lặn tìm kho báu"], who: ["Alone or 2–4 teams", "Một mình hoặc 2–4 đội"], cover: "cover-deep.webp", page: "deep-dive",
+      rule: ["Right answers dive for treasure. Swim home before your air runs out!", "Đúng thì lặn sâu tìm kho báu. Nhớ bơi về trước khi hết khí!"] },
   };
   const TEAM_COLORS = ["#2158b8", "#c4303a", "#19804a", "#b45a05", "#7040b0", "#0c7a89"];
   const TEAM_CRESTS = ["🦁", "🐉", "🦅", "🐺", "🦄", "🐢"];
@@ -22,21 +19,18 @@
   };
   const KNIGHT_IMAGES = [art("knight-player.png"), art("knight-rival.png")];
   const CASTLE_IMAGE = art("castle-goal.png");
+  const here = (file) => { try { return new URL(file, ART_BASE).href; } catch { return file; } };
+  // The unit is the folder its questions come from; the 3D games read the same file.
+  const unitFolder = () => {
+    const from = document.querySelector('script[src*="review-games-data.js"]')?.src ?? "";
+    return decodeURIComponent((/([^/]+)\/review-games-data\.js/.exec(from) ?? [])[1] ?? "");
+  };
   const mounts = new WeakMap();
   const escape = (value) => String(value).replace(/[&<>"']/g, (c) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
   })[c]);
   const bilingual = (en, vi) => `${escape(en)} <span class="vi" lang="vi">${escape(vi)}</span>`;
 
-
-  /* ---------- artwork (inline SVG so every unit shows the same pictures offline) ---------- */
-
-  const ICONS = {
-    match: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="12" width="26" height="36" rx="5" transform="rotate(-8 18 30)"/><rect x="33" y="16" width="26" height="36" rx="5" transform="rotate(8 46 34)" fill="currentColor" fill-opacity=".18"/><path d="M42 33l4 4 8-9"/><path d="M14 28h10M13 36h8"/></svg>`,
-    fill: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22h14M6 34h10"/><rect x="24" y="14" width="22" height="16" rx="4" stroke-dasharray="4 4"/><path d="M50 22h8M26 46h30M6 46h12"/><path d="M33 4v8m0 0l-4-4m4 4l4-4" opacity="0"/><path d="M36 22l3 3 6-7" stroke-width="3"/></svg>`,
-    trail: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="50" r="5" fill="currentColor" fill-opacity=".25"/><circle cx="26" cy="38" r="5" fill="currentColor" fill-opacity=".25"/><circle cx="40" cy="42" r="5" fill="currentColor" fill-opacity=".25"/><path d="M16 47l6-5M31 38l4 2" stroke-dasharray="1 6"/><path d="M50 56V10"/><path d="M50 10l12 6-12 7z" fill="currentColor"/></svg>`,
-    joust: `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 52L50 10M56 52L14 10"/><path d="M50 10l6-3-3 6zM14 10L8 7l3 6z" fill="currentColor"/><path d="M32 22l12 4v10c0 8-6 13-12 16-6-3-12-8-12-16V26z" fill="#fff" stroke="currentColor"/><path d="M32 28v18M24 34h16" stroke-width="3"/></svg>`,
-  };
 
   function pair(clue, answer, image) {
     return { clue, answer, image };
@@ -52,7 +46,7 @@
       const item = bank.find((entry) => entry.id === id);
       if (!item || !Array.isArray(item.options) || !item.options.includes(item.answer)
           || item.options.some((option) => typeof option !== "string")) {
-        throw new Error(`Review Trail needs a text-choice question: ${id}`);
+        throw new Error(`The review games need a text-choice question: ${id}`);
       }
       return {
         prompt: item.prompt ?? item.question,
@@ -72,17 +66,6 @@
       [result[i], result[j]] = [result[j], result[i]];
     }
     return result;
-  }
-
-  function usablePairs(pairs, limit) {
-    const selected = [];
-    for (const card of pairs) {
-      if (selected.length === limit) break;
-      if (!selected.some((other) => other.answer === card.answer || (card.clue && other.clue === card.clue))) {
-        selected.push(card);
-      }
-    }
-    return selected;
   }
 
   function fromData(data) {
@@ -116,15 +99,9 @@
   }
 
   function choicePool(lessons) {
-    return interleave(lessons.map((lesson) => shuffle([...lesson.fill, ...lesson.trail]).map((item) => ({ ...item, lesson: lesson.label }))));
-  }
-
-  function roundItems(lessons, game) {
-    const pools = lessons.map((lesson) => shuffle(lesson[game]).map((item) => ({ ...item, lesson: lesson.label })));
-    if (game === "match") {
-      return usablePairs(lessons.length === 1 ? pools[0] : interleave(pools), lessons.length === 1 ? 4 : 6);
-    }
-    return lessons.length === 1 ? pools[0].slice(0, 8) : interleave(pools).slice(0, Math.max(8, lessons.length));
+    // a question can be asked only when its answer is one of the choices (some units also have questions to type)
+    const playable = (item) => new Set(item.options).size > 1 && item.options.includes(item.answer);
+    return interleave(lessons.map((lesson) => shuffle([...lesson.fill, ...lesson.trail].filter(playable)).map((item) => ({ ...item, lesson: lesson.label }))));
   }
 
   function interleave(pools) {
@@ -133,69 +110,20 @@
     ).flat();
   }
 
-  function start(game, items) {
-    return {
-      game, items, sides: game === "match" ? [shuffle(items), shuffle(items)] : [],
-      options: game === "match" ? [] : items.map((item) => shuffle(item.options)),
-      selected: [null, null], mismatch: null, matched: new Set(), missed: new Set(),
-      position: 0, score: 0, feedback: "", answered: false, complete: false,
-    };
-  }
-
   function imageMarkup(image, alt, cls = "") {
     return image ? `<img ${cls ? `class="${cls}" ` : ""}src="${escape(image)}" alt="${escape(alt)}" decoding="async">` : "";
   }
 
   // A unit can bring its own pictures for the games, as mount(host, lessons, art) or window.PEA_GAME_ART:
-  // { knights: [src, …], castle: src, crests: [src, …], check, flag, star, back }. Without them nothing changes.
+  // { knights: [src, …], castle: src, crests: [src, …], star, back }. Without them nothing changes.
   let ART = {};
   const picture = (src, cls) => `<img class="${cls}" src="${escape(src)}" alt="" decoding="async">`;
   const mark = (name, text) => (ART[name] ? picture(ART[name], `frg-art frg-art-${name} frg-ico frg-own-${name}`) : text);
   const backLabel = () => (ART.back ? `${mark("back")} ${bilingual("Choose a game", "Chọn game")}` : bilingual("← Choose a game", "Chọn game"));
 
-  function matchMarkup(round) {
-    return `<div class="frg-columns">${round.sides.map((side, column) => `
-      <section aria-label="${column ? "Answers" : "Clues"}">
-        <h4>${column ? bilingual("Answers", "Đáp án") : bilingual("Clues", "Gợi ý")}</h4>
-        ${side.map((item, tile) => {
-          const index = round.items.indexOf(item);
-          const matched = round.matched.has(index);
-          const selected = round.selected[column] === index;
-          const revealed = matched || selected || round.mismatch?.[column] === index;
-          return `<button type="button" data-frg-card="${column}:${index}" aria-pressed="${selected}" ${matched ? "disabled" : ""}>
-            ${revealed ? `${column === 0 ? imageMarkup(item.image, item.clue ? "" : "Picture clue", item.clue ? "" : "frg-pic") : ""}
-              ${column === 0 && !item.clue ? (matched ? `<span aria-label="Matched">${mark("check", "✓")}</span>` : "") : `<span>${escape(column ? item.answer : item.clue)}${matched ? ` <span aria-label="Matched">${mark("check", "✓")}</span>` : ""}</span>`}`
-              : `<span class="frg-tile-number"><span class="frg-sr">${column ? "Answer" : "Clue"} </span>${tile + 1}</span>`}
-          </button>`;
-        }).join("")}
-      </section>`).join("")}</div>`;
-  }
-
   function promptMarkup(item, filled) {
     return escape(item.prompt).replace(/_{2,}/g, () =>
       `<span class="frg-blank" ${filled ? "" : 'role="img" aria-label="blank"'}>${filled ? escape(item.answer) : ""}</span>`);
-  }
-
-  function questionMarkup(round) {
-    const item = round.items[round.position];
-    const fullAnswer = round.game === "fill" ? item.prompt.replace(/_{3,}/, () => item.answer) : item.answer;
-    return `
-      ${round.game === "trail" ? `<ol class="frg-trail" aria-label="${round.score} of ${round.items.length} steps toward the flag">
-        ${round.items.map((_, index) => `<li aria-hidden="true" class="${index < round.score ? "frg-reached" : ""}">${index + 1}</li>`).join("")}
-        <li aria-hidden="true">${mark("flag", "⚑")}</li>
-      </ol>` : ""}
-      <section class="frg-qcard">
-        <p class="frg-lesson">${escape(item.lesson)}</p>
-        ${item.passage ? `<blockquote>${escape(item.passage)}</blockquote>` : ""}
-        ${imageMarkup(item.image, item.imageAlt ?? "")}
-        <h4 class="frg-prompt">${promptMarkup(item, round.answered)}</h4>
-        <div class="frg-options">${round.options[round.position].map((option, index) => `
-          <button type="button" data-frg-option="${index}" ${round.answered ? "disabled" : ""}
-            class="${round.answered && option === item.answer ? "frg-correct" : ""}${round.answered && round.picked === index && option !== item.answer ? " frg-wrong" : ""}">${escape(option)}</button>`).join("")}
-        </div>
-      </section>
-      ${round.answered ? `<p class="frg-solution" role="status">${round.feedback} <strong>${escape(fullAnswer)}</strong></p>
-        <button type="button" data-frg-next>${round.position + 1 === round.items.length ? bilingual("See results", "Xem kết quả") : bilingual("Next", "Tiếp theo")}</button>` : ""}`;
   }
 
   /* ---------- Team Joust: a race to the castle, teams answer in turn ---------- */
@@ -401,7 +329,7 @@
     }
 
     function markup() {
-      const title = jo.stage === "result" ? bilingual("Results", "Kết quả") : bilingual(...names.joust);
+      const title = jo.stage === "result" ? bilingual("Results", "Kết quả") : bilingual(...GAMES.joust.name);
       const progressText = jo.stage === "play" ? `${jo.turn + 1}/${jo.sequence.length}` : "";
       return `
         <button type="button" data-frg-j-back>${backLabel()}</button>
@@ -478,6 +406,16 @@
 
     const panel = document.createElement("section");
     panel.className = "frg";
+    const card = ([key, game]) => {
+      const inside = `
+            <img class="frg-shot" src="${escape(here(game.cover))}" width="640" height="480" alt="" decoding="async">
+            <strong>${bilingual(...game.name)}</strong>
+            <small>${bilingual(...game.rule)}</small>
+            <span class="frg-chip">${bilingual(...game.who)}</span>`;
+      return game.page
+        ? `<a class="frg-banner" data-frg-start="${key}" href="#">${inside}</a>`
+        : `<button type="button" class="frg-banner" data-frg-start="${key}">${inside}</button>`;
+    };
     panel.innerHTML = `
       <header class="frg-header"><h2>${bilingual("Review Games", "Game ôn tập")}</h2></header>
       <div class="frg-body">
@@ -488,59 +426,37 @@
           </select>
         </label>
         <div class="frg-choices" role="group" aria-label="Review games">
-          ${Object.entries(names).map(([key, title]) => `<button type="button" class="frg-banner" data-frg-start="${key}">
-            <span class="frg-cover" aria-hidden="true">${ICONS[key]}</span>
-            <strong>${bilingual(...title)}</strong>
-            <small>${bilingual(...rules[key])}</small>
-            ${key === "joust" ? `<span class="frg-chip">${bilingual("2–6 teams", "2–6 đội")}</span>` : ""}
-          </button>`).join("")}
+          ${Object.entries(GAMES).map(card).join("")}
         </div>
         <div data-frg-round></div>
       </div>`;
     const gameArea = panel.querySelector("[data-frg-round]");
     const scope = panel.querySelector("[data-frg-scope]");
-    let round;
+    const selectedLessons = () => (scope.value === "all" ? lessons : lessons.filter((lesson) => lesson.id === scope.value));
     let joust;
 
+    // The 3D games open on this unit and on the lesson chosen here.
+    function link() {
+      const query = new URLSearchParams({ unit: unitFolder(), ...(scope.value === "all" ? {} : { lesson: scope.value }) });
+      panel.querySelectorAll("a[data-frg-start]").forEach((node) => { node.href = here(`../_3d/${GAMES[node.dataset.frgStart].page}/index.html?${query}`); });
+    }
+
     function render(focus) {
-      panel.querySelector(".frg-choices").hidden = Boolean(round || joust);
-      if (joust) {
-        gameArea.innerHTML = joust.markup();
-        joust.after(gameArea);
-        if (focus) (gameArea.querySelector(focus) ?? gameArea.querySelector("[data-frg-heading]")).focus({ preventScroll: true });
-        return;
-      }
-      if (!round) {
+      panel.querySelector(".frg-choices").hidden = Boolean(joust);
+      if (!joust) {
         gameArea.replaceChildren();
         return;
       }
-
-      const total = round.items.length;
-      const count = round.game === "match" ? round.matched.size : round.position + 1;
-      gameArea.innerHTML = `
-        <button type="button" data-frg-back>${backLabel()}</button>
-        <header class="frg-status">
-          <h3 tabindex="-1" data-frg-heading>${round.complete ? bilingual("Results", "Kết quả") : bilingual(...names[round.game])}</h3>
-          <span>${round.complete ? `${round.score}/${total}` : `${count}/${total}`}</span>
-        </header>
-        ${round.complete ? `
-          <p>${round.game === "match" ? bilingual("Pairs matched on first try", "Cặp ghép đúng lần đầu") : bilingual("Correct answers", "Câu trả lời đúng")}: <strong>${round.score}/${total}</strong></p>
-          ${round.missed.size ? `<button type="button" data-frg-retry>${bilingual("Retry mistakes", "Chơi lại câu sai")}</button>` : `<p>${bilingual("All correct!", "Đúng hết!")}</p>`}
-        ` : `<p class="frg-rule">${bilingual(...rules[round.game])}</p>
-          ${round.game === "match" ? `${matchMarkup(round)}<p class="frg-feedback" role="status">${round.feedback}</p>` : questionMarkup(round)}`}`;
-      if (focus) (gameArea.querySelector(focus) ?? gameArea.querySelector("[data-frg-heading]")).focus();
+      gameArea.innerHTML = joust.markup();
+      joust.after(gameArea);
+      if (focus) (gameArea.querySelector(focus) ?? gameArea.querySelector("[data-frg-heading]")).focus({ preventScroll: true });
     }
 
     scope.addEventListener("change", () => {
-      if (joust) { joust.reset(); render(); return; }
-      const game = round?.game;
-      round = game ? start(game, roundItems(selectedLessons(), game)) : undefined;
+      link();
+      joust?.reset();
       render();
     });
-
-    function selectedLessons() {
-      return scope.value === "all" ? lessons : lessons.filter((lesson) => lesson.id === scope.value);
-    }
 
     panel.addEventListener("click", (event) => {
       const button = event.target.closest("button");
@@ -552,65 +468,8 @@
           render();
           panel.querySelector('[data-frg-start="joust"]').focus();
         } else if (focus !== false) render(focus || undefined);
-        return;
-      }
-      if (button.hasAttribute("data-frg-start")) {
-        const game = button.dataset.frgStart;
-        if (game === "joust") {
-          joust = createJoust({ pool: () => choicePool(selectedLessons()), rerender: (focus) => render(focus) });
-          render("[data-frg-heading]");
-          return;
-        }
-        round = start(game, roundItems(selectedLessons(), game));
-        if (!round.items.length) {
-          round = undefined;
-          gameArea.innerHTML = `<p role="status">${bilingual("This unit has no items for that game yet.", "Unit này chưa có nội dung cho game này.")}</p>`;
-          return;
-        }
-        render("[data-frg-heading]");
-      } else if (button.hasAttribute("data-frg-back")) {
-        const game = round.game;
-        round = undefined;
-        render();
-        panel.querySelector(`[data-frg-start="${game}"]`).focus();
-      } else if (button.hasAttribute("data-frg-card")) {
-        round.mismatch = null;
-        const [column, index] = button.dataset.frgCard.split(":").map(Number);
-        round.selected[column] = round.selected[column] === index ? null : index;
-        const [clue, answer] = round.selected;
-        if (clue !== null && answer !== null) {
-          if (clue === answer) {
-            round.matched.add(clue);
-            if (!round.missed.has(round.items[clue])) round.score++;
-            round.feedback = bilingual("Correct pair!", "Ghép đúng!");
-            round.complete = round.matched.size === round.items.length;
-          } else {
-            round.mismatch = [clue, answer];
-            round.missed.add(round.items[clue]);
-            round.feedback = bilingual("Try a different pair.", "Thử ghép cặp khác.");
-          }
-          round.selected = [null, null];
-        } else {
-          round.feedback = "";
-        }
-        render(round.complete ? "[data-frg-heading]" : round.matched.has(index)
-          ? "[data-frg-card]:not(:disabled)" : `[data-frg-card="${column}:${index}"]`);
-      } else if (button.hasAttribute("data-frg-option") && !round.answered) {
-        const item = round.items[round.position];
-        const correct = round.options[round.position][Number(button.dataset.frgOption)] === item.answer;
-        round.answered = true;
-        round.picked = Number(button.dataset.frgOption);
-        round.feedback = correct ? bilingual("Correct!", "Đúng rồi!") : bilingual("Review this answer.", "Xem lại đáp án.");
-        if (correct) round.score++;
-        else round.missed.add(item);
-        render("[data-frg-next]");
-      } else if (button.hasAttribute("data-frg-next")) {
-        round.position++;
-        round.answered = false;
-        round.complete = round.position === round.items.length;
-        render("[data-frg-heading]");
-      } else if (button.hasAttribute("data-frg-retry")) {
-        round = start(round.game, [...round.missed]);
+      } else if (button.dataset.frgStart === "joust") {
+        joust = createJoust({ pool: () => choicePool(selectedLessons()), rerender: (focus) => render(focus) });
         render("[data-frg-heading]");
       }
     });
@@ -620,6 +479,7 @@
       if (field && joust) joust.rename(Number(field.dataset.frgJName), field.value);
     });
 
+    link();
     mounts.set(lessons, panel);
     host.replaceChildren(panel);
   }
