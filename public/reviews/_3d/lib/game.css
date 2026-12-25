@@ -46,6 +46,7 @@ mark { background: #cfeed6; color: inherit; border-radius: .2em; padding: 0 .15e
 .opt.yes::after { content: "✓"; color: var(--good); } .opt.no::after { content: "✗"; color: var(--bad); }
 button.opt:hover { border-color: var(--ink); }
 /* last resort on a small phone: answers side by side */
+.card.tight { gap: 6px; } .tight .ask { gap: 5px; } .tight .options { gap: 6px; }
 .tight.done .time { display: none; }
 .tight .options { grid-template-columns: 1fr 1fr; } .tight .opt { position: relative; padding: .25em .45em; gap: .45em; font-size: 1.02em; } .tight .opt.yes::after, .tight .opt.no::after { position: absolute; right: .3em; top: .1em; line-height: 1; } .tight .foot .note [lang="vi"] { display: inline; }
 .note { margin: 0; font-weight: 700; } .note [lang="vi"] { display: block; }
