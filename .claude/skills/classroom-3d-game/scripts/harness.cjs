@@ -11,7 +11,9 @@ const units = (root) => fs.readdirSync(path.join(root, "public/reviews")).filter
 /* "units-2of3" is the second third of the units: long parts are cut into pieces that run at the same time */
 const share = (list, part) => { const m = part.match(/-(\d+)of(\d+)$/); return m ? list.filter((_, i) => i % +m[2] === +m[1] - 1) : list; };
 
-async function harness({ game, root, part, shots, places }) {
+/* A game whose cards are not A, B, C, D gives two more things. enter(): run in the page, walks from the first phase to "question".
+   dress(s, q, phase): run in the page, puts one question on the card in that phase; cardPhases: the phases the "cards" part looks at */
+async function harness({ game, root, part, shots, places, enter, dress, cardPhases = ["question", "reveal"] }) {
   const { chromium } = require("playwright"), pub = path.join(root, "public"), bad = [], problems = [];
   const server = http.createServer((q, r) => {
     const f = path.join(pub, decodeURIComponent(new URL(q.url, "http://x").pathname));
@@ -37,7 +39,8 @@ async function harness({ game, root, part, shots, places }) {
   H.S = (p) => st(p, () => JSON.parse(JSON.stringify(__game.game.state)));
   H.go = (p, s) => p.evaluate((s) => __game.stage.advance(s, 1 / 30), s);
   H.skip = (p) => st(p, () => { __game.skipIntro(); __game.stage.advance(0.05); });
-  H.begin = async (p) => { await p.click("#start"); await H.skip(p); await p.waitForFunction(() => __game.game?.state.phase === "question"); if (places) await st(p, (all) => { const n = __game.game.state.teams.length; __game.deal?.(Array.from({ length: n }, () => ({ ...all[n === 1 ? "solo" : "teams"] }))); }, places); };   // power-ups come by luck: a test needs to know where they are
+  H.enter = (p) => enter && st(p, enter);
+  H.begin = async (p) => { await p.click("#start"); await H.skip(p); await H.enter(p); await p.waitForFunction(() => __game.game?.state.phase === "question"); if (places) await st(p, (all) => { const n = __game.game.state.teams.length; __game.deal?.(Array.from({ length: n }, () => ({ ...all[n === 1 ? "solo" : "teams"] }))); }, places); };   // power-ups come by luck: a test needs to know where they are
   H.answer = (p, right) => p.evaluate((r) => { const q = __game.game.state.q; document.querySelector(`[data-opt="${q.options.findIndex((o) => (o === q.answer) === r)}"]`).click(); }, right);
   H.shot = async (p, n) => shots && (await p.evaluate(() => new Promise((r) => requestAnimationFrame(() => { __game.stage.draw(); r(); }))), fs.mkdirSync(shots, { recursive: true }), p.screenshot({ path: path.join(shots, n + ".png") }));
 
@@ -64,18 +67,18 @@ async function harness({ game, root, part, shots, places }) {
   /* every question of the open unit, not one at random; with its real picture if it has one */
   H.everyCard = async (p, phases, label, pictures = true) => {
     for (const phase of phases) {
-      const tall = await st(p, async ([phase, pictures]) => {
-        const c = document.getElementById("card"), s = __game.game.state, keep = s.q, was = s.phase, bad = []; s.phase = phase; s.teams[0].result = phase === "reveal" ? false : null;
+      const tall = await st(p, async ([phase, pictures, dress]) => {
+        const c = document.getElementById("card"), s = __game.game.state, keep = s.q, was = s.phase, bad = [], wear = dress && eval(`(${dress})`); s.phase = phase; s.teams[0].result = phase === "reveal" ? false : null;
         for (const q of __game.questions) {
-          s.q = pictures ? q : { ...q, image: "" }; __game.draw();
+          s.q = pictures ? q : { ...q, image: "" }; wear?.(s, q, phase); __game.draw();
           if (pictures && q.image && await __game.real(q)) for (let i = 0; i < 40; i++) { await new Promise((r) => setTimeout(r, 0)); const im = document.getElementById("pic"); if (im.classList.contains("on") && im.complete) { await im.decode().catch(() => {}); await new Promise((r) => setTimeout(r, 0)); break; } }
-          const phone = Math.min(innerWidth, innerHeight) <= 390, foot = c.querySelector(".foot").getBoundingClientRect(), yes = c.querySelector(".opt.yes")?.getBoundingClientRect(), box = c.getBoundingClientRect();
+          const phone = Math.min(innerWidth, innerHeight) <= 390, foot = c.querySelector(".foot").getBoundingClientRect(), yes = c.querySelector(".opt.yes, .hung.truth")?.getBoundingClientRect(), box = c.getBoundingClientRect();
           /* on a phone the marking screen may scroll, but the right answer and the buttons must be in view */
-          const okay = phone && phase !== "question" && foot.bottom <= box.bottom + 1 && (phase === "hold" || (yes.top >= box.top - 1 && yes.bottom <= foot.top + 1));
+          const okay = phone && phase !== "question" && foot.bottom <= box.bottom + 1 && (phase !== "reveal" || (yes.top >= box.top - 1 && yes.bottom <= foot.top + 1));
           if (c.scrollHeight - c.clientHeight > 1 && !okay) bad.push([c.scrollHeight - c.clientHeight, q.prompt.slice(0, 40), !!q.image, q.passage.length]);
         }
         s.q = keep; s.phase = was; s.teams[0].result = null; __game.draw(); return bad.sort((a, b) => b[0] - a[0]);
-      }, [phase, pictures]);
+      }, [phase, pictures, dress?.toString()]);
       if (tall.length) problems.push(`${phase} ${label}: ${tall.length} too tall, worst ${JSON.stringify(tall.slice(0, 3))}`);
     }
   };
@@ -89,7 +92,7 @@ async function harness({ game, root, part, shots, places }) {
     const p = await H.page({}, [640, 480]); let lessons = 0, wait = 0, few = 0;
     for (const u of share(units(root), part)) {
       await choose(p, u); wait += await st(p, () => __game.hidden.size); const all = await st(p, () => [...document.querySelectorAll("#lesson option")].map((o) => o.value)); if (all.length < 2) few++;
-      for (const l of all) { await st(p, (v) => { __game.opts.lesson = v; __game.act("start"); }, l); const s = await H.S(p); assert(s.phase === "question" && (l === "all" || s.q.lesson === l || s.q.lesson.endsWith(l)), `${u} ${l}`); await st(p, () => { __game.act("menu"); }); lessons++; }
+      for (const l of all) { await st(p, (v) => { __game.opts.lesson = v; __game.act("start"); }, l); await H.enter(p); const s = await H.S(p); assert(s.phase === "question" && (l === "all" || s.q.lesson === l || s.q.lesson.endsWith(l)), `${u} ${l}`); await st(p, () => { __game.act("menu"); }); lessons++; }
     }
     ok(`${share(units(root), part).length} units open and ${lessons} lesson choices start with their own questions (${few} units have only “All lessons”)`);
   };
@@ -97,13 +100,13 @@ async function harness({ game, root, part, shots, places }) {
   H.cards = async (sizes = [[1366, 768], [1024, 768], [390, 844]]) => {
     const p = await H.page({ players: 4 }, sizes[0]); let n = 0;
     for (const u of share(units(root), part)) {
-      await choose(p, u); await st(p, () => { __game.act("start"); }); await p.waitForFunction(() => __game.game?.state.phase === "question");
-      for (const [w, h] of sizes) { await p.setViewportSize({ width: w, height: h }); await H.everyCard(p, ["question", "reveal"], `${u} ${w}x${h}`, false); } n += await st(p, () => __game.questions.length);
+      await choose(p, u); await st(p, () => { __game.act("start"); }); await H.enter(p); await p.waitForFunction(() => __game.game?.state.phase === "question");
+      for (const [w, h] of sizes) { await p.setViewportSize({ width: w, height: h }); await H.everyCard(p, cardPhases, `${u} ${w}x${h}`, false); } n += await st(p, () => __game.questions.length);
     }
-    ok(`${n} questions fit at ${sizes.map((s) => s.join("x")).join(", ")}, asked and marked, with four teams`);
+    ok(`${n} questions fit at ${sizes.map((s) => s.join("x")).join(", ")}, with four teams, in every phase looked at: ${cardPhases.join(", ")}`);
   };
   H.leaks = async (p) => {
-    const again = () => st(p, () => { __game.act("again"); __game.skipIntro(); __game.stage.advance(0.1); __game.stage.draw(); }), info = () => st(p, () => __game.stage.info()); await again(); const a = await info();
+    const again = () => st(p, () => { __game.act("again"); __game.skipIntro(); __game.stage.advance(0.1); __game.stage.draw(); }).then(() => H.enter(p)), info = () => st(p, () => __game.stage.info()); await again(); const a = await info();
     for (let i = 0; i < 3; i++) { await again(); await p.waitForFunction(() => __game.game.state.phase === "question"); } const z = await info(); assert(z.geometries <= a.geometries && z.textures <= a.textures, JSON.stringify([a, z])); console.log("    drawing cost", JSON.stringify(z));
   };
   H.finish = async () => { assert.deepEqual(problems, []); assert.deepEqual([...new Set(bad)], []); ok("no errors, no missing files, nothing loaded from outside"); await b.close(); server.close(); };

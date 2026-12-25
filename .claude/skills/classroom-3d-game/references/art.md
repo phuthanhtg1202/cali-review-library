@@ -40,6 +40,8 @@ Every game has its own four, one for each team colour (blue, red, yellow, green)
    `uv venv v && uv pip install --python v/bin/python bpy scipy scikit-image`, then about 20 seconds for four, 250 to 530 KB each.
 4. **Look:** `node scripts/cast.cjs <repo-root> <folder> out.png cheer,shock,brave,sad`. Do raised arms hide the face? Lower
    `m.meta["arm"]`. Is the hat visible from the front? Do the claws reach the floor? Turn it round (last number 2.6) too.
+   Also `build-detectives.py` (The Forger: owl, robot, giraffe, frog, fox) and `build-museum.py` (a marble statue, painted pictures);
+   `node art/bake-gallery.cjs <repo-root>` photographs the cast as funny portraits.
 5. **Use it:** files in the game's own `art/`; `castFiles(new URL("./art/", import.meta.url))` in the world file. Give the
    characters' names in the menu (`picks.who`): Penguin, Crab, Starfish, Turtle. The tests need no change.
 

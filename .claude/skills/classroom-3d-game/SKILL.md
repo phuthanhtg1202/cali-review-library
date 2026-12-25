@@ -1,6 +1,6 @@
 ---
 name: classroom-3d-game
-description: "Design, build and test 3D review games for the PEA Review Library: games one child plays alone or a class plays in teams on one screen, with a clock, using any unit's questions. Holds a command that makes a new working game, the shared game kit, sculpting tools, film-strip and test tools, and two finished examples (Lava Climb, Deep Dive). Use it whenever the user asks for a 3D game, an immersive or team review game, Lava Climb, Deep Dive, Runaway Train, Meteor Defence, Pass the Bomb or Wake the Giant, or wants to change the art, physics, timing, teams, power-ups, layout or sound of one. For a unit's review page or its presentation use adventure-review-page instead."
+description: "Design, build and test 3D review games for the PEA Review Library: games one child plays alone or a class plays in teams on one screen, with a clock, using any unit's questions. Holds a command that makes a new working game, the shared game kit, sculpting tools, film-strip and test tools, and three finished examples (Lava Climb, Deep Dive, The Forger). Use it whenever the user asks for a 3D game, an immersive or team review game, Lava Climb, Deep Dive, The Forger, Runaway Train, Meteor Defence, Pass the Bomb or Wake the Giant, or wants to change the art, physics, timing, teams, power-ups, layout or sound of one. For a unit's review page or its presentation use adventure-review-page instead."
 ---
 
 # Classroom 3D review games
@@ -80,7 +80,7 @@ Judge movement from strips of pictures 0.1 to 0.2 seconds apart (`scripts/film.c
 | Place | What |
 |---|---|
 | `public/reviews/_3d/lib/` | the shared kit, the only copy: a fix here reaches every game. List in `references/kit.md` |
-| `public/reviews/_3d/lava-climb/`, `deep-dive/` | the two finished games; copy ideas and scenes from them |
+| `public/reviews/_3d/lava-climb/`, `deep-dive/`, `the-forger/` | the finished games; copy ideas and scenes from them. The Forger shows how to leave A, B, C, D behind |
 | `_3d/units.js` | the unit list. After adding a unit: `node scripts/build-units.mjs <repo-root>` |
 | `_3d/vendor/` | three.js and cannon-es, made by `scripts/build-vendor.sh` |
 | `template/` | what `new-game.mjs` copies |
@@ -98,7 +98,7 @@ Judge movement from strips of pictures 0.1 to 0.2 seconds apart (`scripts/film.c
 ## In the library
 
 Every unit's games screen shows the same three review games, and only these (the user's choice, December 2026): Team Joust,
-Lava Climb and Deep Dive. The menu is `_final-review/games.js`; Team Joust is played there, the 3D games are links.
+Lava Climb and Deep Dive. The Forger is finished but not in the menu; ask first. The menu is `_final-review/games.js`; Team Joust is played there, the 3D games are links.
 To check the menu, the links and Team Joust on every unit page (three parts, about a minute together):
 
 ```bash
@@ -119,6 +119,9 @@ sh scripts/run-tests.sh <repo-root> lava-climb
 ```
 ```bash
 sh scripts/run-tests.sh <repo-root> deep-dive
+```
+```bash
+sh scripts/run-tests.sh <repo-root> the-forger
 ```
 
 ## House facts

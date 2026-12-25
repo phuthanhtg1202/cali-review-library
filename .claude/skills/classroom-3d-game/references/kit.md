@@ -9,7 +9,7 @@ A game is five small files on top of the kit: `rules.js` (no 3D), `world.js` (th
 | `game.css` | its look at every screen size; a game's `style.css` only sets colours (and its own small extras) |
 | `friends.js` | moves any cast from `art/workshop.py`: every joint is a spring; poses, jumps, swims, faces. `castFiles(folder)` |
 | `luck.js` | who gets a power-up, which one and where: dealt anew for every game, with surprises. No 3D, used by `rules.js` |
-| `powers.js` | power-ups in bubbles and their shapes: `ice shield rocket clue tank fins lamp` |
+| `powers.js` | power-ups in bubbles and their shapes: `ice shield rocket clue tank fins lamp lucky safe glass magnet` |
 | `questions.js` | any unit's questions in one shape; no repeats; missed ones come back after four others |
 | `stage.js`, `film.js` | drawing, light, shadows, glow, four levels of detail that drop by themselves on a slow computer |
 | `motion.js` | camera: `frame` everyone in the free part, `shot` for staged pictures, `kick`, `bump`, `speed.rate`, `speed.max` |
@@ -49,6 +49,10 @@ The child has a question to read, so using a power-up may not need good timing. 
 - May: `heard(e)` plays the scene for an event; `phase(s)` → `{ body, foot, next, small }` for your own cards or buttons;
   `act(cmd, n)` hears your buttons (`data-do="home-2"` → `"home", 2`); `waiting()` holds the end card back until the scene is
   over; `over()`, `mark`, `chips`, `bar`, `menu`, `late` (last five seconds), `intro`, `detail`.
+- `phase(s)` may also give `untimed: true` (no time bar). `intro()` may give `how: [en, vi]`, one sentence on the ready card.
+- A game whose questions are not A, B, C, D: `createShell({ read, clocked, ownVoice, words: { count } })` (The Forger). `read(data, { lessons })`
+  makes its own questions, `clocked` lists the phases with a clock, `ownVoice` means the game says the answer itself, when the scene is ready.
+- Its test gives the harness `enter` (walks to the first question), `dress(s, q, phase)` (puts any question on the card) and `cardPhases`.
 - Helpers on `ui`: `shout(en, vi, { seconds, high })`; `together(what, i, job)` makes one shout for several teams;
   `arrive(i, pop)` sends a power-up's icon to the bag; `teamRow(cmd, on, lit, small, off)`; `best(key, me, better)`; `free()`.
 - Keys come free: A–D, Enter, P, 1–4 for `teamRow` buttons, S or QWER for power-ups.
@@ -71,5 +75,7 @@ A scene is a generator: set where the springs want to go, then `yield` seconds o
 - A scene cut short, a restart in mid-air and reduced motion must all end at `spot(team, n)`.
 - Mark shared geometry, textures and materials `keep`, or the second game starts with broken friends.
 - Shouts sit at the bottom of the free part. When the action is at the bottom, use `high: true` and leave headroom in `aim`.
+- What must still happen when the class taps Next early (a power-up on its way) is marked `keep` in The Forger's `after()`.
+- Tests may not wait for luck: solo games go on by themselves after a right answer unless the clock is off.
 - Fog starts behind the friends, however far back the camera goes: with four teams far apart on a phone it is very far.
 - The camera must not race past light and dark things: `rig.speed.max`.

@@ -62,6 +62,14 @@ export function createSound() {
     chomp() { note(110, { len: 0.3, slide: 36, type: "sine", gain: 0.6 }); air(900, 120, { len: 0.25, gain: 0.5, type: "lowpass" }); },
     gulp() { note(220, { len: 0.28, via: 300, slide: 70, type: "sine", gain: 0.45 }); },
     burp() { for (let i = 0; i < 9; i++) note(88 - i * 2 + Math.random() * 12, { at: i * 0.06, len: 0.09, type: "sawtooth", gain: 0.13 }); this.bubbles(12); },
+    /* the museum */
+    cloth(up = true) { air(up ? 500 : 1500, up ? 2600 : 300, { len: 0.7, gain: 0.26, q: 0.7, attack: 0.12 }); air(900, 200, { at: 0.35, len: 0.5, gain: 0.12, type: "lowpass" }); },
+    gavel() { for (const at of [0, 0.17]) { note(330, { at, len: 0.09, slide: 160, type: "square", gain: 0.14 }); note(120, { at, len: 0.22, slide: 60, type: "sine", gain: 0.5 }); air(1900, 400, { at, len: 0.06, gain: 0.4 }); } },
+    shine() { [1047, 1319, 1568, 2093, 2637].forEach((f, i) => note(f, { at: i * 0.075, len: 0.7, type: "sine", gain: 0.12 })); },
+    melt() { note(330, { len: 1.5, slide: 72, type: "triangle", gain: 0.2 }); [0.35, 0.62, 0.8, 1.05, 1.2].forEach((at) => note(500 + Math.random() * 300, { at, len: 0.1, slide: 1300, type: "sine", gain: 0.14 })); },
+    giggle() { [620, 740, 660, 790, 700, 880].forEach((f, i) => note(f, { at: i * 0.105, len: 0.09, slide: f * 1.2, type: "triangle", gain: 0.12 })); },
+    brush() { for (let i = 0; i < 3; i++) air(2400, 1300, { at: i * 0.16, len: 0.13, gain: 0.1, q: 0.8 }); },
+    drums(sec = 1) { const n = Math.round(sec * 16); for (let i = 0; i < n; i++) { const k = i / n; note(96, { at: i / 16, len: 0.07, slide: 70, type: "sine", gain: 0.10 + 0.22 * k }); air(500, 250, { at: i / 16, len: 0.05, gain: 0.05 + 0.12 * k, type: "lowpass" }); } },
     tick() { note(880, { len: 0.05, type: "sine", gain: 0.12 }); },
     win() { [392, 523, 659, 784].forEach((f, i) => { note(f, { at: i * 0.14, len: 0.4 }); note(f * 1.5, { at: i * 0.14, len: 0.4, gain: 0.1 }); }); [523, 659, 784, 1047].forEach((f) => note(f, { at: 0.6, len: 1.3, gain: 0.16 })); },
   };

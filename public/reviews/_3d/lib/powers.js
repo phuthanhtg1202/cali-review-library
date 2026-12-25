@@ -56,6 +56,23 @@ export const SHAPES = {
     return join(parts).translate(0, -0.02, 0).rotateZ(-0.6);
   },
 };
+Object.assign(SHAPES, {
+  lucky: () => {                                                    // a big gold coin with a clover
+    const parts = [[new THREE.CylinderGeometry(0.31, 0.31, 0.07, 44).rotateX(Math.PI / 2), "#ffb21f", 0.2], [new THREE.TorusGeometry(0.295, 0.032, 12, 44), "#ffd45a", 0.3], [new THREE.CylinderGeometry(0.235, 0.235, 0.085, 40).rotateX(Math.PI / 2), "#ff9d12", 0.15]];
+    const leaf = solid(curve([0, 0], [-0.02, 0.05, -0.115, 0.05, -0.105, 0.125], [-0.098, 0.175, -0.03, 0.175, 0, 0.135], [0.03, 0.175, 0.098, 0.175, 0.105, 0.125], [0.115, 0.05, 0.02, 0.05, 0, 0]), 0.03, 0.012, 3); for (let k = 0; k < 4; k++) parts.push([leaf.clone().rotateZ(k * TAU / 4 + 0.785).translate(0, 0.01, 0.055), "#1fae54", 0.35]);
+    parts.push([new THREE.CapsuleGeometry(0.014, 0.12, 4, 8).rotateZ(0.35).translate(0.03, -0.13, 0.055), "#15803d", 0.3]); return join(parts);
+  },
+  safe: () => {                                                     // a small strong safe
+    const slab = (w, h, d, e) => { const s = new THREE.Shape(), a = w / 2 - e, b = h / 2 - e; s.moveTo(-a, -h / 2); s.lineTo(a, -h / 2); s.quadraticCurveTo(w / 2, -h / 2, w / 2, -b); s.lineTo(w / 2, b); s.quadraticCurveTo(w / 2, h / 2, a, h / 2); s.lineTo(-a, h / 2); s.quadraticCurveTo(-w / 2, h / 2, -w / 2, b); s.lineTo(-w / 2, -b); s.quadraticCurveTo(-w / 2, -h / 2, -a, -h / 2); return solid(s, d, 0.02, 3); };
+    const parts = [[slab(0.52, 0.5, 0.26, 0.08).translate(0, 0.02, -0.06), "#2f6fd8", 0.15], [slab(0.40, 0.38, 0.05, 0.05).translate(0, 0.02, 0.12), "#78b0ff", 0.2], [new THREE.CylinderGeometry(0.105, 0.115, 0.05, 32).rotateX(Math.PI / 2).translate(-0.03, 0.02, 0.175), "#ffc43a", 0.3], [new THREE.CylinderGeometry(0.045, 0.05, 0.06, 20).rotateX(Math.PI / 2).translate(-0.03, 0.02, 0.205), "#d98a10", 0.2], [new THREE.CapsuleGeometry(0.018, 0.11, 4, 10).translate(0.15, 0.02, 0.18), "#ffc43a", 0.3]];
+    for (let k = 0; k < 3; k++) parts.push([new THREE.CapsuleGeometry(0.014, 0.20, 4, 8).rotateZ(k * TAU / 6).translate(-0.03, 0.02, 0.215), "#ffe08a", 0.35]); for (const x of [-0.17, 0.17]) parts.push([new THREE.CylinderGeometry(0.045, 0.035, 0.06, 14).translate(x, -0.275, -0.04), "#1c2f55", 0]); return join(parts);
+  },
+  glass: () => join([[new THREE.TorusGeometry(0.185, 0.038, 14, 44).translate(-0.06, 0.09, 0), "#ffb21f", 0.2], [new THREE.SphereGeometry(0.175, 30, 18).scale(1, 1, 0.2).translate(-0.06, 0.09, 0), "#aee8ff", 0.45], [new THREE.CapsuleGeometry(0.022, 0.09, 4, 10).rotateZ(-0.8).translate(-0.12, 0.155, 0.05), "#ffffff", 0.9], [new THREE.CylinderGeometry(0.03, 0.03, 0.09, 14).translate(0, -0.25, 0).rotateZ(0.785).translate(-0.06, 0.09, 0), "#ffd45a", 0.2], [new THREE.CapsuleGeometry(0.05, 0.17, 6, 16).translate(0, -0.40, 0).rotateZ(0.785).translate(-0.06, 0.09, 0), "#a3302a", 0.15]]),
+  magnet: () => {                                                   // a horseshoe magnet with a coin on its way
+    const bar = (a, b, c, g) => [new THREE.TorusGeometry(0.17, 0.068, 14, 30, Math.PI).translate(0, 0.05, 0), c, g], leg = (x, y, h, c, g) => [new THREE.CylinderGeometry(0.068, 0.068, h, 20).translate(x, y, 0), c, g], parts = [bar(0, 0, "#e8302a", 0.2)];
+    for (const x of [-0.17, 0.17]) parts.push(leg(x, 0, 0.12, "#e8302a", 0.2), leg(x, -0.11, 0.11, "#e9eef5", 0.25)); parts.push([new THREE.CylinderGeometry(0.095, 0.095, 0.035, 28).rotateX(Math.PI / 2).translate(0, -0.23, 0.03), "#ffc43a", 0.4]); return join(parts).rotateZ(-0.32).translate(0, 0.03, 0);
+  },
+});
 /* `paint` gives a material the light of the game's own place */
 export const powerMaterial = (env, paint = plain) => paint(new THREE.MeshPhysicalMaterial({ roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.08, envMap: env, envMapIntensity: 0.9 }), (s) => {
   s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nattribute vec4 paint; varying vec4 vPaint;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvPaint = paint;");

@@ -7,6 +7,8 @@
                              aim(now)      point the camera           create({ deck, on })  the rules
                              opening()     { seconds, script } or nothing: the flight before question 1 (script: [[seconds left, job]])
                              chip(t, i)    [label, number, more html]  ending(s, win)  { head, more }
+   a game may also give:     read(data, { lessons })  its own questions made from the unit (default: questions.js)   clocked  the phases in which the clock
+                             runs (default: question)   ownVoice  the game itself calls ui.speak   words.count  what a round is called
    hooks it may give:        intro()  heard(e)  phase(s)  mark(t, i)  act(cmd, n)  chips()  bar()  menu()  over()  waiting()  late()  record(s) */
 import { createStage, webglWorks } from "./stage.js";
 import { createCameraRig, still } from "./motion.js";
@@ -60,7 +62,7 @@ function sentence(q, shown) {
 }
 
 export function createShell(cfg) {
-  const { hooks, words } = cfg, card = $("card"), key = `pea.${cfg.id}.v1`;
+  const { hooks, words, read = readQuestions, clocked = ["question"] } = cfg, card = $("card"), key = `pea.${cfg.id}.v1`;
   const saved = (() => { try { return JSON.parse(localStorage.getItem(key)) || {}; } catch { return {}; } })();
   const save = () => { try { localStorage.setItem(key, JSON.stringify(saved)); } catch { /* private window */ } };
   const PICKS = {
@@ -90,8 +92,8 @@ export function createShell(cfg) {
 
   let game = null, unitData = null, intro = 0, script = [], auto = 0, lastTick = 0, shoutTimer = 0, fin = false, played = false;
   const hidden = new Set(), coming = [[], [], [], []];                // questions that wait for a picture; power-ups on their way to the bag
-  const usable = (lesson = null) => (unitData ? readQuestions(unitData, { lessons: lesson && lesson !== "all" ? [lesson] : null }).filter((q) => !hidden.has(`${opts.unit}/${q.id}`)) : []);
-  const checkPictures = (data, unit) => Promise.all(readQuestions(data).filter(needsPicture).map(async (q) => {
+  const usable = (lesson = null) => (unitData ? read(unitData, { lessons: lesson && lesson !== "all" ? [lesson] : null }).filter((q) => !hidden.has(`${opts.unit}/${q.id}`)) : []);
+  const checkPictures = (data, unit) => Promise.all(read(data).filter(needsPicture).map(async (q) => {
     const k = `${unit}/${q.id}`; hidden.add(k); if (await realPicture(link(unit, q.image))) hidden.delete(k);
   }));
   const name = (i) => (+opts.players === 1 ? "You" : TEAMS[i][0]);
@@ -152,8 +154,8 @@ export function createShell(cfg) {
   }
 
   /* ---------- the card ---------- */
-  const toolbar = (s) => `<div class="bar"><span class="where">Question ${s.round}${s.maxShown ? ` of ${s.maxShown}` : ""}</span>
-    ${s.phase === "question" && s.speed !== "off" ? button("pause", s.paused ? "Go on" : "Pause", s.paused ? "Tiếp tục" : "Tạm dừng", "", `aria-pressed="${s.paused}"`) : ""}
+  const toolbar = (s) => `<div class="bar"><span class="where">${words.count ?? "Question"} ${s.round}${s.maxShown ? ` of ${s.maxShown}` : ""}</span>
+    ${clocked.includes(s.phase) && s.speed !== "off" ? button("pause", s.paused ? "Go on" : "Pause", s.paused ? "Tiếp tục" : "Tạm dừng", "", `aria-pressed="${s.paused}"`) : ""}
     ${button("sound", sound.on ? "Sound on" : "Sound off", sound.on ? "Có tiếng" : "Tắt tiếng", "", `aria-pressed="${sound.on}"`)}${button("menu", "Stop", "Dừng")}</div>`;
   function questionHtml(s) {
     const q = s.q, shown = s.phase === "reveal";
@@ -177,7 +179,7 @@ export function createShell(cfg) {
       if (s.phase === "reveal" && s.solo) foot = `<p class="note">${s.teams[0].result ? `Right!${vi("Đúng rồi!")}` : `The answer is “${esc(s.q.answer)}”.${s.q.hint ? ` ${esc(s.q.hint)}` : ""}${vi("Câu này sẽ quay lại nhé.")}`}</p>${next}`;
       if (s.phase === "reveal" && !s.solo) foot = `<p class="note">Tap every team that was right.${vi("Chạm vào các đội trả lời đúng.")}</p>${teamRow("mark", (t) => t.result, (t, i) => `✓ ${hooks.mark?.(t, i) ?? "Right"}`, own.small)}${next}`;
     }
-    card.innerHTML = `${toolbar(s)}${s.q && s.speed !== "off" ? `<div class="time" id="time"><i></i></div>` : ""}${body}<div class="foot">${foot}</div>`;
+    card.innerHTML = `${toolbar(s)}${s.q && s.speed !== "off" && !own.untimed ? `<div class="time" id="time"><i></i></div>` : ""}${body}<div class="foot">${foot}</div>`;
     if (s.q?.image && $("pic")) {
       const q = s.q, src = link(opts.unit, q.image);
       realPicture(src).then((ok) => { if (ok && game?.state.q === q && $("pic")) { const im = $("pic"); im.onload = () => { im.classList.add("on"); if (im.isConnected) { fit(); hooks.aim(); } }; im.src = src; } });
@@ -241,7 +243,7 @@ export function createShell(cfg) {
     game = ui.game = hooks.create({ deck: createDeck(questions), on: heard });
     document.body.classList.remove("menu"); chips();
     const own = hooks.intro?.() ?? {}, solo = +opts.players === 1, P = cfg.powers?.list(solo) ?? [];
-    card.innerHTML = `<div class="ask"><p class="prompt">${say(own.head ?? ["Ready?", "Sẵn sàng chưa?"])}</p>${own.body ?? ""}<p class="note">${solo ? `Tap an answer, or press A, B, C or D.${vi("Chạm vào đáp án, hoặc nhấn A, B, C, D.")}` : `Everyone answers every question. Hold up A, B, C or D.${vi("Tất cả các đội cùng trả lời. Giơ A, B, C hoặc D.")}`}</p>
+    card.innerHTML = `<div class="ask"><p class="prompt">${say(own.head ?? ["Ready?", "Sẵn sàng chưa?"])}</p>${own.body ?? ""}<p class="note">${own.how ? say(own.how) : solo ? `Tap an answer, or press A, B, C or D.${vi("Chạm vào đáp án, hoặc nhấn A, B, C, D.")}` : `Everyone answers every question. Hold up A, B, C or D.${vi("Tất cả các đội cùng trả lời. Giơ A, B, C hoặc D.")}`}</p>
       ${P.length ? `<p class="note">Power-ups come by luck. Tap them any time.${vi("Vật phẩm đến ngẫu nhiên. Chạm vào lúc nào cũng được.")}</p><ul class="powers">${P.map((k) => `<li><img src="${icon(k)}" alt=""><span><b>${POW[k].en}.</b> ${POW[k].say}${vi(POW[k].viet)}</span></li>`).join("")}</ul>` : ""}</div><div class="foot">${button("skip", "Start now", "Vào luôn", "go")}</div>`;
     fit(); intro = 0; hooks.aim(true);
     const film = still() ? null : hooks.opening?.(); if (!film) { game.next(); return; }
@@ -255,7 +257,7 @@ export function createShell(cfg) {
   /* every rule event comes through here: first the game's scene, then the words */
   function heard(e) {
     const s = e.state; if (e.type === "item") coming[e.team].push(e);
-    if (e.type === "reveal") { speak(s.q.answer); auto = 0; } if (e.type === "question") { lastTick = 0; auto = 0; }
+    if (e.type === "reveal") { if (!cfg.ownVoice) speak(s.q.answer); auto = 0; } if (e.type === "question") { lastTick = 0; auto = 0; }
     hooks.heard?.(e);
     if (e.type === "hold" && e.late) shout("Time’s up! Answers up!", "Hết giờ! Giơ đáp án!");
     chips(e);
@@ -263,7 +265,7 @@ export function createShell(cfg) {
     else if (e.type === "over") ending(); else draw();
     hooks.aim();
     const main = card.querySelector(".foot .go");
-    if (main && s.phase !== "question" && card.querySelectorAll(".foot .go").length === 1 && document.activeElement !== main) main.focus({ preventScroll: true });
+    if (main && !clocked.includes(s.phase) && card.querySelectorAll(".foot .go").length === 1 && document.activeElement !== main) main.focus({ preventScroll: true });
   }
   function act(what) {
     const s = game?.state, [cmd, n] = what.split("-");

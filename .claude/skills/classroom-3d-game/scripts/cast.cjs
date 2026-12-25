@@ -1,7 +1,7 @@
 /* Looks at a cast as the game shows it: with eyes, mouth and fur, in several poses. One row for each pose.
    node cast.cjs <repo-root> <folder with blue.glb, red.glb, ...> <out.png> [poses: "stand,cheer,scared"] [turn in radians, 0 = from the front] [size 420] */
 const http = require("http"), fs = require("fs"), path = require("path"), { chromium } = require("playwright");
-const [root, dir, out, poses = "stand,cheer,scared", turn = "0.35", size = "420"] = process.argv.slice(2), pub = path.join(path.resolve(root), "public/reviews/_3d"), S = +size, names = ["blue", "red", "yellow", "green"].filter((n) => fs.existsSync(path.join(dir, `${n}.glb`)));
+const [root, dir, out, poses = "stand,cheer,scared", turn = "0.35", size = "420"] = process.argv.slice(2), pub = path.join(path.resolve(root), "public/reviews/_3d"), S = +size, names = ["blue", "red", "yellow", "green", "fox"].filter((n) => fs.existsSync(path.join(dir, `${n}.glb`)));
 const page = `<!doctype html><body style="margin:0"><script type="importmap">{"imports":{"three":"/k/vendor/three.js"}}</script><script type="module">
 import * as THREE from "three"; import { createFriend } from "/k/lib/friends.js";
 const N = ${JSON.stringify(names)}, P = ${JSON.stringify(poses.split(","))}, S = ${S}, r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(S * N.length, S * P.length); r.setScissorTest(true); r.toneMapping = THREE.ACESFilmicToneMapping; r.shadowMap.enabled = true; document.body.append(r.domElement);

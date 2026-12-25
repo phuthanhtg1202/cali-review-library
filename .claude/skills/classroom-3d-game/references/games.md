@@ -1,4 +1,4 @@
-# The games: two finished, four waiting
+# The games: three finished, four waiting
 
 ## Lava Climb (`_3d/lava-climb/`)
 - **Goal:** Get out before the lava gets you.
@@ -24,6 +24,23 @@
   is safe but brings only 8 to 13 treasures. Going home when the red warning shows is best: 24 to 64 treasures, never eaten. So the
   warning makes it fair for children and rewards those who listen. To make it more daring, warn later or less exactly.
 - **Worth copying:** a creature with a queue of victims, the acted home trip, coins that fly to the chest, a day that ends.
+
+## The Forger (`_3d/the-forger/`) · finished, not in the review games menu yet
+- **Goal:** the most coins. Not a race and no A, B, C: teams lie, look closely and bet.
+- **Cast:** owl with a monocle (Tick Tock Day), robot with a bow tie (Clockwork Archive), giraffe with a beret (Zoo Watch), frog with a
+  detective hat (River Rangers), and a fox in a top hat who sells the paintings.
+- **Teams:** one team is the forger. The others close their eyes; it sees the true sentence and keeps it or swaps in a fake. Then the
+  others show thumbs (real or fake) and fingers (1 to 3 coins). Right: the museum pays. Wrong: the forger gets the coins. Everyone
+  forges equally often, and nobody is ever out, also with no coins.
+- **Alone:** the fox forges. "It's real", or tap the wrong word. The right word pays the bet, another word one coin.
+- **Clock:** a candle on the fox's desk. **Risky choice:** how many coins; the last round is golden (double).
+- **Power-ups:** lucky coin (next win double), safe (saves the coins once, by itself), magnifier (alone), magnet (teams, takes two coins).
+- **The truth:** drums and dark, the hammer, and only then the paint melts and shows the forger's face, or the painting wakes up.
+- **Fakes** (`paintings.js`): 5,466 paintings from 87 units. A fake must be wrong for everyone: broken grammar, a wrong answer about a
+  text on the card, a wrong word for a Vietnamese meaning. "She" for "He" is only another sentence, so it is never used.
+- **What the simulation said** (alone, 15 paintings, 2 coins when sure and 1 when not): right 40 / 55 / 70 / 85 % of the time wins about
+  8 / 50 / 94 / 100 %. The same bet every time wins only 59 % at 70 %: the game rewards knowing what you know.
+- **Worth copying:** the melting picture (`uMelt` in `world.js`), the cloth (`cloth.js`), coins that fly from pile to pile, a secret phase.
 
 ## Waiting
 - **Runaway Train:** switch the points before the junction; right = the safe track. Danger: the broken bridge. Risk: a faster track.
