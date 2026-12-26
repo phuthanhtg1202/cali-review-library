@@ -1,0 +1,133 @@
+/* Welcome Back Zine, Family and Friends 6 Starter: presentation mode on a class screen.
+   Layout comes from ../_kit/present-base.css; this file sets its variables, then dresses the slides like the review
+   page: photocopied paper with two-ink halftone dots, plum bars with a row of staples, pictures as cut-outs with a
+   hard ink shadow, titles in Sedgwick Ave Display, the Vietnamese in Shantell Sans like a marker note. */
+:root {
+  --display: "Sedgwick Ave Display", "Shantell Sans", cursive;
+  --read: "Be Vietnam Pro", system-ui, sans-serif;
+  --hand: "Shantell Sans", "Be Vietnam Pro", cursive;
+
+  --bg: #f7f2e6; --ink: #3f1943; --ink-2: #6a4a6e; --card: #fffdf6; --edge: #d8cfb8;
+  --bar: #3f1943; --bar-ink: #ffffff;
+  --main: #ffab1a; --main-edge: #3f1943; --main-ink: #3f1943;
+  --good: #1f7a4a; --good-edge: #145a35; --good-pale: #dcf1e4; --bad: #b02a4f;
+  --focus: #ff80aa;
+  /* sentence colours: the same as the page's grammar slides (zine.css --r-*) */
+  --c-ask: #ffc6da; --c-ask-ink: #3f1943;
+  --c-be: #ffd58a; --c-be-ink: #3f1943;
+  --c-who: #bfe3e3; --c-who-ink: #3f1943;
+  --c-key: #c9e8d2; --c-key-ink: #3f1943;
+
+  --tint: #ff80aa; --tint-mid: #ffc6da; --tint-pale: #fff0f5; --tint-edge: #c44a77; --tint-ink: #3f1943;
+}
+/* one ink per page; --tint-ink is the text on --tint */
+[data-tint="pink"]   { --tint: #ff80aa; --tint-mid: #ffc6da; --tint-pale: #fff0f5; --tint-edge: #c44a77; --tint-ink: #3f1943; }
+[data-tint="teal"]   { --tint: #178282; --tint-mid: #bfe3e3; --tint-pale: #e8f5f5; --tint-edge: #0f5c5c; --tint-ink: #ffffff; }
+[data-tint="sun"]    { --tint: #ffab1a; --tint-mid: #ffd58a; --tint-pale: #fff4e0; --tint-edge: #b87400; --tint-ink: #3f1943; }
+[data-tint="green"] { --tint: #2c964f; --tint-mid: #c9e8d2; --tint-pale: #ecf7ef; --tint-edge: #1d6b37; --tint-ink: #ffffff; }
+[data-tint="plum"]   { --tint: #3f1943; --tint-mid: #dccbe0; --tint-pale: #f3ecf5; --tint-edge: #2a0f2d; --tint-ink: #ffffff; }
+
+.pv-kicker, .pv-cover-kicker { display: none; }
+body { font-synthesis: none; }   /* Sedgwick Ave Display has one weight: draw it as it is, never a smudged fake bold */
+
+/* ---------- photocopied paper, stapled bars ---------- */
+.pv-show { background-color: var(--bg);
+  background-image: radial-gradient(circle, rgba(255,128,170, .2) 1.6px, transparent 2px), radial-gradient(circle, rgba(23,130,130, .14) 1.4px, transparent 1.8px);
+  background-size: 16px 16px, 16px 16px; background-position: 0 0, 8px 8px; }
+.pv-top, .pv-foot { background: var(--bar); color: var(--bar-ink); }
+.pv-top { background-image: linear-gradient(90deg, transparent 22%, #9fa1b8 22% 25%, transparent 25% 75%, #9fa1b8 75% 78%, transparent 78%);
+  background-size: 100% 4px; background-repeat: no-repeat; background-position: 0 3px; }
+.pv-where-chapter { font-family: var(--display); font-weight: 400; }
+.pv-where-part { color: #ffd58a; }
+.pv-tool { color: var(--ink); border-radius: 6px; }
+.pv-top .pv-tool { box-shadow: 3px 3px 0 #ff80aa; }
+.pv-round { border-radius: 8px; box-shadow: 4px 4px 0 var(--bar); }
+
+/* ---------- start screen ---------- */
+.pv-start { background: #2a0f2d; }
+.pv-start-shade { background: linear-gradient(180deg, rgba(42,15,45, .05) 0%, rgba(42,15,45, .3) 45%, rgba(42,15,45, .92) 100%); }
+.pv-start-card { background: var(--card); color: var(--ink); border: 3px solid var(--bar); border-radius: 4px; box-shadow: 8px 8px 0 #ff80aa, 14px 14px 0 #178282; transform: rotate(-.6deg); }
+.pv-start-card .pv-start-title { font-family: var(--display); font-weight: 400; line-height: .95; color: var(--bar); }
+.pv-start-card .pv-start-title span { display: block; margin-top: .45em; font: 700 .3em/1.2 var(--read); color: var(--ink-2); }
+.pv-start-card .pv-start-vi { color: #178282; font-family: var(--hand); }
+.pv-start .pv-btn-main { background: var(--main); color: var(--main-ink); border: 3px solid var(--bar); border-radius: 6px; font-family: var(--read); font-weight: 800; box-shadow: 5px 5px 0 var(--bar); }
+.pv-start .pv-btn-main:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--bar); }
+.pv-start .pv-btn-plain, .pv-back-link { border-radius: 6px; }
+.pv-mission { border-radius: 4px; border: 3px solid var(--bar); background: var(--card); box-shadow: 6px 6px 0 var(--tint); }
+.pv-mission-pic { border-radius: 2px; }
+.pv-keys-box { border-radius: 6px; }
+
+/* ---------- pictures as cut-outs ---------- */
+.pv-pic.is-photo { padding: clamp(8px, 1.2vmin, 14px); border: 3px solid var(--bar); border-radius: 2px; background: var(--card); box-shadow: clamp(6px, 1vmin, 12px) clamp(6px, 1vmin, 12px) 0 var(--tint); }
+.pv-pic-small.is-photo { padding: clamp(4px, .6vmin, 8px); box-shadow: 4px 4px 0 var(--tint); }
+.pv-tile { border-radius: 2px; border: clamp(3px, .5vmin, 5px) solid var(--bar); background: var(--card); box-shadow: 5px 5px 0 var(--tint); }
+.pv-tile-name { font-family: var(--read); font-weight: 800; border-radius: 2px; }
+.pv-thumbs img, .pv-thumbs .pv-pic { border-radius: 2px; }
+
+/* ---------- words and text ---------- */
+.pv-big { font-family: var(--display); font-weight: 400; }
+.pv-example { border-radius: 2px; border: 3px dashed var(--bar); background: var(--tint-pale); }
+.pv-chip { border-radius: 3px; border: 2px solid var(--bar); }
+.pv-bubble { border-radius: 22px 22px 22px 6px; border: 3px solid var(--ink); }
+.pv-act-vi, .pv-vi-big { font-family: var(--hand); font-weight: 500; }
+
+/* ---------- covers: the page number on a yellow price sticker ---------- */
+.pv-cover-num { font-family: var(--display); font-weight: 400; border-radius: 50%; border: 3px solid var(--bar); box-shadow: 5px 5px 0 #ff80aa; }
+.pv-cover-title { font-family: var(--display); font-weight: 400; }
+
+/* ---------- games ---------- */
+.pv-box-lid { border-radius: 2px; background: var(--card); color: var(--ink); border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--tint); }
+.pv-box-lid b { font-family: var(--display); font-weight: 400; }
+.pv-wheel { box-shadow: 0 0 0 clamp(6px, 1vmin, 12px) var(--bar), 0 0 0 clamp(9px, 1.4vmin, 16px) var(--tint); }
+.pv-team { border-radius: 4px; }
+.pv-score { font-family: var(--display); font-weight: 400; }
+.pv-letter, .pv-letterbox { border-radius: 3px; }
+.pv-end .pv-big { font-family: var(--display); }
+.pv-scrub-tip { border-radius: 4px; }
+.pv-bar-show { border-radius: 6px; }
+.pv-mini span { background: #ff80aa; }
+
+/* ---------- the unit's own slide: paste the photo (three cut-out photos under a caption, the right one taped on) ---------- */
+.pv-paste { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(8px, 1.4vmin, 16px); text-align: center; }
+.pv-paste-cap { margin: 0; max-width: 30ch; padding: clamp(8px, 1.2vmin, 14px) clamp(16px, 2.4vmin, 28px); background: var(--card); border: 3px solid var(--bar); box-shadow: 6px 6px 0 var(--tint);
+  font: 800 clamp(28px, 4.6vmin, 56px)/1.2 var(--read); color: var(--ink); transform: rotate(-1deg); }
+.pv-paste > [lang="vi"] { font-family: var(--hand); font-size: var(--t-small, 22px); color: var(--ink-2); }
+.pv-paste-photos { display: flex; justify-content: center; gap: clamp(14px, 2.6vmin, 34px); margin: clamp(6px, 1vmin, 12px) 0 0; padding: 0; list-style: none; }
+.pv-paste-photos li { position: relative; width: clamp(180px, 26vw, 420px); padding: clamp(6px, 1vmin, 12px); background: var(--card); border: 3px solid var(--bar); cursor: pointer; transition: opacity .3s, transform .3s; }
+.pv-paste-photos li:nth-child(1) { transform: rotate(-2deg); } .pv-paste-photos li:nth-child(3) { transform: rotate(2deg); }
+.pv-paste-photos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.pv-paste-n { position: absolute; left: -10px; top: -12px; display: grid; place-items: center; width: clamp(36px, 5vmin, 56px); height: clamp(36px, 5vmin, 56px); border: 3px solid var(--bar); border-radius: 50%; background: #ffab1a; color: #3f1943; font: 400 clamp(20px, 3vmin, 32px)/1 var(--display); }
+.pv-paste-photos li b { display: block; margin-top: 6px; font: 800 clamp(20px, 3vmin, 34px)/1.15 var(--read); color: var(--ink); }
+.pv-paste-photos li.is-off { opacity: .3; filter: grayscale(1); cursor: default; }
+.pv-paste-photos li.is-pasted { transform: rotate(0) scale(1.06); box-shadow: 8px 8px 0 var(--tint); outline: 5px solid var(--tint); outline-offset: 4px; }
+.pv-paste-photos li.is-pasted::before { content: ""; position: absolute; left: 50%; top: -16px; width: 38%; height: 26px; transform: translateX(-50%) rotate(-3deg); background: rgba(255, 171, 26, .75); }
+.pv-paste-try { margin: 0; font: 700 var(--t-small, 22px)/1.3 var(--read); color: var(--bad); }
+.pv-paste-try [lang="vi"] { font-family: var(--hand); margin-left: .4em; }
+@media (max-width: 760px) { .pv-paste-photos { flex-direction: column; align-items: center; } }
+
+/* ---------- lesson opening, immersive slides and the back-cover review ----------
+   Plum paper behind the four quarters with a staple at the top, numbers on yellow stickers, the badge a zine cover
+   with an ink shadow; review cards and can-do ticks on cut-out paper. */
+.pv-intro, .pv-quad, .pv-storyall-grid > li { background: #3f1943; }
+.pv-quad { outline: 2px dashed rgba(255,128,170, .6); outline-offset: -10px; }
+.pv-quad .pv-plan-num { background: #ffab1a; color: #3f1943; border-radius: 4px; }
+.pv-quad .pv-plan-icon svg { stroke: #ffab1a; }
+.pv-quad.is-here { box-shadow: inset 0 0 0 6px #ff80aa; }
+.pv-intro-badge { background: #fffdf6; border: 4px solid #3f1943; border-radius: 4px; box-shadow: 10px 10px 0 #ff80aa, 18px 18px 0 #178282; }
+.pv-intro-num { background: #3f1943; color: #ffab1a; border-radius: 4px; }
+.pv-intro-badge .pv-intro-title { color: #3f1943; font-family: var(--display); font-weight: 400; }
+.pv-cover-chip .pv-cover-num { border-radius: 50%; }
+.pv-cover-full .pv-cover-count { background: #ffab1a; color: #3f1943; border-radius: 4px; }
+.pv-review-grid li, .pv-rmap li, .pv-cando-list > li { border-radius: 2px; box-shadow: 5px 5px 0 var(--tint-mid); }
+.pv-goal-check { border-color: #3f1943; border-radius: 4px; }
+.pv-goal-list.is-done .pv-goal-check { border-color: #3f1943; background: #ffab1a; }
+.pv-goal-list.is-done .pv-goal-check svg { stroke: #3f1943; }
+.pv-cando-done img { border: 10px solid #fffdf6; box-shadow: 10px 10px 0 #ff80aa; }
+.pv-cando-done .pv-big { color: #3f1943; }
+/* in immersive mode the full-height picture stands without its cut-out frame */
+[data-immersive] .pv-slide.is-imm > .pv-pic.is-photo { box-shadow: none; border: 0; padding: 0; background: transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  .pv-start .pv-btn-main:active { transform: none; }
+}
