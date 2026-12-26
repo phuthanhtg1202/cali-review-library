@@ -1,0 +1,135 @@
+/* The Club Pass, Family and Friends 5 Starter: presentation mode on a class screen.
+   Layout comes from ../_kit/present-base.css; this file sets its variables, then dresses the slides as the review
+   page does: lilac card stock behind, indigo bars with a barcode edge, pictures as die-cut stickers with a white edge,
+   rounded pass-corner controls, the page number on a punched name badge. Mitr for titles, Work Sans for reading. */
+:root {
+  --display: "Mitr", "Work Sans", system-ui, sans-serif;
+  --read: "Work Sans", system-ui, sans-serif;
+
+  --bg: #f4f1ff; --ink: #1d1b3a; --ink-2: #4b4870; --card: #ffffff; --edge: #d6d1f2;
+  --bar: #262357; --bar-ink: #ffffff;
+  --main: #ffc93c; --main-edge: #1d1b3a; --main-ink: #1d1b3a;
+  --good: #1f7a54; --good-edge: #14583c; --good-pale: #dcf3e8; --bad: #b02f55;
+  --focus: #c23a63;
+  /* sentence colours: the same values as the page's --c-* (pass.css) */
+  --c-ask: #1f6f7d; --c-ask-ink: #ffffff;
+  --c-be: #c23a63; --c-be-ink: #ffffff;
+  --c-who: #ffc93c; --c-who-ink: #1d1b3a;
+  --c-key: #8fd9cb; --c-key-ink: #1d1b3a;
+
+  --tint: #262357; --tint-mid: #d6d1f2; --tint-pale: #f0eeff; --tint-edge: #1a1840; --tint-ink: #ffffff;
+}
+/* one lanyard colour per page; --tint-ink is the text on --tint */
+[data-tint="sun"]    { --tint: #ffc93c; --tint-mid: #ffe49a; --tint-pale: #fff6d9; --tint-edge: #d9a21c; --tint-ink: #1d1b3a; }
+[data-tint="berry"]  { --tint: #c23a63; --tint-mid: #eeb3c5; --tint-pale: #fbe8ee; --tint-edge: #8e2246; --tint-ink: #ffffff; }
+[data-tint="mint"]   { --tint: #8fd9cb; --tint-mid: #c6ede5; --tint-pale: #ebf8f5; --tint-edge: #4fa896; --tint-ink: #1d1b3a; }
+[data-tint="teal"]   { --tint: #1f6f7d; --tint-mid: #a8d3da; --tint-pale: #e3f1f3; --tint-edge: #134d57; --tint-ink: #ffffff; }
+[data-tint="indigo"] { --tint: #262357; --tint-mid: #d6d1f2; --tint-pale: #f0eeff; --tint-edge: #1a1840; --tint-ink: #ffffff; }
+
+/* no eyebrow labels (the title says what it is) */
+.pv-kicker, .pv-cover-kicker { display: none; }
+
+/* ---------- card stock and barcode bars ---------- */
+.pv-show { background-color: var(--bg);
+  background-image: radial-gradient(circle at 1px 1px, rgba(38, 35, 87, .07) 1px, transparent 1.4px); background-size: 14px 14px; }
+.pv-top, .pv-foot { background: var(--bar); color: var(--bar-ink); }
+.pv-top { background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, .45) 0 2px, transparent 2px 5px, rgba(255, 255, 255, .45) 5px 9px, transparent 9px 12px); background-size: 100% 4px; background-repeat: no-repeat; background-position: 0 100%; }
+.pv-foot { border-top: 5px solid var(--main); }
+.pv-where-chapter { font-family: var(--display); font-weight: 500; }
+.pv-where-part { color: #d9d6ff; }
+.pv-tool { color: var(--ink); border-radius: 12px; }
+.pv-top .pv-tool { box-shadow: 0 3px 0 #0f0e2a; }
+.pv-round { border-radius: 16px; box-shadow: 0 4px 0 #0f0e2a; }
+
+/* ---------- start screen ---------- */
+.pv-start { background: #1a1840; }
+.pv-start-shade { background: linear-gradient(180deg, rgba(26, 24, 64, .05) 0%, rgba(26, 24, 64, .3) 40%, rgba(26, 24, 64, .92) 100%); }
+.pv-start-card { position: relative; background: #fff8ec; color: var(--ink); border: 3px solid var(--bar); border-radius: 24px; box-shadow: 0 8px 0 var(--bar); }
+.pv-start-card::before { content: ""; position: absolute; left: 50%; top: 10px; width: 54px; height: 12px; margin-left: -27px; border-radius: 7px; background: var(--bar); }
+.pv-start-card .pv-start-title { font-family: var(--display); font-weight: 600; line-height: 1; color: var(--bar); }
+.pv-start-card .pv-start-title span { display: block; margin-top: .45em; font: 600 .3em/1.2 var(--read); color: #c23a63; }
+.pv-start-card .pv-start-vi { color: var(--ink-2); }
+.pv-start .pv-btn-main { background: var(--main); color: var(--main-ink); border: 3px solid var(--bar); border-radius: 16px; font-family: var(--display); font-weight: 500; box-shadow: 0 5px 0 var(--bar); }
+.pv-start .pv-btn-main:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--bar); }
+.pv-start .pv-btn-plain { border-radius: 16px; }
+.pv-back-link { border-radius: 12px; }
+.pv-mission { border-radius: 18px; border: 3px solid var(--tint); background: var(--card); }
+.pv-mission-pic { border-radius: 12px; }
+.pv-keys-box { border-radius: 14px; }
+
+/* ---------- pictures as die-cut stickers ---------- */
+.pv-pic.is-photo { position: relative; padding: clamp(8px, 1.2vmin, 14px); border-radius: 26px; background: #fff; box-shadow: 0 0 0 3px var(--tint), 4px 6px 0 rgba(38, 35, 87, .25); }
+.pv-pic.is-photo img { border-radius: 18px; }
+.pv-pic-small.is-photo { padding: clamp(4px, .6vmin, 8px); }
+.pv-tile { border-radius: 20px; border: clamp(3px, .5vmin, 6px) solid #fff; background: var(--tint-pale); box-shadow: 0 0 0 3px var(--tint); }
+.pv-tile img { border-radius: 14px; }
+.pv-tile-name { font-family: var(--display); font-weight: 500; border-radius: 10px; }
+.pv-thumbs img, .pv-thumbs .pv-pic { border-radius: 14px; }
+
+/* ---------- words and text ---------- */
+.pv-big { font-family: var(--display); font-weight: 600; }
+.pv-example { border-radius: 14px; border: 3px solid var(--tint); background: var(--tint-pale); }
+.pv-chip { border-radius: 10px; }
+.pv-bubble { border-radius: 22px 22px 22px 6px; border: 3px solid var(--bar); }
+.pv-act-vi, .pv-vi-big { font-family: var(--read); font-weight: 500; }
+
+/* ---------- covers: the page number on a punched name badge ---------- */
+.pv-cover-num { font-family: var(--display); font-weight: 600; border-radius: 18px; position: relative;
+  box-shadow: inset 0 clamp(8px, 1.2vmin, 14px) 0 var(--tint-edge), 0 clamp(5px, .8vmin, 9px) 0 var(--ink); }
+.pv-cover-title { font-family: var(--display); font-weight: 600; }
+
+/* ---------- games in the club hut ---------- */
+.pv-box-lid { border-radius: 18px; background: var(--tint-pale); color: var(--ink); border: 3px solid var(--ink); box-shadow: inset 0 clamp(10px, 1.8vmin, 20px) 0 var(--tint), 0 4px 0 var(--ink); }
+.pv-box-lid b { font-family: var(--display); font-weight: 600; }
+.pv-wheel { box-shadow: 0 0 0 clamp(6px, 1vmin, 12px) var(--tint), 0 0 0 clamp(9px, 1.4vmin, 16px) var(--bar); }
+.pv-team { border-radius: 18px; }
+.pv-score { font-family: var(--display); font-weight: 600; }
+.pv-letter, .pv-letterbox { border-radius: 12px; }
+.pv-end .pv-big { font-family: var(--display); }
+.pv-scrub-tip { border-radius: 10px; }
+.pv-bar-show { border-radius: 12px; }
+.pv-mini span { background: #ffc93c; }
+
+/* ---------- the unit's own slide: a member's club pass ---------- */
+.pv-pass { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
+.pv-pass-card { position: relative; display: flex; flex-direction: column; gap: clamp(4px, .8vmin, 10px); padding: clamp(26px, 4vmin, 44px) clamp(18px, 3vmin, 34px) clamp(14px, 2vmin, 22px);
+  border-radius: clamp(18px, 3vmin, 30px); background: #fff8ec; color: var(--ink); border: 3px solid var(--bar); outline: clamp(4px, .7vmin, 8px) solid var(--tint); outline-offset: -10px; box-shadow: 0 8px 0 var(--bar); max-width: min(62vw, 900px); }
+.pv-pass-card::before { content: ""; position: absolute; left: 50%; top: clamp(4px, .8vmin, 8px); width: clamp(40px, 6vmin, 64px); height: clamp(9px, 1.4vmin, 14px); margin-left: calc(clamp(40px, 6vmin, 64px) / -2); border-radius: 8px; background: var(--bg); }
+.pv-pass-club { font: 500 clamp(14px, 2vmin, 22px)/1.2 var(--display); color: #c23a63; letter-spacing: .05em; text-transform: uppercase; }
+.pv-pass-name { font: 600 clamp(30px, 5.5vmin, 64px)/1 var(--display); color: var(--bar); }
+.pv-pass-card .pv-ask { color: var(--ink); }
+.pv-pass-now { margin-top: clamp(6px, 1.4vmin, 16px); }
+.pv-pass-a { color: var(--good); }
+.pv-pass-card .pv-vi { color: var(--ink-2); }
+.pv-pass-bars { display: block; height: clamp(12px, 2vmin, 22px); margin-top: clamp(6px, 1vmin, 12px); background: repeating-linear-gradient(90deg, var(--bar) 0 3px, transparent 3px 5px, var(--bar) 5px 6px, transparent 6px 9px); opacity: .55; }
+@media (max-width: 760px) { .pv-pass { grid-template-columns: 1fr; } }
+
+/* ---------- today's pass page, full-screen slides and the members' wall (lesson opening, immersive, unit review) ----------
+   Indigo behind the quarters with a barcode edge, numbers on sunny sticker dots, the badge a name badge on a clip;
+   review cards and can-do ticks as stickers on card stock. */
+.pv-intro, .pv-quad, .pv-storyall-grid > li { background: #1a1840; }
+.pv-quad { box-shadow: inset 0 -6px 0 rgba(255, 201, 60, .5); }
+.pv-quad .pv-plan-num { background: #ffc93c; color: #1d1b3a; box-shadow: 0 0 0 3px #fff; }
+.pv-quad .pv-plan-icon svg { stroke: #ffc93c; }
+.pv-quad.is-here { box-shadow: inset 0 0 0 6px #ffc93c; }
+.pv-intro-badge { background: #fff8ec; box-shadow: 0 0 0 6px #262357, 0 24px 46px -14px rgba(0, 0, 0, .7); }
+.pv-intro-num { background: #262357; color: #ffc93c; border-radius: 16px; }
+.pv-intro-badge .pv-intro-title { color: #262357; font-weight: 600; }
+.pv-cover-chip .pv-cover-num { border-radius: 16px; }
+.pv-cover-full .pv-cover-count { background: #ffc93c; color: #1d1b3a; border-radius: 12px; }
+.pv-review-grid li, .pv-rmap li, .pv-cando-list > li { border-radius: 20px; box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--tint-mid); }
+.pv-goal-check { border-color: #262357; border-radius: 8px; }
+.pv-goal-list.is-done .pv-goal-check { border-color: #1d1b3a; background: #ffc93c; }
+.pv-goal-list.is-done .pv-goal-check svg { stroke: #1d1b3a; }
+.pv-cando-done img { border: 10px solid #fff; border-radius: 24px; box-shadow: 0 0 0 4px #262357, 0 0 0 9px #ffc93c; }
+.pv-cando-done .pv-big { color: #262357; }
+/* in immersive mode the unit's own slide sits on the blurred picture: the pass card stays light with dark text */
+[data-immersive] .pv-pass .pv-pass-card, [data-immersive] .pv-pass .pv-pass-card .pv-ask { color: var(--ink); text-shadow: none; }
+[data-immersive] .pv-pass .pv-pass-card .pv-vi { color: var(--ink-2); text-shadow: none; }
+[data-immersive] .pv-pass .pv-pass-a { color: var(--good); }
+[data-immersive] .pv-slide.is-imm > .pv-pic.is-photo { box-shadow: none; }   /* the full-height picture has no sticker edge */
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  .pv-start .pv-btn-main:active { transform: none; }
+}
