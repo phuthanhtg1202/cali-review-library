@@ -1,0 +1,135 @@
+/* The Welcome-Back Bus, Family and Friends 2 Starter: presentation mode on a class screen.
+   Layout comes from ../_kit/present-base.css; this file sets its variables, then dresses the slides as the review
+   page does: a cream page with a faint road grid, asphalt bars with a dashed yellow road line, pictures framed like
+   bus windows, round bus-stop signs for the stop numbers, punched tickets for the review cards.
+   Baloo Bhai 2 for titles, Prompt for reading (both with Vietnamese). */
+:root {
+  --display: "Baloo Bhai 2", "Prompt", system-ui, sans-serif;
+  --read: "Prompt", system-ui, sans-serif;
+
+  --bg: #fff8e7; --ink: #22262e; --ink-2: #5b5446; --card: #ffffff; --edge: #e6dcc2;
+  --bar: #33373f; --bar-ink: #ffffff;
+  --main: #ffc21a; --main-edge: #22262e; --main-ink: #22262e;
+  --good: #2f7a2c; --good-edge: #1f5a1d; --good-pale: #dff0d8; --bad: #b3312a;
+  --focus: #1c7a70;
+  /* sentence colours: the same values as the page's --c-* (bus.css) */
+  --c-ask: #bfe0f2; --c-ask-ink: #22262e;
+  --c-be: #ffe08a; --c-be-ink: #22262e;
+  --c-who: #cfe8c4; --c-who-ink: #22262e;
+  --c-key: #ffc9b0; --c-key-ink: #22262e;
+
+  --tint: #ffc21a; --tint-mid: #ffe08a; --tint-pale: #fff4cf; --tint-edge: #b88400; --tint-ink: #22262e;
+}
+/* one colour per stop; --tint-ink is the text on --tint */
+[data-tint="bus"]    { --tint: #ffc21a; --tint-mid: #ffe08a; --tint-pale: #fff4cf; --tint-edge: #b88400; --tint-ink: #22262e; }
+[data-tint="stop"]   { --tint: #ff8a5c; --tint-mid: #ffc9b0; --tint-pale: #ffece3; --tint-edge: #c4521f; --tint-ink: #22262e; }
+[data-tint="teal"]   { --tint: #1c7a70; --tint-mid: #bfe3dd; --tint-pale: #e6f4f1; --tint-edge: #11524b; --tint-ink: #ffffff; }
+[data-tint="green"]  { --tint: #3f7a34; --tint-mid: #cfe8c4; --tint-pale: #ebf5e6; --tint-edge: #2a5622; --tint-ink: #ffffff; }
+[data-tint="school"] { --tint: #6b2d12; --tint-mid: #f0cdb8; --tint-pale: #fbede4; --tint-edge: #4a1e0b; --tint-ink: #ffffff; }
+
+/* no eyebrow labels (the title says what it is) */
+.pv-kicker, .pv-cover-kicker { display: none; }
+
+/* ---------- road grid and asphalt bars ---------- */
+.pv-show { background-color: var(--bg);
+  background-image: linear-gradient(rgba(51, 55, 63, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(51, 55, 63, .045) 1px, transparent 1px); background-size: 48px 48px; }
+.pv-top, .pv-foot { background-color: var(--bar); color: var(--bar-ink); }
+.pv-top { background-image: repeating-linear-gradient(90deg, #ffc21a 0 26px, transparent 26px 46px); background-size: 100% 4px; background-repeat: no-repeat; background-position: 0 100%; }
+.pv-foot { background-image: repeating-linear-gradient(90deg, #ffc21a 0 26px, transparent 26px 46px); background-size: 100% 4px; background-repeat: no-repeat; background-position: 0 0; }
+.pv-where-chapter { font-family: var(--display); font-weight: 800; }
+.pv-where-part { color: #e9e2cf; }
+.pv-tool { color: var(--ink); border-radius: 999px; }
+.pv-top .pv-tool { box-shadow: 0 3px 0 #15171b; }
+.pv-round { border-radius: 50%; background: #fff; color: var(--ink); box-shadow: inset 0 0 0 5px #ff8a5c; }
+.pv-next { background: var(--main); box-shadow: inset 0 0 0 5px var(--ink); }
+
+/* ---------- start screen ---------- */
+.pv-start { background: #22262e; }
+.pv-start-shade { background: linear-gradient(180deg, rgba(34, 38, 46, .05) 0%, rgba(34, 38, 46, .3) 40%, rgba(34, 38, 46, .9) 100%); }
+.pv-start-card { background: var(--main); color: var(--ink); border: 4px solid var(--ink); border-radius: 26px; box-shadow: 0 7px 0 var(--ink); }
+.pv-start-card .pv-start-title { font-family: var(--display); font-weight: 800; line-height: .95; color: var(--ink); }
+.pv-start-card .pv-start-title span { display: block; margin-top: .4em; font: 600 .3em/1.2 var(--read); color: #4a3a10; }
+.pv-start-card .pv-start-vi { color: #4a3a10; }
+.pv-start-note { margin: .4em 0 0; padding: .4em .8em; border: 2px dashed #6b2d12; border-radius: 12px; background: #fff1e4; color: #4a1e0b; font-size: .82em; }
+.pv-start .pv-btn-main { background: var(--ink); color: var(--main); border: 3px solid var(--ink); border-radius: 16px; font-family: var(--display); font-weight: 800; box-shadow: 0 5px 0 #000; }
+.pv-start .pv-btn-main:active { transform: translateY(3px); box-shadow: 0 2px 0 #000; }
+.pv-start .pv-btn-plain { border-radius: 16px; }
+.pv-back-link { border-radius: 999px; }
+.pv-mission { border-radius: 18px; border: 3px solid var(--ink); background: var(--card); box-shadow: inset 0 8px 0 var(--tint), 0 4px 0 var(--ink); }
+.pv-mission-pic { border-radius: 12px; }
+.pv-keys-box { border-radius: 14px; }
+
+/* ---------- pictures framed like bus windows ---------- */
+.pv-pic.is-photo { position: relative; padding: clamp(8px, 1.2vmin, 14px); border: 4px solid var(--ink); border-radius: 22px; background: var(--tint); box-shadow: 0 6px 0 var(--ink); }
+.pv-pic.is-photo img { border-radius: 14px; }
+.pv-pic-small.is-photo { padding: clamp(4px, .6vmin, 8px); box-shadow: 0 3px 0 var(--ink); }
+.pv-tile { border-radius: 16px; border: clamp(3px, .5vmin, 5px) solid var(--ink); background: var(--card); box-shadow: inset 0 6px 0 var(--tint); }
+.pv-tile img { border-radius: 10px; }
+.pv-tile-name { font-family: var(--display); font-weight: 800; border-radius: 8px; }
+.pv-thumbs img, .pv-thumbs .pv-pic { border-radius: 14px; }
+
+/* ---------- words and text ---------- */
+.pv-big { font-family: var(--display); font-weight: 800; }
+.pv-example { border-radius: 14px; border: 3px solid var(--ink); background: var(--tint-pale); box-shadow: 0 4px 0 var(--ink); }
+.pv-chip { border-radius: 10px; }
+.pv-bubble { border-radius: 22px 22px 22px 6px; border: 3px solid var(--ink); }
+
+/* ---------- covers: the stop number on a bus-stop sign ---------- */
+.pv-cover-num { font-family: var(--display); font-weight: 800; border-radius: 50%; background: #fff; color: #6b2d12;
+  box-shadow: inset 0 0 0 clamp(6px, 1vmin, 12px) #ff8a5c, 0 clamp(5px, .8vmin, 9px) 0 var(--ink); }
+.pv-cover-title { font-family: var(--display); font-weight: 800; }
+
+/* ---------- games: lost-property boxes, a steering wheel, two teams ---------- */
+.pv-box-lid { border-radius: 14px; background: var(--tint-pale); color: var(--ink); border: 3px solid var(--ink); box-shadow: inset 0 clamp(10px, 1.8vmin, 20px) 0 var(--tint), 0 4px 0 var(--ink); }
+.pv-box-lid b { font-family: var(--display); font-weight: 800; }
+.pv-wheel { box-shadow: 0 0 0 clamp(8px, 1.2vmin, 14px) var(--ink), 0 0 0 clamp(12px, 1.8vmin, 20px) var(--main); }
+.pv-team { border-radius: 18px; }
+.pv-score { font-family: var(--display); font-weight: 800; }
+.pv-letter, .pv-letterbox { border-radius: 10px; }
+.pv-end .pv-big { font-family: var(--display); }
+.pv-scrub-tip { border-radius: 10px; }
+.pv-bar-show { border-radius: 999px; }
+.pv-mini span { background: #ffc21a; }
+
+/* ---------- the unit's own slide: read the bus ticket ---------- */
+.pv-ticket { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
+.pv-bus-ticket { position: relative; display: grid; gap: clamp(4px, .8vmin, 10px); width: min(100%, 26em); margin: clamp(10px, 2vmin, 22px) 0;
+  padding: clamp(12px, 2vmin, 22px) clamp(16px, 2.6vmin, 30px); border: 4px solid var(--ink); border-radius: 18px; background: #fff4cf;
+  box-shadow: 0 6px 0 var(--ink); background-image: radial-gradient(circle at 0 50%, var(--bg) 14px, transparent 15px), radial-gradient(circle at 100% 50%, var(--bg) 14px, transparent 15px); }
+.tk-row { display: flex; align-items: baseline; gap: .6em; margin: 0; color: var(--ink); }
+.tk-row span { min-width: 3.2em; font: 600 var(--t-body, 24px)/1 var(--read); color: #6b5f40; }
+.tk-row b { font: 800 calc(var(--t-body, 24px) * 1.7)/1.05 var(--display); }
+.tk-hole { position: absolute; top: 14px; right: 16px; width: 34px; height: 34px; border-radius: 50%; border: 3px dashed rgba(34, 38, 46, .4); }
+.pv-tk-q { font: 700 var(--t-body, 24px)/1.3 var(--display); margin: 0; }
+.pv-tk-a { color: var(--ink); }
+@media (max-width: 760px) { .pv-ticket { grid-template-columns: 1fr; } }
+
+/* ---------- today's bus route, full-screen slides and the school-gate review (lesson opening, immersive, unit review) ----------
+   Asphalt behind the quarters with a dashed yellow line round each one, numbers on round bus-stop signs, the badge a
+   big bus-stop sign; review cards and can-do ticks like punched tickets. */
+.pv-intro, .pv-quad, .pv-storyall-grid > li { background: #22262e; }
+.pv-quad { outline: 3px dashed rgba(255, 194, 26, .6); outline-offset: -10px; }
+.pv-quad .pv-plan-num { background: #fff; color: #6b2d12; box-shadow: inset 0 0 0 5px #ff8a5c; }
+.pv-quad .pv-plan-icon svg { stroke: #ffc21a; }
+.pv-quad.is-here { box-shadow: inset 0 0 0 6px #ffc21a; }
+.pv-intro-badge { background: #fff; box-shadow: 0 0 0 12px #ff8a5c, 0 0 0 17px #22262e, 0 24px 46px -14px rgba(0, 0, 0, .7); }
+.pv-intro-num { background: #ffc21a; color: #22262e; box-shadow: inset 0 0 0 4px #22262e; }
+.pv-intro-badge .pv-intro-title { color: #6b2d12; }
+.pv-cover-chip .pv-cover-num { border-radius: 50%; }
+.pv-cover-full .pv-cover-count { background: #ffc21a; color: #22262e; border-radius: 999px; }
+.pv-review-grid li, .pv-rmap li, .pv-cando-list > li { border-radius: 16px; border: 3px solid var(--ink); box-shadow: inset 0 0 0 3px #fff, 0 4px 0 var(--ink); }
+.pv-goal-check { border-color: #22262e; border-radius: 50%; }
+.pv-goal-list.is-done .pv-goal-check { border-color: #22262e; background: #ffc21a; }
+.pv-goal-list.is-done .pv-goal-check svg { stroke: #22262e; }
+.pv-cando-done img { border: 10px solid #ffc21a; box-shadow: 0 0 0 4px #22262e; }
+.pv-cando-done .pv-big { color: #6b2d12; }
+/* in immersive mode the unit's own slide sits on the blurred picture: light text; the ticket stays dark on cream */
+[data-immersive] .pv-ticket .pv-bus-ticket, [data-immersive] .pv-ticket .pv-bus-ticket * { color: var(--ink); text-shadow: none; }
+[data-immersive] .pv-ticket .tk-row span { color: #6b5f40; }
+[data-immersive] .pv-ticket .pv-tk-a, [data-immersive] .pv-ticket .pv-tk-q { color: #fff; }
+[data-immersive] .pv-slide.is-imm > .pv-pic.is-photo { box-shadow: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  .pv-start .pv-btn-main:active { transform: none; }
+}
