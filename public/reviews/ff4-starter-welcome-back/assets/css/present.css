@@ -1,151 +1,148 @@
-/* Welcome Back Bus, Family and Friends 4 Starter: presentation mode on a class screen.
+/* Look How We've Grown, Family and Friends 4 Starter: presentation mode on a class screen.
    Layout comes from ../_kit/present-base.css; this file sets its variables, then dresses the slides like the review
-   page: charcoal road bars with a dashed yellow lane, pictures in yellow bus-window frames, octagon bus-stop signs for
-   the stop numbers, paper tickets for the review cards. Prompt for titles, Livvic for reading. */
+   page: graph paper behind everything, birch-ruler bars with centimetre ticks, pictures pinned up as white-border
+   photos, mark numbers on pencil-yellow tags, review cards as measuring cards. Mitr for titles, Plus Jakarta Sans for reading. */
 :root {
-  --display: "Prompt", "Trebuchet MS", system-ui, sans-serif;
-  --read: "Livvic", system-ui, sans-serif;
+  --display: "Mitr", "Trebuchet MS", system-ui, sans-serif;
+  --read: "Plus Jakarta Sans", system-ui, sans-serif;
 
-  --bg: #fff8e6; --ink: #1c2433; --ink-2: #4a5466; --card: #ffffff; --edge: #e3d6b6;
-  --bar: #38414f; --bar-ink: #ffffff;
-  --main: #ffc72c; --main-edge: #15233b; --main-ink: #15233b;
-  --good: #0e7c3a; --good-edge: #0a5a2a; --good-pale: #d7f0df; --bad: #c0392b;
-  --focus: #4a5bd8;
-  /* sentence colours: the same values as the page's --c-* (busroute.css) */
-  --c-ask: #ffb3a1; --c-ask-ink: #1c2433;
-  --c-be: #ffe38a; --c-be-ink: #1c2433;
-  --c-who: #c3e6dc; --c-who-ink: #1c2433;
-  --c-key: #cdd9fb; --c-key-ink: #1c2433;
+  --bg: #fbf6ea; --ink: #241a2e; --ink-2: #57496a; --card: #ffffff; --edge: #d9cbb0;
+  --bar: #29471f; --bar-ink: #ffffff;
+  --main: #ffd23f; --main-edge: #241a2e; --main-ink: #241a2e;
+  --good: #4d7c0f; --good-edge: #365a08; --good-pale: #e1f0c9; --bad: #c2410c;
+  --focus: #c2410c;
+  /* sentence colours: the same values as the page's --c-* (growchart.css) */
+  --c-ask: #ffc4d6; --c-ask-ink: #241a2e;
+  --c-be: #ffe7a0; --c-be-ink: #241a2e;
+  --c-who: #d6ecb8; --c-who-ink: #241a2e;
+  --c-key: #e3d6f5; --c-key-ink: #241a2e;
 
-  --tint: #ffc72c; --tint-mid: #ffe38a; --tint-pale: #fff4cc; --tint-edge: #c99700; --tint-ink: #15233b;
-  --sign: #e8573c;
+  --tint: #ffd23f; --tint-mid: #ffe7a0; --tint-pale: #fff6d1; --tint-edge: #b8920a; --tint-ink: #241a2e;
+  --wood: #e2b36b; --wood-dark: #b9843b;
 }
-/* one colour per stop; --tint-ink is the text on --tint */
-[data-tint="sunny"]     { --tint: #ffc72c; --tint-mid: #ffe38a; --tint-pale: #fff4cc; --tint-edge: #c99700; --tint-ink: #15233b; }
-[data-tint="clockwork"] { --tint: #4a5bd8; --tint-mid: #cdd3f7; --tint-pale: #eceefc; --tint-edge: #2f3db0; --tint-ink: #ffffff; }
-[data-tint="chalk"]     { --tint: #0e7c3a; --tint-mid: #bfe3cb; --tint-pale: #e6f5eb; --tint-edge: #0a5a2a; --tint-ink: #ffffff; }
-[data-tint="calendar"]  { --tint: #ffb3a1; --tint-mid: #ffd9cf; --tint-pale: #fff0ec; --tint-edge: #d8603f; --tint-ink: #15233b; }
-[data-tint="bus"]       { --tint: #15233b; --tint-mid: #cfd6e3; --tint-pale: #eef1f6; --tint-edge: #0b1424; --tint-ink: #ffffff; }
+/* one colour per mark; --tint-ink is the text on --tint */
+[data-tint="summer"]    { --tint: #ffd23f; --tint-mid: #ffe7a0; --tint-pale: #fff6d1; --tint-edge: #b8920a; --tint-ink: #241a2e; }
+[data-tint="clockwork"] { --tint: #c2410c; --tint-mid: #f7cdb8; --tint-pale: #fdeee6; --tint-edge: #8f2f08; --tint-ink: #ffffff; }
+[data-tint="chalk"]     { --tint: #7c3aed; --tint-mid: #ddd0fa; --tint-pale: #f3eefe; --tint-edge: #5b21b6; --tint-ink: #ffffff; }
+[data-tint="calendar"]  { --tint: #ffc4d6; --tint-mid: #ffdfe8; --tint-pale: #fff1f5; --tint-edge: #c25b7c; --tint-ink: #241a2e; }
+[data-tint="sunflower"] { --tint: #29471f; --tint-mid: #d3e4c8; --tint-pale: #eef5e9; --tint-edge: #241a2e; --tint-ink: #ffffff; }
 
 .pv-kicker, .pv-cover-kicker { display: none; }
 
-/* ---------- road bars ---------- */
-.pv-show { background-color: var(--bg); background-image: radial-gradient(rgba(21, 35, 59, .05) 1.5px, transparent 1.6px); background-size: 22px 22px; }
+/* ---------- graph paper and ruler bars ---------- */
+.pv-show { background-color: var(--bg); background-image: linear-gradient(#e6dcc6 1px, transparent 1px), linear-gradient(90deg, #e6dcc6 1px, transparent 1px); background-size: 30px 30px; }
 .pv-top, .pv-foot { background: var(--bar); color: var(--bar-ink); }
-.pv-top { background-image: repeating-linear-gradient(90deg, #ffc72c 0 26px, transparent 26px 46px); background-size: 100% 4px; background-repeat: no-repeat; background-position: 0 100%; }
-.pv-foot { background-image: repeating-linear-gradient(90deg, #ffc72c 0 26px, transparent 26px 46px); background-size: 100% 4px; background-repeat: no-repeat; background-position: 0 0; }
-.pv-where-chapter { font-family: var(--display); font-weight: 700; }
-.pv-where-part { color: #dfe5ef; }
-.pv-tool { color: var(--ink); border-radius: 12px; }
-.pv-round { border-radius: 50%; box-shadow: 0 4px 0 #15233b; }
+.pv-top { background-image: repeating-linear-gradient(90deg, var(--wood) 0 2px, transparent 2px 14px); background-size: 100% 8px; background-repeat: no-repeat; background-position: 0 100%; }
+.pv-foot { background-image: repeating-linear-gradient(90deg, var(--wood) 0 2px, transparent 2px 14px); background-size: 100% 8px; background-repeat: no-repeat; background-position: 0 0; }
+.pv-where-chapter { font-family: var(--display); font-weight: 600; border-radius: 4px 14px 14px 4px; }
+.pv-where-part { color: #dfeccf; }
+.pv-tool { color: var(--ink); border-radius: 10px; }
+.pv-round { border-radius: 12px; box-shadow: 3px 3px 0 #241a2e; }
 
 /* ---------- start screen ---------- */
-.pv-start { background: #15233b; }
-.pv-start-shade { background: linear-gradient(180deg, rgba(21, 35, 59, .05) 0%, rgba(21, 35, 59, .35) 45%, rgba(21, 35, 59, .94) 100%); }
-.pv-start-card { background: var(--card); color: var(--ink); border: 4px solid #15233b; border-radius: 26px; box-shadow: 0 8px 0 #ffc72c; }
-.pv-start-card .pv-start-title { font-family: var(--display); font-weight: 800; line-height: .95; color: #15233b; }
-.pv-start-card .pv-start-title span { display: block; margin-top: .45em; font: 700 .3em/1.2 var(--read); color: var(--ink-2); }
+.pv-start { background: #29471f; }
+.pv-start-shade { background: linear-gradient(180deg, rgba(41, 71, 31, 0) 0%, rgba(41, 71, 31, .3) 45%, rgba(22, 40, 17, .92) 100%); }
+.pv-start-card { background: var(--card); color: var(--ink); border: 3px solid #241a2e; border-radius: 8px; box-shadow: 8px 8px 0 #ffd23f; }
+.pv-start-card .pv-start-title { font-family: var(--display); font-weight: 700; line-height: .98; color: #29471f; }
+.pv-start-card .pv-start-title span { display: block; margin-top: .45em; font: 600 .3em/1.2 var(--read); color: var(--ink-2); }
 .pv-start-card .pv-start-vi { color: var(--ink-2); }
-.pv-start .pv-btn-main { background: var(--main); color: var(--main-ink); border: 3px solid #15233b; border-radius: 999px; font-family: var(--display); font-weight: 800; box-shadow: 0 5px 0 #15233b; }
-.pv-start .pv-btn-main:active { transform: translateY(3px); box-shadow: 0 2px 0 #15233b; }
-.pv-start .pv-btn-plain, .pv-back-link { border-radius: 999px; }
-.pv-mission { border-radius: 18px; border: 3px solid #15233b; background: var(--card); box-shadow: 0 5px 0 var(--tint); }
-.pv-mission-pic { border-radius: 12px; }
-.pv-keys-box { border-radius: 14px; }
+.pv-start .pv-btn-main { background: var(--main); color: var(--main-ink); border: 3px solid #241a2e; border-radius: 12px; font-family: var(--display); font-weight: 700; box-shadow: 4px 4px 0 #241a2e; }
+.pv-start .pv-btn-main:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #241a2e; }
+.pv-start .pv-btn-plain, .pv-back-link { border-radius: 10px; }
+.pv-mission { border-radius: 4px 16px 16px 4px; border: 2px solid #241a2e; background: var(--card); box-shadow: 4px 4px 0 var(--tint); }
+.pv-mission-pic { border-radius: 4px; }
+.pv-keys-box { border-radius: 10px; }
 
-/* ---------- pictures in bus windows ---------- */
-.pv-pic.is-photo { padding: clamp(8px, 1.2vmin, 14px); border: 4px solid #15233b; border-radius: 26px; background: var(--tint); }
-.pv-pic.is-photo img { border-radius: 16px; }
+/* ---------- pictures pinned up like photos ---------- */
+.pv-pic.is-photo { padding: clamp(8px, 1.2vmin, 14px) clamp(8px, 1.2vmin, 14px) clamp(22px, 3vmin, 38px); border: 0; border-radius: 2px; background: #fff; box-shadow: 0 8px 20px rgba(36, 26, 46, .25); }
+.pv-pic.is-photo img { border-radius: 0; }
 .pv-pic-small.is-photo { padding: clamp(4px, .6vmin, 8px); }
-.pv-tile { border-radius: 18px; border: clamp(3px, .5vmin, 6px) solid #15233b; background: var(--card); box-shadow: 0 4px 0 var(--tint); }
-.pv-tile img { border-radius: 10px; }
-.pv-tile-name { font-family: var(--display); font-weight: 700; border-radius: 8px; }
-.pv-thumbs img, .pv-thumbs .pv-pic { border-radius: 14px; }
-.pv-big { font-family: var(--display); font-weight: 800; }
-.pv-example { border-radius: 16px; border: 3px solid #15233b; background: var(--tint-pale); }
-.pv-chip { border-radius: 10px; }
-.pv-bubble { border-radius: 22px 22px 22px 6px; border: 3px solid var(--ink); }
+.pv-tile { border-radius: 4px; border: clamp(3px, .5vmin, 5px) solid #fff; background: var(--card); box-shadow: 0 5px 12px rgba(36, 26, 46, .25), 0 0 0 2px #241a2e; }
+.pv-tile img { border-radius: 0; }
+.pv-tile-name { font-family: var(--display); font-weight: 600; border-radius: 4px 12px 12px 4px; }
+.pv-thumbs img, .pv-thumbs .pv-pic { border-radius: 2px; }
+.pv-big { font-family: var(--display); font-weight: 700; }
+.pv-example { border-radius: 8px; border: 2px solid #241a2e; background: var(--tint-pale); }
+.pv-chip { border-radius: 8px; }
+.pv-bubble { border-radius: 18px 18px 18px 4px; border: 2px solid var(--ink); }
 
-/* ---------- covers: the stop number on an octagon bus-stop sign ---------- */
-.pv-cover-num { font-family: var(--display); font-weight: 800; background: var(--sign); color: #fff; border-radius: 0;
-  clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }
-.pv-cover-title { font-family: var(--display); font-weight: 800; }
-.pv-cover-chip .pv-cover-num { border-radius: 0; }
-.pv-cover-full .pv-cover-count { background: #ffc72c; color: #15233b; border-radius: 999px; }
+/* ---------- covers: the mark number on a pencil-yellow name tag ---------- */
+.pv-cover-num { font-family: var(--display); font-weight: 700; background: #ffd23f; color: #241a2e; border-radius: 6px 26px 26px 6px; border: 3px solid #241a2e; }
+.pv-cover-title { font-family: var(--display); font-weight: 700; }
+.pv-cover-chip .pv-cover-num { border-radius: 4px 14px 14px 4px; border-width: 2px; }
+.pv-cover-full .pv-cover-count { background: #ffd23f; color: #241a2e; border-radius: 8px; }
 
 /* ---------- games ---------- */
-.pv-box-lid { border-radius: 18px; background: #ffc72c; color: #15233b; border: 3px solid #15233b; box-shadow: inset 0 clamp(10px, 1.8vmin, 20px) 0 #bfe3ff, 0 4px 0 #15233b; }
-.pv-box-lid b { font-family: var(--display); font-weight: 800; }
-.pv-wheel { box-shadow: 0 0 0 clamp(6px, 1vmin, 12px) #ffc72c, 0 0 0 clamp(9px, 1.4vmin, 16px) #15233b; }
-.pv-team { border-radius: 18px; }
-.pv-score { font-family: var(--display); font-weight: 800; }
-.pv-letter, .pv-letterbox { border-radius: 10px; }
+.pv-box-lid { border-radius: 6px; background: #ffd23f; color: #241a2e; border: 2px solid #241a2e; box-shadow: inset 0 clamp(8px, 1.4vmin, 16px) 0 #e2b36b, 4px 4px 0 #241a2e; }
+.pv-box-lid b { font-family: var(--display); font-weight: 700; }
+.pv-wheel { box-shadow: 0 0 0 clamp(6px, 1vmin, 12px) #e2b36b, 0 0 0 clamp(9px, 1.4vmin, 16px) #241a2e; }
+.pv-team { border-radius: 10px; }
+.pv-score { font-family: var(--display); font-weight: 700; }
+.pv-letter, .pv-letterbox { border-radius: 6px; }
 .pv-end .pv-big { font-family: var(--display); }
-.pv-scrub-tip { border-radius: 10px; }
-.pv-bar-show { border-radius: 999px; }
-.pv-mini span { background: #ffc72c; }
+.pv-scrub-tip { border-radius: 8px; }
+.pv-bar-show { border-radius: 10px; }
+.pv-mini span { background: #ffd23f; }
 
 /* ---------- the unit's own slides ---------- */
-.wb-task { font: 700 var(--t-body, 24px)/1.25 var(--display); margin: clamp(8px, 1.4vmin, 16px) 0 0; }
-.wb-note { font-size: clamp(14px, 1.6vmin, 18px); opacity: .8; margin-top: clamp(8px, 1.2vmin, 14px); }
-.wb-answer { color: #ffc72c; }
-.wb-clock { width: 100%; height: auto; display: block; }
-.wb-clock .rim { fill: #ffc72c; stroke: #15233b; stroke-width: 2.4; }
-.wb-clock .face { fill: #fff; stroke: #15233b; stroke-width: 1.4; }
-.wb-clock text { font: 700 9px var(--display); fill: #15233b; text-anchor: middle; }
-.wb-clock .hh { stroke: #0e7c3a; stroke-width: 4.2; stroke-linecap: round; }
-.wb-clock .mh { stroke: #4a5bd8; stroke-width: 2.8; stroke-linecap: round; }
-.wb-clock .pin { fill: var(--sign); stroke: #15233b; stroke-width: 1; }
-/* the bus clock: three clocks to choose from */
-.wb-times { list-style: none; margin: clamp(10px, 1.8vmin, 20px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.6vmin, 18px); max-width: 64vmin; }
-.wb-times li { background: var(--card); color: var(--ink); text-shadow: none; border: 4px solid #15233b; border-radius: 22px; padding: clamp(8px, 1.2vmin, 14px); text-align: center; cursor: pointer; }
-.wb-times li b { display: block; font: 800 clamp(20px, 3vmin, 34px)/1.1 var(--display); margin-top: 6px; }
-.wb-times li.is-miss { opacity: .35; filter: grayscale(1); cursor: default; }
-.wb-times li.is-right { outline: 6px solid #ffc72c; outline-offset: 2px; }
+.gc-task { font: 600 var(--t-body, 24px)/1.25 var(--display); margin: clamp(8px, 1.4vmin, 16px) 0 0; }
+.gc-note { font-size: clamp(14px, 1.6vmin, 18px); opacity: .8; margin-top: clamp(8px, 1.2vmin, 14px); }
+.gc-answer { color: #ffd23f; }
+.gc-clock { width: 100%; height: auto; display: block; }
+.gc-clock .rim { fill: #29471f; stroke: #241a2e; stroke-width: 2.4; }
+.gc-clock .face { fill: #fff; stroke: #ffd23f; stroke-width: 1.6; }
+.gc-clock text { font: 600 9px var(--display); fill: #241a2e; text-anchor: middle; }
+.gc-clock .hh { stroke: #29471f; stroke-width: 4.2; stroke-linecap: round; }
+.gc-clock .mh { stroke: #c2410c; stroke-width: 2.8; stroke-linecap: round; }
+.gc-clock .pin { fill: #ffd23f; stroke: #241a2e; stroke-width: 1; }
+/* the class clock: three clocks to choose from */
+.gc-times { list-style: none; margin: clamp(10px, 1.8vmin, 20px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.6vmin, 18px); max-width: 64vmin; }
+.gc-times li { background: var(--card); color: var(--ink); text-shadow: none; border: 3px solid #241a2e; border-radius: 10px; padding: clamp(8px, 1.2vmin, 14px); text-align: center; cursor: pointer; }
+.gc-times li b { display: block; font: 700 clamp(20px, 3vmin, 34px)/1.1 var(--display); margin-top: 6px; }
+.gc-times li.is-miss { opacity: .35; filter: grayscale(1); cursor: default; }
+.gc-times li.is-right { outline: 6px solid #ffd23f; outline-offset: 2px; }
 /* the chant */
-.wb-chant { list-style: none; margin: clamp(8px, 1.4vmin, 16px) 0 0; padding: 0; display: grid; gap: clamp(6px, 1vmin, 10px); }
-.wb-chant li { font: 600 clamp(20px, 2.8vmin, 32px)/1.3 var(--display); padding: clamp(6px, 1vmin, 10px) clamp(12px, 1.6vmin, 18px); border-radius: 14px; background: rgba(255, 255, 255, .1); cursor: pointer; }
-.wb-chant li.is-now { background: #ffc72c; color: #15233b; text-shadow: none; }
-.wb-chant li.is-now .pv-vi { color: #15233b; }
-.pv-chant.is-whole .wb-chant li.is-a { background: rgba(255, 199, 44, .25); } .pv-chant.is-whole .wb-chant li.is-b { background: rgba(74, 91, 216, .35); }
-.wb-chant-clock { width: clamp(90px, 14vmin, 150px); float: right; margin: 0 0 8px 12px; }
+.gc-chant { list-style: none; margin: clamp(8px, 1.4vmin, 16px) 0 0; padding: 0; display: grid; gap: clamp(6px, 1vmin, 10px); }
+.gc-chant li { font: 500 clamp(20px, 2.8vmin, 32px)/1.3 var(--display); padding: clamp(6px, 1vmin, 10px) clamp(12px, 1.6vmin, 18px); border-radius: 4px 14px 14px 4px; background: rgba(255, 255, 255, .12); cursor: pointer; }
+.gc-chant li.is-now { background: #ffd23f; color: #241a2e; text-shadow: none; }
+.gc-chant li.is-now .pv-vi { color: #241a2e; }
+.pv-chant.is-whole .gc-chant li.is-a { background: rgba(255, 210, 63, .28); } .pv-chant.is-whole .gc-chant li.is-b { background: rgba(255, 196, 214, .34); }
+.gc-chant-clock { width: clamp(90px, 14vmin, 150px); float: right; margin: 0 0 8px 12px; }
 /* Leo's timetable: the whole width, the boxes as big as fit */
 .pv-timetable { display: flex; flex-direction: column; align-items: center; gap: clamp(8px, 1.4vmin, 16px); }
-.wb-tt-head { text-align: center; }
-.wb-tt { border-collapse: separate; border-spacing: clamp(5px, .8vmin, 10px); width: min(92vw, 150vmin); table-layout: fixed; }
-.wb-tt th { font: 700 clamp(16px, 2.2vmin, 26px)/1.1 var(--display); background: #15233b; color: #fff; border-radius: 12px; padding: clamp(6px, 1vmin, 10px); }
-.wb-tt thead th:first-child { background: transparent; width: 9%; }
-.wb-tt td { height: clamp(90px, 22vh, 230px); background: #ffc72c; border: 4px solid #15233b; border-radius: 18px; text-align: center; vertical-align: middle; cursor: pointer; padding: 6px; color: #15233b; }
-.wb-tt td span { font: 800 clamp(30px, 6vmin, 64px)/1 var(--display); }
-.wb-tt td img { width: 100%; height: calc(100% - 2.2em); max-height: 18vh; object-fit: cover; border-radius: 10px; }
-.wb-tt td b { display: block; font: 700 clamp(16px, 2.2vmin, 26px)/1.2 var(--display); }
-.wb-tt td.is-open { background: #fff; cursor: default; }
-.wb-tt td.is-miss { opacity: .35; cursor: default; }
-.wb-tt td.is-right { outline: 6px solid #0e7c3a; outline-offset: 2px; }
-.pv-timetable .wb-answer { color: #0e7c3a; }
+.gc-tt-head { text-align: center; }
+.gc-tt { border-collapse: separate; border-spacing: clamp(5px, .8vmin, 10px); width: min(92vw, 150vmin); table-layout: fixed; }
+.gc-tt th { font: 600 clamp(16px, 2.2vmin, 26px)/1.1 var(--display); background: #29471f; color: #fff; border-radius: 8px; padding: clamp(6px, 1vmin, 10px); }
+.gc-tt thead th:first-child { background: transparent; width: 9%; }
+.gc-tt td { height: clamp(90px, 22vh, 230px); background: #ffd23f; border: 3px solid #241a2e; border-radius: 10px; text-align: center; vertical-align: middle; cursor: pointer; padding: 6px; color: #241a2e; }
+.gc-tt td span { font: 700 clamp(30px, 6vmin, 64px)/1 var(--display); }
+.gc-tt td img { width: 100%; height: calc(100% - 2.2em); max-height: 18vh; object-fit: cover; border-radius: 6px; }
+.gc-tt td b { display: block; font: 600 clamp(16px, 2.2vmin, 26px)/1.2 var(--display); }
+.gc-tt td.is-open { background: #fff; cursor: default; }
+.gc-tt td.is-miss { opacity: .35; cursor: default; }
+.gc-tt td.is-right { outline: 6px solid #4d7c0f; outline-offset: 2px; }
+.pv-timetable .gc-answer { color: #4d7c0f; }
 
-/* ---------- today's bus route, full-screen slides and the school-gate review (lesson opening, immersive, unit review) ----------
-   Navy road behind the quarters with a dashed lane, the numbers on red octagon signs, the badge a round bus-stop
-   sign; review cards and can-do ticks on ticket paper. */
-.pv-intro, .pv-quad, .pv-storyall-grid > li { background: #15233b; }
-.pv-quad { outline: 3px dashed rgba(255, 199, 44, .6); outline-offset: -10px; }
-.pv-quad .pv-plan-num { background: var(--sign); color: #fff; border-radius: 0; clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }
-.pv-quad .pv-plan-icon svg { stroke: #ffc72c; }
-.pv-quad.is-here { box-shadow: inset 0 0 0 6px #ffc72c; }
-.pv-intro-badge { background: #fff; box-shadow: 0 0 0 8px #15233b, 0 0 0 14px #ffc72c, 0 24px 46px -14px rgba(0, 0, 0, .7); }
-.pv-intro-num { background: var(--sign); color: #fff; border-radius: 0; clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }
-.pv-intro-badge .pv-intro-title { color: #15233b; font-weight: 800; }
-.pv-review-grid li, .pv-rmap li, .pv-cando-list > li { border-radius: 18px; border: 3px solid #15233b; background: #fff8e6; color: var(--ink); text-shadow: none; }
-.pv-goal-check { border-color: #15233b; border-radius: 50%; }
-.pv-goal-list.is-done .pv-goal-check { border-color: #15233b; background: #ffc72c; }
-.pv-goal-list.is-done .pv-goal-check svg { stroke: #15233b; }
-.pv-cando-done img { border: 10px solid #ffc72c; box-shadow: 0 0 0 4px #15233b; border-radius: 24px; }
-.pv-cando-done .pv-big { color: #15233b; }
+/* ---------- today's plan, full-screen slides and the class-photo review (lesson opening, immersive, unit review) ----------
+   Chalkboard green behind the quarters with a ruler edge, the numbers on yellow name tags, the badge a round sticker;
+   review cards and can-do ticks on measuring cards. */
+.pv-intro, .pv-quad, .pv-storyall-grid > li { background: #29471f; }
+.pv-quad .pv-plan-num { background: #ffd23f; color: #241a2e; border-radius: 4px 14px 14px 4px; }
+.pv-quad .pv-plan-icon svg { stroke: #ffd23f; }
+.pv-quad.is-here { box-shadow: inset 0 0 0 6px #ffd23f; }
+.pv-intro-badge { background: #fbf6ea; box-shadow: 0 0 0 8px #e2b36b, 0 0 0 12px #241a2e, 0 24px 46px -14px rgba(0, 0, 0, .7); }
+.pv-intro-num { background: #ffd23f; color: #241a2e; border-radius: 6px 22px 22px 6px; }
+.pv-intro-badge .pv-intro-title { color: #29471f; font-weight: 700; }
+.pv-review-grid li, .pv-rmap li, .pv-cando-list > li { border-radius: 10px; border: 2px solid #241a2e; background: #fff; color: var(--ink); text-shadow: none; }
+.pv-goal-check { border-color: #241a2e; border-radius: 50%; }
+.pv-goal-list.is-done .pv-goal-check { border-color: #241a2e; background: #4d7c0f; }
+.pv-cando-done img { border: 10px solid #fff; border-bottom-width: 34px; box-shadow: 0 10px 24px rgba(36, 26, 46, .35); border-radius: 2px; }
+.pv-cando-done .pv-big { color: #29471f; }
 /* in immersive mode the unit's own slides sit on the blurred picture: light text; the clocks and boxes stay dark on white */
-[data-immersive] .pv-busclock .wb-times li { color: var(--ink); text-shadow: none; }
-[data-immersive] .pv-slide.is-imm > .pv-pic.is-photo { padding: 0; border-width: 6px; }
+[data-immersive] .pv-clockcheck .gc-times li { color: var(--ink); text-shadow: none; }
+[data-immersive] .pv-slide.is-imm > .pv-pic.is-photo { padding: 0; box-shadow: 24px 0 60px -20px rgba(0, 0, 0, .6); }
 
-@media (max-width: 760px) { .wb-times { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .gc-times { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
   .pv-start .pv-btn-main:active { transform: none; }

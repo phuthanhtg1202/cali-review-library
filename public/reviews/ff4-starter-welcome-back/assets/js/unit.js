@@ -1,5 +1,5 @@
-/* Welcome Back Bus, Family and Friends 4, Starter “Welcome back!” (Student Book pages 4–7).
-   The unit's content (window.PEA_UNIT), read by ../_kit/review-kit.js and drawn by assets/js/busroute.js.
+/* Look How We've Grown, Family and Friends 4, Starter “Welcome back!” (Student Book pages 4–7).
+   The unit's content (window.PEA_UNIT), read by ../_kit/review-kit.js and drawn by assets/js/growchart.js.
    IMPORTANT: the Student Book was not at hand when this unit was built. The lessons, the story, the chant, the
    timetable and every example were written from what we know of the Family and Friends 4 Starter (back to school
    after the summer: the summer holiday in the past simple, daily routines and the time, school subjects and days,
@@ -16,17 +16,17 @@
   const story = {
     title: "The first day back", titleVi: "Ngày đầu tiên trở lại trường", right: ["Max", "Leo"],
     panels: [
-      { image: img("story-1"), alt: "Holly, Max, Amy and Leo wave at the yellow school bus at the bus stop", lines: [
-        ["Holly", "Hooray! The school bus is here!", "Hoan hô! Xe buýt của trường đến rồi!"],
+      { image: img("story-1"), alt: "Holly, Max, Amy and Leo run into their classroom on the first morning back", lines: [
+        ["Holly", "Hooray! We’re back at school!", "Hoan hô! Bọn mình quay lại trường rồi!"],
         ["Max", "Welcome back, everyone!", "Chào mừng mọi người quay lại!"]] },
-      { image: img("story-2"), alt: "Amy and Leo sit together on the bus and talk", lines: [
+      { image: img("story-2"), alt: "Amy and Leo stand by the height chart on the classroom wall and talk", lines: [
         ["Amy", "What did you do in the summer, Leo?", "Anh đã làm gì vào mùa hè vậy, Leo?"],
         ["Leo", "I went camping with Dad. It was great!", "Anh đi cắm trại với bố. Vui lắm!"]] },
       { image: img("story-3"), alt: "Max shows a photo of a lake on his tablet while Holly listens", lines: [
         ["Holly", "We visited our grandma. We swam in the lake every day.", "Bọn mình về thăm bà. Ngày nào bọn mình cũng bơi ở hồ."],
         ["Max", "And I rode my new bike!", "Còn anh thì đạp chiếc xe đạp mới!"]] },
-      { image: img("story-4"), alt: "The four children get off the bus at the school gate", lines: [
-        ["Amy", "I read a lot of books. Look! There’s our new classroom.", "Em đọc rất nhiều sách. Nhìn kìa! Lớp học mới của chúng mình kìa."],
+      { image: img("story-4"), alt: "The four children stand against the height chart while the teacher draws pencil lines above their heads", lines: [
+        ["Amy", "I read a lot of books. Look! We’re all taller now.", "Em đọc rất nhiều sách. Nhìn kìa! Bọn mình đều cao hơn rồi."],
         ["Leo", "Hello, new school year!", "Xin chào, năm học mới!"]] },
     ],
   };
@@ -286,7 +286,7 @@
     q("1", "mc", "Did you ride your bike? Yes, I ___.", "did", { options: ["did", "do", "does"], image: img("bike"), hint: "A short answer: Yes, I did." }),
     q("1", "mc", "What did they do?", "watched movies", { options: ["watched movies", "read books", "played soccer"], image: img("movies"), hint: "Look at the screen." }),
     q("1", "mc", "What did they do?", "swam in the lake", { options: ["swam in the lake", "went camping", "rode my bike"], image: img("lake"), hint: "Look at the water." }),
-    q("1", "tf", "True or False: Leo went camping with Dad.", "True", { hint: "Read Leo’s line on the bus." }),
+    q("1", "tf", "True or False: Leo went camping with Dad.", "True", { hint: "Read Leo’s line in the story." }),
     q("1", "tf", "True or False: Amy played soccer in the summer.", "False", { hint: "Amy read a lot of books." }),
     q("1", "tf", "True or False: Holly and Max visited their grandma.", "True", { hint: "They swam in the lake every day." }),
     q("1", "blank", "Type the past: swim → ___", "swam", { accept: ["swam"], hint: "It changes: s _ a m." }),
@@ -349,27 +349,27 @@
   ];
 
   window.PEA_UNIT = {
-    meta: { id: "ff4-starter-welcome-back", title: "Welcome Back Bus", titleWords: ["Welcome", "Back Bus"], course: "Family and Friends 4, Starter",
+    meta: { id: "ff4-starter-welcome-back", title: "Look How We’ve Grown", titleWords: ["Look How", "We’ve Grown"], course: "Family and Friends 4, Starter",
       home: "../../Family-and-Friends.html#book-4" },
     design: {
-      concept: "the yellow school bus on the first morning back after summer: it picks up Holly, Max, Amy and Leo and drives one route to school, and each lesson is a bus stop",
-      navigation: "red octagon bus-stop plates on an asphalt road strip, one per lesson; after them the school gate, a quiz kiosk and the schoolyard; a tiny yellow bus marks the current stop",
-      signature: "the bus window: words ride past as window seats, the grammar rides on paper bus tickets that get punched, a clock face the child sets, and in the big review every right answer seats a passenger until the bus reaches school",
-      fonts: ["Prompt", "Livvic"],
-      palette: ["#15233b", "#ffc72c", "#0e7c3a", "#ffb3a1", "#4a5bd8", "#e8573c", "#fff8e6"],
-      motifs: ["dashed road lines", "octagon bus-stop signs", "punched paper tickets", "bus windows with rounded corners", "clock faces"],
+      concept: "the height chart on the wall beside the door on the first morning after the summer holidays: Holly, Max, Amy and Leo stand against it, back to back, and see how much taller they are",
+      navigation: "a birch-wood measuring stick along the top with centimetre ticks: four graphite height notches of rising length, one per lesson, each carrying a tag with Holly’s, Max’s, Amy’s or Leo’s name; three more tags follow for the sunflower photo, the question cards and recess; a red pencil points to where you are and a completed notch wins a star sticker",
+      signature: "words are height tags taped to graph paper, each grammar step is a measuring card with a ruler along its top that gets a red pencil line once measured, a clock face the child sets, and in the big review every right answer grows the class sunflower one leaf up the height chart until it flowers at the top",
+      fonts: ["Mitr", "Plus Jakarta Sans"],
+      palette: ["#29471f", "#ffd23f", "#c2410c", "#e5d4ff", "#7c3aed", "#e2b36b", "#fbf6ea"],
+      motifs: ["graph-paper wall", "birch ruler with centimetre ticks", "pencil height lines and name tags", "pink eraser tape", "a climbing sunflower"],
     },
     theme: {
-      colors: { deep: "#15233b", accent1: "#ffc72c", accent2: "#0e7c3a", accent3: "#ffb3a1", accent4: "#4a5bd8", paper: "#fff8e6", ink: "#1c2433", road: "#38414f" },
+      colors: { deep: "#29471f", accent1: "#ffd23f", accent2: "#c2410c", accent3: "#e5d4ff", accent4: "#7c3aed", paper: "#fbf6ea", ink: "#241a2e", wood: "#e2b36b" },
     },
-    hero: { image: img("hero"), alt: "A yellow school bus stops at the bus stop on a sunny morning; Holly, Max, Amy and Leo wave from the door",
-      line: "The summer is over! Ride the school bus with Holly, Max, Amy and Leo.", lineVi: "Mùa hè đã hết! Cùng Holly, Max, Amy và Leo đi xe buýt đến trường nhé.",
-      start: "All aboard!", focus: "50% 55%" },
+    hero: { image: img("hero"), alt: "Holly, Max, Amy and Leo stand in a row against a wooden height chart on the classroom wall, grinning, on the first day of the new school year",
+      line: "Summer is over! See how much Holly, Max, Amy and Leo have grown.", lineVi: "Mùa hè đã hết! Xem Holly, Max, Amy và Leo đã lớn thêm bao nhiêu nhé.",
+      start: "Let’s measure!", focus: "50% 50%" },
 
     lessons,
 
     final: {
-      intro: "The bus is almost at school. Answer a question to seat each passenger.", introVi: "Xe buýt sắp đến trường rồi. Trả lời đúng một câu để mời một hành khách lên ghế.",
+      intro: "Help the class sunflower grow to the top of the height chart. Each right answer grows one leaf.", introVi: "Giúp cây hướng dương của lớp mọc lên tới đỉnh thước đo. Mỗi câu đúng mọc thêm một chiếc lá.",
       summary: [
         { lesson: "Welcome back!", lessonVi: "Chào mừng trở lại!", cue: "What did you do in the summer?", cueVi: "Bạn đã làm gì vào mùa hè?", reply: "I went to the beach. It was great!", replyVi: "Mình đã đi biển. Vui lắm!", key: "go → went, visit → visited", keyVi: "Động từ quá khứ" },
         { lesson: "My day", lessonVi: "Một ngày của em", cue: "What time do you get up?", cueVi: "Bạn thức dậy lúc mấy giờ?", reply: "I get up at seven o’clock.", replyVi: "Mình thức dậy lúc bảy giờ.", key: "at + time; he gets up", keyVi: "at + giờ; he/she thêm s" },
@@ -377,16 +377,16 @@
         { lesson: "Dates", lessonVi: "Ngày tháng", cue: "When’s your birthday?", cueVi: "Sinh nhật bạn vào ngày nào?", reply: "It’s on the fifth of March.", replyVi: "Vào ngày mùng năm tháng Ba.", key: "the fifth of March", keyVi: "the + số thứ tự + of + tháng" },
       ],
       stories: [{ title: story.title, titleVi: story.titleVi, right: story.right, lines: story.panels.flatMap((p) => p.lines) }],
-      stop: img("school-gate"),
+      stop: img("class-photo"),
     },
     collect: {
-      lock: "seats",
+      lock: "grown",
       items: [summer[0], summer[2], summer[3], day[0], day[3], day[7], subjects[1], subjects[2], dates[0], dates[4]].map((x) => ({ word: x.word, vi: x.vi, image: x.image })),
-      board: "{n} of {total} seats filled", boardVi: "Đã có {n}/{total} hành khách",
-      got: "Ding! “{word}” takes a seat.", gotVi: "Ding! “{vi}” đã lên xe.",
-      all: "Every seat is full. Next stop: school!", allVi: "Kín chỗ rồi. Trạm tiếp theo: trường học!",
-      some: "Some seats are still empty.", someVi: "Vẫn còn vài ghế trống.",
-      again: "Ride again", againVi: "Đi lại chuyến nữa",
+      board: "{n} of {total} leaves", boardVi: "Đã mọc {n}/{total} lá",
+      got: "A new leaf: “{word}”!", gotVi: "Thêm một chiếc lá: “{vi}”!",
+      all: "The sunflower has reached the top. Look how we’ve grown!", allVi: "Hướng dương đã lên tới đỉnh. Nhìn xem bọn mình lớn thế nào!",
+      some: "Some leaves are still to grow.", someVi: "Vẫn còn vài chiếc lá chưa mọc.",
+      again: "Grow it again", againVi: "Trồng lại từ đầu",
     },
     questions,
   };
