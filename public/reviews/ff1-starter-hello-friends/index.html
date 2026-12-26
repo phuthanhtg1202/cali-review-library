@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#2b1d5c">
+  <title>Hello Balloons | Family and Friends 1 Starter</title>
+  <!-- This unit's own design: assets/css/balloons.css and assets/js/balloons.js (a welcome party: one bunch of balloons per lesson).
+       Content lives in assets/js/unit.js; the shared logic (speech, saving, questions, games) in ../_kit/.
+       ART-PROMPTS.md says where each picture in assets/img/ comes from; five are still placeholders. -->
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../_final-review/games.css">
+  <link rel="stylesheet" href="../_kit/games-theme.css">
+  <link rel="stylesheet" href="assets/css/balloons.css">
+</head>
+<body>
+  <a class="skip" href="#page">Skip to the lessons</a>
+  <header class="topbar">
+    <a class="topbar-home" href="../../Family-and-Friends.html#book-1"><span aria-hidden="true">‹</span> Book 1 <span lang="vi">Sách 1</span></a>
+    <span class="topbar-gap"></span>
+    <a class="topbar-btn" href="present.html">Present <span lang="vi">Trình chiếu</span></a>
+    <button class="topbar-btn" id="autoToggle" type="button" aria-pressed="false" title="Read answers aloud">Read aloud</button>
+    <button class="topbar-btn" id="viToggle" type="button" aria-pressed="true">Tiếng Việt</button>
+  </header>
+  <section class="landing" id="landing" data-pea="landing"></section>
+  <nav class="nav" id="nav" aria-label="Party balloons"></nav>
+  <main class="page" id="page" tabindex="-1"></main>
+  <footer class="foot">
+    <p class="foot-note">Written from the usual Family and Friends 1 Starter content, not from the Student Book pages: check it against your book. <span lang="vi">Nội dung soạn theo phần Starter thường gặp của sách, chưa đối chiếu với trang sách.</span></p>
+    <p>Family and Friends 1 · Starter · Hello! <a href="https://pea-review-library.phuthanhtg1202.workers.dev/">Review Library</a></p>
+  </footer>
+
+  <dialog id="slides" aria-label="Speech bubble slides"></dialog>
+  <script src="assets/js/unit.js"></script>
+  <script src="review-games-data.js"></script>
+  <script src="../_final-review/games.js"></script>
+  <script src="../_kit/review-kit.js"></script>
+  <script src="assets/js/balloons.js"></script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+/* Hello Balloons, Family and Friends 1 Starter: presentation mode on a class screen.
+   Layout comes from ../_kit/present-base.css; this file sets its variables, then dresses the slides as the review
+   page does: party paper with confetti dots behind, grape-night bars with a bunting edge, pictures in round-cornered
+   balloon frames, round party buttons, the bunch number on a big balloon. Pattaya for titles, Mitr for reading. */
+:root {
+  --display: "Pattaya", "Mitr", system-ui, sans-serif;
+  --read: "Mitr", system-ui, sans-serif;
+
+  --bg: #fff7ef; --ink: #231a45; --ink-2: #5c5180; --card: #fffdf9; --edge: #e7d7c6;
+  --bar: #2b1d5c; --bar-ink: #ffffff;
+  --main: #ffcc33; --main-edge: #231a45; --main-ink: #231a45;
+  --good: #2b7a3d; --good-edge: #1f5c2d; --good-pale: #ddf3e2; --bad: #c92a2a;
+  --focus: #16708c;
+  /* sentence colours: the same values as the page's --c-* (balloons.css) */
+  --c-ask: #16708c; --c-ask-ink: #ffffff;
+  --c-be: #c2255c; --c-be-ink: #ffffff;
+  --c-who: #ffcc33; --c-who-ink: #231a45;
+  --c-key: #7bdcb5; --c-key-ink: #231a45;
+  /* balloon colours, as in the pictures */
+  --b-red: #e22e34; --b-yellow: #ffcc28; --b-pink: #ff80b2; --b-green: #34a853; --b-purple: #8a4cc4; --b-orange: #ff8c1a; --b-blue: #286edc;
+
+  --tint: #2b1d5c; --tint-mid: #d6cdf0; --tint-pale: #f1edfb; --tint-edge: #1d1342; --tint-ink: #ffffff;
+}
+/* one balloon colour per bunch; --tint-ink is the text on --tint */
+[data-tint="cherry"] { --tint: #c92a2a; --tint-mid: #f6c6c6; --tint-pale: #fdecec; --tint-edge: #8f1c1c; --tint-ink: #ffffff; }
+[data-tint="sunny"]  { --tint: #ffcc33; --tint-mid: #ffe8a3; --tint-pale: #fff7dc; --tint-edge: #d9a100; --tint-ink: #231a45; }
+[data-tint="berry"]  { --tint: #8a4cc4; --tint-mid: #dccaf0; --tint-pale: #f3ecfb; --tint-edge: #61309a; --tint-ink: #ffffff; }
+[data-tint="ocean"]  { --tint: #16708c; --tint-mid: #bfe0ea; --tint-pale: #e7f4f8; --tint-edge: #0e5066; --tint-ink: #ffffff; }
+[data-tint="grape"]  { --tint: #2b1d5c; --tint-mid: #d6cdf0; --tint-pale: #f1edfb; --tint-edge: #1d1342; --tint-ink: #ffffff; }
+
+/* no eyebrow labels (the title says what it is) */
+.pv-kicker, .pv-cover-kicker { display: none; }
+
+/* ---------- party paper and bunting bars ---------- */
+.pv-show { background-color: var(--bg);
+  background-image: radial-gradient(circle, rgba(226, 46, 52, .14) 3px, transparent 3.5px), radial-gradient(circle, rgba(40, 110, 220, .12) 3px, transparent 3.5px),
+    radial-gradient(circle, rgba(255, 204, 40, .2) 3px, transparent 3.5px);
+  background-size: 140px 120px, 180px 150px, 160px 190px; background-position: 0 0, 40px 60px, 90px 20px; }
+.pv-top, .pv-foot { background: var(--bar); color: var(--bar-ink); }
+/* a strip of little bunting triangles along the inner edge of each bar */
+.pv-top { background-image: linear-gradient(135deg, #e22e34 50%, transparent 50%), linear-gradient(225deg, #ffcc28 50%, transparent 50%);
+  background-size: 24px 8px, 24px 8px; background-position: 0 100%, 12px 100%; background-repeat: repeat-x; }
+.pv-foot { background-image: linear-gradient(45deg, #286edc 50%, transparent 50%), linear-gradient(315deg, #ff80b2 50%, transparent 50%);
+  background-size: 24px 8px, 24px 8px; background-position: 0 0, 12px 0; background-repeat: repeat-x; }
+.pv-where-chapter { font-family: var(--display); font-weight: 400; }
+.pv-where-part { color: #ffe1ec; }
+.pv-tool { color: var(--ink); border-radius: 999px; }
+.pv-top .pv-tool { box-shadow: 0 3px 0 #140c33; }
+.pv-round { border-radius: 50%; box-shadow: 0 4px 0 #140c33; }
+
+/* ---------- start screen ---------- */
+.pv-start { background: #1d1342; }
+.pv-start-shade { background: linear-gradient(180deg, rgba(29, 19, 66, 0) 0%, rgba(29, 19, 66, .25) 45%, rgba(29, 19, 66, .9) 100%); }
+.pv-start-card { background: var(--card); color: var(--ink); border: 3px solid var(--bar); border-radius: 30px; box-shadow: 0 8px 0 rgba(20, 12, 51, .4); }
+.pv-start-card .pv-start-title { font-family: var(--display); font-weight: 400; line-height: 1.05; color: var(--bar); }
+.pv-start-card .pv-start-title span { display: block; margin-top: .4em; font: 400 .3em/1.2 var(--read); color: var(--ink-2); }
+.pv-start-card .pv-start-vi { color: var(--ink-2); }
+.pv-start .pv-btn-main { background: var(--main); color: var(--main-ink); border: 3px solid var(--bar); border-radius: 999px; font-family: var(--display); font-weight: 400;
+  box-shadow: 0 5px 0 var(--bar); }
+.pv-start .pv-btn-main:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--bar); }
+.pv-start .pv-btn-plain { border-radius: 999px; }
+.pv-back-link { border-radius: 999px; }
+.pv-mission { border-radius: 26px; border: 3px solid var(--tint); background: var(--card); box-shadow: 0 5px 0 var(--tint-edge); }
+.pv-mission-pic { border-radius: 18px; }
+.pv-keys-box { border-radius: 18px; }
+
+/* ---------- pictures in balloon frames ---------- */
+.pv-pic.is-photo { position: relative; padding: clamp(8px, 1.2vmin, 14px); border: 4px solid var(--tint); border-radius: 30px; background: var(--tint-pale); }
+.pv-pic.is-photo img { border-radius: 22px; }
+.pv-pic-small.is-photo { padding: clamp(5px, .7vmin, 9px); }
+.pv-tile { border-radius: 22px; border: clamp(3px, .5vmin, 6px) solid var(--tint); background: var(--card); }
+.pv-tile img { border-radius: 14px; }
+.pv-tile-name { font-family: var(--display); font-weight: 400; border-radius: 999px; }
+.pv-thumbs img, .pv-thumbs .pv-pic { border-radius: 18px; }
+
+/* ---------- words and text ---------- */
+.pv-big { font-family: var(--display); font-weight: 400; }
+.pv-example { border-radius: 22px; border: 3px solid var(--tint); background: var(--tint-pale); }
+.pv-chip { border-radius: 999px; }
+.pv-bubble { border-radius: 26px 26px 26px 6px; border: 3px solid var(--ink); }
+
+/* ---------- covers: the bunch number on a big balloon ---------- */
+.pv-cover-num { font-family: var(--display); font-weight: 400; border-radius: 50% 50% 46% 46% / 55% 55% 45% 45%; box-shadow: 0 clamp(5px, .8vmin, 9px) 0 var(--ink); }
+.pv-cover-title { font-family: var(--display); font-weight: 400; }
+
+/* ---------- games at the party ---------- */
+.pv-box-lid { border-radius: 22px; background: var(--tint-pale); color: var(--ink); border: 3px solid var(--ink); box-shadow: inset 0 clamp(10px, 1.8vmin, 20px) 0 var(--tint), 0 4px 0 var(--ink); }
+.pv-box-lid b { font-family: var(--display); font-weight: 400; }
+.pv-wheel { box-shadow: 0 0 0 clamp(6px, 1vmin, 12px) var(--tint), 0 0 0 clamp(9px, 1.4vmin, 16px) var(--bar); }
+.pv-team { border-radius: 24px; }
+.pv-score { font-family: var(--display); font-weight: 400; }
+.pv-letter, .pv-letterbox { border-radius: 14px; }
+.pv-end .pv-big { font-family: var(--display); }
+.pv-scrub-tip { border-radius: 14px; }
+.pv-bar-show { border-radius: 999px; }
+.pv-mini span { background: #ffcc33; }
+
+/* ---------- the unit's own slide: the Hello! name badge ---------- */
+.pv-badge { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
+.pv-nb { width: min(100%, clamp(260px, 34vmin, 440px)); margin: clamp(10px, 2vmin, 22px) 0; border-radius: 26px; overflow: hidden; background: #fff; border: 4px solid var(--ink);
+  text-align: center; box-shadow: 0 6px 0 rgba(20, 12, 51, .45); }
+.pv-nb-top { padding: clamp(8px, 1.2vmin, 14px) 0 0; background: var(--b-red); color: #fff; font: 400 clamp(34px, 6vmin, 64px)/1 var(--display); letter-spacing: 1px; }
+.pv-nb-sub { padding: 2px 0 clamp(8px, 1.2vmin, 14px); background: var(--b-red); color: #fff; font: 400 clamp(16px, 2.2vmin, 24px)/1.2 var(--read); }
+.pv-nb-name { padding: clamp(12px, 2vmin, 24px) 10px; font: 400 clamp(36px, 7vmin, 78px)/1.1 var(--display); color: var(--ink); }
+.pv-nb-a { color: var(--bar); }
+@media (max-width: 760px) { .pv-badge { grid-template-columns: 1fr; } }
+
+/* ---------- the book's part: the chant and the song ---------- */
+.pv-rhyme { align-content: center; }
+.pv-rh-lines { list-style: none; margin: clamp(10px, 2vmin, 22px) 0; padding: 0; display: grid; gap: clamp(8px, 1.4vmin, 16px); }
+.pv-rh-lines li { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 4px clamp(12px, 2vmin, 22px);
+  padding: clamp(8px, 1.3vmin, 14px) clamp(14px, 2vmin, 24px); border-radius: 999px; border: 3px solid var(--edge); background: var(--card); color: var(--ink); text-shadow: none; }
+.pv-rh-lines li > [lang="vi"] { grid-column: 2; }
+.pv-rh-lines li.is-now { border-color: var(--tint); background: var(--tint-pale); box-shadow: 0 0 0 3px var(--tint); }
+.pv-rh-lines li.is-later { opacity: .55; }
+.pv-rh-en { font: 400 clamp(22px, 3.6vmin, 44px)/1.2 var(--display); }
+.pv-rh-num { display: grid; place-items: center; width: clamp(44px, 6.5vmin, 72px); height: clamp(44px, 6.5vmin, 72px); border-radius: 50%; background: var(--bar); color: #fff;
+  font: 400 clamp(22px, 3.4vmin, 38px)/1 var(--display); }
+.pv-rh-bal { width: clamp(34px, 5vmin, 56px); height: clamp(42px, 6.2vmin, 70px); border-radius: 50% 50% 46% 46% / 55% 55% 45% 45%; background: var(--rh); border: 3px solid var(--ink); }
+.pv-rh-src { font-size: clamp(14px, 1.8vmin, 20px); color: var(--ink-2); }
+
+/* ---------- today's party plan, full-screen slides and the arch review (lesson opening, immersive, unit review) ----------
+   Grape-night card behind the quarters with a round balloon number, the badge a round sticker with a bunting rim;
+   review cards and can-do ticks on party paper with balloon-coloured ticks. */
+.pv-intro, .pv-quad, .pv-storyall-grid > li { background: #1d1342; }
+.pv-quad { border-radius: 26px; box-shadow: inset 0 0 0 3px rgba(255, 204, 51, .45); }
+.pv-quad .pv-plan-num { background: #ffcc33; color: #231a45; border-radius: 50% 50% 46% 46% / 55% 55% 45% 45%; }
+.pv-quad .pv-plan-icon svg { stroke: #ffcc33; }
+.pv-quad.is-here { box-shadow: inset 0 0 0 6px #ffcc33; }
+.pv-intro-badge { background: #fffdf9; box-shadow: 0 0 0 8px #2b1d5c, 0 0 0 12px #ff80b2, 0 0 0 16px #ffcc33, 0 24px 46px -14px rgba(0, 0, 0, .7); }
+.pv-intro-num { background: #c2255c; color: #fff; border-radius: 50% 50% 46% 46% / 55% 55% 45% 45%; }
+.pv-intro-badge .pv-intro-title { color: #2b1d5c; font-weight: 400; }
+.pv-cover-chip .pv-cover-num { border-radius: 50% 50% 46% 46% / 55% 55% 45% 45%; }
+.pv-cover-full .pv-cover-count { background: #ffcc33; color: #231a45; border-radius: 999px; }
+.pv-review-grid li, .pv-rmap li, .pv-cando-list > li { border-radius: 24px; box-shadow: inset 0 0 0 3px var(--tint-mid); }
+.pv-goal-check { border-color: #2b1d5c; border-radius: 50%; }
+.pv-goal-list.is-done .pv-goal-check { border-color: #231a45; background: #ffcc33; }
+.pv-goal-list.is-done .pv-goal-check svg { stroke: #231a45; }
+.pv-cando-done img { border: 10px solid #2b1d5c; box-shadow: 0 0 0 4px #ffcc33; border-radius: 30px; }
+.pv-cando-done .pv-big { color: #2b1d5c; }
+/* in immersive mode the unit's own slides sit on the blurred picture: light text, the badge and the lines stay dark on their cards */
+[data-immersive] .pv-badge .pv-nb, [data-immersive] .pv-badge .pv-nb-name { color: var(--ink); text-shadow: none; }
+[data-immersive] .pv-badge .pv-nb-top, [data-immersive] .pv-badge .pv-nb-sub { color: #fff; text-shadow: none; }
+[data-immersive] .pv-badge .pv-nb-a { color: #fff; }
+[data-immersive] .pv-rhyme .pv-rh-lines [lang="vi"] { color: var(--ink-2); text-shadow: none; }
+[data-immersive] .pv-slide.is-imm > .pv-pic.is-photo { border: none; padding: 0; background: none; }   /* the full-height picture has no frame */
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  .pv-start .pv-btn-main:active { transform: none; }
+}
+.pv-start-note { margin-top: .8em; font-size: clamp(13px, 1.6vmin, 17px); color: var(--ink-2); }
+.pv-start-note [lang="vi"] { display: block; }
